@@ -91,7 +91,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 |---|---|
 | Saldo hari ini | Semua rekening bank dan kas |
 | Masuk | Faktur terbuka, digeser menurut kebiasaan bayar tiap pelanggan |
-| Keluar | Tagihan terbuka, order pembelian yang belum ditagih, gaji, BPJS, PPh 21, PPN, PPh yang dipotong, angsuran pinjaman, dan pengeluaran rutin |
+| Keluar | Tagihan terbuka, order pembelian yang belum ditagih, gaji, pesangon yang sudah disetujui, BPJS, PPh 21, PPN, PPh yang dipotong, angsuran pinjaman, dan pengeluaran rutin |
 | Hati-hati | Sama, tetapi pelanggan membayar selambat kebiasaan terlambatnya |
 
 Gaji bulan berikutnya diperkirakan dari nilai tengah tiga bulan terakhir, dan hanya jumlah semua orang yang tampil. Uang muka pelanggan atau pemasok mengurangi tagihan orang yang sama.

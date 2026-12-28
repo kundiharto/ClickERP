@@ -35,3 +35,4 @@ from . import cancelled_money
 from . import open_documents
 from . import money_summary
 from . import auditor
+from . import severance_bridge

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_severance_screen" model="clickerp.guide.rule">
+        <field name="code">guide_severance_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hak akhir yang dihitung</field>
+        <field name="body">Pesangon dan hak lain karyawan yang berhenti dihitung dari proses keluarnya.</field>
+        <field name="steps">Buka Masuk dan Keluar ▸ Keluar Kerja, pilih karyawannya, lalu klik “Hitung Hak Akhir”.</field>
+    </record>
+    <record id="guide_severance_draft" model="clickerp.guide.rule">
+        <field name="code">guide_severance_draft</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('kind', '=', 'permanent')]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa alasan dan jumlahnya</field>
+        <field name="body">Masa kerja dan upahnya sudah terisi. Pesangonnya bergantung pada alasan.</field>
+        <field name="steps">Pastikan alasan berhentinya sesuai surat keputusannya.
+Baca pita kuningnya, lalu betulkan bila ada yang keliru.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_severance_draft_contract" model="clickerp.guide.rule">
+        <field name="code">guide_severance_draft_contract</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft'), ('kind', '=', 'contract')]</field>
+        <field name="level">action</field>
+        <field name="title">Periksa uang kompensasinya</field>
+        <field name="body">Dihitung dari lamanya kontrak yang sudah dijalani. Tidak perlu memilih alasan.</field>
+        <field name="steps">Cocokkan tanggal mulai kontrak dan upahnya.
+Klik “Ajukan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_severance_wait" model="clickerp.guide.rule">
+        <field name="code">guide_severance_wait</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu persetujuan</field>
+        <field name="body">Penyetujunya sudah menerima kegiatan. Angkanya terkunci sampai ada keputusan.</field>
+    </record>
+    <record id="guide_severance_done" model="clickerp.guide.rule">
+        <field name="code">guide_severance_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="level">success</field>
+        <field name="title">Disetujui, tagihannya sudah ada di Keuangan</field>
+        <field name="body">Angka ini tidak berubah lagi walau gaji atau aturannya berubah.</field>
+        <field name="steps">Klik “Cetak Rincian” untuk karyawannya.</field>
+    </record>
+    <record id="guide_severance_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_severance_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled')]</field>
+        <field name="level">info</field>
+        <field name="title">Dibatalkan bersama proses keluarnya</field>
+        <field name="body">Tagihannya ikut dibatalkan.</field>
+    </record>
+    <record id="guide_severance_rule_unchecked" model="clickerp.guide.rule">
+        <field name="code">guide_severance_rule_unchecked</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('checked_note', '=', False)]</field>
+        <field name="level">warning</field>
+        <field name="title">Aturan ini belum diperiksa konsultan</field>
+        <field name="body">Angka bawaannya disalin dari PP 35/2021 dan aturan pajak pesangon.</field>
+        <field name="steps">Cocokkan dengan Peraturan Perusahaan Anda.
+Setelah diperiksa konsultan, isi “Sudah Diperiksa Oleh”.</field>
+    </record>
+    <record id="guide_severance_rule" model="clickerp.guide.rule">
+        <field name="code">guide_severance_rule</field>
+        <field name="model_id" search="[('model', '=', 'hcm.severance.rule')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('checked_note', '!=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Aturannya berubah?</field>
+        <field name="body">Jangan mengubah yang sudah dipakai. Hitungan lama tetap memakai aturan pada tanggalnya.</field>
+        <field name="steps">Klik roda gigi ▸ Duplikat, isi tanggal mulai berlakunya, lalu ubah angkanya.</field>
+    </record>
+</odoo>

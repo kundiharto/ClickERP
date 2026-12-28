@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**842 menu yang membuka layar** dari 158 modul, 776 alamat berbeda: 674 `active`, 12 `partial`, 156 `disabled`.
+**844 menu yang membuka layar** dari 159 modul, 778 alamat berbeda: 676 `active`, 12 `partial`, 156 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -381,6 +381,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Keahlian dan Pelatihan ▸ Pelatihan | `/odoo/action-clickerp_hcm_growth.action_training` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Rencanakan, Selesai, Batalkan | `addons/clickerp_hcm_growth/views/training_views.xml:3` | - |
 | Keahlian dan Pelatihan ▸ Sertifikasi | `/odoo/action-hr_skills.action_server_hr_employee_skill_certification` | active | Staf SDM, Manajer SDM, Administrator ClickERP | - | `odoo/addons/hr_skills/views/hr_views.xml:617` | Aksi server: tujuannya ditentukan saat diklik. |
 | Keahlian dan Pelatihan ▸ Melatih Peserta | `/odoo/action-hr_skills.hr_resume_lines_training_action` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `odoo/addons/hr_skills/views/hr_views.xml:244` | - |
+| Masuk dan Keluar ▸ Hak Akhir | `/odoo/action-clickerp_hcm_severance.action_severance` | active | Manajer SDM, Administrator ClickERP | Baru, Minta Persetujuan, Ajukan, Cetak Rincian, Hitung Ulang | `addons/clickerp_hcm_severance/views/severance_views.xml:54` | - |
 | Masuk dan Keluar ▸ Masuk Kerja | `/odoo/action-clickerp_hcm.action_onboarding` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Selesaikan, Batalkan, Buka Lagi | `addons/clickerp_hcm/views/onboarding_views.xml:41` | - |
 | Masuk dan Keluar ▸ Keluar Kerja | `/odoo/action-clickerp_hcm.action_offboarding` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru, Lanjut, Jadwalkan Keluar, Alihkan dan Selesaikan, Kembali | `addons/clickerp_hcm/views/offboarding_views.xml:60` | - |
 | Berkas dan Aset ▸ Penghargaan dan Peringatan | `/odoo/action-clickerp_hcm_growth.action_note` | active | Staf SDM, Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_growth/views/journey_views.xml:22` | - |
@@ -435,6 +436,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Log ▸ Jejak Audit | `/odoo/action-clickerp_payroll.action_audit_trail` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/report_views.xml:70` | - |
 | Laporan ▸ Rekap Pajak Tahunan | `/odoo/action-clickerp_payroll_id.action_tax_recap` | active | Manajer SDM, Administrator ClickERP | Baru, Unduh Excel, Hitung Ulang | `addons/clickerp_payroll_id/views/tax_recap_views.xml:3` | - |
 | Konfigurasi ▸ Aturan THR | `/odoo/action-clickerp_payroll_policy.action_thr_policy` | active | Manajer SDM, Administrator ClickERP | - | `addons/clickerp_payroll_policy/views/menus.xml:7` | Aksi server: tujuannya ditentukan saat diklik. |
+| Konfigurasi ▸ Aturan Hak Akhir | `/odoo/action-clickerp_hcm_severance.action_severance_rule` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_severance/views/severance_views.xml:107` | - |
 | Konfigurasi ▸ Dashboard ▸ Peringatan | `/odoo/action-clickerp_payroll.action_warning` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_payroll/views/warning_views.xml:24` | - |
 | Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif | `/odoo/action-clickerp_hcm_payroll.action_tariff` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_payroll/views/regulation_views.xml:3` | - |
 | Konfigurasi ▸ Gaji ▸ Skema Komisi | `/odoo/action-clickerp_hcm_commission.action_plan` | active | Manajer SDM, Administrator ClickERP | Baru | `addons/clickerp_hcm_commission/views/plan_views.xml:3` | - |

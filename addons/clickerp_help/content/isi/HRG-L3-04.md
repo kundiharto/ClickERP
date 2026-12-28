@@ -58,3 +58,4 @@ Rencana yang masih **Disiapkan** belum mengubah apa pun pada karyawannya. Jangan
 - [ ] Tidak ada baris pekerjaan yang masih **Belum**.
 - [ ] Semua asetnya **Kembali**, atau dilepas dengan alasan.
 - [ ] Gaji terakhirnya masuk pay run. Lihat [gaji terakhir karyawan yang keluar](/help/HRG-L3-02).
+- [ ] Pesangon atau penggantian haknya sudah diajukan lewat **Hitung Hak Akhir**. Lihat [pesangon karyawan yang berhenti](/help/HRG-L3-03).

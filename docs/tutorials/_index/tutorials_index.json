@@ -393,6 +393,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/karyawan/"
    }
   },
+  "clickerp_hcm_severance": {
+   "name": "Hak Akhir Karyawan",
+   "chapter": {
+    "title": "Penggajian Indonesia",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/payroll/"
+   }
+  },
   "clickerp_hcm_time": {
    "name": "Waktu Kerja",
    "chapter": {
@@ -5495,7 +5502,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan baca perkiraan saldo 13 minggu ke lalu putuskan sebelum saldonya turun bawah batas aman finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan bank likuiditas bayar pemasok keuangan akuntansi laporan manajemen transaksi pengeluaran rutin partner umur piutang clickerp forecast account reports penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi dan pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil keputusan untuk penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal dari jatuh temponya 1 buka cari dengan terendah 2 klik angka keluar itu lihat mana paling data berubah kalimat atasnya langsung menyebut apakah mulai kurangnya masuk kurang daftar dokumennya terbuka terbesar 3 anda tahu tanggal pasti misalnya berjanji geser pilih tanggalnya akan terjadi keluarkan sendiri 4 juga tagih minta dp pembayaran tunda estafet beri nama ditagih ditunda bukan hanya angkanya sekali isi belum tagihannya sewa kantor thr pajak tahunan bila nanti supaya terhitung kali dihitung menjadi janji utang order bpjs angsuran ditebak jadi terakhir selalu tampak rendah mengikuti kebiasaan pelanggannya kolom hati memakai lambat terlambat 90 daftarnya bagian tampil sebagai satu jumlah per orang ditampilkan amannya sebulan bisa mengubahnya pengaturan ia mendapat tugas pekerjaan saya diperkirakan dalam enam berlaku semua membuka layar tercatat barisnya penyebab dilakukan piutangnya terlalu jumlahnya disebut cocokkan mutasinya dulu muat ulang menentukan semuanya tempat hasilnya kembalikan terlihat tambahkan pilihan lama barangnya datang batalkan sisanya pembeliannya meminjam kekurangannya siapkan sekarang butuh waktu meminta sama auditor help mgt 10 punya penanggung jawab dibandingkan kenyataannya"
+   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan baca perkiraan saldo 13 minggu ke lalu putuskan sebelum saldonya turun bawah batas aman finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan bank likuiditas bayar pemasok keuangan akuntansi laporan manajemen transaksi pengeluaran rutin partner umur piutang clickerp forecast account reports penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi dan pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil keputusan untuk penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal dari jatuh temponya 1 buka cari dengan terendah 2 klik angka keluar itu lihat mana paling data berubah kalimat atasnya langsung menyebut apakah mulai kurangnya masuk kurang daftar dokumennya terbuka terbesar 3 anda tahu tanggal pasti misalnya berjanji geser pilih tanggalnya akan terjadi keluarkan sendiri 4 juga tagih minta dp pembayaran tunda estafet beri nama ditagih ditunda bukan hanya angkanya sekali isi belum tagihannya sewa kantor thr pajak tahunan bila nanti supaya terhitung kali dihitung menjadi janji utang order pesangon disetujui bpjs angsuran ditebak jadi terakhir selalu tampak rendah mengikuti kebiasaan pelanggannya kolom hati memakai lambat terlambat 90 daftarnya bagian tampil sebagai satu jumlah per orang ditampilkan amannya sebulan bisa mengubahnya pengaturan ia mendapat tugas pekerjaan saya diperkirakan dalam enam berlaku semua membuka layar tercatat barisnya penyebab dilakukan piutangnya terlalu jumlahnya disebut cocokkan mutasinya dulu muat ulang menentukan semuanya tempat hasilnya kembalikan terlihat tambahkan pilihan lama barangnya datang batalkan sisanya pembeliannya meminjam kekurangannya siapkan sekarang butuh waktu meminta sama auditor help mgt 10 punya penanggung jawab dibandingkan kenyataannya"
   },
   {
    "id": "PUR-L1-01",
@@ -12433,7 +12440,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Karyawan contoh dengan kontrak berjalan dan bulan yang pay run-nya belum dibuat.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
@@ -12467,13 +12474,13 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan proses dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik isi alasan kenyataannya bekerjanya lanjut sampai langkah jadwalkan bila tanggalnya lewat langsung diterapkan bagian serah terimanya help 04 estafet ke sehari sesudah sisa pekerjaannya berpindah penerimanya 4 selesaikan beres kasbon potong sisanya cuti diuangkan lembur luar kebijakan penggajian barang pinjaman catat nilainya penyesuaian 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya dihitung menurut kerja bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal sistem pesangon diisi perjanjian peraturan berlaku terjadi penyebab dilakukan sebulan penuh hitung draf kurang awal betulkan kosong atau dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi sama catatan kehadirannya menerima bukti"
+   "searchable_text": "hrg l3 02 gaji terakhir karyawan yang keluar di tengah bulan tanggal 10 akunnya diarsipkan esok harinya sementara 7 hari kerjanya masih harus masuk pay run akhir pastikan tetap ikut dibayar sesuai dan semua urusannya selesai hr ga finance ar ap tax it digital markom prorata payroll pph manajemen slip mulai dashboard clickerp id indonesia peran tugasnya alur ini staf mencatat menghitung direksi menyetujui akuntan mentransfer gajinya administrator memastikan sudah nonaktif dipakai saat seseorang sebelum hasil akhirnya terakhirnya benar tepat waktu tidak perlu disusulkan keesokan namanya terlihat lagi daftar menjalankan untuk orang dua minggu kemudian mantan itu menagih sendiri berapa ia bekerja 1 pilih contoh belum ada 2 jalankan proses dengan 3 buka angka punya bertambah satu lalu kembali nol setelah dibuat karyawannya klik isi alasan kenyataannya bekerjanya lanjut sampai langkah jadwalkan bila tanggalnya lewat langsung diterapkan bagian serah terimanya help 04 estafet ke sehari sesudah sisa pekerjaannya berpindah penerimanya 4 selesaikan beres kasbon potong sisanya lembur luar kebijakan penggajian barang pinjaman catat nilainya penyesuaian cuti pesangon dihitung hak 03 5 periodenya lanjutkan 6 slipnya periksa jumlah pokoknya bpjs minta persetujuan sebutkan bahwa memuat 8 setujui 9 validasi bayar rekeningnya aktif berkas transfernya diserahkan keuangan transfer bersama lainnya kirim buktinya menurut kerja bukan dibagi kalender mendapat selama kontraknya mencakup periode ulang seluruh tahunnya karena bisa muncul pengembalian pajak bersihnya lebih besar dari mengingatkan tertinggal sistem hitungan terpisah terjadi penyebab dilakukan sebulan penuh diisi hitung draf kurang awal betulkan kosong atau dihapus bernilai minus kasbonnya sepakati cara melunasinya secara tertulis divalidasi sama catatan kehadirannya menerima bukti"
   },
   {
    "id": "HRG-L3-03",
    "title": "Pesangon dan bukti potong pajak karyawan yang berhenti",
-   "summary": "Selesaikan slip terakhir, siapkan rekap pajaknya untuk bukti potong, lalu catat pesangonnya terpisah.",
-   "problem": "Karyawan yang berhenti menagih uang pisah dan bukti potong 1721-A1, dan keduanya masih dibuat di luar sistem.",
+   "summary": "Hitung pesangon dari Keluar Kerja, minta persetujuan, bayar lewat tagihannya, lalu siapkan bukti potong pajaknya.",
+   "problem": "Pesangon karyawan yang diberhentikan dihitung di luar sistem, dan setahun kemudian tidak ada yang bisa menjelaskan angkanya.",
    "primary_role": "hr-ga",
    "related_roles": [
     "finance"
@@ -12482,6 +12489,7 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
+    "clickerp_hcm_severance",
     "clickerp_payroll_id",
     "account"
    ],
@@ -12500,14 +12508,24 @@
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Rekap 2026 memuat karyawan yang berhenti di tengah tahun.",
+   "sandbox_anchor": "Karyawan contoh dengan proses keluar yang sudah dijadwalkan.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
+    "Karyawan ▸ Masuk dan Keluar ▸ Hak Akhir",
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
    "images": [],
    "deep_links": [
+    {
+     "label": "Buka Hak Akhir",
+     "url": "/odoo/action-clickerp_hcm_severance.action_severance",
+     "required_permissions": [
+      "clickerp_payroll.group_payroll_manager"
+     ],
+     "menu_xmlid": "clickerp_hcm_severance.menu_severance",
+     "action_xmlid": "clickerp_hcm_severance.action_severance"
+    },
     {
      "label": "Buka Rekap Pajak Tahunan",
      "url": "/odoo/action-clickerp_payroll_id.action_tax_recap",
@@ -12529,14 +12547,14 @@
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 8,
-    "automation_potential": "partial",
+    "friction_level": "smooth",
+    "current_step_count": 4,
+    "automation_potential": "none",
     "friction_refs": [
      "FRIC-SEV-01"
     ]
    },
-   "searchable_text": "hrg l3 03 pesangon dan bukti potong pajak karyawan yang berhenti menagih uang pisah 1721 a1 keduanya masih dibuat di luar sistem selesaikan slip terakhir siapkan rekap pajaknya untuk lalu catat pesangonnya terpisah hr ga finance ar ap tax keluar payroll laporan tahunan keuangan akuntansi vendor tagihan clickerp id account indonesia penagihan peran tugasnya alur ini manajer sdm menyelesaikan membuat menghitung memeriksa membayar dipakai saat sudah haknya hasil akhirnya dibayar diserahkan tercatat tersedia formulir belum dihitung coretax seorang teknisi pada bulan mei maret tahun berikutnya ia meminta slipnya tersebar lima berkas pisahnya dulu ditransfer tanpa catatan 1 buka buat 2026 2 cari sampai nya bukan itu tengah 3 baca kolom perlu diperiksa barisnya klik unduh excel keluarnya panduan help 02 termasuk tanggal aset kasbon pastikan semua divalidasi atau draf tidak ikut baru pilih tahunnya simpan bila rekapnya ada hitung ulang 4 baris sebelum melanjutkan terutama selisih potongan 5 menurut perjanjian kerja peraturan perusahaan alasan berhentinya perhitungannya data estafet ke kirim perhitungan bisa membuka sendiri 6 gajinya dengan menyalin angka dari punya aturan tersendiri 7 sebagai atas nama isi satu beban minus dipotong akun utang bayar sisanya 8 serahkan rincian salinannya mengambil angkanya diketik resmi diimpor jangan dimasukkan bonus gaji akan seperti biasa hasilnya salah seolah bekerja akhir karena selisihnya wajib masuk mungkin penghasilan tempat sebelumnya mengingatkan hal tarif berubah minta konsultan ketenagakerjaan kasus pertama terjadi penyebab dilakukan validasi memotong terlalu banyak bulanan lebih besar daripada setahun menentukan pengembaliannya kepada setelah dikoreksi bandingkan betulkan potongnya melihat menunya hanya lewat jalur aman isinya pribadi mempertanyakan jumlah dasar dijelaskan tunjukkan masa pasal dibereskan diterima karyawannya"
+   "searchable_text": "hrg l3 03 pesangon dan bukti potong pajak karyawan yang berhenti diberhentikan dihitung di luar sistem setahun kemudian tidak ada bisa menjelaskan angkanya hitung dari keluar kerja minta persetujuan bayar lewat tagihannya lalu siapkan pajaknya hr ga finance ar ap tax masuk hak akhir payroll laporan rekap tahunan keuangan akuntansi vendor tagihan clickerp hcm severance id account indonesia penagihan peran tugasnya alur ini manajer sdm menghitung akhirnya mengajukan membuat atasannya menyetujui atau menolak membayar dipakai saat menerima haknya hasil dibayar sesuai alasan berhentinya diserahkan formulir dibuat coretax menyiapkan pengali tarif wajib diperiksa konsultan sebelum pembayaran pertama seorang teknisi sudah bekerja tujuh tahun karena efisiensi dulu mencari pasalnya lembar mengirim totalnya chat mana 1 buka satu proses klik 2 ganti beberapa kali perhatikan pasal berubah 3 cetak rincian tulisannya menyebut hitungan itu belum disetujui keluarnya periksa mengundurkan diri pensiun meninggal terpilih selain pilih sendiri masa upahnya terisi baca pita kuningnya betulkan bila perlu ajukan estafet ke atasan permintaannya memuat semua angka beserta dasarnya jumlahnya setujui kegiatannya 4 konfirmasi setelah slip terakhirnya membuka unduh excel gajinya memakai tersendiri dengan tercantum hitungannya mengikuti aturan pada hari terakhir diajukan perubahan gaji mengubahnya tabel diubah konfigurasi bawaannya pp 35 2021 kontrak uang kompensasi sebanding lama dijalani tanyakan pisah ongkos pulang lain diisi besarnya perjanjian peraturan perusahaan jangan dimasukkan akan seperti biasa sisa cuti sekali saja sini ditambahkan lagi penyesuaian berlaku untuk dalam dua kalender cicilan lebih berbeda terjadi penyebab dilakukan tombol hanya pengelola mereka menghitungnya akun beban utang dipilih diatur isi kebijakan bagian cutinya nol padahal masih jenis tahunannya ulang kerjanya keliru tanggal mulai bekerjanya salah selama draf ditolak alasannya karyawannya batal dibatalkan ikut dibukukan membatalkan memotong terlalu banyak potongan bulanan besar daripada menentukan pengembaliannya sama surat keputusannya memeriksa lunas disetor potongnya"
   },
   {
    "id": "HRG-L3-04",
@@ -12572,7 +12590,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Rencana di Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset"
@@ -12604,7 +12622,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca masih diurus berada jumlahnya nol tampil pudar bawahnya disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan bila penerimanya berbeda biarkan memang perlu dipindah alihkan hanya berpindah 4 dipegang akan berakhir 5 tinjau terakhirnya 6 kondisinya catat 7 lagi rencananya baris keterangannya pilih lain estafet ia mendapat tugas berisi jumlah didahulukan minta menjelaskan berjalan sebelum ikut ditutup bisa dimatikan kebijakan lewat sisanya dibanjiri email ribuan menjadi sama menu tiga titik membuka halaman jalan melewati mengarsipkan langsung menghilangkan kegiatan persetujuan menunggu bawahannya naik dokumen keputusan anda diingatkan insights masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya disesuaikan tab terjadi penyebab dilakukan batal dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya salah otomatis buat diarsipkan dihentikan mendadak datanya susulan selesaikan langkah semua dilepas gaji pay run lihat help 02"
+   "searchable_text": "hrg l3 04 karyawan keluar dengan pekerjaan aset dan akun yang beres orangnya sudah tetapi pekerjaannya tetap atas namanya laptopnya belum ada menagih ditinggalkan dipindai dulu dialihkan ke penerusnya lalu akunnya berhenti sendiri sesudah hari terakhir hr ga it digital markom manajer direksi resign kerja serah terima masuk berkas clickerp hcm ownership sdm terpadu riwayat penanggung jawab dikerjakan oleh staf dibantu atasannya sebagai penerima untuk dipakai saat mengundurkan diri kontraknya tidak diperpanjang atau diberhentikan harus tanggal nama hasil akhir punya pemilik baru asetnya kembali tepat waktu seorang sales seminggu kemudian pelanggan bertanya soal penawaran pernah dijawab semuanya tercatat mati jadi muncul di daftar siapa pun 1 buka satu rencana 2 baca masih diurus berada jumlahnya nol tampil pudar bawahnya disiapkan mengubah apa pada karyawannya jangan mengklik jadwalkan dari latihan ini data klik proses isi alasan terimanya lanjut 3 periksa ditemukan bila penerimanya berbeda biarkan memang perlu dipindah alihkan hanya berpindah 4 dipegang akan berakhir 5 tinjau terakhirnya 6 kondisinya catat 7 lagi rencananya baris keterangannya pilih lain estafet ia mendapat tugas berisi jumlah didahulukan minta menjelaskan berjalan sebelum ikut ditutup bisa dimatikan kebijakan lewat sisanya dibanjiri email ribuan menjadi sama menu tiga titik membuka halaman jalan melewati mengarsipkan langsung menghilangkan kegiatan persetujuan menunggu bawahannya naik dokumen keputusan anda diingatkan insights masuknya sehari walaupun menahan penyelesaian bukan penutupan boleh melepasnya menulis diketahui ditulis tersedia percakapan whatsapp termasuk sini diperiksa omnicrm aturannya disesuaikan tab terjadi penyebab dilakukan batal dijadwalkan batalkan dikembalikan statusnya juga selesai pengembaliannya salah otomatis buat diarsipkan dihentikan mendadak datanya susulan selesaikan langkah semua dilepas gaji pay run lihat help 02 pesangon penggantian haknya diajukan hitung hak 03"
   },
   {
    "id": "HRG-L3-05",
@@ -15204,7 +15222,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri serah terima pindah berhenti karyawan manajemen kontak masuk kerja crm laporan riwayat pj pengaturan clickerp pengguna payroll slip pay run hcm ownership sale approvals sdm terpadu penanggung jawab persetujuan tugasnya di alur ini staf menjalankan proses membayar terakhir penjualan menentukan penggantinya membagi bila lebih dari satu administrator memastikan perangkatnya kembali pengganti menghubungi diterimanya dipakai saat memberi tanggal hasil akhirnya setiap punya masih bekerja tagihan tak bertuan semuanya lewat halaman tombol data karyawannya rincian halamannya help hrg 04 pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang faktur hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah buka untuk server latihan klik lanjut baca pekerjaan ditemukan rencana belum dijadwalkan mengubah apa pun mengakhiri sama mematikan lakukan pada sedang lain 1 2 isi alasan penerima terisi atasannya ganti 3 ditinggalkan sampaikan jumlahnya ke estafet tentukan siapa menerima 4 minta menulis janji selesai terbukanya 5 sebutkan pelanggannya dibagi beberapa bagi sekarang cari centang barisnya sekaligus sisanya mengikuti kirim penerimanya tiap jenis 6 dialihkan baris berbeda alihkan hanya perlu berpindah 7 sampai langkah jadwalkan baru sendiri ia tugas berjudul 8 saya hubungi dulu disebut dahulukan sebut nomornya memperkenalkan 9 pastikan pergantiannya tercatat akal 10 nonaktif cabut akses luar aplikasi misalnya email ponsel kantor 11 bulan namanya ikut kerjanya benar lihat dashboard lama terbuka belakangan tepat ditutup ditandai dibiarkan disentuh mendapat bukan per dokumen balasan ternyata diganti bisa menjadi pergantian lengkap waktu alasannya dihitung menurut diarsipkan terjadi penyebab dilakukan terlanjur langsung susulan selesaikan 80 semua diklik ulangi atau biarkan keterangan menyebut membuka isinya perannya mencakup bagian menambah pekerjaannya sebagian boleh diterima ajukan percakapan whatsapp nya tertinggal datanya omnicrm sana lagi menemukan aktif lunas dicabut mengenal barunya"
+   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri serah terima pindah berhenti karyawan manajemen kontak masuk kerja crm laporan riwayat pj pengaturan clickerp pengguna payroll slip pay run hcm ownership sale approvals sdm terpadu penanggung jawab persetujuan tugasnya di alur ini staf menjalankan proses membayar terakhir penjualan menentukan penggantinya membagi bila lebih dari satu administrator memastikan perangkatnya kembali pengganti menghubungi diterimanya dipakai saat memberi tanggal hasil akhirnya setiap punya masih bekerja tagihan tak bertuan semuanya lewat halaman tombol data karyawannya rincian halamannya help hrg 04 pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang faktur hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah buka untuk server latihan klik lanjut baca pekerjaan ditemukan rencana belum dijadwalkan mengubah apa pun mengakhiri sama mematikan lakukan pada sedang lain 1 2 isi alasan penerima terisi atasannya ganti 3 ditinggalkan sampaikan jumlahnya ke estafet tentukan siapa menerima 4 minta menulis janji selesai terbukanya 5 sebutkan pelanggannya dibagi beberapa bagi sekarang cari centang barisnya sekaligus sisanya mengikuti kirim penerimanya tiap jenis 6 dialihkan baris berbeda alihkan hanya perlu berpindah 7 sampai langkah jadwalkan baru sendiri ia tugas berjudul 8 saya hubungi dulu disebut dahulukan sebut nomornya memperkenalkan 9 pastikan pergantiannya tercatat akal 10 nonaktif cabut akses luar aplikasi misalnya email ponsel kantor 11 bulan namanya ikut kerjanya benar lihat dashboard lama terbuka belakangan tepat ditutup ditandai dibiarkan disentuh mendapat bukan per dokumen balasan ternyata diganti bisa menjadi pergantian lengkap waktu alasannya dihitung menurut diarsipkan sisa cuti uang pisahnya keduanya hak akhir 03 terjadi penyebab dilakukan terlanjur langsung susulan selesaikan 80 semua diklik ulangi atau biarkan keterangan menyebut membuka isinya perannya mencakup bagian menambah pekerjaannya sebagian boleh diterima ajukan percakapan whatsapp nya tertinggal datanya omnicrm sana lagi menemukan aktif lunas dicabut mengenal barunya"
   },
   {
    "id": "E2E-L4-01",
@@ -15765,6 +15783,9 @@
   ],
   "/odoo/action-clickerp_hcm_recruit.action_scorecard": [
    "HRG-L2-13"
+  ],
+  "/odoo/action-clickerp_hcm_severance.action_severance": [
+   "HRG-L3-03"
   ],
   "/odoo/action-clickerp_hcm_time.action_correction": [
    "HRG-L1-05"
@@ -16555,6 +16576,7 @@
   "/odoo/action-clickerp_hcm_payroll.action_finding": "hcm.payroll.finding",
   "/odoo/action-clickerp_hcm_payroll.action_tariff": "hr.rule.parameter.value",
   "/odoo/action-clickerp_hcm_recruit.action_scorecard": "hcm.interview.scorecard",
+  "/odoo/action-clickerp_hcm_severance.action_severance": "hcm.severance",
   "/odoo/action-clickerp_hcm_time.action_correction": "hcm.attendance.correction",
   "/odoo/action-clickerp_hcm_time.action_holiday_load": "hcm.holiday.load",
   "/odoo/action-clickerp_hcm_time.action_import": "hcm.attendance.import",

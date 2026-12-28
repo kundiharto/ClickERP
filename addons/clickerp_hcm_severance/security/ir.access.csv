@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_severance_manager,Pengelola gaji menghitung hak akhir,hcm.severance,clickerp_payroll.group_payroll_manager,ru,
+access_severance_company,Hak akhir mengikuti perusahaan,hcm.severance,,crud,"[('company_id', 'in', company_ids)]"
+access_severance_rule_manager,Pengelola gaji mengatur aturan hak akhir,hcm.severance.rule,clickerp_payroll.group_payroll_manager,crud,
+access_severance_rule_company,Aturan hak akhir mengikuti perusahaan,hcm.severance.rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_severance_tier_manager,Tabel masa kerja hak akhir,hcm.severance.tier,clickerp_payroll.group_payroll_manager,crud,
+access_severance_reason_manager,Alasan berhenti,hcm.severance.reason,clickerp_payroll.group_payroll_manager,crud,
+access_severance_tax_manager,Lapisan pajak hak akhir,hcm.severance.tax,clickerp_payroll.group_payroll_manager,crud,
+access_severance_tier_company,Batas perusahaan tabel masa kerja hak akhir,hcm.severance.tier,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"
+access_severance_reason_company,Batas perusahaan alasan hak akhir,hcm.severance.reason,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"
+access_severance_tax_company,Batas perusahaan lapisan pajak hak akhir,hcm.severance.tax,,crud,"['|', ('rule_id.company_id', '=', False), ('rule_id.company_id', 'in', company_ids)]"

@@ -401,7 +401,30 @@ Centang **Disetahunkan** hanya untuk orang yang baru menjadi atau berhenti menja
 - **Verifikasi tarif dan hasil hitungan sebelum dipakai untuk penggajian sungguhan.**
 - Slip bulan terakhir karyawan yang masuk atau keluar di tengah tahun masih menyetahunkan penghasilannya. Rekap menampilkan selisihnya; mintakan pendapat konsultan pajak.
 - Rekap pajak bukan formulir resmi, dan belum bisa diimpor langsung ke Coretax.
-- Pesangon belum tersedia. Jumlah THR disiapkan di [Kebijakan Penggajian](#kebijakan-penggajian).
+- Pesangon tidak lewat slip gaji; hitungannya ada di [Hak Akhir](#hak-akhir). Jumlah THR disiapkan di [Kebijakan Penggajian](#kebijakan-penggajian).
+
+## Hak Akhir
+
+Pesangon, penghargaan masa kerja, penggantian sisa cuti, dan uang kompensasi kontrak dihitung dari Keluar Kerja, disetujui orang kedua, lalu menjadi tagihan.
+
+**Cara memakai**
+
+1. Buka proses keluarnya di **Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja**, lalu klik **Hitung Hak Akhir**.
+2. Periksa **Alasan Berhenti**. Mengundurkan diri, pensiun, dan meninggal sudah terpilih dari proses keluarnya. Masa kerja, upah, dan sisa cuti terisi sendiri, dan pasalnya tampil di samping jumlahnya.
+3. Klik **Ajukan**. Atasan Anda yang memutuskan. Bila tidak ada atasan, Anda memutuskan sendiri dan hal itu dicatat.
+4. Setelah disetujui, tagihannya masuk ke Keuangan. Klik **Cetak Rincian** untuk karyawannya.
+
+**Yang perlu diatur sekali**
+
+- **Kebijakan SDM**, bagian **Keluar Kerja**: akun beban, akun utang pajak, dan penerima tagihannya. Pilih juga jenis cuti tahunannya, supaya sisa cuti terbaca.
+- **Payroll ▸ Konfigurasi ▸ Aturan Hak Akhir**: tabel masa kerja, pengali tiap alasan, dan lapisan pajak. Bila aturannya berubah, duplikat lalu isi tanggal berlakunya. Hitungan lama tetap.
+
+**Batasan saat ini**
+
+- **Angka bawaannya belum diperiksa konsultan.** Pengali disalin dari teks PP 35/2021. Lapisan pajaknya berasal dari PP 68/2009 dan PMK 16/PMK.03/2010, dan baru dicocokkan lewat artikel pajak.
+- Pajak uang kompensasi kontrak tidak dihitung. Tanyakan perlakuannya ke konsultan pajak.
+- Besar uang pisah diisi sendiri, karena mengikuti perjanjian kerja atau peraturan perusahaan.
+- Cicilan yang lebih lama dari dua tahun kalender dan bukti potong Coretax belum tersedia.
 
 ## Penilaian kinerja
 

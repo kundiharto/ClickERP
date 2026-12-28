@@ -58,3 +58,4 @@ from . import test_linked_documents
 from . import test_sign_employee_document
 from . import test_auditor
 from . import test_cash_sources
+from . import test_severance

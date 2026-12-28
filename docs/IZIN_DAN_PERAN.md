@@ -126,7 +126,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Pemeriksa Rekening** dan **Pelaksana Bayar** (`clickerp_money_control`) ditunjuk per orang, bukan lewat paket peran. Yang pertama menerima bukti rekening tujuan di pengajuan pengembalian dana; yang kedua mentransfer dan mencatat buktinya. Orang yang mengajukan, membuatkan, atau memeriksa rekening sebuah pengajuan tidak bisa menyetujuinya, dan penyetujunya tidak bisa membayarnya, termasuk administrator. **Ringkasan** Uang Masuk & Pengembalian terbuka untuk Akuntan, Manajer Keuangan, dan Direktur atau Pemilik; bagian polanya hanya untuk dua yang terakhir.
 
-**SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
+**SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_severance`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 
 | Kemampuan | Bawaannya dipegang |
 |---|---|
@@ -137,6 +137,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 | Menyetujui perubahan rekening | Manajer SDM atau Manajer Keuangan, selama bukan pengajunya |
 | Menyiapkan gaji dan komisi | Staf SDM dan Manajer SDM |
 | Menyetujui gaji, kasbon, dan komisi | Manajer Keuangan atau Manajer SDM, selama bukan penyiapnya. Komisi juga tidak boleh disetujui penerimanya |
+| Menghitung pesangon dan hak akhir | Manajer SDM |
+| Menyetujui pesangon dan hak akhir | Atasan pengajunya, atau penyetuju di kategori **Hak Akhir Karyawan**. Yang tidak punya atasan memutuskan sendiri, dan itu dicatat |
 | Memeriksa tarif pajak dan BPJS | Manajer Keuangan atau Manajer SDM, selama bukan yang mengubahnya |
 | Memastikan dasar komisi yang masih perkiraan | Manajer Keuangan |
 | Mengubah Kebijakan SDM dan membaca Jejak Akses | Manajer SDM |

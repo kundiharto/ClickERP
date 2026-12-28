@@ -39,14 +39,15 @@ class CashSources(models.AbstractModel):
     def _collect(self, plan, today, end):
         """Semua butir sampai `end`. Dijalankan dengan hak sistem; pemanggilnya sudah memeriksa siapa yang boleh melihat."""
         items, advances = self._from_ledger(plan, today)
-        return [*items, *self._from_transit(plan, today), *self._from_purchases(plan, today, advances), *self._from_payroll(plan, today, end), *self._from_deposits(plan, today, end),
+        return [*items, *self._from_transit(plan, today), *self._from_purchases(plan, today, advances), *self._from_payroll(plan, today, end), *self._from_severance(plan, today), *self._from_deposits(plan, today, end),
                 *self._from_taxes(plan, today), *self._from_loans(plan, today, end), *self._from_routines(plan, today, end)]
 
     # ------------------------------------------------------------------ piutang dan utang
     @api.model
     def _slip_moves(self, company):
-        """Entri gaji. Utangnya dihitung dari slip, supaya tidak dua kali dan tidak menyebut orangnya."""
-        return self.env['hr.payslip'].search([('company_id', '=', company.id), ('move_id', '!=', False)]).move_id if 'hr.payslip' in self.env else self.env['account.move']
+        """Entri gaji dan tagihan hak akhir. Utangnya dihitung dari dokumennya, supaya tidak dua kali dan tidak menyebut orangnya."""
+        moves = self.env['hr.payslip'].search([('company_id', '=', company.id), ('move_id', '!=', False)]).move_id if 'hr.payslip' in self.env else self.env['account.move']
+        return moves | self.env['hcm.severance'].search([('company_id', '=', company.id), ('bill_id', '!=', False)]).bill_id if 'hcm.severance' in self.env else moves
 
     @api.model
     def _from_ledger(self, plan, today):
@@ -182,6 +183,21 @@ class CashSources(models.AbstractModel):
         return items
 
     @api.model
+    def _from_severance(self, plan, today):
+        """Hak akhir yang sudah disetujui, tanpa menyebut orangnya. Setelah tagihannya dibukukan, pajaknya terbaca dari akun utang pajaknya."""
+        if 'hcm.severance' not in self.env:
+            return []
+        items = []
+        for right in self.env['hcm.severance'].search([('company_id', '=', plan.company_id.id), ('state', '=', 'approved'), ('bill_id.state', 'in', ('draft', 'posted'))]):
+            bill = right.bill_id
+            left, due = bill.amount_residual if bill.state == 'posted' else bill.amount_total, bill.invoice_date_due or right.last_day
+            if left > 0:
+                items.append(self._item('payroll', f'hcm.severance,{right.id}', self.env._('Hak akhir karyawan'), -left, due, max(due, today)))
+            if bill.state == 'draft' and right.tax:
+                items.append(self._item('tax', f'hcm.severance,{right.id},tax', self.env._('Pajak hak akhir'), -right.tax, month_end(today) + timedelta(days=15)))
+        return items
+
+    @api.model
     def _from_deposits(self, plan, today, end):
         if 'hcm.deposit' not in self.env:
             return []
@@ -232,6 +248,8 @@ class CashSources(models.AbstractModel):
         withheld = conf.withholding_account_id | self.env['clickerp.tax.object'].with_company(company).with_context(active_test=False).search([]).payable_account_id
         if 'hcm.deposit' in self.env:
             withheld -= self.env['hcm.deposit'].search([('company_id', '=', company.id)]).account_ids
+        if 'hcm.severance' in self.env:
+            withheld |= self.env['hcm.policy']._for(company).severance_tax_account_id
         withheld = withheld.filtered(lambda a: a.account_type != 'liability_payable') - vat       # yang bertipe utang usaha sudah terbaca sebagai utang
         for code, name, accounts, due_of in (('vat', self.env._('PPN'), vat, lambda last: month_end(last + relativedelta(days=1))),
                                              ('withheld', self.env._('PPh yang dipotong'), withheld, lambda last: last + timedelta(days=15))):

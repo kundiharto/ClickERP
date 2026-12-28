@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_severance" model="ir.actions.report">
+        <field name="name">Rincian Hak Akhir</field>
+        <field name="model">hcm.severance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_hcm_severance.report_severance</field>
+        <field name="print_report_name">'Rincian Hak Akhir - %s' % (object.employee_id.name)</field>
+        <field name="group_ids" eval="[(4, ref('clickerp_payroll.group_payroll_manager'))]"/>
+    </record>
+    <template id="report_severance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Rincian Hak Akhir</h3>
+                        <p t-if="o.state != 'approved'" class="fw-bold">Belum disetujui, jadi jumlahnya masih bisa berubah.</p>
+                        <table class="table table-sm">
+                            <tr><td><b>Karyawan</b></td><td t-out="o.sudo().employee_id.name"/><td><b>Hari terakhir</b></td><td><span t-field="o.last_day"/></td></tr>
+                            <tr><td><b>Masa kerja</b></td><td t-out="o.service_label"/><td><b>Upah sebulan</b></td><td><span t-field="o.wage"/></td></tr>
+                            <tr><td><b>Alasan</b></td><td colspan="3"><t t-out="o.reason_id.name or 'Kontrak berakhir'"/><t t-if="o.rule_id">, menurut <t t-out="o.rule_id.name"/></t></td></tr>
+                        </table>
+                        <table class="table table-sm">
+                            <thead><tr><th>Hak</th><th>Dasar</th><th class="text-end">Jumlah</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o._lines()" t-as="row"><td t-out="row[0]"/><td t-out="row[1]"/><td class="text-end" t-out="o._money(row[2])"/></tr>
+                                <tr class="fw-bold"><td colspan="2">Jumlah hak</td><td class="text-end"><span t-field="o.gross"/></td></tr>
+                                <tr><td colspan="2">Pajak final</td><td class="text-end">−<span t-field="o.tax"/></td></tr>
+                                <tr class="fw-bold"><td colspan="2">Dibayarkan</td><td class="text-end"><span t-field="o.net"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">Perusahaan<br/><br/><br/><br/>(……………………………)</div>
+                            <div class="col-6 text-center">Karyawan<br/><br/><br/><br/>(<t t-out="o.sudo().employee_id.name"/>)</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

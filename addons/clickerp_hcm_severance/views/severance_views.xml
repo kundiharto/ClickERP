@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_severance_form" model="ir.ui.view">
+        <field name="name">hcm.severance.form</field>
+        <field name="model">hcm.severance</field>
+        <field name="arch" type="xml">
+            <form string="Hak Akhir" create="0" delete="0">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="%(action_report_severance)d" type="action" string="Cetak Rincian" invisible="state == 'cancelled'"/>
+                    <button name="action_recompute" type="object" string="Hitung Ulang" invisible="state != 'draft'" confirm="Upah, masa kerja, dan sisa cuti dibaca ulang dari data karyawan. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,waiting,approved"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_offboarding" type="object" class="oe_stat_button" icon="logout"><span>Keluar Kerja</span></button>
+                        <button name="action_open_bill" type="object" class="oe_stat_button" icon="receipt_long" invisible="not bill_id" groups="account.group_account_invoice,account.group_account_readonly"><span>Tagihan</span></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="employee_id" options="{'no_open': True}"/></h1></div>
+                    <div class="alert alert-warning" role="alert" invisible="not warning or state not in ('draft', 'waiting')"><field name="warning"/></div>
+                    <field name="currency_id" invisible="1"/><field name="rule_id" invisible="1"/><field name="kind" invisible="1"/><field name="parting" invisible="1"/><field name="bill_id" invisible="1"/>
+                    <field name="years" invisible="1"/><field name="months" invisible="1"/><field name="day_divisor" invisible="1"/><field name="wage_found" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="reason_id" widget="selection" invisible="kind != 'permanent'" required="kind == 'permanent'" readonly="state != 'draft'"/>
+                            <field name="wage" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="start_date" readonly="state != 'draft'"/><field name="last_day"/><field name="service_label"/>
+                        </group>
+                    </group>
+                    <group string="Yang diterima" name="rights">
+                        <label for="severance_amount" invisible="kind != 'permanent'"/>
+                        <div class="d-flex gap-3" invisible="kind != 'permanent'"><field name="severance_amount" class="oe_inline"/><field name="severance_basis" class="text-muted"/></div>
+                        <label for="service_amount" invisible="kind != 'permanent'"/>
+                        <div class="d-flex gap-3" invisible="kind != 'permanent'"><field name="service_amount" class="oe_inline"/><field name="service_basis" class="text-muted"/></div>
+                        <label for="compensation_amount" invisible="kind != 'contract'"/>
+                        <div class="d-flex gap-3" invisible="kind != 'contract'"><field name="compensation_amount" class="oe_inline"/><field name="compensation_basis" class="text-muted"/></div>
+                        <field name="leave_days" readonly="state != 'draft'"/>
+                        <label for="leave_amount" invisible="not leave_days"/>
+                        <div class="d-flex gap-3" invisible="not leave_days"><field name="leave_amount" class="oe_inline"/><field name="leave_basis" class="text-muted"/></div>
+                        <field name="parting_amount" invisible="not parting" readonly="state != 'draft'"/>
+                        <field name="travel_amount" readonly="state != 'draft'"/>
+                        <field name="other_amount" readonly="state != 'draft'"/>
+                        <field name="other_note" invisible="not other_amount" required="other_amount" readonly="state != 'draft'"/>
+                    </group>
+                    <group class="oe_subtotal_footer"><field name="gross"/><field name="tax"/><field name="net" class="oe_subtotal_footer_separator"/></group>
+                    <field name="note" placeholder="Catatan untuk penyetuju, misalnya alasan upahnya diubah" readonly="state != 'draft'"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_severance_list" model="ir.ui.view">
+        <field name="name">hcm.severance.list</field>
+        <field name="model">hcm.severance</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="state == 'cancelled'"><field name="employee_id" widget="many2one_avatar_employee"/><field name="last_day"/><field name="reason_id"/><field name="service_label"/>
+                <field name="gross" sum="Total"/><field name="tax" sum="Total"/><field name="net" sum="Total"/><field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-warning="state == 'waiting'" decoration-success="state == 'approved'"/></list>
+        </field>
+    </record>
+    <record id="view_severance_search" model="ir.ui.view">
+        <field name="name">hcm.severance.search</field>
+        <field name="model">hcm.severance</field>
+        <field name="arch" type="xml">
+            <search><field name="employee_id"/><filter name="open" string="Belum Selesai" domain="[('state', 'in', ('draft', 'waiting'))]"/><filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/></search>
+        </field>
+    </record>
+    <record id="action_severance" model="ir.actions.act_window">
+        <field name="name">Hak Akhir</field>
+        <field name="res_model">hcm.severance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada hak akhir yang dihitung</p><p>Hitungannya dibuat dari Keluar Kerja. Buka proses keluarnya, lalu klik “Hitung Hak Akhir”.</p></field>
+    </record>
+
+    <record id="view_severance_rule_form" model="ir.ui.view">
+        <field name="name">hcm.severance.rule.form</field>
+        <field name="model">hcm.severance.rule</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Hak Akhir">
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="date_from"/><field name="company_id" groups="base.group_multi_company" placeholder="Semua perusahaan"/></group>
+                        <group><field name="checked_note" placeholder="Misalnya konsultan ketenagakerjaan, 5 Januari 2027"/><field name="active" widget="boolean_toggle"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Alasan Berhenti" name="reasons">
+                            <field name="reason_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="article"/><field name="severance_factor"/><field name="service_factor"/><field name="parting"/><field name="departure_reason_id" optional="show"/></list></field>
+                        </page>
+                        <page string="Masa Kerja" name="tiers">
+                            <field name="tier_ids"><list editable="bottom"><field name="kind"/><field name="years_from"/><field name="months"/></list></field>
+                        </page>
+                        <page string="Pajak dan Lainnya" name="tax">
+                            <field name="tax_ids"><list editable="bottom"><field name="above"/><field name="rate"/></list></field>
+                            <group>
+                                <group string="Penggantian sisa cuti"><field name="divisor_five"/><field name="divisor_six"/></group>
+                                <group string="Karyawan kontrak"><field name="contract_min_months"/><field name="contract_taxed"/></group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_severance_rule_list" model="ir.ui.view">
+        <field name="name">hcm.severance.rule.list</field>
+        <field name="model">hcm.severance.rule</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="date_from"/><field name="company_id" groups="base.group_multi_company"/><field name="checked_note"/></list>
+        </field>
+    </record>
+    <record id="action_severance_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Hak Akhir</field>
+        <field name="res_model">hcm.severance.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_offboarding_form_severance" model="ir.ui.view">
+        <field name="name">hcm.offboarding.form.severance</field>
+        <field name="model">hcm.offboarding</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_offboarding_form"/>
+        <field name="arch" type="xml">
+            <button name="action_scan" position="before">
+                <button name="action_severance" type="object" string="Hitung Hak Akhir" invisible="not id or not can_see_severance or severance_label or state == 'cancelled'"/>
+                <button name="action_severance" type="object" string="Hak Akhir" invisible="not can_see_severance or not severance_label"/>
+            </button>
+            <field name="blocker" position="after"><field name="can_see_severance" invisible="1"/><field name="severance_label" invisible="not severance_label"/></field>
+        </field>
+    </record>
+    <record id="view_policy_form_severance" model="ir.ui.view">
+        <field name="name">hcm.policy.form.severance</field>
+        <field name="model">hcm.policy</field>
+        <field name="inherit_id" ref="clickerp_hcm.view_policy_form"/>
+        <field name="arch" type="xml">
+            <page name="offboarding" position="inside">
+                <group string="Pesangon dan hak akhir" name="severance">
+                    <field name="severance_account_id" options="{'no_create': True}"/><field name="severance_tax_account_id" options="{'no_create': True}"/><field name="severance_user_id" options="{'no_create': True}"/>
+                </group>
+            </page>
+        </field>
+    </record>
+
+    <menuitem id="menu_severance" name="Hak Akhir" parent="clickerp_hcm.menu_lifecycle" action="action_severance" sequence="30" groups="clickerp_payroll.group_payroll_manager"/>
+    <menuitem id="menu_severance_rule" name="Aturan Hak Akhir" parent="clickerp_payroll.menu_payroll_config" action="action_severance_rule" sequence="60" groups="clickerp_payroll.group_payroll_manager"/>
+</odoo>

@@ -77,6 +77,7 @@ export const CLICKERP = {
   clickerp_hcm: ['SDM Terpadu', 'aplikasi/karyawan'],
   clickerp_hcm_time: ['Waktu Kerja', 'aplikasi/absensi-dan-cuti'],
   clickerp_hcm_payroll: ['Kendali Penggajian', 'aplikasi/payroll'],
+  clickerp_hcm_severance: ['Hak Akhir', 'aplikasi/payroll'],
   clickerp_hcm_commission: ['Komisi Penjualan', 'aplikasi/payroll'],
   clickerp_hcm_growth: ['Pengembangan Karyawan', 'aplikasi/karyawan'],
   clickerp_hcm_recruit: ['Perekrutan Terarah', 'aplikasi/karyawan'],

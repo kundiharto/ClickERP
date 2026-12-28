@@ -4,6 +4,12 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 29 Desember 2026
+
+**Baru**
+
+- `00.12 WIB` · **Pesangon dan hak akhir dihitung dari Keluar Kerja.** Pilih alasan berhentinya, dan pasal beserta pajaknya tampil di tiap baris. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. Mintalah konsultan memeriksa pengali dan tarifnya sebelum dibayarkan. [Panduan](docs/modul/sdm.md#hak-akhir)
+
 ## 28 Desember 2026
 
 **Baru**

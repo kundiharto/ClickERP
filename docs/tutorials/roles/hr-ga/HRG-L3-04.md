@@ -23,7 +23,7 @@ required_permissions: [hr.group_hr_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Rencana di Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none
@@ -95,3 +95,4 @@ Rencana yang masih **Disiapkan** belum mengubah apa pun pada karyawannya. Jangan
 - [ ] Tidak ada baris pekerjaan yang masih **Belum**.
 - [ ] Semua asetnya **Kembali**, atau dilepas dengan alasan.
 - [ ] Gaji terakhirnya masuk pay run. Lihat [gaji terakhir karyawan yang keluar](/help/HRG-L3-02).
+- [ ] Pesangon atau penggantian haknya sudah diajukan lewat **Hitung Hak Akhir**. Lihat [pesangon karyawan yang berhenti](/help/HRG-L3-03).

@@ -916,7 +916,7 @@
    "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "6fe7d56d64504262",
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "E2E-L3-01": {
@@ -2122,6 +2122,8 @@
      "Jadwalkan Keluar",
      "Alihkan dan Selesaikan",
      "Kembali",
+     "Hitung Hak Akhir",
+     "Hak Akhir",
      "Pindai Ulang",
      "Batalkan"
     ]
@@ -2249,7 +2251,7 @@
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "E2E-L4-01": {
@@ -3115,7 +3117,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "817a895157a74e30"
+   "docs/modul/keuangan.md": "b27e879894d8a041"
   }
  },
  "FIN-L2-01": {
@@ -4794,7 +4796,7 @@
   },
   "files": {
    "addons/clickerp_cash_forecast/models/plan.py": "56d390b74d76fda8",
-   "addons/clickerp_cash_forecast/models/sources.py": "578a7e0e67fd56e3",
+   "addons/clickerp_cash_forecast/models/sources.py": "f217b11a66ffa305",
    "addons/clickerp_cash_forecast/static/src/cash_forecast.xml": "e3ccdf31211c5fba"
   }
  },
@@ -6863,7 +6865,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "HRG-L2-16": {
@@ -6957,7 +6959,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "HRG-L2-18": {
@@ -7012,7 +7014,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "HRG-L3-01": {
@@ -7076,7 +7078,7 @@
   }
  },
  "HRG-L3-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_payroll.menu_payroll_run_new": {
     "menu_path": "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
@@ -7162,6 +7164,25 @@
      "Muat Ulang Data"
     ]
    },
+   "clickerp_hcm_severance.menu_severance": {
+    "menu_path": "Karyawan ▸ Masuk dan Keluar ▸ Hak Akhir",
+    "route_url": "/odoo/action-clickerp_hcm_severance.action_severance",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Minta Persetujuan",
+     "Ajukan",
+     "Cetak Rincian",
+     "Hitung Ulang"
+    ]
+   },
    "clickerp_payroll_id.menu_tax_recap": {
     "menu_path": "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
     "route_url": "/odoo/action-clickerp_payroll_id.action_tax_recap",
@@ -7181,12 +7202,14 @@
    }
   },
   "files": {
+   "addons/clickerp_hcm_severance/data/rule_pp35.xml": "fdf8b798a5a9c425",
+   "addons/clickerp_hcm_severance/models/severance.py": "a91736d6fd348dcd",
    "addons/clickerp_payroll_id/models/tax_recap.py": "715cb45c74d0abdf",
    "addons/clickerp_payroll_id/views/tax_recap_views.xml": "70bf83d97402bd3f"
   }
  },
  "HRG-L3-04": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_hcm.menu_handover": {
     "menu_path": "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset",
@@ -7224,6 +7247,8 @@
      "Jadwalkan Keluar",
      "Alihkan dan Selesaikan",
      "Kembali",
+     "Hitung Hak Akhir",
+     "Hak Akhir",
      "Pindai Ulang",
      "Batalkan"
     ]
@@ -7741,7 +7766,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "c530b6f1f46ff4dc",
-   "docs/IZIN_DAN_PERAN.md": "28e413d34581fe81"
+   "docs/IZIN_DAN_PERAN.md": "02cbbea3baa4c388"
   }
  },
  "ITM-L1-03": {
@@ -8361,7 +8386,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "28e413d34581fe81"
+   "docs/IZIN_DAN_PERAN.md": "02cbbea3baa4c388"
   }
  },
  "ITM-L2-04": {
@@ -9350,7 +9375,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "7966710fbf9dad9e"
+   "addons/clickerp_roles/__manifest__.py": "530e925ad17cf2fb"
   }
  },
  "ITM-L3-06": {
@@ -10431,7 +10456,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "bd0e347aa727aae4"
+   "docs/modul/sdm.md": "2ca3411aac415402"
   }
  },
  "MGT-L4-01": {
@@ -14690,7 +14715,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "6904c5e60b22d76b"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "776ddd7b5daa394c"
   }
  }
 }

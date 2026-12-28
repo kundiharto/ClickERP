@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tanpa penyetuju: diputuskan atasan pengajunya. Bisa diubah di kategorinya. -->
+    <record id="approval_category_severance" model="clickerp.approval.category">
+        <field name="name">Hak Akhir Karyawan</field>
+        <field name="description">Dari tombol “Ajukan” di Hak Akhir. Penyetuju kosong = diputuskan atasan pengajunya.</field>
+        <field name="sequence">245</field>
+        <field name="company_id" eval="False"/>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="has_partner">optional</field>
+        <field name="has_document">optional</field>
+        <field name="approval_minimum">1</field>
+        <field name="allow_delegation" eval="True"/>
+    </record>
+</odoo>

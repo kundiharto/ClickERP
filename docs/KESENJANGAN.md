@@ -189,7 +189,7 @@ Belum dibangun / batasan v1:
   yang bisa diatur, kirim slip gaji otomatis ke email, anonimkan jurnal per pay run, kolom Year-to-Date di slip.
 - Laporan jumlah karyawan (headcount), integrasi absensi/kehadiran, komisi dari modul Penjualan.
 - Indonesia: THR dihitung manual lewat input; tidak ada pelaporan SPT/e-Bupot, PPh 21 pegawai tidak tetap harian
-  (Lampiran D), bukti potong 1721-A1, pesangon, lembur otomatis, pajak bonus/THR di luar TER, JKP.
+  (Lampiran D), bukti potong 1721-A1, lembur otomatis, pajak bonus/THR di luar TER, JKP.
 - Tampilan dicek di browser untuk dashboard, pay run, daftar/form slip gaji, dan tab karyawan; layar konfigurasi
   (aturan, parameter, struktur) belum dicek visual.
 - Label dan menu mengikuti dokumentasi sebaik mungkin, belum dibandingkan satu per satu.

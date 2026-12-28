@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 103" src="https://img.shields.io/badge/Modul-103-6552c8?style=flat-square">
+<img alt="Modul: 104" src="https://img.shields.io/badge/Modul-104-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 00.12 WIB | **Pesangon dihitung dari Keluar Kerja.** Pilih alasan berhentinya; masa kerja, upah, dan sisa cuti sudah terisi. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. [Panduan](docs/modul/sdm.md#hak-akhir) |
 | 28 Desember 2026, 23.38 WIB | **Uang keluar, jurnal manual, dan batas kredit terkendali.** Yang mencapai batas menunggu persetujuan orang lain, dan riwayat jurnalnya bisa dikunci. Bawaannya mati dan diatur di satu halaman. [Panduan](docs/modul/keuangan.md#kendali-keuangan) |
 | 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | 28 Desember 2026, 20.58 WIB | **Packing list untuk beberapa PO.** Isi kiriman, resi, dan perkiraan tibanya dicatat sekali, terbaca di pesanan pelanggan, lalu diterima Gudang sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 16.49 WIB | **Dua puluh satu pekerjaan kecil yang kini lebih singkat.** Angka PO tidak diketik ulang, barang yang datang berlebih ditanyakan dulu, kontrak yang hampir berakhir diingatkan, dan surat dokter boleh menyusul. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
 | 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
-| 28 Desember 2026, 13.36 WIB | **Kas kecil punya layarnya sendiri.** Pengeluaran dicatat beserta bonnya, laci dihitung, dan selisihnya diputuskan orang lain. Faktur yang Faktur Pajaknya sudah terbit juga tidak bisa ditarik diam-diam. [Panduan](docs/modul/keuangan.md#kas-kecil) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-103 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+104 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 20 modul</summary>
@@ -188,7 +188,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>👥&nbsp; Sumber daya manusia</b> · 11 modul</summary>
+<summary><b>👥&nbsp; Sumber daya manusia</b> · 12 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -198,6 +198,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Payroll**<br><sub><code>clickerp_payroll</code></sub> | Struktur gaji, slip gaji, pay run, dan jurnal | [Baca](docs/modul/sdm.md#payroll) |
 | **Kebijakan Penggajian**<br><sub><code>clickerp_payroll_policy</code></sub> | Lembur, terlambat, tidak hadir, uang harian, THR, dan slip lewat email menurut aturan Anda | [Baca](docs/modul/sdm.md#kebijakan-penggajian) |
 | **Kendali Penggajian**<br><sub><code>clickerp_hcm_payroll</code></sub> | Pemeriksaan dua orang, kejanggalan, penjelasan angka slip, kasbon, dan batas pengeluaran | [Baca](docs/modul/sdm.md#kendali-penggajian) |
+| **Hak Akhir**<br><sub><code>clickerp_hcm_severance</code></sub> | Pesangon, penghargaan masa kerja, dan kompensasi kontrak dari Keluar Kerja, disetujui lalu menjadi tagihan | [Baca](docs/modul/sdm.md#hak-akhir) |
 | **Komisi Penjualan**<br><sub><code>clickerp_hcm_commission</code></sub> | Komisi dari faktur yang sudah lunas, bertingkat, bisa dibagi, dan ditarik kembali saat retur | [Baca](docs/modul/sdm.md#komisi-penjualan) |
 | **Penilaian Kinerja**<br><sub><code>clickerp_appraisals</code></sub> | Siklus penilaian, sasaran, umpan balik 360° | [Baca](docs/modul/sdm.md#penilaian-kinerja) |
 | **Kinerja Kerja**<br><sub><code>clickerp_performance</code></sub> | SLA, nilai kinerja, beban kerja, dan peta hambatan dari dokumen yang sudah ada | [Baca](docs/modul/sdm.md#kinerja-kerja) |

@@ -73,7 +73,7 @@ Uangnya ada, tetapi masih berupa piutang. Dua tagihan pemasok baru saja dibayar 
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Yang dihitung hanya yang sudah menjadi janji:** piutang, utang, order pembelian yang belum ditagih, gaji, BPJS, pajak, angsuran, dan pengeluaran rutin. Penjualan yang belum terjadi tidak ditebak, jadi minggu-minggu terakhir selalu tampak lebih rendah.
+- **Yang dihitung hanya yang sudah menjadi janji:** piutang, utang, order pembelian yang belum ditagih, gaji, pesangon yang sudah disetujui, BPJS, pajak, angsuran, dan pengeluaran rutin. Penjualan yang belum terjadi tidak ditebak, jadi minggu-minggu terakhir selalu tampak lebih rendah.
 - **Piutang mengikuti kebiasaan bayar pelanggannya,** bukan jatuh temponya. Kolom **Hati-hati** memakai kebiasaan yang lebih lambat.
 - **Yang terlambat lebih dari 90 hari tidak dihitung.** Daftarnya ada di bagian **Yang tidak dihitung**.
 - **Gaji tampil sebagai satu jumlah.** Nama dan gaji per orang tidak ditampilkan.

@@ -1,17 +1,21 @@
 ---
 id: HRG-L3-03
 title: "Pesangon dan bukti potong pajak karyawan yang berhenti"
-summary: "Selesaikan slip terakhir, siapkan rekap pajaknya untuk bukti potong, lalu catat pesangonnya terpisah."
+summary: "Hitung pesangon dari Keluar Kerja, minta persetujuan, bayar lewat tagihannya, lalu siapkan bukti potong pajaknya."
 primary_role: hr-ga
 related_roles: [finance]
 department: "SDM"
 level: L3
 category: edge_case
-modules: [clickerp_payroll_id, account]
+modules: [clickerp_hcm_severance, clickerp_payroll_id, account]
 menu_paths:
+  - "Karyawan ▸ Masuk dan Keluar ▸ Hak Akhir"
   - "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan"
   - "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
 deep_links:
+  - label: "Buka Hak Akhir"
+    url: "/odoo/action-clickerp_hcm_severance.action_severance"
+    required_permissions: [clickerp_payroll.group_payroll_manager]
   - label: "Buka Rekap Pajak Tahunan"
     url: "/odoo/action-clickerp_payroll_id.action_tax_recap"
     required_permissions: [clickerp_payroll.group_payroll_manager]
@@ -22,14 +26,16 @@ tags: [pesangon, bukti potong, pajak, karyawan keluar]
 required_permissions: [clickerp_payroll.group_payroll_manager]
 visibility: role_restricted
 status: verified
-sandbox_anchor: "Rekap 2026 memuat karyawan yang berhenti di tengah tahun."
+sandbox_anchor: "Karyawan contoh dengan proses keluar yang sudah dijadwalkan."
 last_verified_at: "2026-12-28"
-friction_level: high_friction
-current_step_count: 8
-automation_potential: partial
+friction_level: smooth
+current_step_count: 4
+automation_potential: none
 friction_refs: [FRIC-SEV-01]
 key_buttons: []
 evidence_files:
+  - addons/clickerp_hcm_severance/models/severance.py
+  - addons/clickerp_hcm_severance/data/rule_pp35.xml
   - addons/clickerp_payroll_id/models/tax_recap.py
   - addons/clickerp_payroll_id/views/tax_recap_views.xml
 ---
@@ -38,59 +44,64 @@ evidence_files:
 
 | Peran | Tugasnya di alur ini |
 |---|---|
-| Manajer SDM | Menyelesaikan slip terakhir, membuat rekap pajak, dan menghitung pesangon |
-| Finance | Memeriksa pajaknya, membuat bukti potong, dan membayar |
+| Manajer SDM | Menghitung hak akhirnya, mengajukan, dan membuat rekap pajak |
+| Atasannya | Menyetujui atau menolak |
+| Finance | Membayar tagihannya, lalu membuat bukti potong |
 
-**Dipakai saat** karyawan sudah berhenti dan menagih haknya. **Hasil akhirnya** slip terakhir dibayar, bukti potong diserahkan, dan pesangon tercatat.
+**Dipakai saat** karyawan berhenti dan menerima haknya. **Hasil akhirnya** pesangon dibayar sesuai alasan berhentinya, dan bukti potong diserahkan.
 
-> Rekap pajaknya tersedia di ClickERP. Pesangon dan formulir bukti potong belum. Pesangon dihitung di luar sistem, dan bukti potong dibuat di Coretax.
+> Formulir bukti potong dibuat di Coretax. ClickERP menyiapkan angkanya. Pengali pesangon dan tarif pajaknya wajib diperiksa konsultan sebelum pembayaran pertama.
 
 ## 2. Skenario Lapangan
 
-Seorang teknisi berhenti pada bulan Mei. Bulan Maret tahun berikutnya ia meminta bukti potong untuk laporan pajaknya. Slipnya tersebar di lima berkas, dan uang pisahnya dulu ditransfer tanpa catatan pajak.
+Seorang teknisi yang sudah bekerja tujuh tahun diberhentikan karena efisiensi. Dulu HR mencari pasalnya, menghitung di lembar kerja, dan mengirim totalnya lewat chat. Setahun kemudian tidak ada yang bisa menjelaskan dari mana angkanya.
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Payroll ▸ Laporan ▸ Rekap Pajak Tahunan** dan buat rekap tahun 2026.
-2. Cari karyawan yang **Sampai Bulan**-nya bukan bulan terakhir. Itu karyawan yang berhenti di tengah tahun.
-3. Baca kolom **Perlu Diperiksa** pada barisnya, lalu klik **Unduh Excel**.
+1. Buka satu proses di **Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja**, lalu klik **Hitung Hak Akhir**.
+2. Ganti **Alasan Berhenti** beberapa kali. Perhatikan pesangon, pasal, dan pajaknya berubah.
+3. Klik **Cetak Rincian**. Tulisannya menyebut hitungan itu belum disetujui.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. **Manajer SDM:** selesaikan dulu alur keluarnya di [panduan karyawan berhenti](/help/HRG-L3-02), termasuk tanggal keluar, aset, kasbon, dan slip terakhir.
-2. **Manajer SDM:** pastikan semua slipnya sudah divalidasi atau dibayar. Slip draf tidak ikut dihitung.
-3. **Manajer SDM:** buka **Payroll ▸ Laporan ▸ Rekap Pajak Tahunan**, klik **Baru**, pilih tahunnya, lalu simpan. Bila rekapnya sudah ada, klik **Hitung Ulang**.
-4. **Manajer SDM:** baca baris karyawan itu. Selesaikan catatan di **Perlu Diperiksa** sebelum melanjutkan, terutama selisih potongan.
-5. **Manajer SDM:** hitung pesangon atau uang pisah menurut perjanjian kerja, peraturan perusahaan, dan alasan berhentinya. Simpan perhitungannya di data karyawan.
+1. **Manajer SDM:** buka proses keluarnya, klik **Hitung Hak Akhir**, lalu periksa **Alasan Berhenti**. Mengundurkan diri, pensiun, dan meninggal sudah terpilih dari proses keluarnya; selain itu, pilih sendiri. Masa kerja dan upahnya sudah terisi.
+2. **Manajer SDM:** baca pita kuningnya, betulkan bila perlu, lalu klik **Ajukan**.
 
-> **Estafet ke Finance:** kirim hasil **Unduh Excel**, perhitungan pesangon, dan tanggal keluarnya. Finance tidak bisa membuka rekapnya sendiri.
+> **Estafet ke atasan:** permintaannya memuat semua angka beserta dasarnya.
 
-6. **Finance:** buat bukti potong gajinya di Coretax dengan menyalin angka dari rekap. Pesangon punya aturan pajak sendiri dan bukti potong tersendiri.
-7. **Finance:** catat pesangon sebagai tagihan di **Penagihan ▸ Vendor ▸ Tagihan** atas nama karyawan itu. Isi satu baris beban pesangon dan satu baris minus untuk pajak yang dipotong ke akun utang pajak. Lalu bayar sisanya.
-8. **Manajer SDM:** serahkan bukti potong dan rincian pesangonnya. Simpan salinannya di data karyawan.
+3. **Atasannya:** periksa alasan dan jumlahnya, lalu klik **Setujui**.
+
+> **Estafet ke Finance:** tagihannya sudah dibuat, dan kegiatannya masuk ke Finance.
+
+4. **Finance:** buka tagihannya, klik **Konfirmasi**, lalu bayar.
+
+**Bukti potong**, setelah slip terakhirnya dibayar: Manajer SDM membuka **Payroll ▸ Laporan ▸ Rekap Pajak Tahunan** dan mengirim hasil **Unduh Excel** ke Finance. Finance membuat bukti potong gajinya di Coretax. Pesangon memakai bukti potong tersendiri, dengan pajak yang tercantum di **Cetak Rincian**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Rekap mengambil angka dari slip yang sudah divalidasi atau dibayar.** Angkanya tidak bisa diketik.
-- **Rekap bukan formulir resmi** dan tidak bisa diimpor ke Coretax.
-- **Pesangon jangan dimasukkan sebagai bonus di slip gaji.** Pajaknya akan dihitung seperti gaji biasa dan hasilnya salah.
-- **Potongan pajak di slip bulan terakhir masih dihitung seolah karyawan bekerja sampai akhir tahun.** Karena itu selisihnya wajib diperiksa di rekap.
-- **Karyawan yang masuk di tengah tahun** mungkin punya penghasilan dari tempat kerja sebelumnya. Kolom **Perlu Diperiksa** mengingatkan hal ini.
-- **Tarif dan aturan pesangon bisa berubah.** Minta konsultan pajak atau ketenagakerjaan memeriksa kasus pertama.
+- **Hitungannya mengikuti aturan pada hari terakhir bekerja.** Setelah diajukan, perubahan gaji atau aturan tidak mengubahnya.
+- **Tabel, pengali, dan tarif pajaknya bisa diubah** di **Payroll ▸ Konfigurasi ▸ Aturan Hak Akhir**. Bawaannya mengikuti PP 35/2021.
+- **Karyawan kontrak menerima uang kompensasi**, sebanding dengan lama kontrak yang dijalani. Pajaknya tidak dihitung; tanyakan ke konsultan pajak.
+- **Uang pisah, ongkos pulang, dan hak lain diisi sendiri**, karena besarnya mengikuti perjanjian kerja atau peraturan perusahaan.
+- **Pesangon jangan dimasukkan ke slip gaji.** Pajaknya akan dihitung seperti gaji biasa.
+- **Sisa cuti dibayar sekali saja.** Bila sudah dihitung di sini, jangan ditambahkan lagi di **Penyesuaian Slip Gaji**.
+- **Tarif pajaknya berlaku untuk pembayaran dalam dua tahun kalender.** Cicilan yang lebih lama dihitung berbeda.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Karyawan tidak ada di rekap | Tidak ada slip yang divalidasi di tahun itu | Validasi slipnya, lalu klik **Hitung Ulang** |
-| "Slip memotong terlalu banyak" | Potongan bulanan lebih besar daripada pajak setahun | Finance menentukan pengembaliannya kepada karyawan sebelum bukti potong dibuat |
-| Angka berubah setelah bukti potong dibuat | Ada slip yang dikoreksi | Klik **Hitung Ulang**, bandingkan, lalu betulkan bukti potongnya |
-| Finance tidak melihat menunya | Rekap hanya untuk Manajer SDM | Kirim berkas Excel-nya lewat jalur yang aman, karena isinya data pribadi |
-| Karyawan mempertanyakan jumlah pesangon | Dasar perhitungannya tidak dijelaskan | Tunjukkan masa kerja, alasan berhenti, dan pasal peraturan yang dipakai |
+| Tombol **Hitung Hak Akhir** tidak ada | Hanya untuk Manajer SDM dan pengelola gaji | Minta mereka yang menghitungnya |
+| "Akun beban dan utang pajak hak akhir belum dipilih" | Belum diatur | Isi sekali di **Kebijakan SDM**, bagian **Keluar Kerja** |
+| Sisa cutinya nol, padahal masih ada | Jenis cuti tahunannya belum dipilih | Pilih di **Kebijakan SDM**, lalu klik **Hitung Ulang** |
+| Masa kerjanya keliru | Tanggal mulai bekerjanya salah | Betulkan **Mulai Bekerja** selama masih draf |
+| Permintaannya ditolak | Alasan atau angkanya tidak disetujui | Baca alasannya, betulkan, lalu klik **Ajukan** lagi |
+| Karyawannya batal keluar | Proses keluarnya dibatalkan | Hak akhir dan tagihannya ikut batal. Bila sudah dibukukan, Finance membatalkan tagihannya dulu |
+| "Slip memotong terlalu banyak" di rekap | Potongan bulanan lebih besar daripada pajak setahun | Finance menentukan pengembaliannya sebelum bukti potong dibuat |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Semua slip karyawan itu sudah divalidasi atau dibayar.
-- [ ] Kolom **Perlu Diperiksa** sudah dibereskan atau dijelaskan.
-- [ ] Pajak gaji dan pajak pesangon dibuat terpisah.
-- [ ] Bukti potong sudah diterima karyawannya.
+- [ ] Alasan berhentinya sama dengan surat keputusannya.
+- [ ] Konsultan sudah memeriksa aturan yang dipakai.
+- [ ] Tagihannya lunas dan pajaknya disetor.
+- [ ] Karyawan menerima rincian hak akhir dan bukti potongnya.
