@@ -1119,7 +1119,12 @@
     "Insights ▸ Rekomendasi",
     "Pekerjaan Saya"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/rekomendasi-penjualan.webp",
+     "alt": "Daftar Rekomendasi milik sales: dua penawaran yang belum dijawab, satu barang mundur, dan satu pesanan yang belum difakturkan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rekomendasi",
@@ -1191,7 +1196,16 @@
     "Penjualan ▸ Order ▸ Konfirmasi Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/konfirmasi-order-diminta.webp",
+     "alt": "Pesanan yang sudah diminta penagihannya, dengan tombol Kirim Konfirmasi Order ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/konfirmasi-order-kirim.webp",
+     "alt": "Jendela Kirim Konfirmasi Order dengan kotak Periksa dulu sebelum mengirim dan pilihan jalurnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Sales: Penawaran",
@@ -1342,7 +1356,12 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/termin-perlu-persetujuan.webp",
+     "alt": "Penawaran S00011 dengan pita kuning: pelunasan 45 hari dan DP 10 persen di luar standar, tombol Ajukan Persetujuan ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1414,7 +1433,12 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/moq-perlu-persetujuan.webp",
+     "alt": "Penawaran S00012 dengan pita kuning: filter diminta 4 unit, minimumnya 10 unit"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1644,7 +1668,12 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/ubah-pesanan.webp",
+     "alt": "Pesanan terkonfirmasi S00021 dengan tombol Ajukan Diskon dan Ajukan Termin ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar pesanan",
@@ -1708,7 +1737,12 @@
     "Insights ▸ Rekomendasi",
     "Pembelian ▸ Order ▸ Order Pembelian"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/impor-mundur.webp",
+     "alt": "Rekomendasi barang S00021 mundur ke 19 Januari, dengan tombol Pesan WhatsApp, Pesan email, dan Buka dokumen"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar pesanan",
@@ -1786,7 +1820,12 @@
    "menu_paths": [
     "WhatsApp ▸ Delegasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/delegasi-whatsapp.webp",
+     "alt": "Formulir delegasi: Ratna memegang nomor Dimas sampai 5 Januari, dengan tombol Akhiri Sekarang"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Delegasi",
@@ -1845,7 +1884,12 @@
     "Laporan Penjualan ▸ Scorecard Sales",
     "Insights ▸ Rekomendasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/scorecard-sales.webp",
+     "alt": "Scorecard Sales Dimas bulan Desember: skor, penjualan bersih, kas diterima, dan win rate terhadap targetnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Scorecard Sales",
@@ -1924,7 +1968,12 @@
     "Penjualan ▸ Produk ▸ Daftar Harga",
     "Penjualan ▸ Produk ▸ Produk"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/daftar-harga-baru.webp",
+     "alt": "Daftar harga Harga 2027 dengan aturan surcharge 5 persen untuk semua produk mulai 1 Februari 2027"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Daftar Harga",
@@ -2074,7 +2123,12 @@
     "Produk Intelijen ▸ Produk ▸ Kemampuan Produk",
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/cari-kemampuan.webp",
+     "alt": "Pencarian alat pengukur suhu 0 sampai 300 derajat Celsius, dengan satu termometer yang cocok"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Cari Alat Menurut Kemampuan",
@@ -2310,7 +2364,16 @@
     "Penjualan ▸ Sewa Alat ▸ Alat dan Tarif",
     "Inventaris ▸ Operasi ▸ Sewa Alat"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/sewa-bentrok.webp",
+     "alt": "Jendela Tambah Sewa memberi tahu alatnya sudah dipesan 4 sampai 8 Januari, dengan tombol Pakai Tanggal Itu"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/sewa-kalender.webp",
+     "alt": "Kalender Sewa bulan Januari dengan satu alat terpakai lima hari"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -2381,7 +2444,12 @@
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/prakiraan-isi-dari-penawaran.webp",
+     "alt": "Jendela Isi dari Penawaran mengusulkan nilai dan tanggal penutupan untuk dua peluang"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Prakiraan",
@@ -2685,7 +2753,12 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/cocokkan-po.webp",
+     "alt": "Pencocokan PO/KSB/2026/131: jumlah di PO 5 unit, sedangkan di penawaran 4 unit"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -2984,7 +3057,12 @@
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Rating Pelanggan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/penilaian-pelanggan.webp",
+     "alt": "Daftar Rating Pelanggan dengan satu penilaian Tidak Puas beserta komentarnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rating Pelanggan",
@@ -3044,7 +3122,12 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/po-sudah-dipakai.webp",
+     "alt": "Pita merah Data ini sudah ada: nomor PO, barang, dan jumlahnya sama dengan S00013"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar penawaran",
@@ -3122,7 +3205,12 @@
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot",
     "Penjualan ▸ Order ▸ Penawaran"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/garansi-tiket.webp",
+     "alt": "Tiket Pembersih udara mati sendiri berstatus Masih Garansi, dengan tombol Minta Perbaikan ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Helpdesk: Tiket Saya",
@@ -3191,7 +3279,12 @@
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/analisis-sla.webp",
+     "alt": "Analisis SLA dengan kolom Berjalan, Berhasil, dan Gagal beserta jam hingga tercapai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Analisis Status SLA",

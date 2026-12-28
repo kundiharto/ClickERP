@@ -19,10 +19,38 @@
    "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
   }
  ],
+ "SLB-L1-03": [
+  {
+   "nama": "panduan/rekomendasi-penjualan",
+   "alt": "Daftar Rekomendasi milik sales: dua penawaran yang belum dijawab, satu barang mundur, dan satu pesanan yang belum difakturkan"
+  }
+ ],
+ "SLB-L1-04": [
+  {
+   "nama": "panduan/konfirmasi-order-diminta",
+   "alt": "Pesanan yang sudah diminta penagihannya, dengan tombol Kirim Konfirmasi Order ditandai"
+  },
+  {
+   "nama": "panduan/konfirmasi-order-kirim",
+   "alt": "Jendela Kirim Konfirmasi Order dengan kotak Periksa dulu sebelum mengirim dan pilihan jalurnya"
+  }
+ ],
  "SLB-L2-01": [
   {
    "nama": "penjualan/03-baris",
    "alt": "Tiga baris produk pada penawaran S00002. Kuantitas 10 dan diskon 5 persen ditandai, begitu pula total Rp 45.232.500"
+  }
+ ],
+ "SLB-L2-02": [
+  {
+   "nama": "panduan/termin-perlu-persetujuan",
+   "alt": "Penawaran S00011 dengan pita kuning: pelunasan 45 hari dan DP 10 persen di luar standar, tombol Ajukan Persetujuan ditandai"
+  }
+ ],
+ "SLB-L2-03": [
+  {
+   "nama": "panduan/moq-perlu-persetujuan",
+   "alt": "Penawaran S00012 dengan pita kuning: filter diminta 4 unit, minimumnya 10 unit"
   }
  ],
  "SLB-L2-04": [
@@ -41,6 +69,36 @@
    "alt": "Penawaran yang sudah menjadi revisi 1 dengan harga baru dan tombol Kirim"
   }
  ],
+ "SLB-L3-02": [
+  {
+   "nama": "panduan/ubah-pesanan",
+   "alt": "Pesanan terkonfirmasi S00021 dengan tombol Ajukan Diskon dan Ajukan Termin ditandai"
+  }
+ ],
+ "SLB-L3-03": [
+  {
+   "nama": "panduan/impor-mundur",
+   "alt": "Rekomendasi barang S00021 mundur ke 19 Januari, dengan tombol Pesan WhatsApp, Pesan email, dan Buka dokumen"
+  }
+ ],
+ "SLB-L3-04": [
+  {
+   "nama": "panduan/delegasi-whatsapp",
+   "alt": "Formulir delegasi: Ratna memegang nomor Dimas sampai 5 Januari, dengan tombol Akhiri Sekarang"
+  }
+ ],
+ "SLB-L4-01": [
+  {
+   "nama": "panduan/scorecard-sales",
+   "alt": "Scorecard Sales Dimas bulan Desember: skor, penjualan bersih, kas diterima, dan win rate terhadap targetnya"
+  }
+ ],
+ "SLB-L4-02": [
+  {
+   "nama": "panduan/daftar-harga-baru",
+   "alt": "Daftar harga Harga 2027 dengan aturan surcharge 5 persen untuk semua produk mulai 1 Februari 2027"
+  }
+ ],
  "SLP-L1-01": [
   {
    "nama": "dossier/02-tempel",
@@ -49,6 +107,12 @@
   {
    "nama": "dossier/04-teknis",
    "alt": "Tab Teknis Product 360° berisi spesifikasi AC yang baru diisi"
+  }
+ ],
+ "SLP-L2-01": [
+  {
+   "nama": "panduan/cari-kemampuan",
+   "alt": "Pencarian alat pengukur suhu 0 sampai 300 derajat Celsius, dengan satu termometer yang cocok"
   }
  ],
  "SLP-L2-02": [
@@ -65,6 +129,22 @@
   {
    "nama": "inquiry/03-discovery",
    "alt": "Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat"
+  }
+ ],
+ "SLP-L3-02": [
+  {
+   "nama": "panduan/sewa-bentrok",
+   "alt": "Jendela Tambah Sewa memberi tahu alatnya sudah dipesan 4 sampai 8 Januari, dengan tombol Pakai Tanggal Itu"
+  },
+  {
+   "nama": "panduan/sewa-kalender",
+   "alt": "Kalender Sewa bulan Januari dengan satu alat terpakai lima hari"
+  }
+ ],
+ "SLP-L4-01": [
+  {
+   "nama": "panduan/prakiraan-isi-dari-penawaran",
+   "alt": "Jendela Isi dari Penawaran mengusulkan nilai dan tanggal penutupan untuk dua peluang"
   }
  ],
  "ADS-L1-01": [
@@ -97,6 +177,12 @@
    "alt": "Balasan untuk Laras Anggraini di bagian bawah tiket"
   }
  ],
+ "ADS-L1-04": [
+  {
+   "nama": "panduan/cocokkan-po",
+   "alt": "Pencocokan PO/KSB/2026/131: jumlah di PO 5 unit, sedangkan di penawaran 4 unit"
+  }
+ ],
  "ADS-L2-01": [
   {
    "nama": "kontak/03-alamat-jadi",
@@ -125,6 +211,30 @@
   {
    "nama": "purnajual/02-tugas",
    "alt": "Tugas lapangan yang dibuat dari tiket TKT-00001"
+  }
+ ],
+ "ADS-L2-04": [
+  {
+   "nama": "panduan/penilaian-pelanggan",
+   "alt": "Daftar Rating Pelanggan dengan satu penilaian Tidak Puas beserta komentarnya"
+  }
+ ],
+ "ADS-L3-01": [
+  {
+   "nama": "panduan/po-sudah-dipakai",
+   "alt": "Pita merah Data ini sudah ada: nomor PO, barang, dan jumlahnya sama dengan S00013"
+  }
+ ],
+ "ADS-L3-02": [
+  {
+   "nama": "panduan/garansi-tiket",
+   "alt": "Tiket Pembersih udara mati sendiri berstatus Masih Garansi, dengan tombol Minta Perbaikan ditandai"
+  }
+ ],
+ "ADS-L4-01": [
+  {
+   "nama": "panduan/analisis-sla",
+   "alt": "Analisis SLA dengan kolom Berjalan, Berhasil, dan Gagal beserta jam hingga tercapai"
   }
  ],
  "FIN-L1-01": [

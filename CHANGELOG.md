@@ -17,6 +17,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `06.47 WIB` · **Panduan Sales, Admin, dan Layanan kini bergambar semua.** 17 kasus lagi menampilkan layarnya, misalnya penawaran yang perlu persetujuan, PO ganda, dan barang impor yang mundur. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `05.58 WIB` · **Lembur terhitung di pemasangan baru.** Bila negara perusahaan baru diisi setelah pemasangan, jenis kehadirannya dulu tertinggal di negara lama dan aturan lembur Indonesia tidak berjalan. [Panduan](docs/modul/sdm.md#waktu-kerja)
 
 ## 28 Desember 2026
