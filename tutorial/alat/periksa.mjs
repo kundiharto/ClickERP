@@ -19,6 +19,7 @@ for (const [m, v] of Object.entries(peta)) if (!cariBab(Array.isArray(v) ? v[1] 
 
 // 2. Bab bertanda siap punya halaman, dan halaman punya entri.
 const halaman = (d) => readdirSync(resolve(akar, 'src/content/docs', d), { withFileTypes: true })
+  .filter((e) => d || e.name !== 'panduan') // dibuat dari docs/tutorials dan diperiksa di sana
   .flatMap((e) => (e.isDirectory() ? halaman(`${d}${e.name}/`) : [`${d}${e.name.replace(/\.mdx?$/, '')}`]));
 const ada = new Set(halaman(''));
 for (const b of SEMUA_BAB) if (Boolean(b.siap) !== ada.has(b.id)) salah.push(`Status bab tidak cocok dengan berkasnya: ${b.id}`);

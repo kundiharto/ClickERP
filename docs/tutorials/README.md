@@ -2,13 +2,14 @@
 
 Studi kasus kerja per peran, dari yang rutin sampai yang jarang terjadi, beserta daftar bagian ClickERP yang masih ribet. Isinya ditulis di folder ini dan dibaca pengguna di aplikasi lewat `/help` atau tombol `?` di bilah atas. Semuanya berjalan tanpa AI.
 
-Tutorial bergambar untuk belajar dari nol tetap ada di [situs tutorial](../../tutorial/README.md). Folder ini menjawab pertanyaan lain: "saya sedang menghadapi masalah ini, apa yang harus saya lakukan?"
+Isinya juga terbit di situs tutorial, bagian **Panduan kerja sehari-hari**, kecuali kasus khusus administrator dan manajemen. Tutorial bergambar untuk belajar dari nol tetap ada di [situs tutorial](../../tutorial/README.md). Folder ini menjawab pertanyaan lain: "saya sedang menghadapi masalah ini, apa yang harus saya lakukan?"
 
 | Berkas | Isinya | Diubah oleh |
 |---|---|---|
 | [REGISTRY.md](REGISTRY.md) | Semua kasus, satu baris per kasus | orang |
 | [_TEMPLATE.md](_TEMPLATE.md) | Bentuk artikel dan aturan menulis | orang |
 | `roles/<peran>/`, `end-to-end/` | Artikel lengkap | orang |
+| [gambar.json](gambar.json) | Tangkapan layar per kasus, diambil dari situs tutorial | orang |
 | `_friction/` | Daftar bagian yang masih ribet. [Tidak ikut di repo](#daftar-peluang-disimpan-terpisah) | orang |
 | [_audit/ACTUAL_MENU_MAP.md](_audit/ACTUAL_MENU_MAP.md) | Semua menu, alamat, izin, dan gap | alat |
 | [_audit/catatan_audit.json](_audit/catatan_audit.json) | Catatan menu yang fungsinya belum lengkap | orang |

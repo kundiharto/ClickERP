@@ -8,6 +8,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from markupsafe import Markup
+
 from odoo import api, models
 from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.tools import html_sanitize
@@ -21,6 +23,7 @@ MANAGER = 'clickerp_help.group_help_manager'
 PUBLIC = ('id', 'title', 'summary', 'problem', 'primary_role', 'related_roles', 'department', 'level', 'category', 'modules', 'tags', 'status', 'feature_status',
           'availability', 'review_state', 'sandbox_anchor', 'last_verified_at', 'menu_paths', 'searchable_text')
 MAX_MATCHES = 6
+AFTER_STEPS = re.compile(r'(?=<h2>5\. )')
 _cache = {}
 
 
@@ -173,12 +176,21 @@ class HelpService(models.AbstractModel):
                 return ''
             return str(html_sanitize(render(path.read_text(encoding='utf-8'), allowed), sanitize_attributes=True, strip_style=True))
 
+        def shots(html):
+            """Tangkapan layar sesudah langkahnya, supaya urutan kerjanya terbaca lebih dulu. Diklik untuk melihat ukuran penuh."""
+            images = item.get('images')
+            if not images:
+                return html
+            note = Markup('<p class="ch-note-shot">Layarnya seperti ini. Nama dan angkanya dari perusahaan contoh, dan nomor di gambar bukan nomor langkah.</p>')
+            shown_images = Markup('').join(Markup('<p class="ch-shot"><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s"></a></p>') % (i['src'], i['src'], i['alt']) for i in images)
+            return AFTER_STEPS.sub(lambda _m: str(note + shown_images), html, count=1)
+
         siblings = [t for t in items if t['primary_role'] == item['primary_role'] and t['availability'] != 'deprecated']
         place = next((i for i, t in enumerate(siblings) if t['id'] == item['id']), 0)
         short = lambda t: {'id': t['id'], 'title': t['title']}  # noqa: E731
         ready = item['availability'] == 'ready'
         out = {
-            **self._public(item), 'html': html('isi') if ready else '', 'links': links,
+            **self._public(item), 'html': shots(html('isi')) if ready else '', 'links': links,
             'previous': short(siblings[place - 1]) if place else None,
             'next': short(siblings[place + 1]) if place + 1 < len(siblings) else None,
             'chapters': [{'module': index['modules'][m]['name'], **index['modules'][m]['chapter']} for m in item['modules'] if index['modules'].get(m, {}).get('chapter')],

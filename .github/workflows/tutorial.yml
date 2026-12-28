@@ -3,9 +3,9 @@ name: Tutorial
 on:
   push:
     branches: [master]
-    paths: ['tutorial/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
+    paths: ['tutorial/**', 'docs/tutorials/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
   pull_request:
-    paths: ['tutorial/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
+    paths: ['tutorial/**', 'docs/tutorials/**', 'addons/*/__manifest__.py', '.github/workflows/tutorial.yml']
   workflow_dispatch:
 
 permissions:

@@ -23,7 +23,7 @@ def case(code, **extra):
 
 
 TUTORIALS = [
-    case('SLB-L1-01', deep_links=[HELP, LINK], friction={'friction_level': 'moderate', 'friction_refs': ['FRIC-UJI-01']}),
+    case('SLB-L1-01', images=[{'src': '/clickerp_help/static/panduan/bank/01-impor.webp', 'alt': 'Jendela "impor" <b>'}], deep_links=[HELP, LINK], friction={'friction_level': 'moderate', 'friction_refs': ['FRIC-UJI-01']}),
     case('SLB-L1-02', availability='planned'),
     case('SLB-L2-01', availability='gap_waiting_feature', feature_status='missing'),
     case('SLB-L3-01', visibility='role_restricted', required_permissions=['base.group_partner_manager']),
@@ -36,6 +36,14 @@ BODY = """## 1. Kartu Identitas
 Teks <script>alert(1)</script> dan <img src=x onerror=alert(1)>.
 
 [jahat](javascript:alert(1)) [luar](https://evil.example/x) [boleh](/odoo/help) [terkunci](/odoo/users) [rahasia](/help/ITM-L4-01)
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Klik **Impor**.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+Aturannya.
 """
 INTERNAL = 'RAHASIA-BAGIAN-DELAPAN'
 FRICTION = {'items': [{

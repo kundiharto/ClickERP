@@ -1,0 +1,800 @@
+{
+ "SLB-L1-01": [
+  {
+   "nama": "prospek/01-tempel",
+   "alt": "Formulir Inquiry baru dengan pesan Laras di kotak Isian Cepat dan tombol Baca Teks"
+  },
+  {
+   "nama": "prospek/02-hasil-bacaan",
+   "alt": "Hasil bacaan berisi email, pelanggan, dan dua kebutuhan, dengan tanda Perlu dicek pada baris pelanggan"
+  }
+ ],
+ "SLB-L1-02": [
+  {
+   "nama": "prospek/04-kecocokan",
+   "alt": "Jendela Kebutuhan menampilkan produk AC Split 1 PK dengan skor 92 dan tombol Pilih"
+  },
+  {
+   "nama": "inquiry/04-inquiry",
+   "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
+  }
+ ],
+ "SLB-L2-01": [
+  {
+   "nama": "penjualan/03-baris",
+   "alt": "Tiga baris produk pada penawaran S00002. Kuantitas 10 dan diskon 5 persen ditandai, begitu pula total Rp 45.232.500"
+  }
+ ],
+ "SLB-L2-04": [
+  {
+   "nama": "ajukan-diskon/01-ajukan",
+   "alt": "Jendela Ajukan Diskon dengan diskon 5 persen, status perlu persetujuan, alasan, dan tombol Ajukan"
+  },
+  {
+   "nama": "ajukan-diskon/02-menunggu",
+   "alt": "Penawaran dengan pemberitahuan bahwa diskon sedang menunggu keputusan"
+  }
+ ],
+ "SLB-L3-01": [
+  {
+   "nama": "ajukan-diskon/04-revisi",
+   "alt": "Penawaran yang sudah menjadi revisi 1 dengan harga baru dan tombol Kirim"
+  }
+ ],
+ "SLP-L1-01": [
+  {
+   "nama": "dossier/02-tempel",
+   "alt": "Tiga spesifikasi AC yang terbaca dari teks tempelan: catu daya, berat, dan suhu operasi"
+  },
+  {
+   "nama": "dossier/04-teknis",
+   "alt": "Tab Teknis Product 360° berisi spesifikasi AC yang baru diisi"
+  }
+ ],
+ "SLP-L2-02": [
+  {
+   "nama": "langganan/01-penawaran",
+   "alt": "Penawaran langganan untuk PT Klinik Sehat Bersama dengan Plan Berulang Tahunan, 4 paket servis, dan tombol Konfirmasi"
+  },
+  {
+   "nama": "langganan/02-berjalan",
+   "alt": "Langganan berjalan dengan satu faktur, tanggal faktur berikutnya setahun kemudian, dan MRR Rp 200.000"
+  }
+ ],
+ "SLP-L3-01": [
+  {
+   "nama": "inquiry/03-discovery",
+   "alt": "Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat"
+  }
+ ],
+ "ADS-L1-01": [
+  {
+   "nama": "penjualan/05-kirim",
+   "alt": "Jendela email penawaran untuk PT Klinik Sehat Bersama dengan lampiran PDF dan tombol Kirim yang ditandai"
+  },
+  {
+   "nama": "whatsapp/01-tulis",
+   "alt": "Jendela Kirim WhatsApp untuk S00002 dalam mode Uji Coba dengan nomor pengirim, templat, isi pesan, dan tombol Catat Uji Coba yang ditandai"
+  }
+ ],
+ "ADS-L1-02": [
+  {
+   "nama": "kontak/01-radar",
+   "alt": "Kontak baru dengan nama salah ketik dan kotak Duplicate Radar yang menunjukkan PT Klinik Sehat Bersama sangat mirip"
+  },
+  {
+   "nama": "kontak/02-tempel-alamat",
+   "alt": "Alamat yang ditempel sudah terurai menjadi negara, jalan, kota, provinsi, dan kode pos, dengan tanda perlu dicek pada kota"
+  }
+ ],
+ "ADS-L1-03": [
+  {
+   "nama": "helpdesk/03-tiket",
+   "alt": "Tiket TKT-00001 dengan Penanggung Jawab Fajar Nugroho dan pilihan tahap yang ditandai"
+  },
+  {
+   "nama": "helpdesk/04-balasan",
+   "alt": "Balasan untuk Laras Anggraini di bagian bawah tiket"
+  }
+ ],
+ "ADS-L2-01": [
+  {
+   "nama": "kontak/03-alamat-jadi",
+   "alt": "Alamat apotek yang sudah terisi, keterangan Diisi manual di bawah kota, pratinjau cetak, dan tombol Tambahkan Kontak Terkait"
+  }
+ ],
+ "ADS-L2-02": [
+  {
+   "nama": "janji-temu/01-jenis",
+   "alt": "Jenis janji temu Survei lokasi AC yang sudah dipublikasikan, dengan lokasi, pengguna, dan ketersediaan yang ditandai"
+  },
+  {
+   "nama": "janji-temu/02-halaman",
+   "alt": "Halaman pemesanan Survei lokasi AC dengan tanggal, jam 13.30, dan tombol Pesan yang ditandai"
+  },
+  {
+   "nama": "janji-temu/03-pemesanan",
+   "alt": "Pemesanan Laras Anggraini berstatus Dikonfirmasi dengan tuan rumah Fajar Nugroho"
+  }
+ ],
+ "ADS-L2-03": [
+  {
+   "nama": "purnajual/01-tiket",
+   "alt": "Tiket TKT-00001 dengan Pelanggan, Buat Tugas Lapangan, dan Tutup Tiket yang ditandai"
+  },
+  {
+   "nama": "purnajual/02-tugas",
+   "alt": "Tugas lapangan yang dibuat dari tiket TKT-00001"
+  }
+ ],
+ "FIN-L1-01": [
+  {
+   "nama": "faktur/07-tagihan",
+   "alt": "Draf tagihan PT Dingin Makmur Distribusi dengan Referensi Tagihan, Tanggal Tagihan, dan tombol Konfirmasi yang ditandai"
+  },
+  {
+   "nama": "tagihan-vendor/01-draf",
+   "alt": "Draf tagihan dengan tombol Pencocokan PO 100 persen dan status Draft yang ditandai"
+  }
+ ],
+ "FIN-L1-02": [
+  {
+   "nama": "bank/01-impor",
+   "alt": "Jendela Impor Mutasi Bank dengan jurnal, berkas yang dipilih, tombol Uji, dan tombol Impor yang ditandai"
+  },
+  {
+   "nama": "bank/02-daftar",
+   "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+  },
+  {
+   "nama": "bank/03-pratinjau",
+   "alt": "Pratinjau rekonsiliasi otomatis dengan pasangan yang dicentang dan tombol untuk menjalankannya"
+  }
+ ],
+ "FIN-L1-03": [
+  {
+   "nama": "pengeluaran/05-unggah",
+   "alt": "Daftar Pengeluaran Saya yang kosong dengan tombol Unggah yang ditandai"
+  },
+  {
+   "nama": "pengeluaran/06-baca",
+   "alt": "Draf pengeluaran yang belum terisi dengan tombol Baca Struk yang ditandai"
+  },
+  {
+   "nama": "pengeluaran/07-cocokkan",
+   "alt": "Draf Bensin Pertalite sebesar Rp 185.000 yang terisi dari struk, dengan daftar isian yang perlu dicocokkan"
+  }
+ ],
+ "FIN-L1-04": [
+  {
+   "nama": "faktur/01-buat",
+   "alt": "Jendela Buat faktur dengan pilihan Faktur reguler dan tombol Buat Draft yang ditandai"
+  }
+ ],
+ "FIN-L1-05": [
+  {
+   "nama": "pajak-app/04-laporan",
+   "alt": "Jendela Laporan PPh dengan tombol Daftar Bukti Potong PDF dan Ekspor XLSX yang ditandai"
+  }
+ ],
+ "FIN-L2-01": [
+  {
+   "nama": "faktur/09-nomor-pajak",
+   "alt": "Tab Pajak (Indonesia) pada tagihan dengan isian No. Seri Faktur Pajak yang ditandai"
+  },
+  {
+   "nama": "pajak-app/01-faktur-pajak",
+   "alt": "Daftar Faktur Pajak berisi satu faktur keluaran dan dua faktur masukan, dengan kolom nomor seri dan kredit yang ditandai"
+  }
+ ],
+ "FIN-L2-02": [
+  {
+   "nama": "pajak-app/02-objek",
+   "alt": "Tagihan jasa dengan kolom Objek Pajak PPh terisi dan tombol Konfirmasi yang ditandai"
+  },
+  {
+   "nama": "pajak-app/03-bukti-potong",
+   "alt": "Bukti potong BP/2026/12/00001 yang sudah diterbitkan dengan tombol Cetak PDF, status, dan PPh Dipotong yang ditandai"
+  }
+ ],
+ "FIN-L2-03": [
+  {
+   "nama": "tagihan-vendor/02-pilih",
+   "alt": "Daftar tagihan vendor dengan tiga tagihan dicentang dan tombol Bayar yang ditandai"
+  },
+  {
+   "nama": "tagihan-vendor/03-bayar",
+   "alt": "Jendela Bayar untuk tiga tagihan dengan Kelompok Pembayaran, jumlah, dan tombol Buat Pembayaran yang ditandai"
+  },
+  {
+   "nama": "tagihan-vendor/04-batch",
+   "alt": "Batch pembayaran berstatus Dikirim dengan berkas bank yang bisa diunduh"
+  }
+ ],
+ "FIN-L2-04": [
+  {
+   "nama": "aset-dan-penangguhan/01-aset",
+   "alt": "Aset Mesin Press Rangka dengan nilai, durasi 48 bulan, dan akun aset yang ditandai"
+  },
+  {
+   "nama": "aset-dan-penangguhan/02-papan",
+   "alt": "Papan Penyusutan dengan jadwal bulanan Rp 1.000.000. Penyusutan November sudah Terekam"
+  }
+ ],
+ "FIN-L2-05": [
+  {
+   "nama": "aset-dan-penangguhan/03-penangguhan",
+   "alt": "Baris tagihan asuransi Rp 12.000.000 dengan Mulai Penangguhan dan Akhir Penangguhan yang ditandai"
+  },
+  {
+   "nama": "aset-dan-penangguhan/04-laporan",
+   "alt": "Laporan Beban Dibayar di Muka: Biaya Asuransi total Rp 12.000.000, Rp 1.000.000 pada Desember, dan Rp 11.000.000 mendatang"
+  }
+ ],
+ "FIN-L2-09": [
+  {
+   "nama": "anggaran-dan-pinjaman/03-pinjaman",
+   "alt": "Pinjaman Mesin Press dengan jumlah, akun hutang, dan angsuran pertama yang ditandai"
+  }
+ ],
+ "FIN-L3-03": [
+  {
+   "nama": "bank/02-daftar",
+   "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+  }
+ ],
+ "FIN-L3-04": [
+  {
+   "nama": "faktur-app/04-nota-kredit",
+   "alt": "Draf nota kredit untuk 1 AC senilai Rp 4.440.000,00 dengan kuantitas dan tombol Konfirmasi yang ditandai"
+  }
+ ],
+ "FIN-L3-05": [
+  {
+   "nama": "bank/02-daftar",
+   "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+  }
+ ],
+ "FIN-L3-06": [
+  {
+   "nama": "tindak-lanjut-piutang/01-umur",
+   "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+  }
+ ],
+ "FIN-L4-01": [
+  {
+   "nama": "faktur/10-masa-ppn",
+   "alt": "Masa PPN 12/2026 dengan tombol Hitung Ulang dari Pembukuan dan PPN Kurang Bayar Rp 1.589.500 yang ditandai"
+  }
+ ],
+ "FIN-L4-02": [
+  {
+   "nama": "tindak-lanjut-piutang/02-daftar",
+   "alt": "Daftar Tindak Lanjut dengan saringan Memerlukan Tindak Lanjut dan satu pelanggan"
+  },
+  {
+   "nama": "tindak-lanjut-piutang/03-penagihan",
+   "alt": "Bagian Tindak Lanjut Faktur dengan Penanggung Jawab, tombol Faktur Jatuh Tempo, dan tombol Kirim Pengingat yang ditandai"
+  },
+  {
+   "nama": "tindak-lanjut-piutang/04-pesan",
+   "alt": "Jendela Kirim Pengingat dengan subjek, tabel faktur yang terlambat 52 hari, dan tombol Kirim yang ditandai"
+  }
+ ],
+ "FIN-L4-03": [
+  {
+   "nama": "tagihan-vendor/07-tidak-cocok",
+   "alt": "Tab Pencocokan berstatus Tidak Cocok dengan alasan harga lebih tinggi 6,2 persen dari order"
+  },
+  {
+   "nama": "tagihan-vendor/09-setujui",
+   "alt": "Permintaan pengecualian tagihan dengan tombol Setujui dan Tolak yang ditandai"
+  }
+ ],
+ "FIN-L4-04": [
+  {
+   "nama": "laporan-app/03-pemeriksaan",
+   "alt": "Daftar pemeriksaan penutupan tahun 2026 dengan kolom status dan tombol Validasi yang ditandai"
+  },
+  {
+   "nama": "laporan-app/04-diajukan",
+   "alt": "Penutupan Tahunan 2026 berstatus Diajukan"
+  }
+ ],
+ "FIN-L4-05": [
+  {
+   "nama": "anggaran-dan-pinjaman/01-analitik",
+   "alt": "Jendela kecil analitik pada baris tagihan dengan Kantor 100 persen yang ditandai"
+  },
+  {
+   "nama": "anggaran-dan-pinjaman/02-anggaran",
+   "alt": "Anggaran Kantor 2026 dengan kolom Dianggarkan, Tercapai, dan Pencapaian yang ditandai"
+  }
+ ],
+ "FIN-L4-06": [
+  {
+   "nama": "tindak-lanjut-piutang/01-umur",
+   "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+  },
+  {
+   "nama": "laporan/03-umur-hutang",
+   "alt": "Laporan Umur Hutang berisi dua pemasok dengan total Rp 29.193.000 yang belum jatuh tempo"
+  }
+ ],
+ "PUR-L1-01": [
+  {
+   "nama": "pembelian-app/02-ppw-dikirim",
+   "alt": "Permintaan penawaran P00004 berstatus PPw Dikirim dengan isian Referensi Vendor dan tombol Konfirmasi Order yang ditandai"
+  }
+ ],
+ "PUR-L1-02": [
+  {
+   "nama": "pembelian/01-ppw",
+   "alt": "Permintaan penawaran P00001 ke PT Dingin Makmur Distribusi dengan tombol Kirim PPw dan Konfirmasi Order yang ditandai"
+  }
+ ],
+ "PUR-L2-01": [
+  {
+   "nama": "harga/01-kutipan",
+   "alt": "Kutipan pemasok baru dengan harga AC 3.200.000 yang terbaca dari teks balasan pemasok"
+  }
+ ],
+ "PUR-L2-02": [
+  {
+   "nama": "harga/02-biaya",
+   "alt": "Tab Hasil analisis biaya dengan biaya mendarat per unit 3.200.000 dan tombol Ajukan ke Finance"
+  },
+  {
+   "nama": "sourcing/02-biaya",
+   "alt": "Hasil analisis biaya DH-20: nilai barang 26.000.000, biaya mendarat total 30.000.000, dan 3.000.000 per unit"
+  }
+ ],
+ "PUR-L2-03": [
+  {
+   "nama": "sourcing/03-banding",
+   "alt": "Dua kandidat pengering udara dengan biaya mendarat, lead time, dan garansi masing-masing"
+  },
+  {
+   "nama": "sourcing/04-pilih",
+   "alt": "Pencarian DSC-0001 dengan hasil Alternatif ditemukan dan tombol Selesaikan"
+  }
+ ],
+ "PUR-L2-04": [
+  {
+   "nama": "dossier/03-periksa",
+   "alt": "Daftar tiga spesifikasi AC yang belum diverifikasi"
+  },
+  {
+   "nama": "harga/06-verifikasi",
+   "alt": "Verifikasi teknis AC Split 1 PK dengan catatan pemeriksaan dan tombol Nyatakan Lulus"
+  }
+ ],
+ "PUR-L3-01": [
+  {
+   "nama": "harga/01-kutipan",
+   "alt": "Kutipan pemasok baru dengan harga AC 3.200.000 yang terbaca dari teks balasan pemasok"
+  }
+ ],
+ "PUR-L4-01": [
+  {
+   "nama": "sourcing/01-periksa",
+   "alt": "Daftar periksa PT Udara Kering Sentosa dengan lima butir berstatus Sesuai dan tombol Nyatakan Lulus"
+  }
+ ],
+ "GDG-L1-01": [
+  {
+   "nama": "barcode/01-utama",
+   "alt": "Layar utama Barcode dengan kotak Penerimaan, Penyesuaian Inventaris, dan kotak pindai di bagian bawah yang ditandai"
+  },
+  {
+   "nama": "barcode/02-pindai",
+   "alt": "Tugas WH/IN/00003 setelah tiga pindaian: 3 dari 5 AC, dengan ikon pensil dan tombol Validasi yang ditandai"
+  }
+ ],
+ "GDG-L1-02": [
+  {
+   "nama": "pengiriman/01-inventaris",
+   "alt": "Gambaran Umum Inventaris dengan tombol 1 Untuk Dikirim yang ditandai di kotak Order Pengiriman"
+  },
+  {
+   "nama": "pengiriman/02-siap",
+   "alt": "Pengiriman WH/OUT/00001 ke PT Klinik Sehat Bersama dengan kolom Kuantitas dan tombol Validasi yang ditandai"
+  }
+ ],
+ "GDG-L2-01": [
+  {
+   "nama": "pembelian-app/03-backorder",
+   "alt": "Jendela Buat Backorder dengan pilihan Buat Backorder, Tidak Backorder, dan Buang. Dua pilihan pertama ditandai"
+  }
+ ],
+ "GDG-L3-01": [
+  {
+   "nama": "mutu/04-peringatan",
+   "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+  }
+ ],
+ "GDG-L3-05": [
+  {
+   "nama": "inventaris/03-buang",
+   "alt": "Formulir Pembuangan untuk 1 Kipas 12 Inci dengan alasan Rusak dan tombol Konfirmasi yang ditandai"
+  }
+ ],
+ "GDG-L4-01": [
+  {
+   "nama": "barcode/03-hitung",
+   "alt": "Penyesuaian Inventaris berisi Kipas 12 Inci dengan jumlah terhitung 19 dan jumlah sistem 20"
+  },
+  {
+   "nama": "barcode/04-terapkan",
+   "alt": "Penyesuaian Inventaris di akun Ratna dengan tombol Terapkan yang ditandai"
+  }
+ ],
+ "QCK-L1-01": [
+  {
+   "nama": "mutu/02-ditahan",
+   "alt": "Pesan bahwa WH/IN/00003 belum bisa divalidasi karena pemeriksaan Timbang unit dalam ruangan belum dilakukan"
+  },
+  {
+   "nama": "produksi/06-periksa-mutu",
+   "alt": "Pemeriksaan mutu QC00001 dengan tombol Lulus dan Gagal yang ditandai"
+  }
+ ],
+ "QCK-L2-01": [
+  {
+   "nama": "mutu/01-titik-kontrol",
+   "alt": "Titik kontrol Timbang unit dalam ruangan dengan produk AC Split 1 PK, operasi Penerimaan, jenis uji Pengukuran, dan batas bawah yang ditandai"
+  }
+ ],
+ "QCK-L2-02": [
+  {
+   "nama": "proyek/03-papan",
+   "alt": "Papan proyek AC cabang klinik dengan dua tugas di Persiapan dan Ukur ruangan di Pengerjaan"
+  },
+  {
+   "nama": "pemasangan/01-tugas",
+   "alt": "Tugas Pasang 4 AC di klinik dengan Project, Pelanggan, dan tombol Mulai Timer yang ditandai"
+  },
+  {
+   "nama": "pemasangan/03-tanda-tangan",
+   "alt": "Jendela tanda tangan dengan tombol Ambil dan Tandai yang ditandai"
+  }
+ ],
+ "QCK-L3-01": [
+  {
+   "nama": "mutu/03-gagal",
+   "alt": "Pemeriksaan QC00003 berstatus Gagal dengan hasil ukur 8,1 dan tombol Peringatan yang ditandai"
+  },
+  {
+   "nama": "mutu/04-peringatan",
+   "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+  }
+ ],
+ "PRD-L1-01": [
+  {
+   "nama": "shop-floor/01-kartu",
+   "alt": "Shop Floor dengan tab Meja Rakit, operator Agus Setiawan, dan tombol Mulai di kartu Rakit SK-200 yang ditandai"
+  },
+  {
+   "nama": "shop-floor/02-langkah",
+   "alt": "Jendela langkah Uji nyala dan suara kipas dengan kolom catatan dan tombol Validasi yang ditandai"
+  },
+  {
+   "nama": "shop-floor/04-tutup",
+   "alt": "Tab Ringkasan dengan order WH/MO/00002 berstatus Siap Ditutup dan tombol Tutup Produksi yang ditandai"
+  }
+ ],
+ "PRD-L2-02": [
+  {
+   "nama": "produksi/01-bom",
+   "alt": "Daftar bahan Pembersih Udara SK-200 berisi empat komponen dengan tab Operasi yang ditandai"
+  },
+  {
+   "nama": "produksi/02-operasi",
+   "alt": "Operasi Rakit SK-200 dengan Pusat Kerja Meja Rakit yang ditandai"
+  },
+  {
+   "nama": "manufaktur/01-biaya-bom",
+   "alt": "Gambaran Umum BoM Pembersih Udara SK-200 berisi biaya empat komponen dan Biaya Satuan Rp 1.350.000 yang ditandai"
+  }
+ ],
+ "PRD-L3-01": [
+  {
+   "nama": "perencanaan-produksi/02-panel",
+   "alt": "Panel Kontrol Produksi berisi jumlah pesanan terlambat, bahan belum tersedia, order menunggu, OEE, dan keadaan Meja Rakit"
+  },
+  {
+   "nama": "maintenance/02-perbaikan",
+   "alt": "Permintaan maintenance Bor berbunyi kasar dengan peralatan, tipe, tanggal terencana, dan tahap yang ditandai"
+  }
+ ],
+ "PRD-L3-02": [
+  {
+   "nama": "perubahan-teknik/01-ajukan",
+   "alt": "ECO00001 berjudul Filter ganda untuk SK-200 dengan judul dan tab Deskripsi yang ditandai"
+  },
+  {
+   "nama": "perubahan-teknik/04-terapkan",
+   "alt": "ECO yang sudah disetujui dengan tab Perubahan berisi Filter HEPA dari 1 menjadi 2"
+  }
+ ],
+ "PRD-L3-03": [
+  {
+   "nama": "manufaktur/04-bongkar",
+   "alt": "Order Pembongkaran untuk 1 Pembersih Udara SK-200 dengan tombol Bongkar yang ditandai"
+  }
+ ],
+ "PRD-L4-01": [
+  {
+   "nama": "perencanaan-produksi/03-mps",
+   "alt": "Jadwal Induk Produksi untuk SK-200. Peramalan 10, usulan 4, dan tombol Replenis ditandai"
+  },
+  {
+   "nama": "perencanaan-produksi/01-gantt",
+   "alt": "Jadwal Produksi tampilan Hari. Baris Meja Rakit, order yang belum dijadwalkan, dan tombol Jadwalkan ditandai"
+  }
+ ],
+ "ITM-L1-01": [
+  {
+   "nama": "studio-kreatif/01-tempel",
+   "alt": "Hasil bacaan pesan: brosur untuk AC Split 1 PK dengan tenggat 15 Januari 2027 dan prioritas mendesak"
+  },
+  {
+   "nama": "studio-kreatif/02-brief",
+   "alt": "Brief brosur dengan audiens pengelola klinik dan toko serta pesan utamanya"
+  }
+ ],
+ "ITM-L1-03": [
+  {
+   "nama": "diskusi-dan-kalender/04-rapat",
+   "alt": "Formulir rapat baru di Kalender"
+  }
+ ],
+ "ITM-L1-04": [
+  {
+   "nama": "diskusi-dan-kalender/01-sebut",
+   "alt": "Catatan di pesanan S00002 yang menyebut Fajar Nugroho"
+  },
+  {
+   "nama": "diskusi-dan-kalender/03-kotak-masuk",
+   "alt": "Notifikasi Fajar berisi catatan Dimas dari pesanan S00002"
+  }
+ ],
+ "ITM-L1-05": [
+  {
+   "nama": "knowledge/01-artikel",
+   "alt": "Artikel Petunjuk pemasangan AC berisi langkah sebelum berangkat dan setelah terpasang"
+  },
+  {
+   "nama": "knowledge/02-berbagi",
+   "alt": "Tab Berbagi pada artikel dengan izin internal dan pilihan berbagi ke web"
+  },
+  {
+   "nama": "knowledge/03-templat",
+   "alt": "Daftar templat artikel di Knowledge"
+  }
+ ],
+ "ITM-L2-01": [
+  {
+   "nama": "studio-kreatif/03-susun",
+   "alt": "Isi brosur berstatus Tersusun dengan AC Split 1 PK termuat"
+  },
+  {
+   "nama": "studio-kreatif/04-setuju",
+   "alt": "Permintaan brosur dengan berkas PDF berstatus Disetujui dan tombol Serahkan Hasil"
+  }
+ ],
+ "ITM-L2-02": [
+  {
+   "nama": "konten/01-rencana",
+   "alt": "Rencana konten Cara memilih ukuran AC untuk ruang tunggu dengan produk AC dan website Toko Sejuk"
+  },
+  {
+   "nama": "konten/02-tulis",
+   "alt": "Versi pertama artikel dengan isi yang sudah ditulis dan tombol Ajukan"
+  },
+  {
+   "nama": "konten/03-terbit",
+   "alt": "Publikasi di Toko Sejuk dengan URL artikel dan tombol Catat Terbit"
+  }
+ ],
+ "ITM-L2-07": [
+  {
+   "nama": "email-dan-sms/01-milis",
+   "alt": "Milis Pelanggan Bandung Raya dengan 3 kontak dan tombol Impor Kontak"
+  },
+  {
+   "nama": "email-dan-sms/02-email",
+   "alt": "Email pengingat cek AC untuk milis Pelanggan Bandung Raya dengan tombol Tes dan Jadwal"
+  }
+ ],
+ "HRG-L1-01": [
+  {
+   "nama": "tim/01-periode",
+   "alt": "Jendela Pay Run Baru dengan Struktur Gaji, Periode, dan tombol Lanjutkan yang ditandai"
+  },
+  {
+   "nama": "tim/02-slip",
+   "alt": "Daftar delapan slip gaji November 2026 dengan total biaya perusahaan dan gaji bersih"
+  },
+  {
+   "nama": "tim/04-pay-run",
+   "alt": "Kartu Pay Run November 2026 dengan tombol Validasi yang ditandai"
+  }
+ ],
+ "HRG-L1-02": [
+  {
+   "nama": "absensi-dan-cuti/04-cuti",
+   "alt": "Cuti Fajar 11 sampai 12 Januari 2027 dengan status Disetujui"
+  }
+ ],
+ "HRG-L1-03": [
+  {
+   "nama": "planning/01-shift",
+   "alt": "Shift Fajar pada 4 Januari 2027 pukul 07.00 sampai 15.00 dengan peran Teknisi"
+  },
+  {
+   "nama": "planning/03-jadwal",
+   "alt": "Jadwal minggu 4 sampai 10 Januari 2027 dengan shift Fajar dan Bayu, serta tombol Terbitkan dan Kirim yang ditandai"
+  },
+  {
+   "nama": "planning/04-terbitkan",
+   "alt": "Jendela Terbitkan dan Kirim Jadwal untuk 4 sampai 10 Januari 2027 dengan dua shift"
+  }
+ ],
+ "HRG-L2-04": [
+  {
+   "nama": "karyawan/03-versi",
+   "alt": "Dua tanggal versi data Fajar, tombol tambah, dan Gaji Dasar Rp 6.500.000 yang ditandai"
+  }
+ ],
+ "HRG-L2-05": [
+  {
+   "nama": "tanda-tangan/02-permintaan",
+   "alt": "Permintaan tanda tangan dengan dua penandatangan dan tombol Kirim"
+  },
+  {
+   "nama": "tanda-tangan/04-selesai",
+   "alt": "Permintaan tanda tangan yang sudah selesai dengan tombol Unduh Dokumen dan Unduh Sertifikat"
+  }
+ ],
+ "HRG-L2-06": [
+  {
+   "nama": "penilaian-kinerja/02-kampanye",
+   "alt": "Jendela Kampanye Appraisal dengan Fajar Nugroho dan tombol Jadwalkan yang ditandai"
+  },
+  {
+   "nama": "penilaian-kinerja/03-karyawan",
+   "alt": "Umpan Balik Karyawan yang sudah diisi Fajar dengan sakelar Bagikan ke Penilai yang ditandai"
+  },
+  {
+   "nama": "penilaian-kinerja/04-selesai",
+   "alt": "Penilaian Fajar berstatus Selesai dengan Rating Akhir Melebihi ekspektasi yang ditandai"
+  }
+ ],
+ "HRG-L2-13": [
+  {
+   "nama": "perekrutan/03-papan",
+   "alt": "Papan lamaran Teknisi AC dengan Doni Kusuma di tahap Baru dan Sari Melati di Wawancara Pertama"
+  },
+  {
+   "nama": "perekrutan/02-pelamar",
+   "alt": "Lamaran Sari Melati pada tahap Wawancara Pertama dengan evaluasi tiga bintang dan tombol Tolak yang ditandai"
+  }
+ ],
+ "HRG-L2-16": [
+  {
+   "nama": "karyawan/03-versi",
+   "alt": "Dua tanggal versi data Fajar, tombol tambah, dan Gaji Dasar Rp 6.500.000 yang ditandai"
+  }
+ ],
+ "HRG-L2-17": [
+  {
+   "nama": "perekrutan/01-lowongan",
+   "alt": "Lowongan Teknisi AC dengan nama jabatan, departemen, pewawancara, dan tombol Lamaran yang ditandai"
+  }
+ ],
+ "HRG-L3-08": [
+  {
+   "nama": "kinerja-kerja/13-pendampingan",
+   "alt": "Catatan pendampingan Fajar dengan Bagikan ke Karyawan menyala dan tombol Buat Rencana Perbaikan"
+  },
+  {
+   "nama": "kinerja-kerja/14-rencana",
+   "alt": "Rencana perbaikan dengan ukuran Kecepatan, target 85, dan tenggat 29 Januari 2027"
+  }
+ ],
+ "HRG-L4-03": [
+  {
+   "nama": "absensi-dan-cuti/03-jatah",
+   "alt": "Jendela Alokasi Kelompok Baru dengan periode, tipe waktu, jumlah 12 hari, dan tombol Alokasikan Cuti yang ditandai"
+  }
+ ],
+ "MGT-L1-01": [
+  {
+   "nama": "persetujuan/04-putuskan",
+   "alt": "Permintaan pompa vakum yang menunggu keputusan dengan tombol Setujui dan Tolak"
+  }
+ ],
+ "MGT-L3-01": [
+  {
+   "nama": "kinerja-kerja/02-rinci",
+   "alt": "Rincian tiket dengan Waktu aktif 33 jam, garis waktu, dan tombol Ajukan klarifikasi yang ditandai"
+  },
+  {
+   "nama": "kinerja-kerja/03-klarifikasi",
+   "alt": "Jendela Ajukan Klarifikasi atau Koreksi berisi 16 jam dan alasan klinik tutup"
+  },
+  {
+   "nama": "kinerja-kerja/04-putusan",
+   "alt": "Pengajuan Fajar dengan tombol Setujui dan Catatan Keputusan yang ditandai"
+  }
+ ],
+ "MGT-L4-10": [
+  {
+   "nama": "laporan-app/01-neraca-saldo",
+   "alt": "Neraca Saldo semua akun dengan pilihan Periode cepat dan tombol Ekspor XLSX yang ditandai"
+  },
+  {
+   "nama": "laporan-app/02-buku-besar",
+   "alt": "Buku Besar dengan akun Penjualan dibuka sehingga jurnalnya terlihat"
+  }
+ ],
+ "E2E-L2-01": [
+  {
+   "nama": "perekrutan/04-karyawan",
+   "alt": "Data karyawan baru Sari Melati dengan email kantor dan Jabatan Kerja Teknisi AC yang ditandai"
+  },
+  {
+   "nama": "tim/03-slip-wulan",
+   "alt": "Slip gaji Wulan Handayani dengan tab Perhitungan Gaji terbuka"
+  }
+ ],
+ "E2E-L3-02": [
+  {
+   "nama": "inquiry/03-discovery",
+   "alt": "Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat"
+  },
+  {
+   "nama": "sourcing/02-biaya",
+   "alt": "Hasil analisis biaya DH-20: nilai barang 26.000.000, biaya mendarat total 30.000.000, dan 3.000.000 per unit"
+  },
+  {
+   "nama": "inquiry/04-inquiry",
+   "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
+  }
+ ],
+ "E2E-L3-04": [
+  {
+   "nama": "mutu/04-peringatan",
+   "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+  },
+  {
+   "nama": "faktur-app/04-nota-kredit",
+   "alt": "Draf nota kredit untuk 1 AC senilai Rp 4.440.000,00 dengan kuantitas dan tombol Konfirmasi yang ditandai"
+  }
+ ],
+ "E2E-L3-05": [
+  {
+   "nama": "inquiry/05-tak-terpenuhi",
+   "alt": "Daftar Permintaan Tak Terpenuhi berisi empat permintaan Pengering Udara Ruangan dari tiga pelanggan"
+  },
+  {
+   "nama": "analitik-produk/01-permintaan",
+   "alt": "Analitik Permintaan dengan kartu angka dan saran untuk meminta Discovery Pengering Udara Ruangan"
+  }
+ ],
+ "E2E-L4-01": [
+  {
+   "nama": "inventaris/02-hitung",
+   "alt": "Daftar Inventaris Fisik. Baris Filter HEPA SK-200 berisi Dihitung 18 dan Selisih -2, dengan tombol Terapkan yang ditandai"
+  },
+  {
+   "nama": "laporan/01-laba-rugi",
+   "alt": "Laporan Laba Rugi 2026 dengan baris Laba Kotor dan Laba Bersih Rp 14.450.000 yang ditandai"
+  },
+  {
+   "nama": "laporan/02-neraca",
+   "alt": "Laporan Neraca dengan baris Aset Lancar Lainnya dan Utang Usaha yang ditandai"
+  }
+ ]
+}

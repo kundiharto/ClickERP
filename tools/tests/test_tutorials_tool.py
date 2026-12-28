@@ -30,6 +30,9 @@ class ToolCase(unittest.TestCase):
         self.base = self.root / 'docs/tutorials'
         shutil.copytree(ROOT / 'docs/tutorials', self.base)
         shutil.copytree(ROOT / 'addons/clickerp_help/content', self.root / 'addons/clickerp_help/content')
+        for name in ('tutorial/src/assets/layar', 'addons/clickerp_help/static/panduan'):      # ribuan KB; cukup ditautkan
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).symlink_to(ROOT / name)
         for name in ('cakupan.mjs', 'bab.mjs'):
             target = self.root / 'tutorial/src/data' / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -275,6 +278,40 @@ class TestInvalid(ToolCase):
         code, out = self.run_tool('validate')
         self.assertNotEqual(code, 0)
         self.assertIn('build-index', out)
+
+
+class TestImages(ToolCase):
+    """Gambar panduan berasal dari situs tutorial, dan dikemas ke modulnya supaya aplikasi tidak bergantung pada internet."""
+
+    def setUp(self):
+        super().setUp()
+        self.packed = self.root / 'addons/clickerp_help/static/panduan'
+        self.packed.unlink()
+        self.pictures = self.base / 'gambar.json'
+
+    def put(self, data):
+        self.pictures.write_text(json.dumps(data), encoding='utf-8')
+
+    def test_only_used_pictures_are_packed(self):
+        self.put({'SLB-L1-01': [{'nama': 'bank/01-impor', 'alt': 'Jendela Impor Mutasi Bank'}]})
+        self.assertEqual(self.run_tool('build-index')[0], 0)
+        self.assertEqual([str(p.relative_to(self.packed)) for p in self.packed.rglob('*.webp')], ['bank/01-impor.webp'])
+        index = json.loads((self.root / 'addons/clickerp_help/content/tutorials_index.json').read_text(encoding='utf-8'))
+        images = {t['id']: t['images'] for t in index['tutorials'] if t['images']}
+        self.assertEqual(images, {'SLB-L1-01': [{'src': '/clickerp_help/static/panduan/bank/01-impor.webp', 'alt': 'Jendela Impor Mutasi Bank'}]})
+        self.put({})
+        code, out = self.run_tool('validate')
+        self.assertEqual(code, 1, out)
+        self.assertIn('tidak punya sumber lagi', out)
+        self.assertEqual(self.run_tool('build-index')[0], 0)
+        self.assertFalse(list(self.packed.rglob('*.webp')))
+
+    def test_wrong_picture_is_refused(self):
+        for data, text in (({'SLB-L9-99': []}, 'kasusnya tidak ada'), ({'SLB-L1-01': [{'nama': 'bank/99-hilang', 'alt': 'Layar yang tidak ada'}]}, 'gambarnya tidak ada'),
+                           ({'SLB-L1-01': [{'nama': '../logo', 'alt': 'Keluar dari foldernya'}]}, 'gambarnya tidak ada'), ({'SLB-L1-01': [{'nama': 'bank/01-impor', 'alt': 'Bank'}]}, 'teks alternatif')):
+            with self.subTest(text=text):
+                self.put(data)
+                self.refuse(text)
 
 
 class TestReview(ToolCase):

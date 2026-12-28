@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `20.00 WIB` · **Panduan kerja sehari-hari bisa dibaca di situs tutorial.** 157 kasus dari Pusat Panduan, dicari menurut masalah, peran, atau jenisnya. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/)
+- `20.00 WIB` · **Pusat Panduan kini bergambar.** 85 kasus menampilkan layarnya di bawah langkah kerjanya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `19.40 WIB` · **Angsuran pinjaman tercatat tepat satu kali.** Bila rekeningnya memakai mutasi bank, angsurannya menunggu dan dicocokkan ke pokok dan bunga sekaligus. Sebelumnya bisa tercatat dua kali. [Panduan](docs/modul/keuangan.md#pinjaman)
 - `19.40 WIB` · **Piutang yang tidak akan dibayar dihapus dari fakturnya, dengan persetujuan.** Fakturnya tidak dianggap lunas, jadi tidak menghasilkan komisi atau terhitung uang masuk. PPN-nya tidak dibalik. [Panduan](docs/modul/keuangan.md#piutang-tak-tertagih)
 - `19.40 WIB` · **Auditor bisa diberi akun yang hanya membaca pembukuan.** Aksesnya berakhir sendiri pada tanggalnya, dan gaji per orang tidak terlihat. [Panduan](docs/IZIN_DAN_PERAN.md)

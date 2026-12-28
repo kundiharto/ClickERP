@@ -36,6 +36,7 @@ USABLE = ('active', 'partial')
 READY = ('draft', 'verified')
 CODE = re.compile(r'[A-Z0-9]{3}-L[1-4]-[0-9]{2}')
 FRIC = re.compile(r'FRIC-[A-Z0-9]{2,6}-[0-9]{2}')
+PICTURE = re.compile(r'[a-z0-9-]+/[a-z0-9-]+')
 CORE_NAME = re.compile(r'odoo', re.I)
 
 
@@ -157,6 +158,8 @@ class Library:
         self.root = Path(root)
         self.base = self.root / 'docs/tutorials'
         self.pack = self.root / 'addons/clickerp_help/content'
+        # Gambarnya milik situs tutorial. Yang dipakai panduan dikemas ke modulnya, supaya tampil tanpa internet.
+        self.pictures, self.shots = self.root / 'tutorial/src/assets/layar', self.root / 'addons/clickerp_help/static/panduan'
         self.errors, self.warnings = [], []
         self.schema = self.json('_schemas/tutorial.schema.json')
         self.friction_schema = self.json('_schemas/friction.schema.json')
@@ -174,6 +177,7 @@ class Library:
         for entry in self.map['entries']:
             self.by_route.setdefault(entry['route_url'], []).append(entry)
         self.paths = {e['menu_path']: e for e in self.map['entries']}
+        self.images = self.json('gambar.json')
         self.registry = self.read_registry()
         self.articles = self.read_articles()
         self.internal = {p.stem: p.read_text(encoding='utf-8').strip() for p in sorted(self.private.glob('bagian-8/*.md'))} if self.has_friction else {}
@@ -387,6 +391,16 @@ class Library:
             self.error(where, 'teks yang dibaca pengguna tidak menyebut nama inti ERP')
 
     # ---- friction
+    def check_images(self):
+        for code, images in self.images.items():
+            if code not in self.registry:
+                self.error(f'gambar.json {code}', 'kasusnya tidak ada')
+            for image in images:
+                if not PICTURE.fullmatch(image['nama']) or not (self.pictures / f'{image["nama"]}.webp').is_file():
+                    self.error(f'gambar.json {code}', f'gambarnya tidak ada: {image["nama"]}')
+                elif len(image.get('alt', '')) < 15:
+                    self.error(f'gambar.json {code}', f'{image["nama"]} belum punya teks alternatif yang jelas')
+
     def check_friction(self):
         seen = set()
         for code in self.internal:
@@ -497,6 +511,7 @@ class Library:
                 'review_state': 'needs_review' if review else 'current' if row['status'] == 'verified' else None, 'review_reasons': review,
                 'sandbox_anchor': data.get('sandbox_anchor'), 'last_verified_at': data.get('last_verified_at'),
                 'menu_paths': data.get('menu_paths') or [self.by_menu[m]['menu_path'] for m in row['menus'] if m in self.by_menu],
+                'images': [{'src': f'/clickerp_help/static/panduan/{i["nama"]}.webp', 'alt': i['alt']} for i in self.images.get(code, [])] if data else [],
                 'deep_links': [], 'friction': {k: data[k] for k in ('friction_level', 'current_step_count', 'automation_potential', 'friction_refs') if k in data},
             }
             for link in data.get('deep_links', []):
@@ -550,10 +565,13 @@ class Library:
             out[self.pack / 'isi' / f'{code}.md'] = '\n\n'.join(f'## {t}\n\n{x}' for t, x in art['sections']) + '\n'
             if self.internal.get(code):
                 out[self.pack / 'internal' / f'{code}.md'] = self.internal[code] + '\n'
-        return out
+        for name in sorted({i['nama'] for images in self.images.values() for i in images}):
+            out[self.shots / f'{name}.webp'] = (self.pictures / f'{name}.webp').read_bytes()
+        return {path: text.encode() if isinstance(text, str) else text for path, text in out.items()}
 
     def extra_files(self, outputs):
-        return sorted(p for folder in (('isi', 'internal') if self.has_friction else ('isi',)) for p in (self.pack / folder).glob('*') if p not in outputs)
+        packed = [p for folder in (('isi', 'internal') if self.has_friction else ('isi',)) for p in (self.pack / folder).glob('*')]
+        return sorted(p for p in (*packed, *self.shots.glob('*/*')) if p not in outputs)
 
     def friction_table(self):
         names = {'P0': 'P0: uang, data, atau kepatuhan', 'P1': 'P1: sering dan rawan salah', 'P2': 'P2: mengganggu', 'P3': 'P3: kecil'}
@@ -620,10 +638,11 @@ class Library:
         self.check_registry()
         self.check_articles()
         self.check_friction()
+        self.check_images()
         if generated and not self.errors:
             outputs = self.outputs()
             for path, text in outputs.items():
-                if not path.is_file() or path.read_text(encoding='utf-8') != text:
+                if not path.is_file() or path.read_bytes() != text:
                     self.error(str(path.relative_to(self.root)), 'tidak sama dengan sumbernya; jalankan tools/tutorials_tool.py build-index')
             for path in self.extra_files(outputs):
                 self.error(str(path.relative_to(self.root)), 'berkas turunan ini tidak punya sumber lagi; jalankan build-index')
@@ -666,9 +685,9 @@ def cmd_build(args):
         path.unlink()
         changed += 1
     for path, text in outputs.items():
-        if not path.is_file() or path.read_text(encoding='utf-8') != text:
+        if not path.is_file() or path.read_bytes() != text:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding='utf-8')
+            path.write_bytes(text)
             changed += 1
     print(f'{len(outputs)} berkas turunan, {changed} berubah.')
     return 0

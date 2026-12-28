@@ -1,0 +1,66 @@
+---
+/** Semua panduan kerja, dengan pencarian dan saringan peran serta level. Tanpa JavaScript daftarnya tetap lengkap. */
+import indeks from '../../../docs/tutorials/_index/tutorials_index.json';
+import { LEVEL, alamat, pilihUmum } from '../../alat/kasus.mjs';
+const { roles: peran, tutorials: kasus } = indeks;
+const daftar = pilihUmum(kasus);
+const nama = Object.fromEntries(peran.map((p) => [p.slug, p.name]));
+const dasar = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}panduan/`;
+const kunci = (k) => [k.id, k.title, k.problem, k.summary, ...k.tags, ...k.menu_paths].join(' ').toLowerCase();
+---
+<div class="cari not-content" data-pagefind-ignore>
+  <form role="search" onsubmit="return false">
+    <label class="kata"><span class="sr-only">Cari panduan</span><input type="search" name="kata" placeholder="Tulis masalahnya, misalnya barang datang kurang" autocomplete="off" /></label>
+    <label><span class="sr-only">Peran</span><select name="peran"><option value="">Semua peran</option>{peran.filter((p) => daftar.some((k) => k.primary_role === p.slug)).map((p) => <option value={p.slug}>{p.name}</option>)}</select></label>
+    <label><span class="sr-only">Jenis</span><select name="level"><option value="">Semua jenis</option>{Object.entries(LEVEL).map(([l, t]) => <option value={l}>{t}</option>)}</select></label>
+  </form>
+  <p class="jumlah" aria-live="polite">{daftar.length} panduan</p>
+  <ul>
+    {daftar.map((k) => (
+      <li data-peran={k.primary_role} data-level={k.level} data-kunci={kunci(k)}>
+        <a href={`${dasar}${alamat(k.id)}/`}>{k.title}</a>
+        <p>{k.problem}</p>
+        <small>{nama[k.primary_role]} · {LEVEL[k.level]}</small>
+      </li>
+    ))}
+  </ul>
+  <p class="kosong" hidden>Tidak ada panduan yang cocok. Coba kata yang lebih pendek, atau hapus saringannya.</p>
+</div>
+<style>
+  form { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; }
+  input, select { width: 100%; padding: .6rem .8rem; border: 1px solid var(--ck-border); border-radius: 10px; background: var(--ck-surface); color: var(--sl-color-white); font: inherit; font-size: var(--sl-text-sm); }
+  input:focus-visible, select:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 1px; }
+  .jumlah { margin: 1rem 0 .5rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  li { padding: .9rem 1.1rem; border: 1px solid var(--ck-border); border-radius: 12px; background: var(--ck-surface); }
+  li[hidden] { display: none; }
+  a { color: var(--sl-color-white); font-weight: 600; text-decoration: none; }
+  a:hover { color: var(--sl-color-text-accent); text-decoration: underline; }
+  li p { margin: .2rem 0 .3rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  small { color: var(--sl-color-gray-3); }
+  .kosong { padding: 1.2rem; text-align: center; color: var(--sl-color-gray-3); }
+  @media (max-width: 45rem) { form { grid-template-columns: 1fr 1fr; } .kata { grid-column: 1 / -1; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.cari').forEach((kotak) => {
+    const form = kotak.querySelector('form')!, baris = [...kotak.querySelectorAll<HTMLLIElement>('li')];
+    const isian = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+    const awal = new URLSearchParams(location.search);
+    for (const n of ['kata', 'peran', 'level']) isian(n).value = awal.get(n) ?? '';
+    const saring = () => {
+      const kata = isian('kata').value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const b of baris) {
+        const cocok = (!isian('peran').value || b.dataset.peran === isian('peran').value) && (!isian('level').value || b.dataset.level === isian('level').value) && kata.every((k) => b.dataset.kunci!.includes(k));
+        b.hidden = !cocok;
+        n += Number(cocok);
+      }
+      kotak.querySelector('.jumlah')!.textContent = `${n} panduan`;
+      kotak.querySelector<HTMLElement>('.kosong')!.hidden = n > 0;
+      const q = new URLSearchParams(['kata', 'peran', 'level'].filter((x) => isian(x).value).map((x) => [x, isian(x).value]));
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    };
+    form.addEventListener('input', saring);
+    if (awal.size) saring();
+  });
+</script>

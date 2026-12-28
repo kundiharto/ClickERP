@@ -5,6 +5,8 @@ from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
+from lxml.html import fromstring
+
 from odoo import fields
 from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
@@ -95,10 +97,19 @@ class TestHelpService(TransactionCase):
     def test_article_is_safe_html(self):
         html = self.service(self.staff).get_case('SLB-L1-01')['html']
         self.assertIn('<h2>1. Kartu Identitas</h2>', html)
-        for bad in ('<script', '<img', 'href="javascript', 'evil.example"', 'href="/odoo/users"', '/help/ITM-L4-01'):
+        for bad in ('<script', '<img src=x', '<img src="x', 'href="javascript', 'evil.example"', 'href="/odoo/users"', '/help/ITM-L4-01'):
             self.assertNotIn(bad, html)
         self.assertIn('href="/odoo/help"', html)
         self.assertIn('terkunci', html, 'labelnya tetap terbaca')
+
+    def test_pictures_follow_the_steps(self):
+        page = fromstring(self.service(self.staff).get_case('SLB-L1-01')['html'])
+        [image] = page.xpath('//img')
+        self.assertEqual((image.get('src'), image.get('alt')), ('/clickerp_help/static/panduan/bank/01-impor.webp', 'Jendela "impor" <b>'))
+        self.assertEqual((image.getparent().get('href'), image.getparent().get('target')), (image.get('src'), '_blank'))
+        order = [e.text_content().strip()[:12] for e in page.iter('h2', 'ol', 'img')]
+        self.assertEqual(order, ['1. Kartu Ide', '4. Langkah P', 'Klik Impor.', '', '5. Aturan & '])
+        self.assertFalse(fromstring(self.service(self.manager).get_case('SLB-L3-01')['html']).xpath('//img'))
 
     def test_links_follow_menu_access(self):
         staff = self.service(self.staff).get_case('SLB-L1-01')['links']

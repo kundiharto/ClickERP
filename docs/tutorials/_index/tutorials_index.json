@@ -942,6 +942,16 @@
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/prospek/01-tempel.webp",
+     "alt": "Formulir Inquiry baru dengan pesan Laras di kotak Isian Cepat dan tombol Baca Teks"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/prospek/02-hasil-bacaan.webp",
+     "alt": "Hasil bacaan berisi email, pelanggan, dan dua kebutuhan, dengan tanda Perlu dicek pada baris pelanggan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Ruang Kerja Inquiry",
@@ -1008,6 +1018,16 @@
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Penjualan ▸ Order ▸ Penawaran"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/prospek/04-kecocokan.webp",
+     "alt": "Jendela Kebutuhan menampilkan produk AC Split 1 PK dengan skor 92 dan tombol Pilih"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/inquiry/04-inquiry.webp",
+     "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
+    }
    ],
    "deep_links": [
     {
@@ -1078,6 +1098,7 @@
     "Insights ▸ Rekomendasi",
     "Pekerjaan Saya"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rekomendasi",
@@ -1149,6 +1170,7 @@
     "Penjualan ▸ Order ▸ Konfirmasi Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Sales: Penawaran",
@@ -1220,6 +1242,12 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/penjualan/03-baris.webp",
+     "alt": "Tiga baris produk pada penawaran S00002. Kuantitas 10 dan diskon 5 persen ditandai, begitu pula total Rp 45.232.500"
+    }
    ],
    "deep_links": [
     {
@@ -1293,6 +1321,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1364,6 +1393,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1436,6 +1466,16 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Diskon"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/ajukan-diskon/01-ajukan.webp",
+     "alt": "Jendela Ajukan Diskon dengan diskon 5 persen, status perlu persetujuan, alasan, dan tombol Ajukan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/ajukan-diskon/02-menunggu.webp",
+     "alt": "Penawaran dengan pemberitahuan bahwa diskon sedang menunggu keputusan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1503,6 +1543,12 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Diskon"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/ajukan-diskon/04-revisi.webp",
+     "alt": "Penawaran yang sudah menjadi revisi 1 dengan harga baru dan tombol Kirim"
+    }
    ],
    "deep_links": [
     {
@@ -1577,6 +1623,7 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar pesanan",
@@ -1640,6 +1687,7 @@
     "Insights ▸ Rekomendasi",
     "Pembelian ▸ Order ▸ Order Pembelian"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar pesanan",
@@ -1717,6 +1765,7 @@
    "menu_paths": [
     "WhatsApp ▸ Delegasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Delegasi",
@@ -1775,6 +1824,7 @@
     "Laporan Penjualan ▸ Scorecard Sales",
     "Insights ▸ Rekomendasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Scorecard Sales",
@@ -1853,6 +1903,7 @@
     "Penjualan ▸ Produk ▸ Daftar Harga",
     "Penjualan ▸ Produk ▸ Produk"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Daftar Harga",
@@ -1920,6 +1971,16 @@
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/dossier/02-tempel.webp",
+     "alt": "Tiga spesifikasi AC yang terbaca dari teks tempelan: catu daya, berat, dan suhu operasi"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/dossier/04-teknis.webp",
+     "alt": "Tab Teknis Product 360° berisi spesifikasi AC yang baru diisi"
+    }
    ],
    "deep_links": [
     {
@@ -1992,6 +2053,7 @@
     "Produk Intelijen ▸ Produk ▸ Kemampuan Produk",
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Cari Alat Menurut Kemampuan",
@@ -2071,6 +2133,16 @@
     "Langganan ▸ Langganan ▸ Langganan",
     "Langganan ▸ Langganan ▸ Penawaran"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/langganan/01-penawaran.webp",
+     "alt": "Penawaran langganan untuk PT Klinik Sehat Bersama dengan Plan Berulang Tahunan, 4 paket servis, dan tombol Konfirmasi"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/langganan/02-berjalan.webp",
+     "alt": "Langganan berjalan dengan satu faktur, tanggal faktur berikutnya setahun kemudian, dan MRR Rp 200.000"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Langganan",
@@ -2140,6 +2212,12 @@
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/inquiry/03-discovery.webp",
+     "alt": "Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Ruang Kerja Inquiry",
@@ -2208,6 +2286,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -2277,6 +2356,7 @@
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Prakiraan",
@@ -2348,6 +2428,16 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Profil Sales Saya"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/penjualan/05-kirim.webp",
+     "alt": "Jendela email penawaran untuk PT Klinik Sehat Bersama dengan lampiran PDF dan tombol Kirim yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/whatsapp/01-tulis.webp",
+     "alt": "Jendela Kirim WhatsApp untuk S00002 dalam mode Uji Coba dengan nomor pengirim, templat, isi pesan, dan tombol Catat Uji Coba yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -2421,6 +2511,16 @@
    "menu_paths": [
     "Kontak ▸ Kontak"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/kontak/01-radar.webp",
+     "alt": "Kontak baru dengan nama salah ketik dan kotak Duplicate Radar yang menunjukkan PT Klinik Sehat Bersama sangat mirip"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/kontak/02-tempel-alamat.webp",
+     "alt": "Alamat yang ditempel sudah terurai menjadi negara, jalan, kota, provinsi, dan kode pos, dengan tanda perlu dicek pada kota"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -2480,6 +2580,16 @@
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/helpdesk/03-tiket.webp",
+     "alt": "Tiket TKT-00001 dengan Penanggung Jawab Fajar Nugroho dan pilihan tahap yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/helpdesk/04-balasan.webp",
+     "alt": "Balasan untuk Laras Anggraini di bagian bawah tiket"
+    }
    ],
    "deep_links": [
     {
@@ -2550,6 +2660,7 @@
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -2611,6 +2722,12 @@
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Penjualan ▸ Order ▸ Order"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/kontak/03-alamat-jadi.webp",
+     "alt": "Alamat apotek yang sudah terisi, keterangan Diisi manual di bawah kota, pratinjau cetak, dan tombol Tambahkan Kontak Terkait"
+    }
    ],
    "deep_links": [
     {
@@ -2680,6 +2797,20 @@
    "menu_paths": [
     "Janji Temu ▸ Pemesanan",
     "Janji Temu ▸ Janji Temu"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/janji-temu/01-jenis.webp",
+     "alt": "Jenis janji temu Survei lokasi AC yang sudah dipublikasikan, dengan lokasi, pengguna, dan ketersediaan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/janji-temu/02-halaman.webp",
+     "alt": "Halaman pemesanan Survei lokasi AC dengan tanggal, jam 13.30, dan tombol Pesan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/janji-temu/03-pemesanan.webp",
+     "alt": "Pemesanan Laras Anggraini berstatus Dikonfirmasi dengan tuan rumah Fajar Nugroho"
+    }
    ],
    "deep_links": [
     {
@@ -2751,6 +2882,16 @@
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Layanan Lapangan ▸ Tugas"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/purnajual/01-tiket.webp",
+     "alt": "Tiket TKT-00001 dengan Pelanggan, Buat Tugas Lapangan, dan Tutup Tiket yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/purnajual/02-tugas.webp",
+     "alt": "Tugas lapangan yang dibuat dari tiket TKT-00001"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tiket Saya",
@@ -2818,6 +2959,7 @@
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Rating Pelanggan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rating Pelanggan",
@@ -2877,6 +3019,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar penawaran",
@@ -2954,6 +3097,7 @@
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot",
     "Penjualan ▸ Order ▸ Penawaran"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Helpdesk: Tiket Saya",
@@ -3022,6 +3166,7 @@
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Analisis Status SLA",
@@ -3092,6 +3237,16 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/faktur/07-tagihan.webp",
+     "alt": "Draf tagihan PT Dingin Makmur Distribusi dengan Referensi Tagihan, Tanggal Tagihan, dan tombol Konfirmasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/01-draf.webp",
+     "alt": "Draf tagihan dengan tombol Pencocokan PO 100 persen dan status Draft yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tagihan pemasok",
@@ -3149,6 +3304,20 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/bank/01-impor.webp",
+     "alt": "Jendela Impor Mutasi Bank dengan jurnal, berkas yang dipilih, tombol Uji, dan tombol Impor yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/bank/02-daftar.webp",
+     "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/bank/03-pratinjau.webp",
+     "alt": "Pratinjau rekonsiliasi otomatis dengan pasangan yang dicentang dan tombol untuk menjalankannya"
+    }
    ],
    "deep_links": [
     {
@@ -3218,6 +3387,20 @@
    "menu_paths": [
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran Saya",
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran untuk Diproses"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pengeluaran/05-unggah.webp",
+     "alt": "Daftar Pengeluaran Saya yang kosong dengan tombol Unggah yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pengeluaran/06-baca.webp",
+     "alt": "Draf pengeluaran yang belum terisi dengan tombol Baca Struk yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pengeluaran/07-cocokkan.webp",
+     "alt": "Draf Bensin Pertalite sebesar Rp 185.000 yang terisi dari struk, dengan daftar isian yang perlu dicocokkan"
+    }
    ],
    "deep_links": [
     {
@@ -3291,6 +3474,12 @@
     "Penjualan ▸ Order ▸ Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/faktur/01-buat.webp",
+     "alt": "Jendela Buat faktur dengan pilihan Faktur reguler dan tombol Buat Draft yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -3371,6 +3560,12 @@
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Laporan PPh"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pajak-app/04-laporan.webp",
+     "alt": "Jendela Laporan PPh dengan tombol Daftar Bukti Potong PDF dan Ekspor XLSX yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Bukti Potong PPh",
@@ -3442,6 +3637,7 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Dashboard"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kas Kecil",
@@ -3522,6 +3718,16 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/faktur/09-nomor-pajak.webp",
+     "alt": "Tab Pajak (Indonesia) pada tagihan dengan isian No. Seri Faktur Pajak yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pajak-app/01-faktur-pajak.webp",
+     "alt": "Daftar Faktur Pajak berisi satu faktur keluaran dan dua faktur masukan, dengan kolom nomor seri dan kredit yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -3606,6 +3812,16 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pajak-app/02-objek.webp",
+     "alt": "Tagihan jasa dengan kolom Objek Pajak PPh terisi dan tombol Konfirmasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pajak-app/03-bukti-potong.webp",
+     "alt": "Bukti potong BP/2026/12/00001 yang sudah diterbitkan dengan tombol Cetak PDF, status, dan PPh Dipotong yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tagihan",
@@ -3673,6 +3889,20 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran Batch"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/02-pilih.webp",
+     "alt": "Daftar tagihan vendor dengan tiga tagihan dicentang dan tombol Bayar yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/03-bayar.webp",
+     "alt": "Jendela Bayar untuk tiga tagihan dengan Kelompok Pembayaran, jumlah, dan tombol Buat Pembayaran yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/04-batch.webp",
+     "alt": "Batch pembayaran berstatus Dikirim dengan berkas bank yang bisa diunduh"
+    }
    ],
    "deep_links": [
     {
@@ -3754,6 +3984,16 @@
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Item Jurnal",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Aset",
     "Keuangan & Akuntansi ▸ Konfigurasi ▸ Akuntansi ▸ Model Penyusutan"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/aset-dan-penangguhan/01-aset.webp",
+     "alt": "Aset Mesin Press Rangka dengan nilai, durasi 48 bulan, dan akun aset yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/aset-dan-penangguhan/02-papan.webp",
+     "alt": "Papan Penyusutan dengan jadwal bulanan Rp 1.000.000. Penyusutan November sudah Terekam"
+    }
    ],
    "deep_links": [
     {
@@ -3842,6 +4082,16 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Beban Dibayar di Muka"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/aset-dan-penangguhan/03-penangguhan.webp",
+     "alt": "Baris tagihan asuransi Rp 12.000.000 dengan Mulai Penangguhan dan Akhir Penangguhan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/aset-dan-penangguhan/04-laporan.webp",
+     "alt": "Laporan Beban Dibayar di Muka: Biaya Asuransi total Rp 12.000.000, Rp 1.000.000 pada Desember, dan Rp 11.000.000 mendatang"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tagihan",
@@ -3914,6 +4164,7 @@
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -3995,6 +4246,7 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pembayaran Vendor",
@@ -4065,6 +4317,7 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Tagihan",
@@ -4124,6 +4377,12 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Pinjaman",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Analisis Pinjaman"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/anggaran-dan-pinjaman/03-pinjaman.webp",
+     "alt": "Pinjaman Mesin Press dengan jumlah, akun hutang, dan angsuran pertama yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -4200,6 +4459,7 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka tagihan pemasok",
@@ -4259,6 +4519,7 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rekonsiliasi",
@@ -4319,6 +4580,12 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/bank/02-daftar.webp",
+     "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -4392,6 +4659,12 @@
     "Penjualan ▸ Order ▸ Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Nota Kredit"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/faktur-app/04-nota-kredit.webp",
+     "alt": "Draf nota kredit untuk 1 AC senilai Rp 4.440.000,00 dengan kuantitas dan tombol Konfirmasi yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -4474,6 +4747,12 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/bank/02-daftar.webp",
+     "alt": "Layar rekonsiliasi berisi tiga transaksi dengan tombol Rekonsiliasi otomatis dan Rekonsiliasi per baris yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rekonsiliasi",
@@ -4542,6 +4821,12 @@
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Piutang Dihapus",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/01-umur.webp",
+     "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+    }
    ],
    "deep_links": [
     {
@@ -4615,6 +4900,7 @@
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak yang Ditarik",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Faktur",
@@ -4706,6 +4992,7 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Riwayat Impor Mutasi",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Temukan Transaksi Duplikat",
@@ -4782,6 +5069,12 @@
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/faktur/10-masa-ppn.webp",
+     "alt": "Masa PPN 12/2026 dengan tombol Hitung Ulang dari Pembukuan dan PPN Kurang Bayar Rp 1.589.500 yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Masa PPN",
@@ -4850,6 +5143,20 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Tindak Lanjut",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Laporan Tindak Lanjut"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/02-daftar.webp",
+     "alt": "Daftar Tindak Lanjut dengan saringan Memerlukan Tindak Lanjut dan satu pelanggan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/03-penagihan.webp",
+     "alt": "Bagian Tindak Lanjut Faktur dengan Penanggung Jawab, tombol Faktur Jatuh Tempo, dan tombol Kirim Pengingat yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/04-pesan.webp",
+     "alt": "Jendela Kirim Pengingat dengan subjek, tabel faktur yang terlambat 52 hari, dan tombol Kirim yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -4920,6 +5227,16 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/07-tidak-cocok.webp",
+     "alt": "Tab Pencocokan berstatus Tidak Cocok dengan alasan harga lebih tinggi 6,2 persen dari order"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tagihan-vendor/09-setujui.webp",
+     "alt": "Permintaan pengecualian tagihan dengan tombol Setujui dan Tolak yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tagihan",
@@ -4989,6 +5306,16 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Buku"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/laporan-app/03-pemeriksaan.webp",
+     "alt": "Daftar pemeriksaan penutupan tahun 2026 dengan kolom status dan tombol Validasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/laporan-app/04-diajukan.webp",
+     "alt": "Penutupan Tahunan 2026 berstatus Diajukan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penutupan Buku",
@@ -5047,6 +5374,16 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Anggaran Analitik",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Laporan Anggaran"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/anggaran-dan-pinjaman/01-analitik.webp",
+     "alt": "Jendela kecil analitik pada baris tagihan dengan Kantor 100 persen yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/anggaran-dan-pinjaman/02-anggaran.webp",
+     "alt": "Anggaran Kantor 2026 dengan kolom Dianggarkan, Tercapai, dan Pencapaian yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -5120,6 +5457,16 @@
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Hutang",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laporan Arus Kas",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Analisis Arus Kas"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/01-umur.webp",
+     "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/laporan/03-umur-hutang.webp",
+     "alt": "Laporan Umur Hutang berisi dua pemasok dengan total Rp 29.193.000 yang belum jatuh tempo"
+    }
    ],
    "deep_links": [
     {
@@ -5210,6 +5557,12 @@
     "Pembelian ▸ Order ▸ Permintaan Penawaran",
     "Insights ▸ Rekomendasi"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pembelian-app/02-ppw-dikirim.webp",
+     "alt": "Permintaan penawaran P00004 berstatus PPw Dikirim dengan isian Referensi Vendor dan tombol Konfirmasi Order yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Permintaan Penawaran",
@@ -5281,6 +5634,12 @@
     "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pembelian/01-ppw.webp",
+     "alt": "Permintaan penawaran P00001 ke PT Dingin Makmur Distribusi dengan tombol Kirim PPw dan Konfirmasi Order yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Perlu Dipesan Ulang",
@@ -5350,6 +5709,12 @@
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/harga/01-kutipan.webp",
+     "alt": "Kutipan pemasok baru dengan harga AC 3.200.000 yang terbaca dari teks balasan pemasok"
+    }
    ],
    "deep_links": [
     {
@@ -5431,6 +5796,16 @@
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/harga/02-biaya.webp",
+     "alt": "Tab Hasil analisis biaya dengan biaya mendarat per unit 3.200.000 dan tombol Ajukan ke Finance"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/sourcing/02-biaya.webp",
+     "alt": "Hasil analisis biaya DH-20: nilai barang 26.000.000, biaya mendarat total 30.000.000, dan 3.000.000 per unit"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kutipan Pemasok",
@@ -5499,6 +5874,16 @@
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/sourcing/03-banding.webp",
+     "alt": "Dua kandidat pengering udara dengan biaya mendarat, lead time, dan garansi masing-masing"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/sourcing/04-pilih.webp",
+     "alt": "Pencarian DSC-0001 dengan hasil Alternatif ditemukan dan tombol Selesaikan"
+    }
    ],
    "deep_links": [
     {
@@ -5569,6 +5954,16 @@
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
     "Produk Intelijen ▸ Produk ▸ Verifikasi Teknis"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/dossier/03-periksa.webp",
+     "alt": "Daftar tiga spesifikasi AC yang belum diverifikasi"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/harga/06-verifikasi.webp",
+     "alt": "Verifikasi teknis AC Split 1 PK dengan catatan pemeriksaan dan tombol Nyatakan Lulus"
+    }
    ],
    "deep_links": [
     {
@@ -5648,6 +6043,7 @@
     "Produk Intelijen ▸ Komersial ▸ Masa Berlaku & Revalidasi",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Masa Berlaku & Revalidasi",
@@ -5716,6 +6112,12 @@
     "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
     "Insights ▸ Rekomendasi"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/harga/01-kutipan.webp",
+     "alt": "Kutipan pemasok baru dengan harga AC 3.200.000 yang terbaca dari teks balasan pemasok"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kutipan Pemasok",
@@ -5783,6 +6185,12 @@
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Profil Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Pengaturan Sourcing"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/sourcing/01-periksa.webp",
+     "alt": "Daftar periksa PT Udara Kering Sentosa dengan lima butir berstatus Sesuai dan tombol Nyatakan Lulus"
+    }
    ],
    "deep_links": [
     {
@@ -5854,6 +6262,16 @@
     "Barcode",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/barcode/01-utama.webp",
+     "alt": "Layar utama Barcode dengan kotak Penerimaan, Penyesuaian Inventaris, dan kotak pindai di bagian bawah yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/barcode/02-pindai.webp",
+     "alt": "Tugas WH/IN/00003 setelah tiga pindaian: 3 dari 5 AC, dengan ikon pensil dan tombol Validasi yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Barcode",
@@ -5916,6 +6334,16 @@
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
     "Barcode"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pengiriman/01-inventaris.webp",
+     "alt": "Gambaran Umum Inventaris dengan tombol 1 Untuk Dikirim yang ditandai di kotak Order Pengiriman"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pengiriman/02-siap.webp",
+     "alt": "Pengiriman WH/OUT/00001 ke PT Klinik Sehat Bersama dengan kolom Kuantitas dan tombol Validasi yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -5987,6 +6415,12 @@
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Barcode"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/pembelian-app/03-backorder.webp",
+     "alt": "Jendela Buat Backorder dengan pilihan Buat Backorder, Tidak Backorder, dan Buang. Dua pilihan pertama ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Barcode",
@@ -6045,6 +6479,7 @@
     "Inventaris ▸ Produk ▸ Produk",
     "Inventaris ▸ Konfigurasi ▸ Pengaturan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Produk",
@@ -6118,6 +6553,12 @@
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan",
     "Pembelian ▸ Order ▸ Klaim Pemasok"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/mutu/04-peringatan.webp",
+     "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -6225,6 +6666,7 @@
     "Barcode",
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Barcode",
@@ -6285,6 +6727,7 @@
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Pembelian ▸ Order ▸ Order Pembelian"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Gudang: Penerimaan",
@@ -6356,6 +6799,7 @@
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pengiriman",
@@ -6416,6 +6860,12 @@
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan",
     "Inventaris ▸ Produk ▸ Produk"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/inventaris/03-buang.webp",
+     "alt": "Formulir Pembuangan untuk 1 Kipas 12 Inci dengan alasan Rusak dan tombol Konfirmasi yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -6487,6 +6937,16 @@
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/barcode/03-hitung.webp",
+     "alt": "Penyesuaian Inventaris berisi Kipas 12 Inci dengan jumlah terhitung 19 dan jumlah sistem 20"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/barcode/04-terapkan.webp",
+     "alt": "Penyesuaian Inventaris di akun Ratna dengan tombol Terapkan yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -6561,6 +7021,7 @@
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penerimaan Perlu Biaya Impor",
@@ -6632,6 +7093,16 @@
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
     "Mutu ▸ Kontrol ▸ Peringatan Mutu"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/mutu/02-ditahan.webp",
+     "alt": "Pesan bahwa WH/IN/00003 belum bisa divalidasi karena pemeriksaan Timbang unit dalam ruangan belum dilakukan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/produksi/06-periksa-mutu.webp",
+     "alt": "Pemeriksaan mutu QC00001 dengan tombol Lulus dan Gagal yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Peringatan Mutu",
@@ -6694,6 +7165,12 @@
    "menu_paths": [
     "Mutu ▸ Konfigurasi ▸ Titik Kontrol",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/mutu/01-titik-kontrol.webp",
+     "alt": "Titik kontrol Timbang unit dalam ruangan dengan produk AC Split 1 PK, operasi Penerimaan, jenis uji Pengukuran, dan batas bawah yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -6768,6 +7245,20 @@
     "Proyek ▸ Project",
     "Layanan Lapangan ▸ Tugas"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/proyek/03-papan.webp",
+     "alt": "Papan proyek AC cabang klinik dengan dua tugas di Persiapan dan Ukur ruangan di Pengerjaan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pemasangan/01-tugas.webp",
+     "alt": "Tugas Pasang 4 AC di klinik dengan Project, Pelanggan, dan tombol Mulai Timer yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/pemasangan/03-tanda-tangan.webp",
+     "alt": "Jendela tanda tangan dengan tombol Ambil dan Tandai yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Proyek",
@@ -6838,6 +7329,16 @@
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/mutu/03-gagal.webp",
+     "alt": "Pemeriksaan QC00003 berstatus Gagal dengan hasil ukur 8,1 dan tombol Peringatan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/mutu/04-peringatan.webp",
+     "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -6923,6 +7424,7 @@
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penerimaan",
@@ -7003,6 +7505,7 @@
     "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
     "Mutu ▸ Kontrol ▸ Alat Standar"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Teknisi: Hasil Kalibrasi",
@@ -7083,6 +7586,7 @@
     "Maintenance ▸ Peralatan",
     "Maintenance ▸ Maintenance ▸ Permintaan Maintenance"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Alat Standar",
@@ -7170,6 +7674,7 @@
     "Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang",
     "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Sales: Alat Pelanggan",
@@ -7249,6 +7754,20 @@
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/shop-floor/01-kartu.webp",
+     "alt": "Shop Floor dengan tab Meja Rakit, operator Agus Setiawan, dan tombol Mulai di kartu Rakit SK-200 yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/shop-floor/02-langkah.webp",
+     "alt": "Jendela langkah Uji nyala dan suara kipas dengan kolom catatan dan tombol Validasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/shop-floor/04-tutup.webp",
+     "alt": "Tab Ringkasan dengan order WH/MO/00002 berstatus Siap Ditutup dan tombol Tutup Produksi yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Shop Floor",
@@ -7321,6 +7840,7 @@
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Shop Floor",
@@ -7390,6 +7910,20 @@
    "menu_paths": [
     "Manufaktur ▸ Produk ▸ Daftar Kebutuhan Material (BOM)",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/produksi/01-bom.webp",
+     "alt": "Daftar bahan Pembersih Udara SK-200 berisi empat komponen dengan tab Operasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/produksi/02-operasi.webp",
+     "alt": "Operasi Rakit SK-200 dengan Pusat Kerja Meja Rakit yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/manufaktur/01-biaya-bom.webp",
+     "alt": "Gambaran Umum BoM Pembersih Udara SK-200 berisi biaya empat komponen dan Biaya Satuan Rp 1.350.000 yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -7465,6 +7999,16 @@
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Laporan ▸ Panel Kontrol",
     "Maintenance ▸ Maintenance ▸ Permintaan Maintenance"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perencanaan-produksi/02-panel.webp",
+     "alt": "Panel Kontrol Produksi berisi jumlah pesanan terlambat, bahan belum tersedia, order menunggu, OEE, dan keadaan Meja Rakit"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/maintenance/02-perbaikan.webp",
+     "alt": "Permintaan maintenance Bor berbunyi kasar dengan peralatan, tipe, tanggal terencana, dan tahap yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -7545,6 +8089,16 @@
     "Manufaktur ▸ Produk ▸ Perubahan Teknik (ECO)",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perubahan-teknik/01-ajukan.webp",
+     "alt": "ECO00001 berjudul Filter ganda untuk SK-200 dengan judul dan tab Deskripsi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/perubahan-teknik/04-terapkan.webp",
+     "alt": "ECO yang sudah disetujui dengan tab Perubahan berisi Filter HEPA dari 1 menjadi 2"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Perubahan Teknik (ECO)",
@@ -7615,6 +8169,12 @@
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Order Pembongkaran",
     "Manufaktur ▸ Operasi ▸ Pembuangan"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/manufaktur/04-bongkar.webp",
+     "alt": "Order Pembongkaran untuk 1 Pembersih Udara SK-200 dengan tombol Bongkar yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -7688,6 +8248,16 @@
     "Manufaktur ▸ Perencanaan ▸ Jadwal Induk Produksi (MPS)",
     "Manufaktur ▸ Konfigurasi ▸ Produk Jadwal Induk",
     "Manufaktur ▸ Perencanaan ▸ Jadwal Produksi (Gantt)"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perencanaan-produksi/03-mps.webp",
+     "alt": "Jadwal Induk Produksi untuk SK-200. Peramalan 10, usulan 4, dan tombol Replenis ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/perencanaan-produksi/01-gantt.webp",
+     "alt": "Jadwal Produksi tampilan Hari. Baris Meja Rakit, order yang belum dijadwalkan, dan tombol Jadwalkan ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -7766,6 +8336,16 @@
     "Produk Intelijen ▸ Kreatif ▸ Tempel Permintaan (WA/Email)",
     "Produk Intelijen ▸ Kreatif ▸ Papan Permintaan Kreatif"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/studio-kreatif/01-tempel.webp",
+     "alt": "Hasil bacaan pesan: brosur untuk AC Split 1 PK dengan tenggat 15 Januari 2027 dan prioritas mendesak"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/studio-kreatif/02-brief.webp",
+     "alt": "Brief brosur dengan audiens pengelola klinik dan toko serta pesan utamanya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tempel Permintaan",
@@ -7832,6 +8412,7 @@
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pengguna & Peran",
@@ -7897,6 +8478,12 @@
    "menu_paths": [
     "Kalender ▸ Kalender",
     "Knowledge ▸ Artikel"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/diskusi-dan-kalender/04-rapat.webp",
+     "alt": "Formulir rapat baru di Kalender"
+    }
    ],
    "deep_links": [
     {
@@ -7972,6 +8559,16 @@
     "Diskusi ▸ Diskusi",
     "Diskusi ▸ Channel"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/diskusi-dan-kalender/01-sebut.webp",
+     "alt": "Catatan di pesanan S00002 yang menyebut Fajar Nugroho"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/diskusi-dan-kalender/03-kotak-masuk.webp",
+     "alt": "Notifikasi Fajar berisi catatan Dimas dari pesanan S00002"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Diskusi",
@@ -8046,6 +8643,20 @@
     "Knowledge ▸ Artikel",
     "Knowledge ▸ Templat"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/knowledge/01-artikel.webp",
+     "alt": "Artikel Petunjuk pemasangan AC berisi langkah sebelum berangkat dan setelah terpasang"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/knowledge/02-berbagi.webp",
+     "alt": "Tab Berbagi pada artikel dengan izin internal dan pilihan berbagi ke web"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/knowledge/03-templat.webp",
+     "alt": "Daftar templat artikel di Knowledge"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Knowledge",
@@ -8115,6 +8726,16 @@
     "Produk Intelijen ▸ Kreatif ▸ Katalog & Brosur",
     "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
     "Produk Intelijen ▸ Kreatif ▸ Papan Permintaan Kreatif"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/studio-kreatif/03-susun.webp",
+     "alt": "Isi brosur berstatus Tersusun dengan AC Split 1 PK termuat"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/studio-kreatif/04-setuju.webp",
+     "alt": "Permintaan brosur dengan berkas PDF berstatus Disetujui dan tombol Serahkan Hasil"
+    }
    ],
    "deep_links": [
     {
@@ -8194,6 +8815,20 @@
     "Produk Intelijen ▸ Konten ▸ Konten",
     "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/konten/01-rencana.webp",
+     "alt": "Rencana konten Cara memilih ukuran AC untuk ruang tunggu dengan produk AC dan website Toko Sejuk"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/konten/02-tulis.webp",
+     "alt": "Versi pertama artikel dengan isi yang sudah ditulis dan tombol Ajukan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/konten/03-terbit.webp",
+     "alt": "Publikasi di Toko Sejuk dengan URL artikel dan tombol Catat Terbit"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kalender Konten",
@@ -8271,6 +8906,7 @@
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka User",
@@ -8330,6 +8966,7 @@
     "AI ▸ Aplikasi Tersambung",
     "AI ▸ Aplikasi Terdaftar"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pengaturan Sambungan",
@@ -8409,6 +9046,7 @@
     "Dokumen ▸ Konfigurasi ▸ Folder",
     "Dokumen ▸ Minta File"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Sentralisasi File",
@@ -8494,6 +9132,7 @@
     "Kontak ▸ Kontak",
     "WhatsApp ▸ Permintaan STOP"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -8562,6 +9201,16 @@
     "Email Marketing ▸ Surat",
     "Email Marketing ▸ Penerima ▸ Milis",
     "Email Marketing ▸ Laporan ▸ Analisis Mailing"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/email-dan-sms/01-milis.webp",
+     "alt": "Milis Pelanggan Bandung Raya dengan 3 kontak dan tombol Impor Kontak"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/email-dan-sms/02-email.webp",
+     "alt": "Email pengingat cek AC untuk milis Pelanggan Bandung Raya dengan tombol Tes dan Jadwal"
+    }
    ],
    "deep_links": [
     {
@@ -8639,6 +9288,7 @@
     "Website ▸ Situs ▸ Beranda",
     "Website ▸ Situs ▸ Konten ▸ Halaman"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Situs",
@@ -8708,6 +9358,7 @@
     "Kontak ▸ Kontak",
     "Penjualan ▸ Produk ▸ Produk"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -8775,6 +9426,7 @@
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Produk",
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Jejak Penggabungan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Produk Ganda",
@@ -8844,6 +9496,7 @@
     "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi",
     "Produk Intelijen ▸ Produk ▸ Dampak Perubahan Spesifikasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Halaman Produk per Website",
@@ -8931,6 +9584,7 @@
     "AI ▸ Aplikasi Tersambung",
     "Studio ▸ Otomasi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar pengguna",
@@ -8999,6 +9653,7 @@
     "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
     "Kontak ▸ Kebersihan Duplikat ▸ Jejak Penggabungan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kandidat Duplikat",
@@ -9070,6 +9725,7 @@
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka User",
@@ -9132,6 +9788,7 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Ringkasan",
@@ -9214,6 +9871,7 @@
     "WhatsApp ▸ Persetujuan Promosi",
     "WhatsApp ▸ Kendali Kirim Otomatis"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kampanye",
@@ -9291,6 +9949,7 @@
     "AI ▸ Paket Tindakan",
     "AI ▸ Kebijakan Agen"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Log Audit",
@@ -9761,6 +10420,7 @@
     "Email Marketing ▸ Konfigurasi ▸ Pelacak Link",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pengunjung",
@@ -9838,6 +10498,7 @@
    "menu_paths": [
     "Pengaturan ▸ Pencadangan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pencadangan",
@@ -9896,6 +10557,20 @@
     "Payroll ▸ Dashboard",
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tim/01-periode.webp",
+     "alt": "Jendela Pay Run Baru dengan Struktur Gaji, Periode, dan tombol Lanjutkan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tim/02-slip.webp",
+     "alt": "Daftar delapan slip gaji November 2026 dengan total biaya perusahaan dan gaji bersih"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tim/04-pay-run.webp",
+     "alt": "Kartu Pay Run November 2026 dengan tombol Validasi yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -9966,6 +10641,12 @@
     "Cuti ▸ Manajemen ▸ Cuti",
     "Cuti ▸ Overview"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/absensi-dan-cuti/04-cuti.webp",
+     "alt": "Cuti Fajar 11 sampai 12 Januari 2027 dengan status Disetujui"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar cuti",
@@ -10030,6 +10711,20 @@
     "Planning ▸ Jadwal ▸ Jadwal per Sumber Daya",
     "Planning ▸ Jadwal ▸ Shift Terbuka",
     "Planning ▸ Jadwal ▸ Terbitkan & Kirim"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/planning/01-shift.webp",
+     "alt": "Shift Fajar pada 4 Januari 2027 pukul 07.00 sampai 15.00 dengan peran Teknisi"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/planning/03-jadwal.webp",
+     "alt": "Jadwal minggu 4 sampai 10 Januari 2027 dengan shift Fajar dan Bayu, serta tombol Terbitkan dan Kirim yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/planning/04-terbitkan.webp",
+     "alt": "Jendela Terbitkan dan Kirim Jadwal untuk 4 sampai 10 Januari 2027 dengan dua shift"
+    }
    ],
    "deep_links": [
     {
@@ -10097,6 +10792,7 @@
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar masuk kerja",
@@ -10156,6 +10852,7 @@
     "Absensi ▸ Koreksi Absensi",
     "Absensi ▸ Manajemen ▸ Masalah Absensi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -10229,6 +10926,7 @@
    "menu_paths": [
     "Kepegawaian Saya"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -10289,6 +10987,7 @@
     "Payroll ▸ Laporan ▸ Slip Gaji ▸ Slip Gaji",
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rekap Setoran",
@@ -10368,6 +11067,7 @@
     "Payroll ▸ Slip Gaji ▸ Pay Run",
     "Payroll ▸ Konfigurasi ▸ Aturan THR"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Siapkan THR",
@@ -10449,6 +11149,7 @@
     "Payroll ▸ Kehadiran ▸ Pengajuan Lembur",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka lembur saya",
@@ -10516,6 +11217,7 @@
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Kasbon"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka kasbon",
@@ -10583,6 +11285,12 @@
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/karyawan/03-versi.webp",
+     "alt": "Dua tanggal versi data Fajar, tombol tambah, dan Gaji Dasar Rp 6.500.000 yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -10652,6 +11360,16 @@
     "Karyawan ▸ Manajemen",
     "Sign ▸ Dokumen",
     "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/tanda-tangan/02-permintaan.webp",
+     "alt": "Permintaan tanda tangan dengan dua penandatangan dan tombol Kirim"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tanda-tangan/04-selesai.webp",
+     "alt": "Permintaan tanda tangan yang sudah selesai dengan tombol Unduh Dokumen dan Unduh Sertifikat"
+    }
    ],
    "deep_links": [
     {
@@ -10736,6 +11454,20 @@
     "Appraisal ▸ Appraisal",
     "Kepegawaian Saya"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/penilaian-kinerja/02-kampanye.webp",
+     "alt": "Jendela Kampanye Appraisal dengan Fajar Nugroho dan tombol Jadwalkan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/penilaian-kinerja/03-karyawan.webp",
+     "alt": "Umpan Balik Karyawan yang sudah diisi Fajar dengan sakelar Bagikan ke Penilai yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/penilaian-kinerja/04-selesai.webp",
+     "alt": "Penilaian Fajar berstatus Selesai dengan Rating Akhir Melebihi ekspektasi yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Luncurkan kampanye",
@@ -10812,6 +11544,7 @@
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -10879,6 +11612,7 @@
     "Absensi ▸ Manajemen ▸ Impor Mesin Absen",
     "Absensi ▸ Manajemen ▸ Masalah Absensi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka impor mesin absen",
@@ -10935,6 +11669,7 @@
     "Kepegawaian Saya",
     "Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka perubahan rekening",
@@ -11000,6 +11735,7 @@
    "menu_paths": [
     "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka dokumen karyawan",
@@ -11058,6 +11794,7 @@
     "Appraisal ▸ Konfigurasi ▸ Templat Appraisal",
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka penilaian",
@@ -11123,6 +11860,7 @@
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan",
     "Kinerja ▸ Tim ▸ Radar Beban"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka peta keahlian",
@@ -11200,6 +11938,16 @@
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Perekrutan ▸ Lamaran ▸ Lembar Wawancara"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perekrutan/03-papan.webp",
+     "alt": "Papan lamaran Teknisi AC dengan Doni Kusuma di tahap Baru dan Sari Melati di Wawancara Pertama"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/perekrutan/02-pelamar.webp",
+     "alt": "Lamaran Sari Melati pada tahap Wawancara Pertama dengan evaluasi tiga bintang dan tombol Tolak yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka lamaran",
@@ -11269,6 +12017,7 @@
     "Karyawan ▸ Manajemen",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Karyawan",
@@ -11338,6 +12087,7 @@
     "Cuti ▸ Manajemen ▸ Cuti",
     "Karyawan ▸ Manajemen"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka daftar cuti",
@@ -11405,6 +12155,12 @@
    "menu_paths": [
     "Karyawan ▸ Manajemen"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/karyawan/03-versi.webp",
+     "alt": "Dua tanggal versi data Fajar, tombol tambah, dan Gaji Dasar Rp 6.500.000 yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Karyawan",
@@ -11465,6 +12221,12 @@
     "Kinerja ▸ Tim ▸ Tambahan Orang",
     "Perekrutan ▸ Lamaran ▸ Berdasarkan Jabatan Kerja",
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perekrutan/01-lowongan.webp",
+     "alt": "Lowongan Teknisi AC dengan nama jabatan, departemen, pewawancara, dan tombol Lamaran yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -11546,6 +12308,7 @@
     "Absensi ▸ Konfigurasi ▸ Pengaturan",
     "Karyawan ▸ Manajemen"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Pengaturan Absensi",
@@ -11625,6 +12388,7 @@
     "Payroll ▸ Slip Gaji ▸ Slip Gaji",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Dashboard Payroll",
@@ -11698,6 +12462,7 @@
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
     "Payroll ▸ Dashboard"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Karyawan",
@@ -11764,6 +12529,7 @@
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rekap Pajak Tahunan",
@@ -11834,6 +12600,7 @@
     "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka rencana keluar",
@@ -11901,6 +12668,7 @@
     "Payroll ▸ Slip Gaji ▸ Kejanggalan",
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka pay run",
@@ -11979,6 +12747,7 @@
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
     "Kepegawaian Saya"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka komisi bulanan",
@@ -12047,6 +12816,7 @@
     "Karyawan ▸ Berkas dan Aset ▸ Penghargaan dan Peringatan",
     "Karyawan ▸ Manajemen"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Penghargaan dan Peringatan",
@@ -12114,6 +12884,16 @@
     "Kinerja ▸ Penilaian ▸ Catatan Pendampingan",
     "Kinerja ▸ Penilaian ▸ Rencana Perbaikan"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/kinerja-kerja/13-pendampingan.webp",
+     "alt": "Catatan pendampingan Fajar dengan Bagikan ke Karyawan menyala dan tombol Buat Rencana Perbaikan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/kinerja-kerja/14-rencana.webp",
+     "alt": "Rencana perbaikan dengan ukuran Kecepatan, target 85, dan tenggat 29 Januari 2027"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Catatan Pendampingan",
@@ -12178,6 +12958,7 @@
    "menu_paths": [
     "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Jejak Audit",
@@ -12235,6 +13016,7 @@
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kebijakan SDM",
@@ -12295,6 +13077,12 @@
     "Cuti ▸ Konfigurasi ▸ Libur Perusahaan",
     "Cuti ▸ Manajemen ▸ Alokasi",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/absensi-dan-cuti/03-jatah.webp",
+     "alt": "Jendela Alokasi Kelompok Baru dengan periode, tipe waktu, jumlah 12 hari, dan tombol Alokasikan Cuti yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -12378,6 +13166,7 @@
    "menu_paths": [
     "Karyawan ▸ Wawasan ▸ Survei Karyawan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Survei Karyawan",
@@ -12438,6 +13227,12 @@
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/persetujuan/04-putuskan.webp",
+     "alt": "Permintaan pompa vakum yang menunggu keputusan dengan tombol Setujui dan Tolak"
+    }
    ],
    "deep_links": [
     {
@@ -12506,6 +13301,7 @@
     "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Tunjuk Pengganti Penyetuju",
@@ -12570,6 +13366,20 @@
    "menu_paths": [
     "Kinerja ▸ Kinerja Saya",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/kinerja-kerja/02-rinci.webp",
+     "alt": "Rincian tiket dengan Waktu aktif 33 jam, garis waktu, dan tombol Ajukan klarifikasi yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/kinerja-kerja/03-klarifikasi.webp",
+     "alt": "Jendela Ajukan Klarifikasi atau Koreksi berisi 16 jam dan alasan klinik tutup"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/kinerja-kerja/04-putusan.webp",
+     "alt": "Pengajuan Fajar dengan tombol Setujui dan Catatan Keputusan yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -12639,6 +13449,7 @@
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Kendali Penjualan",
@@ -12714,6 +13525,7 @@
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Rekomendasi",
@@ -12795,6 +13607,7 @@
     "Laporan Penjualan ▸ Scorecard Sales",
     "Laporan Penjualan ▸ Laporan Terkunci"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Target",
@@ -12881,6 +13694,7 @@
     "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Gerbang Persetujuan",
@@ -12958,6 +13772,7 @@
     "Kinerja ▸ Tim ▸ Beban Kerja",
     "Kinerja ▸ Pekerjaan ▸ Penjelajah SLA"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Peta Hambatan",
@@ -13044,6 +13859,7 @@
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
     "Kinerja ▸ Pekerjaan ▸ Riwayat Hasil"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Periode",
@@ -13120,6 +13936,7 @@
     "Insights ▸ Rekomendasi",
     "Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Aturan",
@@ -13198,6 +14015,7 @@
     "Payroll ▸ Komisi ▸ Komisi Bulanan",
     "Payroll ▸ Komisi ▸ Pembagian Komisi"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Komisi Bulanan",
@@ -13278,6 +14096,7 @@
     "CRM ▸ Penjualan ▸ Pipeline Saya",
     "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Buka Laporan Tim",
@@ -13359,6 +14178,16 @@
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Buku Besar",
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Audit Trail",
     "Dokumen"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/laporan-app/01-neraca-saldo.webp",
+     "alt": "Neraca Saldo semua akun dengan pilihan Periode cepat dan tombol Ekspor XLSX yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/laporan-app/02-buku-besar.webp",
+     "alt": "Buku Besar dengan akun Penjualan dibuka sehingga jurnalnya terlihat"
+    }
    ],
    "deep_links": [
     {
@@ -13462,6 +14291,16 @@
     "Payroll ▸ Slip Gaji ▸ Pay Run",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau",
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/perekrutan/04-karyawan.webp",
+     "alt": "Data karyawan baru Sari Melati dengan email kantor dan Jabatan Kerja Teknisi AC yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/tim/03-slip-wulan.webp",
+     "alt": "Slip gaji Wulan Handayani dengan tab Perhitungan Gaji terbuka"
+    }
    ],
    "deep_links": [
     {
@@ -13596,6 +14435,7 @@
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Sales: Penawaran",
@@ -13740,6 +14580,20 @@
     "Produk Intelijen ▸ Komersial ▸ Versi Penawaran",
     "Penjualan ▸ Order ▸ Penawaran"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/inquiry/03-discovery.webp",
+     "alt": "Kebutuhan Pengering Udara Ruangan tanpa produk, dengan Tugas Discovery yang sudah dibuat"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/sourcing/02-biaya.webp",
+     "alt": "Hasil analisis biaya DH-20: nilai barang 26.000.000, biaya mendarat total 30.000.000, dan 3.000.000 per unit"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/inquiry/04-inquiry.webp",
+     "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
+    }
+   ],
    "deep_links": [
     {
      "label": "Sales: Ruang Kerja Inquiry",
@@ -13876,6 +14730,7 @@
     "Insights ▸ Rekomendasi",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Pembelian: Order Pembelian",
@@ -14003,6 +14858,16 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Pengembalian",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
    ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/mutu/04-peringatan.webp",
+     "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/faktur-app/04-nota-kredit.webp",
+     "alt": "Draf nota kredit untuk 1 AC senilai Rp 4.440.000,00 dengan kuantitas dan tombol Konfirmasi yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Pembelian: Klaim Pemasok",
@@ -14121,6 +14986,16 @@
     "Produk Intelijen ▸ Konten ▸ Konten",
     "Produk Intelijen ▸ Konten ▸ Antrean Publikasi",
     "Penjualan ▸ Order ▸ Penawaran"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/inquiry/05-tak-terpenuhi.webp",
+     "alt": "Daftar Permintaan Tak Terpenuhi berisi empat permintaan Pengering Udara Ruangan dari tiga pelanggan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/analitik-produk/01-permintaan.webp",
+     "alt": "Analitik Permintaan dengan kartu angka dan saran untuk meminta Discovery Pengering Udara Ruangan"
+    }
    ],
    "deep_links": [
     {
@@ -14286,6 +15161,7 @@
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "HR: Karyawan",
@@ -14411,6 +15287,20 @@
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laba Rugi",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Buku"
+   ],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/inventaris/02-hitung.webp",
+     "alt": "Daftar Inventaris Fisik. Baris Filter HEPA SK-200 berisi Dihitung 18 dan Selisih -2, dengan tombol Terapkan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/laporan/01-laba-rugi.webp",
+     "alt": "Laporan Laba Rugi 2026 dengan baris Laba Kotor dan Laba Bersih Rp 14.450.000 yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/laporan/02-neraca.webp",
+     "alt": "Laporan Neraca dengan baris Aset Lancar Lainnya dan Utang Usaha yang ditandai"
+    }
    ],
    "deep_links": [
     {
@@ -14580,6 +15470,7 @@
     "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
    ],
+   "images": [],
    "deep_links": [
     {
      "label": "Sales: Alat Pelanggan",

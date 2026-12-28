@@ -18,6 +18,12 @@ npm ci && npm run periksa
 2. Jalankan langkahnya di server uji. Nama menu dan tombol harus sama dengan layar.
 3. Modul baru didaftarkan di `src/data/cakupan.mjs`.
 
+## Panduan kerja sehari-hari
+
+Halaman `/panduan/` dibuat dari [`docs/tutorials`](../docs/tutorials/README.md) setiap kali situs dibangun, jadi isinya tidak ditulis dua kali dan tidak ikut di git (`src/content/docs/panduan/`). Kasus `admin_only` dan `management_only` tidak ikut terbit. Situs terbit ulang sendiri bila `docs/tutorials` berubah di `master`.
+
+Gambarnya dipasang lewat [`docs/tutorials/gambar.json`](../docs/tutorials/gambar.json), memakai nama berkas di `src/assets/layar/`. Pilih hanya gambar yang layarnya sama dengan langkah di kasusnya.
+
 ## Server uji dan gambar
 
 Server uji memakai server database sendiri dan port 8075, tanpa kunci AI, tanpa WhatsApp, dan tanpa server email.

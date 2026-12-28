@@ -2,3 +2,4 @@ node_modules/
 dist/
 .astro/
 .sandi-latihan
+src/content/docs/panduan/
