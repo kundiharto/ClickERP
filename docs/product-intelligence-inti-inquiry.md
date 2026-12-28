@@ -29,6 +29,7 @@ Rujukan: `docs/product-intelligence/`. Dokumen ini mencatat apa yang **benar-ben
 2. Penyetuju Harga: **Buka Persetujuan** → Setujui. Versi aktif otomatis bila sudah mulai berlaku.
 3. Verifikator Teknis: verifikasi lulus (tanpa ini R03 memblokir).
 4. Sales: dari lead → **Buat Inquiry** → **Cocokkan Produk** → **Pilih** → **Penawaran Cepat**.
+5. Lead ganda: centang keduanya di daftar CRM, lalu pilih **Tindakan ▸ Gabung**. Inquiry, pesan, lampiran, jadwal, dan penawarannya berkumpul di lead yang tersisa.
 
 ## 4. Uji otomatis
 Tag `clickerp_pi_core`, `clickerp_pi_inquiry`, dan `test_pi_e2e` (tag `clickerp_roles`).

@@ -530,3 +530,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - Perbaikan dan bongkar bawaan selalu menuntut nomor. Dipakai penanda `serial_placeholder` yang dihapus lagi dari stok.
 - Diatur per perusahaan: kapan nomornya diminta. Berlaku untuk semua perusahaan: barang apa yang dilacak.
 
+
+## 2026-12-28 — Gabung lead dan nomor cabang pajak, branch `fix/lead-dan-nitku`
+
+- **Gabung lead ✅** Tautan Inquiry melarang penghapusan lead, jadi Inquiry harus dipindahkan di `_merge_dependences`.
+- **NITKU cabang ✅** Dua kolom untuk nomor yang sama disatukan; sumbernya identitas TKU per kontak di inti.
+- **Pelajaran:** kontak anak yang baru dibuat belum menerima NPWP induknya saat kolom terbalik (inverse) dijalankan, jadi bandingkan dengan perusahaan induknya.

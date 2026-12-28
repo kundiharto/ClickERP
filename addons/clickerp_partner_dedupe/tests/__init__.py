@@ -5,3 +5,4 @@ from . import test_gate
 from . import test_zf2
 from . import test_zf3
 from . import test_import_check
+from . import test_nitku

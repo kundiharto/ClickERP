@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Gabung lead dan nomor cabang pajak
+
+- **Gabung lead (`clickerp_pi_inquiry`):** Inquiry dipindahkan ke lead yang tersisa sebelum lead lain dihapus, juga bila penggabungnya tidak punya hak Inquiry.
+- **NITKU (`clickerp_partner_dedupe`):** `nitku_code` tidak lagi disimpan sendiri. Kolomnya menampilkan dan mengisi identitas TKU bawaan, sumber yang dibaca e-Faktur. NITKU yang tidak cocok dengan NPWP ditolak. Isian lama dipindahkan saat pembaruan.
+- **e-Faktur (`clickerp_l10n_id_tax`):** nomor pembeli mengikuti kontak di faktur, seperti nama dan alamatnya. Kolom NITKU di ekspor Masa PPN juga. TKU harus 6 digit.
+- **`tools/periksa_readme.py`** memeriksa peta modul tutorial, karena modul yang belum dipetakan menggagalkan penerbitan situsnya di GitHub.
+- **Hasil tes:** 881 tes di dua database, mencakup `clickerp_roles` seluruhnya serta modul kontak, pajak, dan Inquiry, ditambah 52 tes di database kecil yang memuat semua tes e-Faktur bawaan. Enam kegagalan berasal dari susunan modul di database uji; semuanya lulus saat diulang dengan susunan yang sesuai.
+- **Dicoba di salinan data server:** pembaruannya tanpa galat; dua lead digabung beserta dua Inquiry dan dua penawarannya; faktur atas nama cabang bernomor `000007`, sedangkan kantor pusat tetap `000000`. Belum dicoba lewat layar.
+- **Belum diuji:** mengunggah berkas cabang ke Coretax.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_partner_dedupe,clickerp_l10n_id_tax,clickerp_pi_inquiry,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Nomor seri
 
 - **Modul baru `clickerp_serial`.** Nomor, telusur, dan nilai persediaannya memakai mesin stok bawaan. Rancangannya di [docs/rancangan/nomor-seri.md](docs/rancangan/nomor-seri.md).

@@ -37,7 +37,15 @@ Dibangun di atas `l10n_id` (bagan akun & pajak PPN) dan `l10n_id_efaktur_coretax
 ## 3. NPWP / NIK / NITKU pada mitra
 - Kolom **NPWP (vat)** bawaan tetap sumber NPWP. `clickerp_npwp` (terhitung) = 16 digit: NPWP 15 digit diberi awalan `0`; bila `vat` kosong dan **NIK** 16 digit terisi, NIK dipakai (PMK 112/2022: NIK berfungsi sebagai NPWP orang pribadi).
 - `clickerp_has_npwp` menentukan tarif normal vs **tarif tanpa NPWP**. Modul **tidak memeriksa status aktivasi NIK/NPWP** di DJP: NIK yang belum aktif di DJP tetap dianggap punya NPWP (lihat butir 3 "perlu diverifikasi").
-- `clickerp_nitku` = NPWP 16 digit + 6 digit TKU (sumber: identitas tambahan `ID_TKU`; kosong → `000000`).
+- `clickerp_nitku` = NPWP 16 digit + 6 digit TKU (sumber: identitas tambahan `ID_TKU`; kosong → `000000`). TKU harus 6 digit.
+
+**Faktur untuk cabang pelanggan**
+
+1. Buat cabangnya sebagai kontak di bawah perusahaan induknya.
+2. Isi **NITKU** di tab **Identitas & Duplikat**. Cukup 6 digit terakhirnya; NPWP-nya mengikuti induk.
+3. Pilih cabang itu sebagai alamat faktur di pesanan, atau sebagai pelanggan di fakturnya.
+
+Nama, alamat, dan nomor cabang di berkas e-Faktur mengikuti kontak di faktur. Orang di bawah cabang memakai nomor cabangnya. Bila barangnya dikirim ke cabang tetapi fakturnya atas nama kantor pusat, berkasnya tetap memakai nomor kantor pusat; tanyakan ke konsultan pajak bila pelanggan meminta lain.
 
 ## 4. Hasil riset regulasi (diakses 2026-12-20)
 Legenda: [P] primer terbaca · [S] sekunder · [TV] tidak terverifikasi.

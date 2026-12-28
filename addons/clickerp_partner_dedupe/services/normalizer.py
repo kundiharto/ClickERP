@@ -7,7 +7,7 @@ import re
 from typing import NamedTuple
 
 from odoo.addons.clickerp_smartfill.lib.identifiers import (  # noqa: F401  (diekspor ulang untuk pemakai `nz.*`)
-    normalize_nik, normalize_nitku, normalize_phone_e164, normalize_tax_id, plain_text, strip_accents)
+    digits, normalize_nik, normalize_nitku, normalize_phone_e164, normalize_tax_id, plain_text, strip_accents)
 
 # --------------------------------------------------------------------- umum
 

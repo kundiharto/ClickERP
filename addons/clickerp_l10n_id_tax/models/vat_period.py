@@ -263,7 +263,7 @@ class VatPeriod(models.Model):
         for l in self.line_ids.filtered(lambda x: not direction or x.direction == direction):
             rows.append([
                 'Keluaran' if l.direction == 'out' else 'Masukan', l.fp_number or '', l.fp_date and l.fp_date.isoformat() or '',
-                l.kode_transaksi or '', l.partner_id.name or '', l.partner_id.clickerp_npwp or '', l.partner_id.clickerp_nitku or '',
+                l.kode_transaksi or '', l.partner_id.name or '', l.partner_id.clickerp_npwp or '', (l.move_id.partner_id or l.partner_id).clickerp_nitku or '',
                 l.move_id.name or '', l.dpp, l.vat, l.collected, dict(l._fields['credit'].selection).get(l.credit, '') if l.direction == 'in' else '',
                 l.issue or ''])
         return rows

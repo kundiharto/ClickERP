@@ -97,12 +97,12 @@ class TestDedupeEngine(TransactionCase):
         with self.assertRaises(ValidationError):
             self.company('PT Pajak Dua', vat='012345678901000')
         # cabang di bawah induk sama dengan NITKU berbeda boleh
-        hq = self.company('PT Induk', vat='02.345.678.9-012.000', nitku_code='0234567890120000000001')
-        b1 = self.company('Cabang 1', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0234567890120000000002')
-        b2 = self.company('Cabang 2', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0234567890120000000003')
+        hq = self.company('PT Induk', vat='02.345.678.9-012.000', nitku_code='0023456789012000000001')
+        b1 = self.company('Cabang 1', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0023456789012000000002')
+        b2 = self.company('Cabang 2', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0023456789012000000003')
         self.assertTrue(b1 and b2)
         with self.assertRaises(ValidationError):
-            self.company('Cabang 3 sama', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0234567890120000000002')
+            self.company('Cabang 3 sama', vat='02.345.678.9-012.000', parent_id=hq.id, nitku_code='0023456789012000000002')
         # arsip membebaskan NPWP
         a.active = False
         self.assertTrue(self.company('PT Pajak Tiga', vat=NPWP1))

@@ -14,6 +14,11 @@ class CrmLead(models.Model):
         for lead in self:
             lead.pi_inquiry_count = len(lead.pi_inquiry_ids) if allowed else 0
 
+    def _merge_dependences(self, opportunities):
+        """Inquiry ikut pindah ke lead yang tersisa. Tanpa ini, lead yang punya Inquiry tidak bisa digabung karena tidak boleh dihapus."""
+        super()._merge_dependences(opportunities)
+        opportunities.sudo().pi_inquiry_ids.write({'lead_id': self.id})   # semua Inquiry, juga yang tidak boleh dibuka penggabungnya
+
     def _pi_inquiry_defaults(self):
         """Satu-satunya pemetaan Lead → Inquiry (tombol, onchange, dan create memakai ini). Hanya nilai yang memang ada."""
         self.ensure_one()

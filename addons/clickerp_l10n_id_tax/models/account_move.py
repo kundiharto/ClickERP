@@ -138,6 +138,11 @@ class AccountMove(models.Model):
                 'view_mode': 'list,form', 'domain': [('move_id', '=', self.id)]}
 
     # ------------------------------------------------------------------ pemotongan otomatis
+    def _l10n_id_coretax_build_invoice_vals(self, vals):
+        """Nama dan alamat pembeli di e-Faktur mengikuti kontak di fakturnya, jadi nomor cabangnya juga, bukan nomor kantor pusat."""
+        super()._l10n_id_coretax_build_invoice_vals(vals)
+        vals['BuyerIDTKU'] = self.commercial_partner_id.vat + self.partner_id._clickerp_tku()
+
     def _post(self, soft=True):
         self.filtered(lambda m: m.move_type == 'in_invoice')._clickerp_check_before_post()
         posted = super()._post(soft)

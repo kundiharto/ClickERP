@@ -96,7 +96,7 @@
    }
   },
   "files": {
-   "addons/clickerp_partner_dedupe/models/res_partner.py": "7bc875baf508c3e9",
+   "addons/clickerp_partner_dedupe/models/res_partner.py": "7ed671d281dae18a",
    "addons/clickerp_partner_dedupe/static/src/radar/radar.xml": "e5b12c9f03f6c24c"
   }
  },
@@ -2967,7 +2967,7 @@
   "files": {
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
-   "docs/pajak-indonesia.md": "d8920f2096c5961e"
+   "docs/pajak-indonesia.md": "2bb057942134684d"
   }
  },
  "FIN-L1-05": {
@@ -3174,8 +3174,8 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "b33b804e046f1497"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "84a1dc7490acfa46",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "9317e0f18cfff307"
   }
  },
  "FIN-L2-02": {
@@ -3240,7 +3240,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "84a1dc7490acfa46",
    "addons/clickerp_l10n_id_tax/models/tax_object.py": "9dcd4233430ea140",
    "addons/clickerp_l10n_id_tax/models/withholding.py": "b4491461c037d853"
   }
@@ -3605,7 +3605,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "84a1dc7490acfa46"
   }
  },
  "FIN-L2-07": {
@@ -4058,7 +4058,7 @@
   "files": {
    "addons/clickerp_roles/models/cancelled_money.py": "7bba8c187393d3b5",
    "addons/clickerp_sale_control/models/cancel.py": "d72084a45af818a5",
-   "docs/pajak-indonesia.md": "d8920f2096c5961e"
+   "docs/pajak-indonesia.md": "2bb057942134684d"
   }
  },
  "FIN-L3-05": {
@@ -4455,9 +4455,9 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "84a1dc7490acfa46",
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "b33b804e046f1497",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "9317e0f18cfff307",
    "addons/clickerp_l10n_id_tax/views/tax_views.xml": "f38be64ba58c69bd",
    "addons/clickerp_l10n_id_tax/wizard/vat_close.py": "2c4c955a5ee2b4e8"
   }
@@ -8980,7 +8980,7 @@
    }
   },
   "files": {
-   "docs/partner-dedupe-and-places.md": "5811e1c260cef8d3"
+   "docs/partner-dedupe-and-places.md": "2be99562784003e1"
   }
  },
  "ITM-L3-01": {
@@ -9231,7 +9231,7 @@
    }
   },
   "files": {
-   "addons/clickerp_partner_dedupe/tests/test_dedupe_engine.py": "caa2faba7eaa48da",
+   "addons/clickerp_partner_dedupe/tests/test_dedupe_engine.py": "8726bd71c777053e",
    "addons/clickerp_partner_dedupe/wizard/merge_wizard.py": "225db5eb9c83e355"
   }
  },
@@ -14597,7 +14597,7 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_inquiry/models/crm_lead.py": "3d6bb863cc9b54b4",
+   "addons/clickerp_pi_inquiry/models/crm_lead.py": "0273d328ccc27400",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",

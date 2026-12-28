@@ -105,5 +105,12 @@ class Gambar(unittest.TestCase):
         self.assertIn('tidak dipakai', self.periksa('tanpa gambar'))
 
 
+class PetaTutorial(unittest.TestCase):
+    def test_modul_yang_belum_masuk_peta_disebut(self):
+        peta = "  clickerp_a: ['A', 'mulai/a'],\n  ...P('x', 'clickerp_b lain'),\n// clickerp_c menyusul\n"
+        self.assertEqual(alat.periksa_peta({'clickerp_a', 'clickerp_b'}, peta), [])
+        self.assertEqual(alat.periksa_peta({'clickerp_a', 'clickerp_c'}, peta), ['Modul belum ada di tutorial/src/data/cakupan.mjs: clickerp_c'])
+
+
 if __name__ == '__main__':
     unittest.main()

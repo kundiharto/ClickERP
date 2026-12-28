@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Periksa README dan CHANGELOG: semua modul tercatat, jumlahnya benar, tautan lokal hidup, jam tiap pembaruan tertulis benar, dan gambarnya ada.
+"""Periksa README dan CHANGELOG: semua modul tercatat dan masuk peta tutorial, jumlahnya benar, tautan lokal hidup, jam tiap pembaruan tertulis benar, dan gambarnya ada.
 
 Cara menambah pembaruan dan gambar: docs/MERAWAT_README.md"""
 import re
@@ -116,6 +116,11 @@ def jangkar(teks):
     return hasil
 
 
+def periksa_peta(modul, peta):
+    dipetakan = set(re.findall(r"\bclickerp_\w+", re.sub(r"^\s*//.*$", "", peta, flags=re.M)))
+    return [f"Modul belum ada di tutorial/src/data/cakupan.mjs: {m}" for m in sorted(modul - dipetakan)]
+
+
 def main():
     readme = (AKAR / "README.md").read_text(encoding="utf-8")
     galat = []
@@ -125,6 +130,9 @@ def main():
     galat += [f"Modul belum ada di README: {m}" for m in sorted(modul - set(tercatat))]
     galat += [f"Modul di README tidak ada di addons: {m}" for m in sorted(set(tercatat) - modul)]
     galat += [f"Modul tercatat dua kali: {m}" for m in sorted(set(tercatat)) if tercatat.count(m) > 1]
+
+    # Tanpa ini penerbitan situs tutorial di GitHub gagal, dan commit-nya bertanda silang merah.
+    galat += periksa_peta(modul, (AKAR / "tutorial/src/data/cakupan.mjs").read_text(encoding="utf-8"))
 
     for pola, tempat in ((r"badge/Modul-(\d+)-", "lencana"), (r"^(\d+) modul dalam", "bagian Aplikasi")):
         cocok = re.search(pola, readme, re.M)

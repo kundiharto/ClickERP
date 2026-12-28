@@ -1,3 +1,5 @@
+import re
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -17,7 +19,8 @@ class ResPartner(models.Model):
                                      'Untuk orang pribadi tanpa NPWP, dipakai NIK.')
     clickerp_has_npwp = fields.Boolean('Punya NPWP/NIK', compute='_compute_clickerp_npwp', compute_sudo=True)
     clickerp_nitku = fields.Char('NITKU (22 digit)', compute='_compute_clickerp_npwp', compute_sudo=True, groups=NUMBER_GROUPS,
-                                 help='NPWP 16 digit + 6 digit nomor tempat kegiatan usaha (kantor pusat 000000; diambil dari identitas tambahan ID_TKU bila ada).')
+                                 help='NPWP 16 digit + 6 digit nomor tempat kegiatan usaha (kantor pusat 000000). '
+                                      'Diambil dari TKU kontak ini, atau dari cabang dan perusahaan di atasnya.')
 
     clickerp_npwp_warning = fields.Char('Peringatan NPWP', compute='_compute_clickerp_npwp_warning', compute_sudo=True)
 
@@ -31,7 +34,23 @@ class ResPartner(models.Model):
             p.clickerp_npwp_warning = self.env._(
                 'NPWP terisi %s digit, seharusnya 15 atau 16. Selama belum diperbaiki, mitra ini dianggap tanpa NPWP.', n) if wrong else False
 
-    @api.depends('vat', 'clickerp_nik', 'additional_identifiers')
+    def _clickerp_tku(self):
+        """Enam digit nomor cabang: milik kontak ini, atau cabang dan perusahaan di atasnya. Kantor pusat 000000."""
+        partner = self
+        while partner:
+            if number := partner._get_additional_identifier('ID_TKU'):
+                return number
+            partner = partner.parent_id
+        return '000000'
+
+    @api.constrains('additional_identifiers')
+    def _check_clickerp_tku(self):
+        for p in self:
+            number = p._get_additional_identifier('ID_TKU')
+            if number and not re.fullmatch(r'[0-9]{6}', number):
+                raise ValidationError(self.env._('TKU harus 6 digit, misalnya 000007 (diisi: %s).', number))
+
+    @api.depends('vat', 'clickerp_nik', 'additional_identifiers', 'parent_id')
     def _compute_clickerp_npwp(self):
         for p in self:
             d = digits(p.vat)
@@ -44,10 +63,7 @@ class ResPartner(models.Model):
                 npwp = digits(p.clickerp_nik)
             p.clickerp_npwp = npwp
             p.clickerp_has_npwp = bool(npwp)
-            tku = ''
-            if npwp:
-                tku = digits(p._get_additional_identifier('ID_TKU') if hasattr(p, '_get_additional_identifier') else '') or '000000'
-            p.clickerp_nitku = npwp + tku.zfill(6)[-6:] if npwp else ''
+            p.clickerp_nitku = npwp + p._clickerp_tku() if npwp else ''
 
     def _search_clickerp_npwp(self, operator, value):
         if operator in ('=', '!=') and value is False:

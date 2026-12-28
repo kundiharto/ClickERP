@@ -95,6 +95,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - `03.00 WIB` · **Pay run menyebut siapa yang tertinggal.** Sebelum dihitung, jendelanya menyebut yang tidak dibuatkan slip, yang slipnya akan nol, dan yang belum punya rekening. [Panduan](docs/modul/sdm.md#payroll)
 - `03.00 WIB` · **Akun karyawan baru diminta sekali klik.** Permintaannya menjadi tugas administrator, dan undangan yang gagal terkirim kini dikatakan gagal. [Panduan](docs/modul/sdm.md#sdm-terpadu)
 
+**Lebih baik**
+
+- `17.26 WIB` · **Lead ganda yang sudah punya Inquiry bisa digabung.** Inquiry-nya ikut pindah ke lead yang tersisa. Sebelumnya penggabungannya selalu gagal. [Panduan](docs/product-intelligence-inti-inquiry.md)
+- `17.26 WIB` · **Faktur untuk cabang pelanggan memakai nomor cabangnya di e-Faktur.** Sebelumnya selalu tertulis kantor pusat walau NITKU cabangnya sudah diisi. Cukup ketik 6 digit terakhirnya. [Panduan](docs/pajak-indonesia.md)
+
 ## 27 Desember 2026
 
 **Baru**

@@ -4,7 +4,7 @@ from markupsafe import Markup, escape
 
 from odoo import api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import email_normalize
+from odoo.tools import SQL, email_normalize
 
 from ..services import normalizer as nz
 
@@ -44,7 +44,9 @@ class ResPartner(models.Model):
         return arch, view
 
     # ---- sumber baru (bukan turunan)
-    nitku_code = fields.Char('NITKU', index='btree_not_null', copy=False, help='NPWP 16 digit + 6 digit identitas cabang (22 digit).')
+    nitku_code = fields.Char('NITKU', compute='_compute_nitku_code', inverse='_inverse_nitku_code', search='_search_nitku_code',
+                             help='NPWP 16 digit + 6 digit nomor cabang (22 digit). Cukup ketik 6 digit terakhirnya. '
+                                  'Nomor ini dipakai di e-Faktur untuk faktur yang ditujukan ke cabang ini.')
     clickerp_nik = fields.Char('NIK', copy=False, groups=NIK_GROUPS, help='16 digit. Hanya terlihat oleh Manajer Duplikat Kontak.')
     external_place_id = fields.Char('ID Tempat (Maps)', index='btree_not_null', copy=False,
                                     help='Satu-satunya data Maps yang boleh disimpan permanen (ID tempat).')
@@ -89,6 +91,42 @@ class ResPartner(models.Model):
             p.street_normalized = nz.normalize_street(p.street, p.street2) or False
             p.address_fingerprint = nz.normalize_address_fingerprint(p.street, p.street2, p.zip, p.city) or False
 
+    @api.depends('additional_identifiers', 'npwp_normalized')
+    def _compute_nitku_code(self):
+        """Hanya tampilan: nomor cabangnya disimpan sebagai identitas TKU, tempat yang sama dengan yang dibaca e-Faktur."""
+        for p in self:
+            branch = p._get_additional_identifier('ID_TKU')
+            p.nitku_code = branch and (p.npwp_normalized.zfill(16) if p.npwp_normalized else '') + branch
+
+    def _inverse_nitku_code(self):
+        for p in self:
+            raw = (p.nitku_code or '').strip()
+            number = nz.digits(raw)
+            if raw and len(number) not in (6, 22):
+                raise ValidationError(self.env._('NITKU harus 22 digit, atau cukup 6 digit terakhirnya (diisi: %s).', raw))
+            npwp = p.npwp_normalized or p.commercial_partner_id.npwp_normalized   # cabang baru belum menerima NPWP induknya
+            npwp = npwp and npwp.zfill(16)
+            if len(number) == 22 and npwp and number[:16] != npwp:
+                raise ValidationError(self.env._('16 digit pertama NITKU %(nitku)s tidak sama dengan NPWP %(npwp)s. Periksa lagi nomornya.', nitku=raw, npwp=npwp))
+            if len(number) == 22 and not npwp:
+                p.vat = number[:16]
+            p._set_additional_identifier('ID_TKU', number[-6:])
+
+    def _search_nitku_code(self, operator, value):
+        """Di SQL, karena dipanggil setiap kali kontak dibuat untuk mencari cabang dengan NPWP yang sama."""
+        if operator not in ('in', 'ilike', 'like'):
+            return NotImplemented
+        self.env['res.partner'].flush_model(['additional_identifiers', 'npwp_normalized'])
+        number = SQL("(CASE WHEN npwp_normalized <> '' THEN lpad(npwp_normalized, 16, '0') ELSE '' END || (additional_identifiers ->> 'ID_TKU'))")
+        if operator == 'in':
+            wanted = [nz.digits(v) for v in value if v]
+            where = SQL('%s IN %s', number, tuple(wanted)) if wanted else SQL('FALSE')
+            if False in value:
+                where = SQL('(%s OR %s IS NULL)', where, number)
+        else:
+            where = SQL('%s LIKE %s', number, f'%{nz.digits(value) or value}%')
+        return [('id', 'in', SQL('(SELECT id FROM res_partner WHERE %s)', where))]
+
     @api.model
     def _dedupe_backfill(self, batch_size=2000):
         """Hitung ulang SEMUA bidang bayangan (idempoten, hanya menulis kolom bayangan; tidak menyentuh field tampilan).
@@ -111,7 +149,7 @@ class ResPartner(models.Model):
                            'type': 'success', 'sticky': False}}
 
     # --------------------------------------------------------------- hard block
-    @api.constrains('vat', 'nitku_code', 'clickerp_nik', 'external_place_id', 'parent_id', 'active', 'company_id',
+    @api.constrains('vat', 'additional_identifiers', 'clickerp_nik', 'external_place_id', 'parent_id', 'active', 'company_id',
                     'duplicate_override_reason')
     def _check_dedupe_hard_block(self):
         if self.env.context.get('skip_dedupe_check'):
