@@ -36,11 +36,25 @@ export class BankMatching extends Component {
             if (first) {
                 this.state.journalId = first.id;
                 await this.loadLines();
+                await this.showLine(this.props.action.context?.line_id);
             }
         } catch (e) {
             this.fail(e);
         } finally {
             this.state.loading = false;
+        }
+    }
+
+    /** Dibuka dari dokumen lain untuk satu mutasi: barisnya ditaruh paling atas dan panelnya langsung terbuka. */
+    async showLine(id) {
+        if (!id) {
+            return;
+        }
+        const index = this.state.lines.findIndex((l) => l.id === id);
+        const info = index >= 0 ? this.state.lines.splice(index, 1)[0] : await this.orm.call(ST, "clickerp_line_info", [[id]]);
+        this.state.lines.unshift(info);
+        if (!info.is_reconciled) {
+            await this.expand(this.state.lines[0]);
         }
     }
 

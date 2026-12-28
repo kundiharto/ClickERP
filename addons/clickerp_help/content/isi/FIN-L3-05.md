@@ -25,11 +25,11 @@ Pemiliknya pelanggan yang fakturnya sudah lewat jatuh tempo. Ia ditagih dua kali
 **Pengirimnya tidak dikenal**
 
 1. Buka barisnya di **Rekonsiliasi**. Cari dengan jumlahnya, lalu dengan potongan nama atau nomor di keterangannya.
-2. Bila tidak ketemu, biarkan barisnya terbuka. Jangan memilih akun pendapatan.
+2. Bila tidak ketemu, klik **Selidiki** di barisnya. Kasusnya terbuka dengan daftar kandidat dan tenggat. Jangan memilih akun pendapatan.
 
-> **Estafet ke Penjualan:** kirim tanggal, jumlah, dan keterangan mutasinya. Minta jawaban dengan batas hari yang jelas.
+> **Estafet ke Penjualan:** di kasus itu, klik **Tanyakan ke Penjualan**. Pertanyaannya tampil di Pekerjaan Saya orang yang Anda pilih, dan jawabannya kembali ke kasus.
 
-3. Setelah ada bukti dari pelanggannya, pilih fakturnya, lalu klik **Validasi**.
+3. Setelah ada bukti, klik **Konfirmasi Pemilik** dan isi dasarnya. Pilih **Catat pemiliknya saja** untuk langsung memilih fakturnya di Rekonsiliasi, lalu klik **Validasi**.
 
 **Jumlahnya lebih dari tagihan**
 
@@ -56,11 +56,11 @@ Pemiliknya pelanggan yang fakturnya sudah lewat jatuh tempo. Ia ditagih dua kali
 | Kelebihan lama tidak muncul di faktur lain | Dulu dibukukan lewat **Selisih / akun** tanpa nama pelanggan | Klik **tampilkan semua**, cari barisnya, klik **Batalkan**, lalu ulangi dari langkah 4 |
 | Kelebihannya hanya beberapa ratus rupiah | Pelanggan membulatkan | Isi akun selisih pembulatan di **Selisih / akun**, sesuai kebijakan perusahaan |
 | Satu transfer ternyata untuk beberapa faktur | Bukan kelebihan | Klik **Pilih** pada gabungan yang ditawarkan |
-| Dua pelanggan mengaku mengirim | Jumlahnya sama | Minta bukti transfer yang memuat tanggal dan jam |
+| Dua pelanggan mengaku mengirim | Jumlahnya sama | Klik **Sengketakan** di kasusnya, lalu minta bukti transfer yang memuat tanggal dan jam |
 | Uangnya salah kirim, bukan pelanggan kita | Salah nomor rekening | Jangan ditransfer balik ke rekening yang disebut lewat chat. Minta pengirim mengurusnya lewat banknya |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Tidak ada uang masuk yang dicatat sebagai pendapatan hanya karena pemiliknya belum diketahui.
 - [ ] Kelebihannya tampil sebagai kredit di faktur pelanggan itu.
-- [ ] Setiap baris yang masih terbuka punya orang yang sedang mencarinya.
+- [ ] Setiap baris yang masih terbuka punya kasus dengan penanggung jawab di **Dana Belum Dikenal**.

@@ -53,3 +53,4 @@ from . import test_quote_cost_alert
 from . import test_candidate_by_buyer
 from . import test_customer_calibration
 from . import test_cancelled_money
+from . import test_money_control

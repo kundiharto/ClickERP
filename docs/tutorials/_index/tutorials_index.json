@@ -2948,8 +2948,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_bank_reconcile/static/src/matching.js: berkas berubah"
+   ],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -4145,7 +4147,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "fin l3 05 transfer masuk tanpa keterangan atau lebih dari tagihannya uang pelanggan mengendap nama sementara pelanggannya terus ditagih cari pemilik uangnya menebak dan simpan kelebihannya atas yang benar finance ar ap tax sales b2b industri admin cs tidak dikenal bayar kelebihan kredit mutasi bank keuangan akuntansi transaksi rekonsiliasi faktur clickerp reconcile account penagihan dikerjakan oleh akuntan dibantu penjualan untuk mengenali pengirimnya dipakai saat ada jelas pemiliknya jumlahnya melebihi harus sudah diimpor hasil akhir setiap rupiah tercatat bisa lagi setoran tunai rp 1 5 juta karena bulan dekat dicatat sebagai pendapatan lain fakturnya lewat jatuh tempo ia dua kali lalu mengirim foto bukti setornya dengan kesal buka pilih rekeningnya 2 klik di satu baris lihat saran coba ketik kotak 3 tutup menekan validasi barisnya potongan nomor keterangannya bila ketemu biarkan terbuka jangan memilih akun estafet ke kirim tanggal jumlah mutasinya minta jawaban batas hari setelah tagihan 4 lunasi sisanya diikuti lunas itu tanyakan dikembalikan 6 lainnya tambah pada belum cocokkan dicocokkan tetap duduk rekening perantara jadi saldo banknya walau mengikuti kreditnya tampil berikutnya piutang layarnya meminta anda dulu menunggu perusahaan memakai buku bulanan sejak awal pencocokan dibatalkan kembali terjadi penyebab dilakukan tombol dipilih milik saja lama muncul dibukukan selisih tampilkan semua batalkan ulangi langkah hanya beberapa ratus membulatkan isi pembulatan sesuai kebijakan ternyata bukan gabungan ditawarkan mengaku sama memuat jam salah kita ditransfer balik disebut chat pengirim mengurusnya diketahui masih punya orang sedang mencarinya"
+   "searchable_text": "fin l3 05 transfer masuk tanpa keterangan atau lebih dari tagihannya uang pelanggan mengendap nama sementara pelanggannya terus ditagih cari pemilik uangnya menebak dan simpan kelebihannya atas yang benar finance ar ap tax sales b2b industri admin cs tidak dikenal bayar kelebihan kredit mutasi bank keuangan akuntansi transaksi rekonsiliasi faktur clickerp reconcile account penagihan dikerjakan oleh akuntan dibantu penjualan untuk mengenali pengirimnya dipakai saat ada jelas pemiliknya jumlahnya melebihi harus sudah diimpor hasil akhir setiap rupiah tercatat bisa lagi setoran tunai rp 1 5 juta karena bulan dekat dicatat sebagai pendapatan lain fakturnya lewat jatuh tempo ia dua kali lalu mengirim foto bukti setornya dengan kesal buka pilih rekeningnya 2 klik di satu baris lihat saran coba ketik kotak 3 tutup menekan validasi barisnya potongan nomor keterangannya bila ketemu selidiki kasusnya terbuka daftar kandidat tenggat jangan memilih akun estafet ke kasus itu tanyakan pertanyaannya tampil pekerjaan saya orang anda jawabannya kembali setelah konfirmasi isi dasarnya catat saja langsung tagihan 4 lunasi sisanya diikuti lunas dikembalikan 6 lainnya tambah pada belum mutasinya cocokkan dicocokkan tetap duduk rekening perantara jadi saldo banknya walau mengikuti kreditnya berikutnya piutang layarnya meminta dulu menunggu perusahaan memakai buku bulanan sejak awal pencocokan dibatalkan terjadi penyebab dilakukan tombol dipilih milik lama muncul dibukukan selisih tampilkan semua batalkan ulangi langkah hanya beberapa ratus membulatkan pembulatan sesuai kebijakan ternyata bukan gabungan ditawarkan mengaku sama sengketakan minta memuat tanggal jam salah kirim kita ditransfer balik disebut chat pengirim mengurusnya diketahui masih punya penanggung jawab dana"
   },
   {
    "id": "FIN-L3-06",
@@ -7016,8 +7018,11 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_roles/views/settings_menu.xml: berkas berubah",
+    "docs/IZIN_DAN_PERAN.md: berkas berubah"
+   ],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -7235,8 +7240,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "docs/IZIN_DAN_PERAN.md: berkas berubah"
+   ],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
    "last_verified_at": "2026-12-27",
    "menu_paths": [
@@ -7810,8 +7817,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_roles/__manifest__.py: berkas berubah"
+   ],
    "sandbox_anchor": null,
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -11688,8 +11697,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_roles/__manifest__.py: berkas berubah"
+   ],
    "sandbox_anchor": "Laporan tahun lalu yang bukunya sudah dikunci.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [

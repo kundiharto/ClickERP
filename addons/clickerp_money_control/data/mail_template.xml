@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_anchor" model="mail.template">
+        <field name="name">Uang Masuk: hash harian</field>
+        <field name="model_id" ref="model_clickerp_money_event"/>
+        <field name="subject">Hash jejak uang masuk {{ object.company_id.name }} nomor {{ object.sequence }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Simpan email ini. Isinya dipakai untuk memastikan jejak uang masuk tidak pernah diubah.</p>
+                <p>Catatan terakhir: <b t-out="object.sequence"/><br/>Waktu: <t t-out="object.happened_at"/> UTC<br/>Hash: <code t-out="object.hash"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

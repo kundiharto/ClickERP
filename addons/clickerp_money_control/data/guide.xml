@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_fund_asked" model="clickerp.guide.rule">
+        <field name="code">guide_fund_asked</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">1</field>
+        <field name="domain">[('asked_user_id', '=', uid), ('answer', '=', False), ('state', '!=', 'closed')]</field>
+        <field name="level">action</field>
+        <field name="title">Kenal dengan uang masuk ini?</field>
+        <field name="body">Keuangan belum tahu pemiliknya. Jawaban Anda membantu mereka; pencatatannya tetap dikerjakan Keuangan.</field>
+        <field name="steps">Klik “Jawab”.
+Kenal? Pilih pelanggannya. Tidak? Klik “Saya Tidak Mengenalinya”.</field>
+        <field name="highlight_buttons">action_answer</field>
+    </record>
+    <record id="guide_fund_match" model="clickerp.guide.rule">
+        <field name="code">guide_fund_match</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">5</field>
+        <field name="domain">[('state', 'in', ('new', 'candidate', 'investigating', 'unresolved')), ('level', 'in', ('exact', 'strong')), ('finding', 'not in', ('duplicate', 'paid_invoice'))]</field>
+        <field name="level">action</field>
+        <field name="title">Kandidatnya kuat dan tinggal dicocokkan</field>
+        <field name="body">Periksa alasannya di tabel Kandidat. Bila uangnya lebih, sisanya menjadi kredit pelanggan itu.</field>
+        <field name="steps">Klik “Cocokkan”.
+Perlu memilih sendiri? Klik “Buka di Rekonsiliasi”.</field>
+        <field name="highlight_buttons">action_match_best</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mencari pemilik uang ini</field>
+        <field name="reader_body">Belum ada yang dibukukan.</field>
+    </record>
+    <record id="guide_fund_paid" model="clickerp.guide.rule">
+        <field name="code">guide_fund_paid</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">4</field>
+        <field name="domain">[('state', 'not in', ('closed', 'identified')), ('finding', 'in', ('duplicate', 'paid_invoice'))]</field>
+        <field name="level">warning</field>
+        <field name="title">Mungkin pelanggan membayar dua kali</field>
+        <field name="body">Jangan langsung dikembalikan. Tawarkan dulu dipakai untuk tagihan lain.</field>
+        <field name="steps">Tanyakan ke pelanggan atau penjualannya.
+Sudah jelas? Klik “Konfirmasi Pemilik”, lalu pilih “Simpan sebagai kredit pelanggan”.</field>
+        <field name="highlight_buttons">action_owner</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Mungkin pelanggan membayar dua kali</field>
+    </record>
+    <record id="guide_fund_search" model="clickerp.guide.rule">
+        <field name="code">guide_fund_search</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('state', 'in', ('new', 'candidate', 'investigating')), ('level', 'not in', ('exact', 'strong')), ('finding', 'not in', ('duplicate', 'paid_invoice'))]</field>
+        <field name="level">action</field>
+        <field name="title">Pemilik uang ini belum jelas</field>
+        <field name="body">Uangnya aman di akun penampung. Jangan dicatat sebagai pendapatan hanya karena pemiliknya belum ketemu.</field>
+        <field name="steps">Lihat tabel Kandidat.
+Masih ragu? Klik “Tanyakan ke Penjualan”.
+Sudah ada bukti? Klik “Konfirmasi Pemilik”.</field>
+        <field name="highlight_buttons">action_ask</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mencari pemilik uang ini</field>
+        <field name="reader_body">Belum ada yang dibukukan.</field>
+    </record>
+    <record id="guide_fund_partial" model="clickerp.guide.rule">
+        <field name="code">guide_fund_partial</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">7</field>
+        <field name="domain">[('state', '=', 'matching')]</field>
+        <field name="level">action</field>
+        <field name="title">Sebagian uangnya sudah dipakai</field>
+        <field name="body">Sisanya masih menunggu tujuan.</field>
+        <field name="steps">Klik “Buka di Rekonsiliasi” untuk memasang sisanya.
+Tidak ada tagihan lain? Klik “Konfirmasi Pemilik”, lalu simpan sebagai kredit pelanggan.</field>
+        <field name="highlight_buttons">action_open_matching</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Keuangan sedang mencari pemilik uang ini</field>
+    </record>
+    <record id="guide_fund_unresolved" model="clickerp.guide.rule">
+        <field name="code">guide_fund_unresolved</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">3</field>
+        <field name="domain">[('state', '=', 'unresolved')]</field>
+        <field name="level">warning</field>
+        <field name="title">Tenggatnya sudah lewat dan pemiliknya belum ketemu</field>
+        <field name="body">Semakin lama, semakin sulit dilacak.</field>
+        <field name="steps">Minta bukti transfer ke pelanggan yang tagihannya terbuka, atau minta data pengirim ke bank.
+Klik “Selidiki” untuk memberi tenggat baru.</field>
+        <field name="highlight_buttons">action_investigate</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Pemilik uang ini belum ketemu sampai tenggatnya</field>
+    </record>
+    <record id="guide_fund_disputed" model="clickerp.guide.rule">
+        <field name="code">guide_fund_disputed</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">2</field>
+        <field name="domain">[('state', '=', 'disputed')]</field>
+        <field name="level">warning</field>
+        <field name="title">Kepemilikan uang ini disengketakan</field>
+        <field name="body">Uangnya tidak dicocokkan dari sini sampai sengketanya selesai.</field>
+        <field name="steps">Minta bukti transfer yang memuat tanggal dan jam dari setiap pihak.
+Sudah jelas? Klik “Sengketa Selesai”.</field>
+        <field name="highlight_buttons">action_investigate</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Kepemilikan uang ini disengketakan</field>
+    </record>
+    <record id="guide_fund_identified" model="clickerp.guide.rule">
+        <field name="code">guide_fund_identified</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">8</field>
+        <field name="domain">[('state', '=', 'identified')]</field>
+        <field name="level">info</field>
+        <field name="title">Pemiliknya sudah jelas, uangnya belum selesai</field>
+        <field name="body">Kasusnya selesai sendiri setelah uangnya dipasang ke faktur, menjadi kredit pelanggan, atau dikembalikan.</field>
+        <field name="steps">Belum dibukukan? Klik “Buka di Rekonsiliasi”, atau “Konfirmasi Pemilik” untuk memilih kredit atau titipan.</field>
+        <field name="highlight_buttons">action_open_matching</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Pemiliknya sudah jelas, uangnya belum selesai</field>
+    </record>
+    <record id="guide_fund_closed" model="clickerp.guide.rule">
+        <field name="code">guide_fund_closed</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">9</field>
+        <field name="domain">[('state', '=', 'closed')]</field>
+        <field name="level">success</field>
+        <field name="title">Selesai</field>
+        <field name="body">Uangnya sudah dibukukan ke tujuannya. Bila pencocokannya dibatalkan, kasus ini terbuka lagi.</field>
+    </record>
+</odoo>

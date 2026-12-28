@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_money_control.Matching" t-inherit="clickerp_bank_reconcile.Matching" t-inherit-mode="extension">
+        <xpath expr="//button[@title='Hapus Transaksi']" position="before">
+            <button t-if="line.amount &gt; 0" class="btn btn-sm btn-link" t-on-click="() => this.investigate(line)" title="Catat penanggung jawab dan tenggat untuk mencari pemilik uang ini">Selidiki</button>
+        </xpath>
+    </t>
+</templates>

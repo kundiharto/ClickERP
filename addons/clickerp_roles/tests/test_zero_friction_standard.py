@@ -16,7 +16,7 @@ BUDGET = 5
 TIERS = {'primary', 'secondary', 'advanced'}
 
 # Modul baru: setiap model kerjanya wajib ≤ BUDGET field wajib saat draf. Jangan dikurangi.
-ZERO_FRICTION_ENFORCED_MODULES = {'clickerp_smartfill', 'clickerp_pi_pricing', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'clickerp_mcp', 'clickerp_performance', 'clickerp_insights', 'clickerp_sale_control',
+ZERO_FRICTION_ENFORCED_MODULES = {'clickerp_smartfill', 'clickerp_money_control', 'clickerp_pi_pricing', 'clickerp_wa_hub', 'clickerp_ownership', 'clickerp_quotation', 'clickerp_mcp', 'clickerp_performance', 'clickerp_insights', 'clickerp_sale_control',
                                   'clickerp_pi_measure', 'clickerp_pi_capability', 'clickerp_project', 'clickerp_sales_marketing_report', 'clickerp_payroll_policy', 'clickerp_order_confirm',
                                   'clickerp_hcm', 'clickerp_hcm_time', 'clickerp_hcm_payroll', 'clickerp_hcm_commission', 'clickerp_hcm_growth', 'clickerp_hcm_recruit', 'clickerp_hcm_insight', 'clickerp_customer_calibration'}
 # Model dari modul lama yang sudah patuh dan dikunci agar tidak mundur.

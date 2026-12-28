@@ -16,6 +16,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Pinjaman](#pinjaman) | Jadwal angsuran, jurnal otomatis, dan analisis pinjaman. |
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
+| [Uang masuk dan pengembalian](#uang-masuk-dan-pengembalian) | Mencari pemilik uang masuk yang belum dikenal, dengan penanggung jawab, tenggat, dan jejaknya. |
 | [Biaya impor ke nilai stok](#biaya-impor-ke-nilai-stok) | Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
@@ -286,6 +287,56 @@ Pilih fakturnya, lalu klik **Lunasi, sisanya kredit** yang diikuti nama pelangga
 - Akun selisih dan model rekonsiliasi belum bisa digabung dengan dokumen yang mata uangnya berbeda dari rekeningnya. Catat biayanya sebagai transaksi terpisah.
 - Pencarian gabungan mencakup 40 dokumen terbuka per mitra dan paling banyak 8 dokumen per transfer. Di luar itu, pilih sendiri.
 - Baru diuji dengan data contoh, belum dengan mutasi rekening dolar sungguhan.
+
+## Uang masuk dan pengembalian
+
+`clickerp_money_control` — Uang masuk yang tidak selesai lewat pencocokan biasa punya penanggung jawab, tenggat, kandidat pemilik, dan jejak yang bisa diperiksa. Pengembalian dana lewat portal dan pencairannya belum tersedia.
+
+**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Dana Belum Dikenal · Kelebihan Bayar · Jejak Kejadian · Pengaturan
+
+**Persiapan (Manajer Keuangan)**
+
+1. Buka **Pengaturan**. Pilih penanggung jawab, akun titipan, dan akun dana belum teridentifikasi, lalu klik **Simpan Pengaturan**.
+2. Selesaikan yang masih bertanda ○ di bagian **Kesiapan**.
+
+**Cara memakai**
+
+1. Uang masuk yang belum cocok muncul setiap pagi di **Dana Belum Dikenal**. Tidak ingin menunggu? Klik **Kumpulkan Sekarang**, atau **Selidiki** di layar Rekonsiliasi.
+2. Buka kasusnya dan lihat tabel **Kandidat**. Bila kandidatnya kuat, klik **Cocokkan**.
+3. Masih ragu? Klik **Tanyakan ke Penjualan**. Pertanyaannya tampil di Pekerjaan Saya orang itu, dan jawabannya kembali ke kasus.
+4. Sudah ada bukti? Klik **Konfirmasi Pemilik**, lalu pilih uangnya menjadi kredit pelanggan, titipan yang harus dikembalikan, atau dicatat pemiliknya saja.
+
+**Tingkat kecocokan**
+
+| Tingkat | Artinya |
+|---|---|
+| Persis | Nomor dokumen dan jumlahnya sama, dan tidak ada data yang bertentangan |
+| Kuat | Dua bukti kuat, misalnya rekening terdaftar dan jumlah sama, untuk satu dokumen saja |
+| Mungkin | Satu bukti kuat, atau beberapa dokumen yang sama cocoknya |
+| Lemah | Hanya nama atau tanggalnya |
+| Tidak Ada | Belum ada dokumen yang cocok |
+
+Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya rekening pengirimnya terdaftar atas nama pelanggan lain. Tingkatnya ditentukan aturan tertulis, bukan AI, dan yang membukukan selalu orang.
+
+**Kemampuan**
+
+- **Bayar ganda dan faktur yang sudah lunas** ditandai, dan tombol **Cocokkan** disembunyikan sampai diperiksa.
+- **Kelebihan Bayar** menampilkan uang pelanggan yang belum dipakai beserta tagihan lainnya yang masih terbuka, supaya ditawarkan dulu sebelum dikembalikan.
+- **Salah transfer** disimpan sebagai titipan atas nama pemiliknya, tanpa nota kredit dan tanpa pajak. Kasusnya selesai setelah uangnya benar-benar keluar.
+- **Pindahkan untuk Tutup Buku** memindahkan uang yang belum dikenal ke liabilitas, supaya tidak tampil sebagai aset negatif. Kasusnya tetap terbuka, dan setelah pemiliknya ketemu jurnalnya bertanggal hari itu.
+- **Uang masuk tanpa faktur yang dijadikan pendapatan** wajib diberi alasan di kolom Label. Aturan rekonsiliasi, misalnya bunga bank, tidak ditanya.
+- **Jejak Kejadian** mencatat setiap keputusan: siapa, kapan, dan dasarnya. Catatannya tidak bisa diubah dari aplikasi. Klik **Periksa Keutuhan** untuk memastikan tidak ada yang diubah dari database.
+
+**Yang bisa dilihat siapa**
+
+- Akuntan mengerjakan kasusnya, Direktur membaca, dan Manajer Keuangan mengatur.
+- Orang yang ditanya hanya melihat kasus itu: tanggal, jumlah, dan keterangan bank. Nomor rekening tidak ditampilkan.
+
+**Batasan saat ini**
+
+- Jejaknya mendeteksi perubahan, bukan membuatnya mustahil: pemilik database tetap bisa mengubah isinya. Isi **Kirim hash harian ke** dengan alamat di luar sistem supaya perubahan seperti itu ketahuan.
+- Rekening pengirim hanya ada pada mutasi yang diimpor sejak 28 Desember 2026, dan hanya bila banknya menuliskannya di berkas.
+- Uang masuk ke kas tidak ikut, hanya rekening bank.
 
 ## Biaya impor ke nilai stok
 

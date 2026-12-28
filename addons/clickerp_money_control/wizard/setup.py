@@ -1,0 +1,85 @@
+from markupsafe import Markup
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError
+
+MANAGER = 'account.group_account_manager'
+NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email')
+
+
+class MoneySetup(models.TransientModel):
+    """Pengaturan dan kesiapan di satu layar. Manajer Keuangan tidak berhak mengubah data perusahaan, jadi yang disimpan hanya kolom di atas."""
+    _name = 'clickerp.money.setup'
+    _description = 'Pengaturan Uang Masuk & Pengembalian'
+    _rec_name = 'company_id'
+
+    company_id = fields.Many2one('res.company', 'Perusahaan', required=True, readonly=True, default=lambda self: self.env.company)
+    money_case_days = fields.Integer('Buka kasus setelah (hari)', help='Uang masuk yang belum cocok selama ini menjadi kasus. Beri waktu untuk pencocokan biasa.')
+    money_deadline_days = fields.Integer('Tenggat kasus (hari)', help='Lewat dari ini tanpa pemilik, kasusnya menjadi Belum Terpecahkan.')
+    money_duplicate_days = fields.Integer('Rentang bayar ganda (hari)', help='Dua uang masuk yang sama dalam rentang ini ditandai mungkin bayar ganda.')
+    money_user_id = fields.Many2one('res.users', 'Penanggung jawab bawaan', domain="[('share', '=', False), ('company_ids', 'in', company_id)]", help='Kosong = kasus baru belum ada penanggung jawabnya.')
+    money_unidentified_account_id = fields.Many2one('account.account', 'Akun dana belum teridentifikasi', domain="[('account_type', '=', 'liability_current'), ('reconcile', '=', True)]",
+                                                    help='Dipakai tombol “Pindahkan untuk Tutup Buku”, supaya uangnya tidak tampil sebagai aset negatif di neraca. Boleh kosong.')
+    money_deposit_account_id = fields.Many2one('account.account', 'Akun titipan yang harus dikembalikan', domain="[('account_type', '=', 'liability_payable')]",
+                                               help='Untuk salah transfer yang tidak terkait penjualan. Berjenis Utang, supaya bisa dibayarkan kembali.')
+    money_anchor_email = fields.Char('Kirim hash harian ke', help='Alamat di luar sistem ini. Kalau suatu saat jejaknya diubah dari database, perbedaannya ketahuan. Kosong = tidak dikirim.')
+    checks_html = fields.Html('Kesiapan', compute='_compute_checks_html', sanitize=False)
+
+    @api.model
+    def default_get(self, names):
+        values, company = super().default_get(names), self.env.company.sudo()
+        for name in set(names) & set(NAMES):
+            values[name] = company[name].id if company._fields[name].type == 'many2one' else company[name]
+        return values
+
+    def _checks(self):
+        """[(beres, judul, langkah bila belum, kapan dibutuhkan)]"""
+        self.ensure_one()
+        _, company = self.env._, self.company_id.sudo()
+        banks = self.env['account.journal'].sudo().search([('type', '=', 'bank'), ('company_id', '=', company.id)])
+        names = lambda journals: ', '.join(journals.mapped('name'))      # noqa: E731
+        numberless = banks.filtered(lambda journal: not journal.bank_account_id)
+        direct = banks.filtered(lambda journal: not journal.outbound_payment_method_line_ids.payment_account_id)
+        now, later = _('sekarang'), _('saat pencairan')
+        return [
+            (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Konfigurasi ▸ Jurnal'), now),
+            (bool(banks) and not numberless, _('Nomor rekening bank sendiri terisi'), _('Isi di Konfigurasi ▸ Jurnal: %s. Tanpa ini, rekening Anda bisa terbaca sebagai pengirim', names(numberless)), now),
+            (bool(company.money_deposit_account_id), _('Akun titipan dipilih'), _('Pilih di atas. Dibutuhkan untuk salah transfer'), now),
+            (bool(company.money_unidentified_account_id), _('Akun dana belum teridentifikasi dipilih'), _('Pilih di atas bila dipakai saat tutup buku'), now),
+            (bool(company.money_user_id), _('Penanggung jawab bawaan dipilih'), _('Pilih di atas, supaya setiap kasus ada yang mengerjakan'), now),
+            (bool(banks) and not direct, _('Pembayaran keluar punya akun perantara'), _('Isi di Konfigurasi ▸ Jurnal ▸ Pembayaran Keluar: %s', names(direct)), later),
+            ('downpayment_account_id' not in company._fields or bool(company.downpayment_account_id), _('Akun uang muka penjualan dipilih'),
+             _('Isi di Pengaturan Akuntansi. Bila kosong, faktur uang muka masuk ke pendapatan'), later),
+        ]
+
+    @api.depends('company_id')
+    def _compute_checks_html(self):
+        for setup in self:
+            rows = Markup().join(Markup('<li><span class="%s fw-bold me-2">%s</span>%s%s</li>') % (
+                'text-success' if done else 'text-warning', '✓' if done else '○', title,
+                '' if done else Markup('<span class="text-muted"> — %s (%s)</span>') % (step, when)) for done, title, step, when in setup._checks())
+            setup.checks_html = Markup('<ul class="list-unstyled mb-0">%s</ul>') % rows
+
+    @api.model
+    def action_open(self):
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Pengaturan Uang Masuk & Pengembalian'), 'res_model': self._name, 'res_id': self.create({}).id, 'view_mode': 'form',
+                'views': [(False, 'form')], 'target': 'main'}
+
+    def action_save(self):
+        self.ensure_one()
+        if not self.env.user.has_group(MANAGER):
+            raise AccessError(self.env._('Pengaturan ini diubah Manajer Keuangan.'))
+        company = self.company_id
+        if company not in self.env.companies:
+            raise AccessError(self.env._('Perusahaan ini tidak sedang Anda buka.'))
+        company = company.sudo()
+        show = lambda value: value.display_name if isinstance(value, models.BaseModel) else value      # noqa: E731
+        before = {name: show(company[name]) for name in NAMES}
+        company.write({name: self[name].id if self._fields[name].type == 'many2one' else self[name] for name in NAMES})
+        after = {name: show(company[name]) for name in NAMES}
+        changed = [name for name in NAMES if before[name] != after[name]]
+        if changed:
+            self.env['clickerp.money.event']._record(company, 'setup', ', '.join(self._fields[name].string for name in changed), company=company,
+                                                     before={name: before[name] for name in changed}, after={name: after[name] for name in changed})
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'type': 'success', 'message': self.env._('Pengaturan tersimpan.'), 'next': self.action_open()}}

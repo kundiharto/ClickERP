@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_money_root" name="Uang Masuk &amp; Pengembalian" parent="account.menu_finance" sequence="5" groups="account.group_account_readonly"/>
+    <menuitem id="menu_fund_case" name="Dana Belum Dikenal" parent="menu_money_root" action="action_fund_case" sequence="10"
+              groups="account.group_account_readonly"/>
+    <menuitem id="menu_credit" name="Kelebihan Bayar" parent="menu_money_root" action="action_credit" sequence="20"
+              groups="account.group_account_readonly"/>
+    <menuitem id="menu_money_event" name="Jejak Kejadian" parent="menu_money_root" action="action_money_event" sequence="80"
+              groups="account.group_account_readonly"/>
+    <menuitem id="menu_setup" name="Pengaturan" parent="menu_money_root" action="action_setup_open" sequence="90" groups="account.group_account_manager"/>
+</odoo>

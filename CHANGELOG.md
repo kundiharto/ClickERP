@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `08.54 WIB` · **Uang masuk yang belum dikenal punya penanggung jawab.** Setiap pagi, uang masuk yang belum cocok muncul di Dana Belum Dikenal beserta tenggat, kandidat pemilik, dan alasannya. Yang kuat tinggal klik **Cocokkan**. Aktif setelah modulnya dipasang dan Manajer Keuangan membuka Pengaturan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
+- `08.54 WIB` · **Keuangan bertanya ke penjualan dari kasusnya.** Pertanyaannya tampil di Pekerjaan Saya sales, tanpa nomor rekening, dan jawabannya kembali ke kasus. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
+- `08.54 WIB` · **Bayar ganda dan salah transfer ditangani terpisah.** Dugaan bayar ganda ditandai sebelum dicocokkan, dan salah transfer disimpan sebagai titipan tanpa nota kredit. Mengembalikan uangnya lewat portal belum tersedia. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
+- `08.54 WIB` · **Keputusan atas uang masuk tercatat dan tidak bisa diubah dari aplikasi.** Uang masuk tanpa faktur yang dijadikan pendapatan kini wajib diberi alasan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
 - `08.16 WIB` · **Uang muka ke pemasok dipotong sekali klik.** Yang belum dipotong tampil di tagihan pemasok itu berikutnya. PPN dan PPh-nya tidak dihitung dua kali, dan sisanya tidak bisa dipotong berlebih. Uang muka dalam mata uang lain masih dipotong sendiri. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor)
 - `08.16 WIB` · **Kode Faktur Pajak untuk pemungut PPN diperiksa di fakturnya.** Bila kodenya belum 02 atau 03, pilih salah satu dari kotak kuning. Kontaknya ikut diingat untuk faktur berikutnya. [Panduan](docs/pajak-indonesia.md)
 - `08.16 WIB` · **Pengingat kontrak tidak lagi hilang.** Bila penerimanya akun sistem atau sudah tidak aktif, pengingatnya sampai ke Manajer SDM. Kebijakan SDM menyebutkan siapa yang sekarang menerima. [Panduan](docs/modul/sdm.md#sdm-terpadu)

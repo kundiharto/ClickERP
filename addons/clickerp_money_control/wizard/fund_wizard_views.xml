@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fund_owner_form" model="ir.ui.view">
+        <field name="name">clickerp.fund.owner.form</field>
+        <field name="model">clickerp.fund.owner</field>
+        <field name="arch" type="xml">
+            <form string="Konfirmasi Pemilik">
+                <group>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="amount" readonly="1"/>
+                    <field name="partner_id" required="1" options="{'no_quick_create': True}"/>
+                    <field name="basis" required="1"/>
+                    <field name="note" required="basis in ('proof', 'other')" placeholder="Misalnya nomor referensi di bukti transfer"/>
+                    <field name="treatment" widget="radio" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Simpan" class="btn-primary" data-hotkey="q"/>
+                    <button string="Tidak Jadi" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_fund_note_form" model="ir.ui.view">
+        <field name="name">clickerp.fund.note.form</field>
+        <field name="model">clickerp.fund.note</field>
+        <field name="arch" type="xml">
+            <form string="Catatan">
+                <field name="kind" invisible="1"/>
+                <p class="text-muted" invisible="kind != 'ask'">Orangnya melihat tanggal, jumlah, dan keterangan banknya saja. Nomor rekening tidak ditampilkan.</p>
+                <p class="text-muted" invisible="kind != 'dispute'">Misalnya dua pelanggan mengaku mengirim uang yang sama. Uangnya tidak bisa dicocokkan dari kasus ini sampai sengketanya selesai.</p>
+                <group>
+                    <field name="user_id" invisible="kind != 'ask'" required="kind == 'ask'" options="{'no_create': True}"/>
+                    <field name="note" required="kind != 'ask'" placeholder="Tulis singkat"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Kirim" class="btn-primary" invisible="kind != 'ask'" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Simpan" class="btn-primary" invisible="kind == 'ask'" data-hotkey="q"/>
+                    <button string="Tidak Jadi" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_fund_answer_form" model="ir.ui.view">
+        <field name="name">clickerp.fund.answer.form</field>
+        <field name="model">clickerp.fund.answer</field>
+        <field name="arch" type="xml">
+            <form string="Milik Siapa Uang Ini?">
+                <group>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="date" readonly="1"/>
+                    <field name="amount" readonly="1"/>
+                    <field name="label" readonly="1"/>
+                    <field name="partner_id" options="{'no_quick_create': True}" placeholder="Pilih bila Anda mengenalinya"/>
+                    <field name="note" placeholder="Misalnya untuk pesanan yang mana"/>
+                </group>
+                <footer>
+                    <button name="action_known" type="object" string="Milik Pelanggan Ini" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_unknown" type="object" string="Saya Tidak Mengenalinya" class="btn-secondary" data-hotkey="w"/>
+                    <button string="Tutup" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

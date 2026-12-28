@@ -26,6 +26,7 @@
 | `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |
 | `clickerp_bank_import` | [Impor Mutasi Bank](modul/keuangan.md#impor-mutasi-bank) |
 | `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
+| `clickerp_money_control` | [Uang Masuk & Pengembalian](modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |

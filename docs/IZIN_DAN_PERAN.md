@@ -22,8 +22,8 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Staf Pembelian** | Pembelian (pengguna), PI Purchasing, tagihan pemasok, pembuatan kontak. Tanpa Inventori dan Barcode: tidak bisa memvalidasi barang datang |
 | **Staf Gudang** | Inventori (pengguna) dan Barcode. Tanpa harga beli, nilai stok, dan tagihan pemasok |
 | **Manajer Pembelian & Gudang** | Staf Pembelian + Staf Gudang + manajer Pembelian, Inventori, dan Barcode |
-| **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya) |
-| **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku) dan Pajak Indonesia |
+| **Akuntan** | Akuntansi penuh (laporan, bank, aset, anggaran, ...), ekspor data, Sign, pembuatan kontak, dan menarik order pembelian ke tagihan lewat **Isi Otomatis** (membaca order; tidak bisa membuat atau menghapusnya). Mencari pemilik uang masuk yang belum dikenal |
+| **Manajer Keuangan** | Akuntan + manajer Akuntansi (bagan akun, jurnal, tutup buku), Pajak Indonesia, dan pengaturan Uang Masuk & Pengembalian |
 | **Supervisor Produksi** | Manufaktur, Inventori, Mutu (petugas), Planning (pengguna). Memindahkan bahan di dalam gudang, tanpa memvalidasi barang datang dan keluar |
 | **Manajer Produksi** | Supervisor + manajer Manufaktur, Inventori, Mutu |
 | **Staf SDM** | Karyawan (officer), Cuti (officer), Payroll (petugas, termasuk memulai Pay Run), Appraisal (petugas), Planning, Sign. Tanpa Perekrutan dan Absensi |

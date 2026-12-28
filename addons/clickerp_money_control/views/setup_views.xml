@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_money_setup_form" model="ir.ui.view">
+        <field name="name">clickerp.money.setup.form</field>
+        <field name="model">clickerp.money.setup</field>
+        <field name="arch" type="xml">
+            <form create="0" string="Pengaturan Uang Masuk &amp; Pengembalian">
+                <header><button name="action_save" type="object" string="Simpan Pengaturan" class="btn-primary"/></header>
+                <sheet>
+                    <group>
+                        <group string="Kasus"><field name="company_id" invisible="1"/><field name="money_case_days"/><field name="money_deadline_days"/><field name="money_duplicate_days"/><field name="money_user_id" options="{'no_create': True}"/></group>
+                        <group string="Akun"><field name="money_deposit_account_id" options="{'no_quick_create': True}"/><field name="money_unidentified_account_id" options="{'no_quick_create': True}"/></group>
+                    </group>
+                    <group string="Jejak Kejadian"><field name="money_anchor_email" placeholder="nama@contoh.com"/></group>
+                    <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Kesiapan</div>
+                    <field name="checks_html" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_setup_open" model="ir.actions.server">
+        <field name="name">Pengaturan Uang Masuk &amp; Pengembalian</field>
+        <field name="model_id" ref="model_clickerp_money_setup"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+</odoo>

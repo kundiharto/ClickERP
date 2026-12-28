@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_fund_case_readonly,clickerp.fund.case.readonly,clickerp.fund.case,account.group_account_readonly,r,
+access_fund_case_finance,clickerp.fund.case.finance,clickerp.fund.case,account.group_account_user,ru,
+access_fund_case_asked,clickerp.fund.case.asked,clickerp.fund.case,base.group_user,r,"[('asked_user_id', '=', user.id)]"
+access_fund_case_company,clickerp.fund.case.company,clickerp.fund.case,,crud,"[('company_id', 'in', company_ids)]"
+access_money_event_readonly,clickerp.money.event.readonly,clickerp.money.event,account.group_account_readonly,r,
+access_money_event_company,clickerp.money.event.company,clickerp.money.event,,crud,"[('company_id', 'in', company_ids)]"
+access_money_chain_nobody,clickerp.money.chain.nobody,clickerp.money.chain,base.group_system,r,"[(0, '=', 1)]"
+access_fund_owner_finance,clickerp.fund.owner.finance,clickerp.fund.owner,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
+access_fund_note_finance,clickerp.fund.note.finance,clickerp.fund.note,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
+access_fund_answer_user,clickerp.fund.answer.user,clickerp.fund.answer,base.group_user,cru,"[('create_uid', '=', user.id)]"
+access_money_setup_manager,clickerp.money.setup.manager,clickerp.money.setup,account.group_account_manager,crud,"[('create_uid', '=', user.id)]"
