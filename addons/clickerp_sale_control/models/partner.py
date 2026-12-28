@@ -52,9 +52,28 @@ class ResPartner(models.Model):
         return partners
 
     def write(self, vals):
-        if not (STANDARD_FIELDS | {'parent_id'}) & set(vals) or self._sale_standard_editable():
+        if not (STANDARD_FIELDS | {'parent_id'}) & set(vals):
             return super().write(vals)
-        before = self._sale_standard_values()
+        before, texts = self._sale_standard_values(), self._sale_standard_texts()
         result = super().write(vals)
-        self._sale_check_standard(before)
+        if not self._sale_standard_editable():
+            self._sale_check_standard(before)
+        self._sale_log_standard(texts)
         return result
+
+    def _sale_standard_texts(self):
+        return {rec: {
+            self.env._('Termin'): rec.property_payment_term_id.display_name or self.env._('mengikuti standar perusahaan'),
+            self.env._('DP'): f'{rec.sale_dp_standard * 100:.4g}%' if rec.sale_dp_own else self.env._('mengikuti standar perusahaan'),
+        } for rec in self.sudo()}
+
+    def _sale_log_standard(self, before):
+        """Nilai lama dan baru di riwayat kontak. Kontak di bawah perusahaannya hanya mengikuti, jadi tidak ikut dicatat."""
+        if self.env.context.get('tracking_disable'):
+            return
+        for rec, after in self._sale_standard_texts().items():
+            changes = [f'{name} {before[rec][name]} → {value}' for name, value in after.items() if value != before[rec][name]]
+            if changes and rec == rec.commercial_partner_id:
+                where = f' ({self.env.company.name})' if len(self.env.user.company_ids) > 1 else ''
+                rec.message_post(body=self.env._('Standar pembayaran%(where)s diubah: %(changes)s.', where=where, changes='; '.join(changes)),
+                                 author_id=self.env.user.partner_id.id)

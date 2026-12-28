@@ -12,6 +12,10 @@
             <xpath expr="//header/button[@name='stock.action_stock_inventory_adjustement_name']" position="attributes">
                 <attribute name="groups">stock.group_stock_manager</attribute>
             </xpath>
+            <xpath expr="//list/field[@name='inventory_quantity']" position="after">
+                <field name="counted_by_id" string="Oleh" optional="show"/>
+                <field name="counted_at" optional="hide"/>
+            </xpath>
             <xpath expr="//list/button[@name='action_apply_inventory']" position="after">
                 <button name="action_count_waiting" type="object" string="Menunggu" class="btn text-muted" icon="schedule"
                         groups="!stock.group_stock_manager" invisible="not inventory_quantity_set"/>
@@ -19,6 +23,14 @@
             <xpath expr="//list/button[@name='action_apply_inventory']" position="attributes">
                 <attribute name="groups">stock.group_stock_manager</attribute>
             </xpath>
+        </field>
+    </record>
+    <record id="view_move_line_tree_counter" model="ir.ui.view">
+        <field name="name">stock.move.line.list.counter</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="owner_id" position="after"><field name="counted_by_id" optional="hide"/></field>
         </field>
     </record>
 </odoo>

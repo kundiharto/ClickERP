@@ -2,7 +2,7 @@
     'name': 'ClickERP — Retur dan Klaim Pemasok',
     'summary': 'Satu kasus dari keluhan pelanggan sampai klaim ke pemasok: retur, nota kredit, dan jawaban klaim terhubung',
     'description': 'Panel Klaim di Peringatan Mutu menemukan dokumen asal, membuka draf sesuai hak pemakainya, dan mengingatkan klaim yang belum dijawab.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Manufacturing/Quality',
     'author': 'ClickERP',
     'license': 'LGPL-3',

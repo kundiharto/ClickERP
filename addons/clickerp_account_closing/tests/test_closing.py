@@ -82,6 +82,40 @@ class TestClosing(TransactionCase):
         with self.assertRaises(UserError):
             c.action_closing_entry()                             # tidak ganda
 
+    def _validated(self, year):
+        self._invoice(date(year, 5, 1), 5000000)
+        c = self.Closing.create({'date_from': date(year, 1, 1), 'date_to': date(year, 12, 31)})
+        c.action_review()
+        c.action_validate()
+        return c
+
+    def test_draft_closing_entry_blocks_the_lock(self):
+        """Entri penutup dibuat sesudah Validasi: selama masih draf, tahunnya tidak terkunci."""
+        c = self._validated(2002)
+        c.action_closing_entry()
+        with self.assertRaisesRegex(UserError, 'masih draf'):
+            c.action_submit()
+        self.assertEqual((c.state, self.company.fiscalyear_lock_date), ('validated', self.original_lock))
+        c.closing_move_id.action_post()
+        c.action_submit()
+        self.assertEqual((c.state, c.closing_move_id.date), ('submitted', date(2002, 12, 31)))
+
+    def test_draft_made_after_validation_blocks_the_lock(self):
+        c = self._validated(2003)
+        self._invoice(date(2003, 6, 1), post=False)
+        with self.assertRaisesRegex(UserError, 'Entri Draf'):
+            c.action_submit()
+
+    def test_lock_without_closing_entry_asks_first(self):
+        c = self._validated(2004)
+        action = c.action_submit()
+        self.assertEqual((action['res_model'], c.state), ('clickerp.closing.lock', 'validated'))
+        wizard = self.env[action['res_model']].browse(action['res_id'])
+        self.assertIn('Belum ada entri penutup', wizard.warnings)
+        wizard.action_confirm()
+        self.assertEqual(c.state, 'submitted')
+        self.assertIn('tanpa entri penutup', ' '.join(c.message_ids.mapped('body')))
+
     def test_closing_entry_without_balance_raises(self):
         c = self.Closing.create({'date_from': date(2036, 1, 1), 'date_to': date(2036, 12, 31)})
         with self.assertRaises(UserError):

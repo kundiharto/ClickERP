@@ -66,7 +66,7 @@ class TestExtras(CreativeCommon):
         self.make_asset(product, request=request)
         for _i in range(3):
             request.with_user(self.designer).action_submit_review()
-            request.approval_request_id.with_user(self.manager).action_refuse()
+            request.approval_request_id.with_user(self.manager).action_refuse('Belum lengkap')
         task = self.tasks(request, 'creative.request.escalated')
         self.assertEqual(len(task), 1)
         self.assertTrue(task.user_ids & (self.manager | self.manager2))

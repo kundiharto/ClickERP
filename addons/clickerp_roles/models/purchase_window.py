@@ -17,6 +17,9 @@ class ApprovalGate(models.Model):
                                       'dibandingkan dengan Nominal Minimum. 0 = tiap order dinilai sendiri.')
     is_purchase = fields.Boolean(compute='_compute_is_purchase')
 
+    def _history_fields(self):
+        return super()._history_fields() + ['window_days']
+
     @api.depends('model_id')
     def _compute_is_purchase(self):
         for gate in self:

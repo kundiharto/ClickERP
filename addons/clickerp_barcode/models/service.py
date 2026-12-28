@@ -913,6 +913,7 @@ class ClickerpBarcodeService(models.AbstractModel):
             'id': q.id, 'product': self._ser_product(q.product_id), 'location': self._ser_loc(q.location_id),
             'lot': q.lot_id.name or '', 'package': q.package_id.name or '',
             'counted': q.inventory_quantity, 'expected': q.quantity, 'diff': q.inventory_diff_quantity,
+            'by': self.env._('Anda') if q.counted_by_id == self.env.user else q.sudo().counted_by_id.name or '',
         } for q in quants]
 
     @api.model
@@ -1095,7 +1096,12 @@ class ClickerpBarcodeService(models.AbstractModel):
     def count_discard(self, quant_ids):
         self._check_access()
         quants = self.env['stock.quant'].with_context(inventory_mode=True).browse([int(i) for i in quant_ids]).exists()
-        quants.action_clear_inventory_quantity()
+        others = quants._not_mine()
+        (quants - others).action_clear_inventory_quantity()
+        if others:
+            names = ', '.join(others.sudo().counted_by_id.mapped('name'))
+            return self._res('warning', self.env._('Hitungan Anda dibuang. %(n)s hitungan milik %(who)s tetap disimpan.', n=len(others), who=names) if quants - others else
+                             self.env._('Tidak ada yang dibuang: semua hitungan ini milik %s.', names), rows=self._count_rows())
         return self._res('ok', self.env._('Hitungan dibuang.'), rows=self._count_rows())
 
     @api.model

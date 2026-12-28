@@ -219,11 +219,37 @@ class ClickerpClosing(models.Model):
 
     def action_submit(self):
         """Mengunci tahun buku (fiscalyear_lock_date) setelah divalidasi."""
-        self._check_manager()
         for c in self:
-            if c.kind != 'year' or c.state != 'validated':
-                raise UserError('Hanya penutupan tahunan yang sudah divalidasi yang bisa dikunci.')
+            c._check_year_lock()
+        missing = self.filtered(lambda c: c._lacks_closing_entry())
+        if missing:
+            if len(self) > 1:
+                raise UserError('Kunci satu per satu: %s belum punya entri penutup.' % ', '.join(missing.mapped('name')))
+            return self._open_lock_wizard('Kunci Tahun Buku')
+        for c in self:
             c._lock_books()
+        return True
+
+    def _check_year_lock(self):
+        """Pemeriksaannya diulang saat mengunci: entri penutup biasanya baru dibuat sesudah Validasi, dan yang masih draf akan bergeser ke tahun berikutnya."""
+        self.ensure_one()
+        self._check_manager()
+        if self.kind != 'year' or self.state != 'validated':
+            raise UserError('Hanya penutupan tahunan yang sudah divalidasi yang bisa dikunci.')
+        self._run_checks()
+        if self.closing_move_id.state == 'draft':
+            raise UserError('Entri penutup tahun ini masih draf. Buka lewat “Entri Penutup” di formulir ini, posting, lalu kunci lagi.')
+        self._raise_errors()
+
+    def _raise_errors(self):
+        errors = self.check_ids.filtered(lambda k: k.state == 'error')
+        if errors:
+            raise UserError('Selesaikan dulu temuan ini, lalu coba lagi:\n' + '\n'.join(f'• {k.name}: {k.count}' for k in errors))
+
+    def _lacks_closing_entry(self):
+        """Masih ada saldo laba rugi dan tidak ada entri penutup yang memindahkannya."""
+        self.ensure_one()
+        return self.kind == 'year' and self.closing_move_id.state != 'posted' and not self.currency_id.is_zero(self.profit)
 
     def _lock_books(self):
         self.ensure_one()
@@ -244,6 +270,8 @@ class ClickerpClosing(models.Model):
         """Yang tidak menghalangi, tetapi perlu diketahui sebelum dikunci."""
         self.ensure_one()
         texts = [f'{k.name}: {k.count}' for k in self.check_ids if k.state == 'warning']
+        if self.kind == 'year':
+            return ['Belum ada entri penutup. Laba tahun ini tidak dipindahkan ke Laba Ditahan lewat jurnal.'] + texts
         if not self.lock_date or self.lock_date < self.date_from - timedelta(days=1):
             texts.insert(0, 'Semua bulan sebelumnya ikut terkunci.')
         if self.date_to == self.company_id.compute_fiscalyear_dates(self.date_to)['date_to']:
@@ -263,9 +291,7 @@ class ClickerpClosing(models.Model):
         if self.lock_date and self.lock_date >= self.date_to:
             raise UserError(f'Bulan ini sudah terkunci. Pembukuan terkunci sampai {format_date(self.env, self.lock_date)}.')
         self._run_checks()
-        errors = self.check_ids.filtered(lambda k: k.state == 'error')
-        if errors:
-            raise UserError('Selesaikan dulu temuan ini, lalu klik “Periksa Ulang”:\n' + '\n'.join(f'• {k.name}: {k.count}' for k in errors))
+        self._raise_errors()
 
     def action_reopen(self):
         self.ensure_one()
@@ -368,6 +394,7 @@ class ClickerpClosingLock(models.TransientModel):
 
     closing_id = fields.Many2one('clickerp.closing', required=True, readonly=True, ondelete='cascade')
     reopening = fields.Boolean(compute='_compute_preview')
+    kind = fields.Selection(related='closing_id.kind')
     currency_id = fields.Many2one(related='closing_id.currency_id')
     current_lock_date = fields.Date('Sekarang Terkunci Sampai', compute='_compute_preview')
     new_lock_date = fields.Date('Menjadi Terkunci Sampai', compute='_compute_preview')
@@ -392,6 +419,8 @@ class ClickerpClosingLock(models.TransientModel):
         if closing.state == 'submitted':
             closing._reopen_books(self.reason)
         else:
-            closing._check_month_lock()
+            closing._check_year_lock() if closing.kind == 'year' else closing._check_month_lock()
             closing._lock_books()
+            if closing._lacks_closing_entry():
+                closing.message_post(body='Dikunci tanpa entri penutup.')
         return {'type': 'ir.actions.client', 'tag': 'soft_reload'}

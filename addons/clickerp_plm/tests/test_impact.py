@@ -1,4 +1,7 @@
+from ast import literal_eval
 from datetime import timedelta
+
+from lxml import etree
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
@@ -168,6 +171,32 @@ class TestEcoImpact(TransactionCase):
         """Penyetuju yang ditunjuk tetapi tidak bisa membuka ECO tidak membuat usulannya buntu."""
         outsider = new_test_user(self.env, 'eco_luar', groups='base.group_user')
         self.stage.approval_template_ids.user_ids = self.proposer | outsider
+        self.assertFalse(self.env['clickerp.eco'].new({'stage_id': self.stage.id, 'state': 'draft'}).approver_note, 'masih ada satu yang bisa')
         eco = self._eco(approve=False)
         eco.approval_ids.action_approve()
         self.assertTrue(eco.can_apply)
+
+    def test_only_people_who_can_open_an_eco_are_offered(self):
+        outsider = new_test_user(self.env, 'eco_luar2', groups='base.group_user')
+        template = self.stage.approval_template_ids
+        arch = etree.fromstring(self.env['clickerp.eco.stage'].get_view(self.env.ref('clickerp_plm.view_eco_stage_form').id, 'form')['arch'])
+        offered = self.env['res.users'].search(literal_eval(arch.xpath("//field[@name='user_ids']")[0].get('domain')))
+        template.user_ids = outsider
+        template.invalidate_recordset()
+        self.assertEqual(template.user_ids, outsider, 'yang terlanjur dipilih tetap terbaca, supaya persetujuannya tidak terbuka untuk semua')
+        self.assertIn(self.approver, offered)
+        self.assertNotIn(outsider, offered)
+
+    def test_blocked_stage_is_told_before_it_is_reached(self):
+        """Penyetuju yang kehilangan haknya disebut sejak ECO masih draf, dan ia tidak diberi tugas yang tidak bisa dibukanya."""
+        outsider = new_test_user(self.env, 'eco_luar3', groups='base.group_user', name='Penyetuju Pindah')
+        self.stage.approval_template_ids.user_ids = outsider
+        first = self.env['clickerp.eco.stage'].search([], limit=1)
+        draft = self.env['clickerp.eco'].with_user(self.staff).new({'stage_id': first.id, 'state': 'draft'})
+        self.assertIn('Penyetuju Pindah', draft.approver_note)
+        eco = self._eco(approve=False)
+        self.assertIn('Penyetuju Pindah', eco.approver_note)
+        self.assertNotIn(outsider, eco.sudo().activity_ids.user_id)
+        outsider.sudo().group_ids += self.env.ref('mrp.group_mrp_user')
+        eco.invalidate_recordset()
+        self.assertFalse(eco.approver_note)

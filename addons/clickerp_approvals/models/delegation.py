@@ -220,7 +220,7 @@ class ApprovalApprover(models.Model):
 class ApprovalCategory(models.Model):
     _inherit = 'clickerp.approval.category'
 
-    substitute_absent = fields.Boolean('Diganti Saat Berhalangan', default=True,
+    substitute_absent = fields.Boolean('Diganti Saat Berhalangan', default=True, tracking=True,
                                        help='Selama penyetujunya punya pengganti (menu Pengganti Penyetuju), permintaan diteruskan ke penggantinya. Matikan bila harus menunggu orangnya.')
 
 

@@ -182,6 +182,22 @@ class TestSaleControl(PricingCommon):
         self.assertFalse(self.quote(partner=child).control_note, 'kontak mengikuti perusahaannya')
 
     # ------------------------------------------------------------------ siapa boleh mengubah standar
+    def test_12_customer_standard_changes_are_logged(self):
+        partner = self.partner.with_user(self.boss).with_context(tracking_disable=False)
+        partner.write({'property_payment_term_id': self.term60.id, 'sale_dp_own': True, 'sale_dp_standard': 0.25})
+        message = partner.message_ids[0]
+        self.assertEqual(message.author_id, self.boss.partner_id)
+        for text in ('60 hari uji', 'DP mengikuti standar perusahaan → 25%'):
+            self.assertIn(text, message.body)
+        before = len(partner.message_ids)
+        partner.write({'property_payment_term_id': self.term60.id, 'phone': '021-111'})
+        self.assertEqual(len(partner.message_ids), before, 'nilai yang sama tidak dicatat')
+        child = self.env['res.partner'].create({'name': 'Kontak Anak', 'parent_id': self.partner.id})
+        mine = len(child.message_ids)
+        partner.sale_dp_standard = 0.3
+        self.assertIn('DP 25% → 30%', partner.message_ids[0].body)
+        self.assertEqual(len(child.message_ids), mine, 'cukup di perusahaannya')
+
     def test_20_only_approver_edits_customer_standard(self):
         for user in (self.seller, self.accountant):
             partner = self.partner.with_user(user)

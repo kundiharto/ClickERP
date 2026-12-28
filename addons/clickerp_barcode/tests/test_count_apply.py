@@ -122,3 +122,59 @@ class TestCountApply(BarcodeCommon):
         editable = self.env.ref('stock.view_stock_quant_tree_editable').id
         self.assertNotEqual(Quant.with_user(self.plain_user).action_view_quants()['views'][0][0], editable, 'jumlahnya dibaca saja')
         self.assertEqual(Quant.with_user(self.manager).action_view_quants()['views'][0][0], editable)
+
+    # ------------------------------------------------------------------ siapa yang menghitung
+    def _people(self):
+        group = self.env.ref('clickerp_barcode.group_barcode_user')
+        return [self.env['res.users'].create({'name': n, 'login': n.lower() + '_hitung', 'email': f'{n.lower()}@example.com', 'group_ids': [
+            (6, 0, [self.env.ref('base.group_user').id, group.id])]}) for n in ('Budi', 'Sari')]
+
+    def test_20_counter_is_kept_until_the_movement(self):
+        self._counted()
+        self.assertEqual(self.quant.counted_by_id, self.plain_user)
+        self.assertTrue(self.quant.counted_at)
+        self._as(self.manager).action_apply_inventory()
+        self.assertEqual((self.quant.counted_by_id.id, self.quant.counted_at), (False, False), 'hitungan berikutnya mulai dari kosong')
+        move = self.env['stock.move'].search([('product_id', '=', self.p1.id), ('is_inventory', '=', True)], order='id desc', limit=1)
+        self.assertEqual((move.counted_by_id, move.create_uid, move.move_line_ids.counted_by_id), (self.plain_user, self.manager, self.plain_user))
+
+    def test_21_name_cannot_be_typed(self):
+        self._as(self.plain_user).write({'inventory_quantity': 5, 'counted_by_id': self.manager.id})
+        self.assertEqual(self.quant.counted_by_id, self.plain_user)
+        self._as(self.manager).write({'counted_by_id': self.manager.id})
+        self.assertEqual(self.quant.counted_by_id, self.plain_user)
+
+    def test_22_scanning_an_existing_row_records_the_person(self):
+        budi, sari = self._people()
+        self._stock(self.p1, 10, self.bin_a)
+        svc = self.svc.with_user(budi)
+        ctx = svc.count_scan('LOC-A')['ctx']
+        row = svc.count_scan('8991001', ctx)['rows'][0]
+        self.assertEqual(row['by'], 'Anda')
+        self.assertEqual(self.env['stock.quant'].browse(row['id']).counted_by_id, budi)
+        self.assertEqual(self.svc.with_user(sari).count_get()['rows'][0]['by'], 'Budi')
+        self.svc.with_user(sari).count_set(row['id'], 9)
+        self.assertEqual(self.env['stock.quant'].browse(row['id']).counted_by_id, sari, 'yang memperbaiki kini yang menjawab')
+
+    def test_23_discard_leaves_the_counts_of_others(self):
+        budi, sari = self._people()
+        for user, place, code in ((budi, 'LOC-A', '8991001'), (sari, 'LOC-B', '8991001')):
+            svc = self.svc.with_user(user)
+            svc.count_scan(code, svc.count_scan(place)['ctx'])
+        rows = self.svc.with_user(budi).count_get()['rows']
+        ids = [r['id'] for r in rows]
+        self.assertEqual(len(ids), 2)
+        res = self.svc.with_user(budi).count_discard(ids)
+        self.assertEqual((res['status'], [r['by'] for r in res['rows']]), ('warning', ['Sari']))
+        self.assertIn('Sari', res['message'])
+        res = self.svc.with_user(budi).count_discard([r['id'] for r in res['rows']])
+        self.assertIn('Tidak ada yang dibuang', res['message'])
+        left = self.env['stock.quant'].browse(res['rows'][0]['id'])
+        with self.assertRaisesRegex(UserError, 'Sari'), self.cr.savepoint():
+            self._as(budi, left).action_clear_inventory_quantity()
+        self._as(self.manager, left).action_clear_inventory_quantity()
+        self.assertFalse(left.inventory_quantity_set)
+
+    def test_24_counter_is_shown_in_the_list(self):
+        arch = self.env['stock.quant'].get_view(self.env.ref('stock.view_stock_quant_tree_inventory_editable').id, 'list')['arch']
+        self.assertTrue(etree.fromstring(arch).xpath("//field[@name='counted_by_id']"))

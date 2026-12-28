@@ -36,7 +36,7 @@ class TestSequentialAndDelegation(TransactionCase):
 
     def test_02_refusal_stops(self):
         request = self.request()
-        request.with_user(self.one).action_refuse()
+        request.with_user(self.one).action_refuse('Belum lengkap')
         self.assertEqual(request.state, 'refused')
 
     def test_03_parallel_is_default(self):

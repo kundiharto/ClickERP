@@ -52,7 +52,8 @@ class ApprovalRequest(models.Model):
     _order = 'id desc'
 
     # `approval_minimum` tidak punya nilai awal yang sah dari luar: selalu dihitung dari kategori
-    _system_fields = {'state': 'new', 'forced': False, 'approval_minimum': None, 'rfq_id': False, 'res_model': False, 'res_id': False, 'record_snapshot': None}
+    _system_fields = {'state': 'new', 'forced': False, 'approval_minimum': None, 'rfq_id': False, 'res_model': False, 'res_id': False, 'record_snapshot': None,
+                      'refuse_reason': False}
 
     name = fields.Char('Subjek Persetujuan', tracking=True)
     category_id = fields.Many2one('clickerp.approval.category', 'Kategori', required=True, tracking=True)
@@ -96,6 +97,7 @@ class ApprovalRequest(models.Model):
     is_officer = fields.Boolean(compute='_compute_user_status')
     attachment_count = fields.Integer('Jumlah Dokumen', compute='_compute_attachment_count')
     forced = fields.Boolean('Disetujui Paksa', copy=False, readonly=True)
+    refuse_reason = fields.Char('Alasan Ditolak', copy=False, readonly=True)
     rfq_id = fields.Many2one('purchase.order', 'RFQ', copy=False, readonly=True)
     res_model = fields.Char('Model Terkait', copy=False, index=True, readonly=True)
     res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False, readonly=True)
@@ -296,7 +298,8 @@ class ApprovalRequest(models.Model):
             self.message_post(body=self.env._('Permintaan disetujui.'))
             self._on_approved()
         else:
-            self.message_post(body=self.env._('Permintaan ditolak.'))
+            self.message_post(body=self.env._('Permintaan ditolak. Alasan: %s', self.refuse_reason) if self.refuse_reason else self.env._('Permintaan ditolak.'),
+                              partner_ids=(self.request_owner_id - self.env.user).partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
 
     def _supersede(self):
         """Tutup permintaan yang isinya sudah berubah karena diganti permintaan baru."""
@@ -368,16 +371,30 @@ class ApprovalRequest(models.Model):
             rec.sudo()._update_state()
         return True
 
-    def action_refuse(self):
+    def action_refuse(self, reason=None):
+        """Tolak dengan alasan. Tanpa alasan, jendela isiannya dibuka dan belum ada yang berubah."""
         for rec in self:
             if rec.state != 'pending':
                 raise UserError(self.env._('Permintaan tidak sedang menunggu persetujuan.'))
-            lines = rec._my_lines(['pending'])
-            if not lines:
+            if not rec._my_lines(['pending']):
                 raise UserError(self.env._('Anda bukan approver yang menunggu pada permintaan ini.'))
-            lines.sudo().write({'status': 'refused'})
+        reason = (reason or '').strip()
+        asked = self.filtered(lambda r: not reason and not r._has_own_decision_note())
+        if asked:
+            if len(self) > 1:
+                raise UserError(self.env._('Tulis alasan penolakannya, atau tolak satu per satu.'))
+            return self.env['clickerp.approval.refuse'].create({'request_id': self.id})._open()
+        for rec in self:
+            rec.sudo().refuse_reason = reason or rec._linked_record().decision_note
+            rec._my_lines(['pending']).sudo().write({'status': 'refused'})
             rec.sudo()._update_state()
         return True
+
+    def _has_own_decision_note(self):
+        """Dokumennya punya "Catatan Keputusan" sendiri dan menagihnya saat ditolak, jadi tidak ditanyakan dua kali."""
+        self.ensure_one()
+        record = self._linked_record()
+        return record is not None and 'decision_note' in record._fields
 
     def action_withdraw(self):
         """Tarik keputusan sendiri; kembali ke Menunggu."""
@@ -388,7 +405,7 @@ class ApprovalRequest(models.Model):
             if not lines:
                 raise UserError(self.env._('Anda belum mengambil keputusan pada permintaan ini.'))
             if rec.state == 'refused':
-                rec.sudo().state = 'pending'
+                rec.sudo().write({'state': 'pending', 'refuse_reason': False})
             lines.sudo().write({'status': 'pending', 'asked_at': fields.Datetime.now()})
             if rec.category_id.sequential:   # yang sesudahnya kembali menunggu giliran
                 later = rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending' and a not in lines and (a.sequence, a.id) > (lines[0].sequence, lines[0].id))
@@ -416,7 +433,7 @@ class ApprovalRequest(models.Model):
             if rec.state not in ('cancel', 'refused'):
                 raise UserError(self.env._('Hanya permintaan dibatalkan atau ditolak yang dapat dikembalikan ke draf.'))
             rec.sudo().approver_ids.write({'status': 'new'})
-            rec.sudo().write({'state': 'new', 'forced': False})
+            rec.sudo().write({'state': 'new', 'forced': False, 'refuse_reason': False})
         return True
 
     def action_force_approve(self):
@@ -525,6 +542,29 @@ class ApprovalDelegate(models.TransientModel):
         request.sudo().message_post(body=_('%(a)s mendelegasikan persetujuan kepada %(b)s. Alasan: %(r)s', a=self.env.user.name, b=self.user_id.name, r=self.reason))
         return {'type': 'ir.actions.act_window', 'res_model': 'clickerp.approval.request', 'view_mode': 'list,form', 'name': _('Persetujuan untuk Ditinjau'),
                 'context': {'search_default_to_review': 1}}
+
+
+class ApprovalRefuse(models.TransientModel):
+    _name = 'clickerp.approval.refuse'
+    _description = 'Tolak Permintaan'
+
+    request_id = fields.Many2one('clickerp.approval.request', 'Permintaan', required=True, readonly=True, ondelete='cascade')
+    choice = fields.Selection([('incomplete', 'Data atau lampiran belum lengkap'), ('amount', 'Nominalnya perlu ditinjau'),
+                               ('later', 'Belum diperlukan sekarang'), ('duplicate', 'Sudah pernah diajukan')], 'Alasan')
+    note = fields.Char('Keterangan')
+
+    def _open(self):
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Tolak Permintaan'), 'res_model': self._name, 'res_id': self.id,
+                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+
+    def action_refuse(self):
+        self.ensure_one()
+        choice = dict(self._fields['choice']._description_selection(self.env)).get(self.choice)
+        reason = '. '.join(filter(None, [choice, (self.note or '').strip()]))
+        if not reason:
+            raise UserError(self.env._('Pilih alasannya, atau tulis di Keterangan.'))
+        self.request_id.action_refuse(reason)
+        return {'type': 'ir.actions.act_window_close'}
 
 
 class ApprovalProductLine(models.Model):

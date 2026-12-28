@@ -123,7 +123,7 @@ class TestRequest(CreativeCommon):
         self.make_asset(product, request=request)
         for round_no in range(1, 4):
             request.with_user(self.designer).action_submit_review()
-            request.approval_request_id.with_user(self.manager).action_refuse()
+            request.approval_request_id.with_user(self.manager).action_refuse('Belum lengkap')
             self.assertEqual(request.state, 'revision')
             self.assertEqual(request.revision_count, round_no)
         self.assertTrue(request.escalated, 'putaran ke-3 mencapai batas default 3')

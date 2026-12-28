@@ -151,7 +151,7 @@ class TestDecisionLock(TransactionCase):
         request.with_user(self.second).action_approve()
         request.with_user(self.second).action_withdraw()
         self.assertEqual(self.line(request, self.second).status, 'pending')
-        request.with_user(self.boss).action_refuse()
+        request.with_user(self.boss).action_refuse('Belum lengkap')
         self.assertEqual(request.state, 'refused')
         request.action_draft()
         request.write({'approver_ids': [(0, 0, {'user_id': self.friend.id})]})

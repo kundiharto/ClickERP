@@ -65,8 +65,9 @@
         <field name="model">clickerp.closing.lock</field>
         <field name="arch" type="xml">
             <form>
-                <field name="reopening" invisible="1"/><field name="currency_id" invisible="1"/><field name="closing_id" invisible="1"/>
-                <div class="alert alert-info" role="alert" invisible="reopening">Setelah dikunci, dokumen bulan ini tidak dapat diubah. Dokumen susulan dicatat ke bulan yang masih terbuka.</div>
+                <field name="reopening" invisible="1"/><field name="currency_id" invisible="1"/><field name="closing_id" invisible="1"/><field name="kind" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="reopening or kind != 'year'">Setelah dikunci, dokumen tahun ini tidak dapat diubah. Bila perlu entri penutup, batalkan dulu lalu klik “Buat Entri Penutup” dan posting.</div>
+                <div class="alert alert-info" role="alert" invisible="reopening or kind == 'year'">Setelah dikunci, dokumen bulan ini tidak dapat diubah. Dokumen susulan dicatat ke bulan yang masih terbuka.</div>
                 <div class="alert alert-warning" role="alert" invisible="not reopening">Angka yang sudah dilaporkan bisa berubah selama periode ini terbuka. Kunci lagi setelah koreksinya selesai.</div>
                 <group>
                     <group><field name="current_lock_date" options="{'numeric': true}" invisible="not current_lock_date"/><field name="new_lock_date" options="{'numeric': true}"/></group>

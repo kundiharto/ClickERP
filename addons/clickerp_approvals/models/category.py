@@ -1,3 +1,5 @@
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -7,10 +9,11 @@ REQ = [('required', 'Wajib'), ('optional', 'Opsional'), ('no', 'Tidak Ada')]
 class ApprovalCategory(models.Model):
     _name = 'clickerp.approval.category'
     _description = 'Kategori Persetujuan'
+    _inherit = ['mail.thread']
     _order = 'sequence, id'
 
     name = fields.Char('Kategori Persetujuan', required=True, translate=True)
-    active = fields.Boolean(default=True)
+    active = fields.Boolean('Aktif', default=True, tracking=True)
     sequence = fields.Integer(default=10)
     description = fields.Char('Deskripsi', translate=True)
     company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company)
@@ -36,12 +39,12 @@ class ApprovalCategory(models.Model):
     create_rfq = fields.Boolean('Buat RFQ',
         help='Saat disetujui, membuat Permintaan Penawaran (RFQ) dari baris barang untuk kontak (pemasok) di permintaan.')
 
-    manager_approval = fields.Boolean('Manajer Karyawan',
+    manager_approval = fields.Boolean('Manajer Karyawan', tracking=True,
         help='Manajer pemilik permintaan otomatis menjadi approver wajib.')
     approver_ids = fields.One2many('clickerp.approval.category.approver', 'category_id', 'Approver')
-    approval_minimum = fields.Integer('Persetujuan Minimum', default=1, required=True)
-    sequential = fields.Boolean('Berurutan', help='Approver diminta satu per satu menurut urutannya. Mati = semua diminta sekaligus.')
-    allow_delegation = fields.Boolean('Boleh Didelegasikan', help='Approver yang berhalangan boleh menunjuk pengganti untuk satu permintaan. Penunjukannya tercatat.')
+    approval_minimum = fields.Integer('Persetujuan Minimum', default=1, required=True, tracking=True)
+    sequential = fields.Boolean('Berurutan', tracking=True, help='Approver diminta satu per satu menurut urutannya. Mati = semua diminta sekaligus.')
+    allow_delegation = fields.Boolean('Boleh Didelegasikan', tracking=True, help='Approver yang berhalangan boleh menunjuk pengganti untuk satu permintaan. Penunjukannya tercatat.')
     invalid_minimum = fields.Boolean(compute='_compute_invalid_minimum')
 
     request_count = fields.Integer(compute='_compute_counts')
@@ -125,14 +128,41 @@ class ApprovalCategory(models.Model):
             elif rec.automated_sequence and rec.sequence_id:
                 rec.sequence_id.sudo().prefix = ((rec.sequence_code or '') + '/') if rec.sequence_code else ''
 
+    # ------------------------------------------------------------------ riwayat
+    def _post_history(self, lines):
+        """Satu catatan di riwayat kategori. Yang sekarang ditunjuk sebagai penyetuju diberi tahu, kecuali pengubahnya sendiri."""
+        if self.env.context.get('install_mode'):
+            return
+        body = lines[0] if len(lines) == 1 else Markup('%s<ul class="mb-0">%s</ul>') % (lines[0], Markup('').join(Markup('<li>%s</li>') % line for line in lines[1:]))
+        for rec in self.sudo():
+            users = rec.approver_ids.user_id.filtered('active') - self.env.user
+            rec.message_post(body=body, author_id=self.env.user.partner_id.id, partner_ids=users.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
+
+    def _approver_labels(self):
+        return {rec: {line.user_id: line.user_id.name + (self.env._(' (wajib)') if line.required else '') for line in rec.approver_ids} for rec in self.sudo()}
+
+    def _log_approvers(self, before):
+        for rec, after in self._approver_labels().items():
+            old = before.get(rec, {})
+            lines = [self.env._('Ditambah: %s', label) for user, label in after.items() if user not in old]
+            lines += [self.env._('Dihapus: %s', label) for user, label in old.items() if user not in after]
+            lines += [f'{old[user]} → {label}' for user, label in after.items() if user in old and old[user] != label]
+            if lines:
+                rec.with_env(self.env)._post_history([self.env._('Daftar penyetuju diubah'), *lines])
+
     @api.model_create_multi
     def create(self, vals_list):
-        recs = super().create(vals_list)
+        recs = super(ApprovalCategory, self.with_context(approver_history=False)).create(vals_list).with_env(self.env)
         recs._ensure_sequence()
         return recs
 
     def write(self, vals):
-        res = super().write(vals)
+        if 'approver_ids' in vals:      # satu catatan untuk satu kali simpan
+            before = self._approver_labels()
+            res = super(ApprovalCategory, self.with_context(approver_history=False)).write(vals)
+            self._log_approvers(before)
+        else:
+            res = super().write(vals)
         if 'automated_sequence' in vals or 'sequence_code' in vals:
             self._ensure_sequence()
         return res
@@ -172,3 +202,35 @@ class ApprovalCategoryApprover(models.Model):
     required = fields.Boolean('Wajib')
 
     _unique_user = models.Constraint('unique(category_id, user_id)', 'Pengguna ini sudah menjadi approver kategori.')
+
+    # Baris yang diubah langsung, bukan lewat formulir kategorinya, tetap tercatat.
+    def _logged(self):
+        return self.env.context.get('approver_history', True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self._logged():
+            return super().create(vals_list)
+        categories = self.env['clickerp.approval.category'].browse({vals['category_id'] for vals in vals_list if vals.get('category_id')})
+        before = categories._approver_labels()
+        lines = super().create(vals_list)
+        categories._log_approvers(before)
+        return lines
+
+    def write(self, vals):
+        if not self._logged() or not {'user_id', 'required', 'category_id'} & set(vals):
+            return super().write(vals)
+        categories = self.category_id | self.category_id.browse(vals.get('category_id') or [])
+        before = categories._approver_labels()
+        result = super().write(vals)
+        categories._log_approvers(before)
+        return result
+
+    def unlink(self):
+        if not self._logged():
+            return super().unlink()
+        categories = self.category_id
+        before = categories._approver_labels()
+        result = super().unlink()
+        categories._log_approvers(before)
+        return result

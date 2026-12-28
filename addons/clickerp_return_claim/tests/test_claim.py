@@ -199,3 +199,67 @@ class TestClaim(AssetCommon):
         self.env.company.vendor_claim_days = 5
         self.assertTrue(found())
         self.assertIsNone(waiting(self.env(user=self.keeper)))
+
+    # ------------------------------------------------------------------ barang di karantina
+    def customer_back(self, case, qty=1):
+        """Barang kembali dari pelanggan dan gagal pemeriksaan, jadi masuk karantina."""
+        back = self.env['stock.picking'].browse(case.with_user(self.keeper).action_customer_return()['res_id'])
+        self.env['clickerp.quality.point'].create({'title': 'Periksa barang kembali', 'picking_type_ids': [(6, 0, back.picking_type_id.ids)],
+                                                   'product_ids': [(6, 0, case.product_id.ids)]})
+        back._create_quality_checks()
+        back.quality_check_ids.do_fail()
+        back.move_ids.picked = True
+        action = back.with_user(self.keeper).with_context(skip_backorder=True).button_validate()
+        wizard = self.env[action['res_model']].with_user(self.keeper).with_context(action['context']).browse(action['res_id'])
+        wizard.line_ids.qty = qty
+        wizard.action_quarantine()
+        self.assertEqual(back.state, 'done')
+        return back, back.picking_type_id.warehouse_id.quality_quarantine_id
+
+    def vendor_back(self, case):
+        out = self.env['stock.picking'].browse(case.with_user(self.keeper).action_vendor_return()['res_id'])
+        out.move_ids.picked = True
+        return out
+
+    def test_quarantined_serial_goes_straight_to_the_vendor(self):
+        _purchase, receipt = self.receive(self.device, ['KRT-1', 'KRT-2', 'KRT-3'])
+        self.sell(self.device, self.lot('KRT-2'))
+        ticket = self.ticket(serial='KRT-2', partner_id=self.customer.id)
+        case = self.env['clickerp.quality.alert'].browse(ticket.action_return_case()['res_id'])
+        back, quarantine = self.customer_back(case)
+        found = back.quality_check_ids.alert_ids
+        self.assertEqual(found.quarantine_qty, 1)
+        out = self.vendor_back(case)
+        self.assertEqual((out.return_id, out.move_line_ids.location_id, out.move_line_ids.lot_id), (receipt, quarantine, self.lot('KRT-2')))
+        out.with_user(self.keeper).with_context(skip_backorder=True).button_validate()
+        self.assertEqual((out.state, found.quarantine_qty), ('done', 0))
+        self.assertFalse(self.env['stock.quant'].search([('location_id', '=', quarantine.id), ('quantity', '>', 0), ('product_id', '=', self.device.id)]))
+        for alert in case | found:
+            self.assertIn('diretur ke pemasok dari karantina', ' '.join(alert.message_ids.mapped('body')))
+
+    def test_quarantined_units_first_then_stock(self):
+        _purchase, receipt = self.receive(self.plain, qty=10)
+        _order, delivery = self.sell(self.plain, qty=4)
+        case = self.case(product_id=self.plain.id, customer_delivery_id=delivery.id, vendor_receipt_id=receipt.id, claim_qty=3)
+        back, quarantine = self.customer_back(case, qty=2)
+        stock = receipt.location_dest_id
+        free = self.env['stock.quant']._get_available_quantity(self.plain, stock)
+        out = self.vendor_back(case)
+        self.assertEqual(sorted((l.location_id == quarantine, l.quantity) for l in out.move_line_ids), [(False, 1), (True, 2)])
+        out.with_user(self.keeper).with_context(skip_backorder=True).button_validate()
+        self.assertEqual(out.state, 'done')
+        self.assertEqual(self.env['stock.quant']._get_available_quantity(self.plain, stock), free - 1)
+        self.assertEqual(back.quality_check_ids.alert_ids.quarantine_qty, 0)
+
+    def test_released_units_are_taken_from_stock(self):
+        """Yang sudah dilepas Manajer Mutu bukan lagi barang karantina."""
+        _purchase, receipt = self.receive(self.plain, qty=10)
+        _order, delivery = self.sell(self.plain, qty=2)
+        case = self.case(product_id=self.plain.id, customer_delivery_id=delivery.id, vendor_receipt_id=receipt.id, claim_qty=2)
+        back, quarantine = self.customer_back(case, qty=2)
+        manager = new_test_user(self.env, 'mutu_klaim', 'stock.group_stock_user,clickerp_quality.group_quality_manager')
+        action = back.quality_check_ids.alert_ids.with_user(manager).action_release_quarantine()
+        wizard = self.env[action['res_model']].with_user(manager).browse(action['res_id'])
+        wizard.reason = 'Sudah dites ulang'
+        wizard.action_release()
+        self.assertNotIn(quarantine, self.vendor_back(case).move_line_ids.location_id)

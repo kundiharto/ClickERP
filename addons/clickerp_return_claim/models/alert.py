@@ -192,11 +192,25 @@ class QualityAlert(models.Model):
         return self._open_document(document.with_env(self.env))
 
     # ------------------------------------------------------------------ tombol
-    def _return_button(self, name, source, label):
+    def _return_button(self, name, source, label, apart=()):
         self._need(STOCK, self.env._('Gudang'))
         self._ready(source, label)
         return self._document_button(name, source.sudo()._claim_returns(self.product_id),
-                                     lambda: source.with_env(self.env)._claim_create_return(self.product_id, self.claim_qty, self._case_lot().with_env(self.env), self.name))
+                                     lambda: source.with_env(self.env)._claim_create_return(self.product_id, self.claim_qty, self._case_lot().with_env(self.env), self.name, apart))
+
+    def _quarantined_from_customer(self):
+        """Peringatan mutu yang barangnya masuk karantina saat kembali dari pelanggan: kasus ini sendiri, atau yang dibuat pemeriksaan di returnya."""
+        self.ensure_one()
+        alert = self.sudo()
+        alerts = alert | alert.customer_return_id.quality_check_ids.alert_ids
+        return alerts.filtered(lambda a: a.product_id == alert.product_id and a.check_id.fail_action == 'quarantine'
+                               and a.check_id.picking_id.return_id.picking_type_code == 'outgoing')
+
+    def _claim_quarantine(self):
+        """[(lokasi, lot, jumlah)] barang kasus ini yang masih di karantina. Dengan nomor seri, hanya unit itu."""
+        lot = self._case_lot()
+        return [(location, serial, qty) for alert in self._quarantined_from_customer() for location, serial, qty in alert._quarantine_stock()
+                if not lot or serial == lot]
 
     def _refund_button(self, name, side, label):
         self._need(INVOICE, self.env._('Akuntan'))
@@ -221,7 +235,7 @@ class QualityAlert(models.Model):
         return self._return_button('customer_return_id', self.customer_delivery_id, self.env._('Pengiriman ke Pelanggan'))
 
     def action_vendor_return(self):
-        return self._return_button('vendor_return_id', self.vendor_receipt_id, self.env._('Penerimaan dari Pemasok'))
+        return self._return_button('vendor_return_id', self.vendor_receipt_id, self.env._('Penerimaan dari Pemasok'), self._claim_quarantine())
 
     def action_customer_refund(self):
         return self._refund_button('customer_refund_id', 'customer', self.env._('Pengiriman ke Pelanggan'))

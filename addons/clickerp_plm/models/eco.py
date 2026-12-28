@@ -2,6 +2,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 TODO = 'clickerp_plm.activity_eco_approval'
+ACCESS = 'mrp.group_mrp_user'   # tanpa hak ini ECO tidak bisa dibuka, jadi tidak bisa diputuskan
 
 
 class EcoType(models.Model):
@@ -69,7 +70,10 @@ class EcoApproval(models.Model):
     def _others(self):
         """Penyetuju selain pengusulnya yang benar-benar bisa membuka ECO ini."""
         self.ensure_one()
-        return self._approvers().filtered(lambda u: u.has_group('mrp.group_mrp_user')) - self._proposers()
+        return self._able_approvers() - self._proposers()
+
+    def _able_approvers(self):
+        return self._approvers().filtered(lambda u: u.has_group(ACCESS))
 
     def _proposers(self):
         eco = self.eco_id.sudo()
@@ -150,6 +154,7 @@ class Eco(models.Model):
     approvals_pending = fields.Integer(compute='_compute_approvals', string='Persetujuan Wajib Tertunda')
     approvals_rejected = fields.Integer(compute='_compute_approvals')
     can_apply = fields.Boolean(compute='_compute_approvals')
+    approver_note = fields.Text(compute='_compute_approver_note', compute_sudo=True)
     company_id = fields.Many2one('res.company', default=lambda s: s.env.company)
     color = fields.Integer()
 
@@ -181,6 +186,24 @@ class Eco(models.Model):
             eco.approvals_rejected = len(eco.approval_ids.filtered(lambda a: a.status == 'rejected'))
             eco.can_apply = bool(eco.stage_id.final and eco.state in ('draft', 'progress') and eco.new_bom_id
                                  and not eco.approvals_pending and not eco.approvals_rejected)
+
+    @api.depends('stage_id', 'state', 'company_id', 'approval_ids.status')
+    def _compute_approver_note(self):
+        """Persetujuan wajib di tahap ini dan sesudahnya yang penyetujunya tidak ada yang bisa membuka ECO. Tampil sejak draf, supaya diurus sebelum macet."""
+        stages = self._all_stages()
+        for eco in self:
+            notes = []
+            if eco.state in ('draft', 'progress') and eco.stage_id:
+                done = eco.approval_ids.filtered(lambda a: a.status != 'none').template_id
+                for template in stages[stages.ids.index(eco.stage_id.id):].approval_template_ids - done:
+                    users = template.user_ids
+                    if template.approval_type != 'mandatory' or not users:
+                        continue
+                    able = users.filtered(lambda u: u.active and not u.share and u.has_group(ACCESS) and (not eco.company_id or eco.company_id in u.company_ids))
+                    if not able:
+                        notes.append(self.env._('“%(name)s” di tahap “%(stage)s” belum bisa diputuskan: %(users)s tidak punya hak Manufaktur untuk membuka ECO ini.',
+                                                name=template.name, stage=template.stage_id.name, users=', '.join(users.mapped('name'))))
+            eco.approver_note = '\n'.join(notes) or False
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -243,7 +266,7 @@ class Eco(models.Model):
             if eco.state in ('draft', 'progress'):
                 for approval in eco.approval_ids:
                     if approval.status == 'none' and approval.approval_type != 'comment' and approval.template_id.stage_id == eco.stage_id:
-                        waiting |= approval._others() or approval._approvers()
+                        waiting |= approval._others() or approval._able_approvers()
             current = eco.sudo().activity_ids.filtered(lambda a: a.activity_type_id == kind)
             told = current.user_id
             current.filtered(lambda a: a.user_id not in waiting).unlink()

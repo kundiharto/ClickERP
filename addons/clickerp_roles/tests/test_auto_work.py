@@ -100,7 +100,7 @@ class TestAutoDocuments(AutoCase):
         self.assertIn(('sale.order', self.order.id), self.rows(self.sales))
 
     def test_overdue_opportunities_are_one_row(self):
-        today = fields.Date.context_today(self.env['crm.lead'])
+        today = fields.Date.context_today(self.env['crm.lead'].with_context(tz=self.sales.tz or 'Asia/Jakarta'))   # hari menurut penggunanya
         leads = self.env['crm.lead'].create([
             {'name': f'Proyek {n}', 'type': 'opportunity', 'user_id': self.sales.id, 'date_deadline': today - timedelta(days=n)} for n in (0, 3, 9)])
         self.env['crm.lead'].create({'name': 'Milik lain', 'type': 'opportunity', 'user_id': self.supply.id, 'date_deadline': today - timedelta(days=5)})

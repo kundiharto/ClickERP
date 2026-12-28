@@ -62,7 +62,7 @@ class TestApprovals(TransactionCase):
     def test_04_refuse_and_withdraw(self):
         r = self._req()
         r.action_confirm()
-        r.with_user(self.a2).action_refuse()
+        r.with_user(self.a2).action_refuse('Belum lengkap')
         self.assertEqual(r.state, 'refused')
         r.with_user(self.a2).action_withdraw()
         self.assertEqual(r.state, 'pending')

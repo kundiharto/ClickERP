@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Penutupan Buku',
     'summary': 'Daftar periksa dan penguncian buku per tahun atau per bulan, serta entri penutup laba/rugi',
-    'version': '20.0.0.4.0',
+    'version': '20.0.0.5.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

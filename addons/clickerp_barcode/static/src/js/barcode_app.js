@@ -666,7 +666,10 @@ export class BarcodeApp extends Component {
         this.state.count.rows = res.rows;
     }
     async countDiscardAll() {
-        if (!this.state.count.rows.length || !window.confirm("Buang semua hitungan yang belum diterapkan?")) {
+        const question = this.state.cfg.manager
+            ? "Buang semua hitungan yang belum diterapkan, termasuk hitungan rekan?"
+            : "Buang hitungan Anda yang belum diterapkan?";
+        if (!this.state.count.rows.length || !window.confirm(question)) {
             return;
         }
         const res = await this.call("count_discard", { quant_ids: this.state.count.rows.map((r) => r.id) });

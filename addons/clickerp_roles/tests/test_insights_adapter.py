@@ -368,7 +368,7 @@ class TestGateway(AdapterCase):
 
     def test_refused_and_cancelled(self):
         _result, run, request = self.submit()
-        request.with_user(self.supply_head).action_refuse()
+        request.with_user(self.supply_head).action_refuse('Belum lengkap')
         self.assertEqual((run.state, self.order.state, self.row.state), ('refused', 'draft', 'new'))
         _result, run, request = self.submit()
         self.assertEqual(run.state, 'waiting', 'boleh diajukan lagi setelah ditolak')

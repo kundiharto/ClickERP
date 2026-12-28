@@ -54,7 +54,7 @@ class TestOffer(PiCommon):
 
     def test_refusal_returns_to_draft(self):
         version = self.make_version(self.make_product(), submit=True)
-        version.approval_request_id.with_user(self.pricer).action_refuse()
+        version.approval_request_id.with_user(self.pricer).action_refuse('Belum lengkap')
         self.assertEqual(version.state, 'draft')
         self.assertFalse(version.approval_request_id)
 

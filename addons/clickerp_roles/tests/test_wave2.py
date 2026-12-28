@@ -142,7 +142,7 @@ class TestApprovalGate(Common):
         self._gate('clickerp_roles.gate_purchase')
         po = self._po()
         request = self.env['clickerp.approval.request'].browse(po.action_request_approval()['res_id'])
-        request.with_user(self.approver).action_refuse()
+        request.with_user(self.approver).action_refuse('Belum lengkap')
         self.assertEqual(po._approval_state(), 'refused')
         with self.assertRaises(UserError):
             po.button_confirm()
@@ -403,7 +403,7 @@ class TestApprovalGate(Common):
         po = self._po().with_user(buyer)
         request = self._ask(po).with_user(buyer)
         self.assertEqual(request.sudo().approver_ids.user_id, buyer, 'belum punya atasan')
-        request.action_refuse()
+        request.action_refuse('Belum lengkap')
         head = self.env['hr.employee'].create({'name': 'Atasan', 'user_id': self.approver.id})
         self.env['hr.employee'].create({'name': 'Pembeli', 'user_id': buyer.id, 'parent_id': head.id})
         request.action_draft()

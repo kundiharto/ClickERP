@@ -109,7 +109,7 @@ class TestPurchaseMatchException(MatchCommon):
         bill.action_post()
         with self.assertRaisesRegex(UserError, 'berubah sejak diajukan'):
             request.with_user(self.boss).action_approve()
-        request.with_user(self.boss).action_refuse()
+        request.with_user(self.boss).action_refuse('Belum lengkap')
         bill.invalidate_recordset()
         self.assertEqual((bill.approval_status, bill.match_hold), ('refused', True))
 

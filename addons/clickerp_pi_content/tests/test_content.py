@@ -56,7 +56,7 @@ class TestContent(ContentCommon):
         version = content.current_version_id
         version.with_user(self.writer).write({'body': '<p>x</p>'})
         version.with_user(self.writer).action_submit()
-        version.approval_request_id.with_user(self.editor).action_refuse()
+        version.approval_request_id.with_user(self.editor).action_refuse('Belum lengkap')
         self.assertEqual((content.state, version.state), ('drafting', 'rejected'))
         version.with_user(self.writer).write({'body': '<p>diperbaiki</p>'})
         content.with_user(self.writer).action_submit()

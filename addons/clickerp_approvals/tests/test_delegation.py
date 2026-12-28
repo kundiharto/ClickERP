@@ -129,7 +129,7 @@ class TestDelegation(TransactionCase):
     def test_resubmitted_after_the_absence(self):
         self.delegate(days=1)
         request = self.request()
-        request.with_user(self.sub).action_refuse()
+        request.with_user(self.sub).action_refuse('Belum lengkap')
         with self.later(5):
             request.with_user(self.owner).action_draft()
             request.with_user(self.owner).action_confirm()

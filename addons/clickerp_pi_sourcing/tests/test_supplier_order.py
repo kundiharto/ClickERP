@@ -195,7 +195,7 @@ class TestSupplierOrder(SourcingCommon):
         self._level('approval')
         order = self._order()
         permit = self._ask(order)
-        permit.approval_request_id.with_user(self.manager).action_refuse()
+        permit.approval_request_id.with_user(self.manager).action_refuse('Belum lengkap')
         self.assertEqual((permit.state, order.supplier_hold), ('refused', 'approval'))
         permit = self._ask(order)
         permit.approval_request_id.with_user(self.buyer).action_cancel()

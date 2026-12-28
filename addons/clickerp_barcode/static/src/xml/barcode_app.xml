@@ -162,6 +162,7 @@
                                     <t t-out="row.location ? row.location.name : ''"/>
                                     <span t-if="row.lot" class="cbc_tag ms-1"><i class="oi" data-icon="sell"/> <t t-out="row.lot"/></span>
                                 </div>
+                                <div t-if="row.by" class="small text-muted">Dihitung <t t-out="row.by"/></div>
                             </div>
                             <div class="cbc_qty">
                                 <b t-out="this.fmt(row.counted)"/>

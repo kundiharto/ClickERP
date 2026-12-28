@@ -175,7 +175,7 @@ class TestPurchaseRaise(Common):
 
     def test_22_refused_raise_keeps_the_old_approval(self):
         po = self._confirmed(2000)
-        self._ask(po, 5000).with_user(self.approver).action_refuse()
+        self._ask(po, 5000).with_user(self.approver).action_refuse('Belum lengkap')
         self.env.invalidate_all()
         self._assert_held(po, lambda: po.order_line.write({'price_unit': 5000}))
         po.order_line.price_unit = 1200

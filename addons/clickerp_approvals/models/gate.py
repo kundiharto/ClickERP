@@ -41,6 +41,43 @@ class ApprovalGate(models.Model):
         for rec in self:
             rec.name = rec.model_id.name or ''
 
+    # ------------------------------------------------------------------ riwayat, dicatat di kategorinya
+    def _history_fields(self):
+        return ['category_id', 'min_amount', 'amount_field', 'active']
+
+    def _history_value(self, name):
+        field, value = self._fields[name], self[name]
+        if field.type == 'boolean':
+            return self.env._('ya') if value else self.env._('tidak')
+        if name == 'min_amount':
+            return formatLang(self.env, value, currency_obj=(self.company_id or self.env.company).currency_id)
+        return value.display_name if field.type == 'many2one' else str(value if value or field.type in ('integer', 'float') else '-')
+
+    def _history_snapshot(self):
+        return {gate: {name: gate._history_value(name) for name in self._history_fields()} for gate in self.sudo()}
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        gates = super().create(vals_list)
+        for gate, values in gates._history_snapshot().items():
+            gate.category_id._post_history([self.env._('Gerbang “%s” dibuat', gate.model_id.name)] + [f'{gate._fields[name].string}: {value}' for name, value in values.items() if name != 'category_id'])
+        return gates
+
+    def write(self, vals):
+        before = {gate: (gate.category_id, values) for gate, values in self._history_snapshot().items()}
+        result = super().write(vals)
+        for gate, values in self._history_snapshot().items():
+            category, old = before[gate]
+            changes = [f'{gate._fields[name].string}: {old[name]} → {value}' for name, value in values.items() if value != old[name]]
+            if changes:
+                (category | gate.category_id)._post_history([self.env._('Gerbang “%s” diubah', gate.model_id.name), *changes])
+        return result
+
+    def unlink(self):
+        for gate in self.sudo():
+            gate.category_id._post_history([self.env._('Gerbang “%s” dihapus', gate.model_id.name)])
+        return super().unlink()
+
     @api.constrains('model_id', 'amount_field')
     def _check_amount_field(self):
         for rec in self:
@@ -299,4 +336,7 @@ class ApprovalMixin(models.AbstractModel):
                                        rec=self.display_name, c='; '.join(changes)))
         if hasattr(self, 'message_post'):
             label = self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
-            self.message_post(body=self.env._('Permintaan persetujuan %(n)s %(s)s.', n=request.name, s=label))
+            body = self.env._('Permintaan persetujuan %(n)s %(s)s.', n=request.name, s=label)
+            if state != 'approved' and request.refuse_reason:
+                body += ' ' + self.env._('Alasan: %s', request.refuse_reason)
+            self.message_post(body=body)

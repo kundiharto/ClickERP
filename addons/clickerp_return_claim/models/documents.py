@@ -14,8 +14,8 @@ class StockPicking(models.Model):
         """Retur transfer ini yang memuat barangnya, termasuk yang masih draf."""
         return self.return_ids.filtered(lambda p: p.state != 'cancel' and product in p.move_ids.filtered(lambda m: m.product_uom_qty > 0).product_id)
 
-    def _claim_create_return(self, product, qty, lot, reason):
-        """Draf retur berisi barang dan jumlah kasusnya saja, dengan nomor seri yang sama."""
+    def _claim_create_return(self, product, qty, lot, reason, apart=()):
+        """Draf retur berisi barang dan jumlah kasusnya saja, dengan nomor seri yang sama. `apart`: [(lokasi, lot, jumlah)] yang diambil lebih dulu."""
         self.ensure_one()
         moves = self._claim_moves(product)
         sent = sum(m.uom_id._compute_quantity(m.quantity, product.uom_id) for m in moves)
@@ -40,10 +40,66 @@ class StockPicking(models.Model):
             move.product_uom_qty = product.uom_id._compute_quantity(take, move.uom_id)
             left -= take
         picking.action_confirm()
+        if apart:
+            picking._claim_take_apart(apart)
         picking.action_assign()
         if lot and len(picking.move_ids) == 1 and picking.move_ids.quantity == 1:
             picking.move_ids.move_line_ids[:1].lot_id = lot
         return picking
+
+    def _claim_take_apart(self, apart):
+        """Pesan barang yang tersimpan di karantina untuk retur ini. Kekurangannya diambil dari stok seperti biasa."""
+        self.move_ids._do_unreserve()
+        apart = [list(row) for row in apart]
+        for move in self.move_ids:
+            uom, left = move.product_id.uom_id, move.product_qty
+            for row in apart:
+                location, lot, qty = row
+                take = min(left, qty)
+                if uom.compare(take, 0) <= 0:
+                    continue
+                self.env['stock.move.line'].create({
+                    'move_id': move.id, 'picking_id': self.id, 'product_id': move.product_id.id, 'uom_id': uom.id, 'quantity': take, 'lot_id': lot.id,
+                    'location_id': location.id, 'location_dest_id': move.location_dest_id.id, 'company_id': move.company_id.id})
+                row[2], left = qty - take, left - take
+
+
+class StockMove(models.Model):
+    _inherit = 'stock.move'
+
+    def _claim_cases(self):
+        """[(kasus, transfer retur pelanggan tempat barangnya dikarantina)] yang returnya ke pemasok menyangkut transfer ini."""
+        ids = self.sudo().picking_id.ids
+        cases = ids and self.env['clickerp.quality.alert'].sudo().search([
+            ('vendor_return_id', '!=', False), '|', '|', '|', ('vendor_return_id', 'in', ids), ('vendor_return_id.return_id', 'in', ids),
+            ('customer_return_id', 'in', ids), ('picking_id', 'in', ids)])
+        return [(case, case._quarantined_from_customer().check_id.picking_id) for case in cases or []]
+
+    def _quarantine_exits(self):
+        """Barang yang dikarantina saat kembali dari pelanggan keluar lewat retur penerimaannya, jadi dihitung pada retur pelanggan itu."""
+        returned, scrapped, released = super()._quarantine_exits()
+        quarantines, pickings = self.env['stock.warehouse']._quality_quarantines(), self.sudo().picking_id
+        for case, sources in self._claim_cases() if quarantines else ():
+            lines = case.vendor_return_id.move_ids.filtered(lambda m: m.state == 'done' and m.product_id in self.sudo().product_id).move_line_ids.filtered(
+                lambda l: l.location_id in quarantines)
+            if sources & pickings:
+                returned |= lines
+            elif sources:
+                returned -= lines
+        return returned, scrapped, released
+
+    def _note_quarantine_exit(self):
+        result = super()._note_quarantine_exit()
+        quarantines = self.env['stock.warehouse']._quality_quarantines()
+        moves = self.sudo().filtered(lambda m: m.state == 'done' and m.origin_returned_move_id)
+        for case, sources in moves._claim_cases() if quarantines and moves else ():
+            lines = (moves & case.vendor_return_id.move_ids).move_line_ids.filtered(lambda l: l.location_id in quarantines)
+            if sources and lines:
+                body = self.env._('%(qty)g %(uom)s %(product)s diretur ke pemasok dari karantina lewat %(doc)s.', qty=sum(lines.mapped('quantity_product_uom')),
+                                  uom=case.product_id.uom_id.name, product=case.product_id.display_name, doc=case.vendor_return_id.name)
+                for alert in case | case._quarantined_from_customer():
+                    alert.message_post(body=body, author_id=self.env.user.partner_id.id)
+        return result
 
 
 class AccountMove(models.Model):

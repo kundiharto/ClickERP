@@ -99,7 +99,7 @@ class TestPurchaseWindow(test_purchase_raise.TestPurchaseRaise):
 
     def test_60_refused_request_is_not_seen(self):
         first, second = self._confirmed(600), self._po(700)
-        self.env['clickerp.approval.request'].browse(second.action_request_approval()['res_id']).with_user(self.approver).action_refuse()
+        self.env['clickerp.approval.request'].browse(second.action_request_approval()['res_id']).with_user(self.approver).action_refuse('Belum lengkap')
         self.env.invalidate_all()
         with self.assertRaisesRegex(UserError, first.name):
             self._po(500).button_confirm()

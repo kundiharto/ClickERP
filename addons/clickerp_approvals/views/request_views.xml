@@ -25,6 +25,24 @@
         <field name="target">new</field>
     </record>
 
+    <record id="view_approval_refuse_form" model="ir.ui.view">
+        <field name="name">clickerp.approval.refuse.form</field>
+        <field name="model">clickerp.approval.refuse</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">Pilih alasannya atau tulis sendiri. Pemohon membacanya untuk memperbaiki pengajuannya.</p>
+                <group>
+                    <field name="choice" widget="radio"/>
+                    <field name="note" required="not choice" placeholder="Misalnya: lampirkan penawaran pembanding"/>
+                </group>
+                <footer>
+                    <button name="action_refuse" type="object" string="Tolak" class="btn-danger"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
     <record id="view_request_form" model="ir.ui.view">
         <field name="name">clickerp.approval.request.form</field>
         <field name="model">clickerp.approval.request</field>
@@ -55,6 +73,9 @@
                             invisible="state not in ('cancel', 'refused')"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,pending,approved"/>
                 </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="state != 'refused' or not refuse_reason">
+                    Ditolak: <field name="refuse_reason" nolabel="1" class="d-inline"/>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_attachments" type="object" class="oe_stat_button" icon="description">
