@@ -202,7 +202,9 @@ class CashPlan(models.Model):
         """Satu tugas selama saldonya diperkirakan turun di bawah batas aman; hilang sendiri begitu tidak lagi."""
         self.ensure_one()
         picture = self._picture(self.company_id)
-        self.env['clickerp.cash.change'].sudo().search([('company_id', '=', self.company_id.id), ('key', 'not in', [item['key'] for item in picture['items']])]).unlink()
+        gone = self.env['clickerp.cash.change'].sudo().search([('company_id', '=', self.company_id.id), ('key', 'not in', [item['key'] for item in picture['items']])])
+        # Tagihan yang tertutup uang muka atau sedang diperbaiki hilang sementara dari prakiraan; rencana bayarnya tetap berlaku
+        gone.filtered(lambda change: not change._planned_lines().filtered(lambda line: not line.reconciled and line.parent_state != 'cancel')).unlink()
         week, task = picture['low_week'], self.activity_search(TASK)
         if week is None or week >= self.alert_weeks:
             task.unlink()

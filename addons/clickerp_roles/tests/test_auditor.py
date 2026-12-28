@@ -50,6 +50,18 @@ class TestAuditor(TransactionCase):
             move.action_post()
         return move
 
+    def test_change_log_without_staff_data(self):
+        """Log Perubahan terbaca, tetapi catatan tentang karyawan tidak."""
+        Log = self.env['clickerp.change.log']
+        for model, name in (('res.partner', 'Pelanggan Audit'), ('hr.employee', 'Budi Rahasia')):
+            Log._record('write', model, [{'document': name, 'summary': name}])
+        found = self._as('clickerp.change.log').search([]).mapped('document')
+        self.assertIn('Pelanggan Audit', found)
+        self.assertNotIn('Budi Rahasia', found)
+        self.assertTrue(self._as('clickerp.change.log').has_access('read'))
+        with self.assertRaises(AccessError):
+            self._as('clickerp.change.rule').search([('model', '=', 'product.pricelist')], limit=1).write({'active': False})
+
     def _invoice(self):
         move = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': self.customer.id, 'invoice_date': self.today, 'invoice_line_ids': [
             Command.create({'name': 'Barang', 'quantity': 1, 'price_unit': 500, 'tax_ids': [Command.clear()]})]})
@@ -89,7 +101,8 @@ class TestAuditor(TransactionCase):
         # model bisnis baru sengaja menggagalkan tes ini sampai diputuskan boleh dibaca auditor atau tidak
         frame = ('ir.', 'res.', 'base.', 'bus.', 'web_tour.', 'mail.', 'discuss.', 'report.', 'digest.', 'iap.', 'auth', 'spreadsheet.', 'uom.', 'barcode.')
         self.assertEqual({name for name in readable if not name.startswith((*frame, 'account.', 'clickerp.tax.', 'clickerp.budget', 'clickerp.closing', 'clickerp.documents.', 'l10n_id_efaktur_coretax.', 'product.'))},
-                         {'clearing.label', 'clickerp.bad.debt', 'clickerp.bank.import.batch', 'clickerp.followup.line', 'clickerp.petty.count', 'clickerp.guide.rule', 'portal.entry', 'website'} & set(self.env.registry))
+                         {'clearing.label', 'clickerp.bad.debt', 'clickerp.bank.import.batch', 'clickerp.followup.line', 'clickerp.petty.count', 'clickerp.guide.rule', 'portal.entry', 'website',
+                          'clickerp.change.log', 'clickerp.change.seal', 'clickerp.change.rule'} & set(self.env.registry))
 
     def test_buttons_refuse_too(self):
         invoice, draft = self._invoice(), self._entry(post=False)

@@ -272,17 +272,24 @@ class CashSources(models.AbstractModel):
         items = []
         for routine in plan.routine_ids:
             days, near = routine._dates(today, end), BILL_NEAR[routine.repeat]
-            billed = []
+            billed, own = [], routine.bill_ids.filtered(lambda bill: bill.state != 'cancel' and bill.cash_routine_date)
+            row = lambda day, bill=None: self._item('routine', f'routine,{routine.id},{day}', routine.name, (bill and bill.amount_total_signed) or (routine.amount if routine.direction == 'in' else -routine.amount),
+                                                    day, max(day, today), partner=routine.partner_id.name or '', model=routine._name, res_id=routine.id)
+            # Draf yang belum dikonfirmasi sampai lewat tanggalnya tetap harus dibayar
+            items += [row(bill.cash_routine_date, bill) for bill in own if bill.state == 'draft' and bill.cash_routine_date < today]
             if routine.partner_id and days:
                 kinds = ('in_invoice', 'in_receipt') if routine.direction == 'out' else ('out_invoice', 'out_receipt')
                 billed = self.env['account.move'].search([
-                    ('company_id', '=', plan.company_id.id), ('state', '=', 'posted'), ('move_type', 'in', kinds), ('commercial_partner_id', '=', routine.partner_id.commercial_partner_id.id),
+                    ('company_id', '=', plan.company_id.id), ('state', '=', 'posted'), ('cash_routine_id', '=', False), ('move_type', 'in', kinds), ('commercial_partner_id', '=', routine.partner_id.commercial_partner_id.id),
                     ('invoice_date_due', '>=', days[0] - timedelta(days=near)), ('invoice_date_due', '<=', days[-1] + timedelta(days=near))]).mapped('invoice_date_due')
             for day in days:
+                bill = routine._bill_of(day, own)
+                if bill:
+                    items += [row(day, bill)] if bill.state == 'draft' and bill.cash_routine_date >= today else []
+                    continue
                 close = min((d for d in billed if abs((d - day).days) <= near), key=lambda d: abs((d - day).days), default=None)
                 if close:
                     billed.remove(close)
                     continue
-                items.append(self._item('routine', f'routine,{routine.id},{day}', routine.name, routine.amount if routine.direction == 'in' else -routine.amount, day,
-                                        partner=routine.partner_id.name or '', model=routine._name, res_id=routine.id))
+                items.append(row(day))
         return items

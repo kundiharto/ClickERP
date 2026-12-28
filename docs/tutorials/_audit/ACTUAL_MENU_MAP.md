@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**844 menu yang membuka layar** dari 159 modul, 778 alamat berbeda: 676 `active`, 12 `partial`, 156 `disabled`.
+**848 menu yang membuka layar** dari 160 modul, 781 alamat berbeda: 680 `active`, 12 `partial`, 156 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -118,6 +118,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Pelanggan ▸ Tindak Lanjut | `/odoo/action-clickerp_account_followup.action_partner_followup` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Proses Tindak Lanjut | `addons/clickerp_account_followup/views/followup_views.xml:109` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Konfirmasi Order | `/odoo/action-clickerp_order_confirm.action_confirmation` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Buka Pesanan | `addons/clickerp_order_confirm/views/confirmation_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Biaya Impor | `/odoo/action-clickerp_landed_cost.action_landed_cost` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Bukukan ke Stok, Isi dari Analisis Biaya, Batalkan Draf, Batalkan Pembagian | `odoo/addons/stock_landed_costs/views/stock_landed_cost_views.xml:123` | Judul aplikasi di bilah atas: Penagihan. |
+| Vendor ▸ Jadwal Pembayaran | `/odoo/jadwal-pembayaran` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Bayar | `addons/clickerp_cash_forecast/views/cash_views.xml:79` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Tagihan | `/odoo/vendor-bills` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Minta Persetujuan, Rekam, Konfirmasi, Kirim | `odoo/addons/account/views/account_move_views.xml:712` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Pengembalian | `/odoo/vendor-refunds` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Minta Persetujuan, Rekam, Konfirmasi, Kirim | `odoo/addons/account/views/account_move_views.xml:724` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Pembayaran | `/odoo/vendor-payments` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Minta Persetujuan, Konfirmasi, Tolak, Reset ke Draft | `odoo/addons/account/views/account_payment_view.xml:35` | Judul aplikasi di bilah atas: Penagihan. |
@@ -137,6 +138,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Akuntansi ▸ Aset | `/odoo/action-clickerp_account_asset.action_account_asset` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Konfirmasi, Hitung Penyusutan, Posting Penyusutan Jatuh Tempo, Ubah Penyusutan | `addons/clickerp_account_asset/views/account_asset_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Anggaran Analitik | `/odoo/action-clickerp_account_budget.action_budget` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Buka, Revisi, Hasilkan, Setel Ulang ke Draf | `addons/clickerp_account_budget/views/budget_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Pinjaman | `/odoo/action-clickerp_account_loan.action_loan` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +1 | Baru, Hitung, Validasi, Tutup, Setel Ulang ke Draf | `addons/clickerp_account_loan/views/loan_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Tinjauan ▸ Kontrol ▸ Log Perubahan | `/odoo/action-clickerp_change_log.action_change_log` | active | Manajer Keuangan, Auditor (hanya baca), Direktur atau Pemilik, +1 | Baru, Buka Datanya, Semua Perubahan Data Ini, Periksa Keutuhan | `addons/clickerp_change_log/views/log_views.xml:31` | Judul aplikasi di bilah atas: Penagihan. |
 | Tinjauan ▸ Kontrol ▸ Item Jurnal | `/odoo/items` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru | `odoo/addons/account/views/account_move_views.xml:155` | Judul aplikasi di bilah atas: Penagihan. |
 | Tinjauan ▸ Kontrol ▸ Audit Trail | `/odoo/action-account.action_account_audit_trail_report` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru | `odoo/addons/account/views/mail_message_views.xml:4` | Judul aplikasi di bilah atas: Penagihan. |
 | Tinjauan ▸ Penutupan Buku | `/odoo/action-clickerp_account_closing.action_closing` | partial | Akuntan, Manajer Keuangan, Auditor (hanya baca), +1 | Baru, Tinjau, Kunci Bulan Ini, Periksa Ulang, Validasi | `addons/clickerp_account_closing/views/closing_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. Hanya untuk tahun buku. Tutup bulan dan layar tanggal kunci belum ada. |
@@ -992,6 +994,8 @@ Bekerja di layar modul lain atau di belakang layar.
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
 | User & Perusahaan ▸ Keamanan Masuk | `/odoo/action-clickerp_login_security.action_login_policy` | active | Administrator ClickERP | - | `addons/clickerp_login_security/views/policy_views.xml:83` | Aksi server: tujuannya ditentukan saat diklik. |
+| User & Perusahaan ▸ Log Perubahan | `/odoo/action-clickerp_change_log.action_change_log` | active | Administrator ClickERP | Baru, Buka Datanya, Semua Perubahan Data Ini, Periksa Keutuhan | `addons/clickerp_change_log/views/log_views.xml:31` | - |
+| User & Perusahaan ▸ Data yang Dicatat | `/odoo/action-clickerp_change_log.action_change_rule` | active | Administrator ClickERP | Baru | `addons/clickerp_change_log/views/rule_views.xml:3` | - |
 | User & Perusahaan ▸ User | `/odoo/users` | active | Administrator ClickERP | Baru, Mengirim Email undangan, Buat karyawan | `odoo/odoo/addons/base/views/res_users_views.xml:253` | - |
 | User & Perusahaan ▸ Kelompok | `/odoo/action-base.action_res_groups` | disabled | - | Baru | `odoo/odoo/addons/base/views/res_groups_views.xml:98` | Hanya tampil dalam mode pengembang. |
 | User & Perusahaan ▸ Perusahaan | `/odoo/companies` | active | Administrator ClickERP | Baru, Cabang | `odoo/odoo/addons/base/views/res_company_views.xml:70` | - |

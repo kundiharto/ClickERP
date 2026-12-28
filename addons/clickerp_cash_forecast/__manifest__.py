@@ -1,9 +1,9 @@
 {
     'name': 'ClickERP — Prakiraan Arus Kas',
-    'summary': 'Cukupkah uangnya sampai 13 minggu ke depan: piutang menurut kebiasaan bayar, utang, gaji, pajak, angsuran, dan pengeluaran rutin',
+    'summary': 'Cukupkah uangnya sampai 13 minggu ke depan: piutang menurut kebiasaan bayar, utang, gaji, pajak, angsuran, dan pengeluaran rutin. Beserta jadwal pembayaran per tagihan',
     'description': 'Melengkapi mesin prakiraan lokal (tanpa AI) dan memberinya layar. Tanya AI dan Insights memakai angka yang sama. '
                    'Gaji, setoran, pajak, dan pinjaman ikut dihitung bila modulnya terpasang.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

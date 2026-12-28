@@ -19,7 +19,7 @@ DAYS, NOTICE = ('clickerp_roles.auditor_access_days', 90), ('clickerp_roles.acce
 # Kerangka aplikasi: menu, tampilan, mitra, mata uang, riwayat dokumen yang memang boleh ia buka, dan bantuan.
 FRAME = ('ir.', 'res.', 'base.', 'bus.', 'web_tour.', 'report.', 'mail.', 'discuss.', 'uom.', 'barcode.', 'digest.', 'iap.', 'auth.', 'auth_', 'onboarding.', 'spreadsheet.dashboard')
 BOOKS = ('account.', 'clickerp.tax.', 'clickerp.budget', 'clickerp.closing', 'clickerp.documents.', 'l10n_id_efaktur_coretax.')
-READS = {'clearing.label', 'clickerp.bad.debt', 'clickerp.bank.import.batch', 'clickerp.followup.line', 'clickerp.petty.count', 'clickerp.guide.rule', 'portal.entry',
+READS = {'clearing.label', 'clickerp.change.log', 'clickerp.change.seal', 'clickerp.change.rule', 'clickerp.bad.debt', 'clickerp.bank.import.batch', 'clickerp.followup.line', 'clickerp.petty.count', 'clickerp.guide.rule', 'portal.entry',
          'product.product', 'product.template', 'product.category', 'product.template.attribute.value', 'product.attribute', 'product.attribute.value', 'product.template.attribute.line',
          'payment.provider', 'payment.method', 'website'}
 CLOSED = {'account.analytic.line', 'account.batch.payment', 'account.full.reconcile', 'mail.call.artifact', 'mail.canned.response', 'mail.guest', 'mail.template'}
@@ -81,6 +81,7 @@ class IrAccess(models.Model):
             'account.payment': [('partner_id.is_staff_contact', '=', False)],
             'res.partner.bank': [('partner_id.is_staff_contact', '=', False)],
             'discuss.channel': [('is_member', '=', True)],
+            'clickerp.change.log': [('res_model', 'not =like', 'hr.%'), ('res_model', 'not =like', 'hcm.%')],
         }
         return Domain(shown.get(name, Domain.TRUE))
 

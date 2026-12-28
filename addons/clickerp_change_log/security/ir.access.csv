@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_change_log_reader,change.log.reader,clickerp.change.log,group_change_reader,r,"[('company_ref', 'in', company_ids)]"
+access_change_log_admin,change.log.admin,clickerp.change.log,base.group_system,r,
+access_change_seal_reader,change.seal.reader,clickerp.change.seal,group_change_reader,r,
+access_change_rule_reader,change.rule.reader,clickerp.change.rule,group_change_reader,r,
+access_change_rule_admin,change.rule.admin,clickerp.change.rule,base.group_system,crud,

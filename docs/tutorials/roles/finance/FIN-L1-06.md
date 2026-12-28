@@ -27,7 +27,7 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Layar Kas Kecil: saldo dan mutasinya bulan ini."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 3
 automation_potential: partial

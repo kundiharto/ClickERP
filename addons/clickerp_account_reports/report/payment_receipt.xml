@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="payment_receipt_words" inherit_id="account.report_payment_receipt_document">
+        <xpath expr="//div[@name='payment_method']" position="before">
+            <div t-if="o.amount and o.company_id.display_invoice_amount_total_words and o.currency_id.name == 'IDR'" name="amount_words"><strong>Terbilang:</strong> <span t-out="o.currency_id.amount_to_text(o.amount)"/></div>
+        </xpath>
+        <xpath expr="//table[@name='invoices']" position="after">
+            <div t-if="o.payment_type == 'inbound'" name="receipt_sign" class="row mt-5" style="page-break-inside: avoid;">
+                <div class="col-7"/>
+                <div class="col-5 text-center">
+                    <div><t t-if="o.company_id.city"><span t-field="o.company_id.city"/>, </t><span t-field="o.date"/></div>
+                    <div style="height: 80px"/>
+                    <div style="border-top: 1px solid #999"><span t-field="o.company_id.name"/></div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

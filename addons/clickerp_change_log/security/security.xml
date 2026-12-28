@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_change_reader" model="res.groups">
+        <field name="name">Pembaca Log Perubahan</field>
+        <field name="comment">Melihat siapa mengubah dan menghapus data penting. Nilai gaji, kata sandi, dan rekening karyawan disamarkan.</field>
+    </record>
+    <record id="base.group_system" model="res.groups"><field name="implied_ids" eval="[(4, ref('group_change_reader'))]"/></record>
+</odoo>

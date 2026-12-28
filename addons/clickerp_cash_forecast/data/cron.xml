@@ -8,4 +8,12 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="cron_bills" model="ir.cron">
+        <field name="name">Pengeluaran Rutin: siapkan tagihannya</field>
+        <field name="model_id" ref="model_clickerp_cash_routine"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_bills()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

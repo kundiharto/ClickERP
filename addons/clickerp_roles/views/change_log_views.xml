@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Yang memeriksa bukan hanya administrator: direktur, Manajer Keuangan, dan auditor membacanya di samping Audit Trail -->
+    <record id="role_director" model="res.groups"><field name="implied_ids" eval="[(4, ref('clickerp_change_log.group_change_reader'))]"/></record>
+    <record id="role_finance_manager" model="res.groups"><field name="implied_ids" eval="[(4, ref('clickerp_change_log.group_change_reader'))]"/></record>
+    <record id="role_auditor" model="res.groups"><field name="implied_ids" eval="[(4, ref('clickerp_change_log.group_change_reader'))]"/></record>
+    <menuitem id="menu_change_log_finance" name="Log Perubahan" parent="account.account_audit_control_menu" action="clickerp_change_log.action_change_log" sequence="30"
+              groups="clickerp_change_log.group_change_reader"/>
+    <!-- Semua modul sudah dimuat di sini, jadi saran untuk data milik modul lain ikut masuk -->
+    <function model="clickerp.change.rule" name="_suggest"/>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_journal_voucher_document">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="o.company_id"/>
+            <t t-set="rows" t-value="o.line_ids.filtered(lambda l: l.display_type not in ('line_section', 'line_subsection', 'line_note')).sorted(lambda l: (l.balance &lt; 0, l.sequence, l.id))"/>
+            <t t-set="foreign" t-value="any(l.currency_id != o.company_id.currency_id for l in rows)"/>
+            <div class="page">
+                <h3>Bukti Jurnal <span t-field="o.name"/></h3>
+                <p t-if="o.state != 'posted'" class="text-danger"><strong t-out="'DIBATALKAN' if o.state == 'cancel' else 'DRAF, BELUM DIBUKUKAN'"/></p>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div><strong>Tanggal:</strong> <span t-field="o.date"/></div>
+                        <div><strong>Jurnal:</strong> <span t-field="o.journal_id.name"/></div>
+                    </div>
+                    <div class="col-6">
+                        <div t-if="o.ref"><strong>Keterangan:</strong> <span t-field="o.ref"/></div>
+                        <div t-if="o.partner_id"><strong>Mitra:</strong> <span t-field="o.partner_id.name"/></div>
+                        <div t-if="o.reversed_entry_id"><strong>Pembalik dari:</strong> <span t-field="o.reversed_entry_id.name"/></div>
+                    </div>
+                </div>
+                <table class="table table-sm">
+                    <thead><tr>
+                        <th>Akun</th><th>Mitra</th><th>Uraian</th><th t-if="foreign" class="text-end">Mata Uang Asing</th><th class="text-end">Debit</th><th class="text-end">Kredit</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="line">
+                            <td><span t-field="line.account_id.code"/> <span t-field="line.account_id.name"/></td>
+                            <td><span t-field="line.partner_id.name"/></td>
+                            <td><span t-field="line.name"/></td>
+                            <td t-if="foreign" class="text-end"><span t-if="line.currency_id != o.company_id.currency_id" t-field="line.amount_currency"/></td>
+                            <td class="text-end"><span t-if="line.debit" t-field="line.debit"/></td>
+                            <td class="text-end"><span t-if="line.credit" t-field="line.credit"/></td>
+                        </tr>
+                    </tbody>
+                    <tfoot><tr>
+                        <td t-att-colspan="4 if foreign else 3"><strong>Jumlah</strong></td>
+                        <td class="text-end"><strong t-out="sum(rows.mapped('debit'))" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/></td>
+                        <td class="text-end"><strong t-out="sum(rows.mapped('credit'))" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/></td>
+                    </tr></tfoot>
+                </table>
+                <p><strong>Terbilang:</strong> <span t-out="o.company_id.currency_id.amount_to_text(sum(rows.mapped('debit')))"/></p>
+                <t t-set="people" t-value="o._voucher_people()"/>
+                <table class="table table-bordered text-center mt-4" style="page-break-inside: avoid;">
+                    <tr><th class="text-center" style="width: 33%">Dibuat</th><th class="text-center" style="width: 33%">Diperiksa</th><th class="text-center">Disetujui</th></tr>
+                    <tr><td style="height: 80px"/><td/><td/></tr>
+                    <tr><td t-out="people['made']"/><td/><td t-out="people['approved']"/></tr>
+                </table>
+            </div>
+        </t>
+    </template>
+    <template id="report_journal_voucher">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-set="o" t-value="doc.with_company(doc.company_id)"/><t t-call="clickerp_account_reports.report_journal_voucher_document" t-lang="o.env.user.lang"/></t></t>
+    </template>
+    <record id="action_report_journal_voucher" model="ir.actions.report">
+        <field name="name">Bukti Jurnal</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_account_reports.report_journal_voucher</field>
+        <field name="print_report_name">'Bukti Jurnal %s' % (object.name or 'draf')</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+</odoo>

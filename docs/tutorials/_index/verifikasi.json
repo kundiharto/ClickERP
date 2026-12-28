@@ -2255,7 +2255,7 @@
   }
  },
  "E2E-L4-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2528,7 +2528,7 @@
   },
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "0afcdd901445ad48",
-   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966",
+   "addons/clickerp_account_reports/__manifest__.py": "c5da82124142dc93",
    "addons/clickerp_bank_reconcile/__manifest__.py": "37da3f698aab595f"
   }
  },
@@ -3041,7 +3041,7 @@
   }
  },
  "FIN-L1-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_board_journal_1": {
     "menu_path": "Keuangan & Akuntansi ▸ Dashboard",
@@ -3117,7 +3117,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "b27e879894d8a041"
+   "docs/modul/keuangan.md": "9735b8b005476fa5"
   }
  },
  "FIN-L2-01": {
@@ -4200,7 +4200,7 @@
   }
  },
  "FIN-L3-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4265,7 +4265,7 @@
   },
   "files": {
    "addons/clickerp_account_followup/models/bad_debt.py": "5fdc3462f70aa2f9",
-   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966"
+   "addons/clickerp_account_reports/__manifest__.py": "c5da82124142dc93"
   }
  },
  "FIN-L3-07": {
@@ -4730,7 +4730,7 @@
   }
  },
  "FIN-L4-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_account_reports.menu_report_aged_receivable": {
     "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
@@ -4792,12 +4792,29 @@
     "key_actions": [
      "Baru"
     ]
+   },
+   "clickerp_cash_forecast.menu_pay_schedule": {
+    "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Jadwal Pembayaran",
+    "route_url": "/odoo/jadwal-pembayaran",
+    "required_permissions": [
+     "account.group_account_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Bayar"
+    ]
    }
   },
   "files": {
-   "addons/clickerp_cash_forecast/models/plan.py": "56d390b74d76fda8",
-   "addons/clickerp_cash_forecast/models/sources.py": "f217b11a66ffa305",
-   "addons/clickerp_cash_forecast/static/src/cash_forecast.xml": "e3ccdf31211c5fba"
+   "addons/clickerp_cash_forecast/models/plan.py": "2d1021a87ca4e8cf",
+   "addons/clickerp_cash_forecast/models/sources.py": "42fc187f2f06b9a2",
+   "addons/clickerp_cash_forecast/static/src/cash_forecast.xml": "e3ccdf31211c5fba",
+   "addons/clickerp_cash_forecast/views/cash_views.xml": "a797abdc8a7d9a3b"
   }
  },
  "GDG-L1-01": {
@@ -9337,7 +9354,7 @@
   }
  },
  "ITM-L3-05": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -9375,7 +9392,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "530e925ad17cf2fb"
+   "addons/clickerp_roles/__manifest__.py": "357e55d052a16429"
   }
  },
  "ITM-L3-06": {
@@ -11274,7 +11291,7 @@
   }
  },
  "MGT-L4-10": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.account_audit_trail_menu": {
     "menu_path": "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Audit Trail",
@@ -11440,8 +11457,8 @@
    }
   },
   "files": {
-   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966",
-   "addons/clickerp_roles/models/auditor.py": "bdb5bcd3a2322aff"
+   "addons/clickerp_account_reports/__manifest__.py": "c5da82124142dc93",
+   "addons/clickerp_roles/models/auditor.py": "8a961f49bb870562"
   }
  },
  "PRD-L1-01": {
@@ -14619,7 +14636,7 @@
   }
  },
  "SLP-L4-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "crm.crm_menu_config": {
     "menu_path": "CRM ▸ Konfigurasi",
@@ -14715,7 +14732,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "776ddd7b5daa394c"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "c31b3c3f08c408c9"
   }
  }
 }

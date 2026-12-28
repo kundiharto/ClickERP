@@ -557,3 +557,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Kolom `readonly` hanya berlaku di layar.** Lewat API semuanya bisa ditulis, jadi kolom sistem ditolak untuk selain sistem, dan tautan ke dokumen lain hanya dipercaya bila berlaku dua arah.
 - **Jebakan inti:** jendela Bayar membuat jurnalnya sebelum pembayaran dikonfirmasi; menolak pembayaran meninggalkan draf jurnalnya; membatalkan pembayaran menghapus jurnal yang pernah diposting, dan itu ditolak jejak audit terbatas; `res.partner.credit` tidak segar sendiri dalam satu transaksi.
 - **Pelajaran:** layar varian produk memakai tampilan produk induk, tetapi tidak mewarisi metodenya. Kini ada tes yang memeriksa semua tombol di layar itu.
+
+## 2026-12-29 — Log perubahan dan jadwal pembayaran, branch `feat/log-perubahan`
+
+- **Log perubahan ✅** Kait di `create`, `write`, `unlink`, dan `export_data`; dicatat tepat sebelum commit, jadi yang dibatalkan tidak pernah tercatat.
+- **"Dilakukan orang" lebih aman ditentukan dari pengecualiannya.** Versi pertama mendaftar tombol yang dianggap perbuatan orang, dan melewatkan layar Pengaturan, tindakan otomatis, serta penggabungan kontak. Kini semua permintaan dihitung kecuali akibat dokumen stok, produksi, dan pembukuan.
+- **Penghapusan berantai di database** (`ondelete='cascade'`) tidak melewati `unlink`, jadi anaknya dicatat saat induknya dihapus.
+- **Janji harus sesuai kemampuannya.** Administrator yang menulis kode di tindakan otomatis bisa menyentuh database langsung. Yang dijanjikan: ketahuan, bukan mustahil.
+- **Jadwal pembayaran ✅** Satu sumber dengan prakiraan. Baris gaji sempat ikut tampil beserta namanya; dicoba di salinan data server baru terlihat.
+- **Pelajaran:** kolom `Many2oneReference` butuh kolom modelnya di tampilan, dan tes server tidak menangkapnya. Model baru tertutup untuk Auditor sampai didaftarkan, walau grupnya sudah diberi hak baca. Tes `post_install` hanya jalan untuk modul yang ikut diperbarui.

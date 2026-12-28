@@ -54,6 +54,14 @@ BACKUP_SECOND=/kedua c sekali; cek "folder bertanda mendapat salinan lengkap" "[
 rm -rf /cadangan/*; cp -r /kedua/harian /kedua/berkas /cadangan/
 c uji; cek "tempat kedua saja cukup untuk memulihkan" "[ $? = 0 ]"
 
+echo "log perubahan"
+export BACKUP_LOG=/data/log.jsonl; printf 'satu\ndua\n' > $BACKUP_LOG
+BACKUP_SECOND=/kedua c sekali; cek "log ikut disalin ke kedua tempat" "cmp -s $BACKUP_LOG /cadangan/log-perubahan.jsonl && cmp -s $BACKUP_LOG /kedua/log-perubahan.jsonl"
+printf 'tiga\n' >> $BACKUP_LOG; c sekali; cek "tambahannya menyusul tanpa salinan ganda" "cmp -s $BACKUP_LOG /cadangan/log-perubahan.jsonl && [ $(ls /cadangan | grep -c log-perubahan) = 1 ]"
+printf 'satu\nDIUBAH\n' > $BACKUP_LOG; c sekali; cek "log yang diubah tidak menimpa salinan lama" "grep -q tiga /cadangan/log-perubahan.lama-*.jsonl && grep -q 'berbeda dari salinan' /tmp/log"
+rm $BACKUP_LOG; c sekali; cek "log yang hilang disebut dan salinannya tetap ada" "[ $? = 0 ] && grep -q 'tidak ada lagi' /tmp/log && [ -f /cadangan/log-perubahan.jsonl ]"
+rm -f /cadangan/log-perubahan* /kedua/log-perubahan*
+
 echo "lewat aplikasi"
 sql "create table clickerp_backup_policy(id int, service_seen timestamp, second_place text); insert into clickerp_backup_policy values (1);
      create table clickerp_backup_run(id serial primary key, kind text, state text, keep_daily int, keep_weekly int, keep_monthly int, started timestamp, finished timestamp, write_date timestamp, error text, name text,

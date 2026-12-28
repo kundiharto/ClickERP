@@ -9,6 +9,8 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Laporan keuangan](#laporan-keuangan) | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, Buku Besar Mitra, Umur Piutang, Umur Hutang, dan Ringkasan Eksekutif. |
 | [Arus kas dan laporan pajak](#arus-kas-dan-laporan-pajak) | Laporan Arus Kas metode langsung (operasi, investasi, pendanaan) dan Laporan Pajak per kode pajak. |
 | [Prakiraan arus kas](#prakiraan-arus-kas) | Perkiraan saldo 13 minggu ke depan, dengan batas aman dan pengingat. |
+| [Jadwal pembayaran](#jadwal-pembayaran) | Tagihan mana dibayar kapan, per minggu, dan tagihan rutin yang disiapkan sendiri. |
+| [Bukti jurnal dan kwitansi](#bukti-jurnal-dan-kwitansi) | Cetakan jurnal dengan kolom tanda tangan, dan jumlah yang ditulis dengan huruf. |
 | [Aset tetap dan penyusutan](#aset-tetap-dan-penyusutan) | Mencatat aset, menghitung penyusutannya, dan menjurnalnya sesuai jadwal. |
 | [Anggaran analitik](#anggaran-analitik) | Membandingkan anggaran dengan realisasi per akun analitik. |
 | [Penutupan tahun buku](#penutupan-tahun-buku) | Daftar periksa, entri penutup, dan penguncian periode. |
@@ -76,7 +78,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 `clickerp_cash_forecast` — Cukupkah uangnya beberapa minggu ke depan, tanpa menyusun Excel.
 
-**Letak:** Penagihan ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas · Penagihan ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin
+**Letak:** Penagihan ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas · Penagihan ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin · Penagihan ▸ Vendor ▸ Jadwal Pembayaran
 
 **Cara memakai**
 
@@ -105,6 +107,47 @@ Gaji bulan berikutnya diperkirakan dari nilai tengah tiga bulan terakhir, dan ha
 - THR dan pajak tahunan tidak muncul sendiri. Isi di Pengeluaran Rutin.
 - Auditor tidak melihat layar ini, karena isinya rencana dan bukan pembukuan.
 - Belum dibandingkan dengan arus kas nyata perusahaan; yang sudah diuji baru data contoh.
+
+## Jadwal pembayaran
+
+`clickerp_cash_forecast` — Tagihan mana dibayar kapan, dan berapa totalnya tiap minggu.
+
+**Letak:** Penagihan ▸ Vendor ▸ Jadwal Pembayaran
+
+**Cara memakai**
+
+1. Tagihan yang belum lunas sudah berkelompok menurut minggunya, lengkap dengan totalnya. Tanggalnya mengikuti jatuh tempo.
+2. Klik **Rencana Bayar** bila ingin membayarnya di hari lain. Untuk memindahkan beberapa sekaligus, centang dulu, lalu ubah salah satunya.
+3. Buka **Prakiraan Arus Kas** untuk melihat apakah saldonya cukup. Tanggal yang dipindahkan di satu layar langsung berlaku di layar satunya.
+4. Pada harinya, centang yang akan dibayar, lalu klik **Bayar**.
+
+Rencana bayar satu tagihan juga bisa diubah di formulirnya. Kosongkan untuk kembali ke jatuh tempo.
+
+**Tagihan rutin yang disiapkan sendiri**
+
+Di **Pengeluaran Rutin**, isi **Dibayar ke**, lalu nyalakan **Siapkan Tagihan**. Draf tagihannya dibuat tujuh hari sebelum tanggalnya, atau sesuai yang Anda isi. Penanggung jawabnya diingatkan di **Pekerjaan Saya** untuk mencocokkan jumlah dan nomornya, lalu mengonfirmasi.
+
+- Draf berikutnya meniru tagihan terakhir yang sudah dikonfirmasi: akun, pajak, dan jumlahnya. Setelah **Jumlah**, **Akun Biaya**, atau **Dibayar ke** diubah, draf berikutnya memakai isi baris itu, tanpa pajak.
+- Yang disiapkan hanya sejak sakelarnya dinyalakan, bukan bulan-bulan sebelumnya.
+- Bila tagihannya sudah dicatat orang, dengan akun yang sama atau nilai yang berdekatan, tagihan itu ditautkan dan drafnya tidak dibuat lagi. Tautannya tertulis di riwayat tagihan.
+- **Buat Sekarang** menyiapkan putaran terdekat tanpa menunggu tanggalnya, juga bila drafnya pernah dihapus.
+- Bila satu tagihan gagal disiapkan, penanggung jawabnya mendapat tugas dan yang lain tetap berjalan.
+- Tagihan yang memakai pengulangan bawaan bisa dicari dengan saringan **Berulang Sendiri** di daftar tagihan.
+
+**Batasan**
+
+- Rencana bayar tidak menahan siapa pun membayar lebih awal atau terlambat.
+- Tagihan yang dibayar bertahap diatur tiap tahapnya di layar ini, bukan di formulirnya.
+- Gaji dan hak akhir karyawan tidak tampil di sini. Keduanya dibayar dari dokumennya sendiri.
+- Totalnya bisa berbeda dari Prakiraan Arus Kas, karena jadwal ini tidak dikurangi uang muka atau nota kredit pemasok yang belum dicocokkan. Yang dikeluarkan dari prakiraan juga tetap tampil di sini.
+
+## Bukti jurnal dan kwitansi
+
+`clickerp_account_reports` — Cetakan untuk arsip dan pelanggan.
+
+- **Bukti Jurnal:** buka jurnalnya, lalu **Cetak ▸ Bukti Jurnal**. Isinya akun, debit, kredit, jumlah dengan huruf, dan kolom Dibuat, Diperiksa, serta Disetujui. Nama penyetujunya terisi bila jurnalnya disetujui lewat Persetujuan. Bisa dicetak beberapa sekaligus dari daftar.
+- **Bukti pembayaran** dari pelanggan punya kolom tanda tangan perusahaan.
+- **Jumlah dengan huruf** di faktur, bukti pembayaran, dan order pembelian dinyalakan sekali di **Pengaturan ▸ Penagihan ▸ Tulis Jumlah dengan Huruf**. Bawaannya mati. Bukti pembayaran dan order pembelian dalam mata uang asing tidak memuatnya.
 
 ## Aset tetap dan penyusutan
 

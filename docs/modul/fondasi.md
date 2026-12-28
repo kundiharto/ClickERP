@@ -15,6 +15,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
 | [Pustaka sandi](#pustaka-sandi) | Sandi data pribadi yang dipakai bersama modul lain. |
 | [Keamanan Masuk](#keamanan-masuk) | Memilih aturan kata sandi, kode masuk per peran, dan kunci layar. |
+| [Log Perubahan](#log-perubahan) | Siapa mengubah atau menghapus data penting, kapan, dan nilai sebelumnya. |
 | [Pencadangan](#pencadangan) | Mencadangkan data tiap malam, menguji pemulihannya, dan memperingatkan bila terlewat. |
 | [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
 
@@ -237,6 +238,52 @@ Bila yang macet adalah kode lewat email, matikan cara itu, lalu mulai ulang apli
 ```bash
 docker-compose exec db psql -U odoo -d clickerp -c "UPDATE ir_config_parameter SET value = 'False' WHERE key = 'clickerp_login.email_code'"
 ```
+
+## Log Perubahan
+
+`clickerp_change_log` — Siapa mengubah atau menghapus data penting, kapan, dan nilai sebelumnya. Berjalan sejak dipasang, tanpa menahan siapa pun.
+
+**Letak:** Pengaturan ▸ User & Perusahaan ▸ Log Perubahan (administrator) · Penagihan ▸ Tinjauan ▸ Kontrol ▸ Log Perubahan (Direktur, Manajer Keuangan, dan Auditor)
+
+**Cara memakai**
+
+1. Pakai saringan **Dihapus**, **Rekening Bank**, **Hak Akses**, atau **Harga dan Produk**, atau ketik nama orang dan nama datanya.
+2. Klik barisnya untuk melihat nilai sebelum dan sesudahnya.
+3. Klik **Semua Perubahan Data Ini** untuk riwayat satu data dari awal.
+4. Klik **Periksa Keutuhan** bila ingin memastikan catatannya tidak pernah diubah. Pemeriksaan yang sama berjalan sendiri tiap hari.
+
+**Yang dicatat sejak awal**
+
+| Data | Yang dicatat |
+|---|---|
+| Hak akses dan pengguna | Peran yang ditambah atau dicabut, akun yang dimatikan, penggantian kata sandi, dan kunci API |
+| Rekening bank | Nomor, pemilik, dan tanda tepercaya |
+| Harga dan produk | Harga jual, biaya, daftar harga, harga pemasok, pajak, dan kategori |
+| Pelanggan dan pemasok | Nama, NPWP, batas kredit, termin, dan akun |
+| Pembukuan | Akun, jurnal, pajak, dan tanggal penguncian |
+| Pengaturan | Parameter sistem, tindakan otomatis beserta kodenya, pemasangan modul, Gerbang Persetujuan beserta penyetujunya, dan Kendali Penjualan |
+| Penghapusan | Faktur, pembayaran, pesanan, pembelian, pengiriman, peluang, proyek, karyawan, slip gaji, dan pengeluaran |
+| Ekspor | Siapa mengekspor data apa, berapa baris, dan kolom mana |
+
+Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Perusahaan ▸ Data yang Dicatat**. Hak akses, parameter sistem, tindakan otomatis, pemasangan modul, dan daftar itu sendiri selalu dicatat.
+
+**Yang perlu diketahui**
+
+- **Tidak ada layar yang bisa mengubahnya,** juga untuk administrator. Database menolak perubahan dan penghapusannya, dan modulnya tidak bisa dicopot dari aplikasi.
+- **Disegel setiap 10 menit** dan disalin ke berkas di luar database. Berkas itu ikut dalam [pencadangan](#pencadangan) malam. Bila isi database diubah lewat jalan belakang, pemeriksaannya menunjukkan segel mana yang tidak cocok.
+- **Auditor** membaca log ini tanpa catatan tentang karyawan. Di luar administrator, tiap orang hanya melihat catatan perusahaannya.
+- **Yang disamarkan:** kata sandi, kunci, gaji, nomor rekening karyawan, serta nilai dan penerima jurnal gaji. Tercatat bahwa isinya berubah, tanpa menyebut isinya.
+- **Beberapa kali simpan** dalam satu langkah menjadi satu catatan. Simpan tanpa perubahan tidak dicatat.
+- **Hanya oleh Orang:** perubahan yang ikut terjadi karena fitur lain, misalnya biaya produk yang bergerak saat barang diterima, tidak dicatat supaya daftarnya tetap terbaca.
+
+**Batasan saat ini**
+
+- Pemilik server, dan administrator yang menulis kode sendiri di tindakan otomatis, tetap bisa mengubah database secara langsung. Kode itu sendiri tercatat, dan catatan yang diubah ketahuan dari salinannya di luar database.
+- Perubahan lewat perintah langsung ke database tidak tercatat.
+- Masuk yang gagal belum tercatat di sini.
+- Perubahan yang terjadi saat modul dipasang atau diperbarui tidak dicatat.
+- Catatannya tidak dihapus otomatis, jadi ukurannya terus bertambah.
+- **Setelah memulihkan database dari cadangan,** pemeriksaannya menyebut salinan yang lebih baru. Pilih **Tindakan ▸ Mulai Salinan Baru** di Log Perubahan. Salinan lamanya tetap disimpan, dan kejadian itu ikut tercatat.
 
 ## Pencadangan
 

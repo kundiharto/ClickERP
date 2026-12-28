@@ -10,12 +10,16 @@ category: control_strategy
 modules: [clickerp_cash_forecast, clickerp_account_reports, account]
 menu_paths:
   - "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas"
+  - "Keuangan & Akuntansi ▸ Vendor ▸ Jadwal Pembayaran"
   - "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin"
   - "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang"
 deep_links:
   - label: "Buka Prakiraan Arus Kas"
     url: "/odoo/prakiraan-arus-kas"
     required_permissions: [account.group_account_user, account.group_account_readonly]
+  - label: "Buka Jadwal Pembayaran"
+    url: "/odoo/jadwal-pembayaran"
+    required_permissions: [account.group_account_user]
   - label: "Buka Pengeluaran Rutin"
     url: "/odoo/action-clickerp_cash_forecast.action_cash_routine"
     required_permissions: [account.group_account_user]
@@ -27,7 +31,7 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Saldo bank hari ini dan minggu dengan saldo terendah."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 2
 automation_potential: partial
@@ -37,6 +41,7 @@ evidence_files:
   - addons/clickerp_cash_forecast/models/sources.py
   - addons/clickerp_cash_forecast/models/plan.py
   - addons/clickerp_cash_forecast/static/src/cash_forecast.xml
+  - addons/clickerp_cash_forecast/views/cash_views.xml
 ---
 
 ## 1. Kartu Identitas
@@ -65,11 +70,12 @@ Uangnya ada, tetapi masih berupa piutang. Dua tagihan pemasok baru saja dibayar 
 1. Buka **Prakiraan Arus Kas**. Kalimat di atasnya langsung menyebut apakah saldonya cukup, dan mulai minggu mana kurangnya.
 2. Klik angka **Masuk** atau **Keluar** di minggu yang kurang. Daftar dokumennya terbuka, dari yang terbesar.
 3. Anda tahu tanggal yang lebih pasti, misalnya pelanggan sudah berjanji? Klik **Geser**, lalu pilih tanggalnya. Yang tidak akan terjadi: klik **Keluarkan**. Dokumennya sendiri tidak berubah.
-4. Masih kurang? Putuskan hari itu juga: tagih lebih awal, minta DP, geser pembayaran, atau tunda pembelian.
+4. Banyak tagihan yang perlu digeser? Buka **Jadwal Pembayaran**, centang tagihannya, lalu ubah **Rencana Bayar** di salah satunya. Prakiraannya langsung ikut.
+5. Masih kurang? Putuskan hari itu juga: tagih lebih awal, minta DP, geser pembayaran, atau tunda pembelian.
 
 > **Estafet ke Penjualan dan Pembelian:** beri nama pelanggan yang harus ditagih dan pembelian yang ditunda, bukan hanya angkanya.
 
-**Sekali saja di awal:** klik **Pengeluaran Rutin** dan isi yang pasti dibayar tetapi belum ada tagihannya, misalnya sewa kantor, THR, atau pajak tahunan. Isi **Dibayar ke** bila nanti ada tagihannya, supaya tidak terhitung dua kali.
+**Sekali saja di awal:** klik **Pengeluaran Rutin** dan isi yang pasti dibayar tetapi belum ada tagihannya, misalnya sewa kantor, THR, atau pajak tahunan. Isi **Dibayar ke** bila nanti ada tagihannya, supaya tidak terhitung dua kali. Nyalakan **Siapkan Tagihan** bila draf tagihannya ingin dibuatkan tujuh hari sebelumnya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

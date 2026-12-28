@@ -24,11 +24,12 @@ Uangnya ada, tetapi masih berupa piutang. Dua tagihan pemasok baru saja dibayar 
 1. Buka **Prakiraan Arus Kas**. Kalimat di atasnya langsung menyebut apakah saldonya cukup, dan mulai minggu mana kurangnya.
 2. Klik angka **Masuk** atau **Keluar** di minggu yang kurang. Daftar dokumennya terbuka, dari yang terbesar.
 3. Anda tahu tanggal yang lebih pasti, misalnya pelanggan sudah berjanji? Klik **Geser**, lalu pilih tanggalnya. Yang tidak akan terjadi: klik **Keluarkan**. Dokumennya sendiri tidak berubah.
-4. Masih kurang? Putuskan hari itu juga: tagih lebih awal, minta DP, geser pembayaran, atau tunda pembelian.
+4. Banyak tagihan yang perlu digeser? Buka **Jadwal Pembayaran**, centang tagihannya, lalu ubah **Rencana Bayar** di salah satunya. Prakiraannya langsung ikut.
+5. Masih kurang? Putuskan hari itu juga: tagih lebih awal, minta DP, geser pembayaran, atau tunda pembelian.
 
 > **Estafet ke Penjualan dan Pembelian:** beri nama pelanggan yang harus ditagih dan pembelian yang ditunda, bukan hanya angkanya.
 
-**Sekali saja di awal:** klik **Pengeluaran Rutin** dan isi yang pasti dibayar tetapi belum ada tagihannya, misalnya sewa kantor, THR, atau pajak tahunan. Isi **Dibayar ke** bila nanti ada tagihannya, supaya tidak terhitung dua kali.
+**Sekali saja di awal:** klik **Pengeluaran Rutin** dan isi yang pasti dibayar tetapi belum ada tagihannya, misalnya sewa kantor, THR, atau pajak tahunan. Isi **Dibayar ke** bila nanti ada tagihannya, supaya tidak terhitung dua kali. Nyalakan **Siapkan Tagihan** bila draf tagihannya ingin dibuatkan tujuh hari sebelumnya.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

@@ -2358,7 +2358,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
@@ -3638,7 +3638,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Layar Kas Kecil: saldo dan mutasinya bulan ini.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Kas Kecil",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
@@ -4823,7 +4823,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Faktur yang sudah lewat jatuh tempo lebih dari setahun di Umur Piutang.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Piutang Dihapus",
@@ -5458,9 +5458,10 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Saldo bank hari ini dan minggu dengan saldo terendah.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas",
+    "Keuangan & Akuntansi ▸ Vendor ▸ Jadwal Pembayaran",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang"
    ],
@@ -5475,6 +5476,15 @@
      ],
      "menu_xmlid": "clickerp_cash_forecast.menu_cash_forecast",
      "action_xmlid": "clickerp_cash_forecast.action_cash_forecast"
+    },
+    {
+     "label": "Buka Jadwal Pembayaran",
+     "url": "/odoo/jadwal-pembayaran",
+     "required_permissions": [
+      "account.group_account_user"
+     ],
+     "menu_xmlid": "clickerp_cash_forecast.menu_pay_schedule",
+     "action_xmlid": "clickerp_cash_forecast.action_pay_schedule"
     },
     {
      "label": "Buka Pengeluaran Rutin",
@@ -5502,7 +5512,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan baca perkiraan saldo 13 minggu ke lalu putuskan sebelum saldonya turun bawah batas aman finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan bank likuiditas bayar pemasok keuangan akuntansi laporan manajemen transaksi pengeluaran rutin partner umur piutang clickerp forecast account reports penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi dan pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil keputusan untuk penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal dari jatuh temponya 1 buka cari dengan terendah 2 klik angka keluar itu lihat mana paling data berubah kalimat atasnya langsung menyebut apakah mulai kurangnya masuk kurang daftar dokumennya terbuka terbesar 3 anda tahu tanggal pasti misalnya berjanji geser pilih tanggalnya akan terjadi keluarkan sendiri 4 juga tagih minta dp pembayaran tunda estafet beri nama ditagih ditunda bukan hanya angkanya sekali isi belum tagihannya sewa kantor thr pajak tahunan bila nanti supaya terhitung kali dihitung menjadi janji utang order pesangon disetujui bpjs angsuran ditebak jadi terakhir selalu tampak rendah mengikuti kebiasaan pelanggannya kolom hati memakai lambat terlambat 90 daftarnya bagian tampil sebagai satu jumlah per orang ditampilkan amannya sebulan bisa mengubahnya pengaturan ia mendapat tugas pekerjaan saya diperkirakan dalam enam berlaku semua membuka layar tercatat barisnya penyebab dilakukan piutangnya terlalu jumlahnya disebut cocokkan mutasinya dulu muat ulang menentukan semuanya tempat hasilnya kembalikan terlihat tambahkan pilihan lama barangnya datang batalkan sisanya pembeliannya meminjam kekurangannya siapkan sekarang butuh waktu meminta sama auditor help mgt 10 punya penanggung jawab dibandingkan kenyataannya"
+   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan baca perkiraan saldo 13 minggu ke lalu putuskan sebelum saldonya turun bawah batas aman finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan bank likuiditas bayar pemasok keuangan akuntansi laporan manajemen vendor jadwal pembayaran transaksi pengeluaran rutin partner umur piutang clickerp forecast account reports penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi dan pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil keputusan untuk penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal dari jatuh temponya 1 buka cari dengan terendah 2 klik angka keluar itu lihat mana paling data berubah kalimat atasnya langsung menyebut apakah mulai kurangnya masuk kurang daftar dokumennya terbuka terbesar 3 anda tahu tanggal pasti misalnya berjanji geser pilih tanggalnya akan terjadi keluarkan sendiri 4 banyak perlu digeser centang tagihannya ubah rencana salah satunya prakiraannya ikut 5 juga tagih minta dp tunda estafet beri nama ditagih ditunda bukan hanya angkanya sekali isi belum sewa kantor thr pajak tahunan bila nanti supaya terhitung kali nyalakan siapkan draf ingin dibuatkan tujuh sebelumnya dihitung menjadi janji utang order pesangon disetujui bpjs angsuran ditebak jadi terakhir selalu tampak rendah mengikuti kebiasaan pelanggannya kolom hati memakai lambat terlambat 90 daftarnya bagian tampil sebagai satu jumlah per orang ditampilkan amannya sebulan bisa mengubahnya pengaturan ia mendapat tugas pekerjaan saya diperkirakan dalam enam berlaku semua membuka layar tercatat barisnya penyebab dilakukan piutangnya terlalu jumlahnya disebut cocokkan mutasinya dulu muat ulang menentukan semuanya tempat hasilnya kembalikan terlihat tambahkan pilihan lama barangnya datang batalkan sisanya pembeliannya meminjam kekurangannya sekarang butuh waktu meminta sama auditor help mgt 10 punya penanggung jawab dibandingkan kenyataannya"
   },
   {
    "id": "PUR-L1-01",
@@ -9704,7 +9714,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
@@ -14167,11 +14177,12 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laporan tahun lalu yang bukunya sudah dikunci.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Neraca Saldo",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Buku Besar",
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Audit Trail",
+    "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Log Perubahan",
     "Dokumen"
    ],
    "images": [
@@ -14230,7 +14241,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l4 10 menyiapkan data untuk auditor atau pemeriksa pajak meminta satu per lewat chat dan akhirnya diberi akun yang bisa membuka gaji semua orang kumpulkan laporan dokumen jejak perubahannya dalam folder tanpa harga ke luar manajer direksi finance ar ap tax it digital markom pemeriksaan sp2dk audit keuangan buku besar akuntansi statement neraca saldo tinjauan kontrol trail clickerp account reports documents penagihan dikerjakan oleh dibantu direktur menyetujui apa boleh diserahkan dipakai saat ada tahunan permintaan bank surat dari kantor harus sudah menyebut periode diminta hasil akhir berisi catatan datang faktur kontrak setiap hari baru supaya cepat seseorang memberinya itu kini slip 1 buka pilih tahun lalu klik ekspor xlsx 2 saring minggu lihat siapa mengubah keduanya tidak baca suratnya catat jenis tenggatnya hubungi konsultan anda sebelum menjawab pun minta persetujuan tentang 3 pastikan bukunya dikunci angkanya berubah selama diperiksa caranya di tutup help fin 04 4 administrator membuat auditornya dengan peran hanya mengisi akses berakhir jurnalnya sendiri mengekspornya 5 buat khusus bukti bagikan kepadanya pihak perlu misalnya cukup kirim cetak estafet bagian lain mintalah sertifikat pemiliknya tenggat dua lebih awal 6 berkas tanggal isinya penerimanya bila ditanya sebuah jurnal jawab jangan memberi dibuat akuntan pembukuan membaca saja pembayaran aset pinjaman ia menulis melihat penjualan stok karyawan tampil sebagai angka nama jumlah disembunyikan aksesnya pada bawaannya 90 sesi masih terbuka ikut berhenti terkunci setelannya dinyalakan mati sehingga catatannya dihapus menyalakan terbatas pengaturan jauh pelanggan dilindungi undang serahkan secara tertulis terjadi penyebab dilakukan beda dulu dikirim lama diposting setelahnya cari sejak jelaskan fakturnya ribuan semuanya tawarkan contoh acak biasanya memilih sampelnya pemeriksaannya belum selesai tetapi habis mengaktifkan akunnya lagi memperbarui tanggalnya foldernya dibagikan tambahkan izin aslinya hilang email keluar salinannya pemasok bahwa salinan setelan menyala daftar serah terimanya memakai punya sama tersimpan setelah"
+   "searchable_text": "mgt l4 10 menyiapkan data untuk auditor atau pemeriksa pajak meminta satu per lewat chat dan akhirnya diberi akun yang bisa membuka gaji semua orang kumpulkan laporan dokumen jejak perubahannya dalam folder tanpa harga ke luar manajer direksi finance ar ap tax it digital markom pemeriksaan sp2dk audit keuangan buku besar akuntansi statement neraca saldo tinjauan kontrol trail log perubahan clickerp account reports documents penagihan dikerjakan oleh dibantu direktur menyetujui apa boleh diserahkan dipakai saat ada tahunan permintaan bank surat dari kantor harus sudah menyebut periode diminta hasil akhir berisi catatan datang faktur kontrak setiap hari baru supaya cepat seseorang memberinya itu kini slip 1 buka pilih tahun lalu klik ekspor xlsx 2 saring minggu lihat siapa mengubah keduanya tidak baca suratnya catat jenis tenggatnya hubungi konsultan anda sebelum menjawab pun minta persetujuan tentang 3 pastikan bukunya dikunci angkanya berubah selama diperiksa caranya di tutup help fin 04 4 administrator membuat auditornya dengan peran hanya mengisi akses berakhir jurnalnya sendiri mengekspornya 5 buat khusus bukti bagikan kepadanya pihak perlu misalnya cukup kirim cetak estafet bagian lain mintalah sertifikat pemiliknya tenggat dua lebih awal 6 berkas tanggal isinya penerimanya bila ditanya sebuah jurnal jawab rekening hak dihapus jangan memberi dibuat akuntan pembukuan membaca saja pembayaran aset pinjaman ia menulis melihat penjualan stok karyawan tampil sebagai angka nama jumlah disembunyikan aksesnya pada bawaannya 90 sesi masih terbuka ikut berhenti terkunci setelannya dinyalakan mati sehingga catatannya menyalakan terbatas pengaturan jauh terbaca diubah layar mana pelanggan dilindungi undang serahkan secara tertulis terjadi penyebab dilakukan beda dulu dikirim lama diposting setelahnya cari sejak jelaskan fakturnya ribuan semuanya tawarkan contoh acak biasanya memilih sampelnya pemeriksaannya belum selesai tetapi habis mengaktifkan akunnya lagi memperbarui tanggalnya foldernya dibagikan tambahkan izin aslinya hilang email keluar salinannya pemasok bahwa salinan setelan menyala daftar serah terimanya memakai punya sama tersimpan setelah"
   },
   {
    "id": "E2E-L2-01",
@@ -15269,7 +15280,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laba Rugi bulan lalu, satu order pembelian yang sudah diterima tetapi belum ditagih, dan satu lokasi gudang untuk dihitung.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
     "Inventaris ▸ Overview",
@@ -16348,6 +16359,9 @@
   "/odoo/items": [
    "FIN-L2-04"
   ],
+  "/odoo/jadwal-pembayaran": [
+   "FIN-L4-06"
+  ],
   "/odoo/kas-kecil": [
    "FIN-L1-06"
   ],
@@ -16725,6 +16739,7 @@
   "/odoo/expenses-to-process": "hr.expense",
   "/odoo/inventory": "stock.picking.type",
   "/odoo/items": "account.move.line",
+  "/odoo/jadwal-pembayaran": "account.move.line",
   "/odoo/kas-kecil": "account.journal",
   "/odoo/kepegawaian-saya": "clickerp_hcm_my_space",
   "/odoo/mailing-lists": "mailing.list",

@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Log perubahan dan jadwal pembayaran
+
+- **Modul baru `clickerp_change_log`:** kait di dasar semua model mencatat perubahan, penghapusan, dan ekspor data yang ada di daftar **Data yang Dicatat**. Beberapa penyimpanan dalam satu transaksi menjadi satu catatan, dan simpan tanpa perubahan tidak dicatat.
+- **Catatannya hanya bertambah:** pemicu database menolak perubahan dan penghapusan, isinya disegel berantai tiap 10 menit, lalu disalin ke berkas di folder data. Pemeriksaan harian membandingkan keduanya.
+- **`tools/cadangkan.sh`** ikut menyalin berkas itu dan tidak menimpa salinan lama yang isinya berbeda.
+- **`clickerp_roles`:** Direktur, Manajer Keuangan, dan Auditor membaca log. Auditor tidak melihat catatan tentang karyawan.
+- **`clickerp_cash_forecast`:** Jadwal Pembayaran memakai rencana yang sama dengan Prakiraan Arus Kas (`clickerp.cash.change`), jadi tidak ada tanggal ganda. Pengeluaran Rutin bisa menyiapkan draf tagihannya, dan tagihan yang dicatat orang ditautkan satu lawan satu.
+- **`clickerp_account_reports`, `clickerp_purchase_match`:** cetakan Bukti Jurnal, serta jumlah dengan huruf di bukti pembayaran dan order pembelian, memakai sakelar bawaan di perusahaan.
+- **Hasil tes:** 1.595 tes dalam dua lajur di database yang dipasang dari nol dengan 105 modul, mencakup `clickerp_roles` seluruhnya. Satu gagal, di `clickerp_hcm` yang tidak diubah: tesnya membandingkan tanggal WIB dengan UTC, jadi gagal bila dijalankan antara pukul 00.00 dan 07.00.
+- **Dicoba di layar** dengan salinan data server: rincian log, jadwal, pemindahan tanggal, draf tagihan rutin, empat cetakan, dan hak Manajer Keuangan, Direktur, Auditor, serta Sales. Percobaan ini menemukan rincian log yang gagal dibuka dan Auditor yang tertolak; keduanya diperbaiki. Pemasangannya dilatih di salinan itu, dan jumlah datanya sama.
+- **Beban:** menyimpan data yang dicatat tidak terasa lebih lambat di salinan server (2,0 dibanding 1,8 detik untuk 100 kontak).
+- **Tinjauan terpisah:** dua peninjau, 35 temuan. Yang nyata diperbaiki beserta tesnya; batas yang tersisa tertulis di panduannya.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_change_log -u clickerp_roles,clickerp_cash_forecast,clickerp_account_reports,clickerp_purchase_match,clickerp_help`, dan mulai ulang server. Mulai ulang juga wadah pencadangan supaya salinan lognya ikut.
+
 # PR_TERAKHIR — Kendali uang
 
 - **Modul baru `clickerp_finance_control`:** satu halaman untuk persetujuan pembayaran keluar, jurnal manual, nota kredit, dan jejak audit. Nilainya disimpan di Gerbang Persetujuan dan di perusahaan, jadi tidak ada pengaturan ganda. Bawaannya mati.

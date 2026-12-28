@@ -11,7 +11,7 @@
 #   tersambung FOLDER            apakah tempat kedua benar-benar terpasang
 #
 # Isi tempat cadangan: harian/<nama>.dump (database), harian/<nama>.daftar.gz (lampiran yang dipakainya), harian/<nama>.info,
-# dan berkas/ (semua lampiran, sekali saja: namanya adalah sidik isinya, jadi isi yang sama tidak pernah disimpan dua kali).
+# log-perubahan.jsonl (salinan Log Perubahan), dan berkas/ (semua lampiran, sekali saja: namanya adalah sidik isinya, jadi isi yang sama tidak pernah disimpan dua kali).
 # Hanya berkas dengan pola nama di atas yang pernah dihapus. Cadangan buatan sendiri di folder yang sama tidak disentuh.
 set -u
 umask 077
@@ -19,6 +19,7 @@ export LC_ALL=C
 
 DB=${BACKUP_DB:-clickerp}
 FILES=${BACKUP_FILES:-/data/filestore/$DB}
+LOG=${BACKUP_LOG:-/data/change_log/$DB/log.jsonl}
 SHELF=${BACKUP_SHELF:-/cadangan}
 SECOND=${BACKUP_SECOND:-}
 TRIAL=${DB}_uji_pulih
@@ -113,6 +114,17 @@ hitung() {
 }
 
 # Hasilnya di variabel R_*, dan sebab gagalnya di ERR.
+# Log Perubahan hanya bertambah. Bila awalnya berbeda dari salinan yang lama, yang lama disimpan sebagai bukti, tidak ditimpa.
+salin_log() {
+    dst="$1/log-perubahan.jsonl"
+    [ -f "$LOG" ] || { [ ! -f "$dst" ] || catat 'Log Perubahan tidak ada lagi di tempatnya; salinan lamanya tetap disimpan'; return 0; }
+    if [ -f "$dst" ] && ! head -c "$(besar "$dst")" "$LOG" | cmp -s - "$dst"; then
+        mv "$dst" "$1/log-perubahan.lama-$(date '+%Y%m%d%H%M%S').jsonl" || { catat 'Salinan lama Log Perubahan gagal diamankan, jadi tidak ditimpa'; return 0; }
+        catat 'Log Perubahan berbeda dari salinan sebelumnya; salinan lamanya disimpan'
+    fi
+    cp "$LOG" "$dst.baru" && mv "$dst.baru" "$dst" || catat 'Log Perubahan gagal disalin'
+}
+
 cadangkan() {
     ERR= R_NAME="clickerp-$(q -c "select to_char(now() at time zone '${BACKUP_TZ:-Asia/Jakarta}', 'YYYYMMDD-HH24MI')")" || { ERR='Database tidak bisa dihubungi.'; return 1; }
     TMP="$SHELF/.kerja"; rm -rf "$TMP"; mkdir -p "$TMP" "$SHELF/harian" "$SHELF/berkas" 2>/dev/null || { ERR='Folder cadangan tidak bisa ditulisi.'; return 1; }
@@ -139,6 +151,7 @@ cadangkan() {
     } > "$TMP/info"
     gzip -c "$TMP/daftar" > "$TMP/daftar.gz" || { ERR='Daftar lampiran gagal ditulis.'; return 1; }
     mv "$TMP/db.dump" "$SHELF/harian/$R_NAME.dump" && mv "$TMP/daftar.gz" "$SHELF/harian/$R_NAME.daftar.gz" && mv "$TMP/info" "$SHELF/harian/$R_NAME.info" || { ERR='Hasil cadangan gagal disimpan.'; return 1; }
+    salin_log "$SHELF"
     salin_kedua "$R_NAME"
     rapikan "$SHELF" "$@" || ERR='Cadangannya tersimpan, tetapi yang lama belum bisa dirapikan.'
     R_FREE=$(bebas "$SHELF"); rm -rf "$TMP"
@@ -156,6 +169,7 @@ salin_kedua() {
     for ext in dump daftar.gz; do cp "$SHELF/harian/$1.$ext" "$SECOND/harian/.$1.$ext" && mv "$SECOND/harian/.$1.$ext" "$SECOND/harian/$1.$ext" || return 0; done
     [ "sha256=$(sha256sum "$SECOND/harian/$1.dump" | cut -d' ' -f1)" = "$(grep '^sha256=' "$SHELF/harian/$1.info")" ] || return 0
     berkas "$SHELF/berkas" "$SECOND/berkas" "$TMP/kedua" > /dev/null || return 0
+    [ ! -f "$SHELF/log-perubahan.jsonl" ] || salin_log "$SECOND"
     cp "$SHELF/harian/$1.info" "$SECOND/harian/$1.info" && R_SECOND=ok
 }
 

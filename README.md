@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 104" src="https://img.shields.io/badge/Modul-104-6552c8?style=flat-square">
+<img alt="Modul: 105" src="https://img.shields.io/badge/Modul-105-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,8 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 01.17 WIB | **Perubahan data penting tercatat.** Siapa mengubah rekening, harga, hak akses, atau pengaturan, dan berapa nilai sebelumnya. Catatannya disegel dan disalin ke luar database. [Panduan](docs/modul/fondasi.md#log-perubahan) |
+| 29 Desember 2026, 01.17 WIB | **Jadwal Pembayaran dan tagihan rutin.** Utang tersusun per minggu, tanggalnya bisa dipindahkan, dan draf tagihan sewa atau internet disiapkan sendiri. Bukti Jurnal juga bisa dicetak. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran) |
 | 29 Desember 2026, 00.12 WIB | **Pesangon dihitung dari Keluar Kerja.** Pilih alasan berhentinya; masa kerja, upah, dan sisa cuti sudah terisi. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. [Panduan](docs/modul/sdm.md#hak-akhir) |
 | 28 Desember 2026, 23.38 WIB | **Uang keluar, jurnal manual, dan batas kredit terkendali.** Yang mencapai batas menunggu persetujuan orang lain, dan riwayat jurnalnya bisa dikunci. Bawaannya mati dan diatur di satu halaman. [Panduan](docs/modul/keuangan.md#kendali-keuangan) |
 | 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
@@ -30,8 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 19.40 WIB | **Setoran, piutang macet, dan peluang yang kalah tertutup rapi.** BPJS dan PPh 21 dihitung sendiri tiap bulan, piutang dihapus dengan persetujuan, dan satu alasan menutup penawaran beserta peluangnya. Auditor juga bisa diberi akun yang hanya membaca. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 19.14 WIB | **Aturan masuk dalam satu halaman.** Kode dari ponsel per peran, kunci layar, dan aturan kata sandi. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk) |
 | 28 Desember 2026, 16.49 WIB | **Dua puluh satu pekerjaan kecil yang kini lebih singkat.** Angka PO tidak diketik ulang, barang yang datang berlebih ditanyakan dulu, kontrak yang hampir berakhir diingatkan, dan surat dokter boleh menyusul. [Panduan](CHANGELOG.md#28-desember-2026) |
-| 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
-| 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-104 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+105 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 20 modul</summary>
@@ -99,7 +99,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 |:---|:---|:---:|
 | **Laporan Keuangan**<br><sub><code>clickerp_account_reports</code></sub> | Neraca, Laba Rugi, Buku Besar, Umur Piutang/Hutang, Ringkasan Eksekutif | [Baca](docs/modul/keuangan.md#laporan-keuangan) |
 | **Arus Kas & Laporan Pajak**<br><sub><code>clickerp_account_reports_extra</code></sub> | Arus kas metode langsung dan rekap pajak per kode | [Baca](docs/modul/keuangan.md#arus-kas-dan-laporan-pajak) |
-| **Prakiraan Arus Kas**<br><sub><code>clickerp_cash_forecast</code></sub> | Saldo 13 minggu ke depan dari piutang, utang, gaji, pajak, dan angsuran, dengan batas aman | [Baca](docs/modul/keuangan.md#prakiraan-arus-kas) |
+| **Prakiraan Arus Kas**<br><sub><code>clickerp_cash_forecast</code></sub> | Saldo 13 minggu ke depan dari piutang, utang, gaji, pajak, dan angsuran, dengan batas aman. Beserta jadwal pembayaran dan tagihan rutin | [Baca](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | **Aset Tetap**<br><sub><code>clickerp_account_asset</code></sub> | Pencatatan aset, penyusutan, dan pelepasan | [Baca](docs/modul/keuangan.md#aset-tetap-dan-penyusutan) |
 | **Anggaran**<br><sub><code>clickerp_account_budget</code></sub> | Dianggarkan, tercapai, teoritis, dan revisi | [Baca](docs/modul/keuangan.md#anggaran-analitik) |
 | **Penutupan Buku**<br><sub><code>clickerp_account_closing</code></sub> | Daftar periksa, entri penutup, penguncian per bulan atau tahun | [Baca](docs/modul/keuangan.md#penutupan-tahun-buku) |
@@ -233,7 +233,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 18 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 19 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -252,6 +252,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Pustaka Sandi**<br><sub><code>clickerp_vault</code></sub> | Sandi data pribadi yang dipakai bersama modul lain | [Baca](docs/modul/fondasi.md#pustaka-sandi) |
 | **Keamanan Masuk**<br><sub><code>clickerp_login_security</code></sub> | Aturan kata sandi, kode masuk per peran, dan kunci layar dalam satu halaman | [Baca](docs/modul/fondasi.md#keamanan-masuk) |
+| **Log Perubahan**<br><sub><code>clickerp_change_log</code></sub> | Siapa mengubah atau menghapus harga, rekening, hak akses, dan dokumen, dalam log yang tidak bisa diubah | [Baca](docs/modul/fondasi.md#log-perubahan) |
 | **Pencadangan**<br><sub><code>clickerp_backup</code></sub> | Data dicadangkan tiap malam, diuji pemulihannya, dan diingatkan bila terlewat | [Baca](docs/modul/fondasi.md#pencadangan) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |

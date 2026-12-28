@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `01.17 WIB` · **Perubahan data penting tercatat: siapa, kapan, dan nilai sebelumnya.** Rekening bank, harga, hak akses, pengaturan, penghapusan, dan ekspor. Catatannya disegel tiap 10 menit dan disalin ke luar database. Langsung berjalan sejak dipasang. [Panduan](docs/modul/fondasi.md#log-perubahan)
+- `01.17 WIB` · **Tagihan yang harus dibayar tersusun per minggu di Jadwal Pembayaran.** Tanggalnya bisa dipindahkan tanpa mengubah jatuh tempo, dan langsung terbaca di Prakiraan Arus Kas. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran)
+- `01.17 WIB` · **Tagihan sewa, internet, dan biaya rutin lain disiapkan sendiri.** Drafnya jadi tujuh hari sebelumnya dan penanggung jawabnya diingatkan. Nyalakan per baris di Pengeluaran Rutin. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran)
+- `01.17 WIB` · **Bukti Jurnal bisa dicetak, lengkap dengan kolom tanda tangan.** Bukti pembayaran dan order pembelian juga bisa memuat jumlah dengan huruf. [Panduan](docs/modul/keuangan.md#bukti-jurnal-dan-kwitansi)
 - `00.12 WIB` · **Pesangon dan hak akhir dihitung dari Keluar Kerja.** Pilih alasan berhentinya, dan pasal beserta pajaknya tampil di tiap baris. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. Mintalah konsultan memeriksa pengali dan tarifnya sebelum dibayarkan. [Panduan](docs/modul/sdm.md#hak-akhir)
 
 ## 28 Desember 2026

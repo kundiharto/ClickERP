@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_change_log_empty" model="clickerp.guide.rule">
+        <field name="code">guide_change_log_empty</field>
+        <field name="model_id" ref="model_clickerp_change_log"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Siapa mengubah apa</field>
+        <field name="body">Catatan ini tidak bisa diubah atau dihapus dari layar mana pun, dan salinannya disimpan di luar database. Data yang dicatat bisa ditambah di “Data yang Dicatat”.</field>
+        <field name="steps">Pakai saringan “Dihapus”, “Rekening Bank”, atau “Hak Akses” untuk memeriksa yang paling berisiko.
+Ketik nama orang atau nama datanya di kotak pencarian.</field>
+    </record>
+</odoo>

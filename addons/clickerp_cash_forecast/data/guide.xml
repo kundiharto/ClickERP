@@ -9,7 +9,8 @@
         <field name="title">Pengeluaran yang berulang</field>
         <field name="body">Isi yang pasti dibayar tetapi belum ada tagihannya. Gaji, BPJS, pajak, dan angsuran pinjaman tidak perlu diisi; semuanya sudah dihitung.</field>
         <field name="steps">Isi untuk apa, jumlah, dan tanggal berikutnya.
-Isi “Dibayar ke” bila nanti ada tagihannya, supaya tidak terhitung dua kali.</field>
+Isi “Dibayar ke” bila nanti ada tagihannya, supaya tidak terhitung dua kali.
+Nyalakan “Siapkan Tagihan” bila drafnya ingin dibuatkan sebelum jatuh tempo.</field>
     </record>
     <record id="guide_cash_plan" model="clickerp.guide.rule">
         <field name="code">guide_cash_plan</field>
@@ -23,4 +24,5 @@ Isi “Dibayar ke” bila nanti ada tagihannya, supaya tidak terhitung dua kali.
 Klik “Buka Prakiraan” untuk melihat minggu mana yang kurang.</field>
         <field name="highlight_buttons">action_open_forecast</field>
     </record>
+    <function model="account.move.line" name="_refresh_schedule"/>
 </odoo>

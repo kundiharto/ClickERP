@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hanya rupiah: nama mata uang lain tidak punya terbilang Indonesia yang rapi -->
+    <template id="purchase_order_words" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <p t-if="o.amount_total and o.company_id.display_invoice_amount_total_words and o.currency_id.name == 'IDR'" name="amount_words"><strong>Terbilang:</strong> <span t-out="o.currency_id.amount_to_text(o.amount_total)"/></p>
+        </xpath>
+    </template>
+</odoo>

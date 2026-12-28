@@ -29,7 +29,7 @@ Supaya cepat, seseorang memberinya akun direksi. Auditor itu kini bisa membuka s
 
 > **Estafet ke bagian lain:** mintalah kontrak, sertifikat, dan bukti kirim dari pemiliknya, dengan tenggat dua hari lebih awal.
 
-6. Catat setiap berkas yang diserahkan: tanggal, isinya, dan penerimanya. Bila ditanya siapa mengubah sebuah jurnal, jawab dari **Audit Trail**.
+6. Catat setiap berkas yang diserahkan: tanggal, isinya, dan penerimanya. Bila ditanya siapa mengubah sebuah jurnal, jawab dari **Audit Trail**. Untuk rekening bank, harga, hak akses, dan data yang dihapus, jawab dari **Log Perubahan**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
@@ -38,6 +38,7 @@ Supaya cepat, seseorang memberinya akun direksi. Auditor itu kini bisa membuka s
 - **Gaji tampil sebagai satu angka.** Nama dan jumlah per orang disembunyikan dari auditor.
 - **Aksesnya berakhir sendiri** pada tanggal **Akses Berakhir**, bawaannya 90 hari. Sesi yang masih terbuka ikut berhenti.
 - **Audit Trail baru terkunci bila setelannya dinyalakan.** Bawaannya mati, sehingga catatannya masih bisa dihapus. Minta administrator menyalakan **Jejak Audit Terbatas** di pengaturan Akuntansi, jauh sebelum ada pemeriksaan.
+- **Log Perubahan terbaca oleh auditor,** tanpa catatan tentang karyawan. Isinya tidak bisa diubah dari layar mana pun.
 - **Data karyawan dan pelanggan dilindungi undang-undang.** Serahkan hanya yang diminta secara tertulis.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

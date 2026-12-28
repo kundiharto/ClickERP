@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="details">
+        <table class="table table-sm mb-0" t-if="rows">
+            <thead><tr><th>Kolom</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+            <tbody>
+                <tr t-foreach="rows" t-as="row" t-key="row_index">
+                    <td><strong t-out="row['field']"/></td>
+                    <t t-if="row.get('added') or row.get('removed')">
+                        <td><div t-foreach="row.get('removed') or []" t-as="name" t-key="name_index" class="text-danger">− <t t-out="name"/></div></td>
+                        <td><div t-foreach="row.get('added') or []" t-as="name" t-key="name_index" class="text-success">+ <t t-out="name"/></div></td>
+                    </t>
+                    <t t-else="">
+                        <td t-out="', '.join(row['old']) if isinstance(row['old'], list) else row['old'] or '-'"/>
+                        <td t-out="', '.join(row['new']) if isinstance(row['new'], list) else row['new'] or '-'"/>
+                    </t>
+                </tr>
+            </tbody>
+        </table>
+        <p t-else="" class="text-muted">Tidak ada rincian kolom.</p>
+    </template>
+
+    <record id="action_change_verify" model="ir.actions.server">
+        <field name="name">Periksa Keutuhan</field>
+        <field name="model_id" ref="model_clickerp_change_seal"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_verify()</field>
+        <field name="group_ids" eval="[(4, ref('group_change_reader'))]"/>
+    </record>
+
+    <record id="view_change_log_list" model="ir.ui.view">
+        <field name="name">clickerp.change.log.list</field>
+        <field name="model">clickerp.change.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" duplicate="0">
+                <header><button name="%(action_change_verify)d" type="action" string="Periksa Keutuhan" display="always"/></header>
+                <field name="date"/>
+                <field name="user_name"/>
+                <field name="action" widget="badge" decoration-danger="action == 'delete'" decoration-info="action == 'write'" decoration-success="action == 'create'" decoration-warning="action in ('export', 'key', 'restart')"/>
+                <field name="model_name"/>
+                <field name="document"/>
+                <field name="summary"/>
+                <field name="origin" optional="show"/>
+                <field name="address" optional="hide"/>
+                <field name="company_name" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_change_log_form" model="ir.ui.view">
+        <field name="name">clickerp.change.log.form</field>
+        <field name="model">clickerp.change.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_open_document" type="object" string="Buka Datanya" class="btn-primary" invisible="not res_id or action == 'delete'"/>
+                    <button name="action_same_document" type="object" string="Semua Perubahan Data Ini" invisible="not res_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="document"/></h1></div>
+                    <group>
+                        <group><field name="action"/><field name="model_name"/><field name="res_id" string="ID" widget="many2one_reference_integer"/></group>
+                        <group><field name="date"/><field name="user_name"/><field name="origin"/><field name="address" invisible="not address"/><field name="company_name" groups="base.group_multi_company"/></group>
+                    </group>
+                    <field name="detail_html" nolabel="1"/>
+                    <group><field name="seal_id" invisible="not seal_id" options="{'no_open': True}"/></group>
+                    <p class="text-muted" invisible="seal_id">Belum disegel. Catatan baru disegel setiap 10 menit.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_change_log_search" model="ir.ui.view">
+        <field name="name">clickerp.change.log.search</field>
+        <field name="model">clickerp.change.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="document" string="Data atau perubahan" filter_domain="['|', ('document', 'ilike', self), ('summary', 'ilike', self)]"/>
+                <field name="user_name"/><field name="res_model"/><field name="address"/>
+                <filter name="deleted" string="Dihapus" domain="[('action', '=', 'delete')]"/>
+                <filter name="exported" string="Diekspor" domain="[('action', '=', 'export')]"/>
+                <separator/>
+                <filter name="bank" string="Rekening Bank" domain="[('res_model', '=', 'res.partner.bank')]"/>
+                <filter name="rights" string="Hak Akses" domain="[('res_model', 'in', ('res.users', 'res.groups', 'ir.access'))]"/>
+                <filter name="prices" string="Harga dan Produk" domain="[('res_model', '=like', 'product.%')]"/>
+                <filter name="settings" string="Pengaturan" domain="[('res_model', 'in', ('ir.config_parameter', 'ir.actions.server', 'ir.module.module', 'res.company', 'clickerp.change.rule', 'clickerp.approval.gate', 'clickerp.approval.category', 'clickerp.approval.category.approver', 'clickerp.sale.control', 'ir.cron'))]"/>
+                <separator/>
+                <filter name="people" string="Bukan Otomatis" domain="[('origin', '!=', 'system')]"/>
+                <filter name="outside" string="Lewat Program Lain atau AI" domain="[('origin', 'in', ('api', 'ai'))]"/>
+                <separator/>
+                <filter name="date" date="date" string="Waktu"/>
+                <group>
+                    <filter name="by_user" string="Pelaku" context="{'group_by': 'user_name'}"/>
+                    <filter name="by_model" string="Jenis Data" context="{'group_by': 'res_model'}"/>
+                    <filter name="by_action" string="Kejadian" context="{'group_by': 'action'}"/>
+                    <filter name="by_day" string="Hari" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_change_log" model="ir.actions.act_window">
+        <field name="name">Log Perubahan</field>
+        <field name="res_model">clickerp.change.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada perubahan</p><p>Perubahan harga, rekening, hak akses, dan penghapusan dokumen akan tampil di sini.</p></field>
+    </record>
+    <record id="action_change_restart" model="ir.actions.server">
+        <field name="name">Mulai Salinan Baru</field>
+        <field name="model_id" ref="model_clickerp_change_seal"/>
+        <field name="binding_model_id" ref="model_clickerp_change_log"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = model.action_restart_copy()</field>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <menuitem id="menu_change_log" name="Log Perubahan" parent="base.menu_users" action="action_change_log" sequence="30" groups="group_change_reader"/>
+</odoo>
