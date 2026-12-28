@@ -9,6 +9,8 @@
               groups="account.group_account_readonly"/>
     <menuitem id="menu_refund_contact" name="Kontak Portal" parent="menu_money_root" action="action_refund_contact" sequence="40"
               groups="account.group_account_user"/>
+    <menuitem id="menu_outside_request" name="Di Luar Pengajuan" parent="menu_money_root" action="action_outside_request" sequence="50"
+              groups="account.group_account_readonly"/>
     <menuitem id="menu_money_event" name="Jejak Kejadian" parent="menu_money_root" action="action_money_event" sequence="80"
               groups="account.group_account_readonly"/>
     <menuitem id="menu_refund_type" name="Jenis Pengembalian" parent="menu_money_root" action="action_refund_type" sequence="85" groups="account.group_account_manager"/>

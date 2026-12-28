@@ -21,7 +21,10 @@ ACTIONS = [
     ('evidence_refused', 'Berkas ditolak'), ('evidence_purged', 'Isi berkas dihapus'),
     ('refund_created', 'Pengajuan dibuatkan petugas'), ('manual_verified', 'Pelanggan dipastikan petugas'), ('amount_changed', 'Nominal diubah'), ('approval_requested', 'Persetujuan diminta'),
     ('approval_granted', 'Disetujui'), ('approval_refused', 'Ditolak penyetuju'), ('approval_withdrawn', 'Persetujuan ditarik'), ('approval_escalated', 'Diteruskan ke atasan penyetuju'),
-    ('rule_changed', 'Aturan persetujuan diubah')]
+    ('rule_changed', 'Aturan persetujuan diubah'),
+    ('refund_paying', 'Mulai dibayar'), ('refund_paid', 'Dibayar'), ('refund_failed', 'Pembayaran gagal'), ('refund_matched', 'Cocok dengan mutasi bank'), ('refund_mismatch', 'Selisih dengan mutasi bank'),
+    ('refund_unmatched', 'Pencocokan dibatalkan'), ('refund_received', 'Diterima pelanggan'), ('refund_not_received', 'Belum diterima pelanggan'), ('outside_request', 'Uang keluar di luar pengajuan'),
+    ('bank_return', 'Dikembalikan lewat bank pengirim')]
 
 
 def _digest(previous, payload):

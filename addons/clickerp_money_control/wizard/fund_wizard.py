@@ -51,7 +51,7 @@ class FundNote(models.TransientModel):
     _description = 'Tanyakan, Sengketakan, atau Batalkan Pemilik'
 
     case_id = fields.Many2one('clickerp.fund.case', required=True, readonly=True, ondelete='cascade')
-    kind = fields.Selection([('ask', 'Tanyakan'), ('dispute', 'Sengketakan'), ('clear', 'Batalkan pemilik')], required=True, readonly=True)
+    kind = fields.Selection([('ask', 'Tanyakan'), ('dispute', 'Sengketakan'), ('clear', 'Batalkan pemilik'), ('bank', 'Kembalikan lewat bank')], required=True, readonly=True)
     user_id = fields.Many2one('res.users', 'Tanyakan ke', domain="[('share', '=', False)]")
     note = fields.Char('Catatan')
 
@@ -66,6 +66,11 @@ class FundNote(models.TransientModel):
         if self.kind == 'dispute':
             case.sudo().write({'work_state': 'disputed', 'dispute_reason': note})
             case._event('disputed', note)
+        elif self.kind == 'bank':
+            case.action_return_via_bank()       # hak dan keadaannya diperiksa lagi
+            case.action_park()
+            case.sudo().write({'bank_return_note': note, 'work_state': 'investigating'})
+            case._event('bank_return', note, amount=case.amount)
         else:
             owner = case.partner_id
             case.sudo().write({'partner_id': False, 'basis': False, 'basis_note': False, 'confirmed_by_id': False, 'confirmed_at': False})

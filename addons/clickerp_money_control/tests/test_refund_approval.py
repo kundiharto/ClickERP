@@ -5,57 +5,11 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import new_test_user
 
-from .refund_common import RefundCommon
+from .refund_common import ApprovalCommon
 
 
 @tagged('post_install', '-at_install', 'clickerp_money_control')
-class TestRefundApproval(RefundCommon):
-
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        finance = 'base.group_user,base.group_partner_manager,account.group_account_user'
-        cls.boss = new_test_user(cls.env, 'dana_penyetuju', finance)
-        cls.chief = new_test_user(cls.env, 'dana_direktur', 'base.group_user,account.group_account_readonly')
-        cls.admin = new_test_user(cls.env, 'dana_admin', finance + ',base.group_system,account.group_account_manager,clickerp_approvals.group_approval_manager,clickerp_money_control.group_money_verifier')
-        cls.Rule, cls.Approval = cls.env['clickerp.refund.rule'], cls.env['clickerp.approval.request']
-        for name, users in (('small', cls.boss), ('medium', cls.boss), ('large', cls.boss | cls.chief), ('risky', cls.chief)):
-            cls._category(name).approver_ids = [(5, 0, 0), *((0, 0, {'user_id': user.id, 'sequence': index}) for index, user in enumerate(users))]
-        cls.company.money_approval_days = 2
-
-    @classmethod
-    def _category(cls, name):
-        return cls.env.ref(f'clickerp_money_control.approval_category_{name}')
-
-    # ------------------------------------------------------------------ bahan
-    def _review(self, move=None, contact=None, amount='', **values):
-        """Pengajuan pelanggan yang sudah Ditinjau, dengan rekening asal."""
-        request = self._draft(contact or self.contact_a, move or self._credit(self.andal), amount=amount, **values)
-        self.assertFalse(self._send(request))
-        return request
-
-    def _ask(self, request, user=None):
-        request.with_user(user or self.staff).action_request_approval()
-        return request.sudo()._approval_requests()[:1]
-
-    def _new_account(self, move=None):
-        request = self._draft(self.contact_a, move or self._credit(self.andal), dest='new', bank='Bank Lain', number='777888999', holder=self.andal.name, dest_reason='Rekening lama ditutup')
-        self._files(request, 'account')
-        self.assertFalse(self._send(request))
-        return request
-
-    def _paid_invoice(self, amount=400_000, paid=None, label='BAYAR'):
-        invoice = self._inv(self.andal, amount)
-        line = self._in(paid or amount, f'{label} {invoice.name}', account_number='1112223334', partner_name=self.andal.name)
-        line.clickerp_reconcile([{'aml_id': self._recv(invoice).id}])
-        return invoice
-
-    def _note(self, invoice, amount=None):
-        note = invoice._reverse_moves([{'invoice_date': invoice.invoice_date, 'date': invoice.date}])
-        if amount:
-            note.invoice_line_ids.price_unit = amount
-        note.action_post()
-        return note
+class TestRefundApproval(ApprovalCommon):
 
     # ------------------------------------------------------------------ alur biasa
     def test_small_refund_needs_one_other_person(self):

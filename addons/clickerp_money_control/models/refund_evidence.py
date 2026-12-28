@@ -18,7 +18,8 @@ from .crypt import box
 from .statement_line import FINANCE
 
 VERIFIER = 'clickerp_money_control.group_money_verifier'
-KINDS = [('transfer', 'Bukti transfer'), ('account', 'Bukti pemilik rekening'), ('identity', 'Identitas (KTP, SIM, atau NPWP)'), ('other', 'Berkas pendukung')]
+KINDS = [('transfer', 'Bukti transfer'), ('account', 'Bukti pemilik rekening'), ('identity', 'Identitas (KTP, SIM, atau NPWP)'), ('other', 'Berkas pendukung'), ('payment', 'Bukti bayar')]
+REQUEST_KINDS = [row for row in KINDS if row[0] != 'payment']        # bukti bayar hanya dari pelaksananya, tidak pernah dari pelanggan
 PDF_BYTES, PHOTO_BYTES = 5 * 1024 * 1024, 15 * 1024 * 1024      # foto ponsel diperkecil sebelum disimpan
 PIXELS, SIDE, NODES, FILES = 50_000_000, 2400, 20_000, 12
 SWOLLEN = 200 * 1024 * 1024       # jumlah semua aliran setelah dibuka; pindaian berwarna satu halaman sekitar 25 MB
@@ -97,6 +98,9 @@ class RefundEvidence(models.Model):
     checked_by_id = fields.Many2one('res.users', 'Diperiksa Oleh', readonly=True)
     purged_at = fields.Datetime('Isinya Dihapus Pada', readonly=True)
 
+    shared = fields.Boolean(readonly=True, help='Bukti satu berkas bank untuk beberapa pengembalian.')
+
+    _payment_once = models.UniqueIndex("(company_id, sha256) WHERE kind = 'payment' AND state <> 'refused' AND NOT shared", 'Bukti bayar ini sudah dipakai pembayaran lain.')
     _transfer_once = models.UniqueIndex("(company_id, sha256) WHERE kind = 'transfer' AND state <> 'refused'", 'Bukti transfer ini sudah dipakai di pengajuan lain.')
 
     # ------------------------------------------------------------------ menyimpan
@@ -119,7 +123,7 @@ class RefundEvidence(models.Model):
         return f'evidence:{self.sudo().request_id.token}:{self.kind}'
 
     @api.model
-    def _store(self, request, kind, name, content):
+    def _store(self, request, kind, name, content, siblings=None, shared=False):
         if kind not in dict(KINDS):
             raise UserError(self.env._('Pilih jenis berkasnya.'))
         if not box.ready():
@@ -129,11 +133,16 @@ class RefundEvidence(models.Model):
         old = request.evidence_ids.filtered(lambda e: e.kind == kind and e.kind != 'other')
         if request.state == 'draft' or request.staff_id:
             old.filtered(lambda e: e.state == 'new').unlink()
-        if len(request.evidence_ids) >= FILES:
+        if kind == 'payment':
+            used = self.search([('company_id', '=', request.company_id.id), ('kind', '=', 'payment'), ('sha256', '=', digest), ('state', '!=', 'refused'), ('request_id', 'not in', (siblings or request).ids)], limit=1)
+            if used:
+                raise UserError(self.env._('Bukti ini sudah dipakai untuk %s. Setiap pembayaran punya buktinya sendiri.', used.request_id.name))
+        elif len(request.evidence_ids) >= FILES:
             raise UserError(self.env._('Berkasnya sudah terlalu banyak. Hubungi kami bila masih ada yang perlu dikirim.'))
         if kind == 'transfer' and self.search_count([('company_id', '=', request.company_id.id), ('kind', '=', 'transfer'), ('sha256', '=', digest), ('state', '!=', 'refused')], limit=1):
             raise UserError(self.env._('Bukti transfer ini sudah pernah dipakai. Unggah bukti untuk transfer yang Anda ajukan sekarang.'))
-        evidence = self.create({'request_id': request.id, 'kind': kind, 'name': (name or '').replace('\\', '/').rsplit('/', 1)[-1].strip()[-120:] or 'berkas', 'mimetype': mimetype, 'sha256': digest})
+        evidence = self.create({'request_id': request.id, 'kind': kind, 'name': (name or '').replace('\\', '/').rsplit('/', 1)[-1].strip()[-120:] or 'berkas', 'mimetype': mimetype, 'sha256': digest, 'shared': shared,
+                                **({'state': 'accepted', 'checked_by_id': self.env.uid} if kind == 'payment' else {})})
         evidence.sealed = BinaryBytes(box.encrypt_bytes(kept, evidence._purpose()))
         return evidence
 
@@ -145,7 +154,7 @@ class RefundEvidence(models.Model):
         return box.decrypt_bytes(sealed.content, self._purpose())
 
     def _purge(self):
-        for evidence in self.sudo().filtered('sealed'):
+        for evidence in self.sudo().filtered(lambda e: e.sealed and e.kind != 'payment'):      # bukti bayar bagian dari pembukuan
             evidence.write({'sealed': False, 'name': self.env._('(dihapus)'), 'purged_at': fields.Datetime.now()})
             evidence.request_id._event('evidence_purged', evidence._label())
 

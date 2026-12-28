@@ -66,6 +66,8 @@ class RefundRequest(models.Model):
         _, request = self.env._, self.sudo()
         if self.env.user in request._account_checkers():
             raise UserError(_('Anda yang memeriksa rekening tujuannya, jadi persetujuannya diminta rekan lain.'))
+        if self._wrong_destination():
+            raise UserError(_('Salah transfer hanya dikembalikan ke rekening yang mengirimnya. Rekening tujuan pengajuan ini berbeda dari rekening pengirim menurut bank.'))
         base, extra = self._rules()
         if not base:
             raise UserError(_('Belum ada aturan persetujuan untuk nominal, jenis, atau risiko ini, jadi uangnya belum bisa dikembalikan. Minta Manajer Keuangan melengkapinya di Aturan Persetujuan.'))
@@ -107,7 +109,7 @@ class RefundRequest(models.Model):
         checkers = request._account_checkers()
         source = request.payout_move_id
         received = self.env['clickerp.refund.contact']._bank_lines(source)
-        prepared = [self.env.user.name, request.staff_id.name, request.manual_by_id and f'{request.manual_by_id.name} ({request.manual_note})']
+        prepared = [*(self.env.user | request.staff_id).mapped('name'), request.manual_by_id and f'{request.manual_by_id.name} ({request.manual_note})']
         rows = [
             (_('Pelanggan'), request.partner_id.display_name), (_('Jenis'), request.type_id.name), (_('Diminta pelanggan'), request._money(request.requested_amount)),
             (_('Akan dikembalikan'), request._money(request.approved_amount)),

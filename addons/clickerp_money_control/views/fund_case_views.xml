@@ -48,6 +48,7 @@
                     <button name="action_investigate" type="object" string="Selidiki" groups="account.group_account_user" invisible="state not in ('new', 'candidate', 'matching', 'unresolved') or work_state == 'investigating' and state != 'unresolved'"/>
                     <button name="action_investigate" type="object" string="Sengketa Selesai" groups="account.group_account_user" invisible="state != 'disputed'"/>
                     <button name="action_dispute" type="object" string="Sengketakan" groups="account.group_account_user" invisible="state in ('closed', 'disputed')"/>
+                    <button name="action_return_via_bank" type="object" string="Kembalikan lewat Bank" groups="account.group_account_manager" invisible="partner_id or bank_return_note or state in ('closed', 'disputed')"/>
                     <button name="action_clear_owner" type="object" string="Batalkan Pemilik" groups="account.group_account_user" invisible="state != 'identified'"/>
                     <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state in ('new', 'candidate', 'matching')" decoration-warning="state == 'investigating'"
                            decoration-danger="state in ('unresolved', 'disputed')" decoration-success="state in ('identified', 'closed')"/>
@@ -68,6 +69,7 @@
                             <field name="user_id" widget="many2one_avatar_user" readonly="state == 'closed'" groups="account.group_account_readonly"/>
                             <field name="deadline" readonly="state == 'closed'" groups="account.group_account_readonly"/>
                             <field name="finding_note" string="Perhatikan" readonly="1" invisible="not finding or state == 'closed'" decoration-warning="1" groups="account.group_account_readonly"/>
+                            <field name="bank_return_note" readonly="1" invisible="not bank_return_note"/>
                             <field name="dispute_reason" readonly="1" invisible="state != 'disputed'"/>
                             <field name="asked_user_id" readonly="1" invisible="not asked_user_id"/>
                             <field name="ask_note" readonly="1" invisible="not ask_note"/>

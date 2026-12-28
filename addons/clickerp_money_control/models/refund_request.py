@@ -21,11 +21,12 @@ from .refund_evidence import KINDS
 from .refund_type import SOURCES
 from .statement_line import FINANCE
 
-STATES = [('draft', 'Draf Pelanggan'), ('submitted', 'Periksa Berkas'), ('review', 'Ditinjau'), ('revise', 'Menunggu Pelanggan'), ('approval', 'Menunggu Persetujuan'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan')]
+STATES = [('draft', 'Draf Pelanggan'), ('submitted', 'Periksa Berkas'), ('review', 'Ditinjau'), ('revise', 'Menunggu Pelanggan'), ('approval', 'Menunggu Persetujuan'), ('approved', 'Disetujui'), ('paying', 'Sedang Dibayar'), ('paid', 'Dibayar'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan')]
 RISKS = [('low', 'Rendah'), ('medium', 'Sedang'), ('high', 'Tinggi')]
 FUNDS = [('waiting', 'Menunggu Dana Terbukti'), ('found', 'Ditemukan, Belum Dibukukan'), ('note', 'Menunggu Nota Kredit'), ('short', 'Sisanya Kurang'), ('ready', 'Dana Tersedia')]
 FILES_BY_RISK = {'low': (), 'medium': ('account',), 'high': ('account', 'identity')}
-LIVE_STATES = ('submitted', 'review', 'revise', 'approval', 'approved')
+LIVE_STATES = ('submitted', 'review', 'revise', 'approval', 'approved', 'paying')      # yang sudah dibayar dijaga oleh jurnalnya
+CANCELLABLE = ('draft', 'submitted', 'review', 'revise', 'approval', 'approved')
 LIVE = f'state IN {LIVE_STATES}'
 DRAFT_DAYS = 7
 NEW_CONTACT_DAYS = 30
@@ -147,9 +148,13 @@ class RefundRequest(models.Model):
     @api.model
     def _open_credit(self, move, partner):
         """Uang pelanggan itu yang masih terbuka di dokumen ini, dalam mata uangnya."""
-        deposit = move.company_id.money_deposit_account_id
-        lines = move.line_ids.filtered(lambda aml: aml.partner_id.commercial_partner_id == partner and aml.parent_state == 'posted' and aml.amount_residual < 0 and (aml.account_id.account_type == 'asset_receivable' or aml.account_id == deposit))
+        lines = self._credit_lines(move, partner)
         return abs(sum(lines.mapped('amount_residual_currency'))) if len(lines.currency_id) == 1 else 0.0
+
+    @api.model
+    def _credit_lines(self, move, partner):
+        deposit = move.company_id.money_deposit_account_id
+        return move.line_ids.filtered(lambda aml: aml.partner_id.commercial_partner_id == partner and aml.parent_state == 'posted' and aml.amount_residual < 0 and (aml.account_id.account_type == 'asset_receivable' or aml.account_id == deposit))
 
     @api.depends('source_move_id.line_ids.amount_residual', 'source_move_id.reversal_move_ids.line_ids.amount_residual', 'source_move_id.reversal_move_ids.state', 'source_kind', 'approved_amount',
                  'payout_move_id', 'fund_case_id.reclass_move_id.line_ids.amount_residual', 'fund_case_id.state')
@@ -266,6 +271,9 @@ class RefundRequest(models.Model):
                 high.append(_('Rekening tujuannya juga dipakai pelanggan lain di %s', same.name))
             if request.dest_sealed and (employee := self._employee_of(request._account_number())):
                 high.append(_('Rekening tujuannya milik karyawan: %s', employee.name))
+            again = [('id', '!=', request.id), ('company_id', '=', request.company_id.id), ('partner_id', '=', request.partner_id.id), ('state', '=', 'paid')]
+            if request.source_kind == 'none' and (same := self.sudo().search([*again, ('transfer_date', '=', request.transfer_date), ('requested_amount', '=', request.requested_amount)], limit=1)):
+                high.append(_('Transfer dengan tanggal dan nominal ini sudah dikembalikan di %s', same.name))
             if not request.source_move_id and (same := self.sudo().search([*others, ('transfer_date', '=', request.transfer_date), ('requested_amount', '=', request.requested_amount)], limit=1)):
                 high.append(_('Transfer dengan tanggal dan nominal yang sama diajukan pelanggan lain di %s', same.name))
             if not request.dest_origin:
@@ -302,6 +310,8 @@ class RefundRequest(models.Model):
     def _add_file(self, kind, name, content):
         self.ensure_one()
         request = self.sudo()
+        if kind == 'payment':
+            raise UserError(self.env._('Pilih jenis berkasnya.'))       # bukti bayar hanya dari pelaksananya
         request._lock(*(('submitted', 'review', 'revise') if request.staff_id else ('draft', 'revise')))
         return self.env['clickerp.refund.evidence'].sudo()._store(request, kind, name, content)
 
@@ -399,7 +409,7 @@ class RefundRequest(models.Model):
     def _portal_cancel(self):
         self.ensure_one()
         request = self.sudo()
-        request._lock('draft', *LIVE_STATES)
+        request._lock(*CANCELLABLE)
         request._close('cancelled', 'refund_cancelled', self.env._('Dibatalkan pelanggan'))
 
     def _close(self, state, action, summary):
@@ -497,6 +507,20 @@ class RefundRequest(models.Model):
         wizard = self.env['clickerp.refund.link'].create({'request_id': self.id})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Hubungkan Uangnya'), 'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
 
+    def _match_origin(self):
+        """Setelah uangnya ditemukan: nomor yang diketik pelanggan dibandingkan dengan rekening pengirim menurut bank."""
+        for request in self.sudo().filtered('source_move_id'):
+            origin = self.env['clickerp.refund.contact']._origin_account(request.source_move_id)
+            if origin and origin['number'] == request._account_number() and not request.dest_origin:
+                request.write({'dest_origin': True, 'dest_reason': False})
+            request._assess()
+
+    def _wrong_destination(self):
+        """Salah transfer dikembalikan ke rekening yang mengirimnya, selama perusahaan mewajibkannya dan bank menyebut rekeningnya."""
+        self.ensure_one()
+        request = self.sudo()
+        return request.source_kind == 'none' and request.company_id.money_origin_only and not request.dest_origin and bool(self.env['clickerp.refund.contact']._origin_account(request.source_move_id))
+
     def action_open_case(self):
         self.ensure_one()
         case = self.fund_case_id
@@ -510,7 +534,7 @@ class RefundRequest(models.Model):
     def _portal_state(self):
         self.ensure_one()
         _ = self.env._
-        return {'draft': (_('Belum dikirim'), 'secondary'), 'submitted': (_('Berkas diperiksa'), 'info'), 'review': (_('Ditinjau'), 'info'), 'revise': (_('Perlu dilengkapi'), 'warning'), 'approval': (_('Ditinjau'), 'info'), 'approved': (_('Disetujui'), 'success'),
+        return {'draft': (_('Belum dikirim'), 'secondary'), 'submitted': (_('Berkas diperiksa'), 'info'), 'review': (_('Ditinjau'), 'info'), 'revise': (_('Perlu dilengkapi'), 'warning'), 'approval': (_('Ditinjau'), 'info'), 'approved': (_('Disetujui'), 'success'), 'paying': (_('Disetujui'), 'success'), 'paid': (_('Dana dikirim'), 'success'),
                 'rejected': (_('Ditolak'), 'danger'), 'cancelled': (_('Dibatalkan'), 'secondary')}[self.state]
 
     def _timeline(self):
@@ -522,7 +546,7 @@ class RefundRequest(models.Model):
         if request.state in ('rejected', 'cancelled'):
             return [step for step in steps if step[2] == 'done'] + [(_('Ditolak') if request.state == 'rejected' else _('Dibatalkan'), request.closed_at, 'stop')]
         agreed = bool(request.approved_at)
-        return steps + [(_('Ditinjau Keuangan'), request.approved_at, 'done' if agreed else 'now' if request.verified_at else 'next'), (_('Dana dikirim'), False, 'now' if agreed else 'next')]
+        return steps + [(_('Ditinjau Keuangan'), request.approved_at, 'done' if agreed else 'now' if request.verified_at else 'next'), (_('Dana dikirim'), request.paid_at, 'done' if request.paid_at else 'now' if agreed else 'next')]
 
     @api.model
     def _cron_purge(self):

@@ -9,8 +9,9 @@
                 <field name="currency_id" column_invisible="1"/>
                 <field name="name"/><field name="submitted_at" widget="date" string="Diajukan" width="90px"/><field name="partner_id" width="200px"/><field name="type_id"/>
                 <field name="approved_amount" width="150px"/><field name="requested_amount" optional="hide"/>
-                <field name="state" widget="badge" width="150px" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise')" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
-                <field name="fund_state" widget="badge" width="190px" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('rejected', 'cancelled')"/>
+                <field name="state" widget="badge" width="150px" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise', 'paying')" decoration-success="state in ('approved', 'paid')" decoration-danger="state == 'rejected'"/>
+                <field name="fund_state" widget="badge" width="190px" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('rejected', 'cancelled', 'paid')"/>
+                <field name="outcome" widget="badge" width="190px" decoration-success="outcome == 'done'" decoration-warning="outcome == 'waiting'" decoration-danger="outcome == 'mismatch'"/>
                 <field name="risk" widget="badge" width="90px" decoration-danger="risk == 'high'" decoration-warning="risk == 'medium'" decoration-success="risk == 'low'"/>
                 <field name="user_id" widget="many2one_avatar_user" width="150px" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
@@ -26,16 +27,21 @@
                     <button name="action_link" type="object" string="Hubungkan Uangnya" class="btn-primary" groups="account.group_account_user" invisible="source_move_id or state not in ('submitted', 'review', 'revise')"/>
                     <button name="action_manual_verify" type="object" string="Pastikan Pelanggannya" class="btn-primary" groups="account.group_account_user" invisible="not staff_id or manual_by_id or state != 'submitted'"/>
                     <button name="action_request_approval" type="object" string="Minta Persetujuan" class="btn-primary" groups="account.group_account_user" invisible="state != 'review'"/>
+                    <button name="action_pay" type="object" string="Bayar" class="btn-primary" invisible="not can_pay or state != 'approved'"/>
+                    <button name="action_pay" type="object" string="Lanjutkan Pembayaran" class="btn-primary" invisible="not can_pay or state != 'paying'"/>
+                    <button name="action_pay_failed" type="object" string="Pembayaran Gagal" groups="account.group_account_user" invisible="state != 'paying'"/>
+                    <button name="action_pay_failed" type="object" string="Pembayaran Gagal" groups="account.group_account_manager" invisible="state != 'paid' or outcome != 'waiting'"/>
+                    <button name="action_print_package" type="object" string="Cetak Paket Bukti" groups="account.group_account_readonly" invisible="state != 'paid'"/>
                     <button name="action_withdraw_approval" type="object" string="Tarik Kembali" groups="account.group_account_user" invisible="state not in ('approval', 'approved')" confirm="Persetujuannya gugur dan harus diminta lagi dari awal. Lanjutkan?"/>
                     <button name="action_upload" type="object" string="Tambah Berkas" groups="account.group_account_user" invisible="not staff_id or state not in ('submitted', 'review')"/>
                     <button name="action_revise" type="object" string="Minta Dilengkapi" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review')"/>
                     <button name="action_message" type="object" string="Kirim Pesan" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review', 'revise')"/>
                     <button name="action_reject" type="object" string="Tolak" groups="account.group_account_user" invisible="state not in ('submitted', 'review', 'revise')"/>
-                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise')" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state in ('review', 'approval')" decoration-warning="state in ('submitted', 'revise', 'paying')" decoration-success="state in ('approved', 'paid')" decoration-danger="state == 'rejected'"/>
                 </header>
                 <div class="alert alert-warning" role="alert" invisible="not approval_note or state == 'review'"><field name="approval_note" nolabel="1"/></div>
                 <sheet>
-                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="source_kind" invisible="1"/><field name="staff_id" invisible="1"/><field name="manual_by_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="source_kind" invisible="1"/><field name="staff_id" invisible="1"/><field name="manual_by_id" invisible="1"/><field name="can_pay" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_approval" type="object" class="oe_stat_button" icon="check_circle" invisible="approval_status == 'none'">
                             <div class="o_field_widget o_stat_info"><span class="o_stat_value"><field name="approval_status" nolabel="1"/></span><span class="o_stat_text">Persetujuan</span></div>
@@ -55,8 +61,10 @@
                             <field name="user_id" widget="many2one_avatar_user" readonly="state in ('rejected', 'cancelled')"/>
                         </group>
                         <group string="Uangnya">
-                            <field name="fund_state" widget="badge" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'"/>
-                            <field name="available_amount"/>
+                            <field name="fund_state" widget="badge" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('paying', 'paid')"/>
+                            <field name="available_amount" invisible="state in ('paying', 'paid')"/>
+                            <field name="outcome" widget="badge" decoration-success="outcome == 'done'" decoration-warning="outcome == 'waiting'" decoration-danger="outcome == 'mismatch'" invisible="not outcome"/>
+                            <field name="outcome_note" class="text-danger" invisible="not outcome_note"/>
                             <field name="approved_amount" readonly="state != 'review'"/>
                             <field name="warning_text" class="text-warning" invisible="not warning_text or state in ('rejected', 'cancelled')"/>
                             <label for="source_move_id" invisible="not source_move_id"/>
@@ -81,8 +89,19 @@
                             <field name="submitted_at" invisible="not submitted_at"/>
                             <field name="verified_at" invisible="not verified_at"/>
                             <field name="approved_at" invisible="not approved_at"/>
+                            <field name="paid_at" invisible="not paid_at"/>
+                            <field name="received_at" invisible="not received_at"/>
                         </group>
                     </group>
+                    <group string="Pembayaran" invisible="not disbursement_ids">
+                        <field name="disbursement_ids" nolabel="1" colspan="2" readonly="1">
+                            <list create="0" delete="0" no_open="1" decoration-muted="phase == 'failed'">
+                                <field name="phase" widget="badge" decoration-success="phase == 'paid'" decoration-warning="phase == 'process'" decoration-danger="phase == 'failed'"/>
+                                <field name="payer_id" widget="many2one_avatar_user"/><field name="journal_id"/><field name="bank_date"/><field name="bank_reference"/><field name="payment_id"/><field name="failure" optional="show"/><field name="key" optional="hide"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Kelengkapan Bukti" invisible="state not in ('approved', 'paying', 'paid')"><field name="package_html" nolabel="1" colspan="2"/></group>
                     <field name="evidence_ids" readonly="1" invisible="not evidence_ids">
                         <list create="0" delete="0">
                             <field name="kind"/><field name="name"/>
@@ -109,12 +128,17 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/><field name="partner_id"/><field name="type_id"/>
-                <filter name="live" string="Berjalan" domain="[('state', 'in', ('submitted', 'review', 'revise', 'approval', 'approved'))]"/>
+                <filter name="live" string="Berjalan" domain="['|', ('state', 'in', ('submitted', 'review', 'revise', 'approval', 'approved', 'paying')), '&amp;', ('state', '=', 'paid'), ('outcome', '!=', 'done')]"/>
                 <filter name="files" string="Periksa Berkas" domain="[('state', '=', 'submitted')]"/>
                 <filter name="review" string="Ditinjau" domain="[('state', '=', 'review')]"/>
                 <filter name="revise" string="Menunggu Pelanggan" domain="[('state', '=', 'revise')]"/>
                 <filter name="approval" string="Menunggu Persetujuan" domain="[('state', '=', 'approval')]"/>
-                <filter name="approved" string="Disetujui" domain="[('state', '=', 'approved')]"/>
+                <filter name="approved" string="Siap Dibayar" domain="[('state', '=', 'approved')]"/>
+                <filter name="paying" string="Sedang Dibayar" domain="[('state', '=', 'paying')]"/>
+                <separator/>
+                <filter name="waiting_bank" string="Menunggu Mutasi Bank" domain="[('outcome', '=', 'waiting')]"/>
+                <filter name="mismatch" string="Selisih" domain="[('outcome', '=', 'mismatch')]"/>
+                <filter name="done" string="Selesai" domain="[('outcome', '=', 'done')]"/>
                 <separator/>
                 <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
                 <filter name="risky" string="Risiko Tinggi" domain="[('risk', '=', 'high')]"/>

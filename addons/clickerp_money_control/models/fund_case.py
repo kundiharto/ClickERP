@@ -64,6 +64,7 @@ class FundCase(models.Model):
     confirmed_by_id = fields.Many2one('res.users', 'Dikonfirmasi Oleh', readonly=True, copy=False)
     confirmed_at = fields.Datetime('Dikonfirmasi Pada', readonly=True, copy=False)
     reclass_move_id = fields.Many2one('account.move', 'Jurnal Pemindahan', readonly=True, copy=False, groups='account.group_account_readonly')
+    bank_return_note = fields.Char('Dikembalikan lewat Bank', readonly=True, copy=False, help='Nomor surat atau tiket dari bank pengirim.')
     dispute_reason = fields.Char('Sebab Sengketa', readonly=True, copy=False)
 
     asked_user_id = fields.Many2one('res.users', 'Ditanyakan ke', readonly=True, copy=False, index='btree_not_null')
@@ -328,6 +329,16 @@ class FundCase(models.Model):
         self._need_finance()
         self.ensure_one()
         return self._wizard('clickerp.fund.note', self.env._('Tandai Disengketakan'), kind='dispute')
+
+    def action_return_via_bank(self):
+        """Pengirimnya bukan pelanggan: uangnya dikembalikan atas permintaan bank pengirim, bukan ditransfer ke rekening yang disebut seseorang."""
+        if not self.env.user.has_group('account.group_account_manager'):
+            raise AccessError(self.env._('Pengembalian lewat bank diputuskan Manajer Keuangan.'))
+        self._need_finance()
+        self.ensure_one()
+        if self.partner_id:
+            raise UserError(self.env._('Uang ini sudah ada pemiliknya. Pengembaliannya lewat Pengajuan Pengembalian.'))
+        return self._wizard('clickerp.fund.note', self.env._('Kembalikan lewat Bank Pengirim'), kind='bank')
 
     def action_clear_owner(self):
         self._need_finance('identified')

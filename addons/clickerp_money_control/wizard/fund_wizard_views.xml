@@ -27,6 +27,7 @@
             <form string="Catatan">
                 <field name="kind" invisible="1"/>
                 <p class="text-muted" invisible="kind != 'ask'">Orangnya melihat tanggal, jumlah, dan keterangan banknya saja. Nomor rekening tidak ditampilkan.</p>
+                <p class="text-muted" invisible="kind != 'bank'">Untuk pengirim yang bukan pelanggan. Tunggu permintaan resmi dari bank pengirim; jangan mentransfer ke rekening yang disebut lewat telepon atau chat. Tulis nomor surat atau tiketnya.</p>
                 <p class="text-muted" invisible="kind != 'dispute'">Misalnya dua pelanggan mengaku mengirim uang yang sama. Uangnya tidak bisa dicocokkan dari kasus ini sampai sengketanya selesai.</p>
                 <group>
                     <field name="user_id" invisible="kind != 'ask'" required="kind == 'ask'" options="{'no_create': True}"/>

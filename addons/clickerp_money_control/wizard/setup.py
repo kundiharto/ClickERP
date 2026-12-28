@@ -9,7 +9,7 @@ from ..models.crypt import box
 MANAGER = 'account.group_account_manager'
 NAMES = ('money_case_days', 'money_deadline_days', 'money_duplicate_days', 'money_user_id', 'money_unidentified_account_id', 'money_deposit_account_id', 'money_anchor_email',
          'money_portal_state', 'money_refund_limit', 'money_contact_hours', 'money_otp_minutes', 'money_otp_tries', 'money_otp_hour', 'money_otp_day', 'money_evidence_days',
-         'money_checker_may_approve', 'money_approval_days')
+         'money_checker_may_approve', 'money_approval_days', 'money_refund_policy', 'money_origin_only', 'money_match_days')
 
 
 class MoneySetup(models.TransientModel):
@@ -29,7 +29,8 @@ class MoneySetup(models.TransientModel):
                                                help='Untuk salah transfer yang tidak terkait penjualan. Berjenis Utang, supaya bisa dibayarkan kembali.')
     money_anchor_email = fields.Char('Kirim hash harian ke', help='Alamat di luar sistem ini. Kalau suatu saat jejaknya diubah dari database, perbedaannya ketahuan. Kosong = tidak dikirim.')
     currency_id = fields.Many2one(related='company_id.currency_id')
-    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba')], 'Portal pengembalian', help='Uji coba: hanya pelanggan yang diundang di Kontak Portal yang bisa mengajukan.')
+    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba'), ('open', 'Dibuka')], 'Portal pengembalian',
+                                           help='Keduanya hanya untuk pelanggan yang diundang di Kontak Portal. Uji coba menampilkan keterangan percobaan di halamannya.')
     money_refund_limit = fields.Monetary('Tanpa bukti rekening sampai', help='Di atas nominal ini, pelanggan mengunggah bukti pemilik rekening walaupun uangnya kembali ke rekening asal.')
     money_evidence_days = fields.Integer('Simpan berkas selama (hari)', help='Dihitung sejak pengajuan ditutup. Sesudahnya isi KTP dan bukti rekening dihapus; catatan pemeriksaannya tetap.')
     money_contact_hours = fields.Integer('Masa tunggu alamat baru (jam)', help='Pelanggan yang mengganti email menunggu selama ini sebelum alamat barunya bisa dibenarkan.')
@@ -39,6 +40,10 @@ class MoneySetup(models.TransientModel):
     money_otp_day = fields.Integer('Kiriman kode per hari')
     money_checker_may_approve = fields.Boolean('Pemeriksa rekening boleh menyetujui', help='Nyalakan bila orangnya terbatas. Yang mengajukan tetap tidak bisa menyetujui, siapa pun orangnya.')
     money_approval_days = fields.Integer('Ingatkan penyetuju setelah (hari)', help='Lewat dua kali lipatnya, permintaannya diteruskan ke atasan penyetuju. 0 = tidak diingatkan.')
+    money_refund_policy = fields.Selection([('off', 'Dibiarkan'), ('warn', 'Dicatat'), ('required', 'Ditolak')], 'Pengembalian di luar pengajuan',
+                                           help='Pembayaran keluar ke pelanggan yang tidak berasal dari pengajuan. Uang yang sudah keluar menurut mutasi bank tetap bisa dibukukan, dan selalu dicatat selain di pilihan pertama.')
+    money_origin_only = fields.Boolean('Salah transfer hanya ke rekening asal', help='Berlaku bila bank menyebut rekening pengirimnya.')
+    money_match_days = fields.Integer('Ingatkan mutasi keluar setelah (hari)', help='Pengembalian yang sudah dibayar tetapi belum terlihat di mutasi bank. 0 = tidak diingatkan.')
     checks_html = fields.Html('Kesiapan', compute='_compute_checks_html', sanitize=False)
 
     @api.model
@@ -59,7 +64,9 @@ class MoneySetup(models.TransientModel):
         now, later, portal, approval = _('sekarang'), _('saat pencairan'), _('sebelum portal dibuka'), _('sebelum menyetujui pengembalian')
         rules = self.env['clickerp.refund.rule'].sudo().search([('company_id', 'in', (False, company.id))])
         vacant = rules.filtered(lambda rule: not rule.category_id.approver_ids and not rule.category_id.manager_approval)
-        checkers = self.env['res.users'].sudo().search_count([('all_group_ids', 'in', self.env.ref('clickerp_money_control.group_money_verifier').id), ('company_ids', 'in', company.id), ('share', '=', False)], limit=1)
+        holders = lambda name: self.env['res.users'].sudo().search_count([      # noqa: E731
+            ('all_group_ids', 'in', self.env.ref(f'clickerp_money_control.{name}').id), ('company_ids', 'in', company.id), ('share', '=', False)], limit=1)
+        checkers, payers = holders('group_money_verifier'), holders('group_money_payer')
         mail = self.env['ir.mail_server'].sudo().search_count([], limit=1) or config.get('smtp_server') not in (None, False, '', 'localhost')
         return [
             (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Konfigurasi ▸ Jurnal'), now),
@@ -74,6 +81,7 @@ class MoneySetup(models.TransientModel):
             (bool(rules.filtered(lambda rule: not rule.extra and not rule.max_amount and not rule.type_id and not rule.risk and not rule.new_account)), _('Semua nominal punya aturan'),
              _('Tambah aturan tanpa batas nominal, jenis, dan risiko'), approval),
             (bool(checkers), _('Pemeriksa rekening ditunjuk'), _('Beri kelompok Pemeriksa Rekening di Pengaturan ▸ Pengguna. Dibutuhkan bila rekening tujuannya berbeda atau nominalnya di atas batas'), approval),
+            (bool(payers), _('Pelaksana bayar ditunjuk'), _('Beri kelompok Pelaksana Bayar di Pengaturan ▸ Pengguna, kepada orang yang bukan penyetuju'), later),
             (box.ready(), _('Kunci sandi terpasang'), _('Minta pengelola server mengisi MONEY_ENCRYPTION_KEY. Tanpa kunci, portalnya tetap tertutup'), portal),
             (bool(mail), _('Server email terpasang'), _('Isi di Pengaturan ▸ Teknis ▸ Server Email Keluar. Kode verifikasi dikirim lewat email'), portal),
             (bool(company.email_formatted), _('Email perusahaan terisi'), _('Isi di data perusahaan. Dipakai sebagai pengirim kode'), portal),
@@ -100,8 +108,9 @@ class MoneySetup(models.TransientModel):
         if company not in self.env.companies:
             raise AccessError(self.env._('Perusahaan ini tidak sedang Anda buka.'))
         company = company.sudo()
-        if self.money_portal_state != 'closed' and company.money_portal_state == 'closed':
-            missing = [title for done, title, _step, when in self._checks() if not done and when == self.env._('sebelum portal dibuka')]
+        if self.money_portal_state != company.money_portal_state and self.money_portal_state != 'closed':
+            stages = [self.env._('sebelum portal dibuka')] + ([self.env._('sebelum menyetujui pengembalian'), self.env._('saat pencairan')] if self.money_portal_state == 'open' else [])
+            missing = [title for done, title, _step, when in self._checks() if not done and when in stages]
             if missing:
                 raise UserError(self.env._('Portal belum bisa dibuka. Yang belum beres: %s. Langkahnya ada di bagian Kesiapan.', ', '.join(missing)))
         show = lambda value: value.display_name if isinstance(value, models.BaseModel) else value      # noqa: E731

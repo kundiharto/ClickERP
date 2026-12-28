@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_batch_form_refund" model="ir.ui.view">
+        <field name="name">account.batch.payment.form.refund</field>
+        <field name="model">account.batch.payment</field>
+        <field name="inherit_id" ref="clickerp_payment_batch.view_batch_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="refund_waiting" invisible="1"/>
+                <button name="action_refund_confirm" type="object" string="Konfirmasi Pengembalian" class="btn-primary" groups="clickerp_money_control.group_money_payer" invisible="not refund_waiting"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_outside_request" model="ir.actions.act_window">
+        <field name="name">Uang Keluar di Luar Pengajuan</field>
+        <field name="res_model">clickerp.money.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('action', '=', 'outside_request')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Semua uang yang keluar ke pelanggan lewat pengajuan</p>
+            <p>Uang yang dikembalikan ke pelanggan tanpa pengajuan tercatat di sini. Mencatat atau menolaknya diatur di Pengaturan.</p>
+        </field>
+    </record>
+</odoo>

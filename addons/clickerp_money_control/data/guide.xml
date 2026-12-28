@@ -229,14 +229,58 @@ Ada yang keliru? Klik “Tarik Kembali”.</field>
         <field name="scope">record</field>
         <field name="sequence">9</field>
         <field name="domain">[('state', '=', 'approved')]</field>
-        <field name="level">info</field>
-        <field name="title">Disetujui, uangnya sudah dipesan</field>
-        <field name="body">Pembayaran dari layar ini belum tersedia. Bayar lewat alur yang biasa berlaku di perusahaan Anda, oleh orang yang bukan penyetujunya.</field>
-        <field name="steps">Klik “Lihat Nomor” untuk rekening lengkapnya; pembukaannya tercatat.
-Batal dibayar? Klik “Tarik Kembali”.</field>
-        <field name="highlight_buttons">action_show_account</field>
+        <field name="level">action</field>
+        <field name="title">Siap dibayar</field>
+        <field name="body">Uangnya sudah dipesan untuk pengajuan ini. Yang mengajukan, memeriksa rekening, atau menyetujui tidak bisa membayarnya.</field>
+        <field name="steps">Klik “Bayar”. Rekening tujuan dan berita transfernya tampil di sana.
+Transfer di bank, lalu isi nomor referensi dan unggah buktinya.
+Klik “Konfirmasi Pembayaran”.</field>
+        <field name="highlight_buttons">action_pay</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('clickerp_money_control.group_money_payer')])]"/>
+        <field name="reader_title">Menunggu Pelaksana Bayar</field>
+    </record>
+    <record id="guide_refund_paying" model="clickerp.guide.rule">
+        <field name="code">guide_refund_paying</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'paying')]</field>
+        <field name="level">warning</field>
+        <field name="title">Jangan ditransfer dua kali</field>
+        <field name="body">Pengajuan ini sedang dibayar. Pelaksananya tertulis di bagian Pembayaran.</field>
+        <field name="steps">Anda pelaksananya dan sudah mentransfer? Klik “Lanjutkan Pembayaran”, lalu isi buktinya.
+Transfernya ditolak bank? Klik “Pembayaran Gagal”.</field>
+        <field name="highlight_buttons">action_pay_failed</field>
         <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
-        <field name="reader_title">Keuangan sedang mengerjakan pengajuan ini</field>
+        <field name="reader_title">Menunggu Pelaksana Bayar</field>
+    </record>
+    <record id="guide_refund_wait_bank" model="clickerp.guide.rule">
+        <field name="code">guide_refund_wait_bank</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">11</field>
+        <field name="domain">[('outcome', '=', 'waiting')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu mutasi bank</field>
+        <field name="body">Pengajuan ini selesai sendiri setelah mutasi keluarnya dicocokkan.</field>
+        <field name="steps">Impor mutasi banknya.
+Cocokkan di Rekonsiliasi. Berita transfernya memuat nomor pengajuan ini.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Menunggu Pelaksana Bayar</field>
+    </record>
+    <record id="guide_refund_mismatch" model="clickerp.guide.rule">
+        <field name="code">guide_refund_mismatch</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="scope">record</field>
+        <field name="sequence">1</field>
+        <field name="domain">[('outcome', '=', 'mismatch')]</field>
+        <field name="level">warning</field>
+        <field name="title">Yang keluar di bank berbeda dari yang disetujui</field>
+        <field name="body">Sebabnya tertulis di “Selisihnya”. Pengajuan ini belum selesai sampai bedanya beres.</field>
+        <field name="steps">Buka mutasinya di Rekonsiliasi dan pastikan pasangannya benar.
+Pasangannya benar tetapi nominal atau rekeningnya beda? Beri tahu Manajer Keuangan hari ini juga.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Menunggu Pelaksana Bayar</field>
     </record>
     <record id="guide_refund_wait" model="clickerp.guide.rule">
         <field name="code">guide_refund_wait</field>
@@ -283,5 +327,19 @@ Buram atau beda orang? Klik “Tolak”, lalu “Minta Dilengkapi” di pengajua
         <field name="highlight_buttons">action_open</field>
         <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
         <field name="reader_title">Dikerjakan Keuangan</field>
+    </record>
+    <record id="guide_fund_bank_return" model="clickerp.guide.rule">
+        <field name="code">guide_fund_bank_return</field>
+        <field name="model_id" ref="model_clickerp_fund_case"/>
+        <field name="scope">record</field>
+        <field name="sequence">2</field>
+        <field name="domain">[('bank_return_note', '!=', False), ('state', '!=', 'closed')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu bank menarik uangnya</field>
+        <field name="body">Uang ini dikembalikan lewat bank pengirimnya, bukan ditransfer oleh kita.</field>
+        <field name="steps">Setelah mutasi keluarnya diimpor, buka Rekonsiliasi.
+Pasangkan dengan Dana Belum Teridentifikasi atas nomor kasus ini. Kasusnya selesai sendiri.</field>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+        <field name="reader_title">Menunggu bank menarik uangnya</field>
     </record>
 </odoo>

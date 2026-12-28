@@ -36,3 +36,7 @@ access_refund_manual_finance,clickerp.refund.manual.finance,clickerp.refund.manu
 access_refund_upload_finance,clickerp.refund.upload.finance,clickerp.refund.upload,account.group_account_user,cru,"[('create_uid', '=', user.id)]"
 access_refund_approvers_manager,clickerp.refund.approvers.manager,clickerp.refund.approvers,account.group_account_manager,cru,"[('create_uid', '=', user.id)]"
 access_refund_approvers_line_manager,clickerp.refund.approvers.line.manager,clickerp.refund.approvers.line,account.group_account_manager,crud,"[('create_uid', '=', user.id)]"
+access_refund_disbursement_readonly,clickerp.refund.disbursement.readonly,clickerp.refund.disbursement,account.group_account_readonly,r,
+access_refund_disbursement_company,clickerp.refund.disbursement.company,clickerp.refund.disbursement,,crud,"[('company_id', 'in', company_ids)]"
+access_refund_confirm_payer,clickerp.refund.confirm.payer,clickerp.refund.confirm,group_money_payer,cru,"[('create_uid', '=', user.id)]"
+access_refund_fail_finance,clickerp.refund.fail.finance,clickerp.refund.fail,account.group_account_user,cru,"[('create_uid', '=', user.id)]"

@@ -33,8 +33,31 @@ class AccountBankStatementLine(models.Model):
         if income and not reason:
             raise UserError(self.env._('Uang masuk ini akan menjadi pendapatan tanpa faktur. Tulis asalnya di “Label”. Bila pemiliknya belum diketahui, biarkan terbuka atau klik “Selidiki”.'))
         result = super().clickerp_reconcile(matches, writeoff, model_id)
+        self._money_out(matches, account)
         if income:
             self.env['clickerp.money.event']._record(self, 'income_without_invoice', self._money_text(), reason=reason, account=account.code)
+        return result
+
+    def _money_refunds(self):
+        """Pengajuan pengembalian yang pembayarannya cocok dengan mutasi ini."""
+        lines = self.sudo().move_id.line_ids
+        return (lines.matched_debit_ids.debit_move_id | lines.matched_credit_ids.credit_move_id).move_id.origin_payment_id.refund_disbursement_ids.request_id
+
+    def _money_out(self, matches, account):
+        """Uang keluar yang langsung dipasangkan ke kredit atau titipan pelanggan, tanpa pengajuan. Uangnya sudah keluar, jadi tidak ditolak; hanya dicatat."""
+        self._money_refunds()._sync_bank()
+        company = self.company_id.sudo()
+        if self.amount >= 0 or company.money_refund_policy == 'off':
+            return
+        used = self.env['account.move.line'].sudo().browse([int(match['aml_id']) for match in matches or []]).filtered(lambda line: line.balance < 0 and not line.move_id.origin_payment_id)
+        accounts = used.account_id | account.sudo()
+        if accounts.filtered(lambda acc: acc.account_type == 'asset_receivable' or acc == company.money_deposit_account_id):
+            self.env['clickerp.money.event']._record(self, 'outside_request', self._money_text(), amount=self.amount, date=str(self.date))
+
+    def action_undo_reconciliation(self):
+        refunds = self._money_refunds()
+        result = super().action_undo_reconciliation()
+        refunds._sync_bank()
         return result
 
     def unlink(self):
@@ -47,4 +70,7 @@ class AccountBankStatementLine(models.Model):
         for line in incoming:
             self.env['clickerp.money.event']._record(line, 'line_deleted', line._money_text(), amount=line.amount, date=str(line.date), label=line.payment_ref,
                                                      journal=line.journal_id.code, import_id=line.clickerp_import_id or '')
-        return super().unlink()
+        refunds = self._money_refunds()
+        result = super().unlink()
+        refunds._sync_bank()
+        return result

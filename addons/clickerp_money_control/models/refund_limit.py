@@ -55,7 +55,7 @@ class RefundRequest(models.Model):
     _inherit = 'clickerp.refund.request'
 
     hold_ids = fields.One2many('clickerp.refund.hold', 'request_id', readonly=True, groups=NO_ACCESS)
-    payout_move_id = fields.Many2one('account.move', 'Dibayar dari', readonly=True, ondelete='restrict', help='Dokumen yang akan dilunasi saat uangnya dikirim.')
+    payout_move_id = fields.Many2one('account.move', 'Dibayar dari', readonly=True, ondelete='restrict', index='btree_not_null', help='Dokumen yang akan dilunasi saat uangnya dikirim.')
 
     # ------------------------------------------------------------------ batas
     @api.model
@@ -71,17 +71,23 @@ class RefundRequest(models.Model):
         return money - spent
 
     @api.model
+    def _unsettled(self, moves):
+        """Uang yang sudah dibayarkan kembali dari dokumen ini, tetapi pelunasannya dibatalkan orang. Kreditnya terbuka lagi, uangnya sudah keluar."""
+        paid = self.sudo().search([('payout_move_id', 'in', moves.ids), ('state', 'in', ('paying', 'paid'))]).disbursement_ids.filtered(lambda d: d.phase != 'failed').payment_id
+        return sum(paid.move_id.line_ids.filtered(lambda line: line.account_id in paid.destination_account_id).mapped('amount_residual_currency'))
+
+    @api.model
     def _limits(self, move, partner):
         """[(dokumen, batas)] yang semuanya harus cukup untuk mengembalikan uang di `move`."""
         move = move.sudo()
-        still_open = self._open_credit(move, partner)
+        still_open = self._open_credit(move, partner) - self._unsettled(move)
         if move.move_type == 'out_refund':
             invoice = move.reversed_entry_id
             if not invoice:
                 return [(move, 0.0)]        # tanpa faktur asal, tidak ada uang yang terbukti pernah masuk
-            total = sum(self._open_credit(note, partner) for note in self._notes_of(invoice))
-            return [(move, still_open), (invoice, max(min(total, self._received(invoice)), 0.0))]
-        return [(move, still_open if self.env['clickerp.refund.contact']._bank_lines(move) else 0.0)]
+            total = sum(self._open_credit(note, partner) - self._unsettled(note) for note in self._notes_of(invoice))
+            return [(move, max(still_open, 0.0)), (invoice, max(min(total, self._received(invoice) - self._unsettled(self._notes_of(invoice))), 0.0))]
+        return [(move, max(still_open, 0.0) if self.env['clickerp.refund.contact']._bank_lines(move) else 0.0)]
 
     @api.model
     def _limit(self, move, partner, without=None):
@@ -123,12 +129,14 @@ class RefundRequest(models.Model):
             self.env['clickerp.refund.hold'].sudo().create({'request_id': request.id, 'anchor_id': anchor.id, 'amount': amount})
         request.payout_move_id = move
 
-    def _release(self):
+    def _release(self, keep=False):
+        """Lepaskan pesanannya. `keep`: sudah dibayar, jadi dokumen yang dilunasi tetap dicatat."""
         for hold in self.sudo().hold_ids:
             anchor = self.env['clickerp.refund.anchor'].sudo()._locked(hold.anchor_id.move_id)
             anchor.reserved = max(anchor.reserved - hold.amount, 0.0)
             hold.unlink()
-        self.sudo().filtered('payout_move_id').payout_move_id = False
+        if not keep:
+            self.sudo().filtered('payout_move_id').payout_move_id = False
 
     def _covered(self):
         """Pesanan pengajuan ini masih tertutup uang yang ada sekarang."""

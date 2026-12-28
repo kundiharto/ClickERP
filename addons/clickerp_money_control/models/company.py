@@ -13,7 +13,7 @@ class ResCompany(models.Model):
     money_deposit_account_id = fields.Many2one('account.account', 'Akun Titipan yang Harus Dikembalikan')
     money_anchor_email = fields.Char('Email Penyimpan Hash')
 
-    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba')], 'Portal Pengembalian', default='closed', required=True)
+    money_portal_state = fields.Selection([('closed', 'Tertutup'), ('trial', 'Uji coba'), ('open', 'Dibuka')], 'Portal Pengembalian', default='closed', required=True)
     money_refund_limit = fields.Monetary('Batas Tanpa Bukti Rekening', default=5_000_000)
     money_contact_hours = fields.Integer('Masa Tunggu Alamat Baru (jam)', default=72)
     money_otp_minutes = fields.Integer('Masa Berlaku Kode (menit)', default=10)
@@ -25,11 +25,15 @@ class ResCompany(models.Model):
     money_checker_may_approve = fields.Boolean('Pemeriksa Rekening Boleh Menyetujui')
     money_approval_days = fields.Integer('Ingatkan Penyetuju Setelah (hari)', default=2)
 
+    money_refund_policy = fields.Selection([('off', 'Dibiarkan'), ('warn', 'Dicatat'), ('required', 'Ditolak')], 'Pengembalian di Luar Pengajuan', default='warn', required=True)
+    money_origin_only = fields.Boolean('Salah Transfer Hanya ke Rekening Asal', default=True)
+    money_match_days = fields.Integer('Ingatkan Mutasi Keluar Setelah (hari)', default=5)
+
     # Longgar boleh, tetapi tidak sampai kodenya bisa ditebak atau alamat baru langsung dipercaya.
     _money_otp = models.Constraint('CHECK (money_otp_minutes BETWEEN 3 AND 30 AND money_otp_tries BETWEEN 3 AND 10 AND money_otp_hour BETWEEN 1 AND 20 AND money_otp_day BETWEEN 1 AND 50)',
                                    'Kode berlaku 3–30 menit, batas salah 3–10 kali, kiriman 1–20 per jam dan 1–50 per hari.')
-    _money_keep = models.Constraint('CHECK (money_contact_hours BETWEEN 24 AND 720 AND money_evidence_days BETWEEN 1 AND 3650 AND money_refund_limit >= 0 AND money_approval_days BETWEEN 0 AND 60)',
-                                    'Masa tunggu alamat baru 24–720 jam, masa simpan berkas 1–3650 hari, batas nominal tidak negatif, dan pengingat penyetuju 0–60 hari.')
+    _money_keep = models.Constraint('CHECK (money_contact_hours BETWEEN 24 AND 720 AND money_evidence_days BETWEEN 1 AND 3650 AND money_refund_limit >= 0 AND money_approval_days BETWEEN 0 AND 60 AND money_match_days BETWEEN 0 AND 60)',
+                                    'Masa tunggu alamat baru 24–720 jam, masa simpan berkas 1–3650 hari, batas nominal tidak negatif, dan pengingat 0–60 hari.')
 
     @api.constrains('money_case_days', 'money_deadline_days', 'money_duplicate_days')
     def _check_money_days(self):

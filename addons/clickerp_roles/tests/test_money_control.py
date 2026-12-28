@@ -1,12 +1,16 @@
 import base64
+import io
 import os
 from datetime import timedelta
 from unittest.mock import patch
+
+from PIL import Image
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools.binary import BinaryBytes
 
 
 @tagged('post_install', '-at_install', 'clickerp_roles')
@@ -109,4 +113,23 @@ class TestMoneyControlRoles(TransactionCase):
             self.assertTrue(approval.with_user(self.director).read(['reason', 'amount']))
             approval.with_user(self.director).action_approve()
             self.assertEqual(refund.state, 'approved')
+            for person in (self.accountant, manager):
+                with self.assertRaises(AccessError):
+                    refund.with_user(person).action_pay()
+            manager.group_ids = [(4, self.env.ref('clickerp_money_control.group_money_payer').id)]
+            pay = self._run(refund.with_user(manager).action_pay(), manager, bank_date=self.today, bank_reference='TRX 001', proof_name='bukti.png', proof=BinaryBytes(self._picture()))
+            pay.action_confirm()
+            payment = refund.sudo().disbursement_ids.payment_id
+            self.assertEqual((refund.state, refund.outcome, payment.amount), ('paid', 'waiting', 1500000))
+            out = self.env['account.bank.statement.line'].create({'journal_id': payment.journal_id.id, 'date': self.today, 'payment_ref': f'TRF {refund.name}', 'amount': -1500000, 'account_number': '998877'})
+            suggested = out.with_user(self.accountant).clickerp_suggest()
+            self.assertIn(payment.move_id.name, str(suggested), 'berita transfernya dikenali Rekonsiliasi')
+            line = payment.move_id.line_ids.filtered(lambda aml: aml.account_id == payment.outstanding_account_id)
+            out.with_user(self.accountant).clickerp_reconcile([{'aml_id': line.id}])
+            self.assertEqual(refund.outcome, 'done')
             self.assertFalse(self.env['clickerp.money.event']._verify(self.env.company))
+
+    def _picture(self):
+        out = io.BytesIO()
+        Image.new('RGB', (20, 20), (9, 90, 200)).save(out, 'PNG')
+        return out.getvalue()

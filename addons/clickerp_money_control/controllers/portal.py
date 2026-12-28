@@ -13,6 +13,8 @@ from odoo.http.stream import content_disposition
 
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
+from ..models.refund_evidence import REQUEST_KINDS
+
 HOME = '/my/pengembalian'
 UPLOAD = 48 * 1024 * 1024       # tiga foto ponsel sekaligus
 PER_HOUR = 60           # simpan dan unggah per akun
@@ -148,7 +150,7 @@ class RefundPortal(CustomerPortal):
         if self._busy():
             self._say(_('Terlalu banyak unggahan dalam satu jam. Coba lagi nanti.'))
             return request.redirect(f'{HOME}/{token}')
-        labels = dict(found.evidence_ids._fields['kind'].selection)
+        labels = dict(REQUEST_KINDS)
         for kind in labels:
             file = post.get(f'file_{kind}')
             if not getattr(file, 'filename', ''):
@@ -190,6 +192,13 @@ class RefundPortal(CustomerPortal):
         if self._attempt(lambda: found._portal_cancel() or True):
             self._say(_('Pengajuan dibatalkan.'), good=True)
         return request.redirect(HOME)
+
+    @page(f'{HOME}/<string:token>/terima', methods=['POST'])
+    def refund_received(self, token, answer='', **kw):
+        found = self._find(token)
+        if self._attempt(lambda: found._portal_received(answer == 'ya') or True):
+            self._say(_('Terima kasih atas konfirmasinya.') if answer == 'ya' else _('Kami periksa ke bank, lalu mengabari Anda.'), good=True)
+        return request.redirect(f'{HOME}/{token}')
 
     # ------------------------------------------------------------------ petugas
     @http.route('/uang-masuk/berkas/<int:evidence_id>', type='http', auth='user', methods=['GET'])

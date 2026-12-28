@@ -110,4 +110,41 @@
             </form>
         </field>
     </record>
+    <record id="view_refund_confirm_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.confirm.form</field>
+        <field name="model">clickerp.refund.confirm</field>
+        <field name="arch" type="xml">
+            <form string="Bayar Pengembalian">
+                <field name="booked" invisible="1"/>
+                <p class="text-muted" invisible="booked">Transfer dulu di bank Anda, lalu isi bagian bawah. Selama jendela ini belum dikonfirmasi, orang lain tidak bisa membayar pengajuan ini.</p>
+                <p class="text-muted" invisible="not booked">Pembayarannya sudah dibukukan untuk berkas bank. Konfirmasi setelah bank memprosesnya.</p>
+                <group>
+                    <field name="account_text" readonly="1" widget="text"/>
+                    <field name="memo_text" widget="CopyClipboardChar"/>
+                    <field name="journal_id" options="{'no_create': True, 'no_open': True}" readonly="booked"/>
+                </group>
+                <group string="Setelah Terkirim">
+                    <field name="bank_date"/>
+                    <field name="bank_reference" placeholder="Tertulis di bukti transfer"/>
+                    <field name="proof_name" invisible="1"/><field name="proof" filename="proof_name"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Konfirmasi Pembayaran" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_bank_file" type="object" string="Bayar lewat Berkas Bank" invisible="booked" confirm="Pembayarannya dibukukan sekarang, lalu Anda memasukkannya ke Pembayaran Batch. Lanjutkan?"/>
+                    <button string="Tutup Dulu" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_fail_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.fail.form</field>
+        <field name="model">clickerp.refund.fail</field>
+        <field name="arch" type="xml">
+            <form string="Pembayaran Gagal">
+                <p class="text-warning">Pastikan ke bank bahwa uangnya benar-benar tidak terkirim. Setelah ini pengajuannya bisa dibayar lagi.</p>
+                <group><field name="reason" required="1" placeholder="Misalnya rekening tujuan ditolak bank"/></group>
+                <footer><button name="action_confirm" type="object" string="Nyatakan Gagal" class="btn-primary" data-hotkey="q"/><button string="Tidak Jadi" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
 </odoo>

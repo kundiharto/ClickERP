@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `12.19 WIB` · **Pengembalian dana dibayar dan dicocokkan dari pengajuannya.** Pelaksana Bayar melihat rekening dan berita transfernya, lalu mengunggah bukti. Pengajuannya selesai sendiri setelah cocok dengan mutasi bank, dan yang berbeda ditandai selisih. Administrator menunjuk pelaksananya dulu. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `12.19 WIB` · **Satu pengajuan tidak bisa dibayar dua kali.** Hanya satu orang yang bisa membayarnya, dan bukti atau nomor referensi yang sudah dipakai ditolak. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
+- `12.19 WIB` · **Uang yang keluar ke pelanggan di luar pengajuan tercatat.** Manajer Keuangan bisa mengubahnya menjadi ditolak di Pengaturan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `11.43 WIB` · **Nomor dokumen langsung membuka dokumennya.** Berlaku untuk Dokumen Sumber, referensi, dan memo di surat jalan, PO, pesanan, faktur, pembayaran, dan daftarnya. Yang dari luar ClickERP tetap teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen)
 - `11.43 WIB` · **Asal faktur dan tagihan tampil di bagian atas.** Sebelumnya datanya ada, tetapi tersembunyi. [Panduan](docs/modul/fondasi.md#tautan-dokumen)
 - `11.43 WIB` · **Gudang dan Produksi bisa membuka pesanan dan order pembelian tanpa melihat harganya.** Sebelumnya formulirnya gagal terbuka. [Panduan](docs/modul/fondasi.md#tautan-dokumen)

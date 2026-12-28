@@ -4,7 +4,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import formatLang
 
-from ..models.refund_evidence import KINDS
+from ..models.refund_evidence import KINDS, REQUEST_KINDS
 from ..models.refund_request import LIVE_STATES
 from ..models.statement_line import FINANCE
 
@@ -108,6 +108,7 @@ class RefundLink(models.TransientModel):
         if case.partner_id and case.partner_id.commercial_partner_id != request.partner_id:
             raise UserError(self.env._('Uang ini sudah dikonfirmasi milik %s.', case.partner_id.name))
         request.sudo().write({'source_move_id': line.move_id.id, 'fund_case_id': case.id})
+        request._match_origin()
         request._event('refund_linked', f'{case.name} · {line._money_text()}', case=case.name, amount=line.amount)
         return request.action_open_case()
 
@@ -203,7 +204,7 @@ class RefundUpload(models.TransientModel):
     _description = 'Tambah Berkas Pengajuan'
 
     request_id = fields.Many2one('clickerp.refund.request', required=True, readonly=True, ondelete='cascade')
-    kind = fields.Selection(KINDS, 'Jenis')
+    kind = fields.Selection(REQUEST_KINDS, 'Jenis')
     content = fields.Binary('Berkas', attachment=False)
     name = fields.Char('Nama berkas')
 

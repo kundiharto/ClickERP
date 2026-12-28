@@ -17,7 +17,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
 | [Uang masuk dan pengembalian](#uang-masuk-dan-pengembalian) | Mencari pemilik uang masuk yang belum dikenal, dengan penanggung jawab, tenggat, dan jejaknya. |
-| [Portal pengembalian dana](#portal-pengembalian-dana) | Pelanggan mengajukan pengembalian dari ponselnya dengan kode verifikasi. Masih uji coba. |
+| [Portal pengembalian dana](#portal-pengembalian-dana) | Pengajuan, persetujuan, sampai pembayaran dan pencocokannya dengan mutasi bank. |
 | [Biaya impor ke nilai stok](#biaya-impor-ke-nilai-stok) | Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
@@ -343,9 +343,9 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 `clickerp_money_control` — Pelanggan mengajukan pengembalian dana sendiri: kelebihan bayar, bayar dua kali, pesanan batal, uang muka, deposit, atau salah transfer. Keuangan menerima pengajuan yang identitasnya sudah diverifikasi dan uangnya sudah ditelusuri.
 
-**Masih uji coba.** Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk. Persetujuannya sudah ada di sistem; pembayarannya belum.
+Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk. Pilih **Uji coba** dulu, lalu **Dibuka** setelah satu pengembalian berhasil dari awal sampai akhir.
 
-**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian · Kontak Portal · Aturan Persetujuan · Jenis Pengembalian · Pengaturan
+**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian · Kontak Portal · Di Luar Pengajuan · Aturan Persetujuan · Jenis Pengembalian · Pengaturan
 
 **Persiapan**
 
@@ -353,7 +353,7 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 2. Administrator memasang server email keluar dan mengisi email perusahaan.
 3. Manajer Keuangan membuka **Pengaturan**, memilih **Uji coba** di Portal Pengembalian, lalu mengeklik **Simpan Pengaturan**. Bila ada yang kurang, layarnya menyebutkan apa.
 4. Manajer Keuangan membuka **Aturan Persetujuan** dan mengeklik **Isi Penyetuju** di setiap baris. Baris merah belum punya penyetuju, jadi pengajuannya belum bisa disetujui.
-5. Administrator memberi kelompok **Pemeriksa Rekening** kepada orang yang ditunjuk, di Pengaturan ▸ Pengguna.
+5. Administrator memberi kelompok **Pemeriksa Rekening** dan **Pelaksana Bayar** kepada orang yang ditunjuk, di Pengaturan ▸ Pengguna. Pelaksana Bayar sebaiknya bukan penyetuju.
 6. Akuntan membuka **Kontak Portal**, mengeklik **Undang Pelanggan**, dan memilih orangnya. Orang itu mendapat akun portal lewat email.
 
 **Yang dilakukan pelanggan**
@@ -376,11 +376,25 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 - **Aturan dibaca dari atas.** Baris pertama yang cocok menentukan penyetujunya, dan baris bertanda **Tambahan** menambah penyetuju. Tidak ada baris yang cocok berarti uangnya tidak bisa dikembalikan. Isi awalnya: sampai Rp5 juta, sampai Rp50 juta, di atasnya, dan tambahan untuk risiko tinggi. Semuanya bisa diubah.
 - **Penyetuju memutuskan dari satu layar:** uang yang diterima di bank, sisanya, rekening tujuan, risiko beserta sebabnya, dan siapa yang menyiapkannya.
-- **Yang menyiapkan tidak bisa menyetujui.** Itu berlaku untuk yang meminta persetujuan, yang membuatkan pengajuan, dan pemeriksa rekeningnya, juga bila ia administrator. Setujui paksa tidak tersedia. Bila orangnya terbatas, nyalakan **Pemeriksa rekening boleh menyetujui** di Pengaturan.
+- **Yang menyiapkan tidak bisa menyetujui, dan yang menyetujui tidak bisa membayar.** Itu berlaku untuk yang meminta persetujuan, yang membuatkan pengajuan, dan pemeriksa rekeningnya, juga bila ia administrator. Pelaksana bayar harus orang lain lagi. Setujui paksa tidak tersedia. Bila orangnya terbatas, nyalakan **Pemeriksa rekening boleh menyetujui** di Pengaturan.
 - **Uangnya dipesan saat persetujuan diminta.** Faktur dan nota kreditnya dihitung sebagai uang yang sama, jadi tidak bisa dijanjikan dua kali.
 - **Isinya terkunci.** Mengubah nominal, walaupun turun, berarti persetujuannya diminta lagi. Klik **Tarik Kembali** untuk mengubahnya.
 - **Penyetuju menolak?** Pengajuannya kembali ke Keuangan, bukan langsung ke pelanggan.
 - **Penyetuju terlambat** diingatkan setelah dua hari, lalu permintaannya diteruskan ke atasannya setelah empat hari.
+
+**Pembayaran**
+
+1. Pelaksana Bayar membuka pengajuan yang **Disetujui**, lalu klik **Bayar**. Nomor rekening, nominal, dan berita transfernya tampil. Sejak saat itu orang lain tidak bisa membayarnya.
+2. Transfer di bank dengan berita transfer itu, lalu isi nomor referensi, unggah buktinya, dan klik **Konfirmasi Pembayaran**. Jurnalnya dibuat dan sumbernya langsung lunas.
+3. Impor mutasi bank dan cocokkan di **Rekonsiliasi**. Pengajuannya selesai sendiri.
+
+- **Banyak pembayaran sekaligus?** Klik **Bayar lewat Berkas Bank**, masukkan pembayarannya ke [Pembayaran Batch](#pembayaran-batch), lalu klik **Konfirmasi Pengembalian** di batch itu. Satu bukti berlaku untuk semuanya.
+- **Ditolak bank?** Klik **Pembayaran Gagal** dan tulis sebabnya. Setelah dibukukan, hanya Manajer Keuangan yang bisa melakukannya, dan hanya selama uangnya belum terlihat keluar di mutasi bank.
+- **Selisih** berarti nominal atau rekening di mutasi bank berbeda dari yang disetujui. Pengajuannya tidak selesai sampai bedanya beres.
+- **Cetak Paket Bukti** merangkum pengajuan, persetujuan, pembayaran, dan jejaknya dalam satu PDF, tanpa identitas dan nomor rekening lengkap.
+- **Salah transfer dari orang yang bukan pelanggan** tidak ditransfer balik. Di kasusnya, Manajer Keuangan klik **Kembalikan lewat Bank** setelah ada permintaan resmi dari bank pengirim.
+
+**Pengembalian di luar pengajuan** dicatat di menu **Di Luar Pengajuan**, termasuk lewat gateway. Di Pengaturan, Manajer Keuangan bisa membiarkannya atau menolaknya. Uang yang sudah keluar menurut mutasi bank tetap bisa dibukukan, supaya pembukuannya benar.
 
 **Berkas yang diminta mengikuti risikonya**
 
@@ -394,7 +408,7 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 - **Kode verifikasi** hanya dikirim ke alamat yang dicatat saat pelanggan diundang, berlaku sekali, dan terikat pada nominal serta rekening tujuannya. Kodenya tidak disimpan.
 - **Pelanggan mengganti email?** Alamat lama diberi tahu, dan alamat baru baru bisa dibenarkan setelah masa tunggu, oleh orang yang berbeda dari yang menggantinya.
-- **Nomor rekening dan berkas** bersandi di server. Setiap pembukaannya tercatat di Jejak Kejadian, dan isi berkasnya dihapus setelah masa simpannya lewat.
+- **Nomor rekening dan berkas** bersandi di server. Setiap pembukaannya tercatat di Jejak Kejadian, dan isi berkasnya dihapus setelah masa simpannya lewat. Bukti bayar tetap disimpan sebagai bagian dari pembukuan.
 - **Uang yang sama tidak bisa diajukan dua kali** selama pengajuan pertamanya berjalan.
 - **Bisa Dikembalikan** adalah yang terkecil antara sisa di pembukuan dan uang yang terbukti masuk ke bank. Pernyataan dan bukti transfer dari pelanggan tidak menaikkan angkanya.
 - **Asisten AI** tidak bisa membaca pengajuan, kontak portal, dan berkasnya.
@@ -407,7 +421,9 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 
 **Batasan saat ini**
 
-- Pencairan dan bukti bayarnya belum ada. Pembayaran tetap lewat alur yang biasa berlaku di perusahaan Anda, oleh orang yang bukan penyetujunya.
+- Uangnya tetap ditransfer orang di bank. Pembayaran otomatis lewat API bank dan pengembalian lewat gateway dari pengajuan belum ada.
+- Pesanan batal belum punya tombol langsung ke pengajuan; buatkan lewat **Buatkan untuk Pelanggan** setelah nota kreditnya terbit.
+- Bukti yang sama dikenali dari isi berkasnya. Foto ulang atas bukti yang sama tidak dikenali, karena itu nomor referensinya juga diperiksa.
 - Kode verifikasi baru lewat email, belum WhatsApp.
 - Pembayaran yang belum cocok dengan mutasi bank belum bisa diajukan, termasuk pembayaran lewat gateway.
 - Barang yang sudah dikirim tanpa retur belum diperingatkan di pengajuannya.

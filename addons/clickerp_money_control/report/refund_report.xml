@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_refund" model="ir.actions.report">
+        <field name="name">Paket Bukti Pengembalian</field>
+        <field name="model">clickerp.refund.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_money_control.report_refund</field>
+        <field name="print_report_name">'Paket Bukti %s' % object.name.replace('/', '-')</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <template id="report_refund">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="o" t-value="doc.sudo().with_context(tz=doc.env.user.tz or 'Asia/Jakarta')"/>
+                <t t-set="company" t-value="o.company_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Paket Bukti <span t-out="o.name"/></h2>
+                        <p>Berkas identitas dan nomor rekening lengkap tidak ikut dicetak. Keduanya dibuka dari pengajuannya, dan pembukaannya tercatat.</p>
+                        <h4>Kelengkapan</h4>
+                        <ul class="list-unstyled"><li t-foreach="o._package()" t-as="row"><t t-out="'[x]' if row[0] else '[ ]'"/> <t t-out="row[1]"/></li></ul>
+                        <h4>Pengajuan</h4>
+                        <table class="table table-sm"><tbody>
+                            <tr><th>Pelanggan</th><td t-out="o.partner_id.display_name"/></tr>
+                            <tr><th>Jenis</th><td t-out="o.type_id.name"/></tr>
+                            <tr><th>Diminta</th><td t-out="o._money(o.requested_amount)"/></tr>
+                            <tr><th>Dikembalikan</th><td t-out="o._money(o.approved_amount)"/></tr>
+                            <tr><th>Alasan pelanggan</th><td t-out="o.reason"/></tr>
+                            <tr><th>Ke rekening</th><td><t t-out="o.dest_bank or ''"/> •••• <t t-out="o.dest_last4"/> · <t t-out="o.dest_holder or '-'"/></td></tr>
+                        </tbody></table>
+                        <t t-set="approval" t-value="o._approval_requests()[:1]"/>
+                        <t t-if="approval">
+                            <h4>Yang dilihat penyetuju</h4>
+                            <div t-out="approval.reason"/>
+                            <h4>Persetujuan</h4>
+                            <table class="table table-sm"><thead><tr><th>Penyetuju</th><th>Keputusan</th><th>Diminta sejak</th></tr></thead><tbody>
+                                <tr t-foreach="approval.approver_ids" t-as="line"><td t-out="line.user_id.name"/><td><span t-field="line.status"/></td><td><span t-field="line.asked_at"/></td></tr>
+                            </tbody></table>
+                        </t>
+                        <t t-if="o.disbursement_ids">
+                            <h4>Pembayaran</h4>
+                            <table class="table table-sm"><thead><tr><th>Keadaan</th><th>Pelaksana</th><th>Dari</th><th>Tanggal</th><th>Referensi bank</th><th>Jurnal</th></tr></thead><tbody>
+                                <tr t-foreach="o.disbursement_ids" t-as="line"><td><span t-field="line.phase"/><t t-if="line.failure">: <t t-out="line.failure"/></t></td><td t-out="line.payer_id.name"/><td t-out="line.journal_id.name"/><td><span t-field="line.bank_date"/></td><td t-out="line.bank_reference"/><td t-out="line.payment_id.name"/></tr>
+                            </tbody></table>
+                            <p>Menurut bank: <b><span t-field="o.outcome"/></b><t t-if="o.outcome_note"> · <t t-out="o.outcome_note"/></t></p>
+                        </t>
+                        <h4>Berkas</h4>
+                        <table class="table table-sm"><thead><tr><th>Jenis</th><th>Pemeriksaan</th><th>Sidik SHA-256</th></tr></thead><tbody>
+                            <tr t-foreach="o.evidence_ids" t-as="file"><td><span t-field="file.kind"/></td><td><span t-field="file.state"/> <t t-out="file.checked_by_id.name"/></td><td><small t-out="file.sha256"/></td></tr>
+                        </tbody></table>
+                        <h4>Jejak</h4>
+                        <table class="table table-sm"><thead><tr><th>Waktu</th><th>Kejadian</th><th>Pelaku</th><th>Uraian</th></tr></thead><tbody>
+                            <tr t-foreach="o._report_events()" t-as="event"><td><span t-field="event.happened_at"/></td><td><span t-field="event.action"/></td><td t-out="event.user_id.name"/><td t-out="event.summary"/></tr>
+                        </tbody></table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
