@@ -63,6 +63,35 @@ Selain fungsi, ada tes yang menegakkan panduan pengguna, isian cepat, ikon modul
 | `brand-assets/` | Logo dan ikon yang diterapkan saat build |
 | `config/`, `tools/` | Konfigurasi server dan skrip bantu |
 
+## Mencadangkan dan memulihkan
+
+Yang dicadangkan ada dua: database dan berkas lampiran. Jalankan keduanya berurutan, sebaiknya saat tidak ada yang bekerja. Simpan hasilnya juga di luar komputer server.
+
+```bash
+T=$(date +%Y%m%d-%H%M)
+docker-compose exec -T db pg_dump -U odoo -Fc clickerp > clickerp-$T-db.dump
+docker-compose run --rm --no-deps -T --entrypoint tar web -C /var/lib/odoo -czf - . > clickerp-$T-berkas.tar.gz
+```
+
+Periksa bahwa cadangannya terbaca. Angkanya harus lebih dari nol:
+
+```bash
+docker-compose exec -T db pg_restore -l < clickerp-$T-db.dump | grep -c "TABLE DATA"
+tar -tzf clickerp-$T-berkas.tar.gz | wc -l
+```
+
+Uji pemulihannya ke database percobaan, **jangan ke database yang dipakai**. Baris terakhir mematikan email dan tugas terjadwal, supaya salinannya tidak mengirim apa pun:
+
+```bash
+docker-compose exec -T db createdb -U odoo clickerp_coba
+docker-compose exec -T db pg_restore -U odoo --no-owner -d clickerp_coba < clickerp-$T-db.dump
+docker-compose exec -T db psql -U odoo -d clickerp_coba -c "update ir_cron set active=false" -c "update ir_mail_server set active=false"
+```
+
+Berkas lampirannya ada di folder `filestore/clickerp` di dalam arsipnya. Untuk membuka database percobaan lengkap dengan lampirannya, salin folder itu menjadi `filestore/clickerp_coba`.
+
+Aplikasi tidak mencadangkan dirinya sendiri. Jadwalkan perintah pertama di komputer servernya.
+
 ## Memperbarui inti
 
 Inti ERP adalah Odoo 20.0 Community dan tidak disunting langsung; semua perubahan ClickERP ada di `addons/` dan `brand-assets/`. Commit-nya dikunci agar hasil pemasangan selalu sama. **Jangan jalankan `git submodule update --remote`.** Naikkan versinya dengan sengaja, lalu jalankan regresi penuh sebelum menggabungkannya.

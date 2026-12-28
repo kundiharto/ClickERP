@@ -19,7 +19,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

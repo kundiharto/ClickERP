@@ -1,0 +1,55 @@
+## 1. Kartu Identitas
+
+| | |
+|---|---|
+| **Dikerjakan oleh** | Akuntan |
+| **Dibantu oleh** | Direktur, yang menandatangani perjanjiannya |
+| **Dipakai saat** | Perusahaan mendapat kredit bank atau pembiayaan kendaraan |
+| **Yang harus sudah ada** | Perjanjian kredit: jumlah, bunga setahun, lama, dan tanggal mulainya |
+| **Hasil akhir** | Utangnya turun tiap bulan sebesar pokoknya, dan bunganya masuk biaya |
+
+## 2. Skenario Lapangan
+
+Perusahaan mengambil kredit untuk mobil pengiriman. Tiap bulan angsurannya dibukukan sebagai biaya kendaraan.
+
+Setahun kemudian bank meminta laporan keuangan. Utangnya masih tertulis penuh, padahal sudah dicicil dua belas kali.
+
+## 3. Latihan Langsung di Data Sandbox 2026
+
+1. Buka **Pinjaman ▸ Baru**. Isi jumlah, bunga setahun, dan durasinya, lalu klik **Hitung**.
+2. Baca jadwalnya: pokok dan bunga tiap bulan terpisah.
+3. **Jangan klik Validasi.** Hapus drafnya setelah selesai.
+
+## 4. Langkah Penyelesaian & Titik Estafet
+
+1. Buka **Pinjaman ▸ Baru**. Isi nama, jumlah, bunga setahun, durasi, dan tanggal mulainya.
+2. Pilih metodenya. **Anuitas** berarti angsurannya tetap. **Pokok Tetap** berarti angsurannya makin kecil.
+3. Periksa akun utang, akun bunga, dan akun pembayarannya. Untuk akun pembayaran, pakai **Dana Dalam Perjalanan**, supaya bisa dicocokkan dengan mutasi bank.
+4. Klik **Hitung**, lalu bandingkan dengan jadwal dari bank. Bila cocok, klik **Validasi**.
+5. **Catat pencairannya.** Layar Pinjaman tidak melakukannya. Buka **Rekonsiliasi**, pilih mutasi uang masuk dari bank itu, lalu bukukan ke akun utang yang sama.
+6. Tiap bulan angsurannya diposting sendiri pada tanggalnya. Setelah mutasinya diimpor, cocokkan dengan **Dana Dalam Perjalanan** di **Rekonsiliasi**.
+7. Setelah lunas, klik **Tutup**.
+
+> **Estafet ke pimpinan:** sebutkan sisa pokok dan total bunganya sekali setahun. Angkanya ada di **Analisis Pinjaman**.
+
+## 5. Aturan & Guardrail di Balik Layar
+
+- **Hanya bunganya yang menjadi biaya.** Pokoknya mengurangi utang.
+- **Angsuran yang belum jatuh tempo tetap draf** sampai tanggalnya.
+- **Pinjaman tidak bisa ditutup** selama masih ada angsuran yang belum diposting.
+- **Hitungan bank bisa berbeda beberapa rupiah,** misalnya karena bunga harian. Ikuti jadwal bank.
+
+## 6. Jebakan Umum & Rencana Darurat (Fallback)
+
+| Yang terjadi | Penyebab | Yang dilakukan |
+|---|---|---|
+| Total angsurannya beda dengan jadwal bank | Metode atau tanggal mulainya berbeda | Ubah selagi masih draf, lalu klik **Hitung** lagi |
+| Utangnya minus di neraca | Pencairannya belum dicatat | Kerjakan langkah 5 |
+| Dilunasi lebih awal | Masih ada angsuran draf | Hapus entri draf yang tersisa, catat pelunasan dan dendanya dengan entri jurnal, lalu klik **Tutup** |
+| Bunganya mengambang dan berubah di tengah jalan | Jadwalnya hanya untuk satu bunga | Tutup yang lama sampai bulan perubahan, lalu buat pinjaman baru sebesar sisa pokoknya |
+
+## 7. Checklist Selesai dengan Benar
+
+- [ ] Sisa pokok di layar sama dengan surat dari bank.
+- [ ] Pencairannya tercatat di akun utang, bukan pendapatan.
+- [ ] Tidak ada angsuran lama yang masih draf.

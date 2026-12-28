@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**808 menu yang membuka layar** dari 148 modul, 745 alamat berbeda: 641 `active`, 12 `partial`, 155 `disabled`.
+**813 menu yang membuka layar** dari 149 modul, 749 alamat berbeda: 646 `active`, 12 `partial`, 155 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -96,6 +96,10 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
+| Uang Masuk & Pengembalian ▸ Dana Belum Dikenal | `/odoo/action-clickerp_money_control.action_fund_case` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Jawab, Cocokkan, Buka di Rekonsiliasi, Konfirmasi Pemilik | `addons/clickerp_money_control/views/fund_case_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Kelebihan Bayar | `/odoo/action-clickerp_money_control.action_credit` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | - | `addons/clickerp_money_control/views/credit_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Jejak Kejadian | `/odoo/action-clickerp_money_control.action_money_event` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Buka Dokumennya, Periksa Keutuhan | `addons/clickerp_money_control/views/event_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Pengaturan | `/odoo/action-clickerp_money_control.action_setup_open` | active | Manajer Keuangan, Administrator ClickERP | - | `addons/clickerp_money_control/views/menus.xml:10` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Penagihan. |
 | Dashboard | `/odoo/accounting` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Impor file | `odoo/addons/account/views/account_journal_dashboard_view.xml:2` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Faktur | `/odoo/customer-invoices` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:667` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Nota Kredit | `/odoo/customer-credit-notes` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:682` | Judul aplikasi di bilah atas: Penagihan. |
@@ -1048,6 +1052,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Gamification Alat ▸ Peringkat | `/odoo/ranks` | disabled | - | Baru | `odoo/addons/gamification/views/gamification_karma_rank_views.xml:34` | Hanya tampil dalam mode pengembang. |
 | Gamification Alat ▸ Penelusuran Karma | `/odoo/action-gamification.gamification_karma_tracking_action` | disabled | - | Baru | `odoo/addons/gamification/views/gamification_karma_tracking_views.xml:30` | Hanya tampil dalam mode pengembang. |
 | ClickERP ▸ Kebijakan SDM | `/odoo/action-clickerp_hcm.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:19` | Aksi server: tujuannya ditentukan saat diklik. |
+| ClickERP ▸ Uang Masuk & Pengembalian | `/odoo/action-clickerp_money_control.action_setup_open` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:20` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ Pengguna & Peran | `/odoo/users` | active | Administrator ClickERP | Baru, Mengirim Email undangan, Buat karyawan | `odoo/odoo/addons/base/views/res_users_views.xml:253` | - |
 | ClickERP ▸ AI | `/odoo/action-clickerp_ai.action_ai_settings` | active | Administrator ClickERP | Baru, Simpan | `addons/clickerp_ai/views/ai_views.xml:127` | - |
 | ClickERP ▸ Gerbang Persetujuan | `/odoo/action-clickerp_approvals.action_gate` | active | Administrator ClickERP | Baru | `addons/clickerp_approvals/views/category_views.xml:136` | - |

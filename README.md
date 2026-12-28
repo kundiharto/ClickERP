@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 09.10 WIB | **Dua puluh dua panduan lagi, dari kas kecil sampai uji pemulihan cadangan.** Termasuk pinjaman, anggaran, lowongan, setoran BPJS, kenaikan harga, dan rapat. Totalnya kini 178 kasus. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 08.54 WIB | **Uang masuk yang belum dikenal punya penanggung jawab.** Kandidat pemiliknya ditampilkan beserta alasannya, sales bisa ditanya dari kasusnya, dan setiap keputusan tercatat. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | 28 Desember 2026, 08.16 WIB | **Uang muka, pajak, dan kontrak yang tidak terlewat.** Uang muka ke pemasok dipotong sekali klik, kode Faktur Pajak pemungut PPN diperiksa di fakturnya, dan pengingat kontrak selalu sampai ke orang yang aktif. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 03.11 WIB | **Pekerjaan harian yang lebih lancar.** Gudang meminta penawaran perbaikan langsung ke sales, PO yang sama ditahan walau tanda bacanya beda, dan lampiran lama bisa dikumpulkan ke foldernya. [Panduan](docs/modul/penjualan-layanan.md#perbaikan-dari-tiket) |
 | 28 Desember 2026, 03.00 WIB | **Karyawan baru siap digaji sebelum hari gajian.** Atasan, kontrak, gaji, dan rekeningnya diisi dari satu jendela, dan pay run menyebut siapa yang akan tertinggal. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
 | 27 Desember 2026, 22.49 WIB | **Pekerjaan karyawan yang keluar tidak telantar.** Pelanggan, penawaran, faktur, dan persetujuannya berpindah ke penerusnya dari satu halaman, sisanya otomatis pada hari terakhir. [Panduan](docs/modul/sdm.md#sdm-terpadu) |
-| 27 Desember 2026, 22.03 WIB | **Pembelian mengusulkan produk baru sendiri.** Kandidatnya dibuat dari permintaan pencarian, manajer ikut dikabari saat barang mundur, dan modal yang naik karena kurs atau ongkos ikut terbaca. [Panduan](docs/product-intelligence-sourcing.md) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
