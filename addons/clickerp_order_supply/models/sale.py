@@ -7,7 +7,7 @@ from odoo.tools import format_date
 
 from .move import DRAFT, plain
 
-STAGES = ('open', 'preparing', 'incoming', 'ordered', 'making', 'ready', 'done')        # dari yang paling tertinggal
+STAGES = ('open', 'preparing', 'incoming', 'ordered', 'making', 'shipped', 'ready', 'done')        # dari yang paling tertinggal
 FIELDS = ('supply_state', 'supply_date', 'supply_text', 'supply_open_qty')
 
 
@@ -16,7 +16,7 @@ class SaleOrderLine(models.Model):
 
     supply_state = fields.Selection([
         ('open', 'Belum diproses'), ('preparing', 'Disiapkan Pembelian'), ('incoming', 'Menunggu stok masuk'), ('ordered', 'Dipesan'),
-        ('making', 'Diproduksi'), ('ready', 'Siap dikirim'), ('done', 'Terkirim')], 'Status Pasokan', readonly=True, copy=False, index='btree_not_null')
+        ('making', 'Diproduksi'), ('shipped', 'Dalam pengiriman'), ('ready', 'Siap dikirim'), ('done', 'Terkirim')], 'Status Pasokan', readonly=True, copy=False, index='btree_not_null')
     supply_date = fields.Date('Perkiraan Tiba', readonly=True, copy=False)
     supply_text = fields.Char('Pasokan', readonly=True, copy=False)
     supply_open_qty = fields.Float('Belum Diproses', digits='Product Unit', readonly=True, copy=False)
@@ -74,7 +74,7 @@ class SaleOrderLine(models.Model):
         _ = line.env._
         stages = [stage for stage in reversed(STAGES) if total.get(stage)]
         if len(stages) > 1:
-            words = {'done': _('terkirim'), 'ready': _('siap'), 'making': _('diproduksi'), 'ordered': _('dipesan'), 'incoming': _('menunggu stok masuk'), 'preparing': _('disiapkan'), 'open': _('belum diproses')}
+            words = {'done': _('terkirim'), 'ready': _('siap'), 'shipped': _('dalam pengiriman'), 'making': _('diproduksi'), 'ordered': _('dipesan'), 'incoming': _('menunggu stok masuk'), 'preparing': _('disiapkan'), 'open': _('belum diproses')}
             text = ', '.join(f'{line._supply_number(total[stage])} {words[stage]}' for stage in stages)
         elif state == 'done' and line.product_uom_id.compare(line.qty_delivered, line.product_uom_qty) < 0:
             text = _('%(done)s dari %(all)s terkirim', done=plain(line.env, line.qty_delivered), all=plain(line.env, line.product_uom_qty))

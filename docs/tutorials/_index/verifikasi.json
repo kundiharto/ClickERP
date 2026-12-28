@@ -1169,7 +1169,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
    "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
    "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "E2E-L3-02": {
@@ -1617,7 +1617,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "E2E-L3-04": {
@@ -2693,7 +2693,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "FIN-L1-01": {
@@ -4833,7 +4833,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "464c896b516a83de",
+   "addons/clickerp_barcode/models/service.py": "727b7ea141350b7c",
    "addons/clickerp_barcode/static/src/js/barcode_app.js": "c7a000276278445d",
    "addons/clickerp_barcode_quality/models/service.py": "9f443c1da79d73b2",
    "addons/clickerp_barcode_quality/static/src/scan_quality.xml": "538ee056077eda02"
@@ -5149,7 +5149,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "bce00947a52de001",
+   "addons/clickerp_barcode/__manifest__.py": "d305199d0df7cef8",
    "addons/clickerp_serial/models/policy.py": "bd286143a3e1e7c2",
    "docs/modul/manufaktur-mutu.md": "7abb6733920223d6"
   }
@@ -5242,7 +5242,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "GDG-L3-05": {
@@ -5394,7 +5394,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/models/service.py": "464c896b516a83de",
+   "addons/clickerp_barcode/models/service.py": "727b7ea141350b7c",
    "addons/clickerp_barcode/models/stock_quant.py": "af189d03dd2020cc",
    "addons/clickerp_barcode/static/src/xml/barcode_app.xml": "a84e23a3cd740851"
   }
@@ -5475,7 +5475,7 @@
   },
   "files": {
    "addons/clickerp_landed_cost/models/landed_cost.py": "66a25b02a1dcc98a",
-   "addons/clickerp_landed_cost/models/picking.py": "32e7a7414b3538d3",
+   "addons/clickerp_landed_cost/models/picking.py": "2acfd193b4e3fa3c",
    "addons/clickerp_landed_cost/views/landed_cost_views.xml": "b8a743b400cdcf0c"
   }
  },
@@ -8762,7 +8762,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "ITM-L2-08": {
@@ -9001,7 +9001,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "ITM-L2-09": {
@@ -9363,7 +9363,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "1661a5c4fa55fa07"
+   "addons/clickerp_roles/__manifest__.py": "88469408ac090aea"
   }
  },
  "ITM-L3-06": {
@@ -14005,7 +14005,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
+   "docs/modul/penjualan-layanan.md": "c1675e251648f41b"
   }
  },
  "SLB-L3-04": {
@@ -14698,7 +14698,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "b8b757b0d40cc4c4"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "6507ddfcb67cbb98"
   }
  }
 }

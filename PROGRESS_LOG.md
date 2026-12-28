@@ -543,3 +543,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - `auth_totp.policy` bawaan mengirim kode lewat email tanpa memeriksa apakah emailnya bisa terkirim. Di server tanpa email keluar, itu mengunci semua orang.
 - Kolom terkait (`related`) yang ditulis bersamaan dibaca basi dalam transaksi yang sama, jadi dibaca ulang sebelum diperiksa.
 - **Pelajaran:** `/web/session/logout` hanya menerima POST di versi 20. Dialog yang dibuka sebelum layar pertama selesai dimuat akan ditutup lagi oleh pemuatan itu. Metode publik yang memakai `sudo()` harus memeriksa hak pemanggilnya dulu.
+
+## 2026-12-28 — Packing list (Pasokan Pesanan tahap 2), branch `feat/packing-list`
+
+- **Isi kiriman ✅** Penerimaan PO dipecah sebanyak yang dikirim, dan bisa digabung lagi ke PO-nya tanpa mengubah jumlah.
+- **Status "Dalam pengiriman" ✅** Barang yang sudah berangkat dijanjikan ke pesanan lebih dulu daripada sisa PO.
+- **Jebakan inti:** `batch_id` dilepas saat satu penerimaan divalidasi sendirian; menulis tanggal gerakan ikut menulis tanggal di PO; menggabungkan gerakan mengambil tanggal terawal; mengubah jumlah PO menghitung ulang harganya, dan gerakan yang harganya berbeda tidak digabung.
+- **Pelajaran:** latih pemasangan di salinan yang seumur dengan kodenya. Salinan yang diambil setelah rilis sesi lain gagal dimuat oleh kode yang belum memuat rilis itu.

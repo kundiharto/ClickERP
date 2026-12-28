@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `20.58 WIB` · **Satu packing list memuat barang dari beberapa PO.** Pembelian mencatat yang dikirim beserta resi dan perkiraan tibanya, sales langsung melihat barangnya dalam pengiriman, dan Gudang menerima semuanya sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `20.00 WIB` · **Panduan kerja sehari-hari bisa dibaca di situs tutorial.** 157 kasus dari Pusat Panduan, dicari menurut masalah, peran, atau jenisnya. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/)
 - `20.00 WIB` · **Pusat Panduan kini bergambar.** 85 kasus menampilkan layarnya di bawah langkah kerjanya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `19.40 WIB` · **Angsuran pinjaman tercatat tepat satu kali.** Bila rekeningnya memakai mutasi bank, angsurannya menunggu dan dicocokkan ke pokok dan bunga sekaligus. Sebelumnya bisa tercatat dua kali. [Panduan](docs/modul/keuangan.md#pinjaman)
@@ -112,6 +113,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `20.58 WIB` · **Memindai satu dokumen tidak lagi menerima dokumen lain dalam batch yang sama.** Di aplikasi Barcode, yang belum dipindai sama sekali kini tetap menunggu. [Panduan](docs/barcode.md)
 - `20.51 WIB` · **Administrator tidak lagi melihat halaman 403 setelah masuk.** Itu terjadi bila ClickERP dibuka dari alamat yang berbeda dengan yang tersimpan, misalnya alamat jaringan kantor. [Panduan](docs/modul/fondasi.md#keamanan-masuk)
 - `17.26 WIB` · **Lead ganda yang sudah punya Inquiry bisa digabung.** Inquiry-nya ikut pindah ke lead yang tersisa. Sebelumnya penggabungannya selalu gagal. [Panduan](docs/product-intelligence-inti-inquiry.md)
 - `17.26 WIB` · **Faktur untuk cabang pelanggan memakai nomor cabangnya di e-Faktur.** Sebelumnya selalu tertulis kantor pusat walau NITKU cabangnya sudah diisi. Cukup ketik 6 digit terakhirnya. [Panduan](docs/pajak-indonesia.md)

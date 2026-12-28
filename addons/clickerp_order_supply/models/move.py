@@ -57,6 +57,13 @@ class StockMove(models.Model):
             vals['created_purchase_line_ids'] = [Command.link(line.id) for line in drafts]
         return vals
 
+    def _supply_kind(self):
+        """Dari pemasok: sudah berangkat, atau baru dipesan."""
+        self.ensure_one()
+        if not self.purchase_line_id:
+            return 'incoming'
+        return 'shipped' if self.picking_id.packing_list_id.list_stage == 'shipped' else 'ordered'
+
     def _supply_left(self):
         """Yang belum disisihkan, dalam satuan produk."""
         self.ensure_one()
@@ -90,8 +97,8 @@ class StockMove(models.Model):
                     qty -= part
                     out[move].append((kind, part, date, source))
 
-        for source in sources.sorted(lambda m: (m.date, m.id)):
-            kind, date = ('making', source.production_id.date_finished) if source.production_id else ('ordered' if source.purchase_line_id else 'incoming', source.date)
+        for source in sources.sorted(lambda m: (m._supply_kind() != 'shipped', m.date, m.id)):      # yang sudah berangkat lebih pasti daripada jadwal PO
+            kind, date = ('making', source.production_id.date_finished) if source.production_id else (source._supply_kind(), source.date)
             share(source, source.move_dest_ids & dests, source.product_qty, kind, date)
         for line in lines.sorted('id'):
             share(line, line.move_dest_ids & dests, line.uom_id._compute_quantity(line.product_qty, line.product_id.uom_id, rounding_method='HALF-UP'), 'preparing', False)

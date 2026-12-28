@@ -41,13 +41,13 @@ class StockPicking(models.Model):
         return fields.Domain.OR(found)
 
     def action_landed_cost(self):
-        """Buka biaya impor penerimaan ini, atau buat drafnya dengan perkiraan dari Analisis Biaya."""
-        self.ensure_one()
+        """Buka biaya impor penerimaan ini, atau buat drafnya dengan perkiraan dari Analisis Biaya. Beberapa penerimaan sekaligus mendapat satu dokumen."""
+        self.company_id.ensure_one()
         cost = self.landed_cost_ids.sorted(lambda c: (c.state != 'draft', -c.id))[:1]
         if not cost:
             if not self.company_id.landed_cost_active:
                 raise UserError(self.env._('Biaya impor ke nilai stok belum diaktifkan. Aktifkan di Pengaturan Stok setelah bagian keuangan menyetujuinya.'))
-            if self.state != 'done' or self.picking_type_code != 'incoming':
+            if any(picking.state != 'done' or picking.picking_type_code != 'incoming' for picking in self):
                 raise UserError(self.env._('Biaya impor diisi setelah penerimaannya divalidasi.'))
             cost = self.env['stock.landed.cost'].with_company(self.company_id).create({'company_id': self.company_id.id, 'picking_ids': [Command.set(self.ids)]})
             cost.cost_lines = [Command.create(vals) for vals in cost._estimated_lines()]

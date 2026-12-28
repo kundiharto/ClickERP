@@ -344,9 +344,9 @@ Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang 
 
 ## Pasokan Pesanan
 
-`clickerp_order_supply` — Status tiap barang di pesanan pelanggan, dan PO yang dibuat langsung dari kebutuhannya.
+`clickerp_order_supply` — Status tiap barang di pesanan pelanggan, PO yang dibuat langsung dari kebutuhannya, dan packing list yang memuat beberapa PO.
 
-**Letak:** Penjualan ▸ Order ▸ Barang Pesanan · Pembelian ▸ Order ▸ Kebutuhan Pesanan · Pembelian ▸ Order ▸ Stok Sudah Ada · Pembelian ▸ Konfigurasi ▸ Kaitkan PO Berjalan
+**Letak:** Penjualan ▸ Order ▸ Barang Pesanan · Pembelian ▸ Order ▸ Kebutuhan Pesanan · Pembelian ▸ Order ▸ Packing List · Inventaris ▸ Operasi ▸ Transfer ▸ Packing List · Pembelian ▸ Order ▸ Stok Sudah Ada · Pembelian ▸ Konfigurasi ▸ Kaitkan PO Berjalan
 
 **Yang dilihat sales**
 
@@ -357,6 +357,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 | Belum diproses | Belum ada stok maupun PO |
 | Disiapkan Pembelian | PO-nya masih draf atau menunggu persetujuan |
 | Dipesan | PO sudah dikonfirmasi |
+| Dalam pengiriman | Sudah berangkat dari pemasok, menuju gudang kita |
 | Menunggu stok masuk | Cukup dari barang yang akan datang, tetapi belum disisihkan untuk pesanan ini |
 | Diproduksi | Dibuat sendiri |
 | Siap dikirim | Sudah ada di gudang untuk pesanan ini |
@@ -370,6 +371,15 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 4. Pembagiannya perlu diubah? Klik **Atur Alokasi** di PO.
 5. Buka **Stok Sudah Ada** untuk pesanan yang masih menunggu PO, padahal stok lain sudah cukup. Klik **Ambil dari Stok** supaya bisa dikirim sekarang.
 
+**Saat pemasok mengirim barangnya: packing list**
+
+1. Centang PO-nya di daftar order pembelian, lalu pilih **Tindakan ▸ Buat Packing List**. Untuk satu PO, tombolnya juga ada di PO itu.
+2. Isi nomor packing list, resi, tanggal berangkat, dan perkiraan tibanya. Semuanya boleh menyusul.
+3. Kolom **Dikirim** sudah terisi semua sisa. Ubah hanya yang jumlahnya berbeda, lalu klik **Simpan**. Sisanya tetap menunggu di PO masing-masing.
+4. Jadwalnya mundur? Ubah **Perkiraan Tiba**. Pesanan yang menunggunya langsung ikut, dan salesnya dikabari bila barangnya jadi terlambat.
+5. **Gudang** membuka packing list itu dan mengklik **Terima Barang**, atau memindai nomor packing list atau resinya di aplikasi Barcode. Yang kurang kembali menunggu di PO.
+6. Setelah diterima, klik **Biaya Impor** untuk membagi ongkos seluruh kiriman dalam satu dokumen.
+
 **Setelah dipasang, sekali saja:** Administrator membuka **Kaitkan PO Berjalan**, memeriksa usulannya, lalu mengklik **Kaitkan**. Usulannya berasal dari PO yang barangnya belum datang dan menyebut nomor pesanan.
 
 **Yang perlu diketahui**
@@ -379,14 +389,17 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 - PO yang dibatalkan tidak membatalkan pengiriman pelanggan. Barangnya kembali ke **Kebutuhan Pesanan**. Bila PO-nya sudah dikonfirmasi, pembelinya juga mendapat tugas untuk memesan ulang.
 - Mengubah jumlah pesanan atau PO menyesuaikan pembagiannya. Pesanan yang batal melepaskan barangnya menjadi stok biasa, dan pembelinya dikabari.
 - PO hanya terkait ke pesanan yang dikirim dari gudang tujuannya.
-- Nama pemasok, nomor PO, dan harga beli tidak tampil ke sales. Harga jual tidak tampil di daftar Pembelian.
+- Satu PO boleh tiba dalam beberapa kiriman dengan tanggal berbeda. Mengubah tanggal PO tidak mengubah barang yang sudah punya perkiraan tiba, dan janji pemasok di PO tidak ikut berubah.
+- Isi packing list diperbaiki lewat **Ubah Isi**, dan setiap perubahannya tercatat. **Batalkan** mengembalikan barangnya ke PO.
+- Satu packing list untuk satu gudang.
+- Nama pemasok, nomor PO, nomor packing list, resi, dan harga beli tidak tampil ke sales. Harga jual tidak tampil di daftar Pembelian.
 
-| Peran | Status per barang | Kebutuhan Pesanan | Atur Alokasi |
-|---|---|---|---|
-| Staf, Admin, dan Manajer Penjualan | Lihat | – | – |
-| Staf Pembelian, Manajer Pembelian & Gudang | – | Kerjakan | Kerjakan |
-| Staf Gudang | Lihat, di pesanannya | – | Lihat |
-| Direktur | Lihat | Lihat | Lihat |
+| Peran | Status per barang | Kebutuhan Pesanan | Atur Alokasi | Packing List |
+|---|---|---|---|---|
+| Staf, Admin, dan Manajer Penjualan | Lihat | – | – | – |
+| Staf Pembelian, Manajer Pembelian & Gudang | – | Kerjakan | Kerjakan | Susun |
+| Staf Gudang | Lihat, di pesanannya | – | Lihat | Terima barangnya |
+| Direktur | Lihat | Lihat | Lihat | Lihat |
 
 **Pengaturan** di Pembelian ▸ Konfigurasi ▸ Pengaturan, bagian **Pasokan Pesanan**
 
@@ -399,7 +412,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 **Batasan saat ini**
 
-- Belum ada packing list, jadi barang yang sudah berangkat dari pemasok masih bertulis **Dipesan**.
+- Mengurangi jumlah PO yang harganya ikut berubah bisa memunculkan retur ke pemasok yang menunggu, seperti tanpa packing list. Batalkan retur itu bila barangnya memang tidak pernah datang.
 - Barang yang dikirim langsung dari pemasok ke pelanggan belum punya status pasokan.
 - Perubahan stok di luar pesanan dan PO terbaca paling lambat satu jam.
 - Baru diuji dengan data simulasi.

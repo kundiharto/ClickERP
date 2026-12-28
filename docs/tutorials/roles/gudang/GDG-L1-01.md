@@ -58,7 +58,7 @@ Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda, karen
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka **Barcode**, lalu pindai nomor penerimaannya. Bisa juga lewat kartu penerimaan, lalu pilih dari daftar.
+1. Buka **Barcode**, lalu pindai nomor penerimaannya. Bisa juga lewat kartu penerimaan, lalu pilih dari daftar. Bila Pembelian sudah membuat packing list, pindai nomor packing list atau resinya; semua PO di dalamnya terbuka sekaligus.
 2. Pindai barang satu per satu. Setiap pindaian menambah satu unit.
 3. Bila layarnya meminta nomor seri, pindai nomornya setelah barangnya.
 4. Untuk barang yang banyak dan sama, ketuk barisnya, ketik jumlahnya, lalu klik **Simpan**.

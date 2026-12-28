@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_packing_dates" model="clickerp.guide.rule">
+        <field name="code">guide_packing_dates</field>
+        <field name="model_id" ref="stock.model_stock_picking_batch"/>
+        <field name="scope">record</field>
+        <field name="domain">[('packing_list', '=', True), ('state', '=', 'in_progress'), '|', ('etd', '=', False), ('eta', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Tanggal kirimannya belum lengkap</field>
+        <field name="body">Sales membaca tanggal ini di pesanannya. Selama kosong, yang tampil masih jadwal PO.</field>
+        <field name="steps">Isi “Berangkat” saat pemasok mengirim barangnya.
+Isi “Perkiraan Tiba”, lalu perbarui bila jadwalnya mundur.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
+    </record>
+    <record id="guide_packing_receive" model="clickerp.guide.rule">
+        <field name="code">guide_packing_receive</field>
+        <field name="model_id" ref="stock.model_stock_picking_batch"/>
+        <field name="scope">record</field>
+        <field name="domain">[('packing_list', '=', True), ('state', '=', 'in_progress'), ('etd', '!=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Terima semua barangnya dari sini</field>
+        <field name="body">Bila jumlahnya kurang, pindai lewat aplikasi Barcode atau ubah jumlahnya di penerimaannya dulu. Sisanya kembali menunggu di PO.</field>
+        <field name="highlight_buttons">action_done</field>
+        <field name="group_ids" eval="[(6, 0, [ref('stock.group_stock_user')])]"/>
+    </record>
+</odoo>

@@ -1,3 +1,17 @@
+# PR_TERAKHIR — Packing list Pembelian (Pasokan Pesanan, tahap 2)
+
+- **`clickerp_order_supply`:** packing list memakai `stock.picking.batch`. Isinya penerimaan PO yang dipecah sebanyak yang dikirim; tidak ada catatan stok kedua. Rancangannya di [docs/rancangan/pasokan-pesanan.md](docs/rancangan/pasokan-pesanan.md).
+- **Keanggotaan** disimpan di `stock.picking.packing_list_id` dan hanya ditulis sistem.
+- **Tanggal:** barang di packing list memakai perkiraan tibanya. Janji pemasok di PO tidak ikut berubah, dan sebaliknya.
+- **Status sales** mendapat **Dalam pengiriman**, tanpa pemasok, nomor PO, nomor packing list, maupun resi.
+- **Hak:** Pembelian menyusun, Gudang menerima, Direktur melihat. Pembelian mendapat hak baca dan ubah atas batch bertanda packing list saja.
+- **`clickerp_landed_cost`:** satu dokumen biaya impor untuk beberapa penerimaan sekaligus.
+- **Hasil tes:** 124 tes modul ini, dan 1.314 tes di uji luas yang mencakup `clickerp_roles` seluruhnya serta modul gudang, mutu, pembelian, dan penjualan. Semua tes ClickERP lulus. Sejumlah tes bawaan `purchase_stock` gagal di database yang memuat semua modul, karena bertabrakan dengan aturan ClickERP yang sudah ada (tagihan ganda, barang melebihi pesanan, kategori baru, harga beli tertutup) atau karena bahasanya Indonesia.
+- **Dicoba di layar** dengan salinan data server: Pembelian menyusun satu packing list dari dua PO, mengisi tanggalnya, sales melihat statusnya, dan Gudang menerima semuanya sekali klik. Pemasangannya dilatih di salinan itu; jumlah data, stok, dan jurnalnya sama.
+- **Tinjauan terpisah:** menemukan dua masalah kritis, sembilan penting, dan tiga kecil. Semuanya diperbaiki beserta tesnya di `tests/test_packing_review.py`. Salah satunya ada di `clickerp_barcode`: PO yang tidak dipindai ikut tercatat diterima bila satu batch divalidasi dari layar pindai.
+- **Ikut diperbaiki, `clickerp_roles`:** pemasangan dari nol gagal karena tampilan masa berlaku akun dimuat sebelum tampilan induknya. Semua modul sudah dipasang dari nol di database kosong untuk memastikannya.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_order_supply,clickerp_landed_cost,clickerp_barcode,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Keamanan masuk
 
 - **Modul baru `clickerp_login_security`.** Kode masuk, batas waktu, dan panjang kata sandi memakai modul inti `auth_totp_mail`, `auth_timeout`, dan `auth_password_policy`. Nilainya tetap disimpan di tempat yang dibaca inti.

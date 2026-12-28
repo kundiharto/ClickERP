@@ -1,6 +1,8 @@
 # Rancangan: Pasokan Pesanan
 
-Status: **disetujui 28 Desember 2026**, beserta kelima saran di bagian 11. Tahap 1 sudah dibuat; tahap 2 belum.
+Status: **disetujui 28 Desember 2026**, beserta kelima saran di bagian 11. Kedua tahapnya sudah dibuat.
+
+Penyesuaian saat tahap 2 dibangun: keanggotaan packing list disimpan di penerimaannya (`stock.picking.packing_list_id`), karena inti melepas `batch_id` bila satu penerimaan divalidasi sendirian; isinya dipecah sendiri tanpa `_add_to_wave`, supaya bisa dikembalikan dan digabung lagi; dan fitur Transfer Batch tidak dinyalakan untuk semua orang, karena Gudang mendapat menu Packing List sendiri.
 
 ## 1. Masalah dan tujuan
 

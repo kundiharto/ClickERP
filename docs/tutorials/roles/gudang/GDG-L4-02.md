@@ -63,7 +63,7 @@ Di laporan, labanya tampak besar. Penjualan memberi diskon berdasarkan angka itu
 
 > **Estafet ke Pembelian:** penerimaannya muncul sendiri di **Penerimaan Perlu Biaya Impor**.
 
-2. **Pembelian:** buka penerimaannya, lalu klik **Biaya Impor** di deretan tombol atas. Bila tidak tampak, klik **Selengkapnya**. Periksa jenis biayanya.
+2. **Pembelian:** buka penerimaannya, lalu klik **Biaya Impor** di deretan tombol atas. Bila tidak tampak, klik **Selengkapnya**. Bila satu kiriman memuat beberapa penerimaan, buka packing list-nya dan klik **Biaya Impor** di sana supaya ongkosnya dibagi dalam satu dokumen. Periksa jenis biayanya.
 3. **Pembelian:** di setiap baris, pilih tagihan yang sebenarnya di kolom **Tagihan / Jurnal**. Jumlahnya mengikuti tagihan itu.
 4. **Pembelian:** pilih **Dibagi Menurut**. Ongkos kirim biasanya menurut berat atau volume, bea masuk menurut nilai barang.
 

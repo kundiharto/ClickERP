@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**837 menu yang membuka layar** dari 156 modul, 772 alamat berbeda: 669 `active`, 12 `partial`, 156 `disabled`.
+**839 menu yang membuka layar** dari 156 modul, 773 alamat berbeda: 671 `active`, 12 `partial`, 156 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -226,6 +226,7 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
+| Operasi ▸ Transfer ▸ Packing List | `/odoo/action-clickerp_order_supply.action_packing_list` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +2 | Baru, Terima Barang, Ubah Isi, Biaya Impor, Cetak | `addons/clickerp_order_supply/views/packing_views.xml:11` | - |
 | Operasi ▸ Transfer ▸ Penerimaan | `/odoo/action-stock.method_action_picking_tree_incoming` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | - | `odoo/addons/stock/views/stock_picking_views.xml:653` | Aksi server: tujuannya ditentukan saat diklik. |
 | Operasi ▸ Transfer ▸ Pengiriman | `/odoo/action-stock.method_action_picking_tree_outgoing` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | - | `odoo/addons/stock/views/stock_picking_views.xml:656` | Aksi server: tujuannya ditentukan saat diklik. |
 | Operasi ▸ Transfer ▸ Internal | `/odoo/action-stock.method_action_picking_tree_internal` | disabled | - | - | `odoo/addons/stock/views/stock_picking_views.xml:659` | Aksi server: tujuannya ditentukan saat diklik. Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
@@ -272,6 +273,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Order ▸ Perlu Dipesan Ulang | `/odoo/action-clickerp_roles.action_buyer_reorder` | active | Staf Pembelian, Manajer Pembelian & Gudang, Administrator ClickERP | Baru, Buat Permintaan Pembelian | `addons/clickerp_roles/views/buyer_reorder_views.xml:3` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Kebutuhan Pesanan | `/odoo/action-clickerp_order_supply.action_supply_need` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Buat Permintaan Pembelian | `addons/clickerp_order_supply/views/need_views.xml:3` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Stok Sudah Ada | `/odoo/action-clickerp_order_supply.action_supply_release` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Ambil dari Stok | `addons/clickerp_order_supply/views/need_views.xml:50` | Judul aplikasi di bilah atas: Purchase. |
+| Order ▸ Packing List | `/odoo/action-clickerp_order_supply.action_packing_list` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Terima Barang, Ubah Isi, Biaya Impor, Cetak | `addons/clickerp_order_supply/views/packing_views.xml:11` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Vendor | `/odoo/vendors` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Permintaan Penawaran | `/odoo/purchase` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Atur Alokasi | `odoo/addons/purchase/views/purchase_views.xml:618` | Judul aplikasi di bilah atas: Purchase. |
 | Order ▸ Order Pembelian | `/odoo/purchase-orders` | active | Staf Pembelian, Manajer Pembelian & Gudang, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Kirim PPw, Terima, Atur Alokasi | `odoo/addons/purchase/views/purchase_views.xml:663` | Judul aplikasi di bilah atas: Purchase. |
@@ -1152,6 +1154,7 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 
 | Alamat | Jenis | Masuk | Sumber |
 |---|---|---|---|
+| `/clickerp_barcode/rpc/<string:method>` | jsonrpc | user | `addons/clickerp_barcode/controllers/main.py:16` |
 | `/clickerp/address/config` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:15` |
 | `/clickerp/address/lookup` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:21` |
 | `/clickerp/address/reverse_zip` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:25` |
@@ -1167,7 +1170,6 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/appointment/<int:type_id>/book` | jsonrpc | public | `addons/clickerp_appointment/controllers/main.py:76` |
 | `/appointment/booking/<string:token>` | http | public | `addons/clickerp_appointment/controllers/main.py:90` |
 | `/appointment/booking/<string:token>/cancel` | jsonrpc | public | `addons/clickerp_appointment/controllers/main.py:106` |
-| `/clickerp_barcode/rpc/<string:method>` | jsonrpc | user | `addons/clickerp_barcode/controllers/main.py:16` |
 | `/documents/share/<string:token>` | http | public | `addons/clickerp_documents/controllers/main.py:34` |
 | `/documents/share/<string:token>/<int:doc_id>` | http | public | `addons/clickerp_documents/controllers/main.py:50` |
 | `/documents/zip/<int:folder_id>` | http | user | `addons/clickerp_documents/controllers/main.py:62` |

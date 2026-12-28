@@ -27,22 +27,6 @@
         <field name="interval_type">days</field>
     </record>
 
-    <record id="view_users_form_access_until" model="ir.ui.view">
-        <field name="name">res.users.form.akses.berakhir</field>
-        <field name="model">res.users</field>
-        <field name="inherit_id" ref="clickerp_roles.view_users_form_roles"/>
-        <field name="priority">20</field>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@widget='clickerp_role_picker']" position="before">
-                <label for="access_until" invisible="share"/>
-                <div invisible="share">
-                    <field name="access_until" class="oe_inline"/>
-                    <div class="text-muted">Setelah tanggal ini akunnya nonaktif sendiri. Kosong = tidak berakhir. Untuk Auditor selalu terisi.</div>
-                </div>
-            </xpath>
-        </field>
-    </record>
-
     <record id="res_config_settings_view_form_auditor" model="ir.ui.view">
         <field name="name">res.config.settings.form.auditor</field>
         <field name="model">res.config.settings</field>

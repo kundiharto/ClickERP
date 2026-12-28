@@ -65,6 +65,7 @@
                 <filter name="open" string="Belum Diproses" domain="[('supply_state', '=', 'open')]"/>
                 <filter name="preparing" string="Disiapkan Pembelian" domain="[('supply_state', '=', 'preparing')]"/>
                 <filter name="coming" string="Sudah Dipesan atau Diproduksi" domain="[('supply_state', 'in', ('incoming', 'ordered', 'making'))]"/>
+                <filter name="shipped" string="Dalam Pengiriman" domain="[('supply_state', '=', 'shipped')]"/>
                 <filter name="ready" string="Siap Dikirim" domain="[('supply_state', '=', 'ready')]"/>
                 <separator/>
                 <filter name="overdue" string="Lewat Perkiraan Tiba" domain="[('supply_date', '&lt;', 'today')]"/>

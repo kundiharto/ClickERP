@@ -876,8 +876,10 @@ class ClickerpBarcodeService(models.AbstractModel):
         elif backorder not in (None, False):
             raise UserError(env._('Pilihan backorder tidak dikenal.'))
         with env.cr.savepoint():
-            res = picks.with_context(**ctx).button_validate()
-        return self._after_validate(doc, picks, res)
+            # batch: yang belum dipindai sama sekali tidak ikut tercatat diterima
+            res = doc.with_context(**ctx).action_done() if doc._name == 'stock.picking.batch' else picks.with_context(**ctx).button_validate()
+        done = picks.filtered(lambda p: p.state == 'done')
+        return self._after_validate(doc, done or picks, res)
 
     @api.model
     def _after_validate(self, doc, picks, res):
