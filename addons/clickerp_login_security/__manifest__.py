@@ -3,7 +3,7 @@
     'summary': 'Kata sandi, kode masuk per peran, dan kunci layar dalam satu halaman pengaturan',
     'description': 'Memakai kode masuk, batas waktu, dan aturan kata sandi bawaan. Bawaannya mati sampai administrator memilihnya. '
                    'Peran yang wajib memakai kode masuk tidak terkunci bila kodenya belum disiapkan: aplikasi menuntun menyiapkannya saat masuk.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',

@@ -31,7 +31,8 @@ class ResUsers(models.Model):
     # ------------------------------------------------------------------ kode masuk
     def _login_need(self):
         self.ensure_one()
-        return self.env['res.groups'].browse(self._get_group_ids())._login_second_step()
+        # sudo: ditanyakan sebelum ada pengguna yang masuk, jadi belum ada hak yang bisa dipakai untuk membaca kelompoknya.
+        return self.env['res.groups'].browse(self.sudo()._get_group_ids())._login_second_step()
 
     def _login_email_ready(self):
         """Kode lewat email hanya diandalkan bila benar-benar bisa dikirim; bila tidak, orangnya terkunci di luar."""

@@ -1,3 +1,6 @@
+from unittest.mock import patch
+
+from odoo.api import Environment
 from odoo.exceptions import AccessDenied, UserError
 from odoo.tests import HttpCase, tagged
 
@@ -31,6 +34,26 @@ class TestLogin(LoginCommon):
         self.policy.email_code = False
         self.assertIsNone(self.clerk._mfa_type())
         self.assertEqual(self.clerk._login_setup()['code'], 'required')
+
+    def test_fresh_server_checks_before_anyone_is_logged_in(self):
+        """Pemeriksaannya berjalan sebelum ada pengguna yang masuk. Pada server yang baru menyala, hak akunnya belum tersimpan di mana pun."""
+        self.mail_server()
+        self.rule().second_step = 'required'
+        nobody = Environment(self.env.cr, None, {})['res.users']         # env(user=None) berarti pengguna yang sama, bukan tanpa pengguna
+        for user, url in ((self.clerk, '/web/login/totp'), (self.admin, None), (self.other, None)):
+            self.env.flush_all()
+            self.env.invalidate_all()
+            self.env.transaction.invalidate_ormcache()
+            self.assertEqual(nobody.browse(user.id)._mfa_url(), url, user.login)
+
+    def test_visitor_check_does_not_empty_the_rights(self):
+        """Halaman masuk berjalan sebagai pengunjung umum, yang tidak boleh membaca kelompok. Jawaban kosongnya tidak boleh tersimpan sebagai hak akun itu."""
+        rights = set(self.admin.all_group_ids.ids)
+        self.env.flush_all()
+        self.env.invalidate_all()
+        self.env.transaction.invalidate_ormcache()
+        self.env(user=self.env.ref('base.public_user'), su=False)['res.users'].browse(self.admin.id)._mfa_url()
+        self.assertEqual(set(self.admin._get_group_ids()), rights)
 
     def test_app_is_always_preferred(self):
         self.mail_server()
@@ -118,4 +141,29 @@ class TestScreen(LoginCommon, HttpCase):
         page = self.url_open('/web/login')
         token = page.text.split('name="csrf_token" value="')[1].split('"')[0]
         res = self.url_open('/web/login', data={'login': self.clerk.login, 'password': SANDI, 'csrf_token': token})
+        self.assertIn('/web/login/totp', res.url)
+
+    def _submit(self, user):
+        """Kirim formulir masuk yang sebenarnya, dari alamat yang berbeda dengan yang tersimpan."""
+        self.Param.set_str('web.base.url', 'http://alamat-lama.test')
+        self.env.flush_all()
+        self.env.transaction.invalidate_ormcache()
+        token = self.url_open('/web/login').text.split('name="csrf_token" value="')[1].split('"')[0]
+        return self.url_open('/web/login', data={'login': user.login, 'password': SANDI, 'csrf_token': token})
+
+    def test_administrator_from_another_address(self):
+        """Inti menyimpan alamat baru saat administrator masuk, dan itu mengosongkan cache hak tepat sebelum kode masuk diperiksa.
+        Yang punya email tidak terkena, karena haknya dibaca sekali lagi sebagai dirinya sendiri."""
+        self.admin.email = False
+        res = self._submit(self.admin)
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.url.endswith('/odoo'), res.url)
+        self.assertNotEqual(self.Param.get_str('web.base.url'), 'http://alamat-lama.test', 'pemicunya memang terjadi')
+
+    def test_administrator_from_another_address_with_email_code(self):
+        self.mail_server()
+        self.rule(self.env.ref('base.group_system')).second_step = 'required'
+        with patch.object(type(self.env['res.users']), '_send_totp_mail_code', autospec=True):
+            res = self._submit(self.admin)
+        self.assertEqual(res.status_code, 200)
         self.assertIn('/web/login/totp', res.url)

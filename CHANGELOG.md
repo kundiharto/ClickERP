@@ -112,6 +112,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `20.51 WIB` · **Administrator tidak lagi melihat halaman 403 setelah masuk.** Itu terjadi bila ClickERP dibuka dari alamat yang berbeda dengan yang tersimpan, misalnya alamat jaringan kantor. [Panduan](docs/modul/fondasi.md#keamanan-masuk)
 - `17.26 WIB` · **Lead ganda yang sudah punya Inquiry bisa digabung.** Inquiry-nya ikut pindah ke lead yang tersisa. Sebelumnya penggabungannya selalu gagal. [Panduan](docs/product-intelligence-inti-inquiry.md)
 - `17.26 WIB` · **Faktur untuk cabang pelanggan memakai nomor cabangnya di e-Faktur.** Sebelumnya selalu tertulis kantor pusat walau NITKU cabangnya sudah diisi. Cukup ketik 6 digit terakhirnya. [Panduan](docs/pajak-indonesia.md)
 
