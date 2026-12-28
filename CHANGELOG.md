@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `05.58 WIB` · **Alat yang disewakan punya jadwal per unit.** Sales memilih alat dan tanggalnya di penawaran, dan tanggal yang sudah terpakai tidak bisa dipesan lagi. Gudang mencatat serah terima dengan foto, dan sales diingatkan sebelum alatnya harus kembali. Deposit dicatat sebagai titipan, bukan penjualan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat)
 - `01.17 WIB` · **Perubahan data penting tercatat: siapa, kapan, dan nilai sebelumnya.** Rekening bank, harga, hak akses, pengaturan, penghapusan, dan ekspor. Catatannya disegel tiap 10 menit dan disalin ke luar database. Langsung berjalan sejak dipasang. [Panduan](docs/modul/fondasi.md#log-perubahan)
 - `01.17 WIB` · **Tagihan yang harus dibayar tersusun per minggu di Jadwal Pembayaran.** Tanggalnya bisa dipindahkan tanpa mengubah jatuh tempo, dan langsung terbaca di Prakiraan Arus Kas. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran)
 - `01.17 WIB` · **Tagihan sewa, internet, dan biaya rutin lain disiapkan sendiri.** Drafnya jadi tujuh hari sebelumnya dan penanggung jawabnya diingatkan. Nyalakan per baris di Pengeluaran Rutin. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran)

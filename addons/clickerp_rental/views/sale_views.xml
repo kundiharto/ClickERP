@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_rental" model="ir.ui.view">
+        <field name="name">sale.order.form.rental</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_rentals" type="object" class="oe_stat_button" icon="calendar_today" invisible="not rental_count">
+                    <field name="rental_count" widget="statinfo" string="Sewa"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/control/button[@name='action_add_from_catalog']" position="after">
+                <button string="Tambah Sewa" name="action_rental_add" type="object" class="px-4 btn-link" context="{'order_id': parent.id}" invisible="not parent.rental_offered or parent.state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="rental_equipment_id" column_invisible="1"/>
+                <button name="action_rental_edit" type="object" icon="calendar_today" title="Jadwal sewa" width="34px" invisible="not rental_equipment_id" column_invisible="not parent.rental_used"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']" position="inside">
+                <field name="rental_offered" invisible="1"/><field name="rental_used" invisible="1"/>
+                <div class="d-flex justify-content-between gap-3" invisible="not rental_deposit_total">
+                    <span>Deposit sewa, dibayar terpisah</span><field name="rental_deposit_total" nolabel="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

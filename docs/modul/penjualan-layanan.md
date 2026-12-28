@@ -423,6 +423,37 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 - Perubahan stok di luar pesanan dan PO terbaca paling lambat satu jam.
 - Baru diuji dengan data simulasi.
 
+## Sewa Alat
+
+`clickerp_rental` — Jadwal sewa per unit alat, dari penawaran sampai alatnya kembali.
+
+**Letak:** Penjualan ▸ Sewa Alat · Inventaris ▸ Operasi ▸ Sewa Alat
+
+**Cara memakai**
+
+1. Isi tarif alatnya sekali di **Sewa Alat ▸ Alat dan Tarif**: per hari, per minggu bila ada, dan deposit. Alat yang tarifnya terisi langsung bisa disewakan.
+2. Di penawaran, klik **Tambah Sewa** di bawah daftar barang. Pilih alat, tanggal keluar, dan tanggal kembali. Harga dan depositnya terisi sendiri, dan tanggal yang bentrok langsung terlihat.
+3. Konfirmasi pesanannya. Alatnya dipesan pada tanggal itu dan tidak bisa dijanjikan ke penyewa lain.
+4. Gudang mengklik **Serahkan** saat alat keluar dan **Terima Kembali** saat alat datang, masing-masing dengan foto dan catatan.
+5. Sales diingatkan sehari sebelum tanggal kembali dan setiap hari bila lewat. Biaya hari tambahan diusulkan, lalu sales memilih menagih atau tidak.
+
+**Deposit**
+
+- Keuangan mengklik **Catat Deposit Masuk** di sewanya. Uangnya dicatat sebagai titipan, jadi tidak masuk omzet, komisi, atau laporan penjualan.
+- Setelah alatnya kembali, **Kembalikan Deposit** membuka [pengajuan pengembalian](keuangan.md#uang-masuk-dan-pengembalian). Deposit tunai langsung dibuatkan pembayaran keluarnya.
+
+**Yang perlu diatur sekali**
+
+- **Penjualan ▸ Konfigurasi ▸ Aturan Sewa**: cara menghitung hari, biaya per hari terlambat, kelonggaran, jeda antar sewa, wajib foto, dan apakah alat ditahan sebelum depositnya masuk.
+- Akun titipan di **Uang Masuk & Pengembalian ▸ Pengaturan**, bila memakai deposit.
+
+**Batasan saat ini**
+
+- **Baru diuji dengan data contoh.** Mulailah dengan satu alat.
+- Jadwalnya per unit di Peralatan, bukan stok gudang. Barang yang juga dijual tidak berkurang stoknya saat disewa.
+- Sewa per jam, pemesanan sendiri di situs, dan pembayaran online belum ada.
+- Kerusakan dicatat dan dikabarkan ke sales, tetapi biayanya ditagih sendiri.
+
 ## Cocokkan PO pelanggan
 
 `clickerp_po_match` — Isi PO pelanggan dibandingkan dengan penawaran, dan selisihnya diputuskan sebelum pesanan dikonfirmasi.

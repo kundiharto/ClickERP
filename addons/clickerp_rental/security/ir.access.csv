@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+access_rental_sales,Sales membaca jadwal sewa,clickerp.rental,sales_team.group_sale_salesman,r,
+access_rental_stock,Gudang membaca jadwal sewa,clickerp.rental,stock.group_stock_user,r,
+access_rental_finance,Keuangan membaca jadwal sewa,clickerp.rental,account.group_account_invoice,r,
+access_rental_company,Sewa mengikuti perusahaan,clickerp.rental,,crud,"[('company_id', 'in', company_ids)]"
+access_rental_rule_manager,Manajer Penjualan mengatur aturan sewa,clickerp.rental.rule,sales_team.group_sale_manager,ru,
+access_rental_rule_admin,Administrator mengatur aturan sewa,clickerp.rental.rule,base.group_system,ru,
+access_rental_rule_company,Aturan sewa mengikuti perusahaan,clickerp.rental.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_rental_equipment_manager,Manajer Penjualan mengisi tarif sewa,maintenance.equipment,sales_team.group_sale_manager,ru,
+access_rental_plan,Sales menambah sewa,clickerp.rental.plan,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_rental_extend,Sales memperpanjang sewa,clickerp.rental.extend,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_rental_step_stock,Gudang menyerahkan dan menerima alat,clickerp.rental.step,stock.group_stock_user,cru,"[('create_uid', '=', user.id)]"
+access_rental_step_sales,Sales memutuskan hari tambahan,clickerp.rental.step,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_rental_deposit,Keuangan mencatat deposit sewa,clickerp.rental.deposit,account.group_account_user,cru,"[('create_uid', '=', user.id)]"

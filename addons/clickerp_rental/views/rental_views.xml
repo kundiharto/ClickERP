@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rental_form" model="ir.ui.view">
+        <field name="name">clickerp.rental.form</field>
+        <field name="model">clickerp.rental</field>
+        <field name="arch" type="xml">
+            <form string="Sewa Alat" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_hand_over" type="object" string="Serahkan" class="btn-primary" invisible="state != 'reserved'" groups="stock.group_stock_user"/>
+                    <button name="action_take_back" type="object" string="Terima Kembali" class="btn-primary" invisible="state != 'out'" groups="stock.group_stock_user"/>
+                    <button name="action_bill_late" type="object" string="Tagihkan Hari Tambahan" class="btn-primary" invisible="late_state != 'ask'" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_waive_late" type="object" string="Tidak Ditagih" invisible="late_state != 'ask'" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_return_deposit" type="object" string="Kembalikan Deposit" class="btn-primary" invisible="deposit_state != 'due'" groups="account.group_account_user"/>
+                    <button name="action_receive_deposit" type="object" string="Catat Deposit Masuk" class="btn-primary" invisible="deposit_state != 'waiting' or state == 'cancelled'" groups="account.group_account_user"/>
+                    <button name="action_extend" type="object" string="Perpanjang" invisible="state not in ('reserved', 'out')" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_cancel_rental" type="object" string="Batalkan Sewa" invisible="state != 'reserved'" groups="sales_team.group_sale_salesman"
+                            confirm="Alat ini batal disewa dan tanggalnya kosong lagi. Baris sewanya di pesanan menjadi nol. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="reserved,out,returned"/>
+                </header>
+                <sheet>
+                    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="late_state" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="equipment_id" options="{'no_open': True}"/></h1>
+                        <h3 class="text-muted"><field name="partner_id" options="{'no_open': True}"/></h3>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not overdue_days">Alatnya belum kembali, sudah lewat <field name="overdue_days" class="d-inline"/> hari.</div>
+                    <group>
+                        <group string="Jadwal">
+                            <field name="date_out"/>
+                            <field name="date_back"/>
+                            <field name="serial_no" invisible="not serial_no"/>
+                            <field name="name"/>
+                        </group>
+                        <group string="Pesanan">
+                            <field name="order_id" groups="sales_team.group_sale_salesman,account.group_account_invoice"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="price"/>
+                            <field name="deposit" invisible="not deposit"/>
+                            <field name="deposit_state" widget="badge" invisible="not deposit_state" decoration-success="deposit_state == 'done'" decoration-info="deposit_state == 'held'" decoration-warning="deposit_state in ('waiting', 'due')"/>
+                            <field name="deposit_payment_id" invisible="not deposit_payment_id" groups="account.group_account_invoice"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Saat Keluar" invisible="not out_day">
+                            <field name="out_day"/>
+                            <field name="out_by_id" widget="many2one_avatar_user"/>
+                            <field name="out_note" invisible="not out_note"/>
+                            <field name="out_photo_ids" widget="many2many_binary" invisible="not out_photo_ids"/>
+                        </group>
+                        <group string="Saat Kembali" invisible="not back_day">
+                            <field name="back_day"/>
+                            <field name="back_by_id" widget="many2one_avatar_user"/>
+                            <field name="damaged" invisible="not damaged"/>
+                            <field name="back_note" invisible="not back_note"/>
+                            <field name="back_photo_ids" widget="many2many_binary" invisible="not back_photo_ids"/>
+                        </group>
+                        <group string="Hari Tambahan" invisible="not late_days">
+                            <field name="late_days"/>
+                            <field name="late_fee"/>
+                            <field name="late_state" invisible="not late_state"/>
+                            <field name="late_note" invisible="not late_note"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_rental_list" model="ir.ui.view">
+        <field name="name">clickerp.rental.list</field>
+        <field name="model">clickerp.rental</field>
+        <field name="arch" type="xml">
+            <list string="Jadwal Sewa" create="0" edit="0" delete="0" decoration-danger="overdue_days" decoration-muted="state in ('returned', 'cancelled')">
+                <field name="equipment_id"/>
+                <field name="partner_id"/>
+                <field name="date_out"/>
+                <field name="date_back"/>
+                <field name="overdue_days" optional="show" invisible="not overdue_days"/>
+                <field name="state" widget="badge" width="130px" decoration-info="state == 'reserved'" decoration-warning="state == 'out'" decoration-success="state == 'returned'"/>
+                <field name="late_state" optional="hide"/>
+                <field name="deposit_state" string="Deposit" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="name" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_rental_kanban" model="ir.ui.view">
+        <field name="name">clickerp.rental.kanban</field>
+        <field name="model">clickerp.rental</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" delete="0" class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between"><field name="equipment_id" class="fw-bold"/><field name="state" widget="badge" decoration-info="state == 'reserved'" decoration-warning="state == 'out'" decoration-success="state == 'returned'"/></div>
+                        <field name="partner_id"/>
+                        <div><field name="date_out"/> sampai <field name="date_back"/></div>
+                        <div class="text-danger" invisible="not overdue_days">Lewat <field name="overdue_days"/> hari</div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_rental_calendar" model="ir.ui.view">
+        <field name="name">clickerp.rental.calendar</field>
+        <field name="model">clickerp.rental</field>
+        <field name="arch" type="xml">
+            <calendar string="Kalender Sewa" date_start="date_out" date_stop="date_back" color="equipment_id" mode="month" create="0" edit="0" delete="0" quick_create="0">
+                <field name="equipment_id" filters="1"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_rental_search" model="ir.ui.view">
+        <field name="name">clickerp.rental.search</field>
+        <field name="model">clickerp.rental</field>
+        <field name="arch" type="xml">
+            <search string="Cari Sewa">
+                <field name="equipment_id" filter_domain="['|', ('equipment_id', 'ilike', self), ('serial_no', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <filter name="live" string="Masih Berjalan" domain="[('state', 'in', ('reserved', 'out'))]"/>
+                <filter name="to_hand" string="Harus Diserahkan" domain="[('state', '=', 'reserved'), ('date_out', '&lt;=', 'today')]"/>
+                <filter name="to_take" string="Harus Kembali Hari Ini" domain="[('state', '=', 'out'), ('date_back', '=', 'today')]"/>
+                <filter name="late" string="Lewat Tanggal" domain="[('state', '=', 'out'), ('date_back', '&lt;', 'today')]"/>
+                <separator/>
+                <filter name="decide" string="Hari Tambahan Belum Diputuskan" domain="[('late_state', '=', 'ask')]"/>
+                <filter name="deposit_in" string="Deposit Belum Diterima" domain="[('deposit_state', '=', 'waiting')]"/>
+                <filter name="deposit_back" string="Deposit Harus Dikembalikan" domain="[('deposit_state', '=', 'due')]"/>
+                <separator/>
+                <filter name="mine" string="Sewa Saya" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_equipment" string="Alat" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Penyewa" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_rental" model="ir.actions.act_window">
+        <field name="name">Jadwal Sewa</field>
+        <field name="res_model">clickerp.rental</field>
+        <field name="path">sewa</field>
+        <field name="view_mode">list,calendar,kanban,form</field>
+        <field name="context">{'search_default_live': 1}</field>
+    </record>
+    <record id="action_rental_calendar" model="ir.actions.act_window">
+        <field name="name">Kalender Sewa</field>
+        <field name="res_model">clickerp.rental</field>
+        <field name="path">kalender-sewa</field>
+        <field name="view_mode">calendar,list,kanban,form</field>
+        <field name="domain">[('state', '!=', 'cancelled')]</field>
+    </record>
+</odoo>

@@ -9,6 +9,7 @@
     <record id="sale.menu_sale_quotations" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <record id="clickerp_quotation.menu_discount" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <record id="clickerp_sale_control.menu_exception" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
+    <record id="clickerp_rental.menu_rental" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <record id="sale.product_menu_catalog" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <record id="sale.menu_sale_report" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <record id="clickerp_subscriptions.menu_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>

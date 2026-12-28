@@ -126,6 +126,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Pemeriksa Rekening** dan **Pelaksana Bayar** (`clickerp_money_control`) ditunjuk per orang, bukan lewat paket peran. Yang pertama menerima bukti rekening tujuan di pengajuan pengembalian dana; yang kedua mentransfer dan mencatat buktinya. Orang yang mengajukan, membuatkan, atau memeriksa rekening sebuah pengajuan tidak bisa menyetujuinya, dan penyetujunya tidak bisa membayarnya, termasuk administrator. **Ringkasan** Uang Masuk & Pengembalian terbuka untuk Akuntan, Manajer Keuangan, dan Direktur atau Pemilik; bagian polanya hanya untuk dua yang terakhir.
 
+**Sewa Alat** (`clickerp_rental`) tidak menambah grup. Sales menambah sewa dan memutuskan hari tambahan di pesanannya sendiri, Gudang menyerahkan dan menerima alat tanpa melihat harga, dan Keuangan mencatat serta mengembalikan deposit. Manajer Penjualan mengisi tarif dan Aturan Sewa, tetapi tidak bisa mengubah isi lain di Peralatan.
+
 **SDM Terpadu dan modul turunannya** (`clickerp_hcm`, `clickerp_hcm_time`, `clickerp_hcm_payroll`, `clickerp_hcm_severance`, `clickerp_hcm_commission`, `clickerp_hcm_growth`, `clickerp_hcm_recruit`, `clickerp_hcm_insight`) tidak menambah kelompok peran baru. Haknya mengikuti peran yang ada dan bisa digeser di **Karyawan ▸ Konfigurasi ▸ Kebijakan SDM**:
 
 | Kemampuan | Bawaannya dipegang |

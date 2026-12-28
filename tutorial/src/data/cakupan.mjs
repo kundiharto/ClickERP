@@ -33,6 +33,7 @@ export const CLICKERP = {
   clickerp_quotation: ['Format surat penawaran dan profil sales', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_order_supply: ['Status barang pesanan dan permintaan pembelian dari kebutuhannya', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_order_confirm: ['Konfirmasi Order ke pelanggan sebelum pesanan dikonfirmasi', 'aplikasi/penawaran-dan-pesanan'],
+  clickerp_rental: ['Sewa Alat', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_po_match: ['Pencocokan PO pelanggan dengan penawaran', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_sale_control: ['Kendali termin, DP, dan minimum pesanan', 'aplikasi/penawaran-dan-pesanan'],
   clickerp_sales_marketing_report: ['Laporan penjualan', 'aplikasi/penawaran-dan-pesanan'],

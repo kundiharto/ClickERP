@@ -83,7 +83,7 @@ Cabang `20.0` ada di semua repositori OCA, **tetapi hanya sedikit modul yang sud
 | # | Modul | Fitur | Ukuran | Catatan |
 |---|---|---|---|---|
 | E1 | `clickerp_subscriptions` | Paket berulang, penagihan otomatis, perpanjang, upsell, laporan MRR | L | ✅ Selesai (18 tes). **Belum:** pembayaran otomatis via token kartu (payment provider), eCommerce/portal self-service penuh, kohort retensi |
-| E2 | `clickerp_rental` | Produk sewa, jadwal ambil/kembali, deposit, harga per durasi | L | |
+| E2 ✅ | `clickerp_rental` | Jadwal per unit alat, serah terima dengan foto, deposit titipan, tarif harian dan mingguan | L | Dibangun 29 Des 2026. **Belum:** sewa per jam, pemesanan di situs |
 | E3 ✅ | `clickerp_marketing_automation` | Kampanye bercabang (email/SMS), pemicu, laporan | L | Dibangun; lihat 'Status pembangunan: Otomasi Pemasaran' |
 | E4 | `clickerp_whatsapp` | WhatsApp Business (Meta Cloud API), templat, percakapan | M | Dokumen menyebut Enterprise-only; butuh akun Meta pengguna |
 | E5 | Konektor marketplace (Shopee/Tokopedia/…) ⚠ | Sinkron pesanan/stok | L | Dokumen Penjualan menyebutnya; modul belum diverifikasi |
@@ -106,7 +106,7 @@ Timesheets, Project, CRM, Penjualan, POS (+restoran), eCommerce, eLearning, Foru
 | `clickerp_roles` | Paket peran, adopsi mixin lintas modul (persetujuan, tanda tangan, sentralisasi), aturan Insight modul baru, jembatan AI/Pemasaran/Knowledge, 55 tes (izin, isolasi, E2E, uji asap view) | ✅ gelombang 1–6 audit; lihat AUDIT_INTEGRASI.md |
 
 ## H. Yang belum dikerjakan (ringkasan 2026-12-20)
-A12 konsolidasi · C3 referral · C4 frontdesk · E2 sewa · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
+A12 konsolidasi · C3 referral · C4 frontdesk · E4 WhatsApp (ditunda pemilik) · E5 marketplace ⚠.
 Dan hasil **audit integrasi** (`docs/AUDIT_INTEGRASI.md`, 28 temuan): persetujuan terpecah, AI tanpa log di 4 modul, paket peran, aturan multi-perusahaan, sentralisasi/Sign/Insight yang parsial.
 
 ## I. Opsi berlabel Enterprise di Pengaturan (didata 2026-12-23)

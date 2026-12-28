@@ -2,72 +2,73 @@
 
 | Peran | Tugasnya di alur ini |
 |---|---|
-| Sales | Membuat penawaran sewa, memeriksa tanggalnya, dan menagih alatnya kembali |
-| Gudang | Mengeluarkan alat dan menerimanya kembali |
-| Teknisi | Memeriksa alat sebelum berangkat dan sesudah kembali |
-| Finance | Mengembalikan deposit setelah alatnya diperiksa |
+| Sales | Menambah sewa di penawaran, memperpanjang, dan memutuskan hari tambahan |
+| Gudang | Menyerahkan alat dan menerimanya kembali, dengan foto |
+| Finance | Mencatat deposit masuk dan mengembalikannya |
+| Manajer Penjualan | Mengisi tarif alat dan aturan sewanya |
 
 **Dipakai saat** pelanggan ingin menyewa alat, bukan membelinya. **Hasil akhirnya** alat kembali tepat waktu, sewanya tertagih, dan depositnya dikembalikan.
 
-> ClickERP belum punya modul sewa. Panduan ini memakai penawaran dan perpindahan stok biasa. Tidak ada kalender sewa, dan bentrok jadwal harus Anda periksa sendiri.
-
 ## 2. Skenario Lapangan
 
-Sebuah kontraktor menyewa alat ukur ketebalan selama lima hari. Alatnya kembali tiga hari terlambat, padahal sudah dijanjikan ke penyewa lain. Depositnya juga terlanjur dicatat sebagai penjualan.
+Sebuah kontraktor menyewa alat ukur ketebalan selama lima hari. Alatnya kembali tiga hari terlambat, padahal sudah dijanjikan ke penyewa lain. Kini tanggal yang sudah terpakai tidak bisa dipesan lagi, dan keterlambatannya terlihat sebelum penyewa berikutnya datang.
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Data latihan belum punya alat sewa. Kerjakan dulu **Persiapan sekali saja** di bagian 4.
-2. Buat penawaran untuk satu pelanggan: jasa sewa 5 hari dan satu deposit.
-3. Buat perpindahan keluar dan kembalinya. Lalu coba sewa kedua yang tanggalnya bertabrakan, dan lihat prakiraan stoknya menjadi minus.
+1. Data latihan belum punya alat sewa. Minta Manajer Penjualan menandai satu alat dulu, seperti di **Persiapan sekali saja**.
+2. Buat penawaran untuk satu pelanggan, klik **Tambah Sewa**, lalu pilih alat itu untuk lima hari. Konfirmasi pesanannya.
+3. Buat penawaran kedua dengan alat dan tanggal yang sama. Lihat peringatannya, lalu klik **Pakai Tanggal Itu**.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 **Persiapan sekali saja**
 
-- **Administrator** menyalakan **Lokasi Penyimpanan** di **Inventaris ▸ Konfigurasi ▸ Pengaturan**. Tanpa ini, menu perpindahan antar lokasi tidak ada.
-- **Administrator** membuat dua jasa: sewa alat dengan satuan **Hari**, dan deposit sewa. Deposit tidak kena pajak dan memakai akun titipan pelanggan yang dipilih Finance, bukan akun penjualan.
-- **Manajer Gudang** membuat lokasi internal bernama "Alat Disewa", di luar lokasi stok gudang utama. Alat yang disewakan dibuat sebagai produk tersendiri, terpisah dari unit yang dijual.
+- **Manajer Penjualan** membuka **Penjualan ▸ Sewa Alat ▸ Alat dan Tarif** lalu mengisi tarif per hari pada alat yang disewakan. **Disewakan** menyala sendiri. Tarif per minggu dan deposit boleh kosong.
+- Bila alatnya belum ada di daftar itu, pengelola perawatan menambahkannya di **Perawatan ▸ Peralatan**.
 
 **Setiap ada sewa**
 
-1. **Sales:** buka alat sewanya dan lihat **Forecasted** pada tanggal yang diminta. Bila hasilnya nol atau minus, alatnya sudah dijanjikan.
-2. **Sales:** buat penawaran di **Sales ▸ Order ▸ Penawaran**. Isi jasa sewa sejumlah hari, lalu deposit satu. Tulis nomor seri, tanggal keluar, tanggal kembali, dan denda terlambat di catatannya.
-3. **Sales:** setelah disetujui pelanggan, klik **Konfirmasi**, lalu buat fakturnya.
+1. **Sales:** di penawaran, klik **Tambah Sewa** di bawah daftar barang. Pilih alat, tanggal keluar, dan tanggal kembali. Harga dan depositnya terisi sendiri. Setelah pelanggan setuju, konfirmasi seperti biasa.
 
-> **Estafet ke Gudang:** beri tahu nomor pesanan, nama alat, tanggal keluar, dan tanggal kembali. Pesanan jasa tidak membuat surat jalan sendiri.
+> **Estafet ke Gudang:** jadwalnya muncul sendiri di **Inventaris ▸ Operasi ▸ Sewa Alat**. Tidak perlu surat jalan.
 
-4. **Gudang:** buat dua perpindahan di **Inventaris ▸ Operasi ▸ Transfer ▸ Internal**. Yang pertama dari stok ke "Alat Disewa" pada tanggal keluar. Yang kedua kebalikannya pada tanggal kembali. Isi **Tanggal Terjadwal** keduanya hari itu juga.
-5. **Teknisi:** periksa dan foto alatnya, lalu lampirkan di perpindahan keluar. **Gudang** memvalidasinya setelah alat diserahkan.
-6. **Sales:** hubungi penyewa sehari sebelum tanggal kembali. Bila diperpanjang, tambah harinya di pesanan dan minta Gudang menggeser tanggal kembalinya.
-7. **Gudang:** validasi perpindahan kembali setelah **Teknisi** memeriksa alatnya.
+2. **Gudang:** foto alat dan kelengkapannya, lalu klik **Serahkan**.
+3. **Gudang:** saat alatnya datang, bandingkan dengan foto waktu keluar. Klik **Terima Kembali**, lalu lampirkan foto dan catatannya.
 
-> **Estafet ke Finance:** kirim hasil pemeriksaan dan jumlah hari terlambat.
+**Bila ada deposit**
 
-8. **Finance:** buat nota kredit hanya untuk baris deposit, lalu catat pengembaliannya. Denda atau kerusakan ditagih sebagai baris tersendiri, jangan dipotong diam-diam dari deposit.
+- **Finance** membuka sewanya dan mengklik **Catat Deposit Masuk**. Yang masuk lewat bank tetap dicocokkan dengan mutasinya di Rekonsiliasi.
+- Setelah alatnya kembali, **Finance** mengklik **Kembalikan Deposit**. Transfernya berjalan lewat pengajuan pengembalian. Deposit tunai langsung menjadi pembayaran keluar.
+
+**Bila waktunya berubah**
+
+- **Diperpanjang:** sales membuka sewanya dan mengklik **Perpanjang**. Selisih harganya menjadi baris baru di pesanan.
+- **Terlambat:** sales memilih **Tagihkan Hari Tambahan**, atau **Tidak Ditagih** dengan alasan.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Deposit adalah utang kepada pelanggan.** Karena akunnya terpisah, deposit tidak ikut menaikkan penjualan.
-- **Dua perpindahan dibuat bersamaan** supaya tanggal kembalinya ikut dihitung di prakiraan stok.
-- **Bentrok hanya terlihat, tidak ditahan.** Pesanan sewa kedua tetap bisa dikonfirmasi walau alatnya masih dipinjam.
-- **Alat di "Alat Disewa" masih milik perusahaan.** Nilainya tetap ada di persediaan, tetapi tidak boleh dijanjikan ke pembeli.
-- **Tidak ada pengingat otomatis untuk alat yang terlambat.** Gudang memeriksa perpindahan yang lewat jadwal setiap pagi.
-- **Alurnya baru dicoba dengan data contoh.** Mulailah dengan satu alat sebelum dipakai untuk semuanya.
+- **Satu alat hanya untuk satu penyewa pada satu tanggal.** Penawaran yang bentrok masih bisa dibuat, tetapi tidak bisa dikonfirmasi.
+- **Alat yang belum kembali tetap dianggap terpakai**, walau tanggal kembalinya sudah lewat.
+- **Deposit adalah titipan, bukan penjualan.** Jumlahnya tertulis di uraian baris sewa, tetapi tidak masuk total pesanan, omzet, atau komisi.
+- **Sales diingatkan sehari sebelum tanggal kembali, lalu setiap hari bila lewat.**
+- **Biaya terlambat hanya diusulkan.** Tidak ada yang masuk ke pesanan sebelum sales memutuskan.
+- **Kalibrasi yang habis selama disewa diperingatkan**, tetapi tidak ditahan.
+- Cara menghitung hari, biaya terlambat, jeda antar sewa, wajib foto, dan penahanan sebelum deposit masuk diatur di **Penjualan ▸ Konfigurasi ▸ Aturan Sewa**.
+- **Gudang tidak melihat harga dan jumlah deposit.**
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Menu **Internal** tidak ada | **Lokasi Penyimpanan** belum dinyalakan | Minta Administrator menyalakannya |
-| Prakiraan stok minus | Dua sewa memakai alat yang sama pada tanggal yang sama | Tawarkan tanggal lain atau alat pengganti sebelum mengonfirmasi |
-| Alat belum kembali pada tanggalnya | Penyewa terlambat | Hubungi hari itu, geser tanggal kembalinya, dan kabari penyewa berikutnya |
-| Deposit masuk ke penjualan | Jasa deposit memakai akun penjualan | Minta Finance memperbaiki akun di jasanya dan mengoreksi fakturnya |
-| Alat kembali rusak | Kerusakan terjadi saat disewa | Simpan fotonya, buat perbaikan, dan tagih sesuai perjanjian |
+| Tombol **Tambah Sewa** tidak ada | Belum ada alat yang ditandai disewakan | Minta Manajer Penjualan mengisi tarifnya di Alat dan Tarif |
+| Pesanan tidak bisa dikonfirmasi | Alatnya sudah dipesan pada tanggal itu | Klik ikon kalender di baris sewa, lalu pilih tanggal atau alat lain |
+| Pesanan tidak bisa dibatalkan | Alatnya masih di pelanggan | Terima dulu alatnya, lalu batalkan pesanannya |
+| **Catat Deposit Masuk** ditolak | Akun titipan belum dipilih | Minta Manajer Keuangan mengisinya di Uang Masuk & Pengembalian ▸ Pengaturan |
+| **Kembalikan Deposit** ditolak | Penerimaannya belum cocok dengan mutasi bank | Cocokkan dulu di Rekonsiliasi |
+| Alat kembali rusak | Kerusakan terjadi saat disewa | Centang **Ada kerusakan** dan tulis rinciannya. Tagih tersendiri, jangan dipotong diam-diam dari deposit |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Tanggal keluar dan tanggal kembali sama-sama punya perpindahan.
-- [ ] Prakiraan stok alat itu tidak minus pada tanggal mana pun.
-- [ ] Alat sudah diperiksa sebelum deposit dikembalikan.
-- [ ] Deposit tercatat sebagai titipan, bukan penjualan.
+- [ ] Sewanya berstatus **Sudah Kembali**, dengan foto keluar dan foto kembali.
+- [ ] Hari tambahan sudah ditagih, atau alasannya tertulis.
+- [ ] Deposit berstatus **Sudah Dikembalikan**.

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_rental" model="product.product">
+        <field name="name">Sewa Alat</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="description">Dipakai tombol “Tambah Sewa” di penawaran. Harganya dari tarif tiap alat.</field>
+    </record>
+    <record id="seq_rental" model="ir.sequence">
+        <field name="name">Sewa Alat</field>
+        <field name="code">clickerp.rental</field>
+        <field name="prefix">SEWA/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="activity_back" model="mail.activity.type">
+        <field name="name">Alat Sewa Kembali</field>
+        <field name="icon">undo</field>
+        <field name="res_model">clickerp.rental</field>
+    </record>
+    <record id="activity_decide" model="mail.activity.type">
+        <field name="name">Keputusan Sewa</field>
+        <field name="icon">check_box</field>
+        <field name="res_model">clickerp.rental</field>
+    </record>
+    <record id="activity_prepare" model="mail.activity.type">
+        <field name="name">Siapkan Alat Sewa</field>
+        <field name="icon">build</field>
+        <field name="res_model">clickerp.rental</field>
+    </record>
+    <record id="ir_cron_remind" model="ir.cron">
+        <field name="name">Sewa Alat: ingatkan tanggal kembali</field>
+        <field name="model_id" ref="model_clickerp_rental"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remind()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:15:00')"/>
+    </record>
+</odoo>

@@ -484,6 +484,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/aplikasi-ai/"
    }
   },
+  "clickerp_money_control": {
+   "name": "Uang Masuk & Pengembalian",
+   "chapter": {
+    "title": "Mutasi dan rekonsiliasi bank",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/bank/"
+   }
+  },
   "clickerp_mrp_mps": {
    "name": "Jadwal Induk Produksi (MPS)",
    "chapter": {
@@ -696,6 +703,13 @@
   },
   "clickerp_quotation": {
    "name": "Penawaran",
+   "chapter": {
+    "title": "Penawaran dan pesanan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
+   }
+  },
+  "clickerp_rental": {
+   "name": "Sewa Alat",
    "chapter": {
     "title": "Penawaran dan pesanan",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
@@ -1688,7 +1702,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Insights ▸ Rekomendasi",
@@ -2256,7 +2270,7 @@
   {
    "id": "SLP-L3-02",
    "title": "Sewa alat ukur per hari dengan deposit dan jadwal kembali",
-   "summary": "Sewakan alat dengan penawaran dan dua perpindahan stok, supaya tanggal kembalinya terlihat dan depositnya tidak dihitung sebagai penjualan.",
+   "summary": "Pilih alat dan tanggalnya di penawaran. Bentrok langsung terlihat, tanggal kembali diingatkan, dan depositnya dicatat sebagai titipan.",
    "problem": "Alat sewaan terlambat kembali dan bentrok dengan jadwal penyewa berikutnya.",
    "primary_role": "sales-proyek",
    "related_roles": [
@@ -2268,30 +2282,33 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
+    "clickerp_rental",
     "sale",
-    "stock",
-    "account"
+    "maintenance",
+    "clickerp_money_control"
    ],
    "tags": [
     "sewa",
     "deposit",
     "jadwal kembali",
-    "stok"
+    "terlambat"
    ],
    "visibility": "role_restricted",
    "required_permissions": [
     "sales_team.group_sale_salesman"
    ],
    "status": "verified",
-   "feature_status": "partial",
+   "feature_status": "active",
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Belum ada alat sewa di data latihan. Buat jasa dan lokasinya lebih dulu.",
-   "last_verified_at": "2026-12-28",
+   "sandbox_anchor": "Belum ada alat sewa di data latihan. Tandai satu alat di Alat dan Tarif lebih dulu.",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
-    "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
+    "Penjualan ▸ Sewa Alat ▸ Kalender Sewa",
+    "Penjualan ▸ Sewa Alat ▸ Alat dan Tarif",
+    "Inventaris ▸ Operasi ▸ Sewa Alat"
    ],
    "images": [],
    "deep_links": [
@@ -2306,25 +2323,26 @@
      "action_xmlid": "sale.action_quotations_with_onboarding"
     },
     {
-     "label": "Buka Faktur",
-     "url": "/odoo/customer-invoices",
+     "label": "Buka Kalender Sewa",
+     "url": "/odoo/kalender-sewa",
      "required_permissions": [
-      "account.group_account_invoice",
-      "account.group_account_readonly"
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman",
+      "account.group_account_invoice"
      ],
-     "menu_xmlid": "account.menu_action_move_out_invoice_type",
-     "action_xmlid": "account.action_move_out_invoice"
+     "menu_xmlid": "clickerp_rental.menu_rental_calendar",
+     "action_xmlid": "clickerp_rental.action_rental_calendar"
     }
    ],
    "friction": {
-    "friction_level": "high_friction",
-    "current_step_count": 8,
+    "friction_level": "smooth",
+    "current_step_count": 3,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-RNT-01"
     ]
    },
-   "searchable_text": "slp l3 02 sewa alat ukur per hari dengan deposit dan jadwal kembali sewaan terlambat bentrok penyewa berikutnya sewakan penawaran dua perpindahan stok supaya tanggal kembalinya terlihat depositnya tidak dihitung sebagai penjualan sales proyek instansi gudang logistik teknisi qc kalibrasi finance ar ap tax order keuangan akuntansi pelanggan faktur sale stock account inventaris penagihan peran tugasnya di alur ini membuat memeriksa tanggalnya menagih alatnya mengeluarkan menerimanya sebelum berangkat sesudah mengembalikan setelah diperiksa dipakai saat ingin menyewa bukan membelinya hasil akhirnya tepat waktu sewanya tertagih dikembalikan clickerp belum punya modul panduan memakai biasa ada kalender harus anda periksa sendiri sebuah kontraktor ketebalan selama lima tiga padahal sudah dijanjikan ke lain juga terlanjur dicatat 1 data latihan kerjakan dulu persiapan sekali saja bagian 4 2 buat untuk satu jasa 5 3 keluar lalu coba kedua yang bertabrakan lihat prakiraan stoknya menjadi minus administrator menyalakan lokasi penyimpanan konfigurasi pengaturan tanpa menu antar satuan kena pajak akun titipan dipilih manajer internal bernama disewa luar utama disewakan dibuat produk tersendiri terpisah dari unit dijual setiap buka forecasted pada diminta bila hasilnya nol atau isi sejumlah tulis nomor seri denda catatannya disetujui klik konfirmasi fakturnya estafet beri tahu pesanan nama surat jalan operasi transfer pertama kebalikannya terjadwal keduanya itu foto lampirkan memvalidasinya diserahkan 6 hubungi sehari diperpanjang tambah harinya minta menggeser 7 validasi kirim pemeriksaan jumlah 8 nota kredit hanya baris catat pengembaliannya kerusakan ditagih jangan dipotong diam adalah utang kepada karena akunnya ikut menaikkan bersamaan ditahan tetap bisa dikonfirmasi walau masih dipinjam milik perusahaan nilainya persediaan tetapi boleh pembeli pengingat otomatis lewat pagi alurnya baru dicoba contoh mulailah semuanya terjadi penyebab dilakukan dinyalakan menyalakannya sama tawarkan pengganti mengonfirmasi geser kabari masuk memperbaiki jasanya mengoreksi rusak simpan fotonya perbaikan tagih sesuai perjanjian mana pun tercatat"
+   "searchable_text": "slp l3 02 sewa alat ukur per hari dengan deposit dan jadwal kembali sewaan terlambat bentrok penyewa berikutnya pilih tanggalnya di penawaran langsung terlihat tanggal diingatkan depositnya dicatat sebagai titipan sales proyek instansi gudang logistik teknisi qc kalibrasi finance ar ap tax penjualan order kalender tarif inventaris operasi clickerp rental sale maintenance money control uang masuk pengembalian peran tugasnya alur ini menambah memperpanjang memutuskan tambahan menyerahkan menerimanya foto mencatat mengembalikannya manajer mengisi aturan sewanya dipakai saat pelanggan ingin menyewa bukan membelinya hasil akhirnya tepat waktu tertagih dikembalikan sebuah kontraktor ketebalan selama lima alatnya tiga padahal sudah dijanjikan ke lain kini yang terpakai tidak bisa dipesan lagi keterlambatannya sebelum datang 1 data latihan belum punya minta menandai satu dulu seperti persiapan sekali saja 2 buat untuk klik tambah lalu itu konfirmasi pesanannya 3 kedua sama lihat peringatannya pakai membuka pada disewakan menyala sendiri minggu boleh kosong bila ada daftar pengelola perawatan menambahkannya peralatan setiap bawah barang keluar harga terisi setelah setuju biasa estafet jadwalnya muncul perlu surat jalan kelengkapannya serahkan bandingkan terima lampirkan catatannya mengklik catat lewat bank tetap dicocokkan mutasinya rekonsiliasi kembalikan transfernya berjalan pengajuan tunai menjadi pembayaran waktunya berubah diperpanjang perpanjang selisih harganya baris baru pesanan memilih tagihkan atau ditagih alasan hanya masih dibuat tetapi dikonfirmasi dianggap walau kembalinya adalah jumlahnya tertulis uraian total omzet komisi sehari biaya diusulkan habis disewa diperingatkan ditahan cara menghitung jeda antar wajib penahanan diatur konfigurasi melihat jumlah terjadi penyebab dilakukan tombol ditandai tarifnya ikon dibatalkan batalkan ditolak akun dipilih keuangan mengisinya pengaturan penerimaannya cocok mutasi cocokkan rusak kerusakan centang tulis rinciannya tagih tersendiri jangan dipotong diam dari berstatus alasannya"
   },
   {
    "id": "SLP-L4-01",
@@ -3097,7 +3115,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk yang sudah pernah terkirim ke pelanggan. Data latihan hampir tidak memuat nomor seri, jadi buat satu dulu bersama Gudang.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Perbaikan ▸ Order",
@@ -6789,7 +6807,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman berstatus Selesai. Lihat tombol Retur di atasnya, tanpa mengkliknya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
@@ -8401,7 +8419,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
@@ -8896,7 +8914,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
@@ -9190,7 +9208,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Milis pelanggan yang sudah ada, dan surat yang pernah dikirim.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Email Marketing ▸ Surat",
     "Email Marketing ▸ Penerima ▸ Milis",
@@ -9277,7 +9295,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Beranda dan Hubungi Kami.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Website ▸ Situs ▸ Beranda",
     "Website ▸ Situs ▸ Konten ▸ Halaman"
@@ -14430,7 +14448,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -14727,7 +14745,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order pembelian dalam dolar yang belum diterima, dan pesanan pelanggan yang menunggu barangnya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
@@ -15467,7 +15485,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan, setelah jarak kalibrasi kategorinya diatur. Produk jasa kalibrasi sudah ada di daftar produk.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Order ▸ Penawaran",
@@ -16172,6 +16190,9 @@
   "/odoo/action-clickerp_quotation.action_profile_mine": [
    "ADS-L1-01"
   ],
+  "/odoo/action-clickerp_rental.action_rental_equipment": [
+   "SLP-L3-02"
+  ],
   "/odoo/action-clickerp_return_claim.action_vendor_claims": [
    "E2E-L3-04",
    "GDG-L3-01"
@@ -16316,8 +16337,7 @@
    "FIN-L3-04",
    "FIN-L3-05",
    "FIN-L3-06",
-   "FIN-L3-07",
-   "SLP-L3-02"
+   "FIN-L3-07"
   ],
   "/odoo/customer-payments": [
    "E2E-L3-01"
@@ -16361,6 +16381,9 @@
   ],
   "/odoo/jadwal-pembayaran": [
    "FIN-L4-06"
+  ],
+  "/odoo/kalender-sewa": [
+   "SLP-L3-02"
   ],
   "/odoo/kas-kecil": [
    "FIN-L1-06"
@@ -16466,6 +16489,9 @@
    "SLB-L2-04",
    "SLB-L3-01",
    "SLB-L4-01",
+   "SLP-L3-02"
+  ],
+  "/odoo/sewa": [
    "SLP-L3-02"
   ],
   "/odoo/time-off-approval": [
@@ -16693,6 +16719,7 @@
   "/odoo/action-clickerp_quality.action_quality_point": "clickerp.quality.point",
   "/odoo/action-clickerp_quotation.action_discount": "clickerp.quotation.discount",
   "/odoo/action-clickerp_quotation.action_profile_mine": "clickerp.sales.profile",
+  "/odoo/action-clickerp_rental.action_rental_equipment": "maintenance.equipment",
   "/odoo/action-clickerp_return_claim.action_vendor_claims": "clickerp.quality.alert",
   "/odoo/action-clickerp_roles.action_buyer_reorder": "stock.warehouse.orderpoint",
   "/odoo/action-clickerp_sale_control.action_control_current": "clickerp.sale.control",
@@ -16740,6 +16767,7 @@
   "/odoo/inventory": "stock.picking.type",
   "/odoo/items": "account.move.line",
   "/odoo/jadwal-pembayaran": "account.move.line",
+  "/odoo/kalender-sewa": "clickerp.rental",
   "/odoo/kas-kecil": "account.journal",
   "/odoo/kepegawaian-saya": "clickerp_hcm_my_space",
   "/odoo/mailing-lists": "mailing.list",
@@ -16760,6 +16788,7 @@
   "/odoo/repairs": "repair.order",
   "/odoo/ringkasan": "clickerp_dashboard",
   "/odoo/sales": "sale.order",
+  "/odoo/sewa": "clickerp.rental",
   "/odoo/time-off-approval": "hr.leave",
   "/odoo/time-off-overview": "hr.leave.report.calendar",
   "/odoo/unbuild-orders": "mrp.unbuild",

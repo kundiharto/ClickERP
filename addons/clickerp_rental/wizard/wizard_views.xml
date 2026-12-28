@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rental_plan_form" model="ir.ui.view">
+        <field name="name">clickerp.rental.plan.form</field>
+        <field name="model">clickerp.rental.plan</field>
+        <field name="arch" type="xml">
+            <form string="Tambah Sewa">
+                <field name="order_id" invisible="1"/><field name="line_id" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2" role="alert" invisible="not clash_text">
+                    <field name="clash_text" nolabel="1" readonly="1"/><field name="free_date" invisible="1"/>
+                    <button name="action_use_free" type="object" string="Pakai Tanggal Itu" class="btn btn-sm btn-secondary"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not calibration_text"><field name="calibration_text" nolabel="1" readonly="1"/></div>
+                <group>
+                    <group>
+                        <field name="equipment_id" options="{'no_create': True, 'no_open': True}" placeholder="Pilih alat yang disewa"/>
+                        <field name="date_out"/>
+                        <field name="date_back"/>
+                    </group>
+                    <group>
+                        <field name="days"/>
+                        <field name="price"/>
+                        <field name="deposit"/>
+                    </group>
+                </group>
+                <p class="text-muted">Harga dan depositnya terisi dari tarif alat. Alatnya baru dipesan saat penawaran ini dikonfirmasi.</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Masukkan ke Penawaran" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_rental_extend_form" model="ir.ui.view">
+        <field name="name">clickerp.rental.extend.form</field>
+        <field name="model">clickerp.rental.extend</field>
+        <field name="arch" type="xml">
+            <form string="Perpanjang Sewa">
+                <field name="rental_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not clash_text"><field name="clash_text" nolabel="1" readonly="1"/></div>
+                <group>
+                    <field name="date_back"/>
+                    <field name="price"/>
+                </group>
+                <p class="text-muted">Biayanya menjadi baris baru di pesanan yang sama. Isi 0 bila tidak ditagih.</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Perpanjang" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_rental_step_form" model="ir.ui.view">
+        <field name="name">clickerp.rental.step.form</field>
+        <field name="model">clickerp.rental.step</field>
+        <field name="arch" type="xml">
+            <form string="Langkah Sewa">
+                <field name="rental_id" invisible="1"/><field name="kind" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning" nolabel="1" readonly="1"/></div>
+                <group>
+                    <field name="photo_ids" widget="many2many_binary" options="{'accepted_file_extensions': 'image/*'}" invisible="kind == 'waive'"/>
+                    <field name="damaged" invisible="kind != 'back'"/>
+                    <field name="note" string="Kondisi dan kelengkapan" placeholder="Misalnya: lengkap dengan tas, kabel, dan baterai" invisible="kind == 'waive'" required="damaged"/>
+                    <field name="note" string="Alasan" placeholder="Misalnya: jalan ke lokasi terputus" invisible="kind != 'waive'" required="kind == 'waive'"/>
+                    <field name="day" invisible="kind == 'waive'"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Serahkan" class="btn-primary" invisible="kind != 'out'" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Terima Kembali" class="btn-primary" invisible="kind != 'back'" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Tidak Ditagih" class="btn-primary" invisible="kind != 'waive'" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_rental_deposit_form" model="ir.ui.view">
+        <field name="name">clickerp.rental.deposit.form</field>
+        <field name="model">clickerp.rental.deposit</field>
+        <field name="arch" type="xml">
+            <form string="Catat Deposit Masuk">
+                <field name="rental_id" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <group>
+                    <field name="journal_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="amount"/>
+                    <field name="day"/>
+                </group>
+                <p class="text-muted">Dicatat sebagai titipan pelanggan, bukan penjualan. Yang masuk lewat bank tetap dicocokkan dengan mutasinya di Rekonsiliasi.</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Catat" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

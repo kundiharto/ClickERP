@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_rental_screen" model="clickerp.guide.rule">
+        <field name="code">guide_rental_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada alat yang disewa</field>
+        <field name="body">Jadwal sewa muncul sendiri saat penawaran sewa dikonfirmasi.</field>
+        <field name="steps">Buka penawaran pelanggannya, lalu klik “Tambah Sewa” di bawah daftar barang.
+Bila tombolnya tidak ada, isi dulu tarif alatnya di Sewa Alat ▸ Alat dan Tarif.</field>
+    </record>
+    <record id="guide_rental_reserved" model="clickerp.guide.rule">
+        <field name="code">guide_rental_reserved</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'reserved')]</field>
+        <field name="level">action</field>
+        <field name="title">Alatnya sudah dipesan, tinggal diserahkan</field>
+        <field name="body">Tanggal ini tidak bisa dipakai penyewa lain.</field>
+        <field name="steps">Foto alat dan kelengkapannya.
+Klik “Serahkan” saat alatnya dibawa pelanggan.</field>
+        <field name="highlight_buttons">action_hand_over</field>
+    </record>
+    <record id="guide_rental_out" model="clickerp.guide.rule">
+        <field name="code">guide_rental_out</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'out')]</field>
+        <field name="level">action</field>
+        <field name="title">Alatnya sedang di pelanggan</field>
+        <field name="body">Sales diingatkan sebelum tanggal kembali, dan setiap hari bila lewat.</field>
+        <field name="steps">Saat alatnya datang, bandingkan dengan foto waktu keluar.
+Klik “Terima Kembali”, lalu lampirkan foto dan catatannya.</field>
+        <field name="highlight_buttons">action_take_back</field>
+    </record>
+    <record id="guide_rental_late" model="clickerp.guide.rule">
+        <field name="code">guide_rental_late</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('late_state', '=', 'ask')]</field>
+        <field name="level">action</field>
+        <field name="title">Kembali terlambat: tagihkan atau tidak?</field>
+        <field name="body">Biayanya baru usulan. Belum ada yang ditambahkan ke pesanan.</field>
+        <field name="steps">Klik “Tagihkan Hari Tambahan” untuk menambahkannya ke pesanan.
+Atau klik “Tidak Ditagih” dan tulis alasannya.</field>
+        <field name="highlight_buttons">action_bill_late</field>
+        <field name="reader_title">Kembali terlambat, menunggu keputusan sales</field>
+    </record>
+    <record id="guide_rental_deposit" model="clickerp.guide.rule">
+        <field name="code">guide_rental_deposit</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('deposit_state', '=', 'due')]</field>
+        <field name="level">action</field>
+        <field name="title">Depositnya harus dikembalikan</field>
+        <field name="body">Periksa dulu kondisi alatnya. Kerusakan ditagih tersendiri, bukan dipotong dari deposit.</field>
+        <field name="steps">Klik “Kembalikan Deposit”.
+Periksa rekening tujuannya, lalu ajukan.</field>
+        <field name="highlight_buttons">action_return_deposit</field>
+        <field name="reader_title">Deposit menunggu dikembalikan Keuangan</field>
+    </record>
+    <record id="guide_rental_returned" model="clickerp.guide.rule">
+        <field name="code">guide_rental_returned</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'returned'), ('late_state', '!=', 'ask'), ('deposit_state', '!=', 'due')]</field>
+        <field name="level">success</field>
+        <field name="title">Alatnya sudah kembali</field>
+        <field name="body">Tanggalnya kosong lagi dan bisa disewakan ke pelanggan lain.</field>
+    </record>
+    <record id="guide_rental_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_rental_cancelled</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.rental')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled'), ('deposit_state', '!=', 'due')]</field>
+        <field name="level">info</field>
+        <field name="title">Sewa ini batal</field>
+        <field name="body">Tanggalnya sudah kosong lagi.</field>
+    </record>
+</odoo>

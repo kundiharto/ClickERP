@@ -19,6 +19,7 @@ view_clickerp_quotation_version_line,Pimpinan membaca clickerp.quotation.version
 view_clickerp_order_confirmation,Pimpinan membaca clickerp.order.confirmation,clickerp.order.confirmation,clickerp_roles.group_business_view,r,
 view_clickerp_sale_exception,Pimpinan membaca clickerp.sale.exception,clickerp.sale.exception,clickerp_roles.group_business_view,r,
 view_clickerp_sale_exception_line,Pimpinan membaca clickerp.sale.exception.line,clickerp.sale.exception.line,clickerp_roles.group_business_view,r,
+view_clickerp_rental,Pimpinan membaca clickerp.rental,clickerp.rental,clickerp_roles.group_business_view,r,
 view_clickerp_sales_profile,Pimpinan membaca clickerp.sales.profile,clickerp.sales.profile,clickerp_roles.group_business_view,r,
 view_clickerp_sales_template,Pimpinan membaca clickerp.sales.template,clickerp.sales.template,clickerp_roles.group_business_view,r,
 view_clickerp_ownership_history,Pimpinan membaca clickerp.ownership.history,clickerp.ownership.history,clickerp_roles.group_business_view,r,

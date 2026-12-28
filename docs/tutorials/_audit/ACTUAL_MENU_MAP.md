@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**848 menu yang membuka layar** dari 160 modul, 781 alamat berbeda: 680 `active`, 12 `partial`, 156 `disabled`.
+**853 menu yang membuka layar** dari 161 modul, 785 alamat berbeda: 685 `active`, 12 `partial`, 156 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -231,6 +231,7 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
+| Operasi ▸ Sewa Alat | `/odoo/sewa` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +2 | Baru, Serahkan, Terima Kembali, Tagihkan Hari Tambahan, Tidak Ditagih | `addons/clickerp_rental/views/rental_views.xml:69` | - |
 | Operasi ▸ Transfer ▸ Packing List | `/odoo/action-clickerp_order_supply.action_packing_list` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +2 | Baru, Terima Barang, Ubah Isi, Biaya Impor, Cetak | `addons/clickerp_order_supply/views/packing_views.xml:11` | - |
 | Operasi ▸ Transfer ▸ Penerimaan | `/odoo/action-stock.method_action_picking_tree_incoming` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | - | `odoo/addons/stock/views/stock_picking_views.xml:653` | Aksi server: tujuannya ditentukan saat diklik. |
 | Operasi ▸ Transfer ▸ Pengiriman | `/odoo/action-stock.method_action_picking_tree_outgoing` | active | Staf Gudang, Manajer Pembelian & Gudang, Supervisor Produksi, +3 | - | `odoo/addons/stock/views/stock_picking_views.xml:656` | Aksi server: tujuannya ditentukan saat diklik. |
@@ -295,6 +296,9 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
+| Sewa Alat ▸ Kalender Sewa | `/odoo/kalender-sewa` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +4 | Serahkan, Terima Kembali, Tagihkan Hari Tambahan, Tidak Ditagih, Kembalikan Deposit | `addons/clickerp_rental/views/rental_views.xml:3` | Judul aplikasi di bilah atas: Sales. |
+| Sewa Alat ▸ Jadwal Sewa | `/odoo/sewa` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +4 | Baru, Serahkan, Terima Kembali, Tagihkan Hari Tambahan, Tidak Ditagih | `addons/clickerp_rental/views/rental_views.xml:69` | Judul aplikasi di bilah atas: Sales. |
+| Sewa Alat ▸ Alat dan Tarif | `/odoo/action-clickerp_rental.action_rental_equipment` | active | Manajer Penjualan, Administrator ClickERP | Baru, Serah Terima | `addons/clickerp_rental/views/equipment_views.xml:28` | Judul aplikasi di bilah atas: Sales. |
 | Order ▸ Alat Pelanggan | `/odoo/action-clickerp_customer_calibration.action_unit_sale` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | - | `addons/clickerp_customer_calibration/views/menus.xml:3` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Sales. |
 | Order ▸ Barang Pesanan | `/odoo/action-clickerp_order_supply.action_order_line_supply` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `addons/clickerp_order_supply/views/sale_views.xml:16` | Judul aplikasi di bilah atas: Sales. |
 | Order ▸ Penawaran | `/odoo/sales` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Cetak Transaksi, Batalkan Transaksi, Buat Faktur, Kirim | `odoo/addons/sale/views/sale_order_views.xml:1199` | Judul aplikasi di bilah atas: Sales. |
@@ -316,6 +320,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Produk | `/odoo/action-sale.action_order_report_products` | active | Manajer Penjualan, Direktur atau Pemilik, Administrator ClickERP | - | `odoo/addons/sale/views/sale_menus.xml:82` | Judul aplikasi di bilah atas: Sales. |
 | Laporan ▸ Pelanggan | `/odoo/action-sale.action_order_report_customers` | active | Manajer Penjualan, Direktur atau Pemilik, Administrator ClickERP | - | `odoo/addons/sale/views/sale_menus.xml:86` | Judul aplikasi di bilah atas: Sales. |
 | Konfigurasi ▸ Kalibrasi Ulang | `/odoo/action-clickerp_customer_calibration.action_policy` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_customer_calibration/views/menus.xml:4` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Sales. |
+| Konfigurasi ▸ Aturan Sewa | `/odoo/action-clickerp_rental.action_rental_rule` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_rental/views/menus.xml:7` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Sales. |
 | Konfigurasi ▸ Pengaturan | `/odoo/action-sale.action_sale_config_settings` | active | Administrator ClickERP | Baru | `odoo/addons/sale/wizard/res_config_settings_views.xml:4` | Judul aplikasi di bilah atas: Sales. |
 | Konfigurasi ▸ Tim | `/odoo/action-sales_team.crm_team_action_config` | active | Manajer Penjualan, Administrator ClickERP | Baru, Tugaskan Lead | `odoo/addons/sales_team/views/crm_team_views.xml:95` | Judul aplikasi di bilah atas: Sales. |
 | Konfigurasi ▸ Pembayaran | `/odoo/payment-providers` | active | Administrator ClickERP | Baru | `odoo/addons/payment/views/payment_provider_views.xml:276` | Judul aplikasi di bilah atas: Sales. |

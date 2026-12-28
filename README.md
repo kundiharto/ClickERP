@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 105" src="https://img.shields.io/badge/Modul-105-6552c8?style=flat-square">
+<img alt="Modul: 106" src="https://img.shields.io/badge/Modul-106-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 05.58 WIB | **Alat sewa punya jadwal sendiri.** Pilih alat dan tanggalnya di penawaran. Bentrok ditolak, tanggal kembali diingatkan, dan deposit tercatat sebagai titipan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat) |
 | 29 Desember 2026, 01.17 WIB | **Perubahan data penting tercatat.** Siapa mengubah rekening, harga, hak akses, atau pengaturan, dan berapa nilai sebelumnya. Catatannya disegel dan disalin ke luar database. [Panduan](docs/modul/fondasi.md#log-perubahan) |
 | 29 Desember 2026, 01.17 WIB | **Jadwal Pembayaran dan tagihan rutin.** Utang tersusun per minggu, tanggalnya bisa dipindahkan, dan draf tagihan sewa atau internet disiapkan sendiri. Bukti Jurnal juga bisa dicetak. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran) |
 | 29 Desember 2026, 00.12 WIB | **Pesangon dihitung dari Keluar Kerja.** Pilih alasan berhentinya; masa kerja, upah, dan sisa cuti sudah terisi. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. [Panduan](docs/modul/sdm.md#hak-akhir) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 20.00 WIB | **Panduan kerja sehari-hari, kini bergambar dan bisa dibaca di situs.** 157 kasus dicari menurut masalah atau peran, dengan isi yang sama seperti di aplikasi. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/) |
 | 28 Desember 2026, 19.40 WIB | **Setoran, piutang macet, dan peluang yang kalah tertutup rapi.** BPJS dan PPh 21 dihitung sendiri tiap bulan, piutang dihapus dengan persetujuan, dan satu alasan menutup penawaran beserta peluangnya. Auditor juga bisa diberi akun yang hanya membaca. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 19.14 WIB | **Aturan masuk dalam satu halaman.** Kode dari ponsel per peran, kunci layar, dan aturan kata sandi. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk) |
-| 28 Desember 2026, 16.49 WIB | **Dua puluh satu pekerjaan kecil yang kini lebih singkat.** Angka PO tidak diketik ulang, barang yang datang berlebih ditanyakan dulu, kontrak yang hampir berakhir diingatkan, dan surat dokter boleh menyusul. [Panduan](CHANGELOG.md#28-desember-2026) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-105 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+106 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 20 modul</summary>
@@ -138,7 +138,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 21 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 22 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -148,6 +148,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, minimum pesanan, tunggakan, dan batas kredit di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Konfirmasi Order**<br><sub><code>clickerp_order_confirm</code></sub> | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi, lewat WhatsApp, email, atau portal | [Baca](docs/modul/penjualan-layanan.md#konfirmasi-order) |
 | **Pasokan Pesanan**<br><sub><code>clickerp_order_supply</code></sub> | Status tiap barang di pesanan, PO dari kebutuhan pesanan, dan packing list yang memuat beberapa PO | [Baca](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
+| **Sewa Alat**<br><sub><code>clickerp_rental</code></sub> | Jadwal sewa per unit alat, serah terima dengan foto, pengingat kembali, dan deposit sebagai titipan | [Baca](docs/modul/penjualan-layanan.md#sewa-alat) |
 | **Cocokkan PO**<br><sub><code>clickerp_po_match</code></sub> | PO pelanggan dibandingkan dengan penawaran per baris, dan selisihnya diputuskan sebelum pesanan dikonfirmasi | [Baca](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
 | **Laporan Penjualan**<br><sub><code>clickerp_sales_marketing_report</code></sub> | Target, scorecard, funnel, laba, piutang, dan risiko pelanggan dari dokumen yang ada, dengan laporan bulanan yang bisa dikunci | [Baca](docs/modul/penjualan-layanan.md#laporan-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |

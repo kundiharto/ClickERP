@@ -54,6 +54,7 @@
 | `clickerp_sale_control` | [Kendali Penjualan](modul/penjualan-layanan.md#kendali-penjualan) |
 | `clickerp_order_confirm` | [Konfirmasi Order](modul/penjualan-layanan.md#konfirmasi-order) |
 | `clickerp_order_supply` | [Pasokan Pesanan](modul/penjualan-layanan.md#pasokan-pesanan) |
+| `clickerp_rental` | [Sewa Alat](modul/penjualan-layanan.md#sewa-alat) |
 | `clickerp_sales_marketing_report` | [Laporan Penjualan](modul/penjualan-layanan.md#laporan-penjualan) · [rumus, izin, dan rancangan](laporan-penjualan.md) |
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
 | `clickerp_marketing_automation` | [Otomasi Pemasaran](modul/penjualan-layanan.md#otomasi-pemasaran) |

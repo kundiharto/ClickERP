@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_equipment_form_rental" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.rental</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_rentals" type="object" class="oe_stat_button" icon="calendar_today" invisible="not rental_count" groups="sales_team.group_sale_salesman,stock.group_stock_user,account.group_account_invoice">
+                    <field name="rental_count" widget="statinfo" string="Sewa"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='service_info_group']" position="after">
+                <group string="Sewa" name="rental">
+                    <group>
+                        <field name="rental_currency_id" invisible="1"/>
+                        <field name="rental_ok"/>
+                        <field name="rental_day_price" invisible="not rental_ok" required="rental_ok"/>
+                    </group>
+                    <group invisible="not rental_ok">
+                        <field name="rental_week_price"/>
+                        <field name="rental_deposit"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_list_rental" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.rental</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Alat dan Tarif" editable="bottom" create="0" delete="0">
+                <field name="rental_currency_id" column_invisible="1"/>
+                <field name="name" readonly="1"/>
+                <field name="serial_no" readonly="1"/>
+                <field name="category_id" readonly="1" optional="show"/>
+                <field name="rental_ok"/>
+                <field name="rental_day_price" required="rental_ok" width="150px"/>
+                <field name="rental_week_price" width="150px"/>
+                <field name="rental_deposit" width="150px"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_equipment_search_rental" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.rental</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Cari Alat">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('serial_no', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <filter name="rentable" string="Disewakan" domain="[('rental_ok', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_rental_equipment" model="ir.actions.act_window">
+        <field name="name">Alat dan Tarif</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_equipment_list_rental"/>
+        <field name="search_view_id" ref="view_equipment_search_rental"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada alat di Peralatan</p>
+            <p>Minta pengelola perawatan menambahkan alatnya di Perawatan ▸ Peralatan. Setelah itu isi tarifnya di sini.</p>
+        </field>
+    </record>
+</odoo>
