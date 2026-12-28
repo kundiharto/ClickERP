@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**839 menu yang membuka layar** dari 156 modul, 773 alamat berbeda: 671 `active`, 12 `partial`, 156 `disabled`.
+**841 menu yang membuka layar** dari 157 modul, 775 alamat berbeda: 673 `active`, 12 `partial`, 156 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -127,6 +127,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Akuntansi ▸ Rekap Setoran Gaji | `/odoo/action-clickerp_hcm_payroll.action_deposit` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Sudah Disetor, Batalkan Tanda Setor, Unduh Excel | `addons/clickerp_hcm_payroll/views/deposit_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Riwayat Impor Mutasi | `/odoo/action-clickerp_bank_import.action_clickerp_bank_import_batch` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru | `addons/clickerp_bank_import/views/bank_import_views.xml:58` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Kas Kecil | `/odoo/kas-kecil` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Catat Pengeluaran, Isi Ulang, Hitung Laci, Atur Laci | `addons/clickerp_petty_cash/views/petty_views.xml:84` | Judul aplikasi di bilah atas: Penagihan. |
+| Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin | `/odoo/action-clickerp_cash_forecast.action_cash_routine` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_cash_forecast/views/cash_views.xml:45` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Entri Jurnal | `/odoo/entries` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:508` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Analytic Items | `/odoo/analytic-items` | disabled | - | Baru | `odoo/addons/analytic/views/analytic_line_views.xml:3` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank | `/odoo/action-clickerp_bank_import.action_clickerp_bank_import` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_bank_import/views/bank_import_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
@@ -143,6 +144,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Laporan Partner ▸ Umur Piutang | `/odoo/action-clickerp_account_reports.action_report_aged_receivable` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Cetak, Ekspor XLSX, Analisis dengan AI, Terapkan | `addons/clickerp_account_reports/static/src/viewer.js` | Judul aplikasi di bilah atas: Penagihan. |
 | Laporan ▸ Laporan Partner ▸ Umur Hutang | `/odoo/action-clickerp_account_reports.action_report_aged_payable` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Cetak, Ekspor XLSX, Analisis dengan AI, Terapkan | `addons/clickerp_account_reports/static/src/viewer.js` | Judul aplikasi di bilah atas: Penagihan. |
 | Laporan ▸ Laporan Partner ▸ Laporan Tindak Lanjut | `/odoo/action-clickerp_account_followup.action_report_followup` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | Cetak, Ekspor XLSX, Analisis dengan AI, Terapkan | `addons/clickerp_account_reports/static/src/viewer.js` | Judul aplikasi di bilah atas: Penagihan. |
+| Laporan ▸ Manajemen ▸ Prakiraan Arus Kas | `/odoo/prakiraan-arus-kas` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Kembalikan, Keluarkan, Tampilkan lainnya, Pengeluaran Rutin, Pengaturan | `addons/clickerp_cash_forecast/static/src/cash_forecast.js` | Judul aplikasi di bilah atas: Penagihan. |
 | Laporan ▸ Manajemen ▸ Analisis Faktur | `/odoo/customer-invoices-analysis` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | - | `odoo/addons/account/views/account_menuitem.xml:40` | Judul aplikasi di bilah atas: Penagihan. |
 | Laporan ▸ Manajemen ▸ Analisis Arus Kas | `/odoo/cashflow-analysis` | active | Akuntan, Manajer Keuangan, Auditor (hanya baca), +2 | - | `odoo/addons/account/views/account_menuitem.xml:41` | Judul aplikasi di bilah atas: Penagihan. |
 | Laporan ▸ Manajemen ▸ Laporan Analitik | `/odoo/analytic-report` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru | `odoo/addons/analytic/views/analytic_line_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
@@ -1154,7 +1156,6 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 
 | Alamat | Jenis | Masuk | Sumber |
 |---|---|---|---|
-| `/clickerp_barcode/rpc/<string:method>` | jsonrpc | user | `addons/clickerp_barcode/controllers/main.py:16` |
 | `/clickerp/address/config` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:15` |
 | `/clickerp/address/lookup` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:21` |
 | `/clickerp/address/reverse_zip` | jsonrpc | user | `addons/clickerp_address/controllers/main.py:25` |
@@ -1170,6 +1171,7 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/appointment/<int:type_id>/book` | jsonrpc | public | `addons/clickerp_appointment/controllers/main.py:76` |
 | `/appointment/booking/<string:token>` | http | public | `addons/clickerp_appointment/controllers/main.py:90` |
 | `/appointment/booking/<string:token>/cancel` | jsonrpc | public | `addons/clickerp_appointment/controllers/main.py:106` |
+| `/clickerp_barcode/rpc/<string:method>` | jsonrpc | user | `addons/clickerp_barcode/controllers/main.py:16` |
 | `/documents/share/<string:token>` | http | public | `addons/clickerp_documents/controllers/main.py:34` |
 | `/documents/share/<string:token>/<int:doc_id>` | http | public | `addons/clickerp_documents/controllers/main.py:50` |
 | `/documents/zip/<int:folder_id>` | http | user | `addons/clickerp_documents/controllers/main.py:62` |

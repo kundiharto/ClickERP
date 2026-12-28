@@ -8,6 +8,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 |---|---|
 | [Laporan keuangan](#laporan-keuangan) | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, Buku Besar Mitra, Umur Piutang, Umur Hutang, dan Ringkasan Eksekutif. |
 | [Arus kas dan laporan pajak](#arus-kas-dan-laporan-pajak) | Laporan Arus Kas metode langsung (operasi, investasi, pendanaan) dan Laporan Pajak per kode pajak. |
+| [Prakiraan arus kas](#prakiraan-arus-kas) | Perkiraan saldo 13 minggu ke depan, dengan batas aman dan pengingat. |
 | [Aset tetap dan penyusutan](#aset-tetap-dan-penyusutan) | Mencatat aset, menghitung penyusutannya, dan menjurnalnya sesuai jadwal. |
 | [Anggaran analitik](#anggaran-analitik) | Membandingkan anggaran dengan realisasi per akun analitik. |
 | [Penutupan tahun buku](#penutupan-tahun-buku) | Daftar periksa, entri penutup, dan penguncian periode. |
@@ -69,6 +70,40 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 
 - Pelunasan lewat akun transit diklasifikasikan sebagai Operasi.
 - Untuk PPN dan PPh Indonesia, pakai [Pajak Indonesia](../pajak-indonesia.md).
+
+## Prakiraan arus kas
+
+`clickerp_cash_forecast` — Cukupkah uangnya beberapa minggu ke depan, tanpa menyusun Excel.
+
+**Letak:** Penagihan ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas · Penagihan ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin
+
+**Cara memakai**
+
+1. Baca kalimat di atas layar. Ia menyebut apakah saldonya cukup, dan mulai minggu mana kurangnya.
+2. Klik angka **Masuk** atau **Keluar** untuk melihat dokumen di baliknya.
+3. **Geser** dokumen ke tanggal yang lebih pasti, atau **Keluarkan** yang tidak akan terjadi. Dokumennya sendiri tidak berubah.
+4. Isi **Pengeluaran Rutin** sekali saja untuk yang belum ada tagihannya, misalnya sewa kantor atau THR.
+
+**Dari mana angkanya**
+
+| Angka | Asalnya |
+|---|---|
+| Saldo hari ini | Semua rekening bank dan kas |
+| Masuk | Faktur terbuka, digeser menurut kebiasaan bayar tiap pelanggan |
+| Keluar | Tagihan terbuka, order pembelian yang belum ditagih, gaji, BPJS, PPh 21, PPN, PPh yang dipotong, angsuran pinjaman, dan pengeluaran rutin |
+| Hati-hati | Sama, tetapi pelanggan membayar selambat kebiasaan terlambatnya |
+
+Gaji bulan berikutnya diperkirakan dari nilai tengah tiga bulan terakhir, dan hanya jumlah semua orang yang tampil. Uang muka pelanggan atau pemasok mengurangi tagihan orang yang sama.
+
+**Yang bisa diatur** (tombol **Pengaturan**, untuk Manajer Keuangan): batas aman, penerima dan jarak pengingat, jumlah minggu, dan berapa hari keterlambatan yang masih dihitung.
+
+**Batasan**
+
+- Penjualan yang belum terjadi tidak ditebak, jadi minggu-minggu terakhir tampak lebih rendah dari kenyataannya.
+- Pesanan pelanggan yang belum difakturkan hanya disebut sebagai catatan.
+- THR dan pajak tahunan tidak muncul sendiri. Isi di Pengeluaran Rutin.
+- Auditor tidak melihat layar ini, karena isinya rencana dan bukan pembukuan.
+- Belum dibandingkan dengan arus kas nyata perusahaan; yang sudah diuji baru data contoh.
 
 ## Aset tetap dan penyusutan
 

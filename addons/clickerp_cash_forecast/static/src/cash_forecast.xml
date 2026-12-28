@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_cash_forecast.Items">
+        <p t-if="rows.length > 1" class="cf-totals"><span t-foreach="this.totals(rows)" t-as="total" t-key="total" t-out="total"/></p>
+        <table class="cf-items">
+            <thead><tr><th>Jenis</th><th>Dokumen</th><th>Pihak</th><th>Jatuh tempo</th><th>Perkiraan</th><th class="text-end">Jumlah</th><th t-if="this.state.data.can_edit"><span class="visually-hidden">Tindakan</span></th></tr></thead>
+            <tbody>
+                <tr t-foreach="this.shown(rows)" t-as="item" t-key="item.key">
+                    <td class="cf-kind" t-out="item.kind"/>
+                    <td><button t-if="item.res_id" type="button" class="btn btn-link p-0" t-on-click="() => this.openDocument(item)" t-out="item.label"/><span t-else="" t-out="item.label"/></td>
+                    <td t-out="item.partner"/>
+                    <td t-out="item.due"/>
+                    <td>
+                        <input t-if="this.state.moving === item.key" type="date" class="form-control form-control-sm" aria-label="Perkiraan tanggal" t-att-min="this.state.data.today" t-att-value="item.date" t-on-change="(ev) => this.move(item, ev.target.value)"/>
+                        <t t-elif="item.counted" t-out="item.date_label"/><t t-else="" t-out="item.why"/>
+                        <small t-if="item.changed_by and item.counted" class="d-block text-muted">diatur <t t-out="item.changed_by"/></small>
+                    </td>
+                    <td class="text-end cf-money" t-out="item.amount"/>
+                    <td t-if="this.state.data.can_edit" class="text-end text-nowrap">
+                        <button type="button" class="btn btn-link btn-sm" t-att-disabled="this.state.busy" t-on-click="() => { this.state.moving = this.state.moving === item.key ? null : item.key; }" t-out="this.state.moving === item.key ? 'Batal' : item.counted ? 'Geser' : 'Hitung'"/>
+                        <button t-if="item.changed_by" type="button" class="btn btn-link btn-sm" t-att-disabled="this.state.busy" t-on-click="() => this.run('restore', [item.key])">Kembalikan</button>
+                        <button t-elif="item.counted" type="button" class="btn btn-link btn-sm" t-att-disabled="this.state.busy" t-on-click="() => this.run('leave_out', [item.key])">Keluarkan</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button t-if="this.shown(rows).length &lt; rows.length" type="button" class="btn btn-link btn-sm" t-on-click="() => { this.state.all = true; }">Tampilkan <t t-out="rows.length - this.shown(rows).length"/> lainnya</button>
+    </t>
+
+    <t t-name="clickerp_cash_forecast.Page">
+        <div class="cf-page">
+            <t t-set="d" t-value="this.state.data"/>
+            <header class="cf-head">
+                <div><h1>Prakiraan Arus Kas</h1><p t-if="d" class="text-muted mb-0"><t t-out="d.company"/>, <t t-out="d.weeks.length"/> minggu ke depan, dalam <t t-out="d.symbol"/></p></div>
+                <div class="d-flex gap-2 align-items-center">
+                    <span t-if="this.state.busy" class="spinner-border spinner-border-sm text-muted" role="status" aria-label="Memuat"/>
+                    <button t-if="d and d.can_edit" type="button" class="btn btn-secondary" t-on-click="() => this.openRoutines()">Pengeluaran Rutin</button>
+                    <button t-if="d and d.can_setup" type="button" class="btn btn-secondary" t-on-click="() => this.openSettings()">Pengaturan</button>
+                </div>
+            </header>
+            <div t-if="this.state.error" class="alert alert-warning d-flex justify-content-between align-items-center" role="alert"><span t-out="this.state.error"/><button class="btn btn-secondary btn-sm" t-on-click="() => this.run('get_page')">Coba lagi</button></div>
+            <t t-if="d">
+                <div t-if="this.verdict" t-att-class="'alert alert-' + this.verdict.tone" role="status" t-out="this.verdict.text"/>
+                <div class="cf-cards">
+                    <div class="cf-card"><span>Saldo hari ini</span><b t-out="d.opening"/></div>
+                    <div t-att-class="'cf-card' + (d.low_label ? ' cf-low' : '')"><span>Terendah, minggu <t t-out="d.lowest_label"/></span><b t-out="d.lowest"/></div>
+                    <div class="cf-card"><span>Batas aman</span><b t-out="d.limit || 'Belum diatur'"/></div>
+                </div>
+                <div class="cf-table">
+                    <table>
+                        <thead><tr><th>Minggu</th><th class="text-end">Masuk</th><th class="text-end">Keluar</th><th class="text-end">Saldo akhir</th><th class="text-end" title="Bila tiap pelanggan membayar selambat kebiasaan terlambatnya">Hati-hati</th></tr></thead>
+                        <tbody>
+                            <t t-foreach="d.weeks" t-as="week" t-key="week_index">
+                                <tr t-att-class="week.low ? 'cf-low' : ''">
+                                    <th scope="row"><t t-out="week.label"/><small> s.d. <t t-out="week.until"/></small></th>
+                                    <td class="text-end cf-money"><button t-if="week.has_in" type="button" t-att-aria-expanded="this.isOpen(week_index, true)" t-on-click="() => this.toggle(week_index, true)" t-out="week.in"/><span t-else="" class="text-muted">–</span></td>
+                                    <td class="text-end cf-money"><button t-if="week.has_out" type="button" t-att-aria-expanded="this.isOpen(week_index, false)" t-on-click="() => this.toggle(week_index, false)" t-out="week.out"/><span t-else="" class="text-muted">–</span></td>
+                                    <td class="text-end cf-money"><b t-out="week.balance"/><span t-if="week.low" class="cf-flag">di bawah batas</span></td>
+                                    <td t-att-class="'text-end cf-money' + (week.careful_low ? ' text-danger' : ' text-muted')" t-out="week.careful"/>
+                                </tr>
+                                <tr t-if="this.isOpen(week_index, true) or this.isOpen(week_index, false)" class="cf-detail"><td colspan="5"><t t-call="clickerp_cash_forecast.Items" rows="this.rowsOf(week_index, this.state.open.into)"/></td></tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+                <section class="cf-notes">
+                    <h2>Yang tidak dihitung</h2>
+                    <details t-if="this.left.length"><summary><t t-out="this.left.length"/> dokumen yang terlalu lama terlambat atau dikeluarkan</summary><t t-call="clickerp_cash_forecast.Items" rows="this.left"/></details>
+                    <p t-foreach="d.notes" t-as="note" t-key="note.code" t-out="note.text"/>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>

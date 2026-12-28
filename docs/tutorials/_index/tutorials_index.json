@@ -211,13 +211,6 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/laporan-dan-tutup-buku/"
    }
   },
-  "clickerp_account_reports_extra": {
-   "name": "Laporan Arus Kas & Pajak",
-   "chapter": {
-    "title": "Laporan keuangan dan tutup buku",
-    "url": "https://kundiharto.github.io/ClickERP/aplikasi/laporan-dan-tutup-buku/"
-   }
-  },
   "clickerp_address": {
    "name": "Mesin Alamat (Address Engine)",
    "chapter": {
@@ -307,6 +300,13 @@
    "chapter": {
     "title": "Mutu",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/mutu/"
+   }
+  },
+  "clickerp_cash_forecast": {
+   "name": "Prakiraan Arus Kas",
+   "chapter": {
+    "title": "Laporan keuangan dan tutup buku",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/laporan-dan-tutup-buku/"
    }
   },
   "clickerp_currency_rate": {
@@ -5417,7 +5417,7 @@
   {
    "id": "FIN-L4-06",
    "title": "Cukupkah uangnya sampai akhir bulan depan",
-   "summary": "Susun perkiraan empat minggu dari piutang, utang, dan gaji, lalu putuskan sebelum saldonya menipis.",
+   "summary": "Baca perkiraan saldo 13 minggu ke depan, lalu putuskan sebelum saldonya turun di bawah batas aman.",
    "problem": "Laporannya untung, tetapi gaji hampir tidak terbayar karena uangnya masih di pelanggan.",
    "primary_role": "finance",
    "related_roles": [
@@ -5429,8 +5429,8 @@
    "level": "L4",
    "category": "control_strategy",
    "modules": [
+    "clickerp_cash_forecast",
     "clickerp_account_reports",
-    "clickerp_account_reports_extra",
     "account"
    ],
    "tags": [
@@ -5450,25 +5450,34 @@
    "availability": "ready",
    "review_state": "current",
    "review_reasons": [],
-   "sandbox_anchor": "Saldo bank hari ini, Umur Piutang, dan Umur Hutang.",
+   "sandbox_anchor": "Saldo bank hari ini dan minggu dengan saldo terendah.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
-    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Hutang",
-    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laporan Arus Kas",
-    "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Analisis Arus Kas"
+    "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas",
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin",
+    "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang"
    ],
-   "images": [
+   "images": [],
+   "deep_links": [
     {
-     "src": "/clickerp_help/static/panduan/tindak-lanjut-piutang/01-umur.webp",
-     "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+     "label": "Buka Prakiraan Arus Kas",
+     "url": "/odoo/prakiraan-arus-kas",
+     "required_permissions": [
+      "account.group_account_user",
+      "account.group_account_readonly"
+     ],
+     "menu_xmlid": "clickerp_cash_forecast.menu_cash_forecast",
+     "action_xmlid": "clickerp_cash_forecast.action_cash_forecast"
     },
     {
-     "src": "/clickerp_help/static/panduan/laporan/03-umur-hutang.webp",
-     "alt": "Laporan Umur Hutang berisi dua pemasok dengan total Rp 29.193.000 yang belum jatuh tempo"
-    }
-   ],
-   "deep_links": [
+     "label": "Buka Pengeluaran Rutin",
+     "url": "/odoo/action-clickerp_cash_forecast.action_cash_routine",
+     "required_permissions": [
+      "account.group_account_user"
+     ],
+     "menu_xmlid": "clickerp_cash_forecast.menu_cash_routine",
+     "action_xmlid": "clickerp_cash_forecast.action_cash_routine"
+    },
     {
      "label": "Buka Umur Piutang",
      "url": "/odoo/action-clickerp_account_reports.action_report_aged_receivable",
@@ -5478,47 +5487,15 @@
      ],
      "menu_xmlid": "clickerp_account_reports.menu_report_aged_receivable",
      "action_xmlid": "clickerp_account_reports.action_report_aged_receivable"
-    },
-    {
-     "label": "Buka Umur Hutang",
-     "url": "/odoo/action-clickerp_account_reports.action_report_aged_payable",
-     "required_permissions": [
-      "account.group_account_invoice",
-      "account.group_account_readonly"
-     ],
-     "menu_xmlid": "clickerp_account_reports.menu_report_aged_payable",
-     "action_xmlid": "clickerp_account_reports.action_report_aged_payable"
-    },
-    {
-     "label": "Buka Laporan Arus Kas",
-     "url": "/odoo/action-clickerp_account_reports_extra.action_report_cash_flow",
-     "required_permissions": [
-      "account.group_account_basic",
-      "account.group_account_readonly"
-     ],
-     "menu_xmlid": "clickerp_account_reports_extra.menu_report_cash_flow",
-     "action_xmlid": "clickerp_account_reports_extra.action_report_cash_flow"
-    },
-    {
-     "label": "Buka Analisis Arus Kas",
-     "url": "/odoo/cashflow-analysis",
-     "required_permissions": [
-      "account.group_account_invoice",
-      "account.group_account_readonly"
-     ],
-     "menu_xmlid": "account.menu_action_account_cashflow_analysis",
-     "action_xmlid": "account.action_account_cashflow_analysis"
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 7,
+    "friction_level": "smooth",
+    "current_step_count": 2,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-FCS-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan susun perkiraan empat minggu dari piutang utang dan lalu putuskan sebelum saldonya menipis finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan saldo bank likuiditas bayar pemasok keuangan akuntansi laporan partner umur hutang statement manajemen analisis clickerp account reports extra pajak penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil satu lembar berisi ke penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal jatuh temponya 1 buka lihat uang masuk keluar belas terakhir 2 jumlahkan tempo dalam 30 data berubah catat semua rekening dashboard ekspor xlsx bagi menurut 3 kurangi dengan kebiasaan nyata biasanya terlambat dipindahkan belakang macet dihitung 4 cara sama 5 tambahkan bpjs angsuran sewa dp dijanjikan 6 hitung tandai bawah batas aman misalnya kali sebulan 7 bila merah itu tagih minta geser pembayaran tunda estafet beri nama ditagih ditunda bukan hanya angkanya aplikasi belum membuat prakiraannya sendiri analisisnya memperlihatkan terjadi laba faktur menambah diterbitkan sedangkan datang pada tagihannya kecuali potongan sebaik pencocokan banknya tampak penyebab dilakukan perkiraannya selalu terlalu bagus dianggap tepat waktu pakai rata keterlambatan menentukan semuanya piutangnya tempat buat versi ia membayar thr tahunan terlupa muncul simpan daftar kewajiban salin menyusun meminjam kekurangannya siapkan sekarang butuh meminta auditor help mgt 10 angka untuk kurang punya keputusan penanggung jawab dibandingkan kenyataannya"
+   "searchable_text": "fin l4 06 cukupkah uangnya sampai akhir bulan depan laporannya untung tetapi gaji hampir tidak terbayar karena masih di pelanggan baca perkiraan saldo 13 minggu ke lalu putuskan sebelum saldonya turun bawah batas aman finance ar ap tax manajer direksi sales b2b industri purchasing sourcing arus kas cash flow prakiraan bank likuiditas bayar pemasok keuangan akuntansi laporan manajemen transaksi pengeluaran rutin partner umur piutang clickerp forecast account reports penagihan dikerjakan oleh akuntan atau dibantu direktur yang memutuskan prioritasnya dipakai saat tiap senin pagi dan pembelian besar harus sudah ada mutasi dicocokkan kemarin hasil keputusan untuk penjualan ini tertinggi sepanjang tahun tiga hari gajian ternyata cukup berupa dua tagihan baru saja dibayar lebih awal dari jatuh temponya 1 buka cari dengan terendah 2 klik angka keluar itu lihat mana paling data berubah kalimat atasnya langsung menyebut apakah mulai kurangnya masuk kurang daftar dokumennya terbuka terbesar 3 anda tahu tanggal pasti misalnya berjanji geser pilih tanggalnya akan terjadi keluarkan sendiri 4 juga tagih minta dp pembayaran tunda estafet beri nama ditagih ditunda bukan hanya angkanya sekali isi belum tagihannya sewa kantor thr pajak tahunan bila nanti supaya terhitung kali dihitung menjadi janji utang order bpjs angsuran ditebak jadi terakhir selalu tampak rendah mengikuti kebiasaan pelanggannya kolom hati memakai lambat terlambat 90 daftarnya bagian tampil sebagai satu jumlah per orang ditampilkan amannya sebulan bisa mengubahnya pengaturan ia mendapat tugas pekerjaan saya diperkirakan dalam enam berlaku semua membuka layar tercatat barisnya penyebab dilakukan piutangnya terlalu jumlahnya disebut cocokkan mutasinya dulu muat ulang menentukan semuanya tempat hasilnya kembalikan terlihat tambahkan pilihan lama barangnya datang batalkan sisanya pembeliannya meminjam kekurangannya siapkan sekarang butuh waktu meminta sama auditor help mgt 10 punya penanggung jawab dibandingkan kenyataannya"
   },
   {
    "id": "PUR-L1-01",
@@ -15582,8 +15559,7 @@
    "FIN-L2-09"
   ],
   "/odoo/action-clickerp_account_reports.action_report_aged_payable": [
-   "E2E-L4-01",
-   "FIN-L4-06"
+   "E2E-L4-01"
   ],
   "/odoo/action-clickerp_account_reports.action_report_aged_receivable": [
    "E2E-L4-01",
@@ -15601,9 +15577,6 @@
   ],
   "/odoo/action-clickerp_account_reports.action_report_trial_balance": [
    "MGT-L4-10"
-  ],
-  "/odoo/action-clickerp_account_reports_extra.action_report_cash_flow": [
-   "FIN-L4-06"
   ],
   "/odoo/action-clickerp_ai.action_ai_action": [
    "ITM-L4-02"
@@ -15685,6 +15658,9 @@
   "/odoo/action-clickerp_calibration.action_standard_equipment": [
    "QCK-L3-03",
    "QCK-L4-01"
+  ],
+  "/odoo/action-clickerp_cash_forecast.action_cash_routine": [
+   "FIN-L4-06"
   ],
   "/odoo/action-clickerp_customer_calibration.action_policy": [
    "QCK-L4-02"
@@ -16283,9 +16259,6 @@
   "/odoo/calendar": [
    "ITM-L1-03"
   ],
-  "/odoo/cashflow-analysis": [
-   "FIN-L4-06"
-  ],
   "/odoo/contacts": [
    "ADS-L1-02",
    "ADS-L2-01",
@@ -16400,6 +16373,9 @@
   "/odoo/physical-inventory": [
    "E2E-L4-01",
    "GDG-L4-01"
+  ],
+  "/odoo/prakiraan-arus-kas": [
+   "FIN-L4-06"
   ],
   "/odoo/pricelists": [
    "SLB-L4-02"
@@ -16527,7 +16503,6 @@
   "/odoo/action-clickerp_account_reports.action_report_laba_rugi": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_neraca": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_account_reports.action_report_trial_balance": "clickerp_account_reports.viewer",
-  "/odoo/action-clickerp_account_reports_extra.action_report_cash_flow": "clickerp_account_reports.viewer",
   "/odoo/action-clickerp_ai.action_ai_action": "clickerp.ai.action",
   "/odoo/action-clickerp_ai.action_ai_log": "clickerp.ai.log",
   "/odoo/action-clickerp_ai.action_ai_settings": "res.config.settings",
@@ -16549,6 +16524,7 @@
   "/odoo/action-clickerp_barcode.action_barcode_app": "clickerp_barcode.main",
   "/odoo/action-clickerp_calibration.action_calibration_rules": "maintenance.equipment.category",
   "/odoo/action-clickerp_calibration.action_standard_equipment": "maintenance.equipment",
+  "/odoo/action-clickerp_cash_forecast.action_cash_routine": "clickerp.cash.routine",
   "/odoo/action-clickerp_customer_calibration.action_policy": "clickerp.recal.policy",
   "/odoo/action-clickerp_customer_calibration.action_result": "clickerp.calibration.result",
   "/odoo/action-clickerp_customer_calibration.action_unit": "clickerp.customer.unit",
@@ -16713,7 +16689,6 @@
   "/odoo/attendance-kiosk": "res.company",
   "/odoo/boms": "mrp.bom",
   "/odoo/calendar": "calendar.event",
-  "/odoo/cashflow-analysis": "account.bank.statement.line",
   "/odoo/contacts": "res.partner",
   "/odoo/crm": "crm.lead",
   "/odoo/customer-credit-notes": "account.move",
@@ -16737,6 +16712,7 @@
   "/odoo/pekerjaan-saya": "clickerp_my_work",
   "/odoo/pencadangan": "clickerp.backup.policy",
   "/odoo/physical-inventory": "stock.quant",
+  "/odoo/prakiraan-arus-kas": "clickerp_cash_forecast",
   "/odoo/pricelists": "product.pricelist",
   "/odoo/products": "product.template",
   "/odoo/project": "project.project",

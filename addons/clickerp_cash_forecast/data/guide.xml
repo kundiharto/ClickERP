@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_cash_routine" model="clickerp.guide.rule">
+        <field name="code">guide_cash_routine</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.cash.routine')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Pengeluaran yang berulang</field>
+        <field name="body">Isi yang pasti dibayar tetapi belum ada tagihannya. Gaji, BPJS, pajak, dan angsuran pinjaman tidak perlu diisi; semuanya sudah dihitung.</field>
+        <field name="steps">Isi untuk apa, jumlah, dan tanggal berikutnya.
+Isi “Dibayar ke” bila nanti ada tagihannya, supaya tidak terhitung dua kali.</field>
+    </record>
+    <record id="guide_cash_plan" model="clickerp.guide.rule">
+        <field name="code">guide_cash_plan</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.cash.plan')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[]</field>
+        <field name="level">info</field>
+        <field name="title">Kapan Anda diingatkan</field>
+        <field name="body">Saldo diperiksa tiap hari. Bila diperkirakan turun di bawah batas aman, satu tugas muncul di Pekerjaan Saya, dan hilang sendiri begitu saldonya kembali cukup.</field>
+        <field name="steps">Pilih batas amannya.
+Klik “Buka Prakiraan” untuk melihat minggu mana yang kurang.</field>
+        <field name="highlight_buttons">action_open_forecast</field>
+    </record>
+</odoo>

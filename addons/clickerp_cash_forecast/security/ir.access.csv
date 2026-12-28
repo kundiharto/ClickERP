@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_cash_plan_read,Tim akuntansi membaca pengaturan prakiraan,clickerp.cash.plan,account.group_account_readonly,r,
+access_cash_plan_user,Akuntan membaca pengaturan prakiraan,clickerp.cash.plan,account.group_account_user,r,
+access_cash_plan_manager,Manajer Keuangan mengatur prakiraan,clickerp.cash.plan,account.group_account_manager,ru,
+access_cash_plan_company,Pengaturan prakiraan mengikuti perusahaan,clickerp.cash.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_cash_routine_read,Tim akuntansi membaca pengeluaran rutin,clickerp.cash.routine,account.group_account_readonly,r,
+access_cash_routine_user,Akuntan mengelola pengeluaran rutin,clickerp.cash.routine,account.group_account_user,crud,
+access_cash_routine_company,Pengeluaran rutin mengikuti perusahaan,clickerp.cash.routine,,crud,"[('company_id', 'in', company_ids)]"

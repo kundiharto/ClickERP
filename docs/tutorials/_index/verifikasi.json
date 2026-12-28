@@ -1051,6 +1051,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -1521,6 +1522,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -2426,6 +2428,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -3111,7 +3114,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "71901b1dbea1ac82"
+   "docs/modul/keuangan.md": "c411554084b1e07d"
   }
  },
  "FIN-L2-01": {
@@ -4724,45 +4727,6 @@
  "FIN-L4-06": {
   "verified_at": "2026-12-28",
   "screens": {
-   "account.menu_action_account_cashflow_analysis": {
-    "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Analisis Arus Kas",
-    "route_url": "/odoo/cashflow-analysis",
-    "required_permissions": [
-     "account.group_account_invoice",
-     "account.group_account_readonly"
-    ],
-    "visible_to_roles": [
-     "clickerp_roles.role_accountant",
-     "clickerp_roles.role_finance_manager",
-     "clickerp_roles.role_auditor",
-     "clickerp_roles.role_director",
-     "clickerp_roles.role_admin"
-    ],
-    "implementation_status": "active",
-    "key_actions": []
-   },
-   "clickerp_account_reports.menu_report_aged_payable": {
-    "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Hutang",
-    "route_url": "/odoo/action-clickerp_account_reports.action_report_aged_payable",
-    "required_permissions": [
-     "account.group_account_invoice",
-     "account.group_account_readonly"
-    ],
-    "visible_to_roles": [
-     "clickerp_roles.role_accountant",
-     "clickerp_roles.role_finance_manager",
-     "clickerp_roles.role_auditor",
-     "clickerp_roles.role_director",
-     "clickerp_roles.role_admin"
-    ],
-    "implementation_status": "active",
-    "key_actions": [
-     "Cetak",
-     "Ekspor XLSX",
-     "Analisis dengan AI",
-     "Terapkan"
-    ]
-   },
    "clickerp_account_reports.menu_report_aged_receivable": {
     "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
     "route_url": "/odoo/action-clickerp_account_reports.action_report_aged_receivable",
@@ -4785,31 +4749,50 @@
      "Terapkan"
     ]
    },
-   "clickerp_account_reports_extra.menu_report_cash_flow": {
-    "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Laporan Arus Kas",
-    "route_url": "/odoo/action-clickerp_account_reports_extra.action_report_cash_flow",
+   "clickerp_cash_forecast.menu_cash_forecast": {
+    "menu_path": "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Prakiraan Arus Kas",
+    "route_url": "/odoo/prakiraan-arus-kas",
     "required_permissions": [
-     "account.group_account_basic",
-     "account.group_account_readonly"
+     "account.group_account_readonly",
+     "account.group_account_user"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
-     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
     "key_actions": [
-     "Cetak",
-     "Ekspor XLSX",
-     "Analisis dengan AI",
-     "Terapkan"
+     "Kembalikan",
+     "Keluarkan",
+     "Tampilkan lainnya",
+     "Pengeluaran Rutin",
+     "Pengaturan",
+     "Coba lagi"
+    ]
+   },
+   "clickerp_cash_forecast.menu_cash_routine": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin",
+    "route_url": "/odoo/action-clickerp_cash_forecast.action_cash_routine",
+    "required_permissions": [
+     "account.group_account_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
     ]
    }
   },
   "files": {
-   "docs/modul/keuangan.md": "71901b1dbea1ac82"
+   "addons/clickerp_cash_forecast/models/plan.py": "56d390b74d76fda8",
+   "addons/clickerp_cash_forecast/models/sources.py": "578a7e0e67fd56e3",
+   "addons/clickerp_cash_forecast/static/src/cash_forecast.xml": "e3ccdf31211c5fba"
   }
  },
  "GDG-L1-01": {
@@ -5178,6 +5161,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -9363,7 +9347,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "88469408ac090aea"
+   "addons/clickerp_roles/__manifest__.py": "fd200bab27f48b60"
   }
  },
  "ITM-L3-06": {
@@ -11429,7 +11413,7 @@
   },
   "files": {
    "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966",
-   "addons/clickerp_roles/models/auditor.py": "055b7b706dcd6a8d"
+   "addons/clickerp_roles/models/auditor.py": "bdb5bcd3a2322aff"
   }
  },
  "PRD-L1-01": {
@@ -12012,6 +11996,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -12073,6 +12058,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -12163,6 +12149,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -12294,6 +12281,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -13949,6 +13937,7 @@
      "Kirim PPw",
      "Terima",
      "Atur Alokasi",
+     "Buat Packing List",
      "Konfirmasi Order",
      "Setujui Order",
      "Kirim PO",
@@ -14698,7 +14687,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "6507ddfcb67cbb98"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "f53bbf4dac0e8cbc"
   }
  }
 }

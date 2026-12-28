@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `21.21 WIB` · **Prakiraan Arus Kas menunjukkan apakah uangnya cukup sampai 13 minggu ke depan.** Piutang mengikuti kebiasaan bayar tiap pelanggan, dan gaji, pajak, angsuran, serta pengeluaran rutin sudah ikut. Manajer Keuangan diingatkan sebelum saldonya turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas)
 - `20.58 WIB` · **Satu packing list memuat barang dari beberapa PO.** Pembelian mencatat yang dikirim beserta resi dan perkiraan tibanya, sales langsung melihat barangnya dalam pengiriman, dan Gudang menerima semuanya sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `20.00 WIB` · **Panduan kerja sehari-hari bisa dibaca di situs tutorial.** 157 kasus dari Pusat Panduan, dicari menurut masalah, peran, atau jenisnya. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/)
 - `20.00 WIB` · **Pusat Panduan kini bergambar.** 85 kasus menampilkan layarnya di bawah langkah kerjanya. [Panduan](docs/modul/fondasi.md#pusat-panduan)

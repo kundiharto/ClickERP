@@ -42,6 +42,7 @@ export const CLICKERP = {
   clickerp_barcode_quality: ['Pemeriksaan mutu di layar pindai', 'aplikasi/barcode'],
   clickerp_serial: ['Nomor seri', 'aplikasi/barcode'],
   clickerp_petty_cash: ['Kas kecil', 'aplikasi/faktur-dan-pembayaran'],
+  clickerp_cash_forecast: ['Prakiraan arus kas', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_backup: ['Pencadangan', 'aplikasi/administrasi'],
   clickerp_login_security: ['Keamanan masuk', 'mulai/pengguna-dan-peran'],
   clickerp_mrp_shopfloor: ['Shop Floor', 'aplikasi/shop-floor'],

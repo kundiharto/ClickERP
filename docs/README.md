@@ -18,6 +18,7 @@
 |---|---|
 | `clickerp_account_reports` | [Laporan Keuangan](modul/keuangan.md#laporan-keuangan) |
 | `clickerp_account_reports_extra` | [Arus Kas & Laporan Pajak](modul/keuangan.md#arus-kas-dan-laporan-pajak) |
+| `clickerp_cash_forecast` | [Prakiraan Arus Kas](modul/keuangan.md#prakiraan-arus-kas) |
 | `clickerp_account_asset` | [Aset Tetap](modul/keuangan.md#aset-tetap-dan-penyusutan) |
 | `clickerp_account_budget` | [Anggaran](modul/keuangan.md#anggaran-analitik) |
 | `clickerp_account_closing` | [Penutupan Buku](modul/keuangan.md#penutupan-tahun-buku) |

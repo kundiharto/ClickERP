@@ -130,14 +130,14 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 - Kasus dikelompokkan dari **L1** (rutin harian) sampai **L4** (kendali dan strategi), ditambah rantai kerja lintas peran
 - Tautan ke layar hanya aktif bila Anda berhak membukanya
-- 85 kasus punya tangkapan layar di bawah langkahnya. Klik gambarnya untuk melihat ukuran penuh
+- 84 kasus punya tangkapan layar di bawah langkahnya. Klik gambarnya untuk melihat ukuran penuh
 - 157 kasus juga bisa dibaca tanpa masuk aplikasi di [situs tutorial](https://kundiharto.github.io/ClickERP/panduan/)
 - Tab **PR Otomasi & Friction** hanya untuk manajer dan administrator. Yang belum selesai tampil lebih dulu; saring menurut status, prioritas, aplikasi, atau ukuran pekerjaannya, lalu balik per halaman. Daftarnya dipasang terpisah; tanpa itu tab hanya berisi usulan pengguna
 - Kasus yang belum ditulis tetap punya halaman yang menjelaskan masalah dan statusnya
 
 **Batasan**
 
-- Gambarnya memakai data perusahaan contoh, dan 93 kasus belum bergambar.
+- Gambarnya memakai data perusahaan contoh, dan 94 kasus belum bergambar.
 - Semua 178 kasus sudah ditulis. Dua di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat dan pesangon. Batasnya ditulis di awal setiap panduan.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.

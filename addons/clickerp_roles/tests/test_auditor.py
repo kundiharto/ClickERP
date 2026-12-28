@@ -158,6 +158,13 @@ class TestAuditor(TransactionCase):
                       'clickerp_account_followup.menu_bad_debt', 'clickerp_petty_cash.menu_petty_cash', 'clickerp_documents.menu_documents_root', 'clickerp_help.menu_root'):
             self.assertIn(self.env.ref(xmlid).id, shown, xmlid)
 
+    def test_cash_forecast_is_an_internal_plan(self):
+        """Rencana perusahaan, bukan pembukuan yang diperiksa."""
+        self.assertNotIn(self.env.ref('clickerp_cash_forecast.menu_cash_forecast').id, self.env['ir.ui.menu'].with_user(self.auditor)._visible_menu_ids(False))
+        for call in (lambda env: env['clickerp.cash.plan'].get_page(), lambda env: env['clickerp.forecast'].cashflow(4)):
+            with self.assertRaises(AccessError):
+                call(self.env(user=self.auditor))
+
     def test_summary_screen_loads(self):
         Dash = self.env['clickerp.dashboard'].with_user(self.auditor)
         views = {view['id'] for view in Dash.get_layout()['views']}

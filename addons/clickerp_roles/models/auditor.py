@@ -35,6 +35,10 @@ NOTHING = Domain('id', '<', 0)
 APPS = ('account.', 'clickerp_documents.', 'clickerp_dashboard.', 'clickerp_help.')
 
 
+# Layar rencana perusahaan, bukan pembukuan yang diperiksa.
+PLANS = {'clickerp_cash_forecast'}
+
+
 def _readable(name):
     return name not in CLOSED and (name in READS or name.startswith(FRAME) or name.startswith(BOOKS))
 
@@ -98,6 +102,8 @@ class IrUiMenu(models.Model):
         menus, kept = self.sudo().browse(visible), self.sudo().browse()
         for menu in menus.filtered('action'):
             field = {'ir.actions.act_window': 'res_model', 'ir.actions.report': 'model', 'ir.actions.server': 'model_name'}.get(menu.action._name)
+            if menu.action._name == 'ir.actions.client' and menu.action.tag in PLANS:
+                continue
             model = field and menu.action[field]
             chain = menu
             while chain[-1:].parent_id:
@@ -106,6 +112,14 @@ class IrUiMenu(models.Model):
             if chain <= menus and app.startswith(APPS) and (not model or model in self.env and not self.env[model]._transient and _readable(model)):
                 kept |= chain
         return frozenset(kept.ids)
+
+
+class Forecast(models.AbstractModel):
+    _inherit = 'clickerp.forecast'
+
+    @api.model
+    def _sees_cash(self):
+        return super()._sees_cash() and (self.env.su or not self.env.user._is_auditor())
 
 
 class MailThread(models.AbstractModel):

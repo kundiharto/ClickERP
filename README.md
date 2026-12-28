@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 101" src="https://img.shields.io/badge/Modul-101-6552c8?style=flat-square">
+<img alt="Modul: 102" src="https://img.shields.io/badge/Modul-102-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | 28 Desember 2026, 20.58 WIB | **Packing list untuk beberapa PO.** Isi kiriman, resi, dan perkiraan tibanya dicatat sekali, terbaca di pesanan pelanggan, lalu diterima Gudang sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | 28 Desember 2026, 20.00 WIB | **Panduan kerja sehari-hari, kini bergambar dan bisa dibaca di situs.** 157 kasus dicari menurut masalah atau peran, dengan isi yang sama seperti di aplikasi. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/) |
 | 28 Desember 2026, 19.40 WIB | **Setoran, piutang macet, dan peluang yang kalah tertutup rapi.** BPJS dan PPh 21 dihitung sendiri tiap bulan, piutang dihapus dengan persetujuan, dan satu alasan menutup penawaran beserta peluangnya. Auditor juga bisa diberi akun yang hanya membaca. [Panduan](CHANGELOG.md#28-desember-2026) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
 | 28 Desember 2026, 13.36 WIB | **Kas kecil punya layarnya sendiri.** Pengeluaran dicatat beserta bonnya, laci dihitung, dan selisihnya diputuskan orang lain. Faktur yang Faktur Pajaknya sudah terbit juga tidak bisa ditarik diam-diam. [Panduan](docs/modul/keuangan.md#kas-kecil) |
 | 28 Desember 2026, 13.08 WIB | **Uang masuk dan pengembalian dana dalam satu layar.** Dua belas angka yang bisa disaring dan diklik, tenggat pengembalian, dan pola yang perlu ditanyakan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
-| 28 Desember 2026, 11.43 WIB | **Nomor dokumen bisa diklik.** Dari surat jalan, faktur, atau pembayaran, satu klik membuka dokumen asalnya, dan nomor dari luar tetap terkunci sebagai teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,16 +89,17 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-101 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+102 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 18 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 19 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
 | **Laporan Keuangan**<br><sub><code>clickerp_account_reports</code></sub> | Neraca, Laba Rugi, Buku Besar, Umur Piutang/Hutang, Ringkasan Eksekutif | [Baca](docs/modul/keuangan.md#laporan-keuangan) |
 | **Arus Kas & Laporan Pajak**<br><sub><code>clickerp_account_reports_extra</code></sub> | Arus kas metode langsung dan rekap pajak per kode | [Baca](docs/modul/keuangan.md#arus-kas-dan-laporan-pajak) |
+| **Prakiraan Arus Kas**<br><sub><code>clickerp_cash_forecast</code></sub> | Saldo 13 minggu ke depan dari piutang, utang, gaji, pajak, dan angsuran, dengan batas aman | [Baca](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | **Aset Tetap**<br><sub><code>clickerp_account_asset</code></sub> | Pencatatan aset, penyusutan, dan pelepasan | [Baca](docs/modul/keuangan.md#aset-tetap-dan-penyusutan) |
 | **Anggaran**<br><sub><code>clickerp_account_budget</code></sub> | Dianggarkan, tercapai, teoritis, dan revisi | [Baca](docs/modul/keuangan.md#anggaran-analitik) |
 | **Penutupan Buku**<br><sub><code>clickerp_account_closing</code></sub> | Daftar periksa, entri penutup, penguncian per bulan atau tahun | [Baca](docs/modul/keuangan.md#penutupan-tahun-buku) |

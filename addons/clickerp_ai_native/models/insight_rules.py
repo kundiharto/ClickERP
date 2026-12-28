@@ -30,14 +30,17 @@ def cashflow_risk(env):
     if not env['clickerp.forecast']._sees_cash():
         return None
     res = env['clickerp.forecast'].cashflow(8)
-    if res['minggu_pertama_negatif'] is None:
+    negative, low, limit = res['minggu_pertama_negatif'], res.get('minggu_pertama_di_bawah_batas'), res.get('batas_aman')
+    if negative is None and low is None:
         return None
-    wk = res['minggu_pertama_negatif']
-    return _result(f'Saldo kas diprakirakan negatif pada minggu ke-{wk + 1}',
-                   f'Saldo terendah {_money(env, res["saldo_terendah"])} dalam 8 minggu. Percepat penagihan atau jadwalkan ulang pembayaran.',
-                   'critical' if wk <= 2 else 'warning', 'account.move', [('payment_state', 'in', ('not_paid', 'partial')), ('state', '=', 'posted')],
-                   len(res['mingguan']), abs(res['saldo_terendah']),
-                   'Analisis prakiraan arus kas 8 minggu ke depan: kapan saldo negatif, faktur mana yang perlu ditagih, dan tagihan mana yang bisa ditunda.')
+    wk = negative if negative is not None else low
+    title = f'Saldo kas diprakirakan negatif pada minggu ke-{wk + 1}' if negative is not None else f'Saldo kas diprakirakan di bawah batas aman pada minggu ke-{wk + 1}'
+    safe = f' Batas amannya {_money(env, limit)}.' if limit else ''
+    # Dengan modul Prakiraan Arus Kas, kartunya membuka prakiraannya; tanpa itu, faktur yang belum dibayar.
+    screen = ('clickerp.cash.plan', [('company_id', '=', env.company.id)]) if 'clickerp.cash.plan' in env else ('account.move', [('payment_state', 'in', ('not_paid', 'partial')), ('state', '=', 'posted')])
+    return _result(title, f'Saldo terendah {_money(env, res["saldo_terendah"])} dalam 8 minggu.{safe} Percepat penagihan atau jadwalkan ulang pembayaran.',
+                   'critical' if negative is not None and wk <= 2 else 'warning', *screen, len(res['mingguan']), abs(res['saldo_terendah']),
+                   'Analisis prakiraan arus kas 8 minggu ke depan: kapan saldo turun di bawah batas aman, faktur mana yang perlu ditagih, dan tagihan mana yang bisa ditunda.')
 
 
 @rule('stockout_risk', ['stock.move', 'product.product'])

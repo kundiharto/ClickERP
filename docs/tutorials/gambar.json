@@ -311,16 +311,6 @@
    "alt": "Anggaran Kantor 2026 dengan kolom Dianggarkan, Tercapai, dan Pencapaian yang ditandai"
   }
  ],
- "FIN-L4-06": [
-  {
-   "nama": "tindak-lanjut-piutang/01-umur",
-   "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
-  },
-  {
-   "nama": "laporan/03-umur-hutang",
-   "alt": "Laporan Umur Hutang berisi dua pemasok dengan total Rp 29.193.000 yang belum jatuh tempo"
-  }
- ],
  "PUR-L1-01": [
   {
    "nama": "pembelian-app/02-ppw-dikirim",

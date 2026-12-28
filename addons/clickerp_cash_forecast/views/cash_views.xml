@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_cash_forecast" model="ir.actions.client">
+        <field name="name">Prakiraan Arus Kas</field>
+        <field name="tag">clickerp_cash_forecast</field>
+        <field name="path">prakiraan-arus-kas</field>
+    </record>
+
+    <record id="view_cash_plan_form" model="ir.ui.view">
+        <field name="name">clickerp.cash.plan.form</field>
+        <field name="model">clickerp.cash.plan</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header><button name="action_open_forecast" type="object" string="Buka Prakiraan" class="btn-primary"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1></div>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group string="Batas aman">
+                            <field name="safe_mode" widget="radio"/>
+                            <field name="safe_amount" invisible="safe_mode != 'amount'" required="safe_mode == 'amount'"/>
+                        </group>
+                        <group string="Pengingat">
+                            <field name="alert_weeks"/>
+                            <field name="user_id" options="{'no_create': True}" placeholder="Manajer Keuangan"/>
+                        </group>
+                        <group string="Yang dihitung">
+                            <field name="weeks"/>
+                            <field name="overdue_days"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_cash_plan_list" model="ir.ui.view">
+        <field name="name">clickerp.cash.plan.list</field>
+        <field name="model">clickerp.cash.plan</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0"><field name="company_id"/><field name="safe_mode"/><field name="weeks"/><field name="user_id"/></list>
+        </field>
+    </record>
+
+    <record id="view_cash_routine_list" model="ir.ui.view">
+        <field name="name">clickerp.cash.routine.list</field>
+        <field name="model">clickerp.cash.routine</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" placeholder="Misalnya sewa kantor"/><field name="amount"/><field name="date_next"/><field name="repeat"/>
+                <field name="partner_id" placeholder="Opsional"/><field name="date_end" optional="hide"/><field name="direction" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cash_routine_search" model="ir.ui.view">
+        <field name="name">clickerp.cash.routine.search</field>
+        <field name="model">clickerp.cash.routine</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="partner_id"/><filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_cash_routine" model="ir.actions.act_window">
+        <field name="name">Pengeluaran Rutin</field>
+        <field name="res_model">clickerp.cash.routine</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Catat yang pasti dibayar tetapi belum ada tagihannya</p><p>Misalnya sewa kantor, THR, atau pajak tahunan. Sekali diisi, ia muncul sendiri di prakiraan arus kas. Gaji, BPJS, pajak, dan angsuran pinjaman tidak perlu diisi karena sudah dihitung.</p></field>
+    </record>
+
+    <menuitem id="menu_cash_forecast" name="Prakiraan Arus Kas" parent="account.account_reports_management_menu" action="action_cash_forecast" sequence="1" groups="account.group_account_user,account.group_account_readonly"/>
+    <menuitem id="menu_cash_routine" name="Pengeluaran Rutin" parent="account.account_transactions_menu" action="action_cash_routine" sequence="60" groups="account.group_account_user"/>
+</odoo>

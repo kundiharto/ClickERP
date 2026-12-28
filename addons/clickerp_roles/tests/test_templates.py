@@ -27,7 +27,7 @@ def expressions(node):
             yield from (a or b for a, b in re.findall(r'\{\{(.*?)\}\}|#\{(.*?)\}', value))
         elif name in LITERAL or name.endswith('.translate'):
             continue
-        elif name.startswith('t-') or component:
+        elif name.startswith('t-') or component or node.get('t-call'):        # <t t-call="x" rows="this.left"/>: nilainya juga ekspresi
             yield value
 
 
@@ -39,6 +39,8 @@ def unknown_names(root):
             local.add(node.get('t-set'))
         if node.get('t-as'):
             local |= {node.get('t-as') + suffix for suffix in ('', '_index', '_first', '_last', '_value')}
+        if node.get('t-call'):
+            local |= {name for name in node.attrib if not name.startswith('t-')}
         if node.get('t-slot-scope'):
             local.add(node.get('t-slot-scope'))
     for node in root.iter(etree.Element):
@@ -66,3 +68,10 @@ class TestTemplateNames(BaseCase):
             for text in re.findall(r'\bxml`(.*?)`', path.read_text(), re.S):
                 problems += [f'{path.relative_to(ADDONS)} {name} pada {code}' for _line, name, code in unknown_names(etree.fromstring(f'<t>{text}</t>'))]
         self.assertEqual(problems, [])
+
+    def test_values_sent_to_a_called_template_are_checked(self):
+        """Yang dikirim lewat t-call dikenal di template yang dipanggil, tetapi nilainya sendiri tetap harus sah."""
+        names = lambda text: [name for _line, name, _code in unknown_names(etree.fromstring(f'<t>{text}</t>'))]
+        self.assertEqual(names('<t t-name="a"><p t-out="rows.length"/></t><t t-call="a" rows="this.left"/>'), [])
+        self.assertEqual(names('<t t-call="a" rows="left"/>'), ['left'])
+        self.assertEqual(names('<p t-out="rows.length"/>'), ['rows'])
