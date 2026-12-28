@@ -6,6 +6,7 @@ import { Component, xml } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { WebClient } from "@web/webclient/webclient";
 import { search } from "@clickerp_help/library";
+import { NO_FILTER, countByStatus, pageOf, pickFriction } from "@clickerp_help/friction_list";
 
 class Insight extends models.Model {
     _name = "clickerp.insight";
@@ -24,7 +25,7 @@ const KASUS = [
 ];
 
 /** Server buatan. `friction` true berarti pembacanya manajer; `installed` false berarti daftar peluangnya tidak ada di server. */
-function serve({ friction = false, installed = true, calls = [], links = [{ label: "Terkunci", url: false, badge: "Butuh izin Keuangan" }], html = "" } = {}) {
+function serve({ friction = false, installed = true, peluang = [], calls = [], links = [{ label: "Terkunci", url: false, badge: "Butuh izin Keuangan" }], html = "" } = {}) {
     onRpc("clickerp.dashboard", "get_layout", () => new Promise(() => {}));
     onRpc("clickerp.dashboard", "get_badges", () => ({}));
     onRpc("clickerp.insight", "get_feed", () => ({ items: [], count: 0, counts: {} }));
@@ -41,7 +42,7 @@ function serve({ friction = false, installed = true, calls = [], links = [{ labe
             return json({ route: "/odoo/help", module: "sale", module_name: "Penjualan", chapter: null, screen: null, tutorials: [{ ...KASUS[0], match: "screen" }] });
         }
         if (path === "friction") {
-            return friction ? json({ installed, items: [], summary: { total: 0, by_priority: {} }, modules: {}, feedback: [] }) : json({ error: 403, message: "Khusus manajer." }, 403);
+            return friction ? json({ installed, items: peluang, summary: { total: peluang.length, by_priority: {} }, modules: { sale: "Penjualan", account: "Akuntansi" }, feedback: [] }) : json({ error: 403, message: "Khusus manajer." }, 403);
         }
         const item = KASUS.find((k) => path === `case/${k.id}`);
         return item ? json({ ...item, html: item.availability === "ready" ? `<h2>1. Kartu Identitas</h2><p>Isi artikel</p>${html}` : "", links, previous: null, next: null, chapters: [] }) : json({ error: 404, message: "Tidak ada" }, 404);
@@ -107,6 +108,45 @@ test("daftar peluang yang tidak dipasang dijelaskan, dan usulan pengguna tetap t
     await waitFor(".ch-voices");
     expect(".ck-state p").toHaveText("Daftar peluang belum dipasang di server ini. Berkasnya disimpan terpisah dari aplikasi; minta administrator menyalinnya.");
     expect(".ch-filters").toHaveCount(0);
+});
+
+const peluang = (id, extra = {}) => ({
+    id, title: `Peluang ${id}`, status: "open", priority: "P2", effort: "S", frequency: "monthly", module_key: "sale", proposed_solution_type: "new_feature", proposed_permission_mode: "always_on_default",
+    requires_ai: false, current_steps_count: 5, target_steps_count: 3, business_impact: "", solution_brief: "", observed_steps: [], control_steps: [], evidence: [], tutorial_ids: [], tutorials: [], ...extra,
+});
+
+test("peluang disaring menurut status, dicari, diurutkan, dan dibagi halaman", () => {
+    const daftar = [peluang("A-1"), peluang("A-2", { status: "done_simplified", priority: "P0" }), peluang("B-1", { status: "in_progress", priority: "P1", module_key: "account", effort: "L" }), peluang("B-2", { status: "wont_fix" })];
+    const kode = (filter) => pickFriction(daftar, { ...NO_FILTER, ...filter }, { account: "Akuntansi" }).map((f) => f.id);
+    expect(kode({})).toEqual(["B-1", "A-1"]);
+    expect(kode({ status: "done" })).toEqual(["A-2", "B-2"]);
+    expect(kode({ status: "all", query: "akuntansi" })).toEqual(["B-1"]);
+    expect(kode({ status: "all", sort: "code" })).toEqual(["A-1", "A-2", "B-1", "B-2"]);
+    expect(countByStatus(daftar, { ...NO_FILTER, status: "done" })).toEqual({ open: 2, done: 2, all: 4 });
+    const { page, pages, from, to } = pageOf(Array.from({ length: 57 }), 9); // halaman di luar jangkauan kembali ke yang terakhir
+    expect({ page, pages, from, to }).toEqual({ page: 3, pages: 3, from: 51, to: 57 });
+});
+
+test("daftar peluang dibuka pada yang belum selesai, dan halamannya bisa dibalik", async () => {
+    const selesai = Array.from({ length: 30 }, (_, i) => peluang(`S-${String(i).padStart(2, "0")}`, { status: "done_simplified" }));
+    serve({ friction: true, peluang: [peluang("T-1"), peluang("T-2", { module_key: "account" }), ...selesai] });
+    await mountWithCleanup(WebClient);
+    await getService("action").doAction("clickerp_help", { additionalContext: { clickerp_help: { tab: "peluang" } } });
+    await waitFor(".ch-status");
+    expect(queryAllTexts(".ch-status button")).toEqual(["Belum selesai 2", "Selesai 30", "Semua 32"]);
+    expect(".ch-friction").toHaveCount(2);
+    expect(".ch-pager").toHaveCount(0);
+    await click(".ch-status button:eq(1)");
+    await animationFrame();
+    expect(".ch-friction").toHaveCount(25);
+    expect(".ch-friction:first .ch-mint").toHaveText("Selesai");
+    expect(".ch-pager span").toHaveText("Halaman 1 dari 2");
+    await click(".ch-pager button:last");
+    await animationFrame();
+    expect(".ch-friction").toHaveCount(5);
+    await click(".ch-status button:eq(0)"); // berganti saringan kembali ke halaman pertama
+    await animationFrame();
+    expect(".ch-friction").toHaveCount(2);
 });
 
 test("kasus yang tidak ada menampilkan pesan, bukan galat", async () => {

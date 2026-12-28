@@ -26,3 +26,4 @@ access_pi_quick_quote_sales,pi.quick.quote.sales,pi.quick.quote,clickerp_pi_core
 access_pi_quick_quote_line_sales,pi.quick.quote.line.sales,pi.quick.quote.line,clickerp_pi_core.group_pi_sales,crud,
 access_crm_forecast_suggest_sales,crm.forecast.suggest.sales,crm.forecast.suggest,sales_team.group_sale_salesman,crud,
 access_crm_forecast_suggest_line_sales,crm.forecast.suggest.line.sales,crm.forecast.suggest.line,sales_team.group_sale_salesman,crud,
+access_crm_lead_lost_line_sales,crm.lead.lost.line.sales,crm.lead.lost.line,sales_team.group_sale_salesman,crud,"[('create_uid', '=', user.id)]"

@@ -7,3 +7,4 @@ from . import timeline
 from . import res_config_settings
 from . import closed_project
 from . import project_form
+from . import install

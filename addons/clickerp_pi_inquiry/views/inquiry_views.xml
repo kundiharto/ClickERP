@@ -123,7 +123,8 @@
                     <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id"/>
                     <button name="action_share_result" type="object" string="Bagikan Hasil" invisible="origin != 'internal' or not id"/>
                     <button name="action_lost" type="object" string="Tandai Kalah" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled') or not id"/>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('won', 'lost', 'cancelled') or not id" confirm="Batalkan inquiry ini?"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="origin == 'customer' or state in ('won', 'lost', 'cancelled') or not id" confirm="Batalkan inquiry ini?"/>
+                    <button name="action_close_cancel" type="object" string="Batalkan" invisible="origin != 'customer' or state in ('won', 'lost', 'cancelled') or not id"/>
                     <button name="action_reopen" type="object" string="Buka Kembali" invisible="state not in ('lost', 'cancelled')"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,analyzing,matched,quoted,won"/>
                 </header>
@@ -185,7 +186,11 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Catatan" name="note"><field name="note"/><field name="lost_reason" invisible="state not in ('lost', 'cancelled')"/></page>
+                        <page string="Catatan" name="note"><field name="note"/><field name="lost_reason" invisible="state not in ('lost', 'cancelled')"/>
+                            <field name="lost_currency_id" invisible="1"/>
+                            <field name="lost_competitor" invisible="state not in ('lost', 'cancelled')"/>
+                            <field name="lost_competitor_price" readonly="1" invisible="state not in ('lost', 'cancelled') or not lost_competitor_price"/>
+                        </page>
                     </notebook>
                 </sheet>
                 <chatter/>

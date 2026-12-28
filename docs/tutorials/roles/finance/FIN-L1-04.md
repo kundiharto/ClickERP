@@ -21,7 +21,7 @@ deep_links:
     required_permissions: [clickerp_roles.group_business_view, sales_team.group_sale_salesman]
   - label: "Impor Nomor Coretax"
     url: "/odoo/action-clickerp_l10n_id_tax.action_number_import"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [faktur dp, uang muka, pelunasan, faktur pajak, coretax, nomor seri faktur, e-faktur]
 required_permissions: [account.group_account_invoice, sales_team.group_sale_salesman]
 visibility: role_restricted

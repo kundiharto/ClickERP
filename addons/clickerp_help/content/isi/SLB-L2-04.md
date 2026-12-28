@@ -35,6 +35,7 @@ Ternyata harganya di bawah batas. Sales harus menarik ucapannya, atau perusahaan
 
 - **Harga lama tetap berlaku selama menunggu.** Itu termasuk baris yang tadinya langsung berlaku, karena satu pengajuan diputuskan sekaligus.
 - **Layar kirim mengingatkan.** Selama diskonnya menunggu, email dan WhatsApp menulis bahwa pesannya memakai harga lama. Anda tetap boleh mengirimnya.
+- **Termin, DP, dan jumlah minimum yang tertahan ikut diajukan** dalam jendela yang sama. Catatannya menjadi wajib, dan **Kirim** menunggu keduanya disetujui.
 - **Mengubah isi penawaran membatalkan pengajuannya**, supaya yang disetujui sama dengan yang dikirim.
 - **Alasan "Menyamai harga pesaing" meminta rujukannya.** Tulis dari mana Anda tahu harga itu.
 - **Anda tidak melihat biaya atau labanya.** Yang tampil hanya boleh atau perlu persetujuan.

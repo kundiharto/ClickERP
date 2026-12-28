@@ -11,3 +11,4 @@ from . import leave_type
 from . import leave_document
 from . import delegation
 from . import my_space
+from . import shift_card

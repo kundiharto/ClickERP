@@ -169,6 +169,14 @@ class SaleOrder(models.Model):
         """Semua alasan penawaran belum boleh dikirim atau dikonfirmasi. Titik sambung untuk pemeriksaan lain."""
         return self._quote_price_message()
 
+    def _quote_ready_text(self, revised=False):
+        """Kalimat penutup setelah suatu pengajuan disetujui: siap dikirim, atau apa yang masih menahannya."""
+        self.ensure_one()
+        hold = self._quote_hold_message()
+        if hold:
+            return hold
+        return self.env._('Revisi %s siap dikirim ulang.', self.quote_revision) if revised else self.env._('Penawaran siap dikirim.')
+
     def _quote_price_message(self):
         lines = self._quote_held_lines()
         if not lines:

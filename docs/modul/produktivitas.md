@@ -72,13 +72,14 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 
 **Cara memakai**
 
-1. Siapkan templat PDF dan letak bidangnya.
+1. Unggah PDF, lalu klik dan geser bidangnya langsung di atas halamannya.
 2. Tentukan penandatangan dan urutannya, lalu klik **Kirim**.
 3. Unduh dokumen final dan sertifikat penyelesaiannya.
 
 **Kemampuan**
 
 - Banyak penandatangan berurutan
+- Kontak karyawan atau pelanggan masuk ke peran yang bertanda **Untuk Pihak Dokumen**
 - Kode OTP lewat email
 - Jejak audit berantai hash
 - **Hasilnya mengikuti izin data asalnya.** Tanpa memilih folder, perjanjian pelanggan hanya terbaca orang yang boleh membuka pesanannya. Kontrak yang dikirim dari data karyawan masuk folder SDM dan hanya terbaca petugas SDM. Yang dikirim dari Kontak, atau langsung dari Sign, hanya terbaca pengirimnya dan Administrator Sign. Folder yang Anda pilih sendiri memakai izin folder itu, kecuali untuk kontrak karyawan.
@@ -88,7 +89,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Batasan saat ini**
 
 - **Bukan tanda tangan tersertifikasi PSrE.** Kekuatan pembuktiannya perlu ditelaah untuk tiap jenis dokumen.
-- Letak bidang diatur dengan koordinat, belum dengan seret-lepas.
+- Penyunting letaknya belum dicoba di ponsel sungguhan. Kolom angka persennya tetap ada sebagai cadangan.
 
 ## Persetujuan
 

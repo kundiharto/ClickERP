@@ -112,6 +112,8 @@ def _account_move(env, move, data):
         data['blockers'].append(env._('Hanya faktur pelanggan yang dapat dikirim lewat WhatsApp.'))
     elif move.state != 'posted':
         data['blockers'].append(env._('Faktur belum dikonfirmasi. Klik “Konfirmasi” dulu, lalu kirim.'))
+    elif 'bad_debt_state' in move._fields and move.bad_debt_state == 'posted':
+        data['blockers'].append(env._('Piutang faktur ini sudah dihapus karena tidak tertagih, jadi tidak ditagih atau dikabarkan lunas ke pelanggan.'))
 
 
 @wa_adapter('pi.supplier.quotation')

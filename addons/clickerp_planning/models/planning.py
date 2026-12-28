@@ -5,7 +5,7 @@ from dateutil.relativedelta import relativedelta
 import pytz
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, LockError, UserError, ValidationError
 from odoo.tools import format_date, html_escape
 
 UNITS = [('day', 'Hari'), ('week', 'Minggu'), ('month', 'Bulan')]
@@ -315,12 +315,12 @@ class PlanningSlot(models.Model):
                 'unassign_days': param.get_int('clickerp_planning.unassign_days', 3)}
 
     def _my_employee(self):
-        return self.env['hr.employee'].sudo().search([('user_id', '=', self.env.uid)], limit=1)
+        return self.env.user.employee_id.sudo() or self.env['hr.employee'].sudo().search([('user_id', '=', self.env.uid)], limit=1)
 
     def _check_mine_future(self):
         self.ensure_one()
-        emp = self._my_employee()
-        if not emp or self.employee_id != emp:
+        emp = self.sudo().employee_id
+        if not emp or emp.user_id != self.env.user:
             raise AccessError(self.env._('Ini bukan shift Anda.'))
         if self.state != 'published':
             raise UserError(self.env._('Shift belum diterbitkan.'))
@@ -344,21 +344,60 @@ class PlanningSlot(models.Model):
             rec.sudo().request_to_switch = False
         return True
 
-    def _can_take(self, emp):
+    def _on_leave(self, emp):
+        """Orang ini sedang cuti yang sudah disetujui pada waktu shift ini."""
+        self.ensure_one()
+        return 'hr.leave' in self.env and bool(self.env['hr.leave'].sudo().search_count([
+            ('employee_id', '=', emp.id), ('state', '=', 'validate'), ('date_from', '<', self.end_datetime), ('date_to', '>', self.start_datetime)], limit=1))
+
+    def _take_refusal(self, emp):
+        """Alasan orang ini tidak bisa mengambil shift ini, atau False bila bisa. Satu aturan untuk tombol di Planning dan Kepegawaian Saya."""
         self.ensure_one()
         if not emp or (self.role_id and self.role_id not in emp.sudo().planning_role_ids):
-            raise UserError(self.env._('Anda tidak memiliki peran "%s".', self.role_id.name))
+            return self.env._('Anda tidak memiliki peran "%s".', self.role_id.name)
+        if self.company_id and self.company_id != emp.sudo().company_id:
+            return self.env._('Shift ini milik perusahaan lain.')
+        if self.start_datetime <= fields.Datetime.now():
+            return self.env._('Shift ini sudah lewat atau sudah dimulai.')
         busy = self.sudo().search_count([('resource_id', '=', emp.resource_id.id), ('id', '!=', self.id),
                                          ('start_datetime', '<', self.end_datetime), ('end_datetime', '>', self.start_datetime)])
         if busy:
-            raise UserError(self.env._('Anda sudah punya shift pada waktu tersebut.'))
+            return self.env._('Anda sudah punya shift pada waktu tersebut.')
+        if self._on_leave(emp):
+            return self.env._('Anda sedang cuti pada waktu tersebut.')
+        return False
+
+    def _can_take(self, emp):
+        if refusal := self._take_refusal(emp):
+            raise UserError(refusal)
+
+    @api.model
+    def _takeable(self, emp):
+        """Shift terbuka dan shift rekan yang diminta tukar, yang benar-benar bisa diambil orang ini."""
+        if not emp.resource_id:
+            return self.browse()
+        return self.search([
+            ('state', '=', 'published'), ('start_datetime', '>', fields.Datetime.now()), ('company_id', 'in', [False, emp.company_id.id]),
+            ('role_id', 'in', [False, *emp.sudo().planning_role_ids.ids]), ('resource_id', '!=', emp.resource_id.id),
+            '|', ('resource_id', '=', False), ('request_to_switch', '=', True)], order='start_datetime, id').filtered(lambda s: not s._take_refusal(emp))
+
+    def _lock_to_take(self, emp):
+        """Dua orang mengklik bersamaan: barisnya dikunci dulu, lalu keadaannya dibaca ulang, supaya hanya satu yang mendapatkannya."""
+        self.ensure_one()
+        try:
+            self.sudo().lock_for_update(allow_referencing=True)
+            emp.sudo().resource_id.lock_for_update(allow_referencing=True)
+        except LockError as error:
+            raise UserError(self.env._('Shift ini sedang diambil orang lain. Muat ulang, lalu lihat apakah masih terbuka.')) from error
+        self.invalidate_recordset()
 
     def action_take_switch(self):
         """'Saya ambil': karyawan lain dengan peran yang sama mengambil shift yang diminta tukar."""
         for rec in self:
-            if not rec.request_to_switch:
-                raise UserError(self.env._('Shift ini tidak sedang diminta tukar.'))
             emp = rec._my_employee()
+            rec._lock_to_take(emp)
+            if not rec.request_to_switch or rec.state != 'published':
+                raise UserError(self.env._('Shift ini tidak sedang diminta tukar.'))
             if emp and emp == rec.employee_id:
                 raise UserError(self.env._('Anda tidak dapat mengambil shift Anda sendiri.'))
             rec._can_take(emp)
@@ -368,12 +407,19 @@ class PlanningSlot(models.Model):
 
     def action_take_open(self):
         for rec in self:
+            emp = rec._my_employee()
+            rec._lock_to_take(emp)
             if not rec.is_open or rec.state != 'published':
                 raise UserError(self.env._('Hanya shift terbuka yang sudah terbit yang dapat diambil.'))
-            emp = rec._my_employee()
             rec._can_take(emp)
             rec.sudo().with_context(planning_known=True).resource_id = emp.resource_id
         return True
+
+    def _can_release(self):
+        """Pelepasan shift diaktifkan dan batas harinya belum lewat."""
+        self.ensure_one()
+        conf = self._settings()
+        return conf['allow_unassign'] and self.start_datetime - timedelta(days=conf['unassign_days']) >= fields.Datetime.now()
 
     def action_unassign(self):
         """'Saya tidak bisa hadir': shift kembali menjadi shift terbuka (bila diizinkan dan sebelum batas hari)."""
@@ -382,7 +428,7 @@ class PlanningSlot(models.Model):
             if not conf['allow_unassign']:
                 raise UserError(self.env._('Pelepasan shift tidak diaktifkan.'))
             rec._check_mine_future()
-            if rec.start_datetime - timedelta(days=conf['unassign_days']) < fields.Datetime.now():
+            if not rec._can_release():
                 raise UserError(self.env._('Batas pelepasan shift adalah %s hari sebelum mulai.', conf['unassign_days']))
             rec.sudo().with_context(planning_known=True).write({'resource_id': False, 'request_to_switch': False})
         return True
@@ -403,9 +449,7 @@ class PlanningSlot(models.Model):
                                                   ('end_datetime', '>', slot.start_datetime)])
                 if probe:
                     continue
-                if 'hr.leave' in self.env and self.env['hr.leave'].sudo().search_count([
-                        ('employee_id', '=', emp.id), ('state', '=', 'validate'),
-                        ('date_from', '<', slot.end_datetime), ('date_to', '>', slot.start_datetime)]):
+                if slot._on_leave(emp):
                     continue
                 if emp.resource_id.calendar_id and not slot._calendar_hours(emp.resource_id, compute_leaves=True):
                     continue

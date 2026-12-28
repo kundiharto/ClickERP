@@ -56,3 +56,4 @@ from . import test_cancelled_money
 from . import test_money_control
 from . import test_linked_documents
 from . import test_sign_employee_document
+from . import test_auditor

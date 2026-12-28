@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Templat awal proyek instalasi. Milik pengguna setelah terpasang: nama tugas, urutan, pelaksana, dan perannya boleh diubah di Proyek ▸ Templat. -->
+    <record id="project_template_install" model="project.project">
+        <field name="name">Instalasi Alat</field>
+        <field name="is_template" eval="True"/>
+        <field name="company_id" eval="False"/>
+        <field name="user_id" eval="False"/>
+        <field name="privacy_visibility">employees</field>
+        <field name="type_ids" eval="[(6, 0, [ref('stage_todo'), ref('stage_doing'), ref('stage_waiting')])]"/>
+    </record>
+    <record id="task_template_install_survey" model="project.task">
+        <field name="name">Survei lokasi</field><field name="sequence">10</field>
+        <field name="project_id" ref="project_template_install"/><field name="stage_id" ref="stage_todo"/><field name="user_ids" eval="[(5,)]"/>
+        <field name="description" type="html"><p>Periksa ukuran ruang, listrik, lantai, dan jalur masuk alatnya. Lampirkan fotonya.</p></field>
+    </record>
+    <record id="task_template_install_deliver" model="project.task">
+        <field name="name">Kirim alat</field><field name="sequence">20</field>
+        <field name="project_id" ref="project_template_install"/><field name="stage_id" ref="stage_todo"/><field name="user_ids" eval="[(5,)]"/>
+        <field name="description" type="html"><p>Sepakati tanggal kirim dengan pelanggan, lalu pastikan ada yang menerima di lokasi.</p></field>
+    </record>
+    <record id="task_template_install_install" model="project.task">
+        <field name="name">Pasang dan uji coba</field><field name="sequence">30</field>
+        <field name="project_id" ref="project_template_install"/><field name="stage_id" ref="stage_todo"/><field name="user_ids" eval="[(5,)]"/>
+        <field name="description" type="html"><p>Pasang alatnya, jalankan uji coba bersama pelanggan, dan catat hasilnya.</p></field>
+    </record>
+    <record id="task_template_install_train" model="project.task">
+        <field name="name">Pelatihan pengguna</field><field name="sequence">40</field>
+        <field name="project_id" ref="project_template_install"/><field name="stage_id" ref="stage_todo"/><field name="user_ids" eval="[(5,)]"/>
+        <field name="description" type="html"><p>Latih operator pelanggan memakai dan merawat alatnya. Catat siapa saja yang ikut.</p></field>
+    </record>
+    <record id="task_template_install_handover" model="project.task">
+        <field name="name">Berita acara serah terima</field><field name="sequence">50</field>
+        <field name="project_id" ref="project_template_install"/><field name="stage_id" ref="stage_todo"/><field name="user_ids" eval="[(5,)]"/>
+        <field name="is_handover" eval="True"/>
+        <field name="description" type="html"><p>Unggah berita acara yang sudah ditandatangani di tugas ini. Keuangan langsung diberi tahu bahwa pelunasannya bisa ditagih.</p></field>
+    </record>
+</odoo>

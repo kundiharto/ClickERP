@@ -21,7 +21,7 @@ deep_links:
     required_permissions: [account.group_account_invoice, account.group_account_readonly]
   - label: "Buka Masa PPN"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [pemungut ppn, wapu, bendahara, bumn, kode transaksi 02, kode transaksi 03, instansi]
 required_permissions: [account.group_account_invoice]
 visibility: role_restricted

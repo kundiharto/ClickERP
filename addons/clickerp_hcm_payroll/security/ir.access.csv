@@ -18,3 +18,10 @@ rule_finding_company,Kejanggalan multi-perusahaan,hcm.payroll.finding,,crud,"[('
 rule_snapshot_company,Potret gaji multi-perusahaan,hcm.payroll.snapshot,,crud,"[('company_id', 'in', company_ids)]"
 rule_advance_company,Kasbon multi-perusahaan,hcm.cash.advance,,crud,"[('company_id', 'in', company_ids)]"
 access_advance_account_wizard,Kas dan akun kasbon,hcm.advance.account,account.group_account_manager,crud,
+access_deposit_payroll,Setoran petugas gaji,hcm.deposit,clickerp_payroll.group_payroll_user,ru,
+access_deposit_account,Setoran Akuntan,hcm.deposit,account.group_account_user,ru,
+access_deposit_receiver,Setoran penerima tugasnya,hcm.deposit,base.group_user,ru,"[('user_id', '=', user.id)]"
+access_deposit_line_payroll,Rincian setoran petugas gaji,hcm.deposit.line,clickerp_payroll.group_payroll_user,r,
+access_deposit_export,Unduhan setoran sendiri,hcm.deposit.export,base.group_user,cr,"[('create_uid', '=', user.id)]"
+rule_deposit_company,Setoran multi-perusahaan,hcm.deposit,,crud,"[('company_id', 'in', company_ids)]"
+rule_deposit_line_company,Rincian setoran multi-perusahaan,hcm.deposit.line,,crud,"[('company_id', 'in', company_ids)]"

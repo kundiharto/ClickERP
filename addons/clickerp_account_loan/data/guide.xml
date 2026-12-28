@@ -31,14 +31,30 @@ Pinjaman lama yang uangnya sudah ada di pembukuan? Klik “Sudah Dicatat Sebelum
         <!-- Tanpa sorotan: menyorot “Catat Tanpa Mutasi” menggiring ke pencatatan ganda selagi mutasinya bisa dicocokkan. -->
         <field name="highlight_buttons" eval="False"/>
     </record>
+    <record id="guide_loan_installment" model="clickerp.guide.rule">
+        <field name="code">guide_loan_installment</field>
+        <field name="model_id" search="[('model', '=', 'account.loan')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('installment_pending', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="sequence">6</field>
+        <field name="title">Angsuran menunggu mutasi bank</field>
+        <field name="body">Rekeningnya memakai mutasi bank, jadi angsuran dibukukan dari mutasinya supaya uangnya tidak tercatat dua kali.</field>
+        <field name="steps">Mutasi keluar yang jumlahnya sama tampil di kotak kuning: klik “Cocokkan”.
+Belum tampil? Impor mutasi banknya dulu.
+Uangnya tidak lewat mutasi bank? Klik “Catat Tanpa Mutasi”.
+Sudah dibukukan dengan jumlah lain, misalnya karena bunganya berubah? Klik “Sudah Dibukukan” di baris angsurannya.</field>
+        <!-- Tanpa sorotan, dengan alasan yang sama seperti pencairan. -->
+        <field name="highlight_buttons" eval="False"/>
+    </record>
     <record id="guide_loan_running" model="clickerp.guide.rule">
         <field name="code">guide_loan_running</field>
         <field name="model_id" search="[('model', '=', 'account.loan')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'running'), ('disbursement_pending', '=', False)]</field>
+        <field name="domain">[('state', '=', 'running'), ('disbursement_pending', '=', False), ('installment_pending', '=', False)]</field>
         <field name="level">success</field>
         <field name="sequence">10</field>
         <field name="title">Pinjaman berjalan</field>
-        <field name="body">Angsuran jatuh tempo dijurnal sesuai jadwal. Lunas lebih awal? Klik “Tutup”.</field>
+        <field name="body">Angsuran jatuh tempo dijurnal sesuai jadwal, atau dari mutasi banknya bila rekeningnya memakai mutasi. Lunas lebih awal? Klik “Tutup”.</field>
     </record>
 </odoo>

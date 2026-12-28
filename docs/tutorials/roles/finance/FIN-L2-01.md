@@ -18,10 +18,10 @@ deep_links:
     required_permissions: [account.group_account_invoice, account.group_account_readonly]
   - label: "Buka Faktur Pajak"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
   - label: "Buka Masa PPN"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [PPN masukan, faktur pajak, NSFP, kredit pajak, masa PPN, tagihan]
 required_permissions: [account.group_account_invoice, clickerp_l10n_id_tax.group_tax_user, purchase.group_purchase_user]
 visibility: role_restricted

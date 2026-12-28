@@ -29,7 +29,7 @@ def compute_schedule(amount, annual_rate, months, start, method='annuity'):
 class AccountLoan(models.Model):
     _name = 'account.loan'
     _description = 'Pinjaman'
-    _inherit = ['mail.thread', 'clickerp.smartfill.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
     _order = 'date desc, id desc'
 
     _zf_ui_tier = {'name': 'primary', 'amount': 'primary', 'interest_rate': 'primary', 'duration': 'primary', 'partner_id': 'primary',
@@ -77,12 +77,12 @@ class AccountLoan(models.Model):
             if l.amount <= 0 or l.duration <= 0 or l.interest_rate < 0:
                 raise ValidationError('Jumlah dan durasi harus positif, bunga tidak boleh negatif.')
 
-    @api.depends('line_ids.interest', 'line_ids.principal', 'line_ids.move_id.state')
+    @api.depends('line_ids.interest', 'line_ids.principal', 'line_ids.move_id.state', 'line_ids.booked_before')
     def _compute_totals(self):
         for l in self:
             l.total_interest = sum(l.line_ids.mapped('interest'))
             l.total_payment = sum(l.line_ids.mapped('payment'))
-            paid = sum(x.principal for x in l.line_ids if x.move_id.state == 'posted')
+            paid = sum(x.principal for x in l.line_ids if x.move_id.state == 'posted' or x.booked_before)
             l.outstanding = l.amount - paid if l.state != 'draft' else l.amount
 
     def _compute_move_count(self):
@@ -99,7 +99,7 @@ class AccountLoan(models.Model):
             l.line_ids = [Command.clear()] + [Command.create({**r, 'sequence': i}) for i, r in enumerate(rows, 1)]
 
     def action_confirm(self):
-        """Validasi: catat pencairannya (lihat `disbursement.py`) dan buat entri angsuran (draf, otomatis diposting pada jatuh tempo oleh cron)."""
+        """Validasi: catat pencairannya (lihat `disbursement.py`) dan buat entri angsuran draf; pada jatuh tempo diposting atau menunggu mutasi bank (lihat `installment.py`)."""
         for l in self:
             if l.state != 'draft':
                 raise UserError('Hanya pinjaman Draf yang bisa divalidasi.')
@@ -108,12 +108,9 @@ class AccountLoan(models.Model):
                 l.action_compute()
             l._disburse_on_confirm()
             for line in l.line_ids:
-                line.move_id = l.env['account.move'].create({
-                    'move_type': 'entry', 'journal_id': l.journal_id.id, 'date': line.date, 'ref': f'Angsuran {line.sequence}/{l.duration} {l.name}', 'loan_id': l.id,
-                    'line_ids': [Command.create({'account_id': l.loan_account_id.id, 'debit': line.principal, 'credit': 0.0, 'name': f'Pokok {l.name}', 'partner_id': l.partner_id.id}),
-                                 Command.create({'account_id': l.interest_account_id.id, 'debit': line.interest, 'credit': 0.0, 'name': f'Bunga {l.name}', 'partner_id': l.partner_id.id}),
-                                 Command.create({'account_id': l.payment_account_id.id, 'debit': 0.0, 'credit': line.payment, 'name': f'Angsuran {l.name}', 'partner_id': l.partner_id.id})]})
+                line.move_id = l._create_installment_entry(line)
             l.state = 'running'
+            l._waiting_installments().waiting = True
 
     def action_close(self):
         """Tutup: pinjaman lunas / diselesaikan lebih awal. Angsuran draf yang tersisa dihapus; sisa pokok harus nol."""
@@ -122,7 +119,7 @@ class AccountLoan(models.Model):
                 raise UserError('Hanya pinjaman Berjalan yang bisa ditutup.')
             pending = l.line_ids.filtered(lambda x: x.move_id.state == 'draft')
             if pending:
-                raise UserError('Masih ada angsuran yang belum diposting. Posting atau hapus entri draf terlebih dahulu.')
+                raise UserError('Masih ada angsuran yang belum dibukukan. Cocokkan dengan mutasi banknya, catat tanpa mutasi, atau hapus entri drafnya terlebih dahulu.')
             l.state = 'closed'
 
     def action_draft(self):
@@ -130,7 +127,7 @@ class AccountLoan(models.Model):
             if l.state not in ('running', 'canceled'):
                 continue
             moves = l.line_ids.move_id | self.env['account.move'].search([('loan_id', '=', l.id)])
-            if any(m.state == 'posted' and m.ref and m.ref.startswith('Angsuran') for m in moves):
+            if 'posted' in l.line_ids.mapped('state') or any(m.state == 'posted' and m.ref and m.ref.startswith('Angsuran') for m in moves):
                 raise UserError('Ada angsuran yang sudah diposting; pinjaman tidak bisa disetel ke Draf.')
             mutations = moves.statement_line_id   # mutasi bank bukan milik pinjaman: dilepas, tidak dihapus
             mutations.action_undo_reconciliation()
@@ -138,6 +135,8 @@ class AccountLoan(models.Model):
             moves -= mutations.move_id
             moves.filtered(lambda m: m.state == 'posted').button_draft()
             moves.unlink()
+            l.line_ids.write({'waiting': False, 'booked_before': False, 'reminded': False})
+            l._installments_settled()
             l.state = 'draft'
 
     def action_cancel(self):
@@ -146,13 +145,6 @@ class AccountLoan(models.Model):
     def action_view_moves(self):
         return {'type': 'ir.actions.act_window', 'name': 'Entri Pinjaman', 'res_model': 'account.move', 'view_mode': 'list,form',
                 'domain': [('loan_id', 'in', self.ids)]}
-
-    @api.model
-    def _cron_post_installments(self):
-        today = fields.Date.context_today(self)
-        due = self.env['account.move'].search([('loan_id.state', '=', 'running'), ('state', '=', 'draft'), ('date', '<=', today)])
-        for m in due:
-            m.action_post()
 
 
 class AccountLoanLine(models.Model):
@@ -170,7 +162,11 @@ class AccountLoanLine(models.Model):
     payment = fields.Monetary('Angsuran', compute='_compute_payment', store=True, currency_field='currency_id')
     remaining = fields.Monetary('Sisa Pokok', currency_field='currency_id')
     move_id = fields.Many2one('account.move', 'Entri', readonly=True, copy=False, ondelete='set null')
-    state = fields.Selection([('planned', 'Direncanakan'), ('draft', 'Draf'), ('posted', 'Diposting')], compute='_compute_state', store=True)
+    waiting = fields.Boolean('Menunggu Mutasi', readonly=True, copy=False)
+    booked_before = fields.Boolean('Sudah Ada di Pembukuan', readonly=True, copy=False)
+    reminded = fields.Boolean(readonly=True, copy=False)
+    state = fields.Selection([('planned', 'Direncanakan'), ('draft', 'Draf'), ('waiting', 'Menunggu mutasi bank'), ('posted', 'Diposting'), ('before', 'Sudah dibukukan')],
+                             compute='_compute_state', store=True)
     loan_state = fields.Selection(related='loan_id.state', store=True)
 
     @api.depends('principal', 'interest')
@@ -178,10 +174,15 @@ class AccountLoanLine(models.Model):
         for x in self:
             x.payment = x.principal + x.interest
 
-    @api.depends('move_id.state')
+    @api.depends('move_id.state', 'waiting', 'booked_before')
     def _compute_state(self):
         for x in self:
-            x.state = 'planned' if not x.move_id else ('posted' if x.move_id.state == 'posted' else 'draft')
+            if x.move_id.state == 'posted':
+                x.state = 'posted'
+            elif x.move_id:
+                x.state = 'waiting' if x.waiting else 'draft'
+            else:
+                x.state = 'before' if x.booked_before else 'planned'
 
 
 class AccountMove(models.Model):

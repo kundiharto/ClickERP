@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Bawaannya "Baru" berubah menjadi menu begitu ada satu templat, jadi proyek kosong perlu dua klik. Di sini "Baru" tetap langsung, dan templatnya punya tombol sendiri. -->
+    <t t-inherit="project.ProjectTemplateDropdown" t-inherit-mode="extension">
+        <xpath expr="//button[1]" position="attributes">
+            <attribute name="t-if"/>
+        </xpath>
+        <xpath expr="//Dropdown" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-if">this.state.projectTemplates.length</attribute>
+        </xpath>
+        <xpath expr="//Dropdown/button" position="replace">
+            <button type="button" class="btn btn-secondary o-dropdown-caret ms-1 clickerp_from_template" t-att-disabled="this.props.isDisabled">Dari Templat</button>
+        </xpath>
+        <xpath expr="(//DropdownItem)[1]" position="replace"/>
+        <xpath expr="//div[@role='separator']" position="replace"/>
+    </t>
+</templates>

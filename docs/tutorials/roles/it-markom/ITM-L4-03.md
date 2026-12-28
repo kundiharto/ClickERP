@@ -9,6 +9,7 @@ level: L4
 category: control_strategy
 modules: [website, link_tracker, crm, clickerp_website_crm]
 menu_paths:
+  - "Website ▸ Laporan ▸ Halaman yang Berujung Permintaan"
   - "Website ▸ Laporan ▸ Pengunjung"
   - "Email Marketing ▸ Konfigurasi ▸ Pelacak Link"
   - "CRM ▸ Penjualan ▸ Pipeline Saya"
@@ -27,11 +28,11 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Situs latihan hampir belum dikunjungi. Kirim satu formulir percobaan sendiri."
-last_verified_at: "2026-12-27"
-friction_level: moderate
-current_step_count: 7
+last_verified_at: "2026-12-28"
+friction_level: smooth
+current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-WEB-02]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - addons/clickerp_website_crm/models/website.py
@@ -48,7 +49,7 @@ evidence_files:
 
 **Dipakai saat** tim ingin tahu halaman mana yang mendatangkan permintaan. **Hasil akhirnya** daftar halaman dan sumber yang berujung peluang.
 
-> Panduan ini hanya berlaku untuk situs yang dibuat di menu **Website**. Kata kunci mesin pencari belum tersambung ke ClickERP. Kata kunci dilihat di Google Search Console, lalu dicocokkan sendiri dengan halamannya.
+> Panduan ini hanya berlaku untuk situs yang dibuat di menu **Website**. Google Search Console tidak tersambung langsung; kata kuncinya masuk lewat berkas yang Anda ekspor.
 
 ## 2. Skenario Lapangan
 
@@ -65,7 +66,7 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 **Persiapan sekali saja**
 
 - **IT & Markom:** tentukan penerima permintaannya di **Website ▸ Konfigurasi ▸ Pengaturan**, bagian **Permintaan dari Formulir Kontak**. Bila dikosongkan, permintaan masuk ke ketua tim penjualan pertama, atau ke Manajer Penjualan bila tidak ada ketua.
-- **IT & Markom:** halaman Hubungi Kami bawaan sudah membuat peluang. Bila halaman itu pernah Anda sunting, klik formulirnya di penyunting situs dan pastikan tindakannya **Buat Peluang**, bukan mengirim email.
+- **IT & Markom:** halaman Hubungi Kami bawaan sudah membuat peluang. Bila halaman itu pernah Anda sunting, lihat rekap halamannya: yang formulirnya masih mengirim email ditandai paling atas. Ganti tindakannya menjadi **Buat Peluang** di penyunting situs.
 - **IT & Markom:** kirim satu formulir percobaan, lalu pastikan muncul di CRM.
 
 **Setiap minggu**
@@ -79,9 +80,8 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 
 **Setiap bulan**
 
-5. **IT & Markom:** buka **Website ▸ Laporan ▸ Pengunjung** dan catat halaman yang dibaca pengunjung yang menjadi peluang.
-6. **IT & Markom:** buka peluang bulan itu dan kelompokkan menurut sumbernya. Bandingkan jumlah peluang, bukan jumlah kunjungan.
-7. **IT & Markom:** ambil kata kunci setiap halaman dari Google Search Console, lalu letakkan di samping jumlah peluangnya.
+5. **IT & Markom:** buka **Website ▸ Laporan ▸ Halaman yang Berujung Permintaan**. Baca permintaan, penawaran, dan pesanan tiap halaman, lalu tab **Menurut Sumber**.
+6. **IT & Markom:** untuk kata kuncinya, ekspor laporan **Performa** dari Google Search Console. Klik **Impor dari Search Console** dan pilih berkasnya.
 
 > **Estafet ke Manajer:** serahkan tiga halaman terbaik dan tiga halaman yang ramai tetapi tidak menghasilkan permintaan.
 
@@ -91,6 +91,9 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 - **Riwayat halaman terhubung ke peluang** saat pengunjung mengisi formulir di peramban yang sama.
 - **Sumber ikut tercatat di peluang** bila tautannya diberi penanda sumber. Tanpa penanda, yang tercatat hanya bahwa asalnya dari situs.
 - **Pengunjung yang menelepon atau mengirim WhatsApp tidak terhubung** ke halaman yang dibacanya. Tanyakan langsung, lalu catat di Inquiry.
+- **Dua kolom permintaan tidak boleh dijumlahkan.** Yang satu menghitung halaman tempat formulirnya dikirim, yang lain halaman yang dibaca sebelumnya.
+- **Rekapnya hanya berisi jumlah,** tanpa nama pengunjung. Nilai pesanan hanya tampil untuk yang boleh melihat penjualan.
+- **Pengunjung tanpa permintaan dihapus setelah 60 hari,** jadi rentang lama terlihat lebih sepi.
 - **Halaman harus dilacak** supaya muncul di riwayat. Pengaturannya ada di halaman itu.
 - **Riwayat kunjungan adalah data pribadi.** Pakai untuk melayani, dan jangan membacakannya kepada pelanggan.
 
@@ -100,6 +103,8 @@ Tim konten menulis dua puluh artikel setahun. Saat rapat, tidak ada yang bisa me
 |---|---|---|
 | Formulir terkirim, tetapi tidak ada peluang | Halamannya pernah disunting dan formulirnya masih mengirim email | Ubah tindakannya menjadi **Buat Peluang** |
 | Semua permintaan masuk ke satu orang | Penerimanya belum diatur, jadi jatuh ke ketua tim | Isi **Permintaan dari Formulir Kontak** di pengaturan situs |
+| Banyak “Halaman tidak diketahui” | Permintaannya masuk sebelum halaman formulir dicatat | Wajar untuk data lama. Yang baru tercatat sendiri |
+| Impor Search Console ditolak | Berkasnya bukan ekspor asli, atau lebih dari 2 MB | Unduh lagi lewat **Ekspor**, lalu unggah ZIP-nya tanpa diubah |
 | Tombol **Page views** tidak ada | Tidak ada halaman terlacak yang dibaca pengunjung itu | Periksa apakah halamannya dilacak |
 | Sumber kosong di hampir semua peluang | Tautannya dibagikan tanpa penanda | Mulai pakai **Pelacak Link** untuk tautan baru |
 | Angka kunjungan berbeda dengan Google Analytics | Cara menghitungnya berbeda | Pakai satu alat untuk membandingkan antarbulan |

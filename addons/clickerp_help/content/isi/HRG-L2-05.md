@@ -23,9 +23,9 @@ Jangan klik **Kirim** saat berlatih, karena penandatangannya menerima email.
 
 **Staf HR**
 
-1. Buka **Sign ▸ Templat ▸ Baru**. Unggah PDF kontraknya, lalu tambahkan bidang tanda tangan untuk setiap pihak beserta halaman dan posisinya. Isi **Jenis Dokumen Karyawan** dengan **Kontrak Kerja**. Templat ini bisa dipakai lagi untuk isi kontrak yang sama.
+1. Buka **Sign ▸ Templat ▸ Baru**. Unggah PDF kontraknya, lalu di tab **Bidang** pilih jenis dan perannya, dan klik halamannya di tempat tanda tangan. Geser bila kurang pas. Isi **Jenis Dokumen Karyawan** dengan **Kontrak Kerja**. Templat ini bisa dipakai lagi untuk isi kontrak yang sama.
 2. Buka karyawannya di **Karyawan ▸ Manajemen**, klik menu tiga titik, lalu **Minta Tanda Tangan**.
-3. Pilih templatnya. Karyawan sudah terisi di baris pertama; isi wakil perusahaan di baris berikutnya. Pastikan perannya tidak tertukar.
+3. Pilih templatnya. Peran **Karyawan** sudah terisi orangnya; isi wakil perusahaan di peran lainnya, lalu cocokkan.
 4. **Simpan Hasil di Folder** sudah terisi **SDM**. Periksa isian lainnya, lalu klik **Kirim**.
 
 > **Estafet ke penandatangan:** tautannya tiba lewat email. Tidak perlu akun ClickERP.
@@ -43,6 +43,7 @@ Jangan klik **Kirim** saat berlatih, karena penandatangannya menerima email.
 - **Kontrak karyawan hanya terbaca petugas SDM**, juga bila foldernya diganti ke folder yang terbuka. Mulailah dari data karyawan, bukan dari Kontak: kontrak yang dikirim dari Kontak hanya terbaca pengirimnya dan Administrator Sign.
 - **Hasilnya hanya tersimpan sendiri** bila **Jenis Dokumen Karyawan** terisi dan permintaannya dibuat dari data karyawan.
 - **Hak pengirimnya tetap berlaku.** Bila ia tidak boleh mengunggah dokumen itu, tanda tangannya tetap sah dan alasannya tertulis di permintaannya.
+- **Peran yang terisi sendiri** adalah yang bertanda **Untuk Pihak Dokumen** di **Sign ▸ Konfigurasi ▸ Peran**. Karyawan dan Pelanggan sudah ditandai.
 - **Setiap penandatangan punya tautannya sendiri**, dan menerima salinan dokumen yang sudah lengkap.
 - **Berurutan** membuat pihak kedua baru menerima tautannya setelah pihak pertama selesai.
 - **Sertifikatnya** mencatat siapa yang menandatangani dan kapan. Simpan bersama kontraknya.
@@ -58,6 +59,7 @@ Jangan klik **Kirim** saat berlatih, karena penandatangannya menerima email.
 | “Templat … sudah dipakai dan tidak dapat diubah…” | Isi kontraknya berubah | Klik **Duplikat**, lalu ubah salinannya |
 | Hasilnya tidak ada di Dokumen karyawan | **Jenis Dokumen Karyawan** kosong di templatnya, atau permintaannya selesai sebelum fitur ini ada | Klik **Unduh Dokumen**, lalu unggah di **Karyawan ▸ Berkas dan Aset ▸ Dokumen** |
 | Karyawan menolak | Ada isi yang belum disepakati | Baca alasannya. Klik **Kembali ke Draf** bila isinya tetap, atau buat templat baru bila isinya berubah |
+| Tanda tangannya menimpa tulisan | Bidangnya diletakkan di halaman hasil pindai yang miring atau dipotong | Duplikat templatnya, lalu geser bidangnya di atas halaman |
 | Belum ditandatangani juga | Emailnya terlewat | Klik **Kirim Ulang / Ingatkan** |
 
 ## 7. Checklist Selesai dengan Benar

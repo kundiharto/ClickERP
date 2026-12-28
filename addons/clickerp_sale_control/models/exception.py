@@ -12,7 +12,7 @@ from .control import APPROVER
 
 STATES = [('pending', 'Menunggu Keputusan'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('cancelled', 'Dibatalkan'),
           ('invalidated', 'Tidak Berlaku Lagi')]
-APPROVER_WRITABLE = {'decision_note', 'message_follower_ids', 'activity_ids', 'message_ids', 'message_main_attachment_id'}
+APPROVER_WRITABLE = {'decision_note', 'pair_decision_note', 'message_follower_ids', 'activity_ids', 'message_ids', 'message_main_attachment_id'}
 
 
 class SaleException(models.Model):
@@ -193,7 +193,9 @@ class SaleException(models.Model):
         if self._outdated():
             raise UserError(self.env._('Isi penawaran sudah berubah sejak diajukan. Minta pemohon mengajukan ulang.'))
         self._decide('approved', request, actor)
-        text = self.env._('Syarat khusus disetujui oleh %s. Penawaran siap dikirim.', actor.name)
+        order = self.order_id.sudo()
+        text = self.env._('Syarat khusus disetujui oleh %(u)s. %(next)s', u=actor.name,
+                          next=self.env._('Diskonnya masih menunggu keputusan.') if order.discount_pending else order._quote_ready_text())
         if self.after_confirm:
             text = self.env._('Termin baru disetujui oleh %(u)s: %(a)s → %(b)s. Pesanan langsung memakainya. Faktur yang sudah dibuat tidak berubah.', u=actor.name,
                               a=self.order_id.payment_term_id.name or self.env._('Tunai'), b=self.new_term_id.name)

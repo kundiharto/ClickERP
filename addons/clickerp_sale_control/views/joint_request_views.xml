@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Harga dan syarat tertahan bersamaan: satu jendela dan satu catatan -->
+    <record id="view_discount_wizard_form_terms" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.wizard.form.terms</field>
+        <field name="model">clickerp.quotation.discount.wizard</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_discount_wizard_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']" position="after">
+                <div class="alert alert-info" role="alert" invisible="not terms_summary">
+                    <strong>Syarat ini ikut diajukan dengan catatan yang sama:</strong>
+                    <field name="terms_summary" nolabel="1" class="d-block mb-0"/>
+                    Diputuskan terpisah dari diskonnya, oleh penyetuju termin, DP, dan minimum pesanan.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='reason_note']" position="attributes"><attribute name="required">reason_code == 'other' or terms_summary</attribute></xpath>
+        </field>
+    </record>
+
+    <!-- Ringkasan pengajuan pasangannya, dan keputusannya bagi yang memegang kedua hak -->
+    <record id="view_discount_form_pair" model="ir.ui.view">
+        <field name="name">clickerp.quotation.discount.form.pair</field>
+        <field name="model">clickerp.quotation.discount</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_discount_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='decision_note']/.." position="after">
+                <group string="Diajukan Bersama" invisible="not pair_summary">
+                    <field name="pair_can_decide" invisible="1"/>
+                    <field name="pair_summary" nolabel="1" colspan="2"/>
+                    <field name="pair_decision_note" string="Catatan untuk Syarat Khusus" invisible="not pair_can_decide" placeholder="Wajib diisi bila menolak"/>
+                    <div colspan="2" invisible="not pair_can_decide">
+                        <button name="action_pair_approve" type="object" string="Setujui Syarat Khusus" class="btn-primary me-1"/>
+                        <button name="action_pair_reject" type="object" string="Tolak Syarat Khusus" class="btn-secondary"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_exception_form_pair" model="ir.ui.view">
+        <field name="name">clickerp.sale.exception.form.pair</field>
+        <field name="model">clickerp.sale.exception</field>
+        <field name="inherit_id" ref="view_exception_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='decision_note']/.." position="after">
+                <group string="Diajukan Bersama" invisible="not pair_summary">
+                    <field name="pair_can_decide" invisible="1"/><field name="pair_self_warning" invisible="1"/>
+                    <field name="pair_summary" nolabel="1" colspan="2"/>
+                    <field name="pair_decision_note" string="Catatan untuk Diskon" invisible="not pair_can_decide" placeholder="Wajib diisi bila menolak"/>
+                    <div colspan="2" invisible="not pair_can_decide">
+                        <button name="action_pair_approve" type="object" string="Setujui Diskon" class="btn-primary me-1" invisible="pair_self_warning"/>
+                        <button name="action_pair_approve" type="object" string="Setujui Diskon" class="btn-primary me-1" invisible="not pair_self_warning"
+                                confirm="Harga ini rugi, atau biaya produknya belum diisi. Tetap setujui? Keputusan Anda tercatat di riwayat." confirm-label="Ya, Setujui" cancel-label="Kembali"/>
+                        <button name="action_pair_reject" type="object" string="Tolak Diskon" class="btn-secondary"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_request_form_pair" model="ir.ui.view">
+        <field name="name">clickerp.approval.request.form.pair</field>
+        <field name="model">clickerp.approval.request</field>
+        <field name="inherit_id" ref="view_request_form_exception"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <group string="Diajukan Bersama" name="sale_pair" invisible="not pair_summary">
+                    <field name="pair_can_decide" invisible="1"/><field name="pair_is_discount" invisible="1"/><field name="pair_self_warning" invisible="1"/>
+                    <field name="pair_summary" nolabel="1" colspan="2"/>
+                    <field name="pair_decision_note" string="Catatan untuk Bagian Ini" invisible="not pair_can_decide" placeholder="Wajib diisi bila menolak"/>
+                    <div colspan="2" invisible="not pair_can_decide">
+                        <button name="action_pair_approve" type="object" string="Setujui Diskon" class="btn-primary me-1" invisible="not pair_is_discount or pair_self_warning"/>
+                        <button name="action_pair_approve" type="object" string="Setujui Diskon" class="btn-primary me-1" invisible="not pair_is_discount or not pair_self_warning"
+                                confirm="Harga ini rugi, atau biaya produknya belum diisi. Tetap setujui? Keputusan Anda tercatat di riwayat." confirm-label="Ya, Setujui" cancel-label="Kembali"/>
+                        <button name="action_pair_reject" type="object" string="Tolak Diskon" class="btn-secondary" invisible="not pair_is_discount"/>
+                        <button name="action_pair_approve" type="object" string="Setujui Syarat Khusus" class="btn-primary me-1" invisible="pair_is_discount"/>
+                        <button name="action_pair_reject" type="object" string="Tolak Syarat Khusus" class="btn-secondary" invisible="pair_is_discount"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

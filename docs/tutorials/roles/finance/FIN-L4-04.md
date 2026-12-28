@@ -13,7 +13,7 @@ menu_paths:
 deep_links:
   - label: "Buka Penutupan Buku"
     url: "/odoo/action-clickerp_account_closing.action_closing"
-    required_permissions: [account.group_account_manager, account.group_account_user]
+    required_permissions: [account.group_account_manager, account.group_account_user, clickerp_roles.role_auditor]
 tags: [tutup tahun, tutup buku, entri penutup, kunci buku, akhir tahun, laba ditahan]
 required_permissions: [account.group_account_user]
 visibility: role_restricted

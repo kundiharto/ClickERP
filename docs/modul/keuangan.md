@@ -13,6 +13,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Penutupan tahun buku](#penutupan-tahun-buku) | Daftar periksa, entri penutup, dan penguncian periode. |
 | [Pendapatan dan beban ditangguhkan](#pendapatan-dan-beban-ditangguhkan) | Mengakui pendapatan diterima di muka dan beban dibayar di muka sesuai masa manfaatnya. |
 | [Tindak lanjut piutang](#tindak-lanjut-piutang) | Pengingat bertingkat untuk faktur yang lewat jatuh tempo. |
+| [Piutang tak tertagih](#piutang-tak-tertagih) | Menghapus sisa faktur yang tidak akan dibayar, dengan persetujuan. |
 | [Pinjaman](#pinjaman) | Jadwal angsuran, jurnal otomatis, dan analisis pinjaman. |
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Kas kecil](#kas-kecil) | Mencatat pengeluaran tunai beserta bonnya, mengisi ulang laci, dan menghitungnya. |
@@ -195,6 +196,22 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 
 - Pengiriman lewat WhatsApp belum tersedia.
 
+## Piutang tak tertagih
+
+`clickerp_account_followup` — Sisa faktur yang tidak akan dibayar dihapus dari fakturnya, setelah disetujui.
+
+**Letak:** tombol **Hapus Piutang** di faktur yang lewat jatuh tempo · Penagihan ▸ Pelanggan ▸ Piutang Dihapus
+
+1. Sekali saja: pilih akun bebannya di Pengaturan, bagian **Piutang Tak Tertagih**.
+2. Klik **Hapus Piutang**, pilih alasannya, unggah buktinya, lalu klik **Minta Persetujuan**.
+3. Setelah disetujui, jurnalnya dibuat sendiri dan fakturnya berpita **Piutang Dihapus**.
+
+- Fakturnya tidak dianggap dibayar: tidak ada komisi, dan tidak terhitung uang masuk.
+- Ternyata dibayar juga? Klik **Pulihkan**, lalu catat pembayarannya seperti biasa.
+- Penyetujunya diatur di kategori persetujuan **Penghapusan Piutang**. Bila kosong, atasan pengajunya yang memutuskan.
+- PPN Keluaran tidak dibalik. Pastikan perlakuan pajaknya ke konsultan pajak.
+- Pelanggannya tidak lagi terhitung menunggak, jadi beri tahu Penjualan.
+
 ## Pinjaman
 
 `clickerp_account_loan` — Jadwal angsuran, jurnal otomatis, dan analisis pinjaman.
@@ -205,13 +222,15 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 
 1. Isi data pinjaman, atau terapkan preset.
 2. Klik **Hitung** untuk membuat jadwal angsuran.
-3. Klik **Validasi**. Bila muncul **Pencairan belum dicatat**, klik **Cocokkan** pada mutasi bank yang ditawarkan.
+3. Klik **Validasi**. Setelah mutasi banknya diimpor, klik **Cocokkan** untuk pencairan dan tiap angsurannya.
 4. Bila lunas lebih awal, klik **Tutup**.
 
 **Kemampuan**
 
 - Anuitas dan pokok tetap
-- Uang pencairan dicatat satu kali. Rekening yang memakai mutasi menunggu mutasinya; kas dan akun lain dibukukan saat **Validasi**. Pinjaman lama ditandai **Sudah Dicatat Sebelumnya**
+- Pencairan dan angsurannya dicatat satu kali. Rekening yang memakai mutasi menunggu mutasinya, lalu **Cocokkan** membukukan pokok dan bunganya sekaligus; kas dan akun lain dibukukan sendiri.
+- Angsuran yang menunggu lebih dari tiga hari diingatkan. Harinya diatur di Pengaturan Akuntansi
+- Pinjaman lama ditandai **Sudah Dicatat Sebelumnya**
 - Posting angsuran jatuh tempo
 - Preset isian
 

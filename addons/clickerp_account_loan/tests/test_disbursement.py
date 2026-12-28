@@ -77,7 +77,7 @@ class TestLoanDisbursement(TransactionCase):
 
     def test_installment_is_never_taken_for_the_disbursement(self):
         loan = self._loan(duration=1, interest_rate=0, date=date(2019, 1, 1))
-        self.env['account.loan']._cron_post_installments()
+        loan.line_ids.action_book_without_mutation()
         self.assertEqual(loan.line_ids.state, 'posted')
         loan.invalidate_recordset()
         self.assertTrue(loan.disbursement_pending)

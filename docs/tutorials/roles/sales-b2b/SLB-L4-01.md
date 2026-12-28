@@ -26,11 +26,11 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Scorecard satu sales yang punya target bulan ini dan puluhan penawaran terbuka."
-last_verified_at: "2026-12-27"
-friction_level: moderate
-current_step_count: 7
+last_verified_at: "2026-12-28"
+friction_level: smooth
+current_step_count: 4
 automation_potential: partial
-friction_refs: [FRIC-KPI-02]
+friction_refs: []
 key_buttons: ["Perbarui"]
 evidence_files:
   - addons/clickerp_sales_marketing_report/models/page.py
@@ -57,19 +57,16 @@ Tiga penawaran yang cukup untuk menutupnya sudah dikirim sejak tanggal 5. Dua su
 
 1. Masuk sebagai sales, lalu buka **Laporan Penjualan ▸ Scorecard Sales**.
 2. Ganti bulannya beberapa kali. Cari satu bulan yang **Penjualan Bersih**-nya belum mencapai target.
-3. Hitung kekurangannya, lalu lanjutkan dari langkah 3.
+3. Baca kolom **Sisa**. Daftar penawarannya hanya tampil untuk bulan berjalan.
 
 Menyaring dan membaca tidak mengubah data.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Buka **Scorecard Sales**. Pastikan periodenya **Bulanan** dan bulannya benar. Klik **Perbarui** bila jamnya sudah lama.
-2. Di **Target dan Pencapaian**, lihat kolom **Kemajuan**. Dahulukan metrik yang kemajuannya rendah dan **Bobot**-nya besar.
-3. Hitung kekurangannya: target dikurangi hasil. Bagi dengan **Win Rate** untuk perkiraan kasar nilai penawaran yang perlu dikejar. Kurang 40 juta dengan Win Rate 20% berarti sekitar 200 juta.
-4. Buka **Sales ▸ Order ▸ Penawaran**. Biarkan saringan **Penawaran Saya**, tambahkan **Untuk Dikonfirmasi**, lalu klik judul kolom **Total** sampai nilai terbesar di atas.
-5. Ambil sampai nilainya cukup. Utamakan yang barangnya siap dikirim bulan ini dan pelanggannya pernah membeli.
-6. Buka **Insights ▸ Rekomendasi**. Penawaran Anda yang hampir berakhir atau belum dijawab ada di sana.
-7. Untuk setiap penawaran yang dipilih, klik **Aktivitas** dan jadwalkan telepon atau pesan di minggu ini.
+2. Di **Target dan Pencapaian**, baca kolom **Sisa**. Dahulukan metrik yang sisanya besar dan **Bobot**-nya besar.
+3. Bagi sisanya dengan **Win Rate** untuk perkiraan kasar nilai penawaran yang perlu dikejar. Sisa 40 juta dengan Win Rate 20% berarti sekitar 200 juta.
+4. Di **Penawaran untuk Dikejar**, pilih sampai nilainya cukup. Klik **Jadwalkan Tindak Lanjut** di tiap barisnya, lalu simpan untuk minggu ini.
 
 > **Estafet ke Manajer Penjualan:** bila seluruh penawaran terbuka pun tidak cukup, katakan sekarang. Yang dibutuhkan adalah prospek baru, bukan tindak lanjut.
 
@@ -77,6 +74,8 @@ Menyaring dan membaca tidak mengubah data.
 
 - **Penjualan Bersih dihitung dari faktur, bukan pesanan.** Pesanan yang dikonfirmasi tanggal 29 tetapi difakturkan bulan depan masuk ke bulan depan.
 - **Win Rate dihitung dari jumlah penawaran, bukan nilainya.** Karena itu hasil bagi di langkah 3 hanya patokan.
+- **Urutan daftarnya tetap:** yang masa berlakunya hampir habis, lalu yang barangnya siap, lalu yang nilainya terbesar. Sebabnya ditulis di kolom **Keterangan**.
+- **Yang tampil hanya penawaran terkirim,** paling banyak sepuluh, dan hanya selama target uangnya belum tercapai.
 - **Skor satu metrik paling tinggi 120%.** Satu metrik yang sangat bagus tidak bisa menutup yang lain sepenuhnya.
 - **Sales hanya melihat angkanya sendiri** dan tidak bisa mengubah targetnya.
 
@@ -86,6 +85,7 @@ Menyaring dan membaca tidak mengubah data.
 |---|---|---|
 | "Belum ada target" | Target bulan ini belum diisi | Minta Manajer Penjualan mengisinya di menu **Target** |
 | Pesanan sudah banyak, tetapi Penjualan Bersih rendah | Barangnya belum dikirim atau belum difakturkan | Tanyakan ke Admin Penjualan. Mungkin yang dikejar adalah pengiriman, bukan penawaran |
+| **Penawaran untuk Dikejar** tidak ada | Targetnya sudah tercapai, bulannya bukan bulan berjalan, atau targetnya bukan rupiah | Lihat penawarannya di **Sales ▸ Order ▸ Penawaran** |
 | Penawaran terbesar sudah lewat masa berlaku | Terlalu lama tidak ditindaklanjuti | Pastikan pelanggan masih butuh, lalu klik **Buat Revisi** dengan harga dan masa berlaku baru |
 | Angkanya terasa salah | Ada dokumen yang tercatat atas nama lain | Klik angkanya di **Semua Metrik** untuk melihat dokumennya |
 

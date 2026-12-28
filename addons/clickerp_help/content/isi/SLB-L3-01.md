@@ -41,6 +41,7 @@ Jangan klik **Kirim** pada kontak yang memakai alamat email sungguhan.
 - **Selama direvisi, pelanggan tidak bisa menyetujui versi lama.** Jangan membiarkan revisi menggantung.
 - **Harga di bawah batas menahan pengiriman dan konfirmasi.** Batasnya terlihat di kolom **Batas Bawah** pada jendela Ajukan Diskon.
 - **Pengaju tidak bisa memutuskan pengajuannya sendiri.** Bila pengajunya penyetuju diskon, atasannya yang juga penyetuju diskon yang memutuskan. Hanya penyetuju tanpa atasan seperti itu yang boleh memutuskan sendiri. Paket Manajer Penjualan saja belum memuat hak itu; administrator memberikannya terpisah.
+- **Termin atau DP yang tertahan ikut diajukan** di jendela diskon yang sama, lalu diputuskan penyetujunya masing-masing.
 - **Diskon yang lebih besar bisa naik ke tingkat berikutnya**, terlihat dari status **Perlu persetujuan (besar)**.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

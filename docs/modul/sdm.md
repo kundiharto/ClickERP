@@ -11,6 +11,7 @@ Data karyawan, absensi, cuti, penggajian, penilaian, dan kinerja kerja. Data pri
 | [Payroll](#payroll) | Struktur gaji, slip gaji, pay run, dan jurnal. |
 | [Kebijakan Penggajian](#kebijakan-penggajian) | Aturan perusahaan untuk lembur, terlambat, tidak hadir, uang harian, dan kirim slip. |
 | [Kendali Penggajian](#kendali-penggajian) | Pemeriksaan dua orang, kejanggalan, penjelasan slip, kasbon, dan batas pengeluaran. |
+| [Rekap Setoran](#rekap-setoran) | BPJS dan PPh 21 yang harus disetor, dengan tenggat dan statusnya. |
 | [Komisi Penjualan](#komisi-penjualan) | Komisi dari faktur yang sudah lunas, sampai masuk ke slip gaji. |
 | [Payroll Indonesia](#payroll-indonesia) | BPJS, PPh 21, dan THR di atas Payroll. |
 | [Penilaian kinerja](#penilaian-kinerja) | Siklus penilaian, sasaran, dan umpan balik 360°. |
@@ -40,7 +41,7 @@ Buka **Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan**. Anda dipandu satu lang
 
 **Untuk setiap karyawan: Kepegawaian Saya**
 
-Satu layar untuk absensi, saldo cuti, lembur, slip gaji, dokumen, barang kantor, dan kegiatan milik sendiri, lengkap dengan tombol pengajuannya. Atasan juga melihat apa yang menunggu keputusannya. Data yang belum ada ditulis belum ada, bukan nol.
+Satu layar untuk absensi, jadwal shift, saldo cuti, lembur, slip gaji, dokumen, barang kantor, dan kegiatan milik sendiri, lengkap dengan tombol pengajuannya. Atasan juga melihat apa yang menunggu keputusannya. Data yang belum ada ditulis belum ada, bukan nol.
 
 **Karyawan baru sampai siap digaji**
 
@@ -109,6 +110,10 @@ Berkas yang sama boleh diunggah lagi: yang sudah ada dilewati. Absen yang dicata
 **Absen dari Kepegawaian Saya**
 
 Kartu **Absensi** punya tombol **Absen Masuk** dan **Absen Keluar**, bila perusahaannya mengizinkan absen dari aplikasi. Lokasi dan foto mengikuti aturan yang sama dengan bilah atas. Bila sudah absen dari kios, tombolnya tidak membalik absen itu.
+
+**Jadwal Saya**
+
+Kartu di Kepegawaian Saya menampilkan shift tujuh hari ke depan dan shift terbuka yang cocok dengan perannya, dengan tombol **Saya Ambil** dan **Minta Tukar**. Karyawan tidak perlu akses Planning, dan nama rekannya tidak disebut. Kartunya hilang bila tidak ada shift.
 
 **Koreksi dan masalah absensi**
 
@@ -304,6 +309,30 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 - Tarif pajak dan BPJS bawaannya hanya untuk mencoba. [Aturan hitungannya](../hcm/PAYROLL_RULES.md) menyebut apa yang harus dipastikan dulu.
 - Bila gaji tidak dijurnal, piutang kasbon di pembukuan tidak berkurang sendiri.
 - **Baru diuji dengan data contoh.** Bandingkan satu bulan dengan hitungan Anda sekarang sebelum dipakai.
+
+## Rekap Setoran
+
+`clickerp_hcm_payroll` — Jumlah BPJS Kesehatan, BPJS Ketenagakerjaan, dan PPh 21 yang harus disetor tiap bulan.
+
+**Letak:** Payroll ▸ Slip Gaji ▸ Rekap Setoran · Penagihan ▸ Akuntansi ▸ Rekap Setoran Gaji · tombol **Setoran** di pay run
+
+**Cara memakai**
+
+1. Kunci atau validasi gajinya. Ketiga jumlahnya langsung tercatat, dan penerimanya mendapat satu tugas untuk tiap setoran.
+2. Bayar sejumlah **Belum Disetor**, lalu bukukan ke akun utangnya. Tugasnya selesai sendiri.
+3. Dibayar tanpa pembukuan di sini? Isi **Nomor Bukti**, lalu klik **Sudah Disetor**.
+
+**Aturannya**
+
+- Tenggat, penerima, dan selisih pembulatannya diatur di **Kebijakan SDM ▸ Penggajian**. Pastikan tanggalnya ke aturan yang berlaku.
+- BPJS Kesehatan bisa jatuh tempo di bulan gajinya sendiri: nyalakan **BPJS Kesehatan Dibayar di Bulan yang Sama**.
+- Pay run tambahan dan koreksi ikut dihitung. Setoran sebagian tetap terbuka dengan sisanya.
+- Rincian per karyawan hanya untuk petugas gaji. Akuntan melihat jumlahnya saja.
+
+**Batasan saat ini**
+
+- Pembayaran hanya dikenali bila aturan gajinya punya akun utang.
+- Denda, bunga, dan hari libur tidak diperhitungkan.
 
 ## Komisi Penjualan
 

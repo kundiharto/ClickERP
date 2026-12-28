@@ -9,9 +9,13 @@ level: L1
 category: daily_ops
 modules: [clickerp_payroll, clickerp_payroll_id]
 menu_paths:
+  - "Payroll ▸ Slip Gaji ▸ Rekap Setoran"
   - "Payroll ▸ Laporan ▸ Slip Gaji ▸ Slip Gaji"
   - "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan"
 deep_links:
+  - label: "Buka Rekap Setoran"
+    url: "/odoo/action-clickerp_hcm_payroll.action_deposit"
+    required_permissions: [clickerp_payroll.group_payroll_user, clickerp_roles.group_business_view]
   - label: "Buka Laporan Slip Gaji"
     url: "/odoo/action-clickerp_payroll.action_report_payslip_lines"
     required_permissions: [clickerp_payroll.group_payroll_user, clickerp_roles.group_business_view]
@@ -19,16 +23,16 @@ deep_links:
     url: "/odoo/action-clickerp_payroll_id.action_tax_recap"
     required_permissions: [clickerp_payroll.group_payroll_manager]
 tags: [bpjs kesehatan, bpjs ketenagakerjaan, pph 21, setoran, iuran, jht]
-required_permissions: [clickerp_payroll.group_payroll_user]
+required_permissions: [clickerp_payroll.group_payroll_user, clickerp_roles.group_business_view]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pay run bulan lalu yang sudah dikunci."
 last_verified_at: "2026-12-28"
-friction_level: moderate
-current_step_count: 7
+friction_level: smooth
+current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-BPJS-01]
-key_buttons: ["Hitung Ulang"]
+friction_refs: []
+key_buttons: ["Sudah Disetor"]
 evidence_files:
   - addons/clickerp_payroll_id/models/tax_recap.py
 ---
@@ -51,43 +55,39 @@ Seorang karyawan masuk rumah sakit, dan kartunya tidak aktif karena iurannya men
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Laporan ▸ Slip Gaji**. Ganti saringannya menjadi **Divalidasi / Dibayar**, lalu kelompokkan menurut **Aturan** dan **Pay Run**.
-2. Cari baris BPJS, JHT, Jaminan Pensiun, JKK, JKM, dan PPh 21. Laporan ini hanya dibaca.
+1. Buka **Payroll ▸ Slip Gaji ▸ Rekap Setoran**. Baca jumlah, tenggat, dan statusnya.
+2. Buka satu baris dan lihat rinciannya. Jangan klik **Sudah Disetor** saat berlatih.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Pastikan gajinya sudah dikunci. Angka yang masih bisa berubah jangan disetor.
-2. Buka **Laporan ▸ Slip Gaji**, pilih saringan **Divalidasi / Dibayar**, lalu kelompokkan menurut **Aturan** dan **Pay Run**.
-3. Catat tiga jumlah untuk bulan itu:
-   - **BPJS Kesehatan:** bagian perusahaan ditambah bagian karyawan
-   - **BPJS Ketenagakerjaan:** JHT, Jaminan Pensiun, JKK, dan JKM
-   - **PPh 21**
-4. Cocokkan dengan tagihan di situs BPJS. Bila berbeda, periksa karyawan yang masuk, keluar, atau gajinya berubah bulan itu.
+1. Kunci gajinya. Tiga setoran bulan itu langsung tercatat di **Payroll ▸ Slip Gaji ▸ Rekap Setoran**: BPJS Kesehatan, BPJS Ketenagakerjaan, dan PPh 21, lengkap dengan tenggatnya.
+2. Cocokkan jumlahnya dengan tagihan di situs BPJS. Bila berbeda, periksa karyawan yang masuk, keluar, atau gajinya berubah bulan itu.
 
-> **Estafet ke Akuntan:** kirim ketiga jumlahnya beserta kode bayarnya. Akuntan membayar, lalu membukukan mutasinya ke akun utang BPJS dan pajak yang sama.
+> **Estafet ke Akuntan:** ia mendapat satu tugas untuk tiap setoran di **Pekerjaan Saya**. Kirim kode bayarnya.
 
-5. Akuntan memastikan saldo utang BPJS dan PPh 21 untuk bulan itu kembali nol.
-6. Laporkan PPh 21 di Coretax, bersama [PPh lainnya](/help/FIN-L1-05).
-7. Simpan bukti setornya. Di akhir tahun, pakai **Rekap Pajak Tahunan** untuk bukti potong tiap karyawan.
+3. **Akuntan:** bayar sejumlah **Belum Disetor**, lalu bukukan mutasinya ke akun utang yang sama. Tugasnya selesai sendiri.
+4. Laporkan PPh 21 di Coretax, bersama [PPh lainnya](/help/FIN-L1-05).
+5. Simpan bukti setornya. Di akhir tahun, pakai **Rekap Pajak Tahunan** untuk bukti potong tiap karyawan.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Bagian perusahaan bukan potongan gaji.** Ia menjadi biaya, tetapi disetor bersama bagian karyawan.
-- **Tanggal batasnya tidak dijaga aplikasi.** Umumnya BPJS Kesehatan tanggal 10, BPJS Ketenagakerjaan dan PPh 21 tanggal 15 bulan berikutnya. Pastikan ke sumber resminya.
+- **Tenggatnya diatur di Kebijakan SDM ▸ Penggajian.** Bawaannya BPJS Kesehatan tanggal 10, BPJS Ketenagakerjaan dan PPh 21 tanggal 15 bulan berikutnya. Bila iuran BPJS Kesehatan Anda dibayar di bulan gajinya sendiri, nyalakan **BPJS Kesehatan Dibayar di Bulan yang Sama**. Pastikan ke sumber resminya, karena aturannya bisa berubah.
+- **Rekapnya per bulan, bukan per pay run.** Pay run tambahan dan slip koreksi ikut dihitung. Setoran sebagian tetap **Belum Disetor** dengan sisanya.
+- **Akuntan melihat jumlahnya saja.** Rincian per karyawan hanya terbuka bagi petugas gaji.
 - **Tarif bawaannya hanya untuk mencoba** sampai diperiksa Manajer Keuangan.
-- **Saringan bawaannya hanya Dibayar.** Gaji yang sudah dikunci tetapi belum dibayar tidak tampil sebelum saringannya diganti.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Jumlahnya beda dengan tagihan BPJS | Karyawan baru atau keluar belum dilaporkan di situs BPJS | Laporkan perubahannya di sana, lalu cocokkan lagi |
-| Utangnya tidak pernah nol | Pembayarannya dibukukan ke akun biaya | Minta akuntan memindahkannya ke akun utang |
+| Sudah dibayar, tetapi tetap **Belum Disetor** | Pembayarannya dibukukan ke akun lain, atau aturan gajinya belum punya akun utang | Pindahkan ke akun utangnya. Atau isi **Nomor Bukti**, lalu klik **Sudah Disetor** |
+| Muncul lagi sebagai **Belum Disetor** | Ada slip koreksi yang menambah jumlahnya | Setor kekurangannya saja |
 | Seorang karyawan belum punya nomor BPJS | Datanya belum lengkap | Daftarkan segera, dan isi nomornya di data karyawannya |
 | Terlambat menyetor | Lewat batasnya | Setor hari itu juga, dan catat dendanya terpisah. Denda bukan tanggungan karyawan |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Ketiga jumlah yang disetor sama dengan laporannya.
-- [ ] Saldo utangnya untuk bulan itu nol.
+- [ ] Ketiga setoran bulan itu berstatus **Sudah Disetor**.
 - [ ] Bukti setor tersimpan di folder bulannya.

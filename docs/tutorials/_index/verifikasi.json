@@ -915,8 +915,8 @@
    "addons/clickerp_hcm/models/onboarding.py": "cde227982a8aea17",
    "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
-   "addons/clickerp_sign/models/request.py": "44dcccf0f41d712b",
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "addons/clickerp_sign/models/request.py": "6fe7d56d64504262",
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "E2E-L3-01": {
@@ -932,6 +932,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -958,6 +959,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -1165,9 +1167,9 @@
   "files": {
    "addons/clickerp_order_supply/models/need.py": "d2dbb60b1bcdd67b",
    "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
-   "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
-   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
+   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "E2E-L3-02": {
@@ -1428,6 +1430,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -1614,7 +1617,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "E2E-L3-04": {
@@ -1630,6 +1633,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -1667,6 +1671,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2241,7 +2246,7 @@
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "E2E-L4-01": {
@@ -2257,6 +2262,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2289,11 +2295,13 @@
     "route_url": "/odoo/action-clickerp_account_closing.action_closing",
     "required_permissions": [
      "account.group_account_manager",
-     "account.group_account_user"
+     "account.group_account_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "partial",
@@ -2319,6 +2327,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2340,6 +2349,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2361,6 +2371,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2382,6 +2393,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2510,7 +2522,7 @@
   },
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "0afcdd901445ad48",
-   "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
+   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966",
    "addons/clickerp_bank_reconcile/__manifest__.py": "37da3f698aab595f"
   }
  },
@@ -2527,6 +2539,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2680,7 +2693,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "FIN-L1-01": {
@@ -2696,6 +2709,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2758,6 +2772,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2879,6 +2894,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -2910,7 +2926,8 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
@@ -2966,7 +2983,7 @@
   },
   "files": {
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
-   "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
+   "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
    "docs/pajak-indonesia.md": "2bb057942134684d"
   }
  },
@@ -2977,7 +2994,8 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Laporan PPh",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
@@ -2993,11 +3011,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3043,6 +3063,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3072,6 +3093,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3089,7 +3111,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "9b37152a66a7446a"
+   "docs/modul/keuangan.md": "71901b1dbea1ac82"
   }
  },
  "FIN-L2-01": {
@@ -3105,6 +3127,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3136,11 +3159,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3153,11 +3178,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3191,6 +3218,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3222,11 +3250,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3258,6 +3288,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3284,6 +3315,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3353,6 +3385,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3371,6 +3404,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3407,6 +3441,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3457,6 +3492,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3494,6 +3530,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3523,6 +3560,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3554,11 +3592,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3621,6 +3661,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3647,6 +3688,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3692,6 +3734,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3731,11 +3774,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Pinjaman",
     "route_url": "/odoo/action-clickerp_account_loan.action_loan",
     "required_permissions": [
-     "account.group_account_user"
+     "account.group_account_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3759,6 +3804,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3774,6 +3820,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3796,7 +3843,7 @@
    }
   },
   "files": {
-   "addons/clickerp_account_loan/models/loan.py": "ee39b76795eb26a1"
+   "addons/clickerp_account_loan/models/loan.py": "21d69ba8400db5f0"
   }
  },
  "FIN-L3-01": {
@@ -3812,6 +3859,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3857,6 +3905,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3896,6 +3945,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3920,11 +3970,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong dari Pelanggan",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_withheld",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -3952,6 +4004,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -3989,6 +4042,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4074,6 +4128,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4110,6 +4165,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4138,42 +4194,6 @@
  "FIN-L3-06": {
   "verified_at": "2026-12-28",
   "screens": {
-   "account.menu_action_move_journal_line_form": {
-    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Entri Jurnal",
-    "route_url": "/odoo/entries",
-    "required_permissions": [
-     "account.group_account_readonly"
-    ],
-    "visible_to_roles": [
-     "clickerp_roles.role_accountant",
-     "clickerp_roles.role_finance_manager",
-     "clickerp_roles.role_director",
-     "clickerp_roles.role_admin"
-    ],
-    "implementation_status": "active",
-    "key_actions": [
-     "Baru",
-     "Rekam",
-     "Konfirmasi",
-     "Kirim",
-     "Cetak",
-     "Kirim WA",
-     "Bayar",
-     "Cetak Transaksi",
-     "Batalkan Transaksi",
-     "Pratinjau",
-     "Balikkan Entri",
-     "Nota Kredit",
-     "Batalkan Entry",
-     "Batal",
-     "Reset ke Draft",
-     "Kembalikan ke Draf",
-     "Kunci",
-     "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok"
-    ]
-   },
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "route_url": "/odoo/customer-invoices",
@@ -4184,6 +4204,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4221,6 +4242,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4234,7 +4256,8 @@
    }
   },
   "files": {
-   "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1"
+   "addons/clickerp_account_followup/models/bad_debt.py": "5fdc3462f70aa2f9",
+   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966"
   }
  },
  "FIN-L3-07": {
@@ -4250,6 +4273,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4281,11 +4305,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak yang Ditarik",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -4297,11 +4323,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -4314,11 +4342,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -4366,6 +4396,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4383,6 +4414,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4415,7 +4447,8 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Impor Nomor Coretax",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_number_import",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
@@ -4434,11 +4467,13 @@
     "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
     "required_permissions": [
-     "clickerp_l10n_id_tax.group_tax_user"
+     "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "active",
@@ -4463,7 +4498,7 @@
   }
  },
  "FIN-L4-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_account_followup.menu_followup_partners": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Tindak Lanjut",
@@ -4475,6 +4510,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4494,6 +4530,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4525,6 +4562,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4605,11 +4643,13 @@
     "route_url": "/odoo/action-clickerp_account_closing.action_closing",
     "required_permissions": [
      "account.group_account_manager",
-     "account.group_account_user"
+     "account.group_account_user",
+     "clickerp_roles.role_auditor"
     ],
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_admin"
     ],
     "implementation_status": "partial",
@@ -4664,6 +4704,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4693,6 +4734,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4709,6 +4751,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4730,6 +4773,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4751,6 +4795,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -4764,7 +4809,7 @@
    }
   },
   "files": {
-   "docs/modul/keuangan.md": "9b37152a66a7446a"
+   "docs/modul/keuangan.md": "71901b1dbea1ac82"
   }
  },
  "GDG-L1-01": {
@@ -5197,7 +5242,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "GDG-L3-05": {
@@ -5547,12 +5592,12 @@
    }
   },
   "files": {
-   "addons/clickerp_planning/models/planning.py": "28ce0ee704e657ba",
+   "addons/clickerp_planning/models/planning.py": "a2483c1eff4f9a7d",
    "addons/clickerp_roles/models/insight_setup.py": "0a480f8f76d9bbae"
   }
  },
  "HRG-L1-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_planning.menu_grid": {
     "menu_path": "Planning ▸ Jadwal ▸ Jadwal per Sumber Daya",
@@ -5633,7 +5678,7 @@
    }
   },
   "files": {
-   "addons/clickerp_planning/models/planning.py": "28ce0ee704e657ba",
+   "addons/clickerp_planning/models/planning.py": "a2483c1eff4f9a7d",
    "addons/clickerp_planning/wizard/wizard.py": "8868fb6fbf0ce098"
   }
  },
@@ -5776,13 +5821,53 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm/models/my_space.py": "4a1de616b45a7ebe",
-   "addons/clickerp_hcm/static/src/my_space/my_space.xml": "c54256c8bb128c25"
+   "addons/clickerp_hcm/models/my_space.py": "8ce970779948272c",
+   "addons/clickerp_hcm/static/src/my_space/my_space.xml": "5bfe4d90c28a02eb"
   }
  },
  "HRG-L1-07": {
   "verified_at": "2026-12-28",
   "screens": {
+   "clickerp_hcm_payroll.menu_deposit": {
+    "menu_path": "Payroll ▸ Slip Gaji ▸ Rekap Setoran",
+    "route_url": "/odoo/action-clickerp_hcm_payroll.action_deposit",
+    "required_permissions": [
+     "clickerp_payroll.group_payroll_user",
+     "clickerp_roles.group_business_view"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_hr",
+     "clickerp_roles.role_hr_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Sudah Disetor",
+     "Batalkan Tanda Setor",
+     "Unduh Excel"
+    ]
+   },
+   "clickerp_hcm_payroll.menu_deposit_account": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Rekap Setoran Gaji",
+    "route_url": "/odoo/action-clickerp_hcm_payroll.action_deposit",
+    "required_permissions": [
+     "account.group_account_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Sudah Disetor",
+     "Batalkan Tanda Setor",
+     "Unduh Excel"
+    ]
+   },
    "clickerp_payroll.menu_report_payslips": {
     "menu_path": "Payroll ▸ Laporan ▸ Slip Gaji ▸ Slip Gaji",
     "route_url": "/odoo/action-clickerp_payroll.action_report_payslip_lines",
@@ -6216,8 +6301,8 @@
   },
   "files": {
    "addons/clickerp_hcm/models/document.py": "f9fcc924ff094857",
-   "addons/clickerp_sign/models/request.py": "44dcccf0f41d712b",
-   "addons/clickerp_sign/wizard/wizard.py": "62d3946e928ff1ae"
+   "addons/clickerp_sign/models/request.py": "6fe7d56d64504262",
+   "addons/clickerp_sign/wizard/wizard.py": "2b071496dc92703b"
   }
  },
  "HRG-L2-06": {
@@ -6791,7 +6876,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "HRG-L2-16": {
@@ -6885,7 +6970,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "HRG-L2-18": {
@@ -6940,7 +7025,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "HRG-L3-01": {
@@ -7062,6 +7147,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -7668,7 +7754,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "c530b6f1f46ff4dc",
-   "docs/IZIN_DAN_PERAN.md": "2999e27cfe6f6bbe"
+   "docs/IZIN_DAN_PERAN.md": "28e413d34581fe81"
   }
  },
  "ITM-L1-03": {
@@ -7816,7 +7902,7 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "7d9314b89876e634"
+   "docs/modul/produktivitas.md": "a0f25303154d0fc2"
   }
  },
  "ITM-L1-04": {
@@ -7910,7 +7996,7 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "7d9314b89876e634"
+   "docs/modul/produktivitas.md": "a0f25303154d0fc2"
   }
  },
  "ITM-L1-05": {
@@ -8288,7 +8374,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "2999e27cfe6f6bbe"
+   "docs/IZIN_DAN_PERAN.md": "28e413d34581fe81"
   }
  },
  "ITM-L2-04": {
@@ -8384,6 +8470,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -8433,6 +8520,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -8482,6 +8570,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -8673,7 +8762,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "ITM-L2-08": {
@@ -8912,7 +9001,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "ITM-L2-09": {
@@ -9274,7 +9363,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "8c6e1f911186fb04"
+   "addons/clickerp_roles/__manifest__.py": "1661a5c4fa55fa07"
   }
  },
  "ITM-L3-06": {
@@ -9296,6 +9385,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -9957,7 +10047,7 @@
   }
  },
  "ITM-L4-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "crm.crm_menu_config": {
     "menu_path": "CRM ▸ Konfigurasi",
@@ -10089,8 +10179,8 @@
    }
   },
   "files": {
-   "addons/clickerp_website_crm/models/crm_lead.py": "3ab7b3293de85f21",
-   "addons/clickerp_website_crm/models/website.py": "0f9857aaf08fa2ca"
+   "addons/clickerp_website_crm/models/crm_lead.py": "af28f6fb752dbe52",
+   "addons/clickerp_website_crm/models/website.py": "8620b794aa1a1f47"
   }
  },
  "ITM-L4-04": {
@@ -10200,7 +10290,7 @@
   "files": {
    "addons/clickerp_approvals/models/request.py": "c033c2f0af4479c3",
    "addons/clickerp_approvals/views/request_views.xml": "c343b7bfff88605e",
-   "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6"
+   "addons/clickerp_project/models/my_work.py": "6257b6c2b7ab81af"
   }
  },
  "MGT-L2-01": {
@@ -10354,7 +10444,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "e4a802e2868cc06d"
+   "docs/modul/sdm.md": "bd0e347aa727aae4"
   }
  },
  "MGT-L4-01": {
@@ -10608,7 +10698,7 @@
    }
   },
   "files": {
-   "addons/clickerp_sales_marketing_report/models/page.py": "5dc41490be5bbcf6",
+   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2",
    "addons/clickerp_sales_marketing_report/models/snapshot.py": "6d8afb40d7e0cf28",
    "addons/clickerp_sales_marketing_report/models/target.py": "ee916b7642de9d2f"
   }
@@ -11047,7 +11137,7 @@
   }
  },
  "MGT-L4-09": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_inquiry_all": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry",
@@ -11166,9 +11256,9 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0",
+   "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd",
    "addons/clickerp_quotation/views/discount_views.xml": "ac339309188af017",
-   "addons/clickerp_sales_marketing_report/models/page.py": "5dc41490be5bbcf6"
+   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2"
   }
  },
  "MGT-L4-10": {
@@ -11183,6 +11273,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -11201,6 +11292,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -11222,6 +11314,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -11249,6 +11342,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -11298,6 +11392,7 @@
      "clickerp_roles.role_supply_manager",
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_production",
      "clickerp_roles.role_production_manager",
      "clickerp_roles.role_hr",
@@ -11333,8 +11428,8 @@
    }
   },
   "files": {
-   "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_roles/__manifest__.py": "8c6e1f911186fb04"
+   "addons/clickerp_account_reports/__manifest__.py": "65f8f03f898af966",
+   "addons/clickerp_roles/models/auditor.py": "055b7b706dcd6a8d"
   }
  },
  "PRD-L1-01": {
@@ -12642,7 +12737,7 @@
   },
   "files": {
    "addons/clickerp_field_service/models/task.py": "991ebd5aae98f58b",
-   "docs/kelola-kerja/README.md": "36516399bc2f40f6"
+   "docs/kelola-kerja/README.md": "599856a9449d298b"
   }
  },
  "QCK-L3-01": {
@@ -13167,12 +13262,12 @@
   },
   "files": {
    "addons/clickerp_pi_inquiry/models/line.py": "9b1b281275dc3dcc",
-   "addons/clickerp_pi_inquiry/models/quote.py": "14e4b5cae59cf52f",
+   "addons/clickerp_pi_inquiry/models/quote.py": "18f9b123ddc6bde9",
    "addons/clickerp_pi_pricing/models/quote.py": "2bbdac387570c728"
   }
  },
  "SLB-L1-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -13255,8 +13350,8 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6",
-   "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456"
+   "addons/clickerp_project/models/my_work.py": "6257b6c2b7ab81af",
+   "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216"
   }
  },
  "SLB-L1-04": {
@@ -13454,7 +13549,7 @@
   }
  },
  "SLB-L2-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -13521,12 +13616,12 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
-   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
-   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
+   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
+   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
   }
  },
  "SLB-L2-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -13592,13 +13687,13 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/exception.py": "a419cc085348c2d5",
+   "addons/clickerp_sale_control/models/exception.py": "5b0f3c830ef3cc4d",
    "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
-   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
+   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
   }
  },
  "SLB-L2-04": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -13665,12 +13760,12 @@
   },
   "files": {
    "addons/clickerp_quotation/models/composer.py": "376fb64d43a0e368",
-   "addons/clickerp_quotation/models/discount.py": "b3ac9b794a381a21",
-   "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0"
+   "addons/clickerp_quotation/models/discount.py": "eb31917f43403563",
+   "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd"
   }
  },
  "SLB-L3-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -13736,13 +13831,13 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/discount_wizard.py": "fab4f312753737e0",
-   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
+   "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd",
+   "addons/clickerp_quotation/models/price_hold.py": "cbe45f7b93559e68",
    "addons/clickerp_quotation/models/revision.py": "de83ec2376294761"
   }
  },
  "SLB-L3-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -13784,8 +13879,8 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/price_hold.py": "2d477bba55cff1c6",
-   "addons/clickerp_sale_control/models/sale_order.py": "c0760fe96d167ae1"
+   "addons/clickerp_quotation/models/price_hold.py": "cbe45f7b93559e68",
+   "addons/clickerp_sale_control/models/sale_order.py": "a05b3da3080857a4"
   }
  },
  "SLB-L3-03": {
@@ -13910,7 +14005,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "e42576f500bfa497"
+   "docs/modul/penjualan-layanan.md": "f11c270dd6a5849f"
   }
  },
  "SLB-L3-04": {
@@ -13940,7 +14035,7 @@
   }
  },
  "SLB-L4-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -14050,7 +14145,7 @@
   },
   "files": {
    "addons/clickerp_sales_marketing_report/lib/metrics.py": "e136d4c83ef95f5e",
-   "addons/clickerp_sales_marketing_report/models/page.py": "5dc41490be5bbcf6"
+   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2"
   }
  },
  "SLB-L4-02": {
@@ -14356,7 +14451,7 @@
   }
  },
  "SLP-L3-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_workspace": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -14418,7 +14513,7 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_inquiry/models/inquiry.py": "1cd1f09c09d81156",
+   "addons/clickerp_pi_inquiry/models/inquiry.py": "f28c4742d6d5e68c",
    "addons/clickerp_pi_sourcing/models/discovery.py": "9ecf6c9dba7ad72c"
   }
  },
@@ -14435,6 +14530,7 @@
     "visible_to_roles": [
      "clickerp_roles.role_accountant",
      "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_auditor",
      "clickerp_roles.role_director",
      "clickerp_roles.role_admin"
     ],
@@ -14601,8 +14697,8 @@
    "addons/clickerp_pi_inquiry/models/crm_lead.py": "0273d328ccc27400",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
-   "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "02bc48a615837612"
+   "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "b8b757b0d40cc4c4"
   }
  }
 }

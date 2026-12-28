@@ -7,7 +7,7 @@
             <form>
                 <div class="alert alert-info" role="status" invisible="record_count &lt; 2">
                     <b><field name="record_count" class="oe_inline"/> dokumen dipilih.</b> Tiap dokumen mendapat permintaannya sendiri.
-                    Kosongkan kontak di baris pertama agar diisi dari kontak tiap dokumen.
+                    <span invisible="not subject_role_name">Kosongkan kontak untuk peran <b><field name="subject_role_name" class="oe_inline"/></b> agar diisi dari kontak tiap dokumen.</span>
                 </div>
                 <group>
                     <group>

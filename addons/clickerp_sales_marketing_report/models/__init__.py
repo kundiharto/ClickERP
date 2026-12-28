@@ -9,6 +9,7 @@ from . import report
 from . import snapshot
 from . import export
 from . import page
+from . import chase
 from . import ready
 from . import widgets
 from . import my_work

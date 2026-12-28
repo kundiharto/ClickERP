@@ -61,6 +61,11 @@ class AccountReport(models.Model):
         ('general_ledger', 'Buku Besar'), ('trial_balance', 'Neraca Saldo'), ('partner_ledger', 'Buku Besar Mitra'),
         ('aged_receivable', 'Umur Piutang'), ('aged_payable', 'Umur Hutang')], string='Penangan khusus ClickERP')
 
+    @api.model
+    def _clickerp_masked_lines(self):
+        """Domain item jurnal yang rinciannya tidak boleh dilihat pembaca ini, tetapi angkanya tetap dihitung di laporan. None = semua boleh dilihat."""
+        return None
+
     # ------------------------------------------------------------------ opsi
     def _clickerp_options(self, user_options=None):
         self.ensure_one()

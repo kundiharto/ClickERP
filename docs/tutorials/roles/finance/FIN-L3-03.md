@@ -17,7 +17,7 @@ deep_links:
     required_permissions: [account.group_account_readonly]
   - label: "Buka Bukti Potong dari Pelanggan"
     url: "/odoo/action-clickerp_l10n_id_tax.action_withheld"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [pph 23, bukti potong, kurang bayar, potongan pajak, jasa, transfer, rekonsiliasi]
 required_permissions: [clickerp_l10n_id_tax.group_tax_user]
 visibility: role_restricted

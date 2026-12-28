@@ -8,3 +8,4 @@ from . import test_export
 from . import test_ready
 from . import test_widget
 from . import test_target_next_month
+from . import test_chase

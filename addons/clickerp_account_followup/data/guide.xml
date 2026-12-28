@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_bad_debt_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_bad_debt_waiting</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.bad.debt')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Menunggu persetujuan</field>
+        <field name="body">Belum ada yang dibukukan, dan fakturnya tetap ditagih seperti biasa.</field>
+        <field name="steps">Penyetujunya memutuskan di aplikasi Persetujuan.
+Pelanggan membayar selagi menunggu? Catat pembayarannya; yang dihapus hanya sisanya.</field>
+    </record>
+    <record id="guide_bad_debt_posted" model="clickerp.guide.rule">
+        <field name="code">guide_bad_debt_posted</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.bad.debt')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'posted')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Piutang sudah dihapus</field>
+        <field name="body">Sisanya menjadi beban. Uangnya tidak dihitung sebagai penerimaan dan tidak menghasilkan komisi. PPN Keluarannya tidak dibalik: pastikan perlakuan pajaknya ke konsultan pajak.</field>
+        <field name="steps">Ternyata dibayar juga? Klik “Pulihkan”, lalu catat pembayarannya di faktur.</field>
+    </record>
+    <record id="guide_bad_debt_refused" model="clickerp.guide.rule">
+        <field name="code">guide_bad_debt_refused</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.bad.debt')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('refused', 'canceled'))]</field>
+        <field name="level">info</field>
+        <field name="sequence">10</field>
+        <field name="title">Tidak jadi dihapus</field>
+        <field name="body">Tidak ada jurnal yang dibuat, dan fakturnya tetap ditagih.</field>
+        <field name="steps">Masih perlu dihapus? Buka fakturnya, lalu klik “Hapus Piutang”.</field>
+    </record>
+    <record id="guide_bad_debt_restored" model="clickerp.guide.rule">
+        <field name="code">guide_bad_debt_restored</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.bad.debt')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'restored')]</field>
+        <field name="level">success</field>
+        <field name="sequence">10</field>
+        <field name="title">Piutang dipulihkan</field>
+        <field name="body">Jurnal penghapusannya sudah dibalik dan fakturnya kembali harus dibayar.</field>
+        <field name="steps">Buka fakturnya, lalu catat pembayarannya atau cocokkan mutasi banknya.</field>
+    </record>
+    <record id="guide_bad_debt_new" model="clickerp.guide.rule">
+        <field name="code">guide_bad_debt_new</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.bad.debt')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'new')]</field>
+        <field name="level">action</field>
+        <field name="sequence">10</field>
+        <field name="title">Pengajuan belum dikirim</field>
+        <field name="body">Belum ada yang berubah di fakturnya.</field>
+        <field name="steps">Pilih alasannya dan lampirkan buktinya.
+Klik “Minta Persetujuan”.</field>
+        <field name="highlight_fields">reason</field>
+    </record>
+</odoo>

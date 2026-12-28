@@ -130,12 +130,12 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 - Kasus dikelompokkan dari **L1** (rutin harian) sampai **L4** (kendali dan strategi), ditambah rantai kerja lintas peran
 - Tautan ke layar hanya aktif bila Anda berhak membukanya
-- Tab **PR Otomasi & Friction** hanya untuk manajer dan administrator. Daftarnya dipasang terpisah; tanpa itu tab hanya berisi usulan pengguna
+- Tab **PR Otomasi & Friction** hanya untuk manajer dan administrator. Yang belum selesai tampil lebih dulu; saring menurut status, prioritas, aplikasi, atau ukuran pekerjaannya, lalu balik per halaman. Daftarnya dipasang terpisah; tanpa itu tab hanya berisi usulan pengguna
 - Kasus yang belum ditulis tetap punya halaman yang menjelaskan masalah dan statusnya
 
 **Batasan**
 
-- Semua 178 kasus sudah ditulis. Empat di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat, kunjungan web yang berujung permintaan, pesangon, dan pencatatan pesaing. Batasnya ditulis di awal setiap panduan.
+- Semua 178 kasus sudah ditulis. Dua di antaranya memakai jalan sementara karena fiturnya belum ada: sewa alat dan pesangon. Batasnya ditulis di awal setiap panduan.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 

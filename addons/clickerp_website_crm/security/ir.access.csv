@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_page_report_designer,Rekap halaman: pengelola situs,clickerp.web.page.report,website.group_website_designer,cru,"[('create_uid', '=', user.id)]"
+access_page_line_designer,Baris rekap halaman: pengelola situs,clickerp.web.page.line,website.group_website_designer,r,"[('create_uid', '=', user.id)]"
+access_source_line_designer,Baris rekap sumber: pengelola situs,clickerp.web.source.line,website.group_website_designer,r,"[('create_uid', '=', user.id)]"
+access_search_import_designer,Jendela impor Search Console: pengelola situs,clickerp.web.search.import,website.group_website_designer,cru,"[('create_uid', '=', user.id)]"
+access_search_batch_designer,Berkas Search Console: pengelola situs,clickerp.web.search.batch,website.group_website_designer,rd,
+access_search_line_designer,Angka Search Console: pengelola situs,clickerp.web.search.line,website.group_website_designer,rd,
+access_page_report_sales,Rekap halaman: penjualan dan pemasaran,clickerp.web.page.report,sales_team.group_sale_salesman_all_leads,cru,"[('create_uid', '=', user.id)]"
+access_page_line_sales,Baris rekap halaman: penjualan dan pemasaran,clickerp.web.page.line,sales_team.group_sale_salesman_all_leads,r,"[('create_uid', '=', user.id)]"
+access_source_line_sales,Baris rekap sumber: penjualan dan pemasaran,clickerp.web.source.line,sales_team.group_sale_salesman_all_leads,r,"[('create_uid', '=', user.id)]"
+access_search_import_sales,Jendela impor Search Console: penjualan dan pemasaran,clickerp.web.search.import,sales_team.group_sale_salesman_all_leads,cru,"[('create_uid', '=', user.id)]"
+access_search_batch_sales,Berkas Search Console: penjualan dan pemasaran,clickerp.web.search.batch,sales_team.group_sale_salesman_all_leads,rd,
+access_search_line_sales,Angka Search Console: penjualan dan pemasaran,clickerp.web.search.line,sales_team.group_sale_salesman_all_leads,rd,
+limit_search_batch_company,Berkas Search Console menurut perusahaan situsnya,clickerp.web.search.batch,,crud,"[('website_id.company_id', 'in', company_ids)]"
+limit_search_line_company,Angka Search Console menurut perusahaan situsnya,clickerp.web.search.line,,crud,"[('batch_id.website_id.company_id', 'in', company_ids)]"

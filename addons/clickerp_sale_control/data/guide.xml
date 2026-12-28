@@ -78,7 +78,8 @@ Dipakai untuk pesanan lain: pasang kreditnya di faktur pesanan itu.</field>
         <field name="title">Menunggu keputusan Anda</field>
         <field name="body">Sales meminta syarat di luar standar. Persetujuan gugur sendiri bila nilainya naik atau syaratnya menjadi lebih berisiko.</field>
         <field name="steps">Bandingkan yang diminta dengan standarnya, lalu lihat piutang pelanggan.
-Klik “Setujui”, atau tulis alasannya lalu klik “Tolak”.</field>
+Klik “Setujui”, atau tulis alasannya lalu klik “Tolak”.
+Ada bagian “Diajukan Bersama”? Harganya juga diajukan, dan diputuskan terpisah.</field>
         <field name="highlight_buttons">action_approve,action_reject</field>
     </record>
     <record id="guide_exception_waiting" model="clickerp.guide.rule">

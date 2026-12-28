@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list><field name="name"/><field name="date"/><field name="amount" sum="Total"/><field name="interest_rate"/><field name="duration"/><field name="outstanding" sum="Total"/>
                 <field name="disbursement_note" optional="show" decoration-warning="1"/>
+                <field name="installment_note" optional="show" decoration-warning="1"/>
                 <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'running'"/></list>
         </field>
     </record>
@@ -15,13 +16,13 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_compute" type="object" string="Hitung" invisible="state != 'draft'"/>
-                    <button name="action_confirm" type="object" string="Validasi" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_close" type="object" string="Tutup" invisible="state != 'running'"/>
-                    <button name="action_draft" type="object" string="Setel Ulang ke Draf" invisible="state not in ('running','canceled')"/>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft'"/>
-                    <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="not id or state != 'draft'"/>
-                    <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id or state != 'draft'"/>
+                    <button name="action_compute" type="object" groups="account.group_account_user" string="Hitung" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" groups="account.group_account_user" string="Validasi" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" groups="account.group_account_user" string="Tutup" invisible="state != 'running'"/>
+                    <button name="action_draft" type="object" groups="account.group_account_user" string="Setel Ulang ke Draf" invisible="state not in ('running','canceled')"/>
+                    <button name="action_cancel" type="object" groups="account.group_account_user" string="Batalkan" invisible="state != 'draft'"/>
+                    <button name="action_zf_apply_preset" type="object" groups="account.group_account_user" string="Terapkan Preset" invisible="not id or state != 'draft'"/>
+                    <button name="action_zf_save_preset" type="object" groups="account.group_account_user" string="Simpan sebagai Preset" invisible="not id or state != 'draft'"/>
                     <field name="zf_meta" invisible="1"/>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -54,6 +55,34 @@
                         <button name="action_disbursement_before" type="object" string="Sudah Dicatat Sebelumnya" class="btn btn-secondary btn-sm" groups="account.group_account_user"/>
                     </div>
                 </div>
+                <field name="installment_pending" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not installment_pending">
+                    <div><field name="installment_note" class="fw-bold" nolabel="1"/>. Pokok dan bunganya dibukukan sekaligus begitu mutasinya dicocokkan.</div>
+                    <field name="installment_mutation_ids" nolabel="1" readonly="1" invisible="not installment_mutation_ids">
+                        <kanban create="0" delete="0" can_open="0">
+                            <field name="currency_id"/>
+                            <templates>
+                                <t t-name="card" class="flex-row align-items-center justify-content-between gap-3">
+                                    <div>
+                                        <field name="payment_ref" class="fw-bold"/>
+                                        <div class="text-muted"><field name="date"/> · <field name="journal_id"/></div>
+                                    </div>
+                                    <div class="text-end text-nowrap">
+                                        <field name="amount" widget="monetary" class="d-block fw-bold"/>
+                                        <button name="action_book_loan_installment" type="object" string="Cocokkan" class="btn btn-primary btn-sm mt-1" context="{'loan_id': parent.id}"
+                                                groups="account.group_account_user"/>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                    <div invisible="installment_mutation_ids">Belum ada mutasi keluar yang jumlahnya sama. Impor mutasi banknya dulu.</div>
+                    <div class="mt-2">
+                        <button name="action_open_bank_matching" type="object" string="Buka Rekonsiliasi" class="btn btn-secondary btn-sm me-1" groups="account.group_account_user" invisible="installment_mutation_ids"/>
+                        <button name="action_book_installments" type="object" string="Catat Tanpa Mutasi" class="btn btn-secondary btn-sm" groups="account.group_account_user" invisible="installment_mutation_ids"
+                                confirm="Semua angsuran yang menunggu diposting ke akun bank pinjaman ini. Jangan dipakai bila mutasi banknya akan diimpor, karena uangnya tercatat dua kali."/>
+                    </div>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_moves" type="object" class="oe_stat_button" icon="menu" invisible="move_count == 0">
@@ -82,9 +111,13 @@
                     <notebook>
                         <page string="Jadwal Angsuran" name="schedule">
                             <field name="line_ids" readonly="1">
-                                <list decoration-success="state == 'posted'" decoration-info="state == 'draft'">
+                                <list decoration-success="state in ('posted', 'before')" decoration-info="state == 'draft'" decoration-warning="state == 'waiting'">
                                     <field name="sequence"/><field name="date"/><field name="principal"/><field name="interest"/><field name="payment"/><field name="remaining"/>
                                     <field name="move_id"/><field name="state" widget="badge"/>
+                                    <button name="action_book_without_mutation" type="object" string="Catat Tanpa Mutasi" class="btn-link" groups="account.group_account_user" invisible="state != 'waiting'"
+                                            confirm="Angsuran ini diposting ke akun bank pinjamannya. Jangan dipakai bila mutasi banknya akan diimpor, karena uangnya tercatat dua kali."/>
+                                    <button name="action_mark_booked" type="object" string="Sudah Dibukukan" class="btn-link" groups="account.group_account_user" invisible="state != 'waiting'"
+                                            confirm="Untuk angsuran yang pokok dan bunganya sudah ada di pembukuan dengan jumlah lain. Tidak ada entri baru yang dibuat."/>
                                 </list>
                             </field>
                             <group class="oe_subtotal_footer"><field name="total_interest"/><field name="total_payment"/><field name="outstanding"/></group>
@@ -102,6 +135,7 @@
             <search><field name="name"/><field name="partner_id"/>
                 <filter name="running" string="Berjalan" domain="[('state', '=', 'running')]"/>
                 <filter name="disbursement_pending" string="Pencairan Belum Dicatat" domain="[('disbursement_pending', '=', True)]"/>
+                <filter name="installment_pending" string="Angsuran Menunggu Mutasi" domain="[('installment_pending', '=', True)]"/>
                 <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_partner" string="Pemberi Pinjaman" context="{'group_by': 'partner_id'}"/></group></search>
         </field>
     </record>
@@ -131,6 +165,7 @@
         <field name="model">account.loan.line</field>
         <field name="arch" type="xml">
             <search><field name="loan_id"/><filter name="running" string="Pinjaman Berjalan" domain="[('loan_state','=','running')]"/>
+                <filter name="waiting" string="Menunggu Mutasi Bank" domain="[('state', '=', 'waiting')]"/>
                 <group><filter name="by_loan" string="Pinjaman" context="{'group_by':'loan_id'}"/><filter name="by_month" string="Bulan" context="{'group_by':'date:month'}"/></group></search>
         </field>
     </record>

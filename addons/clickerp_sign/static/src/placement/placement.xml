@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_sign.Placement">
+        <div t-if="this.source" class="o_sign_placement mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <t t-if="!this.locked and this.state.pages">
+                    <label class="d-flex align-items-center gap-2 mb-0">Bidang baru
+                        <select class="o_sign_type form-select form-select-sm w-auto" t-on-change="(ev) => this.state.type = ev.target.value">
+                            <option t-foreach="this.types" t-as="kind" t-key="kind[0]" t-att-value="kind[0]" t-att-selected="kind[0] === this.state.type" t-out="kind[1]"/>
+                        </select>
+                    </label>
+                    <label class="d-flex align-items-center gap-2 mb-0">untuk
+                        <select class="o_sign_role form-select form-select-sm w-auto" t-on-change="(ev) => this.pickRole(ev)">
+                            <option t-foreach="this.state.roles" t-as="role" t-key="role.id" t-att-value="role.id" t-att-selected="role.id === this.state.role" t-out="role.name"/>
+                        </select>
+                    </label>
+                </t>
+                <div t-if="this.state.pages > 1" class="d-flex align-items-center gap-2 ms-auto">
+                    <button type="button" class="o_sign_prev btn btn-sm btn-outline-secondary" t-att-disabled="this.state.page === 1" t-on-click="() => this.turn(-1)">Sebelumnya</button>
+                    <span class="o_sign_page_number">Halaman <t t-out="this.state.page"/> dari <t t-out="this.state.pages"/></span>
+                    <button type="button" class="o_sign_next btn btn-sm btn-outline-secondary" t-att-disabled="this.state.page === this.state.pages" t-on-click="() => this.turn(1)">Berikutnya</button>
+                </div>
+            </div>
+            <div t-if="this.state.error" class="alert alert-warning py-2" role="alert" t-out="this.state.error"/>
+            <p t-elif="!this.locked" class="small text-muted mb-2">Klik halaman untuk menambah bidang. Geser bidang untuk memindahkannya, tarik pojok kanan bawahnya untuk mengubah ukurannya. Dengan papan ketik: panah memindahkan, Shift + panah mengubah ukuran, Delete menghapus.</p>
+            <div class="o_sign_sheet" t-att-class="{ 'opacity-50': this.state.loading, 'd-none': this.state.error and !this.state.pages }">
+                <canvas t-ref="this.canvasRef" aria-hidden="true"/>
+                <div t-ref="this.layerRef" class="o_sign_layer" t-att-class="{ o_sign_locked: this.locked }" t-on-click="(ev) => this.add(ev)">
+                    <div t-foreach="this.boxes" t-as="box" t-key="box.id" class="o_sign_box" t-att-class="'o_sign_color_' + box.color" t-att-style="box.style" role="group" t-att-tabindex="this.locked ? -1 : 0"
+                         t-att-aria-label="box.label + ', ' + box.role" t-att-title="box.label + ' · ' + box.role"
+                         t-on-pointerdown="(ev) => this.grab(ev, box.item, 'move')" t-on-pointermove="(ev) => this.pull(ev)" t-on-pointerup="(ev) => this.drop(ev, box.item)" t-on-pointercancel="() => this.cancel()"
+                         t-on-keydown="(ev) => this.keydown(ev, box.item)">
+                        <span class="o_sign_label"><t t-out="box.label"/> · <t t-out="box.role"/></span>
+                        <span t-if="!this.locked" class="o_sign_grip" t-on-pointerdown="(ev) => this.grab(ev, box.item, 'resize')" t-on-pointermove="(ev) => this.pull(ev)" t-on-pointerup="(ev) => this.drop(ev, box.item)"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

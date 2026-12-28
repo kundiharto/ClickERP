@@ -4,7 +4,7 @@
     'description': 'Model Inquiry terpisah (DK-01) yang terhubung ke Lead CRM bila berasal dari pelanggan; pencocokan lokal (part number, alias, '
                    'kemiripan teks, spesifikasi) dengan AI sebagai usulan opsional; Penawaran Cepat hanya dari baris yang layak; '
                    'analitik permintaan tak terpenuhi.',
-    'version': '20.0.0.6.3',
+    'version': '20.0.0.7.0',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -15,6 +15,7 @@
         'views/inquiry_views.xml',
         'wizard/quick_quote_views.xml',
         'wizard/forecast_suggest_views.xml',
+        'wizard/close_deal_views.xml',
         'views/crm_views.xml',
         'views/menus.xml',
         'data/guide.xml',

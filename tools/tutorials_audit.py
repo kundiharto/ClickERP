@@ -127,6 +127,11 @@ for number, (xmlid, group) in enumerate(viewers.items()):
 no_one = ENV.ref('base.group_no_one')
 
 
+def _auditor_reads(model):
+    from odoo.addons.clickerp_roles.models.auditor import _readable
+    return _readable(model)
+
+
 def permissions(menu):
     """(grup yang salah satunya diperlukan, sumbernya)."""
     for level in reversed(chain(menu)):
@@ -135,6 +140,10 @@ def permissions(menu):
     model = getattr(menu.action, 'res_model', None) or getattr(menu.action, 'model_name', None)
     if model and model in ENV:
         groups = ENV['ir.access']._get_groups_with_access(model, 'read')
+        # Batas peran Auditor ada di kode, bukan di daftar izin, jadi model yang tertutup baginya dikeluarkan di sini.
+        auditor = ENV.ref('clickerp_roles.role_auditor', raise_if_not_found=False)
+        if auditor and auditor in groups and not _auditor_reads(model):
+            groups -= auditor
         if groups:
             return sorted(filter(None, groups.get_external_id().values())), 'hak_baca_model'
     return ['base.group_user'], 'semua_pengguna_internal'

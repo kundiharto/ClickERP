@@ -18,6 +18,17 @@
         &:focus-within { border-color: var(--ck-primary); box-shadow: 0 0 0 3px var(--ck-primary-soft); }
         input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ck-text); }
     }
+    .ch-status {
+        display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; padding: 4px; border: 1px solid var(--ck-border); border-radius: var(--ck-radius-md); background: var(--ck-surface);
+        button {
+            min-height: 36px; padding: 0 14px; border: 0; border-radius: calc(var(--ck-radius-md) - 3px); background: none; color: var(--ck-text-2); font-size: 13.5px;
+            b { margin-left: 4px; font-weight: 650; }
+            &:hover { background: var(--ck-surface-2); }
+            &.active { background: var(--ck-primary-soft); color: var(--ck-primary); font-weight: 600; }
+            &:focus-visible { outline: 2px solid var(--ck-primary); outline-offset: 1px; }
+        }
+    }
+    .ch-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; font-size: 13.5px; color: var(--ck-text-2); }
     .ch-count { margin: 0 0 12px; color: var(--ck-text-2); font-size: 13px; }
     .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .ch-card {

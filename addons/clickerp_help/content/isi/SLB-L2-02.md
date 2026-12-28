@@ -40,7 +40,7 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 - **Persetujuan berlaku untuk isi yang diajukan.** Bila totalnya naik, terminnya lebih panjang, DP-nya lebih kecil, atau pelanggannya diganti, pengajuannya gugur dan harus diajukan lagi.
 - **Pemohon tidak memutuskan pengajuannya sendiri** selama ada atasan yang juga penyetuju.
 - **Uang muka yang disepakati ikut terpantau.** Setelah pesanan dikonfirmasi, **Uang Muka** menunjukkan apakah sudah ditagih dan diterima.
-- **Diskon diajukan terpisah.** Bila pelanggan juga menawar harga, pakai [Ajukan Diskon](/help/SLB-L2-04).
+- **Harga dan syarat diajukan sekaligus.** Bila keduanya tertahan, jendelanya memuat keduanya dengan satu catatan. Penyetujunya tetap memutuskan bagiannya masing-masing. Untuk harga saja, pakai [Ajukan Diskon](/help/SLB-L2-04).
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -50,6 +50,7 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 | Pengajuan yang sudah disetujui gugur | Isi penawarannya diubah sesudahnya | Ajukan lagi dengan isi terbaru |
 | Penawaran sudah terkirim, lalu pelanggan minta tempo | Syarat berubah setelah dikirim | Klik **Buat Revisi**, ubah terminnya, lalu ajukan |
 | Pesanan sudah dikonfirmasi, lalu pelanggan minta tempo | Syarat berubah setelah pesanan jadi | Klik **Ajukan Termin** di pesanannya |
+| Salah satu ditolak, satunya disetujui | Harga dan syarat diputuskan terpisah | Perbaiki yang ditolak saja. Yang disetujui tetap berlaku selama totalnya tidak naik |
 | Salah mengajukan | Angkanya keliru | Buka lewat **Lihat Pengajuan**, lalu klik **Tarik Pengajuan** |
 | Ditolak | Piutang lama belum lunas, atau risikonya terlalu besar | Baca catatannya. Tawarkan DP lebih besar atau termin lebih pendek |
 

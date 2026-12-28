@@ -8,7 +8,7 @@
 
 **Dipakai saat** penawaran kalah, atau pelanggan menyebut harga pesaing. **Hasil akhirnya** setiap kekalahan punya alasan, dan pesaing yang sering muncul diketahui.
 
-> Belum ada daftar pesaing. Namanya diketik di dua tempat: saat mengajukan diskon, dan di catatan peluang yang gagal. Laporan hanya membaca yang pertama.
+> Belum ada daftar pesaing. Namanya diketik saat menutup peluang atau saat mengajukan diskon, dan keduanya terbaca di laporan.
 
 ## 2. Skenario Lapangan
 
@@ -18,7 +18,7 @@ Tiga penawaran untuk rumah sakit kalah dalam sebulan. Semua sales menjawab "harg
 
 1. Buka **Laporan Penjualan ▸ Laporan Tim** dan cari bagian **Alasan Kalah**.
 2. Bandingkan jumlah **Tidak dicatat** dengan alasan lainnya. Itu ukuran kelengkapan datanya.
-3. Buka satu peluang, klik **Gagal**, dan lihat pilihan alasannya. Klik **Buang** untuk keluar tanpa menyimpan.
+3. Buka satu peluang, klik **Gagal**, dan lihat pilihan alasannya. Tutup jendelanya tanpa menyimpan.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
@@ -29,14 +29,12 @@ Tiga penawaran untuk rumah sakit kalah dalam sebulan. Semua sales menjawab "harg
 **Saat penawarannya kalah**
 
 2. **Sales:** tanyakan dua hal ke pelanggan: siapa yang dipilih, dan apa yang menentukan. Tanyakan hari itu juga, selagi masih ingat.
-3. **Sales:** buka peluangnya di **CRM ▸ Penjualan ▸ Pipeline Saya**, lalu klik **Gagal**. Pilih satu alasan. Di **Tutup Catatan**, tulis nama pesaing, harganya, dan waktu kirimnya.
-4. **Sales:** klik **Tandai sebagai Gagal**.
-5. **Sales:** bila berasal dari Inquiry, buka Inquiry-nya dan klik **Tandai Kalah** juga. Keduanya tidak saling menutup.
+3. **Sales:** di penawarannya, klik **Tandai Kalah**. Pilih satu alasan, isi **Pesaing** dan **Harga Pesaing** bila tahu, lalu klik **Tutup**. Peluang dan Inquiry-nya ikut tertutup dengan alasan yang sama. Jendela yang sama terbuka dari **Gagal** di peluang dan **Tandai Kalah** di Inquiry.
 
 > **Estafet ke Manajer Penjualan:** alasan sudah tercatat. Manajer memeriksa peluang yang ditutup tanpa alasan setiap Jumat.
 
-6. **Manajer Penjualan:** rapikan daftar di **CRM ▸ Konfigurasi ▸ Pipeline ▸ Alasan Gagal**. Arsipkan pilihan yang artinya sama, supaya satu alasan tidak terbagi dua.
-7. **Direktur:** setiap bulan, buka **Laporan Penjualan ▸ Laporan Tim** dan baca **Alasan Kalah**. Pesaing dari pengajuan diskon disebut di bawah judulnya.
+4. **Manajer Penjualan:** rapikan daftar di **CRM ▸ Konfigurasi ▸ Pipeline ▸ Alasan Gagal**. Arsipkan pilihan yang artinya sama, supaya satu alasan tidak terbagi dua.
+5. **Direktur:** setiap bulan, buka **Laporan Penjualan ▸ Laporan Tim** dan baca **Alasan Kalah**. Pesaingnya disebut di bawah judulnya.
 
 | Polanya | Keputusan yang masuk akal |
 |---|---|
@@ -49,8 +47,10 @@ Tiga penawaran untuk rumah sakit kalah dalam sebulan. Semua sales menjawab "harg
 
 - **Laporan mengambil alasan dari peluang lebih dulu,** lalu dari Inquiry. Bila keduanya kosong, tertulis **Tidak dicatat**.
 - **Referensi Pesaing hanya muncul** bila alasan diskonnya **Menyamai harga pesaing**.
-- **Pesaing di catatan peluang tidak ikut dihitung.** Catatan itu dibaca satu per satu.
-- **Menandai peluang gagal tidak membatalkan penawarannya.** Batalkan penawarannya sendiri bila sudah tidak berlaku.
+- **Pesaing yang dicatat saat ditutup dianggap pemenangnya.** Sebutan di pengajuan diskon hanya dipakai bila itu kosong.
+- **Yang masih punya penawaran aktif tidak ikut ditutup,** dan jendelanya menyebutkan sebabnya.
+- **Batal di penawaran tetap tanpa alasan.** Pakai itu untuk salah ketik atau penawaran dobel, bukan untuk kekalahan.
+- **Pesanan yang batal membuka Inquiry-nya lagi,** jadi tidak tercatat menang.
 - **Informasi pesaing berasal dari cerita pelanggan.** Jangan meminta atau menyimpan dokumen penawaran milik pesaing.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -60,8 +60,8 @@ Tiga penawaran untuk rumah sakit kalah dalam sebulan. Semua sales menjawab "harg
 | Sebagian besar **Tidak dicatat** | Penawaran dibiarkan kedaluwarsa | Manajer meminta sales menutup peluang lama setiap Jumat |
 | Semua alasannya harga | Sales memilih yang paling mudah | Tanyakan harga dan waktu kirim pesaingnya. Bila tidak tahu, alasannya belum pasti |
 | Pesaing yang sama tertulis berbeda | Namanya diketik bebas | Sepakati daftar ejaannya di Knowledge |
-| Peluang sudah gagal, tetapi Inquiry masih terbuka | Keduanya ditutup terpisah | Klik **Tandai Kalah** di Inquiry-nya |
-| Pelanggan ternyata jadi membeli | Peluangnya terlanjur ditutup | Buka peluangnya dari saringan gagal, lalu klik **Pulihkan** |
+| Peluang ditutup, tetapi Inquiry masih terbuka | Masih ada penawaran lain yang aktif, atau Anda tidak berhak mengubahnya | Baca sebabnya di pemberitahuan, lalu tutup sisanya |
+| Pelanggan ternyata jadi membeli | Peluangnya terlanjur ditutup | Buka peluangnya dari saringan gagal, lalu klik **Pulihkan**. Inquiry dan penawarannya dibuka satu per satu |
 
 ## 7. Checklist Selesai dengan Benar
 

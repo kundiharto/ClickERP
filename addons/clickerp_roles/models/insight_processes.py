@@ -22,7 +22,7 @@ add_process('inquiry', name='Inquiry sampai Penawaran', model='pi.inquiry', doma
     'sourcing': Stage('Menunggu Sourcing', ('analyzing', 'matched', 'quoted', 'won', 'unfulfillable', 'lost', 'cancelled'), 4, 'Kabari pelanggan dan pantau pencariannya', PURCHASING),
     'matched': Stage('Siap Ditawarkan', ('analyzing', 'sourcing', 'quoted', 'won', 'unfulfillable', 'lost', 'cancelled'), 1, 'Klik “Buat Penawaran”', SALES),
     'quoted': Stage('Sudah Ditawarkan', ('won', 'lost', 'cancelled'), 5, 'Tindak lanjuti jawaban pelanggan', SALES),
-    'won': Stage('Menang', end=True), 'lost': Stage('Kalah', ('new',), end=True, fail=True), 'unfulfillable': Stage('Tidak Bisa Dipenuhi', ('analyzing', 'matched', 'sourcing'), end=True, fail=True),
+    'won': Stage('Menang', ('quoted', 'matched', 'analyzing', 'sourcing', 'new'), end=True), 'lost': Stage('Kalah', ('new',), end=True, fail=True), 'unfulfillable': Stage('Tidak Bisa Dipenuhi', ('analyzing', 'matched', 'sourcing'), end=True, fail=True),
     'cancelled': Stage('Dibatalkan', ('new',), end=True, fail=True)})
 add_relations('pi.inquiry',
               Relation('Pencarian produk', find=discoveries, blocks=True), Relation('Pengecualian harga', find=open_overrides, blocks=True),

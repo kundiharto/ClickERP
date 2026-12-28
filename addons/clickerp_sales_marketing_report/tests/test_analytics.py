@@ -99,6 +99,43 @@ class TestAnalytics(SalesReportCommon):
         self.stamp(order, cancelled_at=datetime(2026, 6, 21, 3))
         self.assertEqual([r['label'] for r in self.build()['tables']['competitors']], ['Toko Sebelah Uji'])
 
+    def close_deal(self, record, **vals):
+        """Lewat jendela Tutup Peluang, sama seperti yang dilakukan sales."""
+        action = record.action_close_lost()
+        wizard = self.env[action['res_model']].browse(action['res_id'])
+        wizard.write({'lost_reason_id': self.env['crm.lost.reason'].create({'name': 'Harga Uji'}).id, **vals})
+        wizard.action_lost_reason_apply()
+
+    def test_24_closing_window_feeds_the_report_once(self):
+        """Alasan dan pesaing tersimpan di penawaran dan peluangnya, dan pengajuan diskonnya menyebut pesaing yang sama: tetap dihitung satu."""
+        lead = self.lead()
+        order = self.quote(opportunity_id=lead.id, lines=[(self.tool, 1, 700)])
+        self.stamp(self.price_request(order, competitor_ref='toko sebelah uji, 17 juta'), state='rejected')
+        self.close_deal(order, competitor='Toko Sebelah Uji', competitor_price=650)
+        self.stamp(lead, date_closed=datetime(2026, 6, 20, 3))
+        self.stamp(order, cancelled_at=datetime(2026, 6, 20, 3))
+        report = self.build()
+        self.check(report['metrics'], lost_count=1, lost_value=700)
+        self.assertEqual([(r['label'], r['count']) for r in report['tables']['lost_reasons']], [('Harga Uji', '1')])
+        self.assertEqual([(r['label'], r['count'], r['value']) for r in report['tables']['competitors']], [('Toko Sebelah Uji', '1', '700')])
+
+    def test_25_closed_quotation_without_opportunity(self):
+        order = self.quote()
+        self.close_deal(order, competitor='Toko Sebelah Uji')
+        self.stamp(order, cancelled_at=datetime(2026, 6, 21, 3))
+        tables = self.build()['tables']
+        self.assertEqual(([r['label'] for r in tables['lost_reasons']], [r['label'] for r in tables['competitors']]), (['Harga Uji'], ['Toko Sebelah Uji']))
+
+    def test_26_competitor_of_a_lost_quote_is_silent_while_the_deal_is_open(self):
+        lead = self.lead()
+        order = self.quote(opportunity_id=lead.id)
+        self.quote(opportunity_id=lead.id)
+        self.close_deal(order, competitor='Toko Sebelah Uji')
+        self.assertEqual(lead.won_status, 'pending')
+        report = self.build()
+        self.check(report['metrics'], lost_count=0)
+        self.assertEqual(report['tables']['competitors'], [])
+
     # ------------------------------------------------------------------ piutang
     def test_30_aging_uses_open_balance_at_the_cutoff(self):
         for day, due, amount in ((date(2026, 6, 25), date(2026, 7, 25), 100), (date(2026, 5, 1), date(2026, 6, 10), 200), (date(2026, 4, 1), date(2026, 5, 10), 300), (date(2026, 3, 1), date(2026, 4, 10), 400), (date(2026, 1, 1), date(2026, 2, 1), 500)):

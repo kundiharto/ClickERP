@@ -14,10 +14,10 @@ menu_paths:
 deep_links:
   - label: "Buka Masa PPN"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
   - label: "Buka Impor Nomor Coretax"
     url: "/odoo/action-clickerp_l10n_id_tax.action_number_import"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [ppn, masa ppn, faktur pajak, coretax, npwp, lapor pajak, tutup masa]
 required_permissions: [clickerp_l10n_id_tax.group_tax_user]
 visibility: role_restricted

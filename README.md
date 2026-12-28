@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 19.40 WIB | **Setoran, piutang macet, dan peluang yang kalah tertutup rapi.** BPJS dan PPh 21 dihitung sendiri tiap bulan, piutang dihapus dengan persetujuan, dan satu alasan menutup penawaran beserta peluangnya. Auditor juga bisa diberi akun yang hanya membaca. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 19.14 WIB | **Aturan masuk dalam satu halaman.** Kode dari ponsel per peran, kunci layar, dan aturan kata sandi. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk) |
 | 28 Desember 2026, 16.49 WIB | **Dua puluh satu pekerjaan kecil yang kini lebih singkat.** Angka PO tidak diketik ulang, barang yang datang berlebih ditanyakan dulu, kontrak yang hampir berakhir diingatkan, dan surat dokter boleh menyusul. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 11.43 WIB | **Nomor dokumen bisa diklik.** Dari surat jalan, faktur, atau pembayaran, satu klik membuka dokumen asalnya, dan nomor dari luar tetap terkunci sebagai teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen) |
 | 28 Desember 2026, 09.21 WIB | **Status barang pesanan yang jelas.** Sales melihat tiap barang sudah sampai mana, dan Pembelian membuat PO langsung dari kebutuhan pesanan. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | 28 Desember 2026, 09.21 WIB | **Kendali tutup buku, persetujuan, dan gudang.** Entri penutup yang masih draf menahan penguncian tahun, penolakan selalu beralasan, dan setiap hitungan stok menyebut penghitungnya. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
-| 28 Desember 2026, 09.10 WIB | **Dua puluh dua panduan lagi, dari kas kecil sampai uji pemulihan cadangan.** Termasuk pinjaman, anggaran, lowongan, setoran BPJS, kenaikan harga, dan rapat. Totalnya kini 178 kasus. [Panduan](docs/modul/fondasi.md) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

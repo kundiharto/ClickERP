@@ -247,7 +247,7 @@ class QuotationDiscount(models.Model):
         if self.after_confirm:
             tail = self.env._('Pesanan langsung memakai harga baru.')
         else:
-            tail = self.env._('Revisi %s siap dikirim ulang.', order.quote_revision) if revised else self.env._('Penawaran siap dikirim.')
+            tail = order._quote_ready_text(revised)
         body = Markup('<p>%s %s</p>%s') % (head, tail, self._rows_html())
         body += self._why_html()
         notify = {'partner_ids': self.submitter_id.partner_id.ids, 'message_type': 'comment', 'subtype_xmlid': 'mail.mt_note'} if self.state == 'approved' else {}

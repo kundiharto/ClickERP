@@ -192,12 +192,20 @@ class SaleOrder(models.Model):
             return self.env._('Pengajuan untuk penawaran ini masih menunggu keputusan. Tarik dulu bila ingin mengubahnya.')
         return False
 
+    def _terms_to_request(self):
+        """Syarat yang menahan draf ini dan belum diajukan, dalam bentuk `_control_issues`; False bila tidak ada."""
+        self.ensure_one()
+        issues = self.state == 'draft' and not self.sudo().exception_pending and self._control_issues()
+        return issues if issues and issues['open'] else False
+
     def action_request_exception(self):
         self.ensure_one()
         self.check_access('write')
         blocker = self._exception_blocker()
         if blocker:
             raise UserError(blocker)
+        if self._terms_to_request() and self._quote_held_lines() and not self._discount_blocker():     # harganya juga tertahan: satu jendela untuk keduanya
+            return {**self.action_request_discount(), 'name': self.env._('Ajukan Persetujuan')}
         wizard = self.env['clickerp.sale.exception.wizard'].create({'order_id': self.id})
         title = self.env._('Ajukan Termin') if self.state == 'sale' else self.env._('Ajukan Persetujuan')
         return {'type': 'ir.actions.act_window', 'name': title, 'res_model': wizard._name, 'res_id': wizard.id,

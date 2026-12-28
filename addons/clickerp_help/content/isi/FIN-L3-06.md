@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Dikerjakan oleh** | Akuntan |
-| **Dibantu oleh** | Direktur atau pemilik, yang memutuskan |
+| **Dibantu oleh** | Penyetujunya: atasan, Manajer Keuangan, atau pimpinan |
 | **Dipakai saat** | Pelanggan tutup, pailit, atau tidak bisa dihubungi setelah ditagih berkali-kali |
-| **Yang harus sudah ada** | Riwayat penagihan, dan keputusan tertulis untuk menghapusnya |
+| **Yang harus sudah ada** | Riwayat penagihan, bukti bahwa piutangnya tidak tertagih, dan akun bebannya |
 | **Hasil akhir** | Fakturnya lunas lewat penghapusan, dan kerugiannya tercatat |
 
 ## 2. Skenario Lapangan
@@ -17,39 +17,40 @@ Di neraca, piutang itu masih dianggap uang yang akan datang.
 ## 3. Latihan Langsung di Data Sandbox 2026
 
 1. Buka **Umur Piutang** dan urutkan dari yang paling lama.
-2. Pilih satu pelanggan, lalu baca riwayat penagihannya di fakturnya. Tidak perlu membuat jurnal apa pun untuk latihan ini.
+2. Pilih satu pelanggan, lalu baca riwayat penagihannya di fakturnya. Jangan mengklik **Hapus Piutang** saat berlatih.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
 1. Kumpulkan buktinya: riwayat tagihan, surat peringatan, dan keterangan bahwa pelanggannya tutup atau tidak bisa dihubungi.
-2. Minta keputusan tertulis dari direktur atau pemilik, lalu lampirkan di fakturnya.
+2. Buka fakturnya, lalu klik **Hapus Piutang**. Pilih **Alasan**, unggah **Bukti**, lalu klik **Minta Persetujuan**.
 
-> **Estafet ke pimpinan:** sertakan umur piutang, jumlahnya, dan apa saja yang sudah dicoba.
+> **Estafet ke penyetuju:** permintaannya memuat umur piutang, jumlah, alasan, dan buktinya. Pilih **Setujui** atau **Tolak**.
 
-3. Tentukan akun bebannya bersama Manajer Keuangan. Bila belum ada akun khusus piutang tak tertagih, minta dibuatkan sekali, supaya tidak tercampur dengan beban lain.
-4. Buka **Entri Jurnal ▸ Baru**. Baris pertama: debit akun beban itu. Baris kedua: kredit **Piutang Dagang** dengan **nama pelanggannya**. Lampirkan keputusannya, lalu konfirmasi.
-5. Buka fakturnya, lalu klik **Tambah** pada kredit yang tampil di bawah totalnya. Fakturnya menjadi lunas.
-6. Tulis di catatan faktur bahwa lunasnya karena dihapus, bukan dibayar.
-7. Beri tahu Penjualan supaya pelanggan ini tidak diberi termin lagi.
+3. Setelah disetujui, jurnalnya dibuat sendiri atas nama pelanggannya, dan fakturnya tidak bersisa lagi.
+4. Beri tahu Penjualan supaya pelanggan ini tidak diberi termin lagi. Pelanggan yang piutangnya dihapus tidak lagi terhitung menunggak.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Nama pelanggan di baris piutang wajib diisi.** Tanpa itu kreditnya tidak muncul di fakturnya.
+- **Sebelum disetujui, tidak ada yang dibukukan** dan penagihannya tetap berjalan. Yang dihapus adalah sisa saat disetujui.
+- **Dihapus bukan berarti dibayar.** Fakturnya tidak menghasilkan komisi, dan tidak terhitung sebagai uang masuk di laporan mana pun.
+- **Akun bebannya dipilih sekali** di Pengaturan Akuntansi, bagian **Piutang Tak Tertagih**. Aplikasi tidak membuat akun sendiri.
+- **PPN-nya tidak dibalik.** Jangan mengubahnya sendiri sebelum bertanya ke konsultan pajak.
 - **Jangan memakai nota kredit.** Nota kredit berarti penjualannya dibatalkan, dan PPN-nya ikut berubah.
 - **Belum tentu boleh dikurangkan dari pajak.** Ada syarat dan daftar yang harus dilaporkan. Tanyakan konsultan pajak Anda sebelum tutup tahun, termasuk soal PPN yang sudah disetor.
-- **Pisahkan yang memutuskan dan yang mencatat.** Orang yang menagih jangan menghapus sendiri.
+- **Yang memutuskan orang lain.** Bila penyetujunya belum diatur, keputusannya di atasan pengaju. Manajer Keuangan tanpa atasan memutuskan sendiri, dan itu ditandai.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Kreditnya tidak tampil di faktur | Nama pelanggan kosong atau berbeda | Balikkan entrinya, lalu buat lagi dengan nama yang sama persis |
-| Pelanggannya ternyata membayar setelah dihapus | Usahanya berjalan lagi | Batalkan pengaitan kredit di fakturnya dan balikkan entrinya, lalu cocokkan uangnya dengan fakturnya |
+| Akun bebannya belum dipilih | Baru pertama kali dipakai | Manajer Keuangan memilihnya di Pengaturan Akuntansi |
+| Tombolnya tidak ada | Fakturnya belum lewat jatuh tempo, atau sudah tidak bersisa | Periksa tanggal jatuh tempo dan sisanya |
+| Pelanggannya ternyata membayar setelah dihapus | Usahanya berjalan lagi | Klik **Pulihkan** di fakturnya, lalu catat pembayarannya seperti biasa |
 | Yang bermasalah hanya sebagian | Pelanggan sepakat membayar separuh | Terima pembayarannya dulu, lalu hapus sisanya saja |
 | Pelanggannya hanya terlambat | Belum benar-benar macet | Jangan dihapus. Ikuti [penagihan bertingkat](/help/FIN-L4-02) |
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Keputusan tertulisnya terlampir di jurnal dan fakturnya.
+- [ ] Buktinya terlampir di pengajuannya, dan fakturnya berpita **Piutang Dihapus**.
 - [ ] Fakturnya tidak lagi tampil di **Umur Piutang**.
 - [ ] Penjualan tahu pelanggan ini tidak boleh diberi termin.

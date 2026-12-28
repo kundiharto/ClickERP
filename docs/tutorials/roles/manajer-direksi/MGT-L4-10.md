@@ -32,14 +32,14 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Laporan tahun lalu yang bukunya sudah dikunci."
 last_verified_at: "2026-12-28"
-friction_level: moderate
-current_step_count: 7
+friction_level: smooth
+current_step_count: 6
 automation_potential: partial
-friction_refs: [FRIC-AUD-02]
+friction_refs: []
 key_buttons: ["Ekspor XLSX", "Cetak"]
 evidence_files:
   - addons/clickerp_account_reports/__manifest__.py
-  - addons/clickerp_roles/__manifest__.py
+  - addons/clickerp_roles/models/auditor.py
 ---
 
 ## 1. Kartu Identitas
@@ -68,17 +68,19 @@ Supaya cepat, seseorang memberinya akun direksi. Auditor itu kini bisa membuka s
 1. Baca suratnya. Catat periode, jenis data, dan tenggatnya. Untuk surat dari kantor pajak, hubungi konsultan pajak Anda **sebelum** menjawab apa pun.
 2. Minta persetujuan direktur tentang apa yang diserahkan.
 3. Pastikan bukunya sudah dikunci, supaya angkanya tidak berubah selama diperiksa. Caranya ada di [tutup tahun buku](/help/FIN-L4-04).
-4. Ambil laporannya untuk periode yang sama: Neraca Saldo, Buku Besar, Neraca, Laba Rugi, Umur Piutang, dan Umur Hutang. Pakai **Ekspor XLSX** untuk diolah auditor, dan **Cetak** untuk ditandatangani.
-5. Buat satu folder khusus di **Dokumen**, lalu simpan semuanya di sana bersama faktur dan kontrak yang diminta.
+4. Minta administrator membuat akun untuk auditornya dengan peran **Auditor (hanya baca)**, lalu mengisi **Akses Berakhir**. Auditor membuka laporan dan jurnalnya sendiri, dan bisa mengekspornya.
+5. Buat satu folder khusus di **Dokumen** untuk kontrak dan bukti yang diminta, lalu bagikan kepadanya. Untuk pihak yang tidak perlu akun, misalnya bank, cukup kirim hasil **Ekspor XLSX** atau **Cetak**.
 
 > **Estafet ke bagian lain:** mintalah kontrak, sertifikat, dan bukti kirim dari pemiliknya, dengan tenggat dua hari lebih awal.
 
-6. Bila ditanya siapa mengubah sebuah jurnal, jawab dari **Audit Trail**.
-7. Catat setiap berkas yang diserahkan: tanggal, isinya, dan penerimanya.
+6. Catat setiap berkas yang diserahkan: tanggal, isinya, dan penerimanya. Bila ditanya siapa mengubah sebuah jurnal, jawab dari **Audit Trail**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Jangan memberi akun ke orang luar.** Peran yang bisa membaca seluruh pembukuan juga membuka penjualan dan pembelian, dan peran direksi membuka slip gaji. Serahkan berkas, bukan akses.
+- **Jangan memberi orang luar peran lain.** Hanya **Auditor (hanya baca)** yang dibuat untuk itu. Peran Direktur membuka slip gaji, dan peran Akuntan bisa mengubah pembukuan.
+- **Auditor membaca pembukuan saja:** jurnal, faktur, pembayaran, laporan, aset, pinjaman, dan pajak. Ia tidak bisa menulis apa pun, dan tidak melihat penjualan, stok, atau data karyawan.
+- **Gaji tampil sebagai satu angka.** Nama dan jumlah per orang disembunyikan dari auditor.
+- **Aksesnya berakhir sendiri** pada tanggal **Akses Berakhir**, bawaannya 90 hari. Sesi yang masih terbuka ikut berhenti.
 - **Audit Trail baru terkunci bila setelannya dinyalakan.** Bawaannya mati, sehingga catatannya masih bisa dihapus. Minta administrator menyalakan **Jejak Audit Terbatas** di pengaturan Akuntansi, jauh sebelum ada pemeriksaan.
 - **Data karyawan dan pelanggan dilindungi undang-undang.** Serahkan hanya yang diminta secara tertulis.
 
@@ -88,12 +90,13 @@ Supaya cepat, seseorang memberinya akun direksi. Auditor itu kini bisa membuka s
 |---|---|---|
 | Angkanya beda dengan laporan yang dulu dikirim | Ada dokumen lama yang diposting setelahnya | Cari di **Audit Trail** sejak tanggal laporan itu, lalu jelaskan dengan tertulis |
 | Fakturnya ribuan | Auditor meminta semuanya | Tawarkan contoh acak dari Buku Besar. Auditor biasanya memilih sendiri sampelnya |
-| Auditor tetap meminta masuk ke aplikasi | Ingin memeriksa sendiri | Dampingi di layar Anda, dengan Anda yang memegang tetikus |
+| Pemeriksaannya belum selesai, tetapi aksesnya habis | Tanggal **Akses Berakhir** sudah lewat | Administrator mengaktifkan akunnya lagi dan memperbarui tanggalnya |
+| Auditor tidak melihat dokumen yang diminta | Foldernya belum dibagikan | Tambahkan ia di **Izin** folder itu |
 | Dokumen aslinya hilang | Hanya ada di email orang yang sudah keluar | Minta salinannya ke pelanggan atau pemasok, dan catat bahwa itu salinan |
 
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Setelan **Jejak Audit Terbatas** sudah menyala.
 - [ ] Semua berkas ada di satu folder, dengan daftar serah terimanya.
-- [ ] Tidak ada akun baru yang dibuat untuk orang luar.
+- [ ] Akun auditornya memakai peran **Auditor (hanya baca)** dan punya tanggal berakhir.
 - [ ] Laporan yang diserahkan sama dengan yang tersimpan setelah tutup tahun.

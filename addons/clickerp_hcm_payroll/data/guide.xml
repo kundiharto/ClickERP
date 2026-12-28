@@ -174,4 +174,43 @@ Klik “Setujui Gaji”, atau “Tarik untuk Diperbaiki”.</field>
     <record id="clickerp_payroll.guide_payrun_draft" model="clickerp.guide.rule">
         <field name="domain">[('state', '=', 'draft'), ('pay_controlled', '=', False)]</field>
     </record>
+    <record id="guide_hcm_deposit_screen" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_deposit_screen</field>
+        <field name="model_id" search="[('model', '=', 'hcm.deposit')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada setoran</field>
+        <field name="body">Rekap BPJS dan PPh 21 terisi sendiri saat gaji divalidasi atau dikunci.</field>
+    </record>
+    <record id="guide_hcm_deposit_todo" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_deposit_todo</field>
+        <field name="model_id" search="[('model', '=', 'hcm.deposit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'todo')]</field>
+        <field name="level">action</field>
+        <field name="title">Setor jumlah ini sebelum tenggatnya</field>
+        <field name="body">Pembayaran yang dibukukan ke akun utangnya menutup setoran ini sendiri. Setoran sebagian belum dianggap selesai.</field>
+        <field name="steps">Bayar sejumlah “Belum Disetor”.
+Bukukan pembayarannya ke akun utangnya, atau isi “Nomor Bukti” lalu klik “Sudah Disetor”.</field>
+        <field name="highlight_buttons">action_mark_deposited</field>
+        <field name="reader_title">Belum disetor</field>
+    </record>
+    <record id="guide_hcm_deposit_done" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_deposit_done</field>
+        <field name="model_id" search="[('model', '=', 'hcm.deposit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Sudah disetor</field>
+        <field name="body">Bila slipnya kemudian dikoreksi dan jumlahnya bertambah, kekurangannya terbuka lagi di sini.</field>
+    </record>
+    <record id="guide_hcm_deposit_none" model="clickerp.guide.rule">
+        <field name="code">guide_hcm_deposit_none</field>
+        <field name="model_id" search="[('model', '=', 'hcm.deposit')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'none')]</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada yang perlu disetor</field>
+        <field name="body">Jumlahnya nol atau minus setelah koreksi. Kelebihan potongnya diurus lewat perhitungan pajaknya.</field>
+    </record>
 </odoo>

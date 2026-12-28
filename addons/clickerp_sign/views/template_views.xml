@@ -32,9 +32,10 @@
                     </group>
                     <notebook>
                         <page string="Bidang" name="items">
-                            <div class="text-muted mb-2">Posisi bidang dalam persen dari halaman (X dari kiri, Y dari atas).</div>
+                            <widget name="clickerp_sign_placement" readonly="used"/>
+                            <div class="text-muted mb-2">Daftar yang sama dalam angka: letak dan ukuran dalam persen dari halaman yang terlihat (X dari kiri, Y dari atas).</div>
                             <field name="item_ids" readonly="used">
-                                <list editable="bottom">
+                                <list editable="bottom" limit="500">
                                     <field name="name"/>
                                     <field name="type"/>
                                     <field name="role_id" options="{'no_create': True}"/>
@@ -77,7 +78,7 @@
         <field name="name">clickerp.sign.role.list</field>
         <field name="model">clickerp.sign.role</field>
         <field name="arch" type="xml">
-<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="color" widget="color_picker"/></list></field>
+<list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="is_subject"/><field name="color" widget="color_picker"/></list></field>
     </record>
     <record id="action_tag" model="ir.actions.act_window">
         <field name="name">Label</field>

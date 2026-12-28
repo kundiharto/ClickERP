@@ -3,6 +3,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from .lost import EMPTY
+
 ORIGINS = [('customer', 'Pelanggan'), ('internal', 'Internal')]
 PURPOSES = [('price_check', 'Cek harga/ketersediaan terbaru'), ('product_exploration', 'Eksplorasi produk baru / riset pasar'),
             ('content_info', 'Kebutuhan informasi pemasaran/konten'), ('internal_procurement', 'Pengadaan untuk kebutuhan internal')]
@@ -32,7 +34,7 @@ class InquiryChannel(models.Model):
 class Inquiry(models.Model):
     _name = 'pi.inquiry'
     _description = 'Inquiry Produk'
-    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin']
+    _inherit = ['pi.owner.mixin', 'mail.thread', 'mail.activity.mixin', 'clickerp.smartfill.mixin', 'clickerp.lost.mixin']
     _order = 'id desc'
 
     # Zero-Friction (docs/STANDAR_ZERO_FRICTION.md): penanda saja — tidak mengubah aturan bisnis
@@ -72,6 +74,7 @@ class Inquiry(models.Model):
     location = fields.Char('Lokasi Kebutuhan')
     note = fields.Text('Catatan')
     lost_reason = fields.Char('Alasan Kalah/Batal')
+    state_before_won = fields.Selection(STATES, 'Status Sebelum Menang', readonly=True, copy=False)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
     line_ids = fields.One2many('pi.inquiry.line', 'inquiry_id', 'Kebutuhan', copy=True)
     line_count = fields.Integer(compute='_compute_counts')
@@ -203,7 +206,7 @@ class Inquiry(models.Model):
         return note
 
     def write(self, vals):
-        if 'state' in vals and not self.env.su:
+        if {'state', 'state_before_won'} & set(vals) and not self.env.su:
             raise UserError(self.env._('Status inquiry berubah otomatis atau lewat tombol (mis. "Batalkan").'))
         if vals.get('origin') == 'customer':
             self._check_customer_rights()
@@ -217,7 +220,7 @@ class Inquiry(models.Model):
     def _set_state(self, state):
         for rec in self:
             if rec.state != state:
-                super(Inquiry, rec.sudo()).write({'state': state})
+                super(Inquiry, rec.sudo()).write({'state': state, **({'state_before_won': rec.state} if state == 'won' else {})})
 
     def _update_state(self):
         """Turunkan status dari baris. `quoted`/`won` hanya ditetapkan oleh penawaran yang lolos kelayakan."""
@@ -252,12 +255,21 @@ class Inquiry(models.Model):
         for rec in self:
             if rec.origin != 'customer':
                 raise UserError(self.env._('Inquiry internal tidak punya status Kalah; gunakan "Batalkan".'))
-        self._set_state('lost')
-        return True
+        self.ensure_one()
+        return self.env['crm.lead.lost']._open(inquiry_id=self.id)
+
+    def action_close_cancel(self):
+        """“Batalkan” untuk Inquiry pelanggan: peluang dan penawarannya bisa ikut ditutup dari jendela yang sama."""
+        self.ensure_one()
+        self.check_access('write')
+        return self.env['crm.lead.lost']._open(inquiry_id=self.id, cancelling=True)
 
     def action_reopen(self):
         self.check_access('write')
         for rec in self.filtered(lambda r: r.state in ('cancelled', 'lost')):
+            if rec.lost_reason or rec.lost_competitor:
+                rec.message_post(body=self.env._('Dibuka kembali. Alasan sebelumnya: %s.', ', '.join(filter(None, [rec.lost_reason, rec.lost_competitor]))))
+                rec.write({**EMPTY, 'lost_reason': False})
             rec._set_state('new')
             rec._update_state()
         return True

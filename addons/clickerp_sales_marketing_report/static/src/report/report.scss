@@ -2,6 +2,7 @@
 .sr-page {
     .sr-updated { margin-top: 2px; color: var(--ck-text-2); font-size: 12px; }
     .sr-renew { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--ck-primary-strong); font-size: 12px; text-decoration: underline; cursor: pointer; }
+    .wp-table .ck-link { overflow-wrap: break-word; }   // nomor dokumen tetap satu baris; tabelnya yang bergeser
     .sr-details { margin-top: 12px; summary { cursor: pointer; color: var(--ck-text-2); font-size: 13px; } }
 }
 

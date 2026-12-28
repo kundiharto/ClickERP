@@ -14,10 +14,10 @@ menu_paths:
 deep_links:
   - label: "Buka Bukti Potong PPh"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
   - label: "Buka Laporan PPh"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [pph 23, pph 4 ayat 2, setor pajak, lapor spt masa, bukti potong, rekap pph]
 required_permissions: [clickerp_l10n_id_tax.group_tax_user]
 visibility: role_restricted

@@ -24,7 +24,7 @@ DOCUMENTS = {
 }
 
 # Sedang di tangan penyetuju
-HELD = (('approval_status', 'pending'), ('exception_pending', True))
+HELD = (('approval_status', 'pending'), ('exception_pending', True), ('discount_pending', True))
 
 
 class MyWork(models.AbstractModel):
@@ -41,13 +41,24 @@ class MyWork(models.AbstractModel):
             waiting, due = self._measured(records)
             for record in records:
                 state = record.sudo()._work_state()     # keadaan terkini; catatan Kinerja Kerja dihitung sesudah transaksi, jadi bisa tertinggal sesaat
-                if not state or state['phase'] != 'active' or state.get('owner') != self.env.uid or record.id in waiting:
+                if not state or state['phase'] != 'active' or state.get('owner') != self.env.uid:
                     continue
-                if any(name in record._fields and record[name] == value for name, value in HELD):
+                if (record.id in waiting or any(name in record._fields and record[name] == value for name, value in HELD)) and not self._half_asked(record):
                     continue
                 out.append(self._item('document', f'{model}-{record.id}', self._document_title(record), self._as_day(state.get('deadline')) or due.get(record.id),
                                       sub=self._next_step(record, step), chip='', origin=label if model != 'account.move' or record.is_sale_document(include_receipts=True) else 'Tagihan', model=model, res_id=record.id))
         return out + self._overdue_leads(taken)
+
+    def _half_asked(self, record):
+        """Harga dan syarat penawaran diputuskan terpisah. Yang satu menunggu, tetapi yang lain belum diajukan atau ditolak: masih pekerjaan salesnya."""
+        return record._name == 'sale.order' and (record.exception_pending or record.discount_pending) and bool(self._still_asks(record))
+
+    def _still_asks(self, record):
+        if 'approval_status' in record._fields and record.approval_status == 'pending':
+            return ''
+        if record.control_note and not record.exception_pending:
+            return 'Klik “Ajukan Persetujuan”, atau sesuaikan syaratnya'
+        return 'Klik “Ajukan Diskon”, atau naikkan harganya' if record.quote_hold_note and not record.discount_pending else ''
 
     def _overdue_leads(self, taken):
         """Peluang yang lewat Perkiraan Penutupan hilang dari Prakiraan. Satu baris untuk semuanya, supaya daftarnya tidak penuh."""
@@ -88,8 +99,8 @@ class MyWork(models.AbstractModel):
         """Kalimat yang sama dengan halaman Rekomendasi, supaya petunjuknya tidak berbeda antarlayar."""
         if 'approval_needed' in record._fields and record.approval_needed and record.approval_status in ('none', 'refused'):
             return 'Klik “Minta Persetujuan”'
-        if 'control_note' in record._fields and record.control_note:      # termin, DP, atau minimum pesanan di luar standar
-            return 'Klik “Ajukan Persetujuan”, atau sesuaikan syaratnya'
+        if record._name == 'sale.order' and (record.control_note or record.discount_pending):      # termin, DP, atau minimum pesanan di luar standar
+            return self._still_asks(record)
         if step:
             return step
         process = process_of(record._name)

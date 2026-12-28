@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tanpa penyetuju: diputuskan atasan pengajunya. Bukti wajib; keduanya bisa diubah di kategorinya. -->
+    <record id="approval_category_bad_debt" model="clickerp.approval.category">
+        <field name="name">Penghapusan Piutang</field>
+        <field name="description">Dari tombol “Hapus Piutang” di faktur. Penyetuju kosong = diputuskan atasan pengajunya.</field>
+        <field name="sequence">240</field>
+        <field name="company_id" eval="False"/>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+        <field name="has_partner">optional</field>
+        <field name="has_document">required</field>
+        <field name="approval_minimum">1</field>
+        <field name="allow_delegation" eval="True"/>
+    </record>
+</odoo>

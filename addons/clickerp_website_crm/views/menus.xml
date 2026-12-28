@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_page_report" name="Halaman yang Berujung Permintaan" parent="website.menu_reporting" action="action_page_report" sequence="5"
+              groups="website.group_website_designer,sales_team.group_sale_salesman_all_leads"/>
+    <menuitem id="menu_search_batch" name="Berkas Search Console" parent="website.menu_reporting" action="action_search_batch" sequence="6"
+              groups="website.group_website_designer,sales_team.group_sale_salesman_all_leads"/>
+</odoo>

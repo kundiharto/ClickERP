@@ -19,13 +19,13 @@ deep_links:
     required_permissions: [account.group_account_invoice, account.group_account_readonly]
   - label: "Buka Faktur Pajak"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
   - label: "Buka Faktur Pajak yang Ditarik"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
   - label: "Buka Masa PPN"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [faktur pajak pengganti, batal faktur pajak, coretax, salah npwp, salah harga, nota retur]
 required_permissions: [account.group_account_invoice]
 visibility: role_restricted

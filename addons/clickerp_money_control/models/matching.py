@@ -155,7 +155,7 @@ class AccountBankStatementLine(models.Model):
         moves = moves.filtered(lambda move: any(self._clickerp_label_has(self.payment_ref, number) for number in (move.name, move.payment_reference, move.ref)))
         return [{'kind': 'paid', 'level': 'strong' if move.currency_id == self._clickerp_currency() and move.currency_id.compare_amounts(move.amount_total, self._clickerp_amount()) == 0 else 'possible',
                  'partner': move.commercial_partner_id, 'amls': self.env['account.move.line'], 'name': move.name, 'date': move.invoice_date_due or move.date, 'amount': move.amount_total,
-                 'currency': move.currency_id, 'reasons': [self.env._('nomor dokumennya tertulis di keterangan')], 'notes': [], 'conflicts': [self.env._('fakturnya sudah lunas')], 'gap': 0.0,
+                 'currency': move.currency_id, 'reasons': [self.env._('nomor dokumennya tertulis di keterangan')], 'notes': [], 'conflicts': [self.env._('piutangnya sudah dihapus: buka fakturnya, klik “Pulihkan”, lalu cocokkan') if 'bad_debt_state' in move._fields and move.bad_debt_state == 'posted' else self.env._('fakturnya sudah lunas')], 'gap': 0.0,
                  'deduction': None, 'numbered': True} for move in moves[:3]]
 
     def _money_advice(self, candidate):

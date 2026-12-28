@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Orang luar yang memeriksa pembukuan. Batas baca dan larangan menulisnya ada di models/auditor.py, berlaku di atas izin modul mana pun.
+         Sengaja tanpa group_employee_self: auditor bukan karyawan. -->
+    <record id="role_auditor" model="res.groups">
+        <field name="name">Auditor (hanya baca)</field>
+        <field name="sequence">37</field>
+        <field name="privilege_id" ref="privilege_roles"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_readonly')), (4, ref('base.group_allow_export'))]"/>
+        <field name="role_area">Keuangan</field>
+        <field name="role_allow">Membaca dan mengekspor jurnal, faktur, pembayaran, laporan keuangan, aset, pinjaman, dan pajak, serta dokumen yang dibagikan kepadanya.</field>
+        <field name="role_deny">Mengubah apa pun. Melihat gaji per orang, data karyawan, penjualan, harga beli, dan percakapan. Aksesnya berhenti sendiri pada tanggal Akses Berakhir.</field>
+    </record>
+
+    <!-- Menu pembukuan yang selama ini hanya tampil bagi pengerjanya. Tombol di layarnya tetap mengikuti hak masing-masing. -->
+    <record id="clickerp_l10n_id_tax.menu_tax_id_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('role_auditor'))]"/></record>
+    <record id="clickerp_account_loan.menu_loan" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('role_auditor'))]"/></record>
+    <record id="clickerp_account_closing.menu_closing" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('role_auditor'))]"/></record>
+
+    <record id="ir_cron_access_until" model="ir.cron">
+        <field name="name">Peran: hentikan akses yang sudah berakhir</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_access_until()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="view_users_form_access_until" model="ir.ui.view">
+        <field name="name">res.users.form.akses.berakhir</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="clickerp_roles.view_users_form_roles"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@widget='clickerp_role_picker']" position="before">
+                <label for="access_until" invisible="share"/>
+                <div invisible="share">
+                    <field name="access_until" class="oe_inline"/>
+                    <div class="text-muted">Setelah tanggal ini akunnya nonaktif sendiri. Kosong = tidak berakhir. Untuk Auditor selalu terisi.</div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_auditor" model="ir.ui.view">
+        <field name="name">res.config.settings.form.auditor</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='user_default_rights']" position="inside">
+                <setting id="clickerp_access_until" string="Akses Berjangka" help="Untuk auditor dan akun lain yang punya tanggal Akses Berakhir.">
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                        <label for="auditor_access_days" string="Lama akses auditor (hari)" class="text-nowrap"/>
+                        <field name="auditor_access_days" class="oe_inline"/>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-2">
+                        <label for="access_notice_days" string="Kabari administrator (hari sebelumnya)" class="text-nowrap"/>
+                        <field name="access_notice_days" class="oe_inline"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

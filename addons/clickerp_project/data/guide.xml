@@ -13,4 +13,16 @@
 Bila bagian Anda sudah beres, ubah status tugas ini menjadi selesai.</field>
         <field name="highlight_buttons">action_open_origin</field>
     </record>
+    <record id="guide_task_handover" model="clickerp.guide.rule">
+        <field name="code">guide_task_handover</field>
+        <field name="model_id" search="[('model', '=', 'project.task')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('handover_waiting', '=', True), ('is_closed', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Unggah berita acara yang sudah ditandatangani</field>
+        <field name="reader_title">Menunggu berita acara dari lokasi</field>
+        <field name="body">Berkas pertama di tugas ini langsung memberi tahu Keuangan bahwa pelunasannya bisa ditagih. Pastikan berkasnya benar.</field>
+        <field name="steps">Klik ikon klip di kolom pesan, lalu pilih foto atau PDF berita acaranya.
+Tandai tugas ini selesai.</field>
+    </record>
 </odoo>

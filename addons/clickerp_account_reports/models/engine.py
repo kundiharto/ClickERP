@@ -2,7 +2,8 @@
 
 Community hanya menyediakan MODEL definisi (account.report / .line / .expression / .column); pengevaluasinya
 ada di edisi Enterprise. Modul ini menulis pengevaluasi sendiri untuk engine: domain, account_codes,
-aggregation, external. Semua kueri memakai env PENGGUNA (ACL + aturan rekaman berlaku; tanpa sudo).
+aggregation, external. Semua kueri memakai env PENGGUNA (ACL + aturan rekaman berlaku; tanpa sudo), kecuali pembaca yang sebagian barisnya disamarkan
+(`_clickerp_masked_lines`): angkanya tetap lengkap, tetapi rincian yang disamarkan hanya tampil sebagai satu jumlah.
 
 Subformula domain yang didukung: sum, -sum, sum_if_pos, sum_if_neg, -sum_if_pos, -sum_if_neg, count_rows,
 debit, -debit, credit, -credit (token terakhir adalah perluasan ClickERP)."""
@@ -12,6 +13,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 from odoo.exceptions import UserError
+from odoo.fields import Domain
 from odoo.tools.misc import formatLang
 
 MAX_GROUPS = 500
@@ -20,6 +22,8 @@ CODES_TERM = re.compile(r'^(?P<sign>[+-]?)(?P<prefix>[A-Za-z\d.]*)(?:\\\((?P<exc
 REF = re.compile(r'(?P<code>[A-Za-z_][^().\s*/+\-]*)\.(?P<label>[A-Za-z_][^().\s*/+\-]*)')
 NUM = re.compile(r'\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+')
 NO_GROUP = 'Tanpa nilai'
+MASKED = 'masked'       # kunci kelompok untuk baris yang rinciannya disamarkan
+MASKED_NAME = 'Gaji dan karyawan (digabung)'
 
 
 def safe_arith(text):
@@ -90,6 +94,9 @@ class Evaluator:
         self.periods = options['_periods']
         self.company = self.env.company
         self.AML = self.env['account.move.line']
+        self.masked = report._clickerp_masked_lines()
+        if self.masked is not None:
+            self.AML = self.AML.sudo()      # neraca yang barisnya hilang sebagian tidak seimbang; perusahaannya tetap dibatasi `base_domain`
         self._results = {}
         self._balances = {}
         self._accounts = {}
@@ -122,6 +129,24 @@ class Evaluator:
         if self.options.get('journal_ids'):
             dom.append(('journal_id', 'in', self.options['journal_ids']))
         return dom
+
+    def shown_domain(self, domain):
+        """Domain untuk rincian per baris: tanpa yang disamarkan."""
+        return domain if self.masked is None else Domain(domain) & ~self.masked
+
+    def masked_sums(self, domain, aggregates):
+        """Jumlah baris yang disamarkan di `domain`, atau None bila tidak ada."""
+        if self.masked is None:
+            return None
+        count, *values = self.AML._read_group(Domain(domain) & self.masked, [], ['__count', *aggregates])[0]
+        return values if count else None
+
+    def grouped(self, domain, field, aggregates, limit=None):
+        """Kelompok per `field`. Pengelompokan selain akun menyebut orangnya, jadi yang disamarkan menjadi satu kelompok."""
+        if self.masked is None or field == 'account_id':
+            return self.AML._read_group(domain, [field], aggregates, limit=limit)
+        rows, lump = self.AML._read_group(self.shown_domain(domain), [field], aggregates, limit=limit), self.masked_sums(domain, aggregates)
+        return rows + ([(MASKED, *lump)] if lump else [])
 
     @staticmethod
     def date_domain(rng):
@@ -195,6 +220,8 @@ class Evaluator:
         if (gb, key) not in self.group_names:
             if not key:
                 name = NO_GROUP
+            elif key == MASKED:
+                name = MASKED_NAME
             elif gb == 'account_id':
                 code, nm = self.acc_info([key])[key]
                 name = f'{code} {nm}'.strip()
@@ -230,7 +257,7 @@ class Evaluator:
 
         groups, raw_total = {}, 0.0
         if gb:
-            for row in self.AML._read_group(full, [gb], [agg], limit=MAX_GROUPS):
+            for row in self.grouped(full, gb, [agg], limit=MAX_GROUPS):
                 k = self._remember(gb, row[0])
                 groups[k] = fin(row[1])
                 raw_total += row[1] or 0.0
@@ -379,6 +406,8 @@ class Evaluator:
             raise UserError('Ekspresi tidak ditemukan pada laporan ini.')
         res = self.evaluate(expr, int(token['p']))
         domain = list(res['domain'] or [])
+        if token.get('g') and token['g'][1] == MASKED:
+            raise UserError('Rincian gaji dan karyawan tidak ditampilkan untuk peran Anda.')
         if token.get('g'):
             domain.append((token['g'][0], '=', token['g'][1]))
         return {'type': 'ir.actions.act_window', 'name': f'{expr.report_line_id.name}', 'res_model': 'account.move.line',

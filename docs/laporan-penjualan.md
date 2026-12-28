@@ -119,7 +119,7 @@ Modul ini menambah dua kolom pada pesanan, `first_confirmed_at` dan `cancelled_a
 
 ## 9. Batasan saat ini
 
-- Pesaing hanya diketahui dari pengajuan harga; penawaran yang kalah belum punya isian pesaing.
+- Pesaing diketahui dari jendela **Tutup Peluang**, lalu dari pengajuan harga. Kekalahan yang ditutup sebelum 28 Desember 2026 tidak punya isian itu.
 - Waktu pembatalan pesanan baru tercatat sejak modul dipasang. Pembatalan lama memakai perkiraan dan ditandai.
 - Kepuasan pelanggan tidak bisa dihubungkan ke sales.
 - Nomor karyawan memakai nomor badge karena belum ada isian khusus. Hanya pemiliknya dan petugas SDM yang melihatnya.

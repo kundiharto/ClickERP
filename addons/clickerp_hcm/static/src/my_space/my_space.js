@@ -26,6 +26,10 @@ export class MySpace extends Component {
             this.state.error = "";
         } catch (e) {
             this.state.error = e?.data?.message || "Data gagal dimuat. Klik Muat Ulang untuk mencoba lagi.";
+            if (method !== "get_data") {
+                // Tindakannya ditolak karena keadaannya sudah berubah: tampilkan yang sekarang, alasannya tetap terbaca di atas.
+                this.state.data = await this.orm.call(MODEL, "get_data", []).catch(() => this.state.data);
+            }
         } finally {
             this.state.busy = false;
         }

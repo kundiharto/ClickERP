@@ -22,6 +22,13 @@ class SendWizard(models.TransientModel):
     res_ids = fields.Json('Dokumen Terpilih', help='Diisi bila beberapa baris dipilih dari daftar.')
     record_count = fields.Integer('Jumlah Dokumen', compute='_compute_record_count')
 
+    subject_role_name = fields.Char(compute='_compute_subject_role_name')
+
+    @api.depends('line_ids.role_id')
+    def _compute_subject_role_name(self):
+        for wizard in self:
+            wizard.subject_role_name = wizard.line_ids.role_id._subject().name
+
     @api.depends('res_ids', 'res_id')
     def _compute_record_count(self):
         for wizard in self:
@@ -41,7 +48,7 @@ class SendWizard(models.TransientModel):
                 vals.setdefault('name', tpl.name)
                 if tpl.valid_days:
                     vals.setdefault('valid_until', fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days))
-                vals.setdefault('line_ids', [(0, 0, {'role_id': r.id, 'order': i + 1}) for i, r in enumerate(tpl.item_ids.role_id.sorted('sequence'))])
+                vals.setdefault('line_ids', [(0, 0, line) for line in self._lines_for_roles(tpl.item_ids.role_id.sorted('sequence'), {})])
             res_model, res_id = self.env.context.get('default_res_model'), self.env.context.get('default_res_id')
             if res_model in self.env and hasattr(self.env[res_model], '_clickerp_sign_folder') and (closed := self.env[res_model]._clickerp_sign_folder()):
                 vals.setdefault('folder_id', closed.id)
@@ -49,8 +56,10 @@ class SendWizard(models.TransientModel):
                 record = self.env[res_model].browse(res_id).exists()
                 partner = self.new({'res_model': res_model, 'res_id': res_id})._record_partner()
                 if partner:
-                    for cmd in vals.get('line_ids', [])[:1]:
-                        cmd[2]['partner_id'] = partner.id
+                    lines = [cmd[2] for cmd in vals.get('line_ids', []) if cmd[0] == 0]
+                    subject = self.env['clickerp.sign.role'].browse([line['role_id'] for line in lines])._subject()
+                    for line in [line for line in lines if line['role_id'] == subject.id][:1]:
+                        line['partner_id'] = partner.id
                 vals.setdefault('res_model', res_model)
                 vals.setdefault('res_id', res_id)
                 if record:
@@ -62,9 +71,10 @@ class SendWizard(models.TransientModel):
 
     @api.model
     def _lines_for_roles(self, roles, partner_by_role, first_partner_id=False):
-        """Baris penandatangan untuk peran templat; penandatangan yang sudah dipilih dipertahankan menurut perannya."""
-        kept = any(partner_by_role.get(r.id) for r in roles)
-        return [{'role_id': r.id, 'order': i + 1, 'partner_id': partner_by_role.get(r.id) or (first_partner_id if i == 0 and not kept else False)}
+        """Baris penandatangan untuk peran templat; penandatangan yang sudah dipilih dipertahankan menurut perannya. Kontak dokumennya masuk ke peran
+        yang bertanda Untuk Pihak Dokumen. Tanpa tanda, ia hanya ditebak di baris pertama bila belum ada yang dipilih."""
+        kept, subject = any(partner_by_role.get(r.id) for r in roles), roles._subject()
+        return [{'role_id': r.id, 'order': i + 1, 'partner_id': partner_by_role.get(r.id) or (first_partner_id if r == subject and (r.is_subject or not kept) else False)}
                 for i, r in enumerate(roles)]
 
     def _record_partner(self):
@@ -81,7 +91,11 @@ class SendWizard(models.TransientModel):
                 self.valid_until = fields.Date.add(fields.Date.context_today(self), days=tpl.valid_days)
             chosen = {l.role_id.id: l.partner_id.id for l in self.line_ids if l.partner_id}
             self.line_ids = [(5, 0, 0)] + [(0, 0, vals) for vals in self._lines_for_roles(
-                tpl.item_ids.role_id.sorted('sequence'), chosen, (self.line_ids[:1].partner_id or self._record_partner()).id)]
+                tpl.item_ids.role_id.sorted('sequence'), chosen, (self._subject_line().partner_id or self._record_partner()).id)]
+
+    def _subject_line(self):
+        subject = self.line_ids.role_id._subject()
+        return self.line_ids.filtered(lambda l: l.role_id == subject)[:1]
 
     def _make_request(self):
         self.ensure_one()
@@ -94,10 +108,10 @@ class SendWizard(models.TransientModel):
         return self.env['clickerp.sign.request'].create(self._request_vals(self.name, self.res_id))
 
     def _make_requests(self):
-        """Satu permintaan untuk tiap baris yang dipilih. Penandatangan pertama yang dikosongkan diisi kontak dokumennya. Bila ada yang belum lengkap, tidak satu pun dibuat."""
-        first = self.line_ids[:1]
+        """Satu permintaan untuk tiap baris yang dipilih. Peran untuk pihak dokumen yang dikosongkan diisi kontak dokumennya. Bila ada yang belum lengkap, tidak satu pun dibuat."""
+        first = self._subject_line()
         if not first or any(not l.partner_id for l in self.line_ids - first):
-            raise UserError(self.env._('Isi kontak untuk setiap penandatangan. Hanya baris pertama yang boleh kosong: isinya mengikuti kontak tiap dokumen.'))
+            raise UserError(self.env._('Isi kontak untuk setiap penandatangan. Hanya peran %s yang boleh kosong: isinya mengikuti kontak tiap dokumen.', self.subject_role_name or '-'))
         records = self.env[self.res_model].browse(self.res_ids).exists()
         partners = {record: first.partner_id or record._clickerp_sign_partner() for record in records}
         incomplete = [record.display_name for record, partner in partners.items() if not partner.email]

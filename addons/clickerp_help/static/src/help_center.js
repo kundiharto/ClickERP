@@ -6,6 +6,7 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
 import { HelpFeedback } from "./feedback";
+import { EFFORTS, NO_FILTER, SORTS, STATUS_TABS, countByStatus, isFinished, pageOf, pickFriction } from "./friction_list";
 import { AVAILABILITY, FREQUENCY, FRICTION_STATUS, LEVELS, PERMISSION_MODES, SOLUTIONS, formatDate, get, search } from "./library";
 
 const TABS = { mine: "saya", roles: "peran", chain: "rantai", friction: "peluang" };
@@ -27,6 +28,10 @@ export class HelpCenter extends Component {
         this.solutions = SOLUTIONS;
         this.modes = PERMISSION_MODES;
         this.frictionStatus = FRICTION_STATUS;
+        this.frictionTabs = STATUS_TABS;
+        this.efforts = EFFORTS;
+        this.sorts = SORTS;
+        this.isFinished = isFinished;
         this.frequency = FREQUENCY;
         this.formatDate = formatDate;
         const start = { ...router.current, ...(this.props.action.context?.clickerp_help || {}) };
@@ -36,7 +41,7 @@ export class HelpCenter extends Component {
             tab: tab || (start.modul || start.peran ? "roles" : "mine"),
             filters: { ...EMPTY, module: start.modul || "", role: start.peran || "" },
             code: start.kasus ? String(start.kasus) : "", detail: null, detailError: "",
-            friction: null, frictionError: "", frictionFilters: { priority: "", solution: "", ai: "" }, open: "",
+            friction: null, frictionError: "", frictionFilters: { ...NO_FILTER, status: STATUS_TABS.some(([key]) => key === start.status) ? start.status : NO_FILTER.status }, frictionPage: Number(start.hal) || 1, open: "",
         });
         this.request = 0;
         useBus(this.env.bus, "CLICKERP_HELP:SHOW", ({ detail }) => this.show(detail));
@@ -101,10 +106,12 @@ export class HelpCenter extends Component {
         if (this.gone) {
             return;
         }
-        const { code, tab, filters } = this.state;
+        const { code, tab, filters, frictionFilters, frictionPage } = this.state;
+        const listing = !code && tab === "friction";
         router.pushState({
             kasus: code || undefined, tab: code || tab === "mine" ? undefined : TABS[tab],
             modul: (!code && filters.module) || undefined, peran: (!code && filters.role) || undefined,
+            status: listing && frictionFilters.status !== NO_FILTER.status ? frictionFilters.status : undefined, hal: listing && frictionPage > 1 ? frictionPage : undefined,
         });
     }
 
@@ -161,7 +168,21 @@ export class HelpCenter extends Component {
     }
 
     setFrictionFilter(name, value) {
-        this.state.frictionFilters = { ...this.state.frictionFilters, [name]: value };
+        Object.assign(this.state, { frictionFilters: { ...this.state.frictionFilters, [name]: value }, frictionPage: 1, open: "" });
+        this.sync();
+    }
+
+    /** Status dan urutannya dipertahankan; yang dihapus hanya yang menyempitkan. */
+    clearFrictionFilters() {
+        const { status, sort } = this.state.frictionFilters;
+        Object.assign(this.state, { frictionFilters: { ...NO_FILTER, status, sort }, frictionPage: 1, open: "" });
+        this.sync();
+    }
+
+    turnFriction(step) {
+        Object.assign(this.state, { frictionPage: this.frictionPage.page + step, open: "" });
+        this.sync();
+        this.scrollTop();
     }
 
     // ---- isi tab
@@ -226,11 +247,22 @@ export class HelpCenter extends Component {
         return `width:${role.total ? Math.round((100 * role.ready) / role.total) : 0}%`;
     }
 
-    get frictionItems() {
-        const { priority, solution, ai } = this.state.frictionFilters;
-        return this.state.friction.items.filter(
-            (item) => (!priority || item.priority === priority) && (!solution || item.proposed_solution_type === solution) && (!ai || item.requires_ai === (ai === "ya"))
-        );
+    get frictionPage() {
+        const { items, modules } = this.state.friction;
+        return pageOf(pickFriction(items, this.state.frictionFilters, modules), this.state.frictionPage);
+    }
+
+    get frictionCounts() {
+        return countByStatus(this.state.friction.items, this.state.frictionFilters, this.state.friction.modules);
+    }
+
+    get frictionNarrowed() {
+        return ["query", "priority", "module", "effort", "solution"].some((name) => this.state.frictionFilters[name]);
+    }
+
+    get frictionModules() {
+        const { items, modules } = this.state.friction;
+        return [...new Set(items.map((item) => item.module_key))].map((key) => [key, modules[key] || key]).sort((a, b) => a[1].localeCompare(b[1]));
     }
 
     toggle(id) {

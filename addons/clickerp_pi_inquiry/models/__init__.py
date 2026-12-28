@@ -4,5 +4,6 @@ from . import line
 from . import variant
 from . import quote
 from . import crm_lead
+from . import lost
 from . import insight_rules
 from . import smartfill

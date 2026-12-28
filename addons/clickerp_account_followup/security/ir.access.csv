@@ -4,3 +4,8 @@ access_followup_line_ro,clickerp.followup.line readonly,clickerp.followup.line,a
 access_followup_send_user,clickerp.followup.send,clickerp.followup.send,account.group_account_user,crud,
 access_company_clickerp_followup_line,clickerp.followup.line.company,clickerp.followup.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_followup_hold_user,clickerp.followup.hold,clickerp.followup.hold,account.group_account_user,crud,
+access_bad_debt_user,clickerp.bad.debt user,clickerp.bad.debt,account.group_account_user,cr,
+access_bad_debt_own_draft,clickerp.bad.debt draf sendiri,clickerp.bad.debt,account.group_account_user,u,"[('state', '=', 'new'), ('create_uid', '=', user.id)]"
+access_bad_debt_ro,clickerp.bad.debt readonly,clickerp.bad.debt,account.group_account_readonly,r,
+access_bad_debt_approver,clickerp.bad.debt approver,clickerp.bad.debt,base.group_user,r,"[('approval_request_id.approver_ids.user_id', '=', user.id)]"
+access_bad_debt_company,clickerp.bad.debt company,clickerp.bad.debt,,crud,"[('company_id', 'in', company_ids)]"

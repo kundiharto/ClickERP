@@ -25,8 +25,14 @@ class SignRole(models.Model):
     name = fields.Char('Peran', required=True, translate=True)
     sequence = fields.Integer(default=10)
     color = fields.Integer('Warna', default=1)
+    is_subject = fields.Boolean('Untuk Pihak Dokumen', help='Nyalakan untuk peran seperti Karyawan atau Pelanggan. Saat tanda tangan diminta dari data karyawan atau pesanan, kontaknya '
+                                                            'langsung mengisi peran ini. Bila tidak ada peran yang dinyalakan, kontaknya mengisi peran pertama.')
 
     _unique_name = models.Constraint('unique(name)', 'Nama peran harus unik.')
+
+    def _subject(self):
+        """Peran yang diisi kontak dokumennya: yang bertanda, atau yang pertama bila tidak ada yang ditandai."""
+        return self.filtered('is_subject')[:1] or self[:1]
 
 
 class SignTemplate(models.Model):
@@ -71,9 +77,11 @@ class SignTemplate(models.Model):
     def _compute_request_count(self):
         data = self.env['clickerp.sign.request']._read_group([('template_id', 'in', self.ids)], ['template_id'], ['__count'])
         counts = {t.id: c for t, c in data}
+        # Permintaan milik orang lain tidak tampil di hitungannya, tetapi tetap mengunci templatnya.
+        locked = {t.id for t, in self.env['clickerp.sign.request'].sudo()._read_group([('template_id', 'in', self.ids)], ['template_id'])}
         for rec in self:
             rec.request_count = counts.get(rec.id, 0)
-            rec.used = bool(rec.request_count)
+            rec.used = rec.id in locked
 
     @api.constrains('datas')
     def _check_pdf(self):
@@ -87,9 +95,12 @@ class SignTemplate(models.Model):
 
     def write(self, vals):
         if 'item_ids' in vals or 'datas' in vals:
-            for rec in self.filtered('used'):
-                raise UserError(self.env._('Templat "%s" sudah dipakai dan tidak dapat diubah. Duplikat dulu untuk membuat versi baru.', rec.name))
+            self._check_not_used()
         return super().write(vals)
+
+    def _check_not_used(self):
+        for rec in self.filtered('used'):
+            raise UserError(self.env._('Templat "%s" sudah dipakai dan tidak dapat diubah. Duplikat dulu untuk membuat versi baru.', rec.name))
 
     def action_duplicate_template(self):
         self.ensure_one()
@@ -133,6 +144,21 @@ class SignItem(models.Model):
                 raise ValidationError(self.env._('Posisi dan ukuran bidang harus berada di dalam halaman (0–100%).'))
             if rec.type == 'selection' and not (rec.options or '').strip():
                 raise ValidationError(self.env._('Bidang Pilihan memerlukan daftar pilihan.'))
+
+    # Bidang ikut terkunci bersama templatnya, juga bila barisnya diubah langsung.
+    @api.model_create_multi
+    def create(self, vals_list):
+        items = super().create(vals_list)
+        items.template_id._check_not_used()
+        return items
+
+    def write(self, vals):
+        self.template_id._check_not_used()
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _keep_used(self):
+        self.template_id._check_not_used()
 
     def _option_list(self):
         self.ensure_one()

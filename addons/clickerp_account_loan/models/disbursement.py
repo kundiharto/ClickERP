@@ -87,9 +87,9 @@ class AccountLoan(models.Model):
         return lines.sorted(lambda l: l.journal_id.default_account_id != self.payment_account_id)[:5]
 
     def _disbursement_waits_for_bank(self):
-        """Rekening penerimanya memakai mutasi bank, jadi uangnya akan datang lewat mutasi."""
+        """Rekeningnya memakai mutasi bank, jadi uangnya (pencairan maupun angsuran) akan datang lewat mutasi."""
         self.ensure_one()
-        journals = self.env['account.journal'].search([('type', '=', 'bank'), ('default_account_id', '=', self.payment_account_id.id), ('company_id', '=', self.company_id.id)])
+        journals = self.env['account.journal'].search([('type', 'in', ('bank', 'credit')), ('default_account_id', '=', self.payment_account_id.id), ('company_id', '=', self.company_id.id)])
         return bool(journals and self.env['account.bank.statement.line'].search_count([('journal_id', 'in', journals.ids)], limit=1))
 
     # ------------------------------------------------------------------ membukukan

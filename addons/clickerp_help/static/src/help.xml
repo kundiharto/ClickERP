@@ -194,7 +194,8 @@
         <div class="ch-friction">
             <button type="button" class="ch-friction-head" t-att-aria-expanded="this.state.open === f.id ? 'true' : 'false'" t-on-click="() => this.toggle(f.id)">
                 <span t-att-class="'ch-chip ch-' + (f.priority === 'P0' ? 'rose' : f.priority === 'P1' ? 'amber' : 'neutral')" t-out="f.priority"/>
-                <span class="ch-friction-title"><b t-out="f.title"/><small class="ck-muted"><t t-out="f.id"/> · <t t-out="this.solutions[f.proposed_solution_type]"/> · <t t-out="this.frequency[f.frequency]"/><t t-if="f.requires_ai"> · AI opsional</t></small></span>
+                <span class="ch-friction-title"><b t-out="f.title"/><small class="ck-muted"><t t-out="f.id"/> · <t t-out="this.solutions[f.proposed_solution_type]"/> · <t t-out="this.frequency[f.frequency]"/><t t-if="this.efforts[f.effort]"> · <t t-out="this.efforts[f.effort]"/></t><t t-if="f.requires_ai"> · AI opsional</t></small></span>
+                <span t-att-class="'ch-chip ch-' + (this.isFinished(f) ? 'mint' : 'amber')" t-out="this.isFinished(f) ? 'Selesai' : this.frictionStatus[f.status]"/>
                 <span class="ch-steps"><t t-out="f.current_steps_count"/> <LucideIcon name="'arrow-right'" size="13"/> <t t-out="f.target_steps_count"/> langkah</span>
             </button>
             <div t-if="this.state.open === f.id" class="ch-friction-body">
@@ -208,6 +209,7 @@
                     <dt>Cara membuktikan</dt><dd t-out="f.verification_requirement"/>
                     <dt>Bukti</dt><dd><div t-foreach="f.evidence" t-as="proof" t-key="proof_index"><code t-out="proof.path"/> <t t-out="proof.what"/></div></dd>
                     <dt>Status</dt><dd t-out="this.frictionStatus[f.status]"/>
+                    <t t-if="f.resolution_evidence and f.resolution_evidence.length"><dt>Bukti selesai</dt><dd><div t-foreach="f.resolution_evidence" t-as="proof" t-key="proof_index" t-out="proof"/></dd></t>
                     <t t-if="f.tutorials and f.tutorials.length"><dt>Kasus terkait</dt><dd><a t-foreach="f.tutorials" t-as="item" t-key="item.id" class="d-block" t-att-href="'/help/' + item.id" t-on-click="(ev) => this.onOpenCase(ev, item.id)" t-out="item.id + ' · ' + item.title"/></dd></t>
                 </dl>
             </div>
@@ -221,28 +223,45 @@
             <div t-if="!this.state.friction.installed" class="ck-card"><div class="ck-state"><p>Daftar peluang belum dipasang di server ini. Berkasnya disimpan terpisah dari aplikasi; minta administrator menyalinnya.</p></div></div>
             <t t-else="">
                 <t t-set="ff" t-value="this.state.frictionFilters"/>
-                <t t-set="summary" t-value="this.state.friction.summary"/>
+                <t t-set="counts" t-value="this.frictionCounts"/>
+                <t t-set="view" t-value="this.frictionPage"/>
+                <div class="ch-status" role="group" aria-label="Status">
+                    <button t-foreach="this.frictionTabs" t-as="tab" t-key="tab[0]" type="button" t-att-class="{ active: ff.status === tab[0] }" t-att-aria-pressed="ff.status === tab[0] ? 'true' : 'false'"
+                            t-on-click="() => this.setFrictionFilter('status', tab[0])"><t t-out="tab[1]"/> <b t-out="counts[tab[0]]"/></button>
+                </div>
                 <div class="ch-filters">
+                    <label class="ch-search"><LucideIcon name="'search'" size="17"/><input type="search" placeholder="Cari judul, kode, atau aplikasi" aria-label="Cari peluang" t-att-value="ff.query" t-on-input="(ev) => this.setFrictionFilter('query', ev.target.value)"/></label>
                     <select class="ck-select" aria-label="Prioritas" t-on-change="(ev) => this.setFrictionFilter('priority', ev.target.value)">
                         <option value="" t-att-selected="!ff.priority">Semua prioritas</option>
-                        <option t-foreach="['P0', 'P1', 'P2', 'P3']" t-as="p" t-key="p" t-att-value="p" t-att-selected="ff.priority === p" t-out="p + ' (' + (summary.by_priority[p] || 0) + ')'"/>
+                        <option t-foreach="['P0', 'P1', 'P2', 'P3']" t-as="p" t-key="p" t-att-value="p" t-att-selected="ff.priority === p" t-out="p"/>
+                    </select>
+                    <select class="ck-select" aria-label="Aplikasi" t-on-change="(ev) => this.setFrictionFilter('module', ev.target.value)">
+                        <option value="" t-att-selected="!ff.module">Semua aplikasi</option>
+                        <option t-foreach="this.frictionModules" t-as="m" t-key="m[0]" t-att-value="m[0]" t-att-selected="ff.module === m[0]" t-out="m[1]"/>
+                    </select>
+                    <select class="ck-select" aria-label="Ukuran pekerjaan" t-on-change="(ev) => this.setFrictionFilter('effort', ev.target.value)">
+                        <option value="" t-att-selected="!ff.effort">Semua ukuran</option>
+                        <option t-foreach="Object.keys(this.efforts)" t-as="key" t-key="key" t-att-value="key" t-att-selected="ff.effort === key" t-out="this.efforts[key]"/>
                     </select>
                     <select class="ck-select" aria-label="Jenis solusi" t-on-change="(ev) => this.setFrictionFilter('solution', ev.target.value)">
                         <option value="" t-att-selected="!ff.solution">Semua jenis solusi</option>
                         <option t-foreach="this.solutionKeys" t-as="key" t-key="key" t-att-value="key" t-att-selected="ff.solution === key" t-out="this.solutions[key]"/>
                     </select>
-                    <select class="ck-select" aria-label="Kebutuhan AI" t-on-change="(ev) => this.setFrictionFilter('ai', ev.target.value)">
-                        <option value="" t-att-selected="!ff.ai">Dengan atau tanpa AI</option>
-                        <option value="tidak" t-att-selected="ff.ai === 'tidak'">Tanpa AI</option>
-                        <option value="ya" t-att-selected="ff.ai === 'ya'">AI opsional</option>
+                    <select class="ck-select" aria-label="Urutkan" t-on-change="(ev) => this.setFrictionFilter('sort', ev.target.value)">
+                        <option t-foreach="Object.keys(this.sorts)" t-as="key" t-key="key" t-att-value="key" t-att-selected="ff.sort === key" t-out="'Urut: ' + this.sorts[key]"/>
                     </select>
+                    <button t-if="this.frictionNarrowed" type="button" class="ck-btn" t-on-click="() => this.clearFrictionFilters()">Hapus saringan</button>
                 </div>
-                <t t-set="items" t-value="this.frictionItems"/>
-                <p class="ch-count" aria-live="polite"><t t-out="items.length"/> peluang. Langkah bertanda "kendali wajib" tidak boleh hilang saat disederhanakan.</p>
+                <p class="ch-count" aria-live="polite"><t t-if="view.total"><t t-out="view.from"/>–<t t-out="view.to"/> dari <t t-out="view.total"/> peluang</t><t t-else="">Tidak ada peluang</t>. Langkah bertanda "kendali wajib" tidak boleh hilang saat disederhanakan.</p>
                 <div class="ck-card ch-friction-list">
-                    <t t-foreach="items" t-as="f" t-key="f.id"><t t-call="clickerp_help.FrictionItem"/></t>
-                    <p t-if="!items.length" class="ck-muted">Tidak ada yang cocok dengan saringan ini.</p>
+                    <t t-foreach="view.rows" t-as="f" t-key="f.id"><t t-call="clickerp_help.FrictionItem"/></t>
+                    <p t-if="!view.total" class="ck-muted" t-out="ff.status === 'open' and !this.frictionNarrowed ? 'Semua peluang sudah selesai.' : 'Tidak ada yang cocok dengan saringan ini.'"/>
                 </div>
+                <nav t-if="view.pages > 1" class="ch-pager" aria-label="Halaman daftar peluang">
+                    <button type="button" class="ck-btn" t-att-disabled="view.page === 1" t-on-click="() => this.turnFriction(-1)">Sebelumnya</button>
+                    <span>Halaman <t t-out="view.page"/> dari <t t-out="view.pages"/></span>
+                    <button type="button" class="ck-btn" t-att-disabled="view.page === view.pages" t-on-click="() => this.turnFriction(1)">Berikutnya</button>
+                </nav>
             </t>
             <section class="ck-card ch-voices">
                 <h2>Usulan dari pengguna</h2>

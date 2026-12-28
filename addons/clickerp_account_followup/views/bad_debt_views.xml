@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bad_debt_form" model="ir.ui.view">
+        <field name="name">clickerp.bad.debt.form</field>
+        <field name="model">clickerp.bad.debt</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan" invisible="state != 'posted'" groups="account.group_account_user"
+                            confirm="Jurnal penghapusannya dibalik dan fakturnya kembali harus dibayar. Lanjutkan?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,posted"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/>
+                            <field name="partner_id"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="reason"/>
+                            <field name="note" invisible="not note"/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                            <field name="self_decided" invisible="not self_decided"/>
+                            <field name="entry_id" invisible="not entry_id"/>
+                            <field name="restore_id" invisible="not restore_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_bad_debt_ask" model="ir.ui.view">
+        <field name="name">clickerp.bad.debt.ask</field>
+        <field name="model">clickerp.bad.debt</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="move_id" readonly="1" force_save="1"/>
+                    <field name="reason" widget="radio"/>
+                    <field name="note" required="reason == 'other'" placeholder="Misalnya: kantornya sudah kosong, tiga surat kembali"/>
+                    <field name="attachment_ids" widget="many2many_binary" string="Bukti"/>
+                </group>
+                <div class="text-muted">Setelah disetujui, sisa tagihannya dibukukan sebagai beban dan tidak ditagih lagi. Sebelum itu tidak ada yang berubah.</div>
+                <div class="text-muted">PPN Keluaran fakturnya tidak dibalik. Pastikan perlakuan pajaknya (PPN dan biaya fiskal) ke konsultan pajak.</div>
+                <footer>
+                    <button name="action_submit" type="object" string="Minta Persetujuan" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_bad_debt_list" model="ir.ui.view">
+        <field name="name">clickerp.bad.debt.list</field>
+        <field name="model">clickerp.bad.debt</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="amount"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="reason"/>
+                <field name="create_uid" string="Diajukan oleh" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Diajukan pada" widget="date"/>
+                <field name="self_decided" optional="hide"/>
+                <field name="state" widget="badge" decoration-warning="state == 'waiting'" decoration-danger="state == 'posted'" decoration-success="state == 'restored'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_bad_debt_search" model="ir.ui.view">
+        <field name="name">clickerp.bad.debt.search</field>
+        <field name="model">clickerp.bad.debt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <filter name="waiting" string="Menunggu Persetujuan" domain="[('state', '=', 'waiting')]"/>
+                <filter name="posted" string="Dihapus" domain="[('state', '=', 'posted')]"/>
+                <group><filter name="by_reason" string="Alasan" context="{'group_by': 'reason'}"/><filter name="by_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_bad_debt" model="ir.actions.act_window">
+        <field name="name">Piutang Dihapus</field>
+        <field name="res_model">clickerp.bad.debt</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '!=', 'new')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada piutang yang dihapus</p>
+            <p>Buka faktur pelanggan yang lewat jatuh tempo, lalu klik “Hapus Piutang”.</p>
+        </field>
+    </record>
+    <menuitem id="menu_bad_debt" name="Piutang Dihapus" parent="account.menu_finance_receivables" action="action_bad_debt" sequence="90" groups="account.group_account_readonly,account.group_account_user"/>
+
+    <record id="view_move_form_bad_debt" model="ir.ui.view">
+        <field name="name">account.move.form.bad.debt</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_clickerp_bad_debt" type="object" string="Hapus Piutang" groups="account.group_account_user" invisible="not bad_debt_ok"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="bad_debt_ok" invisible="1"/>
+                <field name="bad_debt_state" invisible="1"/>
+                <div class="alert alert-info mb-0" role="status" invisible="not bad_debt_state">
+                    <field name="bad_debt_note" nolabel="1" readonly="1" class="d-inline"/>
+                    <button name="action_clickerp_bad_debt_open" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-2 align-baseline" groups="account.group_account_readonly,account.group_account_user"/>
+                    <button name="action_clickerp_bad_debt_restore" type="object" string="Pulihkan" class="btn-link p-0 ms-2 align-baseline" groups="account.group_account_user" invisible="bad_debt_state != 'posted'"
+                            confirm="Jurnal penghapusannya dibalik dan fakturnya kembali harus dibayar. Lanjutkan?"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="bad_debt_origin_id" invisible="1" groups="account.group_account_readonly,account.group_account_invoice"/>
+                <button name="action_clickerp_bad_debt_open" type="object" class="oe_stat_button" icon="receipt_long" string="Faktur yang Dihapus" invisible="not bad_debt_origin_id"
+                        groups="account.group_account_readonly,account.group_account_invoice"/>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon'][@invisible=&quot;payment_state != 'reversed'&quot;]" position="attributes">
+                <attribute name="invisible">payment_state != 'reversed' or bad_debt_state == 'posted'</attribute>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <widget name="web_ribbon" title="Piutang Dihapus" bg_color="text-bg-danger" invisible="payment_state != 'reversed' or bad_debt_state != 'posted'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_invoice_filter_bad_debt" model="ir.ui.view">
+        <field name="name">account.invoice.select.bad.debt</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='late']" position="after">
+                <filter name="bad_debt" string="Piutang Dihapus" domain="[('bad_debt_ids.state', '=', 'posted')]" groups="account.group_account_readonly,account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_bad_debt" model="ir.ui.view">
+        <field name="name">res.config.settings.form.bad.debt</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="inside">
+                <setting id="clickerp_bad_debt" string="Piutang Tak Tertagih" company_dependent="1" help="Dipakai tombol “Hapus Piutang” di faktur yang lewat jatuh tempo, setelah disetujui.">
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                        <label for="clickerp_bad_debt_account_id" string="Akun beban" class="text-nowrap"/>
+                        <field name="clickerp_bad_debt_account_id"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -7,5 +7,6 @@ from . import down_payment
 from . import delivery
 from . import cancel
 from . import approval_request
+from . import joint_request
 from . import inquiry
 from . import account_move

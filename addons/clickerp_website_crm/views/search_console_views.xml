@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_search_import_form" model="ir.ui.view">
+        <field name="name">clickerp.web.search.import.form</field>
+        <field name="model">clickerp.web.search.import</field>
+        <field name="arch" type="xml">
+            <form string="Impor dari Search Console">
+                <p class="text-muted">Di Search Console, buka Performa, klik Ekspor, lalu Unduh CSV. Unggah berkas ZIP-nya di sini. Berkas dengan rentang yang sama mengganti yang lama.</p>
+                <group>
+                    <field name="file" filename="file_name" options="{'accepted_file_extensions': '.zip,.csv'}"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="website_id" groups="website.group_multi_website" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <group invisible="not file_name or not file_name.lower().endswith('.csv')">
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Impor" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_search_batch_list" model="ir.ui.view">
+        <field name="name">clickerp.web.search.batch.list</field>
+        <field name="model">clickerp.web.search.batch</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="file_name"/>
+                <field name="kind"/>
+                <field name="page_path" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="line_count"/>
+                <field name="website_id" optional="hide"/>
+                <field name="write_uid" string="Diimpor Oleh"/>
+                <field name="write_date" string="Diimpor Pada"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_search_batch_form" model="ir.ui.view">
+        <field name="name">clickerp.web.search.batch.form</field>
+        <field name="model">clickerp.web.search.batch</field>
+        <field name="arch" type="xml">
+            <form string="Berkas Search Console" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group><field name="file_name"/><field name="kind"/><field name="page_path" invisible="not page_path"/></group>
+                        <group><field name="date_from"/><field name="date_to"/><field name="website_id"/></group>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list limit="80"><field name="name"/><field name="clicks"/><field name="impressions"/><field name="position"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_search_batch" model="ir.actions.act_window">
+        <field name="name">Berkas Search Console</field>
+        <field name="res_model">clickerp.web.search.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada berkas Search Console</p>
+            <p>Buka Halaman yang Berujung Permintaan, lalu klik “Impor dari Search Console”. Berkas yang salah dapat dihapus di sini.</p>
+        </field>
+    </record>
+</odoo>

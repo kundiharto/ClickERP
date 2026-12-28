@@ -11,7 +11,7 @@ class TestEmployeeSelf(TransactionCase):
     """Akun yang dibuat dengan kolom peran tetap bisa mengajukan cuti dan absen, hanya untuk dirinya."""
 
     def test_every_role_carries_leave_and_attendance(self):
-        for role in self.env.ref('clickerp_roles.privilege_roles').group_ids:
+        for role in self.env.ref('clickerp_roles.privilege_roles').group_ids - self.env.ref('clickerp_roles.role_auditor'):      # auditor orang luar, bukan karyawan
             for name in ('hr_holidays.group_hr_holidays_employee', 'hr_attendance.group_hr_attendance_own'):
                 self.assertIn(self.env.ref(name), role.all_implied_ids, role.name)
 

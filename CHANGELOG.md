@@ -8,6 +8,18 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `19.40 WIB` · **Angsuran pinjaman tercatat tepat satu kali.** Bila rekeningnya memakai mutasi bank, angsurannya menunggu dan dicocokkan ke pokok dan bunga sekaligus. Sebelumnya bisa tercatat dua kali. [Panduan](docs/modul/keuangan.md#pinjaman)
+- `19.40 WIB` · **Piutang yang tidak akan dibayar dihapus dari fakturnya, dengan persetujuan.** Fakturnya tidak dianggap lunas, jadi tidak menghasilkan komisi atau terhitung uang masuk. PPN-nya tidak dibalik. [Panduan](docs/modul/keuangan.md#piutang-tak-tertagih)
+- `19.40 WIB` · **Auditor bisa diberi akun yang hanya membaca pembukuan.** Aksesnya berakhir sendiri pada tanggalnya, dan gaji per orang tidak terlihat. [Panduan](docs/IZIN_DAN_PERAN.md)
+- `19.40 WIB` · **Penawaran yang kalah ditutup sekali, bersama peluang dan Inquiry-nya.** **Tandai Kalah** meminta satu alasan, dan pesaingnya bisa ikut dicatat. Pesanan yang batal tidak lagi tercatat menang. [Panduan](docs/modul/penjualan-layanan.md#tutup-peluang)
+- `19.40 WIB` · **Diskon dan syarat khusus diajukan sekaligus.** Satu jendela dan satu catatan, tetapi tiap penyetuju tetap memutuskan bagiannya sendiri. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
+- `19.40 WIB` · **Scorecard menunjukkan sisa target dan penawaran yang perlu dikejar.** Tindak lanjutnya dijadwalkan dari baris yang sama. [Panduan](docs/modul/penjualan-layanan.md#laporan-penjualan)
+- `19.40 WIB` · **Proyek instalasi dibuat langsung dari pesanannya.** Lima tugasnya sudah ada, dan Keuangan diberi tahu begitu berita acaranya diunggah. [Panduan](docs/kelola-kerja/README.md)
+- `19.40 WIB` · **Halaman situs yang berujung permintaan terlihat dalam satu rekap.** Kata kunci masuk dari berkas ekspor Google Search Console, dan tidak ada data pengunjung yang ditampilkan. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs)
+- `19.40 WIB` · **Semua karyawan melihat jadwalnya di Kepegawaian Saya.** Shift terbuka bisa diambil atau ditukar dari sana, tanpa akses Planning. [Panduan](docs/modul/sdm.md#waktu-kerja)
+- `19.40 WIB` · **Setoran BPJS dan PPh 21 dihitung sendiri tiap bulan.** Tenggatnya diingatkan, dan tugasnya selesai begitu pembayarannya dibukukan. Pastikan tanggalnya ke aturan yang berlaku. [Panduan](docs/modul/sdm.md#rekap-setoran)
+- `19.40 WIB` · **Bidang tanda tangan digeser langsung di halamannya.** Kontak karyawan atau pelanggan juga masuk sendiri ke peran yang benar. [Panduan](docs/modul/produktivitas.md#tanda-tangan-elektronik)
+- `19.40 WIB` · **Daftar PR Otomasi di Pusat Panduan mudah disaring.** Yang belum selesai tampil lebih dulu. Daftarnya bisa dicari, diurutkan, dan dibalik per halaman. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `19.14 WIB` · **Aturan masuk dipilih di satu halaman.** Kode dari ponsel bisa diingatkan atau diwajibkan per peran, layar yang ditinggal bisa terkunci sendiri, dan kata sandi yang lemah ketahuan. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk)
 - `16.49 WIB` · **Angka di PO pelanggan tidak diketik ulang.** **Revisi, Isi dari PO** menyalin jumlah dan harganya ke penawaran. Yang tidak jelas disebutkan, dan batas harga tetap berlaku. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan)
 - `16.49 WIB` · **Kontrak yang hampir berakhir muncul di Pekerjaan Saya milik salesnya.** Sales juga bisa memperpanjang kontraknya sendiri; sebelumnya ditolak bila fakturnya terbit otomatis. [Panduan](docs/modul/penjualan-layanan.md#langganan)

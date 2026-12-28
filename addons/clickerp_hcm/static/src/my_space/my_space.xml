@@ -32,7 +32,11 @@
                                 <span t-else="" t-out="r.name"/>
                                 <div t-if="r.sub" class="small text-muted" t-out="r.sub"/>
                             </div>
-                            <span t-if="r.badge" class="badge flex-shrink-0" t-att-class="'text-bg-' + (r.tone || 'light')" t-out="r.badge"/>
+                            <div class="d-flex flex-column align-items-end gap-1 flex-shrink-0">
+                                <span t-if="r.badge" class="badge" t-att-class="'text-bg-' + (r.tone || 'light')" t-out="r.badge"/>
+                                <button t-foreach="r.buttons || []" t-as="b" t-key="b_index" class="btn btn-sm" t-att-class="b.primary ? 'btn-primary' : 'btn-outline-secondary'" t-att-disabled="this.state.busy"
+                                        t-att-aria-label="b.label + ': ' + r.name" t-on-click="() => this.run(b)" t-out="b.label"/>
+                            </div>
                         </div>
                         <p t-if="s.note" class="small mb-0" t-att-class="s.status === 'error' ? 'text-danger' : 'text-muted'" t-out="s.note"/>
                         <div t-if="s.buttons.length" class="d-flex flex-wrap gap-2 mt-auto pt-2">

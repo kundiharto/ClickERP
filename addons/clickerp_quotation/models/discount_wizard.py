@@ -83,7 +83,7 @@ class DiscountWizard(models.TransientModel):
         waiting = request.state == 'pending'
         approver = request.sudo().approval_request_id.approver_ids.user_id if waiting else None
         who = approver.name if approver and len(approver) == 1 else self.env._('penyetuju')
-        applied = self.env._('Pesanan langsung memakai harga baru.') if request.after_confirm else self.env._('Penawaran siap dikirim.')
+        applied = self.env._('Pesanan langsung memakai harga baru.') if request.after_confirm else order._quote_ready_text()
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'info' if waiting else 'success', 'title': self.env._('Diskon diajukan') if waiting else self.env._('Diskon diterapkan'),
             'message': self.env._('Menunggu keputusan %s. Anda akan diberi tahu.', who) if waiting else applied,

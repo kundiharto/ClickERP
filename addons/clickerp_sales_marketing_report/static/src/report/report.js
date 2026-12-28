@@ -88,7 +88,8 @@ export class SalesReport extends WorkPerformance {
 
     run(target) {
         if (target.window) {
-            return this.action.doAction(target.window);
+            // Setelah jendela kecil ditutup, tanggal tindak lanjut yang baru langsung tampil.
+            return this.action.doAction(target.window, target.window.target === "new" ? { onClose: () => this.load() } : {});
         }
         const { page, params } = this.state;
         this.state.trail = [...this.state.trail, { page, params }];

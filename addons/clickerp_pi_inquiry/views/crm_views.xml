@@ -9,6 +9,15 @@
                 <button name="action_pi_new_inquiry" type="object" string="Buat Inquiry" invisible="not id or not active" groups="clickerp_pi_core.group_pi_sales"/>
                 <button name="action_pi_quick_quote" type="object" string="Penawaran Cepat" invisible="not id or not active" groups="clickerp_pi_core.group_pi_sales"/>
             </xpath>
+            <xpath expr="//header/button[@name='%(crm.crm_lead_lost_action)d']" position="attributes">
+                <attribute name="name">action_close_lost</attribute>
+                <attribute name="type">object</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <field name="lost_currency_id" invisible="1"/>
+                <field name="lost_competitor" invisible="won_status != 'lost'" placeholder="Opsional"/>
+                <field name="lost_competitor_price" readonly="1" invisible="won_status != 'lost' or not lost_competitor_price"/>
+            </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_pi_open_inquiries" type="object" class="oe_stat_button" icon="search" invisible="pi_inquiry_count == 0" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_inquiry_count" widget="statinfo" string="Inquiry"/>

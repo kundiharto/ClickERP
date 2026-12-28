@@ -21,6 +21,20 @@ LEGAL_NOTICE = ('Dokumen ini ditandatangani dengan tanda tangan elektronik TIDAK
                 'Keabsahan dan kekuatan pembuktiannya bergantung pada jenis dokumen dan ketentuan hukum yang berlaku.')
 
 
+def page_frame(page):
+    """(lebar, tinggi, pemindah) halaman seperti yang dilihat orang. Letak bidang adalah persen dari tampilan itu, sama dengan penyunting letak di templat,
+    sedangkan isi PDF ditulis di koordinat lembarnya: halaman bisa diputar, dan bagian yang tampil bisa tidak mulai dari pojok lembar."""
+    box, turn = page.cropbox, int(page.get('/Rotate') or 0) % 360
+    left, down, wide, high = float(box.left), float(box.bottom), float(box.width), float(box.height)
+    if turn == 90:
+        return high, wide, (0, 1, -1, 0, left + wide, down)
+    if turn == 180:
+        return wide, high, (-1, 0, 0, -1, left + wide, down + high)
+    if turn == 270:
+        return high, wide, (0, -1, 1, 0, left, down + high)
+    return wide, high, (1, 0, 0, 1, left, down)
+
+
 def sha(data):
     return hashlib.sha256(data if isinstance(data, bytes) else data.encode()).hexdigest()
 
@@ -281,9 +295,10 @@ class SignRequest(models.Model):
         for index, page in enumerate(reader.pages):
             here = values.filtered(lambda v: v.item_id.page == index + 1 and (v.text or v.image))
             if here:
-                width, height = float(page.mediabox.width), float(page.mediabox.height)
+                width, height, matrix = page_frame(page)
                 buf = io.BytesIO()
                 cv = canvas.Canvas(buf, pagesize=(width, height))
+                cv.transform(*matrix)
                 for val in here:
                     item = val.item_id
                     x, w = item.pos_x / 100 * width, item.width / 100 * width
@@ -306,7 +321,9 @@ class SignRequest(models.Model):
                         cv.drawString(x + 2, y + (h - size) / 2, val.text[:200])
                 cv.save()
                 buf.seek(0)
-                page.merge_page(PdfReader(buf).pages[0])
+                stamp = PdfReader(buf).pages[0]
+                stamp.mediabox = page.mediabox      # yang di luar kotak ini dipotong saat ditempel
+                page.merge_page(stamp)
             writer.add_page(page)
         out = io.BytesIO()
         writer.write(out)

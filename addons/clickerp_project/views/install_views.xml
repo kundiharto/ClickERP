@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_install" model="ir.ui.view">
+        <field name="name">sale.order.form.install.project</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="before">
+                <field name="install_project_id" invisible="1"/>
+                <button name="action_create_install_project" type="object" string="Buat Proyek Instalasi" groups="project.group_project_manager" invisible="not id or state != 'sale' or install_project_id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_install_project" type="object" class="oe_stat_button" icon="construction" groups="base.group_user" invisible="not install_project_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Proyek</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_project_form_install" model="ir.ui.view">
+        <field name="name">project.project.form.install</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_tasks']" position="after">
+                <field name="install_order_open" invisible="1"/>
+                <button name="action_open_install_order" type="object" class="oe_stat_button" icon="description" invisible="not install_order_open">
+                    <div class="o_stat_info"><span class="o_stat_text">Pesanan</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="install_handover_date" invisible="not install_handover_date"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_task_form_handover" model="ir.ui.view">
+        <field name="name">project.task.form.handover</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="is_handover" invisible="not has_project_template and not is_handover" readonly="not has_project_template"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_install_project_form" model="ir.ui.view">
+        <field name="name">clickerp.install.project.form</field>
+        <field name="model">clickerp.install.project</field>
+        <field name="arch" type="xml">
+            <form string="Buat Proyek Instalasi">
+                <field name="allowed_template_ids" invisible="1"/>
+                <p class="text-muted">Tugasnya disalin dari templat. Pelanggan dan tenggatnya terisi dari pesanan.</p>
+                <group>
+                    <field name="order_id" options="{'no_open': True}"/>
+                    <field name="template_id" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Buat Proyek" class="btn-primary" data-hotkey="q"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_project_template_wizard_install" model="ir.ui.view">
+        <field name="name">project.template.create.wizard.form.install</field>
+        <field name="model">project.template.create.wizard</field>
+        <field name="inherit_id" ref="project.project_project_view_form_simplified_template"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <field name="install_template" invisible="1"/>
+                <group invisible="not install_template">
+                    <field name="install_order_ref" placeholder="mis. S00012 (boleh dikosongkan)"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_config_settings_view_form_install" model="ir.ui.view">
+        <field name="name">res.config.settings.form.install.project</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='tasks_management']" position="inside">
+                <setting id="install_project" string="Proyek Instalasi dari Pesanan" company_dependent="1"
+                         help="Dipakai tombol “Buat Proyek Instalasi” di pesanan. Bila templatnya lebih dari satu, dipilih saat tombolnya diklik.">
+                    <div class="row mt-2">
+                        <label for="install_template_ids" string="Templat" class="col-lg-4"/>
+                        <field name="install_template_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Instalasi Alat"/>
+                    </div>
+                    <div class="row mt-2">
+                        <label for="install_billing_user_id" string="Kabar berita acara ke" class="col-lg-4"/>
+                        <field name="install_billing_user_id" options="{'no_create': True}" placeholder="Semua staf penagihan"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

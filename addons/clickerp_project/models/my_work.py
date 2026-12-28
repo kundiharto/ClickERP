@@ -45,7 +45,7 @@ class MyWork(models.AbstractModel):
 
     def _tasks(self):
         self.env['clickerp.task.service']._close_finished(self.env['project.task'].sudo().search([('user_ids', 'in', self.env.uid), ('close_with_origin', '=', True), ('state', 'not in', CLOSED)]))
-        found = self.env['project.task'].search([('user_ids', 'in', self.env.uid), ('is_closed', '=', False), ('has_template_ancestor', '=', False)], order='date_deadline, priority desc, id', limit=LIMIT)
+        found = self.env['project.task'].search([('user_ids', 'in', self.env.uid), ('is_closed', '=', False), ('has_template_ancestor', '=', False), ('has_project_template', '=', False)], order='date_deadline, priority desc, id', limit=LIMIT)
         out = []
         for task in found:
             steps = task.sudo().child_ids

@@ -6,6 +6,7 @@
             <value>verify_rule</value>
             <value>approve_advance</value>
         </function>
+        <function model="hcm.deposit" name="_backfill"/>
         <record id="rule_tax_allowance" model="hr.salary.rule">
             <field name="name">Tunjangan PPh 21</field>
             <field name="code">TUNJ_PPH</field>

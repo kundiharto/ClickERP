@@ -19,7 +19,7 @@ required_permissions: [sales_team.group_sale_salesman, stock.group_stock_user, a
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pesanan milik Anda yang belum difakturkan dan surat jalannya belum divalidasi."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

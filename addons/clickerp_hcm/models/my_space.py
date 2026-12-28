@@ -11,6 +11,7 @@ class HcmMySpace(models.AbstractModel):
 
     Tidak pernah menerima nomor karyawan dari peramban: yang dibaca selalu data karyawan milik pengguna yang masuk.
     Modul lain menambah bagiannya lewat `_section_names`. Bagian yang gagal tidak menjatuhkan bagian lain.
+    Baris boleh membawa `buttons` sendiri, bila tindakannya untuk baris itu saja.
     Tombol berisi `action`, `method` (dipanggil di model ini), atau `event` (diteruskan ke komponen lain di layar, beserta `detail`)."""
     _name = 'hcm.my.space'
     _description = 'Kepegawaian Saya'

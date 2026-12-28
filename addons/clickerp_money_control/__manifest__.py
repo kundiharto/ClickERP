@@ -2,7 +2,7 @@
     'name': 'ClickERP — Uang Masuk & Pengembalian',
     'summary': 'Uang masuk yang belum jelas pemiliknya punya penanggung jawab, dan pelanggan bisa mengajukan pengembalian lewat portal dengan verifikasi',
     'description': 'Lapisan pengendalian di atas rekonsiliasi bank. Pembukuannya tetap jurnal bawaan; modul ini menyimpan proses, keputusan, dan buktinya.',
-    'version': '20.0.0.5.0',
+    'version': '20.0.0.6.0',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

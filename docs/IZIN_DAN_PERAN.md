@@ -31,9 +31,10 @@ Dibuat pada gelombang 1 perbaikan audit (temuan I-03, C-02). Modul: `clickerp_ro
 | **Agen Layanan Pelanggan** | Helpdesk (agen), Proyek/Layanan Lapangan (pengguna), Planning, Janji Temu, pembuatan kontak, **CS Ringkasan Terbatas** |
 | **Manajer Layanan** | Agen + manajer Helpdesk, Proyek, Planning, Janji Temu. Proyek tertutup hanya yang ia ikuti sebagai anggota tim |
 | **Direktur atau Pemilik** | Membaca seluruh bisnis tanpa bisa mengubahnya: penjualan, pembelian, stok, produksi, tiket, laporan keuangan, harga beli dan laba, serta slip gaji semua orang. Data pribadi karyawan tetap di SDM. Juga memutuskan kebijakan SLA, profil KPI, dan koreksi kinerja; mengelola semua aturan Insights; memverifikasi data teknis produk; melihat, mengekspor, dan mengunci Laporan Penjualan; serta meminta tanda tangan lewat Sign |
+| **Auditor (hanya baca)** | Membaca dan mengekspor pembukuan: jurnal, faktur, pembayaran, laporan keuangan, aset, pinjaman, pajak, dan dokumen yang dibagikan. Tidak bisa menulis apa pun, dan tidak melihat penjualan, stok, percakapan, atau data karyawan. Gaji tampil sebagai satu angka. Punya **Akses Berakhir** (bawaan 90 hari), tidak digabung dengan peran lain, dan tidak bisa menjadi penyetuju |
 | **Administrator ClickERP** | Seluruh peran di atas + manajer Penjualan, Langganan, Pembelian, Akuntansi, Pemasaran, Persetujuan, Dokumen, Sign, Survei, **Penyetuju Harga** (versi penawaran komersial), dan **menu Pengaturan penuh** (`base.group_system`). Pengguna `admin` otomatis memilikinya. |
 
-Semua peran di atas sudah termasuk **mengajukan cuti dan mencatat absensi milik sendiri** (`group_employee_self`). Akun yang diimpor cukup diberi peran.
+Semua peran di atas, kecuali Auditor, sudah termasuk **mengajukan cuti dan mencatat absensi milik sendiri** (`group_employee_self`). Akun yang diimpor cukup diberi peran.
 
 ### Memilih peran
 

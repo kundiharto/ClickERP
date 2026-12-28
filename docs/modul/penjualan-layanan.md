@@ -6,6 +6,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 | Modul | Kegunaan |
 |---|---|
+| [Tutup Peluang](#tutup-peluang) | Penawaran, peluang, dan Inquiry yang kalah ditutup sekaligus beserta alasannya. |
 | [Prakiraan penjualan](#prakiraan-penjualan) | Nilai dan tanggal peluang diisi sekaligus dari penawarannya. |
 | [Permintaan dari situs](#permintaan-dari-situs) | Formulir kontak di situs langsung menjadi peluang di CRM. |
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
@@ -22,6 +23,20 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Kalibrasi alat pelanggan](#kalibrasi-alat-pelanggan) | Alat yang pernah dikirim diingatkan, ditawarkan, dan dicatat hasil kalibrasinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
 | [Janji temu](#janji-temu) | Halaman publik untuk memesan waktu bertemu. |
+
+## Tutup Peluang
+
+`clickerp_pi_inquiry` — Penawaran, peluang, dan Inquiry yang kalah ditutup sekaligus dengan satu alasan.
+
+**Letak:** tombol **Tandai Kalah** di penawaran dan Inquiry · tombol **Gagal** di peluang
+
+1. Klik tombolnya, lalu pilih alasannya. **Pesaing** dan **Harga Pesaing** boleh dikosongkan.
+2. Lepas centang dokumen yang tidak ikut ditutup, lalu klik **Tutup**.
+
+- Yang masih punya penawaran aktif atau pesanan tetap terbuka, dan sebabnya disebutkan.
+- **Batal** di penawaran tetap tanpa alasan, untuk salah ketik atau penawaran dobel.
+- Pesanan yang batal mengembalikan Inquiry ke status sebelum Menang.
+- Alasan dan pesaingnya terbaca di **Alasan Kalah** pada Laporan Tim. Alasannya terhapus bila dokumennya dibuka lagi.
 
 ## Prakiraan penjualan
 
@@ -51,7 +66,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 
 `clickerp_website_crm` — Formulir di halaman Hubungi Kami langsung menjadi peluang di CRM, lengkap dengan penanggung jawabnya. Terpasang sendiri bila Situs Web dan CRM ada.
 
-**Letak:** Website ▸ Konfigurasi ▸ Pengaturan, bagian **Permintaan dari Formulir Kontak**
+**Letak:** Website ▸ Konfigurasi ▸ Pengaturan, bagian **Permintaan dari Formulir Kontak** · Website ▸ Laporan ▸ Halaman yang Berujung Permintaan
 
 **Cara memakai**
 
@@ -65,8 +80,17 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 - Halaman kontak yang sudah pernah disunting tidak diubah. Bila formulirnya masih mengirim email, ganti tindakannya menjadi **Buat Peluang** di penyunting situs.
 - Ingin tetap menerima lewat email? Sunting formulirnya di penyunting situs; pilihan itu tidak ditimpa pembaruan.
 
+**Halaman yang berujung permintaan**
+
+Buka **Website ▸ Laporan ▸ Halaman yang Berujung Permintaan**. Tiap halaman menampilkan pengunjung, permintaan, penawaran, dan pesanannya, juga menurut sumber tautannya.
+
+- Kata kunci masuk lewat **Impor dari Search Console** (ZIP atau CSV ekspornya). Rentang yang sama diganti, bukan ditambah.
+- Halaman yang formulirnya masih mengirim email ditandai paling atas.
+- Isinya hanya jumlah, tanpa data pengunjung. Nilai pesanan hanya untuk yang boleh melihat penjualan.
+
 **Batasan saat ini**
 
+- Impor Search Console belum dicoba dengan ekspor asli.
 - Alamat email perusahaan tidak lagi menerima salinannya. Yang diberi tahu adalah penanggung jawabnya.
 - Berlaku untuk halaman kontak bawaan. Formulir lain yang dibuat sendiri mengikuti tindakan yang dipilih di penyuntingnya.
 
@@ -234,6 +258,7 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 
 **Aturannya**
 
+- Harganya juga tertahan? Jendelanya memuat harga dan syarat sekaligus dengan satu catatan. Penyetuju Diskon dan penyetuju syarat tetap memutuskan bagiannya sendiri, dan yang memegang kedua hak memutuskan dari satu layar.
 - Pemohon tidak dapat menyetujui pengajuannya sendiri. Persetujuan paksa juga tidak berlaku.
 - Persetujuan gugur bila pelanggan berganti, total naik, atau syaratnya menjadi lebih berisiko. Total yang turun tetap sah.
 - Termin seperti "30% sekarang, sisanya 60 hari" dibaca sebagai DP 30%.
@@ -425,6 +450,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 - Dibandingkan dengan target, periode lalu, dan tahun lalu
 - Dasbor Eksekutif menampilkan hal yang perlu diputuskan beserta langkahnya
+- Scorecard Sales menampilkan sisa target dan **Penawaran untuk Dikejar**, dengan tombol **Jadwalkan Tindak Lanjut** di tiap barisnya
 - Mulai tanggal 25, Manajer Penjualan melihat pengingat di **Pekerjaan Saya** selama target bulan depan masih kosong. Tanggalnya diatur di **Pengaturan Laporan**
 - Sales melihat hasilnya sendiri, ketua tim dan atasan melihat timnya, dan pimpinan melihat semuanya
 - Laba kotor hanya tampil bagi yang berhak melihat biaya
@@ -434,7 +460,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 
 **Batasan saat ini**
 
-- Pesaing hanya tercatat bila disebut di pengajuan harga.
+- Pesaing tercatat bila diisi saat menutup peluang, atau disebut di pengajuan harga.
 - Cross-sell perlu kategori aksesori atau jasa kalibrasi dipilih dulu di **Konfigurasi ▸ Pengaturan Laporan**.
 - Kepuasan pelanggan hanya tersedia untuk seluruh perusahaan.
 

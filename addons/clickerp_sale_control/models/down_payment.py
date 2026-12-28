@@ -43,7 +43,9 @@ class SaleOrder(models.Model):
                 continue
             sign = -1 if move.move_type == 'out_refund' else 1
             share = sum(lines.filtered(lambda l: l.move_id == move).mapped('price_total')) / move.amount_total   # satu faktur dapat memuat beberapa pesanan
-            for name, amount in (('billed', move.amount_total), ('paid', move.amount_total - move.amount_residual)):
+            # Sisa yang dihapus sebagai piutang tak tertagih juga melunasi faktur, tetapi uangnya tidak pernah diterima.
+            written_off = move._clickerp_written_off() if hasattr(move, '_clickerp_written_off') else 0.0
+            for name, amount in (('billed', move.amount_total), ('paid', move.amount_total - move.amount_residual - written_off)):
                 value = sign * share * move.currency_id._convert(amount, currency, move.company_id, move.invoice_date or move.date, round=False)
                 if name == 'billed':
                     billed += value

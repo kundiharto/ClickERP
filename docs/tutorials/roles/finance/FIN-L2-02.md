@@ -17,7 +17,7 @@ deep_links:
     required_permissions: [account.group_account_invoice, account.group_account_readonly]
   - label: "Buka Bukti Potong PPh"
     url: "/odoo/action-clickerp_l10n_id_tax.action_tax_withholding"
-    required_permissions: [clickerp_l10n_id_tax.group_tax_user]
+    required_permissions: [clickerp_l10n_id_tax.group_tax_user, clickerp_roles.role_auditor]
 tags: [PPh 23, bukti potong, jasa, kalibrasi, NPWP, Coretax, tagihan]
 required_permissions: [account.group_account_invoice, clickerp_l10n_id_tax.group_tax_user, purchase.group_purchase_user]
 visibility: role_restricted

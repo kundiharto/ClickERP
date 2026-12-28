@@ -186,12 +186,17 @@ class Facts:
     def _deals(self):
         """Satu kesepakatan = satu peluang CRM, atau satu penawaran bila tanpa peluang."""
         leads = {r.id: r for r in self.rows("""
-            SELECT l.id, l.name, l.won_status, l.date_closed, l.write_date, l.user_id, l.team_id, COALESCE(lr.name->>'id_ID', lr.name->>'en_US') AS reason
+            SELECT l.id, l.name, l.won_status, l.date_closed, l.write_date, l.user_id, l.team_id, COALESCE(lr.name->>'id_ID', lr.name->>'en_US') AS reason, NULLIF(TRIM(l.lost_competitor), '') AS rival
               FROM crm_lead l LEFT JOIN crm_lost_reason lr ON lr.id = l.lost_reason_id
              WHERE l.id IN (SELECT opportunity_id FROM sale_order WHERE company_id = %(company)s AND opportunity_id IS NOT NULL)""")}
         inquiry = {r.order_id: r.reason for r in self.rows("""
             SELECT DISTINCT ON (sol.order_id) sol.order_id, i.lost_reason AS reason FROM pi_inquiry i JOIN pi_inquiry_line il ON il.inquiry_id = i.id JOIN sale_order_line sol ON sol.id = il.sale_line_id
              WHERE i.company_id = %(company)s AND COALESCE(TRIM(i.lost_reason), '') != '' ORDER BY sol.order_id, i.id DESC""")}
+        # Jendela Tutup Peluang menulis alasan dan pesaing di penawarannya juga, untuk penawaran tanpa peluang.
+        closed = {r.id: r for r in self.rows("""
+            SELECT so.id, COALESCE(lr.name->>'id_ID', lr.name->>'en_US') AS reason, NULLIF(TRIM(so.lost_competitor), '') AS rival
+              FROM sale_order so LEFT JOIN crm_lost_reason lr ON lr.id = so.lost_reason_id
+             WHERE so.company_id = %(company)s AND so.state = 'cancel' AND (so.lost_reason_id IS NOT NULL OR COALESCE(TRIM(so.lost_competitor), '') != '')""")}
         rivals = defaultdict(list)
         for row in self.rows("""
                 SELECT d.order_id, TRIM(d.competitor_ref) AS name FROM clickerp_quotation_discount d WHERE d.company_id = %(company)s AND COALESCE(TRIM(d.competitor_ref), '') != ''
@@ -219,7 +224,11 @@ class Facts:
                 last = max(orders, key=lambda o: (o.gone_date, o.id))
                 deal.outcome, deal.date, deal.user, deal.estimated = 'lost', last.gone_date, last.gone_user, last.gone_estimated
             if deal.outcome == 'lost':
-                deal.reason = (lead.reason if lead else None) or next((inquiry[o.id] for o in orders if inquiry.get(o.id)), None)
+                mine = [closed[o.id] for o in sorted(orders, key=lambda o: (o.gone_date or o.sq_date, o.id), reverse=True) if o.id in closed]
+                deal.reason = (lead.reason if lead else None) or next((c.reason for c in mine if c.reason), None) or next((inquiry[o.id] for o in orders if inquiry.get(o.id)), None)
+                # Pesaing yang dicatat saat ditutup adalah pemenangnya. Sebutan di pengajuan harga hanya dipakai bila itu kosong, supaya satu pesaing tidak terhitung dua kali.
+                winner = (lead.rival if lead else None) or next((c.rival for c in mine if c.rival), None)
+                deal.rivals = [winner] if winner else deal.rivals
             self.deals.append(deal)
 
     # ------------------------------------------------------------------ pengiriman

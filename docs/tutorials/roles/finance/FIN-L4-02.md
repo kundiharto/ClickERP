@@ -23,7 +23,7 @@ required_permissions: [account.group_account_invoice]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Daftar Tindak Lanjut memuat pelanggan yang fakturnya lewat jatuh tempo, yang paling lama di atas."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 6
 automation_potential: full_with_permission

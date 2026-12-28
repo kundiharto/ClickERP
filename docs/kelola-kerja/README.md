@@ -37,6 +37,15 @@ Dokumen yang sedang menunggu pelanggan, pemasok, atau penyetuju tidak tampil, ka
 
 Berlaku di 13 jenis dokumen: pesanan penjualan, pesanan pembelian, faktur dan tagihan, lead, pengiriman dan penerimaan barang, order produksi, pelamar, peringatan mutu, perubahan produk (ECO), tiket, inquiry, permintaan kreatif, dan konten.
 
+## Proyek instalasi dari pesanan
+
+Di pesanan yang sudah dikonfirmasi, klik **Buat Proyek Instalasi**. Yang tidak bisa membuka pesanan memakai **Proyek ▸ Dari Templat ▸ Instalasi Alat**, lalu mengetik **Nomor Pesanan**.
+
+- Proyeknya berisi lima tugas dari templat **Instalasi Alat**, lengkap dengan pelanggan dan tenggat dari janji kirimnya. Templatnya bisa diubah, atau diganti di **Pengaturan ▸ Proyek**.
+- Satu pesanan hanya punya satu proyek. Keduanya saling menautkan.
+- Saat berkas pertama diunggah di tugas berita acara, Keuangan mendapat satu tugas menagih pelunasan. Isi berkasnya tidak diperiksa.
+- Pesanan yang dibatalkan tidak membatalkan proyeknya.
+
 ## Untuk proyek besar saja
 
 Linimasa, tanggal mulai, dan batas tugas per tahap **mati sejak awal**. Nyalakan **Perencanaan Proyek** di Pengaturan ▸ Proyek hanya bila ada proyek sungguhan, misalnya pameran atau instalasi besar.

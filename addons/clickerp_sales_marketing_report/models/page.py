@@ -216,10 +216,12 @@ class SalesReportPage(models.AbstractModel):
         if not target['lines']:
             who = {'org': 'perusahaan', 'team': 'tim ini', 'user': 'sales ini'}[report['scope']['type']]
             return [{'type': 'notice', 'tone': 'amber', 'icon': 'target', 'title': 'Belum ada target', 'text': f'Target {who} untuk periode ini belum diisi, jadi pencapaian dan skornya belum bisa dihitung. Isi di menu Target.'}]
+        with_left = report['scope']['type'] == 'user' and not report['locked']      # isi laporan terkunci tidak berubah
         for line in target['lines']:
             unit_note = {'restricted': 'Perlu hak lihat biaya', **scoring.UNSCORED}.get(line['reason'], '')
             reached = line['attainment']
             rows.append([M[line['key']].label, present.show(line['key'], line['target']), present.show(line['key'], line['actual']),
+                         *([self._left_cell(line)] if with_left else []),
                          {'bar': float(D(line['progress']) * 100), 'text': percent(line['progress'], 0), 'tone': self._tone(line)} if line['progress'] is not None else present.EMPTY,
                          f"{group(line['weight'], 1).removesuffix(',0')}%" if target['scored'] else present.EMPTY, f"{line['n']}" if line['n'] is not None else present.EMPTY,
                          {'text': unit_note, 'tone': 'neutral'} if unit_note else {'text': percent(reached, 0), 'tone': self._tone(line)}])
@@ -229,7 +231,7 @@ class SalesReportPage(models.AbstractModel):
                      'withheld': f" Skor belum ditampilkan karena baru {percent(target['coverage'] or 0, 0)} bobot yang bisa dinilai."}.get(target['status'], '')
         else:
             hint += ' Tanpa skor, karena bobotnya belum ditetapkan di tingkat ini.'
-        return [{'type': 'table', 'title': 'Target dan Pencapaian', 'hint': hint, 'columns': ['Metrik', 'Target', 'Hasil', 'Kemajuan', 'Bobot', 'Jumlah data', 'Dinilai'], 'rows': rows}]
+        return [{'type': 'table', 'title': 'Target dan Pencapaian', 'hint': hint, 'columns': ['Metrik', 'Target', 'Hasil', *(['Sisa'] if with_left else []), 'Kemajuan', 'Bobot', 'Jumlah data', 'Dinilai'], 'rows': rows}]
 
     @staticmethod
     def _score_text(target):
@@ -274,7 +276,7 @@ class SalesReportPage(models.AbstractModel):
     def _lost_section(self, report, half=False):
         rows = report['tables']['lost_reasons']
         rivals = report['tables']['competitors']
-        hint = f"Pesaing yang disebut di pengajuan harga: {', '.join(f'{r['label']} ({group(r['count'])})' for r in rivals[:5])}." if rivals else 'Pesaing hanya tercatat bila disebut di pengajuan harga.'
+        hint = f"Pesaing yang dicatat saat ditutup atau disebut di pengajuan harga: {', '.join(f'{r['label']} ({group(r['count'])})' for r in rivals[:5])}." if rivals else 'Pesaing tercatat bila diisi saat menutup peluang, atau disebut di pengajuan harga.'
         return {'type': 'bars', 'half': half, 'title': 'Alasan Kalah', 'hint': hint, 'empty': 'Tidak ada penawaran yang kalah pada periode ini.',
                 'items': [{'label': r['label'], 'value': float(r['count']), 'display': group(r['count']), 'note': short_money(r['value']), 'tone': 'neutral' if r['label'] == 'Tidak dicatat' else 'coral'} for r in rows[:8]]}
 
@@ -350,7 +352,7 @@ class SalesReportPage(models.AbstractModel):
                  'note': f"Dari {percent(target['coverage'], 0)} bobot." if target['coverage'] is not None else '', 'percent': float(D(target['score']) * 100) if target['score'] is not None else None}
         cards = self._cards(report, docs, ['so_value', 'net_sales', 'cash_collected', 'gross_profit', 'gm_pct', 'win_rate', 'ar_outstanding'])
         cards['items'].insert(0, score)
-        return {'sections': [*self._status(report), cards, *self._target_section(report), *self._funnel_sections(report), self._cards(report, docs, ['avg_so', 'avg_invoice', 'customers_new', 'retention_rate']),
+        return {'sections': [*self._status(report), cards, *self._target_section(report), *self._chase_section(report), *self._funnel_sections(report), self._cards(report, docs, ['avg_so', 'avg_invoice', 'customers_new', 'retention_rate']),
                              self._aging_section(report), self._debtor_section(report), self._churn_section(report), self._lost_section(report), {'type': 'facts', 'title': 'Data Sales', 'items': facts}, self._all_metrics(report, docs)]}
 
     def _page_executive(self, report, docs, params):

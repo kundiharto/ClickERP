@@ -167,10 +167,19 @@ class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
     def write(self, vals):
+        sold = self.filtered(lambda o: o.state == 'sale') if vals.get('state') == 'cancel' else self.browse()
         res = super().write(vals)
         if vals.get('state') in ('sent', 'sale'):
             self._pi_mark_inquiries(vals['state'])
+        sold._pi_take_back_win()
         return res
+
+    def _pi_take_back_win(self):
+        """Pesanan dibatalkan: Inquiry yang menang karenanya kembali ke status sebelumnya, kecuali masih ada pesanan lain yang berjalan."""
+        inquiries = self.env['pi.inquiry.line'].sudo().search([('sale_line_id', 'in', self.sudo().order_line.ids)]).inquiry_id if self else self.env['pi.inquiry']
+        for inquiry in inquiries.filtered(lambda i: i.state == 'won' and 'sale' not in i.sale_order_ids.mapped('state')):
+            inquiry._set_state(inquiry.state_before_won or 'quoted')
+            inquiry.message_post(body=self.env._('Pesanannya dibatalkan, jadi Inquiry ini tidak lagi berstatus Menang.'))
 
     def _pi_mark_inquiries(self, state):
         """`quoted` hanya bila baris penawaran yang terbit lolos kelayakan; `won` saat dikonfirmasi."""

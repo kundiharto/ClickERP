@@ -24,10 +24,10 @@ visibility: all_internal
 status: verified
 sandbox_anchor: "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan."
 last_verified_at: "2026-12-28"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-APV-05]
+friction_refs: []
 key_buttons: ["Delegasikan", "Setujui", "Tolak"]
 evidence_files:
   - addons/clickerp_approvals/models/request.py

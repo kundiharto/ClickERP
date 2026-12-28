@@ -9,3 +9,4 @@ from . import snapshot
 from . import advance
 from . import expense
 from . import my_space
+from . import deposit
