@@ -28,6 +28,7 @@ ALIASES = {
     'balance': ['balance', 'saldo', 'running balance', 'saldo akhir'],
     'ref': ['reference', 'ref', 'referensi', 'no. ref', 'no ref', 'id', 'transaction id', 'no referensi'],
     'account': ['account number', 'no rekening', 'rekening', 'account', 'iban', 'nomor rekening'],
+    'value_date': ['value date', 'tanggal valuta', 'tgl valuta', 'tanggal efektif', 'effective date'],
 }
 DATE_FORMATS = ['%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y', '%d.%m.%Y', '%Y/%m/%d', '%d %b %Y', '%d %B %Y', '%d/%m/%y', '%m/%d/%Y', '%Y%m%d']
 
@@ -123,6 +124,31 @@ def _norm(s):
     return re.sub(r'\s+', ' ', str(s or '').strip().lower())
 
 
+def _text(value):
+    """Isi sel sebagai teks. Excel menyimpan nomor rekening sebagai angka, jadi 12345.0 dibaca 12345."""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return str(value if value is not None else '').replace('\x00', '').strip()
+
+
+def _optional_date(value, fmt=None):
+    """Tanggal pelengkap: yang tidak terbaca dikosongkan, bukan ditebak dan bukan menggagalkan impornya."""
+    try:
+        return parse_date(value, fmt) or None
+    except ParseError:
+        return None
+
+
+def _raw_row(header, row):
+    """Baris asli dari bank: {judul kolom (atau nomornya): isi}, tanpa sel kosong."""
+    raw = {}
+    for number, cell in enumerate(row, start=1):
+        name, text = _text(header[number - 1]) if number <= len(header) else '', _text(cell)
+        if text:
+            raw[f'{name} ({number})' if name in raw else name or str(number)] = text
+    return raw
+
+
 def _rows_to_lines(rows, opts):
     opts = opts or {}
     if not rows:
@@ -162,8 +188,10 @@ def _rows_to_lines(rows, opts):
         label = str(get('label') or '').strip() or str(get('ref') or '').strip() or '/'
         bal = get('balance')
         out.append({'date': d, 'payment_ref': label, 'amount': amount, 'partner_name': str(get('partner') or '').strip() or None,
-                    'account_number': str(get('account') or '').strip() or None, 'ref': str(get('ref') or '').strip() or None,
-                    'balance': parse_amount(bal, dec) if bal not in (None, '') else None})
+                    'account_number': _text(get('account')) or None, 'ref': _text(get('ref')) or None,
+                    'balance': parse_amount(bal, dec) if bal not in (None, '') else None,
+                    'value_date': _optional_date(get('value_date'), opts.get('date_format')), 'external_id': None,
+                    'raw': _raw_row(rows[0] if has_header else [], row), 'identity': {'ref': str(get('ref') or '').strip() or None}})
         if len(out) > MAX_ROWS:
             raise ParseError(f'Terlalu banyak baris (maks {MAX_ROWS}).')
     if not out:
@@ -209,7 +237,9 @@ def parse_ofx(content, opts=None):
         dt = tag(b, 'DTPOSTED')[:8]
         out.append({'date': parse_date(dt, '%Y%m%d'), 'amount': parse_amount(tag(b, 'TRNAMT'), '.'),
                     'payment_ref': tag(b, 'MEMO') or tag(b, 'NAME') or tag(b, 'CHECKNUM') or '/',
-                    'partner_name': tag(b, 'NAME') or None, 'account_number': None, 'ref': tag(b, 'FITID') or None, 'balance': None})
+                    'partner_name': tag(b, 'NAME') or None, 'account_number': None, 'ref': tag(b, 'FITID') or None, 'balance': None,
+                    'value_date': _optional_date(tag(b, 'DTAVAIL')[:8], '%Y%m%d'), 'external_id': tag(b, 'FITID') or None,
+                    'raw': {name.upper(): value.strip() for name, value in re.findall(r'<([A-Za-z0-9.]+)>\s*([^<\r\n]+)', b) if value.strip()}})
     meta = {}
     m = re.search(r'<LEDGERBAL>.*?<BALAMT>\s*([^<\r\n]+)', text, flags=re.S | re.I)
     if m:
@@ -225,17 +255,20 @@ def parse_ofx(content, opts=None):
 # ---------------------------------------------------------------------- QIF
 def parse_qif(content, opts=None):
     text = _decode(content)
-    out, cur = [], {}
+    out, cur, source = [], {}, {}
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith('!'):
             continue
         code, val = line[0], line[1:].strip()
+        if val:
+            source[code] = val
         if code == '^':
             if cur.get('date') and 'amount' in cur:
                 out.append({'date': cur['date'], 'amount': cur['amount'], 'payment_ref': cur.get('memo') or cur.get('payee') or '/',
-                            'partner_name': cur.get('payee'), 'account_number': None, 'ref': cur.get('num'), 'balance': None})
-            cur = {}
+                            'partner_name': cur.get('payee'), 'account_number': None, 'ref': cur.get('num'), 'balance': None,
+                            'value_date': None, 'external_id': None, 'raw': source})
+            cur, source = {}, {}
         elif code == 'D':
             v = re.sub(r"'", '/20', val.replace(' ', ''))
             cur['date'] = parse_date(v)
@@ -265,12 +298,23 @@ def parse_camt(content, opts=None):
     def txt(node, path):
         found = node.find(path)
         return (found.text or '').strip() if found is not None and found.text else ''
+
+    def raw(node, prefix='', found=None):
+        """{jalur elemen: isi} untuk seluruh isi satu mutasi; elemen yang berulang digabung."""
+        found = {} if found is None else found
+        for child in node:
+            if isinstance(child.tag, str):
+                path, text = prefix + child.tag, _text(child.text)
+                if text:
+                    found[path] = f'{found[path]} | {text}' if path in found else text
+                raw(child, f'{path}/', found)
+        return found
     out, meta = [], {}
     stmts = root.findall('.//Stmt')
     if not stmts:
         raise ParseError('Bukan file CAMT.053 (elemen <Stmt> tidak ada).')
     for st in stmts:
-        iban = txt(st, 'Acct/Id/IBAN') or txt(st, 'Acct/Id/Othr/Id')
+        meta['account_number'] = txt(st, 'Acct/Id/IBAN') or txt(st, 'Acct/Id/Othr/Id')
         for bal in st.findall('Bal'):
             code = txt(bal, 'Tp/CdOrPrtry/Cd')
             val = parse_amount(txt(bal, 'Amt'), '.') * (-1 if txt(bal, 'CdtDbtInd') == 'DBIT' else 1)
@@ -281,14 +325,22 @@ def parse_camt(content, opts=None):
         for e in st.findall('Ntry'):
             amount = parse_amount(txt(e, 'Amt'), '.') * (-1 if txt(e, 'CdtDbtInd') == 'DBIT' else 1)
             d = parse_date(txt(e, 'BookgDt/Dt') or txt(e, 'BookgDt/DtTm') or txt(e, 'ValDt/Dt'))
-            tx = e.find('NtryDtls/TxDtls')
-            debit = amount < 0
-            partner = (txt(tx, 'RltdPties/Cdtr/Nm') if debit else txt(tx, 'RltdPties/Dbtr/Nm')) if tx is not None else ''
-            acct = (txt(tx, 'RltdPties/CdtrAcct/Id/IBAN') if debit else txt(tx, 'RltdPties/DbtrAcct/Id/IBAN')) if tx is not None else ''
+            details = e.findall('NtryDtls/TxDtls')
+            tx = details[0] if details else None
+            role = 'Cdtr' if amount < 0 else 'Dbtr'
+            # Satu mutasi untuk beberapa pengirim tidak punya satu nama atau rekening yang benar.
+            single = len(details) == 1
+            first_name = txt(tx, f'RltdPties/{role}/Nm') if details else ''
+            partner = first_name if single else ''
+            acct = (txt(tx, f'RltdPties/{role}Acct/Id/IBAN') or txt(tx, f'RltdPties/{role}Acct/Id/Othr/Id')) if single else ''
             ustrd = ' '.join(x.text.strip() for x in (tx.findall('RmtInf/Ustrd') if tx is not None else []) if x.text)
-            ref = (txt(tx, 'Refs/EndToEndId') if tx is not None else '') or txt(e, 'AcctSvcrRef') or txt(e, 'NtryRef')
-            out.append({'date': d, 'amount': amount, 'payment_ref': ustrd or txt(e, 'AddtlNtryInf') or ref or '/',
-                        'partner_name': partner or None, 'account_number': acct or iban and None, 'ref': ref or None, 'balance': None})
+            end_to_end = txt(tx, 'Refs/EndToEndId') if tx is not None else ''
+            fallback = txt(e, 'AcctSvcrRef') or txt(e, 'NtryRef')
+            ref = (end_to_end if end_to_end != 'NOTPROVIDED' else '') or fallback
+            out.append({'date': d, 'amount': amount, 'payment_ref': ustrd or txt(e, 'AddtlNtryInf') or end_to_end or fallback or '/',
+                        'partner_name': partner or None, 'account_number': acct or None, 'ref': ref or None, 'balance': None,
+                        'value_date': _optional_date(txt(e, 'ValDt/Dt') or txt(e, 'ValDt/DtTm')), 'external_id': txt(e, 'AcctSvcrRef') or None, 'raw': raw(e),
+                        'identity': {'ref': end_to_end or fallback or None, 'partner_name': first_name or None}})
     if not out:
         raise ParseError('Tidak ada transaksi (<Ntry>) pada file CAMT.')
     return out, meta

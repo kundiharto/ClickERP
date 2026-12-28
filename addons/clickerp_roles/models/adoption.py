@@ -48,10 +48,16 @@ class BatchPayment(models.Model):
 
     def action_request_approval(self):
         # Rekening yang akan dibayar harus sudah terlihat penyetuju, jadi dilengkapi sebelum diajukan dan bukan saat divalidasi.
-        for batch in self.filtered(lambda b: b.state == 'draft' and b.batch_type == 'outbound' and b.export_format):
+        for batch in self.filtered(lambda b: b.state == 'draft' and b.batch_type == 'outbound'):
             batch._fill_bank_accounts()
-            batch._check_bank_accounts()
+            if batch.export_format:
+                batch._check_bank_accounts()
         return super().action_request_approval()
+
+    def validate_batch(self):
+        # Tanpa format file pun batchnya menjadi Dikirim, jadi tidak cukup dijaga saat filenya dibuat.
+        self.filtered(lambda b: b.batch_type == 'outbound' and b.state == 'draft')._approval_check()
+        return super().validate_batch()
 
     def action_generate_file(self):
         self._approval_check()

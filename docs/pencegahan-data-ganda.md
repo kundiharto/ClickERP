@@ -59,7 +59,7 @@ Bagian ini tidak dibangun ulang.
 | Kartu (badge) karyawan; satu pengguna untuk satu karyawan | Sistem inti menolak |
 | Nomor seri peralatan, pelat kendaraan, lot dan serial, kode jurnal | Sistem inti menolak |
 | Nomor penawaran pemasok | `clickerp_pi_sourcing` menolak |
-| Mutasi bank yang diimpor ulang | `clickerp_bank_import` melewati baris yang sudah ada |
+| Mutasi bank yang diimpor ulang | `clickerp_bank_import` melewati baris yang sudah ada, dan database menolak bila dua impor berjalan bersamaan |
 | Dokumen dengan isi berkas yang sama | `clickerp_documents` |
 | Pesan WhatsApp dan tindakan Insights yang terkirim ulang | Kunci unik di `clickerp_wa_hub` dan `clickerp_insights` |
 | Tagihan yang mirip setelah tersimpan | Anomali *dugaan tagihan ganda* di `clickerp_ai_native` |

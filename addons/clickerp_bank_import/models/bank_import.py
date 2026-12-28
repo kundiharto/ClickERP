@@ -13,6 +13,8 @@ from .parsers import ParseError, parse_file
 
 OPTION_FIELDS = ('has_header', 'delimiter', 'date_format', 'decimal', 'col_date', 'col_label', 'col_partner',
                  'col_amount', 'col_debit', 'col_credit', 'col_balance', 'col_ref', 'col_account')
+# Asal mutasi menurut bank: dasar mencari pemilik uangnya, jadi tidak berubah setelah diimpor.
+SOURCE_FIELDS = {'clickerp_import_id', 'clickerp_import_batch_id', 'clickerp_bank_ref', 'clickerp_value_date', 'clickerp_external_id', 'transaction_details'}
 
 
 class AccountBankStatementLine(models.Model):
@@ -22,6 +24,21 @@ class AccountBankStatementLine(models.Model):
                                      help='Sidik jari transaksi hasil impor, dipakai untuk mencegah duplikat saat file yang sama diimpor ulang.')
     clickerp_partner_confidence = fields.Selection([('high', 'Dari nomor rekening'), ('medium', 'Dari nama, perlu dicek')], 'Asal Mitra',
                                                    copy=False, readonly=True, help='Bagaimana mitra ditemukan saat impor.')
+    clickerp_import_batch_id = fields.Many2one('clickerp.bank.import.batch', 'Impor', copy=False, readonly=True, index='btree_not_null', ondelete='restrict',
+                                               help='Berkas asal mutasi ini.')
+    clickerp_bank_ref = fields.Char('Referensi Bank', copy=False, readonly=True, index='btree_not_null', help='Nomor referensi dari bank, apa adanya.')
+    clickerp_value_date = fields.Date('Tanggal Valuta', copy=False, readonly=True, help='Tanggal dana efektif menurut bank. Kosong bila tidak ada di berkasnya.')
+    clickerp_external_id = fields.Char('ID Transaksi Bank', copy=False, readonly=True, help='ID unik dari bank. Dikosongkan bila bank memakai satu ID untuk beberapa transaksi.')
+
+    _clickerp_import_unique = models.UniqueIndex('(journal_id, clickerp_import_id) WHERE clickerp_import_id IS NOT NULL',
+                                                 'Mutasi ini baru saja diimpor orang lain. Buka lagi Impor Mutasi Bank; yang sudah masuk akan dilewati.')
+    _clickerp_external_unique = models.UniqueIndex('(journal_id, clickerp_external_id) WHERE clickerp_external_id IS NOT NULL',
+                                                   'Mutasi dengan ID bank yang sama sudah ada. Buka lagi Impor Mutasi Bank; yang sudah masuk akan dilewati.')
+
+    def write(self, vals):
+        if not self.env.su and SOURCE_FIELDS & set(vals) and self.clickerp_import_batch_id:
+            raise UserError(self.env._('Data asal dari bank tidak dapat diubah. Bila berkasnya salah, hapus mutasinya lalu impor berkas yang benar.'))
+        return super().write(vals)
 
 
 class ClickerpBankImport(models.TransientModel):
@@ -81,18 +98,39 @@ class ClickerpBankImport(models.TransientModel):
         """Sidik jari stabil; baris identik di file yang sama dibedakan oleh urutan kemunculannya."""
         seen, out = Counter(), []
         for r in rows:
-            base = '|'.join([str(self.journal_id.id), str(r['date']), f"{r['amount']:.4f}", r['payment_ref'] or '', r.get('ref') or '',
-                             r.get('partner_name') or ''])
+            # `identity`: nilai seperti yang dulu dibaca. Rumusnya tidak boleh berubah, atau mutasi yang pernah diimpor akan masuk lagi.
+            known = {**r, **r.get('identity', {})}
+            base = '|'.join([str(self.journal_id.id), str(r['date']), f"{r['amount']:.4f}", r['payment_ref'] or '', known.get('ref') or '',
+                             known.get('partner_name') or ''])
             seen[base] += 1
             out.append(hashlib.sha1(f'{base}|{seen[base]}'.encode()).hexdigest())
         return out
 
     def _split_duplicates(self, rows):
-        fps = self._fingerprints(rows)
-        existing = set(self.env['account.bank.statement.line'].search(
-            [('journal_id', '=', self.journal_id.id), ('clickerp_import_id', 'in', fps)]).mapped('clickerp_import_id'))
-        new = [(r, fp) for r, fp in zip(rows, fps) if fp not in existing]
+        fps, Line = self._fingerprints(rows), self.env['account.bank.statement.line']
+        existing = set(Line.search([('journal_id', '=', self.journal_id.id), ('clickerp_import_id', 'in', fps)]).mapped('clickerp_import_id'))
+        # ID dari bank dipercaya hanya bila memang unik. Bank yang memakai satu ID untuk banyak transaksi tidak boleh membuat uang terlewat.
+        used = Counter(r['external_id'] for r in rows if r.get('external_id'))
+        known = {line.clickerp_external_id: line for line in Line.search([('journal_id', '=', self.journal_id.id), ('clickerp_external_id', 'in', list(used))])}
+        new = []
+        for r, fp in zip(rows, fps):
+            if fp in existing:
+                continue
+            code = r.get('external_id') if used[r.get('external_id')] == 1 else None
+            line = known.get(code)
+            if line and line.date == r['date'] and line.currency_id.compare_amounts(line.amount, r['amount']) == 0:
+                continue
+            new.append(({**r, 'external_id': None if line else code}, fp))
         return new, len(rows) - len(new)
+
+    def _own_accounts(self, rows):
+        """Nomor rekening perusahaan sendiri. Banyak bank menulisnya di setiap baris, dan itu bukan rekening pengirim."""
+        company = self.journal_id.company_id
+        own = {normalize_account(bank.account_number) for bank in self.journal_id.bank_account_id | company.partner_id.bank_ids}
+        numbers = {normalize_account(r.get('account_number')) for r in rows}
+        if len(numbers) == 1 and any(r['amount'] > 0 for r in rows) and any(r['amount'] < 0 for r in rows):
+            own |= numbers      # nomor yang sama pada semua uang masuk dan keluar
+        return own - {''}
 
     def action_test(self):
         self.ensure_one()
@@ -125,15 +163,24 @@ class ClickerpBankImport(models.TransientModel):
         if not new:
             raise UserError(f'Semua {len(rows)} transaksi sudah pernah diimpor (duplikat). Tidak ada yang ditambahkan.')
         new.sort(key=lambda x: x[0]['date'])
+        own = self._own_accounts(rows)
+        # sudo: riwayat impor hanya ditulis sistem, supaya asal mutasi tidak bisa diubah sesudahnya.
+        batch = self.env['clickerp.bank.import.batch'].sudo().create({
+            'journal_id': self.journal_id.id, 'filename': self.filename or self.file.filename, 'file_format': fmt, 'new_count': len(new), 'duplicate_count': dup,
+            'file_hash': hashlib.sha256(self.file.content).hexdigest()})
         statement = self.env['account.bank.statement'].create({
             'journal_id': self.journal_id.id, 'reference': self.filename or f'Impor {fmt.upper()}'})
         lines = self.env['account.bank.statement.line']
         for r, fp in new:
+            if normalize_account(r.get('account_number')) in own:
+                r['account_number'] = None
             match = self._match_partner(r)
             lines |= lines.create({
                 'journal_id': self.journal_id.id, 'statement_id': statement.id, 'date': r['date'], 'payment_ref': r['payment_ref'],
                 'amount': r['amount'], 'partner_id': match['partner'].id or False, 'partner_name': r.get('partner_name'),
-                'clickerp_partner_confidence': match['confidence'], 'clickerp_import_id': fp})
+                'clickerp_partner_confidence': match['confidence'], 'clickerp_import_id': fp, 'account_number': r.get('account_number'),
+                'clickerp_import_batch_id': batch.id, 'clickerp_bank_ref': r.get('ref'), 'clickerp_value_date': r.get('value_date'),
+                'clickerp_external_id': r.get('external_id'), 'transaction_details': {'format': fmt, 'raw': r.get('raw') or {}}})
         if fmt in ('csv', 'xlsx'):
             # sudo: pengimpor belum tentu berhak mengubah jurnal; yang ditulis hanya ingatan pemetaan kolom.
             self.journal_id.sudo().clickerp_import_options = json.dumps({k: v for k, v in self._opts().items() if v or k == 'has_header'})

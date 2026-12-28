@@ -13,6 +13,7 @@ COMPANY_RULE_MODELS = [
     'clickerp.budget', 'clickerp.budget.line', 'clickerp.closing', 'clickerp.documents.folder', 'clickerp.followup.line',
     'clickerp.helpdesk.sla', 'clickerp.helpdesk.team', 'clickerp.planning.template', 'clickerp.quality.alert',
     'clickerp.quality.point', 'clickerp.quality.team', 'clickerp.sign.template', 'clickerp.barcode.scan.log',
+    'account.batch.payment',
 ]
 
 
@@ -29,7 +30,8 @@ class TestCompanyIsolation(TransactionCase):
         Access = self.env['ir.access'].sudo()
         missing = []
         for name, model in self.env.registry.items():
-            if not name.startswith('clickerp.') or model._transient or model._abstract or 'company_id' not in model._fields:
+            ours = name.startswith('clickerp.') or name in COMPANY_RULE_MODELS
+            if not ours or model._transient or model._abstract or 'company_id' not in model._fields:
                 continue
             model_id = self.env['ir.model']._get_id(name)
             access = Access.search([('model_id', '=', model_id)])

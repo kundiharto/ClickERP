@@ -212,7 +212,7 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 
 `clickerp_bank_import` — Memasukkan mutasi bank dari berkas dan menandai yang ganda.
 
-**Letak:** Penagihan ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank · Penagihan ▸ Akuntansi ▸ Transaksi ▸ Temukan Transaksi Duplikat
+**Letak:** Penagihan ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank · Temukan Transaksi Duplikat · Riwayat Impor Mutasi
 
 **Cara memakai**
 
@@ -223,11 +223,16 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 **Kemampuan**
 
 - CAMT.053, CSV, XLSX, OFX, dan QIF
-- Deteksi transaksi ganda
+- Deteksi transaksi ganda. Dua orang yang mengimpor berkas sama bersamaan pun tidak menggandakan mutasi
+- **Data asal tersimpan:** nomor rekening pengirim, referensi bank, tanggal valuta, dan baris aslinya. Kolomnya bisa dimunculkan di daftar hasil impor. Yang tidak ada di berkas dibiarkan kosong, dan data asal tidak bisa diubah setelah diimpor
+- **Rekening sendiri tidak dianggap pengirim.** Banyak bank menulis nomor rekening Anda di setiap baris. Isi nomor rekening di jurnal banknya supaya dikenali dengan pasti
+- **Riwayat Impor Mutasi** mencatat setiap berkas: siapa yang mengimpor, kapan, berapa baris yang masuk dan dilewati, serta sidik berkasnya. Klik barisnya untuk melihat mutasinya
 
 **Batasan saat ini**
 
 - Sinkronisasi langsung ke bank dan format CODA belum tersedia.
+- Mutasi yang diimpor sebelum 28 Desember 2026 tidak punya nomor rekening dan data asal.
+- Satu baris CAMT yang menggabungkan beberapa pengirim tidak diisi nama dan rekeningnya; rinciannya ada di baris asli.
 
 ## Rekonsiliasi bank
 
@@ -336,6 +341,7 @@ Pilih fakturnya, lalu klik **Lunasi, sisanya kredit** yang diikuti nama pelangga
 
 - Berkas bank ditolak selama ada penerima tanpa rekening, untuk format apa pun, dan namanya disebutkan.
 - Rekening yang baru diisi di kontak langsung dipakai saat **Validasi**. Bila penerimanya punya lebih dari satu rekening, pilih sendiri di pembayarannya.
+- **Batch keluar yang perlu persetujuan** tidak bisa divalidasi sebelum disetujui, dengan atau tanpa berkas bank. Batch masuk tidak dijaga.
 - Bila batch perlu persetujuan, rekeningnya diperiksa saat diajukan, supaya penyetuju melihat rekening yang akan dibayar.
 
 **Supaya tidak terkirim dua kali**

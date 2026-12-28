@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
 | 28 Desember 2026, 06.54 WIB | **Dua puluh panduan baru, dari aset tetap sampai server mati.** Tutup tahun, lapor PPh, kontrak yang habis, surat peringatan, dan permintaan auditor kini ada langkahnya. Kontak ganda juga bisa digabung dari daftarnya. [Panduan](docs/modul/fondasi.md) |
 | 28 Desember 2026, 05.50 WIB | **Pengiriman dan uang muka yang lebih aman.** Gudang melihat ekspedisi dan uang muka yang belum masuk, uang pesanan yang batal sampai ke Keuangan, kelebihan bayar tersimpan sekali klik, dan sepuluh panduan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | 28 Desember 2026, 04.38 WIB | **Alat pelanggan diingatkan sebelum jatuh tempo kalibrasi.** Daftarnya terisi dari pengiriman, penawarannya dibuat sekali klik, dan hasilnya terbit per nomor seri dengan penerbit orang kedua. [Panduan](docs/modul/penjualan-layanan.md#kalibrasi-alat-pelanggan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 27 Desember 2026, 22.03 WIB | **Pembelian mengusulkan produk baru sendiri.** Kandidatnya dibuat dari permintaan pencarian, manajer ikut dikabari saat barang mundur, dan modal yang naik karena kurs atau ongkos ikut terbaca. [Panduan](docs/product-intelligence-sourcing.md) |
 | 27 Desember 2026, 21.23 WIB | **Dari pemasok sampai sales tanpa ketik ulang.** Kutipan langsung menjadi permintaan pembelian, dan sales dikabari saat barangnya mundur atau harga belinya naik. [Panduan](docs/modul/penjualan-layanan.md#barang-mundur-dan-modal-naik) |
 | 27 Desember 2026, 20.12 WIB | **Perubahan sampai ke orang yang tepat.** Shift yang berubah dikabarkan ke orangnya, teknisi dan sales mendapat aktivitasnya, dan jadwal yang bentrok terlihat sebelum disimpan. [Panduan](docs/modul/produktivitas.md#planning) |
-| 27 Desember 2026, 19.37 WIB | **Permintaan dari situs langsung masuk CRM.** Formulir Hubungi Kami membuat peluang dengan penanggung jawabnya, dan perubahan lewat AI bisa ditelusuri dari log sampai dokumennya. [Panduan](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

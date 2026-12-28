@@ -2,3 +2,6 @@ id,name,model_id,group_id/id,operation,domain
 access_bank_import_user,clickerp.bank.import,clickerp.bank.import,account.group_account_user,crud,
 access_bank_duplicate_user,clickerp.bank.duplicate,clickerp.bank.duplicate,account.group_account_user,crud,
 access_bank_duplicate_line_user,clickerp.bank.duplicate.line,clickerp.bank.duplicate.line,account.group_account_user,crud,
+access_bank_import_batch_readonly,clickerp.bank.import.batch.readonly,clickerp.bank.import.batch,account.group_account_readonly,r,
+access_bank_import_batch_invoice,clickerp.bank.import.batch.invoice,clickerp.bank.import.batch,account.group_account_invoice,r,
+access_bank_import_batch_company,clickerp.bank.import.batch.company,clickerp.bank.import.batch,,crud,"[('company_id', 'in', company_ids)]"

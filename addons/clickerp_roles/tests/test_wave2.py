@@ -324,6 +324,30 @@ class TestApprovalGate(Common):
         with self.assertRaisesRegex(UserError, 'isi baru: .*UJI-002'):
             batch.action_generate_file()
 
+    def test_13b_batch_without_a_bank_file_is_guarded_too(self):
+        """Tanpa format file pun batchnya menjadi Dikirim, jadi gerbangnya diperiksa saat divalidasi."""
+        self._gate('clickerp_roles.gate_batch')
+        journal = self.env['account.journal'].search([('type', '=', 'bank'), ('company_id', '=', self.env.company.id)], limit=1)
+        partner = self.env['res.partner'].create({'name': 'Penerima Tanpa File'})
+        self.env['res.partner.bank'].create({'account_number': 'UJI-003', 'partner_id': partner.id})
+
+        def batch(kind):
+            method = journal[f'{kind}_payment_method_line_ids'][:1]
+            payment = self.env['account.payment'].create({
+                'payment_type': kind, 'partner_type': 'supplier' if kind == 'outbound' else 'customer', 'partner_id': partner.id, 'amount': 1000,
+                'journal_id': journal.id, 'payment_method_line_id': method.id})
+            payment.action_post()
+            return self.env['account.batch.payment'].create({
+                'batch_type': kind, 'journal_id': journal.id, 'payment_method_line_id': method.id, 'export_format': False, 'payment_ids': [(6, 0, payment.ids)]})
+        outbound, inbound = batch('outbound'), batch('inbound')
+        with self.assertRaisesRegex(UserError, 'memerlukan persetujuan'):
+            outbound.validate_batch()
+        self.assertEqual(outbound.state, 'draft')
+        self._approved(outbound)
+        outbound.validate_batch()
+        inbound.validate_batch()    # uang masuk tidak dijaga gerbang
+        self.assertEqual((outbound.state, inbound.state), ('sent', 'sent'))
+
     def test_14_pay_run_changes_after_approval(self):
         self._gate('clickerp_roles.gate_payslip_run')
         structure = self.env.ref('clickerp_payroll.structure_type_employee')
