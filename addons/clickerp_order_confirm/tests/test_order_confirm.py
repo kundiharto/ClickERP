@@ -374,7 +374,7 @@ class TestOrderConfirm(ConfirmSetup, WaCase):
         self.control.confirm_remind_days = 2
         order = self.order()
         self.through(order)
-        self.assertEqual(order.activity_ids.date_deadline, fields.Date.context_today(order) + timedelta(days=2))
+        self.assertEqual(order.activity_ids.date_deadline, fields.Date.context_today(order.with_user(self.keu)) + timedelta(days=2))
         self.control.confirm_remind_days = 0
         other = self.order()
         self.through(other)

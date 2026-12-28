@@ -1,3 +1,4 @@
+from . import company
 from . import policy
 from . import attendance
 from . import kiosk

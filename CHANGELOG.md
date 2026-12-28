@@ -14,6 +14,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 - `01.17 WIB` · **Bukti Jurnal bisa dicetak, lengkap dengan kolom tanda tangan.** Bukti pembayaran dan order pembelian juga bisa memuat jumlah dengan huruf. [Panduan](docs/modul/keuangan.md#bukti-jurnal-dan-kwitansi)
 - `00.12 WIB` · **Pesangon dan hak akhir dihitung dari Keluar Kerja.** Pilih alasan berhentinya, dan pasal beserta pajaknya tampil di tiap baris. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. Mintalah konsultan memeriksa pengali dan tarifnya sebelum dibayarkan. [Panduan](docs/modul/sdm.md#hak-akhir)
 
+**Lebih baik**
+
+- `05.58 WIB` · **Lembur terhitung di pemasangan baru.** Bila negara perusahaan baru diisi setelah pemasangan, jenis kehadirannya dulu tertinggal di negara lama dan aturan lembur Indonesia tidak berjalan. [Panduan](docs/modul/sdm.md#waktu-kerja)
+
 ## 28 Desember 2026
 
 **Baru**
