@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_petty_line_list" model="ir.ui.view">
+        <field name="name">account.move.line.list.petty</field>
+        <field name="model">account.move.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date desc, id desc" action="action_petty_open_entry" type="object">
+                <field name="date" string="Tanggal"/>
+                <field name="name" string="Keterangan"/>
+                <field name="partner_id" string="Pihak" optional="hide"/>
+                <field name="balance" string="Masuk / Keluar" decoration-success="balance &gt; 0" width="150px"/>
+                <field name="petty_running" width="150px"/>
+                <field name="petty_receipt" widget="badge" decoration-success="petty_receipt == 'yes'" decoration-warning="petty_receipt == 'no'"/>
+                <field name="move_id" string="Entri" optional="hide"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Layar laci: saldo, tiga tombol, dan mutasinya -->
+    <record id="view_petty_cash_form" model="ir.ui.view">
+        <field name="name">account.journal.form.petty</field>
+        <field name="model">account.journal</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Kas Kecil" create="0" edit="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_petty_expense" string="Catat Pengeluaran" type="object" class="btn-primary" groups="account.group_account_user"/>
+                    <button name="action_petty_refill" string="Isi Ulang" type="object" groups="account.group_account_user"/>
+                    <button name="action_petty_count" string="Hitung Laci" type="object" groups="account.group_account_user" invisible="petty_waiting_id"/>
+                    <button name="action_petty_settings" string="Atur Laci" type="object" groups="account.group_account_manager"/>
+                </header>
+                <div role="alert" class="alert alert-warning m-0 d-flex flex-wrap align-items-center gap-2" invisible="not petty_waiting_id">
+                    <div><strong>Ada selisih yang menunggu persetujuan. </strong>Lacinya bisa dihitung lagi setelah selisih ini diputuskan.</div>
+                    <button name="action_petty_waiting" string="Lihat Selisihnya" type="object" class="btn-primary btn-sm"/>
+                </div>
+                <div role="alert" class="alert alert-info m-0" invisible="not petty_count_late or petty_waiting_id">
+                    <span invisible="not petty_last_count">Laci terakhir dihitung <field name="petty_last_count" class="oe_inline"/>. </span>
+                    <span invisible="petty_last_count">Laci ini belum pernah dihitung. </span>Hitung uangnya, lalu klik <strong>Hitung Laci</strong>.
+                </div>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_petty_no_receipt" type="object" class="oe_stat_button" icon="receipt_long" invisible="not petty_no_receipt_count">
+                            <field name="petty_no_receipt_count" widget="statinfo" string="Belum Ada Bon"/>
+                        </button>
+                        <button name="action_petty_counts" type="object" class="oe_stat_button" icon="history" string="Riwayat Hitungan"/>
+                        <button name="action_petty_all_lines" type="object" class="oe_stat_button" icon="list" string="Semua Mutasi"/>
+                    </div>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="name"/></span>
+                        <h1><field name="petty_balance"/></h1>
+                        <span class="text-muted">Uang yang seharusnya ada di laci<span invisible="not petty_limit">, dari isi penuh <field name="petty_limit" class="oe_inline"/></span></span>
+                    </div>
+                    <field name="petty_line_ids" nolabel="1" readonly="1" context="{'list_view_ref': 'clickerp_petty_cash.view_petty_line_list'}"/>
+                    <field name="petty_currency_id" invisible="1"/><field name="type" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_petty_settings_form" model="ir.ui.view">
+        <field name="name">account.journal.form.petty.settings</field>
+        <field name="model">account.journal</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Atur Laci">
+                <group>
+                    <group string="Isi dan Pembayaran">
+                        <field name="petty_limit"/>
+                        <field name="petty_direct"/>
+                    </group>
+                    <group string="Hitung Laci">
+                        <field name="petty_count_days"/>
+                        <field name="petty_diff_limit"/>
+                        <field name="petty_approver_id" options="{'no_create': True}" placeholder="Semua Manajer Keuangan"/>
+                        <field name="loss_account_id" string="Akun Bila Kurang" options="{'no_create': True}"/>
+                        <field name="profit_account_id" string="Akun Bila Lebih" options="{'no_create': True}"/>
+                    </group>
+                    <field name="petty_currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="type" invisible="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="view_petty_drawer_list" model="ir.ui.view">
+        <field name="name">account.journal.list.petty</field>
+        <field name="model">account.journal</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" action="action_petty_open" type="object">
+                <field name="name" string="Laci"/><field name="petty_balance"/><field name="petty_limit"/><field name="petty_last_count"/><field name="petty_no_receipt_count"/>
+                <field name="company_id" groups="base.group_multi_company"/><field name="petty_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_petty_drawers" model="ir.actions.act_window">
+        <field name="name">Kas Kecil</field>
+        <field name="res_model">account.journal</field>
+        <field name="path">kas-kecil</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_petty_drawer_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_petty_cash_form')})]"/>
+        <field name="domain">[('type', '=', 'cash')]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada laci kas</p><p>Buat jurnal berjenis Kas di Konfigurasi ▸ Jurnal. Lacinya lalu muncul di sini.</p></field>
+    </record>
+
+    <record id="view_petty_expense_form" model="ir.ui.view">
+        <field name="name">clickerp.petty.expense.form</field>
+        <field name="model">clickerp.petty.expense</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="purpose" required="1" placeholder="Misalnya: parkir kirim barang"/>
+                        <field name="amount" required="1"/>
+                        <field name="account_id" required="1" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="receipt_ids" widget="many2many_binary"/>
+                        <field name="balance_after" decoration-danger="balance_after &lt; 0"/>
+                    </group>
+                </group>
+                <field name="journal_id" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <footer>
+                    <button name="action_save" string="Simpan" type="object" class="btn-primary"/>
+                    <button name="action_save_new" string="Simpan &amp; Catat Lagi" type="object"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_petty_refill_form" model="ir.ui.view">
+        <field name="name">clickerp.petty.refill.form</field>
+        <field name="model">clickerp.petty.refill</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Catat setelah uangnya benar-benar masuk ke laci. Saat penarikannya muncul di mutasi bank, cocokkan dengan catatan ini di <strong>Rekonsiliasi</strong>.</p>
+                <group>
+                    <group><field name="amount"/><field name="date"/></group>
+                    <group><field name="balance_after"/></group>
+                </group>
+                <field name="journal_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <footer>
+                    <button name="action_save" string="Simpan" type="object" class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_petty_count_form" model="ir.ui.view">
+        <field name="name">clickerp.petty.count.form</field>
+        <field name="model">clickerp.petty.count</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_approve" string="Setujui Selisih" type="object" class="btn-primary" invisible="not can_approve" groups="account.group_account_manager"
+                            confirm="Selisihnya dibukukan sebagai kerugian atau pendapatan selisih kas. Lanjutkan?"/>
+                    <button name="action_recount" string="Hitung Ulang" type="object" invisible="state != 'waiting'" groups="account.group_account_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="counted" readonly="state != 'draft'"/>
+                            <field name="book_balance"/>
+                            <field name="difference" decoration-danger="difference &lt; 0" decoration-warning="difference &gt; 0"/>
+                            <field name="reason" readonly="state != 'draft'" invisible="not difference" placeholder="Misalnya: bon parkir hilang"/>
+                        </group>
+                        <group>
+                            <field name="journal_id" options="{'no_open': True}"/><field name="date"/><field name="counted_by"/>
+                            <field name="approved_by" invisible="not approved_by"/><field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="can_approve" invisible="1"/>
+                </sheet>
+                <footer invisible="state != 'draft'">
+                    <button name="action_submit" string="Simpan Hitungan" type="object" class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_petty_count_list" model="ir.ui.view">
+        <field name="name">clickerp.petty.count.list</field>
+        <field name="model">clickerp.petty.count</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="state == 'cancel'">
+                <field name="date"/><field name="journal_id"/><field name="book_balance"/><field name="counted"/>
+                <field name="difference" decoration-danger="difference &lt; 0" decoration-warning="difference &gt; 0"/><field name="reason"/>
+                <field name="counted_by"/><field name="approved_by"/>
+                <field name="state" widget="badge" decoration-warning="state == 'waiting'" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_petty_count" model="ir.actions.act_window">
+        <field name="name">Riwayat Hitungan Laci</field>
+        <field name="res_model">clickerp.petty.count</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

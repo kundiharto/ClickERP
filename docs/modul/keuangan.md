@@ -15,6 +15,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Tindak lanjut piutang](#tindak-lanjut-piutang) | Pengingat bertingkat untuk faktur yang lewat jatuh tempo. |
 | [Pinjaman](#pinjaman) | Jadwal angsuran, jurnal otomatis, dan analisis pinjaman. |
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
+| [Kas kecil](#kas-kecil) | Mencatat pengeluaran tunai beserta bonnya, mengisi ulang laci, dan menghitungnya. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
 | [Uang masuk dan pengembalian](#uang-masuk-dan-pengembalian) | Mencari pemilik uang masuk yang belum dikenal, dengan penanggung jawab, tenggat, dan jejaknya. |
 | [Portal pengembalian dana](#portal-pengembalian-dana) | Pengajuan, persetujuan, sampai pembayaran dan pencocokannya dengan mutasi bank. |
@@ -235,6 +236,29 @@ Bawaannya mati. Administrator menyalakan **Tutup Bulan** di **Pengaturan ▸ Pen
 - Sinkronisasi langsung ke bank dan format CODA belum tersedia.
 - Mutasi yang diimpor sebelum 28 Desember 2026 tidak punya nomor rekening dan data asal.
 - Satu baris CAMT yang menggabungkan beberapa pengirim tidak diisi nama dan rekeningnya; rinciannya ada di baris asli.
+
+## Kas kecil
+
+`clickerp_petty_cash` — Satu layar untuk laci kas, tanpa menulis debit dan kredit.
+
+**Letak:** Penagihan ▸ Akuntansi ▸ Kas Kecil. Tombol **Transaksi** di kartu kas pada Dashboard membuka layar yang sama.
+
+**Cara memakai**
+
+1. **Catat Pengeluaran:** isi untuk apa dan jumlahnya, lalu lampirkan foto bonnya. Jenis biayanya diingat dari keperluan yang sama.
+2. **Isi Ulang:** jumlahnya terisi sebesar yang terpakai. Saat penarikannya muncul di mutasi bank, pasangannya ditawarkan di Rekonsiliasi.
+3. **Hitung Laci:** isi uang yang ada. Selisihnya diberi penyebab, lalu diputuskan Manajer Keuangan lain.
+
+**Yang bisa diatur** (tombol **Atur Laci**, untuk Manajer Keuangan): isi laci penuh, seberapa sering laci dihitung, selisih yang boleh langsung dibukukan, penyetujunya, dan akun selisihnya.
+
+**Aturannya**
+
+- Saldonya diambil dari akun kas, jadi pembayaran tunai dan entri lain ikut terhitung.
+- Tagihan dan faktur yang dibayar dengan jurnal kas langsung mengubah saldonya, tidak menunggu di Pembayaran Dalam Proses. Ini berlaku untuk pembayaran baru. Matikan **Bayar Tunai Langsung Mengurangi Kas** bila perusahaan Anda mencatatnya dengan cara lain.
+- Yang menghitung tidak menyetujui selisihnya sendiri, kecuali tidak ada Manajer Keuangan lain. Akun administrator sistem tidak dihitung sebagai manajer lain.
+- Selisih tidak bisa disetujui bila saldonya sudah berubah sejak dihitung.
+
+**Batasannya:** satu pengeluaran untuk satu jenis biaya, dan pajaknya tidak dipisahkan. Belanja yang PPN-nya mau dikreditkan dicatat sebagai tagihan pemasok, lalu dibayar dengan jurnal kas.
 
 ## Rekonsiliasi bank
 

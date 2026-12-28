@@ -916,7 +916,7 @@
    "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "e72ae5594abefeb4",
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "E2E-L3-01": {
@@ -978,11 +978,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_order_supply.menu_supply_need": {
@@ -1448,11 +1448,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_insights.menu_inbox": {
@@ -1650,11 +1650,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -1687,11 +1687,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_quality.menu_quality_alert": {
@@ -2239,7 +2239,7 @@
    "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "E2E-L4-01": {
@@ -2275,11 +2275,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_account_closing.menu_closing": {
@@ -2545,11 +2545,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_customer_calibration.menu_result_helpdesk": {
@@ -2682,7 +2682,7 @@
   }
  },
  "FIN-L1-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2714,11 +2714,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    }
   },
@@ -2897,11 +2897,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_l10n_id_tax.menu_number_import": {
@@ -2965,7 +2965,7 @@
   "files": {
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
    "addons/clickerp_sale_control/models/down_payment.py": "652cfbf47fbcd9e1",
-   "docs/pajak-indonesia.md": "dd021c4571c7d7a1"
+   "docs/pajak-indonesia.md": "d8920f2096c5961e"
   }
  },
  "FIN-L1-05": {
@@ -3015,42 +3015,6 @@
  "FIN-L1-06": {
   "verified_at": "2026-12-28",
   "screens": {
-   "account.menu_action_move_journal_line_form": {
-    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Entri Jurnal",
-    "route_url": "/odoo/entries",
-    "required_permissions": [
-     "account.group_account_readonly"
-    ],
-    "visible_to_roles": [
-     "clickerp_roles.role_accountant",
-     "clickerp_roles.role_finance_manager",
-     "clickerp_roles.role_director",
-     "clickerp_roles.role_admin"
-    ],
-    "implementation_status": "active",
-    "key_actions": [
-     "Baru",
-     "Rekam",
-     "Konfirmasi",
-     "Kirim",
-     "Cetak",
-     "Kirim WA",
-     "Bayar",
-     "Cetak Transaksi",
-     "Batalkan Transaksi",
-     "Pratinjau",
-     "Balikkan Entri",
-     "Nota Kredit",
-     "Batalkan Entry",
-     "Batal",
-     "Reset ke Draft",
-     "Kunci",
-     "Minta Pembatalan",
-     "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
-    ]
-   },
    "account.menu_board_journal_1": {
     "menu_path": "Keuangan & Akuntansi ▸ Dashboard",
     "route_url": "/odoo/accounting",
@@ -3096,10 +3060,34 @@
      "Validasi",
      "Lunasi, sisanya kredit"
     ]
+   },
+   "clickerp_petty_cash.menu_petty_cash": {
+    "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Kas Kecil",
+    "route_url": "/odoo/kas-kecil",
+    "required_permissions": [
+     "account.group_account_readonly"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_director",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Catat Pengeluaran",
+     "Isi Ulang",
+     "Hitung Laci",
+     "Atur Laci",
+     "Riwayat Hitungan",
+     "Semua Mutasi"
+    ]
    }
   },
   "files": {
-   "docs/modul/keuangan.md": "22ece03c3b1d06a3"
+   "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
+   "docs/modul/keuangan.md": "500ade2969b884e5"
   }
  },
  "FIN-L2-01": {
@@ -3135,11 +3123,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_line": {
@@ -3184,8 +3172,8 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "b33b804e046f1497"
   }
  },
  "FIN-L2-02": {
@@ -3221,11 +3209,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_withholding": {
@@ -3250,13 +3238,13 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
    "addons/clickerp_l10n_id_tax/models/tax_object.py": "9dcd4233430ea140",
    "addons/clickerp_l10n_id_tax/models/withholding.py": "b4491461c037d853"
   }
  },
  "FIN-L2-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_account_payments_payable": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -3314,11 +3302,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_payment_batch.menu_batch_payment_outbound": {
@@ -3341,7 +3329,8 @@
      "Validasi",
      "Cetak",
      "Buat Ulang File Ekspor",
-     "Kembali ke Draf"
+     "Kembali ke Draf",
+     "Konfirmasi Pengembalian"
     ]
    }
   },
@@ -3400,11 +3389,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_account_asset.menu_account_asset": {
@@ -3486,11 +3475,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_account_deferred.menu_report_deferred_expense": {
@@ -3552,11 +3541,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_period": {
@@ -3614,7 +3603,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21"
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416"
   }
  },
  "FIN-L2-07": {
@@ -3676,11 +3665,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    }
   },
@@ -3721,11 +3710,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    }
   },
@@ -3841,11 +3830,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    }
   },
@@ -3981,11 +3970,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -4018,11 +4007,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "sale.menu_sale_order": {
@@ -4067,7 +4056,7 @@
   "files": {
    "addons/clickerp_roles/models/cancelled_money.py": "7bba8c187393d3b5",
    "addons/clickerp_sale_control/models/cancel.py": "d72084a45af818a5",
-   "docs/pajak-indonesia.md": "dd021c4571c7d7a1"
+   "docs/pajak-indonesia.md": "d8920f2096c5961e"
   }
  },
  "FIN-L3-05": {
@@ -4103,11 +4092,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
@@ -4176,11 +4165,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "account.menu_action_move_out_invoice_type": {
@@ -4213,11 +4202,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_account_reports.menu_report_aged_receivable": {
@@ -4279,11 +4268,27 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
+    ]
+   },
+   "clickerp_l10n_id_tax.menu_tax_fp_change": {
+    "menu_path": "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak yang Ditarik",
+    "route_url": "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change",
+    "required_permissions": [
+     "clickerp_l10n_id_tax.group_tax_user"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_accountant",
+     "clickerp_roles.role_finance_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_line": {
@@ -4328,7 +4333,7 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21"
+   "addons/clickerp_l10n_id_tax/models/fp_change.py": "966209857b89620e"
   }
  },
  "FIN-L3-08": {
@@ -4448,11 +4453,11 @@
    }
   },
   "files": {
-   "addons/clickerp_l10n_id_tax/models/account_move.py": "816e1ea351f59f21",
+   "addons/clickerp_l10n_id_tax/models/account_move.py": "548fbfef98d15416",
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
-   "addons/clickerp_l10n_id_tax/models/vat_period.py": "c68c68f66109e264",
-   "addons/clickerp_l10n_id_tax/views/tax_views.xml": "d24f66d95eb88916",
-   "addons/clickerp_l10n_id_tax/wizard/vat_close.py": "72fc03f541115650"
+   "addons/clickerp_l10n_id_tax/models/vat_period.py": "b33b804e046f1497",
+   "addons/clickerp_l10n_id_tax/views/tax_views.xml": "f38be64ba58c69bd",
+   "addons/clickerp_l10n_id_tax/wizard/vat_close.py": "2c4c955a5ee2b4e8"
   }
  },
  "FIN-L4-02": {
@@ -4506,7 +4511,7 @@
   }
  },
  "FIN-L4-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -4538,11 +4543,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_approvals.menu_review": {
@@ -4757,7 +4762,7 @@
    }
   },
   "files": {
-   "docs/modul/keuangan.md": "22ece03c3b1d06a3"
+   "docs/modul/keuangan.md": "500ade2969b884e5"
   }
  },
  "GDG-L1-01": {
@@ -5539,7 +5544,7 @@
   },
   "files": {
    "addons/clickerp_planning/models/planning.py": "28ce0ee704e657ba",
-   "addons/clickerp_roles/models/insight_setup.py": "0663e2a21b17aa82"
+   "addons/clickerp_roles/models/insight_setup.py": "e3366eb949a30d50"
   }
  },
  "HRG-L1-03": {
@@ -6310,7 +6315,7 @@
   }
  },
  "HRG-L2-07": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "clickerp_hcm.menu_my_space": {
     "menu_path": "Kepegawaian Saya",
@@ -6377,7 +6382,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/security/ir.access.csv": "0ef7747f78fab763",
+   "addons/clickerp_payroll/security/ir.access.csv": "b065481f4fa5b21a",
    "addons/clickerp_payroll_policy/models/payslip_email.py": "55e1663eec8a6257"
   }
  },
@@ -6782,7 +6787,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "HRG-L2-16": {
@@ -6876,7 +6881,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "HRG-L2-18": {
@@ -6931,7 +6936,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "HRG-L3-01": {
@@ -7041,7 +7046,7 @@
   }
  },
  "HRG-L3-03": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -7073,11 +7078,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "clickerp_payroll_id.menu_tax_recap": {
@@ -7659,7 +7664,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "c530b6f1f46ff4dc",
-   "docs/IZIN_DAN_PERAN.md": "75ed395be96049de"
+   "docs/IZIN_DAN_PERAN.md": "5acd612e576e2ef5"
   }
  },
  "ITM-L1-03": {
@@ -8276,7 +8281,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "75ed395be96049de"
+   "docs/IZIN_DAN_PERAN.md": "5acd612e576e2ef5"
   }
  },
  "ITM-L2-04": {
@@ -9230,7 +9235,7 @@
    }
   },
   "files": {
-   "addons/clickerp_roles/__manifest__.py": "62e8b84afca52a81"
+   "addons/clickerp_roles/__manifest__.py": "47140f7cdc34fcc8"
   }
  },
  "ITM-L3-06": {
@@ -9438,6 +9443,8 @@
      "clickerp_marketing_automation.group_marketing_automation_manager",
      "clickerp_marketing_automation.group_marketing_automation_user",
      "clickerp_mcp.group_mcp_user",
+     "clickerp_money_control.group_money_payer",
+     "clickerp_money_control.group_money_verifier",
      "clickerp_partner_dedupe.group_partner_dedupe_manager",
      "clickerp_payroll.group_payroll_manager",
      "clickerp_payroll.group_payroll_user",
@@ -9596,6 +9603,8 @@
      "clickerp_marketing_automation.group_marketing_automation_manager",
      "clickerp_marketing_automation.group_marketing_automation_user",
      "clickerp_mcp.group_mcp_user",
+     "clickerp_money_control.group_money_payer",
+     "clickerp_money_control.group_money_verifier",
      "clickerp_partner_dedupe.group_partner_dedupe_manager",
      "clickerp_payroll.group_payroll_manager",
      "clickerp_payroll.group_payroll_user",
@@ -9752,6 +9761,8 @@
      "clickerp_marketing_automation.group_marketing_automation_manager",
      "clickerp_marketing_automation.group_marketing_automation_user",
      "clickerp_mcp.group_mcp_user",
+     "clickerp_money_control.group_money_payer",
+     "clickerp_money_control.group_money_verifier",
      "clickerp_partner_dedupe.group_partner_dedupe_manager",
      "clickerp_payroll.group_payroll_manager",
      "clickerp_payroll.group_payroll_user",
@@ -10145,7 +10156,7 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/request.py": "49e805858b9ee934",
+   "addons/clickerp_approvals/models/request.py": "c033c2f0af4479c3",
    "addons/clickerp_approvals/views/request_views.xml": "c343b7bfff88605e",
    "addons/clickerp_project/models/my_work.py": "aacc71bf573876b6"
   }
@@ -10227,7 +10238,7 @@
   "files": {
    "addons/clickerp_approvals/models/category.py": "f0223ede07b19b6d",
    "addons/clickerp_approvals/models/delegation.py": "c211dd9c0181b6d7",
-   "addons/clickerp_approvals/models/request.py": "49e805858b9ee934",
+   "addons/clickerp_approvals/models/request.py": "c033c2f0af4479c3",
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4"
   }
  },
@@ -10301,7 +10312,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "50213d6b94f6f0da"
+   "docs/modul/sdm.md": "262a2ba27ac0b58e"
   }
  },
  "MGT-L4-01": {
@@ -11281,7 +11292,7 @@
   },
   "files": {
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_roles/__manifest__.py": "62e8b84afca52a81"
+   "addons/clickerp_roles/__manifest__.py": "47140f7cdc34fcc8"
   }
  },
  "PRD-L1-01": {
@@ -11492,7 +11503,7 @@
    }
   },
   "files": {
-   "addons/clickerp_plm/__manifest__.py": "5dbe831b3a764504"
+   "addons/clickerp_plm/__manifest__.py": "b5643d221b57b0f2"
   }
  },
  "PRD-L3-01": {
@@ -11881,7 +11892,7 @@
   },
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
-   "addons/clickerp_roles/models/insight_setup.py": "0663e2a21b17aa82"
+   "addons/clickerp_roles/models/insight_setup.py": "e3366eb949a30d50"
   }
  },
  "PUR-L1-02": {
@@ -13237,6 +13248,8 @@
      "account.group_account_user",
      "clickerp_l10n_id_tax.group_tax_manager",
      "clickerp_l10n_id_tax.group_tax_user",
+     "clickerp_money_control.group_money_payer",
+     "clickerp_money_control.group_money_verifier",
      "clickerp_pi_core.group_pi_sales",
      "clickerp_quotation.group_pick_salesperson",
      "clickerp_roles.group_business_view",
@@ -14368,7 +14381,7 @@
   }
  },
  "SLP-L3-02": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -14400,11 +14413,11 @@
      "Batalkan Entry",
      "Batal",
      "Reset ke Draft",
+     "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
      "Muat Ulang Data",
-     "Bagi ke Nilai Stok",
-     "Digitalisasi Dokumen"
+     "Bagi ke Nilai Stok"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -14547,7 +14560,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "1da73b8d1a5f8f1c"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "8e2a300d03bbc121"
   }
  }
 }

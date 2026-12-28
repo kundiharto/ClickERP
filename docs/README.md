@@ -25,6 +25,7 @@
 | `clickerp_account_followup` | [Tindak Lanjut Piutang](modul/keuangan.md#tindak-lanjut-piutang) |
 | `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |
 | `clickerp_bank_import` | [Impor Mutasi Bank](modul/keuangan.md#impor-mutasi-bank) |
+| `clickerp_petty_cash` | [Kas Kecil](modul/keuangan.md#kas-kecil) |
 | `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
 | `clickerp_money_control` | [Uang Masuk & Pengembalian](modul/keuangan.md#uang-masuk-dan-pengembalian) · [portal pengembalian](modul/keuangan.md#portal-pengembalian-dana) |
 | `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |

@@ -8,6 +8,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `13.36 WIB` · **Kas kecil dicatat di satu layar.** Isi keperluan, jumlah, dan foto bonnya; jurnalnya dibuat sendiri dan saldonya langsung berubah. Isi ulangnya ditawarkan sebagai pasangan saat penarikannya muncul di mutasi bank. [Panduan](docs/modul/keuangan.md#kas-kecil)
+- `13.36 WIB` · **Laci kas dihitung, dan selisihnya diputuskan orang lain.** Bila tidak ada Manajer Keuangan lain, yang menghitung memutuskannya sendiri. Batas selisih dan penyetujunya bisa diatur. [Panduan](docs/modul/keuangan.md#kas-kecil)
+- `13.36 WIB` · **Bayar tunai langsung mengurangi kas.** Berlaku untuk pembayaran baru dengan jurnal kas, dan bisa dimatikan di **Atur Laci**. [Panduan](docs/modul/keuangan.md#kas-kecil)
+- `13.36 WIB` · **Faktur yang Faktur Pajaknya sudah dibuat tidak bisa ditarik diam-diam.** Aplikasi menanyakan keadaannya di Coretax, menyimpan nomor lamanya, dan mengingatkan sampai urusannya selesai. Aplikasi tetap tidak tersambung ke Coretax. [Panduan](docs/pajak-indonesia.md#faktur-yang-ditarik-setelah-faktur-pajaknya-dibuat)
+- `13.36 WIB` · **Layar absen di tablet terbaca lagi.** Nama dan jamnya tidak lagi tertutup warna gelap dari situs web, dan Pengaturan mengingatkan bila PIN belum dipakai. Belum dicoba di tablet sungguhan. [Panduan](docs/modul/sdm.md#waktu-kerja)
 - `13.08 WIB` · **Uang masuk dan pengembalian dana terbaca dalam satu layar.** Ringkasan menampilkan dua belas angka yang bisa disaring, dan setiap angka membuka daftarnya. Penyebab pengembalian dan lamanya sampai dibayar ikut tampil. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)
 - `13.08 WIB` · **Pengembalian dana punya tenggat.** Bawaannya 14 hari. Penanggung jawabnya diingatkan bila lewat, lalu atasannya. Lamanya diubah di Pengaturan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `13.08 WIB` · **Pola pengembalian yang janggal ditunjukkan ke pimpinan.** Misalnya satu rekening untuk beberapa pelanggan, atau nominal tepat di bawah batas persetujuan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian)

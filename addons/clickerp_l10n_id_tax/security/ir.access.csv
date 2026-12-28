@@ -27,3 +27,7 @@ access_withheld_invoice,clickerp.tax.withheld akuntansi,clickerp.tax.withheld,ac
 access_withheld_readonly,clickerp.tax.withheld readonly akuntansi,clickerp.tax.withheld,account.group_account_readonly,r,
 access_withheld_company,clickerp.tax.withheld company,clickerp.tax.withheld,,crud,"[('company_id', 'in', company_ids)]"
 access_vat_close_manager,clickerp.tax.vat.close manager,clickerp.tax.vat.close,group_tax_manager,crud,"[('create_uid', '=', user.id)]"
+access_fp_change_invoice,clickerp.tax.fp.change penagihan,clickerp.tax.fp.change,account.group_account_invoice,r,
+access_fp_change_readonly,clickerp.tax.fp.change readonly akuntansi,clickerp.tax.fp.change,account.group_account_readonly,r,
+access_fp_change_company,clickerp.tax.fp.change company,clickerp.tax.fp.change,,crud,"[('company_id', 'in', company_ids)]"
+access_fp_answer_invoice,clickerp.tax.fp.answer penagihan,clickerp.tax.fp.answer,account.group_account_invoice,crud,"[('create_uid', '=', user.id)]"

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Panduan pengguna (standar: docs/STANDAR_PANDUAN_PENGGUNA.md) -->
+    <record id="guide_petty_count_screen" model="clickerp.guide.rule">
+        <field name="code">guide_petty_count_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.petty.count')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Belum ada hitungan laci</field>
+        <field name="body">Hitungan dibuat dari layar Kas Kecil, supaya saldonya langsung dibandingkan.</field>
+        <field name="steps">Buka Akuntansi ▸ Kas Kecil, lalu klik “Hitung Laci”.</field>
+    </record>
+    <record id="guide_petty_count_draft" model="clickerp.guide.rule">
+        <field name="code">guide_petty_count_draft</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.petty.count')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="level">action</field>
+        <field name="title">Isi uang yang benar-benar ada di laci</field>
+        <field name="reader_title">Laci sedang dihitung</field>
+        <field name="body">Selisihnya dihitung sendiri terhadap pembukuan.</field>
+        <field name="steps">Isi jumlah uangnya, lalu klik “Simpan Hitungan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_petty_count_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_petty_count_waiting</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.petty.count')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">action</field>
+        <field name="title">Selisih ini belum dibukukan</field>
+        <field name="body">Yang memutuskan Manajer Keuangan lain, bukan orang yang menghitung. Bila tidak ada manajer lain, ia memutuskannya sendiri.</field>
+        <field name="steps">Tanyakan penyebabnya, dan cari bonnya dulu.
+Bonnya ketemu? Klik “Hitung Ulang”, catat pengeluarannya, lalu hitung lagi.
+Memang hilang? Klik “Setujui Selisih”.</field>
+        <field name="highlight_buttons">action_approve</field>
+    </record>
+    <record id="guide_petty_count_done" model="clickerp.guide.rule">
+        <field name="code">guide_petty_count_done</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.petty.count')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="level">success</field>
+        <field name="title">Saldo kas sudah sama dengan uang di laci</field>
+        <field name="body">Hitungan ini disimpan sebagai riwayat.</field>
+    </record>
+    <record id="guide_petty_count_cancel" model="clickerp.guide.rule">
+        <field name="code">guide_petty_count_cancel</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.petty.count')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancel')]</field>
+        <field name="level">info</field>
+        <field name="title">Hitungan ini diganti hitungan baru</field>
+        <field name="body">Selisihnya tidak dibukukan.</field>
+    </record>
+</odoo>

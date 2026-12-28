@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**817 menu yang membuka layar** dari 151 modul, 753 alamat berbeda: 650 `active`, 12 `partial`, 155 `disabled`.
+**825 menu yang membuka layar** dari 153 modul, 761 alamat berbeda: 658 `active`, 12 `partial`, 155 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -44,6 +44,7 @@ Bekerja di layar modul lain atau di belakang layar.
 - `clickerp_purchase_match`: ClickERP — Pencocokan Tagihan Vendor
 - `clickerp_smartfill`: ClickERP — Smart Fill (Zero-Friction Data Entry)
 - `clickerp_theme`: ClickERP — Tema
+- `clickerp_vault`: ClickERP — Pustaka Sandi
 - `clickerp_website`: ClickERP — Situs Web
 - `clickerp_website_crm`: ClickERP — Permintaan dari Situs
 
@@ -100,7 +101,13 @@ Bekerja di layar modul lain atau di belakang layar.
 | Uang Masuk & Pengembalian ▸ Dana Belum Dikenal | `/odoo/action-clickerp_money_control.action_fund_case` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Jawab, Cocokkan, Buka di Rekonsiliasi, Konfirmasi Pemilik | `addons/clickerp_money_control/views/fund_case_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Uang Masuk & Pengembalian ▸ Kelebihan Bayar | `/odoo/action-clickerp_money_control.action_credit` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | - | `addons/clickerp_money_control/views/credit_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
 | Uang Masuk & Pengembalian ▸ Jejak Kejadian | `/odoo/action-clickerp_money_control.action_money_event` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Buka Dokumennya, Periksa Keutuhan | `addons/clickerp_money_control/views/event_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
-| Uang Masuk & Pengembalian ▸ Pengaturan | `/odoo/action-clickerp_money_control.action_setup_open` | active | Manajer Keuangan, Administrator ClickERP | - | `addons/clickerp_money_control/views/menus.xml:10` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Pengaturan | `/odoo/action-clickerp_money_control.action_setup_open` | active | Manajer Keuangan, Administrator ClickERP | - | `addons/clickerp_money_control/views/menus.xml:19` | Aksi server: tujuannya ditentukan saat diklik. Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian | `/odoo/action-clickerp_money_control.action_refund_request` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Hubungkan Uangnya, Pastikan Pelanggannya, Minta Persetujuan, Bayar | `addons/clickerp_money_control/views/refund_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Kontak Portal | `/odoo/action-clickerp_money_control.action_refund_contact` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Benarkan, Cabut, Undang Pelanggan | `addons/clickerp_money_control/views/refund_views.xml:167` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Jenis Pengembalian | `/odoo/action-clickerp_money_control.action_refund_type` | active | Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_money_control/views/refund_views.xml:235` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Aturan Persetujuan | `/odoo/action-clickerp_money_control.action_refund_rule` | active | Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_money_control/views/refund_views.xml:252` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Di Luar Pengajuan | `/odoo/action-clickerp_money_control.action_outside_request` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Buka Dokumennya, Periksa Keutuhan | `addons/clickerp_money_control/views/event_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
+| Uang Masuk & Pengembalian ▸ Ringkasan | `/odoo/action-clickerp_money_control.action_summary` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Selidiki, Coba Lagi, Hapus saringan | `addons/clickerp_money_control/static/src/summary.js` | Judul aplikasi di bilah atas: Penagihan. |
 | Dashboard | `/odoo/accounting` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Impor file | `odoo/addons/account/views/account_journal_dashboard_view.xml:2` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Faktur | `/odoo/customer-invoices` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:667` | Judul aplikasi di bilah atas: Penagihan. |
 | Pelanggan ▸ Nota Kredit | `/odoo/customer-credit-notes` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:682` | Judul aplikasi di bilah atas: Penagihan. |
@@ -118,6 +125,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Vendor ▸ Vendor | `/odoo/vendors` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | Judul aplikasi di bilah atas: Penagihan. |
 | Vendor ▸ Pembayaran Batch | `/odoo/action-clickerp_payment_batch.action_batch_payment_outbound` | partial | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Minta Persetujuan, Validasi, Cetak, Buat Ulang File Ekspor | `addons/clickerp_payment_batch/views/batch_views.xml:10` | Judul aplikasi di bilah atas: Penagihan. Berkas tersedia dalam ISO 20022 dan CSV umum; templat khusus tiap bank lokal belum ada. |
 | Akuntansi ▸ Transaksi ▸ Riwayat Impor Mutasi | `/odoo/action-clickerp_bank_import.action_clickerp_bank_import_batch` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru | `addons/clickerp_bank_import/views/bank_import_views.xml:58` | Judul aplikasi di bilah atas: Penagihan. |
+| Akuntansi ▸ Transaksi ▸ Kas Kecil | `/odoo/kas-kecil` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Catat Pengeluaran, Isi Ulang, Hitung Laci, Atur Laci | `addons/clickerp_petty_cash/views/petty_views.xml:84` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Entri Jurnal | `/odoo/entries` | active | Akuntan, Manajer Keuangan, Direktur atau Pemilik, +1 | Baru, Rekam, Konfirmasi, Kirim, Cetak | `odoo/addons/account/views/account_move_views.xml:508` | Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Analytic Items | `/odoo/analytic-items` | disabled | - | Baru | `odoo/addons/analytic/views/analytic_line_views.xml:3` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. Judul aplikasi di bilah atas: Penagihan. |
 | Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank | `/odoo/action-clickerp_bank_import.action_clickerp_bank_import` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_bank_import/views/bank_import_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
@@ -168,12 +176,13 @@ Bekerja di layar modul lain atau di belakang layar.
 | Konfigurasi ▸ Online Payments | `/odoo/payment-providers` | active | Administrator ClickERP | Baru | `odoo/addons/payment/views/payment_provider_views.xml:276` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Impor Nomor Coretax | `/odoo/action-clickerp_l10n_id_tax.action_number_import` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Isi Nomor yang Dicentang, Batalkan Impor, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/number_import_views.xml:91` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Bukti Potong dari Pelanggan | `/odoo/action-clickerp_l10n_id_tax.action_withheld` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/withheld_views.xml:3` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Masa PPN | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Minta Persetujuan, Hitung Ulang dari Pembukuan, Tutup Masa PPN, Buka Kembali | `addons/clickerp_l10n_id_tax/views/tax_views.xml:190` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Faktur Pajak | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:178` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Bukti Potong PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_withholding` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Terbitkan, Cetak PDF, Batalkan, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:95` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Laporan PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:279` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Faktur Pajak yang Ditarik | `/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/fp_change_views.xml:24` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Masa PPN | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Minta Persetujuan, Hitung Ulang dari Pembukuan, Tutup Masa PPN, Buka Kembali | `addons/clickerp_l10n_id_tax/views/tax_views.xml:194` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Faktur Pajak | `/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:182` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Bukti Potong PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_withholding` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru, Terbitkan, Cetak PDF, Batalkan, Impor Nomor dari Coretax | `addons/clickerp_l10n_id_tax/views/tax_views.xml:99` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Laporan PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:285` | Judul aplikasi di bilah atas: Penagihan. |
 | Pajak Indonesia ▸ Objek Pajak PPh | `/odoo/action-clickerp_l10n_id_tax.action_tax_object` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_l10n_id_tax/views/tax_views.xml:4` | Judul aplikasi di bilah atas: Penagihan. |
-| Pajak Indonesia ▸ Konfigurasi | `/odoo/action-clickerp_l10n_id_tax.action_tax_config` | active | Manajer Keuangan, Administrator ClickERP | Baru, Isi Akun PPN dari Pajak l10n_id | `addons/clickerp_l10n_id_tax/views/tax_views.xml:82` | Judul aplikasi di bilah atas: Penagihan. |
+| Pajak Indonesia ▸ Konfigurasi | `/odoo/action-clickerp_l10n_id_tax.action_tax_config` | active | Manajer Keuangan, Administrator ClickERP | Baru, Isi Akun PPN dari Pajak l10n_id | `addons/clickerp_l10n_id_tax/views/tax_views.xml:86` | Judul aplikasi di bilah atas: Penagihan. |
 
 ### CRM
 
@@ -1180,6 +1189,7 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/mcp/oauth/token` | http | none | `addons/clickerp_mcp/controllers/oauth.py:144` |
 | `/mcp/oauth/revoke` | http | none | `addons/clickerp_mcp/controllers/oauth.py:185` |
 | `/mcp/oauth/register` | http | none | `addons/clickerp_mcp/controllers/oauth.py:196` |
+| `/uang-masuk/berkas/<int:evidence_id>` | http | user | `addons/clickerp_money_control/controllers/portal.py:205` |
 | `/clickerp_dedupe/candidates` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:9` |
 | `/clickerp_dedupe/place/autocomplete` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:15` |
 | `/clickerp_dedupe/place/details` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:19` |

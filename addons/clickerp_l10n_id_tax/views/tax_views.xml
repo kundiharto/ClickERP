@@ -74,6 +74,10 @@
                             <field name="remind_days"/>
                             <field name="urgent_days"/>
                         </group>
+                        <group string="Faktur Pajak yang Ditarik">
+                            <field name="fp_fix_days"/>
+                            <field name="fp_fix_user_id" options="{'no_create': True}" placeholder="Yang menarik fakturnya"/>
+                        </group>
                     </group>
                 </sheet>
             </form>
@@ -206,10 +210,10 @@
             <form>
                 <header>
                     <button name="action_compute" string="Hitung Ulang dari Pembukuan" type="object" class="oe_highlight" invisible="state == 'closed'"/>
-                    <button name="action_close" string="Tutup Masa PPN" type="object" invisible="state == 'closed' or issue_count"
+                    <button name="action_close" string="Tutup Masa PPN" type="object" invisible="state == 'closed' or issue_count or fp_open_count"
                             confirm="Tutup masa dan buat jurnal penutup PPN?" groups="clickerp_l10n_id_tax.group_tax_manager"/>
                     <!-- Masih bermasalah: dialog alasannya sekaligus menjadi konfirmasi -->
-                    <button name="action_close" string="Tutup Masa PPN" type="object" invisible="state == 'closed' or not issue_count"
+                    <button name="action_close" string="Tutup Masa PPN" type="object" invisible="state == 'closed' or not (issue_count or fp_open_count)"
                             groups="clickerp_l10n_id_tax.group_tax_manager"/>
                     <button name="action_reopen" string="Buka Kembali" type="object" invisible="state != 'closed'" groups="clickerp_l10n_id_tax.group_tax_manager"/>
                     <button name="action_print" string="Cetak Rekap" type="object"/>
@@ -231,7 +235,7 @@
                             <field name="in_dpp"/><field name="in_vat_creditable"/><field name="in_vat_not_creditable"/>
                             <field name="carry_in"/>
                             <field name="underpaid"/><field name="overpaid"/>
-                            <field name="move_id"/><field name="issue_count"/>
+                            <field name="move_id"/><field name="issue_count"/><field name="fp_open_count" invisible="not fp_open_count"/>
                             <field name="close_reason" invisible="not close_reason"/>
                             <field name="currency_id" invisible="1"/>
                         </group>
@@ -257,7 +261,9 @@
                     <field name="reason" placeholder="Misalnya: nomornya menyusul dari Coretax, sudah dicatat bagian pajak"/>
                 </group>
                 <footer>
-                    <button name="action_view_issues" string="Lihat Fakturnya" type="object" class="btn-primary"/>
+                    <field name="line_issue_count" invisible="1"/><field name="fp_open_count" invisible="1"/>
+                    <button name="action_view_issues" string="Lihat Fakturnya" type="object" class="btn-primary" invisible="not line_issue_count"/>
+                    <button name="action_view_fp_open" string="Lihat yang Belum Diurus" type="object" class="btn-primary" invisible="not fp_open_count"/>
                     <button name="action_confirm" string="Tetap Tutup" type="object" class="btn-secondary"/>
                     <button string="Batal" class="btn-secondary" special="cancel"/>
                 </footer>

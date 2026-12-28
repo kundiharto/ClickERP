@@ -81,6 +81,14 @@ Baris yang tanggalnya jatuh di Masa PPN tertutup tidak dicentang, dan tidak bisa
 
 Bila berkasnya keliru, klik **Batalkan Impor**. Nomor yang masuk ke Masa PPN tertutup tidak bisa ditarik sebelum masanya dibuka kembali.
 
+### Faktur yang ditarik setelah Faktur Pajaknya dibuat
+Tombol **Kembalikan ke Draf** menanyakan keadaannya di Coretax lebih dulu: sudah diganti, sudah dibatalkan, atau belum diurus. Nomor lamanya tersimpan di riwayat faktur.
+
+- **Belum diurus** menjadi satu tugas bertenggat. Tenggat dan penerimanya diatur di **Pajak Indonesia ▸ Konfigurasi**.
+- Bila fakturnya dikonfirmasi lagi tanpa ada isi yang berubah, tugasnya selesai sendiri dan nomornya tetap dipakai.
+- Yang belum selesai terkumpul di **Pajak Indonesia ▸ Faktur Pajak yang Ditarik**, dan disebut saat Masa PPN-nya ditutup.
+- Aplikasi tidak tersambung ke Coretax, jadi jawabannya dicatat atas nama yang menjawab dan tidak bisa diperiksa sendiri.
+
 ### PPh yang dipotong pelanggan
 Pelanggan yang memotong PPh membayar kurang dari nilai fakturnya. [Rekonsiliasi bank](modul/keuangan.md#rekonsiliasi-bank) mengenali selisih itu, membukukannya ke akun PPh dibayar dimuka, lalu membuat barisnya di **Pajak Indonesia ▸ Bukti Potong dari Pelanggan** dengan status **Menunggu berkas**. Setelah pelanggan mengirim bukti potongnya, isi nomornya dan unggah berkasnya; statusnya menjadi **Diterima**.
 

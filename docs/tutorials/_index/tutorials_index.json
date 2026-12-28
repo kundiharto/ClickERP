@@ -547,6 +547,9 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/kinerja-kerja/"
    }
   },
+  "clickerp_petty_cash": {
+   "name": "Kas Kecil"
+  },
   "clickerp_pi_analytics": {
    "name": "Product Intelligence: Analitik",
    "chapter": {
@@ -2192,7 +2195,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada alat sewa di data latihan. Buat jasa dan lokasinya lebih dulu.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
@@ -3081,7 +3084,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan dengan saringan Tidak Cocok.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -3407,7 +3410,7 @@
    "level": "L1",
    "category": "daily_ops",
    "modules": [
-    "account",
+    "clickerp_petty_cash",
     "clickerp_bank_reconcile"
    ],
    "tags": [
@@ -3425,26 +3428,24 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "docs/modul/keuangan.md: berkas berubah"
-   ],
-   "sandbox_anchor": "Kartu Kas Kecil di Dashboard Akuntansi dan entri jurnal Kas Kecil bulan ini.",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Layar Kas Kecil: saldo dan mutasinya bulan ini.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Entri Jurnal",
+    "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Kas Kecil",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Dashboard"
    ],
    "deep_links": [
     {
-     "label": "Buka Entri Jurnal",
-     "url": "/odoo/entries",
+     "label": "Buka Kas Kecil",
+     "url": "/odoo/kas-kecil",
      "required_permissions": [
       "account.group_account_readonly"
      ],
-     "menu_xmlid": "account.menu_action_move_journal_line_form",
-     "action_xmlid": "account.action_move_journal_line"
+     "menu_xmlid": "clickerp_petty_cash.menu_petty_cash",
+     "action_xmlid": "clickerp_petty_cash.action_petty_drawers"
     },
     {
      "label": "Buka Rekonsiliasi",
@@ -3466,14 +3467,14 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 6,
+    "friction_level": "smooth",
+    "current_step_count": 3,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-CASH-01"
     ]
    },
-   "searchable_text": "fin l1 06 kas kecil catat pengeluaran tunai dan isi ulang tanpa selisih uang di laci tidak pernah sama dengan catatannya bonnya dicari akhir bulan bensin parkir materai tercatat bukti selalu saldonya finance ar ap tax hr ga manajer direksi petty cash keuangan akuntansi transaksi entri jurnal rekonsiliasi dashboard account clickerp bank reconcile penagihan dikerjakan oleh akuntan dibantu orang yang memegang dipakai saat ada hampir habis harus sudah batas bon tiap hasil saldo dihitung diisi dua juta hilang sebagian ditulis kertas kosong uangnya kurang tiga ratus ribu tahu hari mana mulai 1 buka lalu lihat kartu 2 saring satu baca baris biaya kasnya keluar pemegang meminta menulis keperluannya belakangnya seminggu sekali hitung ditambah awalnya estafet ke serahkan dikelompokkan beserta hitungannya 3 baru pilih 4 debit untuk jenis kredit akun sebesar jumlahnya lampirkan foto klik rekam atau konfirmasi 5 mengisi tarik dari terpakai setelah mutasinya diimpor penarikan itu bukukan lewat 6 cocokkan pakai bukan tombol bayar pembayaran seperti mengendap dalam proses sehingga turun punya menambah saja angka bulat begitu kembali batasnya mencatat sebaiknya terjadi penyebab dilakukan belum diganti cari juga bila ketemu sebagai persetujuan layar lebih besar dijurnal dibayar jurnalkan periksa misalnya memang diberi tulis slip pengganti tanda tangan pemakai atasannya karyawan memakai sendiri penggantian help 03 setiap"
+   "searchable_text": "fin l1 06 kas kecil catat pengeluaran tunai dan isi ulang tanpa selisih uang di laci tidak pernah sama dengan catatannya bonnya dicari akhir bulan bensin parkir materai tercatat bukti selalu saldonya finance ar ap tax hr ga manajer direksi petty cash keuangan akuntansi transaksi rekonsiliasi dashboard clickerp bank reconcile dikerjakan oleh akuntan dibantu orang yang memegang untuk selisihnya dipakai saat ada hampir habis harus sudah jurnal bon tiap hasil saldo dihitung diisi dua juta hilang sebagian ditulis kertas kosong uangnya kurang tiga ratus ribu tahu hari mana mulai 1 buka baca lalu lihat kolom baris 2 klik belum melihat dilampirkan cukup dibaca keluar apa jumlahnya lampirkan foto jenis biayanya terisi sendiri bila keperluannya dicatat banyak simpan lagi setelah benar masuk ke sebesar terpakai penuh diatur 3 seminggu sekali hitung selesai berbeda penyebabnya estafet menunggu keputusan lain ketemu pengeluarannya memang ia mengklik setujui penarikan muncul mutasi pasangannya ditawarkan dicocokkan membayar tagihan langsung mengurangi bisa mematikannya atur melebihi ditolak biasanya artinya ulangnya menghitung menyetujui kecuali dibukukan batasnya usang disetujui berubah lacinya mencatat sebaiknya aplikasi memaksakannya terjadi penyebab dilakukan atau diganti cari itu juga hitungannya beserta salah ketik barisnya membuka entrinya kembalikan draf batalkan dari layar misalnya diberi tetap ditandai slip pengganti menawarkan pasangan ditarik mutasinya karyawan memakai bukan pakai penggantian biaya help 03 hitungan minggu ini disimpan angka dijelaskan kembali"
   },
   {
    "id": "FIN-L2-01",
@@ -3659,7 +3660,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -4579,7 +4580,7 @@
   {
    "id": "FIN-L3-07",
    "title": "Faktur Pajak salah: ganti atau batalkan tanpa meninggalkan selisih",
-   "summary": "Urutannya di Coretax dulu, baru di aplikasi, supaya dua catatan itu tidak pernah berbeda.",
+   "summary": "Aplikasi menanyakan keadaannya di Coretax sebelum faktur ditarik, dan mengingatkan sampai urusannya selesai.",
    "problem": "Fakturnya dibatalkan di aplikasi, tetapi Faktur Pajaknya masih berlaku dan PPN-nya tetap harus disetor.",
    "primary_role": "finance",
    "related_roles": [
@@ -4615,6 +4616,7 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
+    "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak yang Ditarik",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
    "deep_links": [
@@ -4638,6 +4640,15 @@
      "action_xmlid": "clickerp_l10n_id_tax.action_tax_vat_line"
     },
     {
+     "label": "Buka Faktur Pajak yang Ditarik",
+     "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change",
+     "required_permissions": [
+      "clickerp_l10n_id_tax.group_tax_user"
+     ],
+     "menu_xmlid": "clickerp_l10n_id_tax.menu_tax_fp_change",
+     "action_xmlid": "clickerp_l10n_id_tax.action_tax_fp_change"
+    },
+    {
      "label": "Buka Masa PPN",
      "url": "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period",
      "required_permissions": [
@@ -4648,14 +4659,14 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
-    "current_step_count": 6,
+    "friction_level": "smooth",
+    "current_step_count": 4,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-TAX-08"
     ]
    },
-   "searchable_text": "fin l3 07 faktur pajak salah ganti atau batalkan tanpa meninggalkan selisih fakturnya dibatalkan di aplikasi tetapi pajaknya masih berlaku dan ppn nya tetap harus disetor urutannya coretax dulu baru supaya dua catatan itu tidak pernah berbeda finance ar ap tax admin sales cs b2b industri pengganti batal npwp harga nota retur keuangan akuntansi pelanggan indonesia masa clickerp l10n id account penagihan dikerjakan oleh akuntan yang memegang dibantu memastikan apa ke dipakai saat sudah dibuat lalu ditemukan kesalahan ada nomor keputusan dibetulkan hasil akhir sama isinya mengembalikan karena jumlah barangnya membatalkannya membuat lamanya lapor jumlahnya cocok ingat mana 1 buka lihat masanya 2 satu tab sana cukup dibaca tentukan jenis kesalahannya isi alamat jalurnya transaksinya jadi pembatalan dikembalikan setelah diterima dengan kredit help e2e 04 periksa bila ditutup dilaporkan tanyakan konsultan sebelum mengubah pun 3 kerjakan lebih buat simpan buktinya 4 klik reset draft betulkan konfirmasi lagi 5 untuk membalik jangan menghapus nomornya dari lama 6 lampirkan bukti kirim dokumen benar estafet beri tahu mereka mengkreditkan memperingatkan punya draf dijaga sendiri dihitung tertutup bisa ditarik melindungi laporan dikirim terhubung langsung tempat lain aturan berubah pastikan batas waktunya anda terjadi penyebab dilakukan terlanjur belum diurus juga hari catat ditolak terbuka minta administrator membuka dibayar pembayarannya terkait apakah nilainya berkurang kelebihannya menjadi sisi secara tertulis membetulkan laporannya pembatalannya terlampir diberi"
+   "searchable_text": "fin l3 07 faktur pajak salah ganti atau batalkan tanpa meninggalkan selisih fakturnya dibatalkan di aplikasi tetapi pajaknya masih berlaku dan ppn nya tetap harus disetor menanyakan keadaannya coretax sebelum ditarik mengingatkan sampai urusannya selesai finance ar ap tax admin sales cs b2b industri pengganti batal npwp harga nota retur keuangan akuntansi pelanggan indonesia yang masa clickerp l10n id account penagihan dikerjakan oleh akuntan memegang dibantu memastikan apa ke dipakai saat sudah dibuat lalu ditemukan kesalahan ada nomor keputusan dibetulkan hasil akhir sama isinya mengembalikan karena jumlah barangnya membatalkannya membuat baru lamanya lapor jumlahnya tidak cocok ingat mana 1 buka lihat masanya 2 satu tab sana cukup dibaca tentukan jenis kesalahannya isi alamat jalurnya transaksinya jadi pembatalan dikembalikan setelah diterima dengan kredit help e2e 04 kerjakan lebih dulu simpan buktinya bila dilaporkan tanyakan konsultan mengubah pun 3 klik kembalikan draf jawab diganti pindah riwayat kolomnya kosong untuk belum diurus ingatkan saya bisa sekarang tugas bertenggat 4 betulkan konfirmasi lagi lampirkan bukti dari estafet beri tahu supaya mereka mengkreditkan lama tadinya kotak kuning jawaban juga lewat tindakan massal dihitung bernomor berkas ternyata berubah dikonfirmasi tugasnya sendiri nomornya ditutup diam disebut alasannya diminta terhubung langsung anda dipercaya dicatat atas nama diperiksa tenggat penerima diatur administrator konfigurasi aturan pastikan batas waktunya terjadi penyebab dilakukan dijawab urus hasilnya ditolak buat terbuka minta membuka dibayar pembayarannya terkait apakah nilainya berkurang kelebihannya menjadi sisi secara tertulis membetulkan laporannya pembatalannya terlampir diberi"
   },
   {
    "id": "FIN-L3-08",
@@ -4798,7 +4809,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "fin l4 01 tutup masa ppn tanpa ada faktur bermasalah yang terlewat rekap disusun mendekati batas lapor dan baru ketahuan nomor kosong lengkapi pajak npwp lebih dulu lalu masanya setelah daftar masalahnya finance ar ap tax manajer direksi coretax keuangan akuntansi indonesia clickerp l10n id disiapkan oleh akuntan ditutup dipakai saat awal bulan untuk sebelumnya harus sudah semua tagihan itu dikonfirmasi hasil akhir tertutup jurnal terbentuk rekapnya siap dibandingkan dengan dibuka sehari sebelum ratusan belum punya sebagian pelanggannya tetap supaya tidak terlambat berikutnya angka di pembukuan sama dilaporkan 1 buka desember 2026 2 klik hitung ulang dari lihat bandingkan jumlah barisnya 3 baris berwarna baca kolom catatan masalah paling kanan jangan menutup pastikan masih draf pilih impor cocokkan 4 periksa dicentang isi langsung berkurang 5 atau nik kontak pelanggan vendor sampai nol estafet ke kirim kurang bayarnya bila tersisa sebutkan fakturnya alasannya 6 7 jumlahnya penutupnya dibuat pada tanggal 8 laporkan lewat simpan ekspor xlsx hanya membuka kembali menyiapkan berurutan mengikuti pencatatannya menolak dokumen ber bisa dihitung dikembalikan butuh alasan tersimpan riwayat masukan dikreditkan nomornya datang bayar terbawa kecuali ditandai restitusi diingatkan insights beberapa hari beserta bermasalahnya ini bukan spt pelaporan resminya terjadi penyebab dilakukan hampir diisi daftarnya sekaligus diketik satu per bertanda nilai berkas berbeda keterangannya betulkan sumber keliru administrator boleh anda masuk sebagai serahkan terlebih dahulu selesaikan ditolak karena tanggalnya dokumennya pakai terbuka memang minta laporannya dibetulkan nya buat nota kredit setiap sisanya tertulis berstatus"
+   "searchable_text": "fin l4 01 tutup masa ppn tanpa ada faktur bermasalah yang terlewat rekap disusun mendekati batas lapor dan baru ketahuan nomor kosong lengkapi pajak npwp lebih dulu lalu masanya setelah daftar masalahnya finance ar ap tax manajer direksi coretax keuangan akuntansi indonesia clickerp l10n id disiapkan oleh akuntan ditutup dipakai saat awal bulan untuk sebelumnya harus sudah semua tagihan itu dikonfirmasi hasil akhir tertutup jurnal terbentuk rekapnya siap dibandingkan dengan dibuka sehari sebelum ratusan belum punya sebagian pelanggannya tetap supaya tidak terlambat berikutnya angka di pembukuan sama dilaporkan 1 buka desember 2026 2 klik hitung ulang dari lihat bandingkan jumlah barisnya 3 baris berwarna baca kolom catatan masalah paling kanan jangan menutup pastikan masih draf pilih impor cocokkan 4 periksa dicentang isi langsung berkurang 5 atau nik kontak pelanggan vendor sampai nol estafet ke kirim kurang bayarnya bila tersisa sebutkan fakturnya alasannya 6 7 jumlahnya penutupnya dibuat pada tanggal 8 laporkan lewat simpan ekspor xlsx hanya membuka kembali menyiapkan berurutan mengikuti pencatatannya menolak dokumen ber bisa dihitung dikembalikan butuh alasan tersimpan riwayat ditarik ikut disebut diurus ikuti caranya help l3 07 masukan dikreditkan nomornya datang bayar terbawa kecuali ditandai restitusi diingatkan insights beberapa hari beserta bermasalahnya ini bukan spt pelaporan resminya terjadi penyebab dilakukan hampir diisi daftarnya sekaligus diketik satu per bertanda nilai berkas berbeda keterangannya betulkan sumber keliru administrator boleh anda masuk sebagai serahkan terlebih dahulu selesaikan ditolak karena tanggalnya dokumennya pakai terbuka memang minta laporannya dibetulkan nya buat nota kredit setiap sisanya tertulis berstatus"
   },
   {
    "id": "FIN-L4-02",
@@ -4903,7 +4914,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat tagihan dari order pembelian yang barangnya sudah diterima, lalu naikkan harganya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -5102,10 +5113,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "docs/modul/keuangan.md: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Saldo bank hari ini, Umur Piutang, dan Umur Hutang.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -7384,10 +7393,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "addons/clickerp_plm/__manifest__.py: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "BOM yang sudah ada, untuk melihat susunan dan biayanya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -7829,10 +7836,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "docs/IZIN_DAN_PERAN.md: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -8277,10 +8282,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "docs/IZIN_DAN_PERAN.md: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -9331,6 +9334,8 @@
       "clickerp_marketing_automation.group_marketing_automation_manager",
       "clickerp_marketing_automation.group_marketing_automation_user",
       "clickerp_mcp.group_mcp_user",
+      "clickerp_money_control.group_money_payer",
+      "clickerp_money_control.group_money_verifier",
       "clickerp_partner_dedupe.group_partner_dedupe_manager",
       "clickerp_payroll.group_payroll_manager",
       "clickerp_payroll.group_payroll_user",
@@ -9465,6 +9470,8 @@
       "clickerp_marketing_automation.group_marketing_automation_manager",
       "clickerp_marketing_automation.group_marketing_automation_user",
       "clickerp_mcp.group_mcp_user",
+      "clickerp_money_control.group_money_payer",
+      "clickerp_money_control.group_money_verifier",
       "clickerp_partner_dedupe.group_partner_dedupe_manager",
       "clickerp_payroll.group_payroll_manager",
       "clickerp_payroll.group_payroll_user",
@@ -9599,6 +9606,8 @@
       "clickerp_marketing_automation.group_marketing_automation_manager",
       "clickerp_marketing_automation.group_marketing_automation_user",
       "clickerp_mcp.group_mcp_user",
+      "clickerp_money_control.group_money_payer",
+      "clickerp_money_control.group_money_verifier",
       "clickerp_partner_dedupe.group_partner_dedupe_manager",
       "clickerp_payroll.group_payroll_manager",
       "clickerp_payroll.group_payroll_user",
@@ -10807,12 +10816,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "addons/clickerp_payroll/security/ir.access.csv: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Kartu Slip Gaji di Kepegawaian Saya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
@@ -11583,14 +11590,14 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 7,
     "automation_potential": "partial",
     "friction_refs": [
      "FRIC-KIO-01"
     ]
    },
-   "searchable_text": "hrg l2 18 absen bersama lewat satu tablet di pintu masuk staf gudang tidak punya komputer jadi jam datangnya ditulis buku dan sering dititipkan pasang layar kios untuk karyawan yang memakai cegah titip hr ga it digital markom logistik pin kartu lencana absensi mode konfigurasi pengaturan manajemen attendance clickerp hcm time waktu kerja dikerjakan oleh sdm dibantu administrator menyiapkan tabletnya dipakai saat ada ke aplikasi setiap hari harus sudah tempat pemasangan terlihat data lengkap hasil akhir datang pulang tercatat sendiri atas nama orang benar diisi sekaligus minggu semua pukul delapan tepat lembur bisa membuktikannya 1 buka lalu baca bagian jangan disimpan 2 membuka dari anda akun akan keluar lagi pilih cara mengenalinya manual atau keduanya nyalakan tanpa siapa pun memilih lain daftar 3 tiap tab isi nomor nya estafet sampaikan langsung per dikirim grup 4 salin alamat kiosnya itu perlu dengan 5 kunci supaya hanya halaman 6 minta mencoba sekali pastikan namanya muncul jamnya 7 selama seminggu bandingkan keadaan nyata sebelum absennya dihentikan sama memegangnya mengabsenkan mana saja bila bocor buat baru mengeluarkan membukanya disengaja memastikan orangnya masih letakkan atasan salah tetap koreksi lihat help l1 05 terjadi penyebab dilakukan sulit dibaca warna tulisannya gelap pakai kotak pencarian kekurangan ini dicatat diperbaiki internetnya mati mencatat catat kertas memasukkannya dua kali menekan betulkan menunggu tulisan selesai perusahaan mesin sidik jari alatnya impor datanya 08 wajib tersimpan chat"
+   "searchable_text": "hrg l2 18 absen bersama lewat satu tablet di pintu masuk staf gudang tidak punya komputer jadi jam datangnya ditulis buku dan sering dititipkan pasang layar kios untuk karyawan yang memakai cegah titip hr ga it digital markom logistik pin kartu lencana absensi mode konfigurasi pengaturan manajemen attendance clickerp hcm time waktu kerja dikerjakan oleh sdm dibantu administrator mengatur tabletnya dipakai saat ada ke aplikasi setiap hari harus sudah tempat pemasangan terlihat data lengkap hasil akhir datang pulang tercatat sendiri atas nama orang benar diisi sekaligus minggu semua pukul delapan tepat lembur bisa membuktikannya 1 buka tab lalu cari nomor jangan disimpan 2 membuka dari anda akun akan keluar lagi pilih cara mengenalinya manual atau keduanya halaman ini nyalakan tanpa siapa pun memilih lain daftar kotak kuning sana mengingatkannya 3 tiap isi nya melihat berapa belum estafet sampaikan langsung per dikirim grup 4 salin alamat kiosnya itu perlu dengan 5 kunci supaya hanya 6 minta mencoba sekali pastikan namanya muncul jamnya 7 selama seminggu bandingkan keadaan nyata sebelum absennya dihentikan sama memegangnya mengabsenkan mana saja bila bocor membuat baru mengeluarkan membukanya disengaja memastikan orangnya masih letakkan atasan salah tetap koreksi lihat help l1 05 terjadi penyebab dilakukan selalu ditolak coba internetnya mati mencatat catat kertas memasukkannya dua kali menekan betulkan menunggu tulisan selesai perusahaan mesin sidik jari alatnya impor datanya 08 wajib tersimpan chat"
   },
   {
    "id": "HRG-L3-01",
@@ -11766,7 +11773,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Rekap 2026 memuat karyawan yang berhenti di tengah tahun.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-28",
    "menu_paths": [
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
@@ -12438,10 +12445,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "addons/clickerp_approvals/models/request.py: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -12507,10 +12512,8 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "needs_review",
-   "review_reasons": [
-    "addons/clickerp_approvals/models/request.py: berkas berubah"
-   ],
+   "review_state": "current",
+   "review_reasons": [],
    "sandbox_anchor": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -14987,6 +14990,9 @@
    "FIN-L1-04",
    "FIN-L4-01"
   ],
+  "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change": [
+   "FIN-L3-07"
+  ],
   "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard": [
    "FIN-L1-05"
   ],
@@ -15469,7 +15475,6 @@
    "HRG-L3-07"
   ],
   "/odoo/entries": [
-   "FIN-L1-06",
    "FIN-L3-06"
   ],
   "/odoo/equipments": [
@@ -15487,6 +15492,9 @@
   ],
   "/odoo/items": [
    "FIN-L2-04"
+  ],
+  "/odoo/kas-kecil": [
+   "FIN-L1-06"
   ],
   "/odoo/kepegawaian-saya": [
    "HRG-L1-05",
@@ -15724,6 +15732,7 @@
   "/odoo/action-clickerp_knowledge.action_article": "clickerp.knowledge.article",
   "/odoo/action-clickerp_knowledge.action_template": "clickerp.knowledge.article",
   "/odoo/action-clickerp_l10n_id_tax.action_number_import": "clickerp.tax.number.import",
+  "/odoo/action-clickerp_l10n_id_tax.action_tax_fp_change": "clickerp.tax.fp.change",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_report_wizard": "clickerp.tax.report.wizard",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_line": "clickerp.tax.vat.line",
   "/odoo/action-clickerp_l10n_id_tax.action_tax_vat_period": "clickerp.tax.vat.period",
@@ -15856,6 +15865,7 @@
   "/odoo/expenses-to-process": "hr.expense",
   "/odoo/inventory": "stock.picking.type",
   "/odoo/items": "account.move.line",
+  "/odoo/kas-kecil": "account.journal",
   "/odoo/kepegawaian-saya": "clickerp_hcm_my_space",
   "/odoo/mailing-lists": "mailing.list",
   "/odoo/maintenance-requests": "maintenance.request",

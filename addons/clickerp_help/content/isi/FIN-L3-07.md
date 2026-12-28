@@ -25,27 +25,31 @@ Faktur Pajak lamanya masih berlaku di Coretax. Saat lapor PPN, jumlahnya tidak c
    - **Isi fakturnya salah:** NPWP, alamat, jumlah, atau harga. Jalurnya **pengganti**.
    - **Transaksinya tidak jadi:** jalurnya **pembatalan**.
    - **Barangnya dikembalikan setelah diterima:** jalurnya [retur dengan nota kredit](/help/E2E-L3-04).
-2. Periksa **Masa PPN**-nya. Bila sudah ditutup atau dilaporkan, tanyakan ke konsultan pajak **sebelum** mengubah apa pun.
-3. **Kerjakan di Coretax lebih dulu:** buat Faktur Pajak pengganti atau batalkan, lalu simpan buktinya.
-4. **Pengganti:** di aplikasi, buka fakturnya, klik **Reset ke Draft**, betulkan, lalu konfirmasi lagi. Isi nomor yang berlaku di tab **Pajak (Indonesia)**.
-5. **Pembatalan:** klik **Nota Kredit** untuk membalik fakturnya. Jangan menghapus nomornya dari faktur lama.
-6. Lampirkan bukti dari Coretax, lalu kirim dokumen yang benar ke pelanggan.
+2. **Kerjakan di Coretax lebih dulu,** lalu simpan buktinya. Bila Masa PPN-nya sudah dilaporkan, tanyakan ke konsultan pajak sebelum mengubah apa pun.
+3. Buka fakturnya, lalu klik **Kembalikan ke Draf**. Jawab keadaannya di Coretax:
+   - **Sudah diganti** atau **Sudah dibatalkan:** nomor lamanya pindah ke riwayat, dan kolomnya kosong untuk nomor baru.
+   - **Belum diurus, ingatkan saya:** fakturnya tetap bisa dibetulkan sekarang, dan satu tugas bertenggat dibuat.
+4. Betulkan lalu konfirmasi lagi, atau klik **Batal** bila transaksinya tidak jadi. Isi nomor yang baru di tab **Pajak (Indonesia)**, dan lampirkan bukti dari Coretax.
 
 > **Estafet ke Sales:** beri tahu pelanggan nomor mana yang berlaku, supaya mereka tidak mengkreditkan yang lama.
 
+**Yang tadinya belum diurus:** setelah selesai di Coretax, buka fakturnya dan klik **Sudah Diganti** atau **Sudah Dibatalkan** di kotak kuning.
+
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Aplikasi tidak memperingatkan** saat faktur yang sudah punya nomor Faktur Pajak dikembalikan ke draf atau dibatalkan. Karena itu urutannya harus dijaga sendiri.
-- **Faktur yang PPN-nya sudah dihitung di masa tertutup tidak bisa ditarik.** Itu melindungi laporan yang sudah dikirim.
-- **Aplikasi tidak terhubung langsung ke Coretax.** Mengubah di satu tempat tidak mengubah yang lain.
+- **Faktur yang Faktur Pajaknya sudah dibuat tidak bisa ditarik tanpa jawaban,** juga lewat tindakan massal. Yang dihitung: sudah bernomor, atau berkas Coretax-nya sudah dibuat.
+- **Isinya ternyata tidak berubah?** Bila fakturnya dikonfirmasi lagi dengan isi yang sama, tugasnya selesai sendiri dan nomornya tetap dipakai.
+- **Masa PPN tidak ditutup diam-diam.** Faktur Pajak yang belum diurus disebut saat masanya ditutup, dan alasannya diminta.
+- **Aplikasi tidak terhubung langsung ke Coretax.** Jawaban Anda dipercaya dan dicatat atas nama Anda, tetapi tidak bisa diperiksa sendiri oleh aplikasi.
+- **Tenggat dan penerima tugasnya diatur** Administrator Pajak di **Pajak Indonesia ▸ Konfigurasi**.
 - **Aturan pengganti dan pembatalan bisa berubah.** Pastikan batas waktunya ke konsultan pajak Anda.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Terlanjur dibatalkan di aplikasi | Coretax belum diurus | Batalkan juga di Coretax hari itu juga, lalu catat di fakturnya |
-| **Reset ke Draft** ditolak | Masa PPN-nya sudah ditutup | Buat nota kredit di masa yang masih terbuka, atau minta Administrator Pajak membuka masanya |
+| Fakturnya sudah dibatalkan, tetapi Coretax belum diurus | Dijawab **Belum diurus** | Buka **Faktur Pajak yang Ditarik**, urus yang lewat batas lebih dulu, lalu klik hasilnya di fakturnya |
+| **Kembalikan ke Draf** ditolak | Masa PPN-nya sudah ditutup | Buat nota kredit di masa yang masih terbuka, atau minta Administrator Pajak membuka masanya |
 | Fakturnya sudah dibayar | Pembayarannya terkait | Tentukan dulu apakah nilainya berubah. Bila berkurang, kelebihannya menjadi kredit pelanggan |
 | Pelanggan sudah mengkreditkan Faktur Pajak lama | Sudah dilaporkan di sisi mereka | Beri tahu mereka secara tertulis. Mereka juga harus membetulkan laporannya |
 
@@ -53,4 +57,5 @@ Faktur Pajak lamanya masih berlaku di Coretax. Saat lapor PPN, jumlahnya tidak c
 
 - [ ] Nomor Faktur Pajak di aplikasi sama dengan yang berlaku di Coretax.
 - [ ] Bukti pengganti atau pembatalannya terlampir.
+- [ ] Tidak ada kotak kuning lagi di fakturnya.
 - [ ] Pelanggan sudah diberi tahu nomor yang berlaku.

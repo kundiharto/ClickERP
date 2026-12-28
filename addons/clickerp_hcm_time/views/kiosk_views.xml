@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_kiosk" model="ir.ui.view">
+        <field name="name">res.config.settings.form.hcm.kiosk</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='attendance_kiosk_use_pin']" position="after">
+                <div role="alert" class="alert alert-warning mt-2 mb-0" invisible="not hcm_kiosk_warning"><field name="hcm_kiosk_warning" class="d-block w-100"/></div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

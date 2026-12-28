@@ -1,0 +1,29 @@
+// Halaman kios dibuka tanpa akun, jadi palet warna situs web perusahaan ikut terbawa ke sini. Warnanya ditetapkan sendiri
+// supaya nama tetap terbaca dari jarak satu meter, apa pun warna situsnya. :not(#kios) membuat bobotnya menang atas aturan situs web.
+.o_hr_attendance_kiosk_body:not(#kios) {
+    color: #20243a;
+
+    .card, .card-body {
+        background-color: #ffffff;
+        color: #20243a;
+        h2, h3, h5, h6 { color: #20243a; }
+    }
+    .text-muted { color: #4a4e64 !important; }
+    .o_hr_kiosk_mode_top, .o_hr_kiosk_mode_bottom { color: #20243a; }
+
+    .o_hr_kiosk_manual_selection .card h6 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-align: center;
+    }
+    .o_hr_kiosk_sidebar .list-group-item {
+        background-color: #ffffff;
+        border-color: #e3e3ee;
+        color: #20243a;
+        &:hover, &:focus { background-color: #f0f0f7; }
+    }
+    .o_hr_kiosk_sidebar .badge {
+        background-color: #e3e3ee !important;
+        color: #20243a !important;
+    }
+}

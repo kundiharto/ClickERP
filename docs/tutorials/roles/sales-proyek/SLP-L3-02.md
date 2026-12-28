@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Belum ada alat sewa di data latihan. Buat jasa dan lokasinya lebih dulu."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: high_friction
 current_step_count: 8
 automation_potential: partial

@@ -53,4 +53,23 @@ Klik “Terbitkan” lalu “Cetak PDF”.</field>
 Klik “Isi Nomor yang Dicentang”.</field>
         <field name="highlight_buttons">action_apply</field>
     </record>
+    <record id="guide_fp_change_screen" model="clickerp.guide.rule">
+        <field name="code">guide_fp_change_screen</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.fp.change')]"/>
+        <field name="scope">screen</field>
+        <field name="level">info</field>
+        <field name="title">Tidak ada Faktur Pajak yang menunggu diurus</field>
+        <field name="body">Daftar ini terisi sendiri saat faktur yang Faktur Pajaknya sudah dibuat dikembalikan ke draf.</field>
+        <field name="steps">Untuk menarik faktur, buka fakturnya lalu klik “Kembalikan ke Draf”.</field>
+    </record>
+    <record id="guide_fp_change_pending" model="clickerp.guide.rule">
+        <field name="code">guide_fp_change_pending</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.tax.fp.change')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+        <field name="level">warning</field>
+        <field name="title">Faktur Pajaknya masih berlaku di Coretax</field>
+        <field name="body">PPN-nya tetap harus disetor sampai Faktur Pajaknya diganti atau dibatalkan di sana.</field>
+        <field name="steps">Urus di Coretax, lalu buka fakturnya dan klik “Sudah Diganti” atau “Sudah Dibatalkan”.</field>
+    </record>
 </odoo>

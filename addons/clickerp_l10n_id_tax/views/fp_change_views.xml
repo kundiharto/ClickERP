@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fp_answer_form" model="ir.ui.view">
+        <field name="name">clickerp.tax.fp.answer.form</field>
+        <field name="model">clickerp.tax.fp.answer</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Faktur Pajak <field name="number" class="oe_inline fw-bold"/> untuk <field name="move_id" class="oe_inline" options="{'no_open': True}"/> sudah dibuat.
+                   Menarik fakturnya di sini tidak mengubah apa pun di Coretax.</p>
+                <group>
+                    <field name="has_number" invisible="1"/>
+                    <field name="answer" widget="radio" invisible="not has_number"/>
+                    <field name="answer_exported" widget="radio" invisible="has_number"/>
+                </group>
+                <p class="text-muted" invisible="(answer if has_number else answer_exported) not in ('replaced', 'cancelled')">Nomor lamanya disimpan di riwayat faktur, lalu kolomnya dikosongkan untuk nomor yang baru.</p>
+                <p class="text-muted" invisible="(answer if has_number else answer_exported) != 'pending'">Satu tugas bertenggat dibuat. Bila faktur ini dikonfirmasi lagi tanpa ada isi yang berubah, tugasnya selesai sendiri.</p>
+                <footer>
+                    <button name="action_confirm" string="Kembalikan ke Draf" type="object" class="btn-primary"/>
+                    <button string="Tidak Jadi" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_fp_change_list" model="ir.ui.view">
+        <field name="name">clickerp.tax.fp.change.list</field>
+        <field name="model">clickerp.tax.fp.change</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" action="action_open_move" type="object" decoration-danger="state == 'pending' and deadline and deadline &lt; current_date" decoration-muted="state != 'pending'">
+                <field name="number"/><field name="document_name" optional="hide"/><field name="fp_date"/><field name="move_id"/><field name="partner_id"/>
+                <field name="move_state" widget="badge"/><field name="state"/><field name="deadline"/>
+                <field name="answered_by" optional="show"/><field name="answered_on" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fp_change_search" model="ir.ui.view">
+        <field name="name">clickerp.tax.fp.change.search</field>
+        <field name="model">clickerp.tax.fp.change</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/><field name="move_id"/><field name="partner_id"/>
+                <filter name="pending" string="Belum Diurus" domain="[('state', '=', 'pending')]"/>
+                <filter name="late" string="Lewat Batas" domain="[('state', '=', 'pending'), ('deadline', '&lt;', 'today')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_tax_fp_change" model="ir.actions.act_window">
+        <field name="name">Faktur Pajak yang Ditarik</field>
+        <field name="res_model">clickerp.tax.fp.change</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+    <record id="view_move_form_fp_change" model="ir.ui.view">
+        <field name="name">account.move.form.clickerp.fp.change</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="view_move_form_tax_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_draft']" position="attributes">
+                <attribute name="invisible" add="clickerp_fp_live" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='button_draft']" position="after">
+                <button name="action_fp_draft" string="Kembalikan ke Draf" type="object" groups="account.group_account_invoice" invisible="not show_reset_to_draft_button or not clickerp_fp_live"/>
+            </xpath>
+            <xpath expr="//div[@name='collector_code_alert']" position="before">
+                <div name="fp_open_alert" role="alert" class="alert alert-warning m-0 d-flex flex-wrap align-items-center gap-2" invisible="not clickerp_fp_open_id">
+                    <div><strong>Faktur Pajak <field name="clickerp_fp_open_number" readonly="1" nolabel="1" class="oe_inline"/> masih berlaku di Coretax. </strong>
+                        Ganti atau batalkan di sana sebelum <field name="clickerp_fp_open_deadline" readonly="1" nolabel="1" class="oe_inline"/>, lalu klik hasilnya.</div>
+                    <button name="action_fp_done" type="object" class="btn-primary btn-sm" string="Sudah Diganti" context="{'fp_result': 'replaced'}" groups="account.group_account_invoice"/>
+                    <button name="action_fp_done" type="object" class="btn-secondary btn-sm" string="Sudah Dibatalkan" context="{'fp_result': 'cancelled'}" groups="account.group_account_invoice"/>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='clickerp_tax']/field[@name='clickerp_withholding_ids']" position="before">
+                <field name="clickerp_fp_change_ids" readonly="1" invisible="not clickerp_fp_change_ids">
+                    <list><field name="number"/><field name="fp_date"/><field name="state"/><field name="deadline"/><field name="answered_by"/><field name="answered_on"/></list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

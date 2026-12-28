@@ -179,6 +179,7 @@ class AccountMove(models.Model):
 
     def button_draft(self):
         self._clickerp_check_reported()
+        self._clickerp_check_fp_answered()
         for move in self:
             issued = move.clickerp_withholding_ids.filtered(lambda w: w.state == 'issued')
             if issued:

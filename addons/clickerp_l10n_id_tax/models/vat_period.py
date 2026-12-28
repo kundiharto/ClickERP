@@ -43,6 +43,8 @@ class VatPeriod(models.Model):
     overpaid_action = fields.Selection([('compensate', 'Dikompensasikan ke masa berikutnya'), ('refund', 'Diminta pengembalian (restitusi)')],
                                        'Penanganan Lebih Bayar', default='compensate', required=True, tracking=True)
     issue_count = fields.Integer('Faktur Bermasalah', compute='_compute_totals', store=True)
+    fp_open_count = fields.Integer('Belum Diurus di Coretax', compute='_compute_fp_open_count',
+                                   help='Faktur Pajak masa ini yang fakturnya sudah ditarik, tetapi belum diganti atau dibatalkan di Coretax.')
     move_id = fields.Many2one('account.move', 'Jurnal Penutup', readonly=True, copy=False)
     closed_by = fields.Many2one('res.users', 'Ditutup oleh', readonly=True, copy=False)
     closed_date = fields.Datetime('Ditutup pada', readonly=True, copy=False)
@@ -91,10 +93,24 @@ class VatPeriod(models.Model):
     def _covering(self, company, day):
         return self.filtered(lambda p: p.company_id == company and p.date_from <= day <= p.date_to)[:1]
 
+    def _compute_fp_open_count(self):
+        Change = self.env['clickerp.tax.fp.change'].sudo()
+        for p in self:
+            p.fp_open_count = p.date_from and Change.search_count(p._fp_open_domain())
+
+    def _fp_open_domain(self):
+        """Faktur Pajak masa ini yang fakturnya sudah ditarik, tetapi belum diurus di Coretax. Fakturnya tidak lagi ikut terhitung di rekap."""
+        self.ensure_one()
+        return [('company_id', '=', self.company_id.id), ('state', '=', 'pending'),
+                '|', '&', ('fp_date', '>=', self.date_from), ('fp_date', '<=', self.date_to),
+                '&', ('fp_date', '=', False), '&', ('move_id.date', '>=', self.date_from), ('move_id.date', '<=', self.date_to)]
+
     def _issue_summary(self):
         """Jumlah faktur per jenis masalah, terbanyak dulu. Satu faktur bisa punya beberapa masalah."""
         self.ensure_one()
         kinds = Counter(kind for line in self.line_ids if line.issue for kind in line.issue.split('; '))
+        if self.fp_open_count:
+            kinds[self.env._('Faktur Pajak masih berlaku di Coretax, padahal fakturnya sudah ditarik')] = self.fp_open_count
         return '\n'.join(f'{count} × {kind}' for kind, count in kinds.most_common())
 
     # ------------------------------------------------------------------ penghitungan
@@ -198,7 +214,7 @@ class VatPeriod(models.Model):
             if prev and prev.state != 'closed':
                 raise UserError(self.env._('Tutup %s terlebih dahulu.', prev.name))
             p.action_compute()
-            if p.issue_count and not p.close_reason:
+            if (p.issue_count or p.fp_open_count) and not p.close_reason:
                 return p._ask_close_reason()
             vals = p._closing_move_vals()
             move = self.env['account.move'].create(vals)
@@ -207,7 +223,7 @@ class VatPeriod(models.Model):
             p.write({'state': 'closed', 'move_id': move.id, 'closed_by': self.env.uid, 'closed_date': fields.Datetime.now()})
             p.message_post(body=self.env._('Masa ditutup. Kurang bayar: %(u)s, lebih bayar: %(o)s.', u=p.underpaid, o=p.overpaid))
             if p.close_reason:
-                p.message_post(body=self.env._('Ditutup dengan %(n)s faktur bermasalah. Alasan: %(r)s', n=p.issue_count, r=p.close_reason))
+                p.message_post(body=self.env._('Ditutup dengan %(n)s faktur bermasalah. Alasan: %(r)s', n=p.issue_count + p.fp_open_count, r=p.close_reason))
         return True
 
     def _ask_close_reason(self):

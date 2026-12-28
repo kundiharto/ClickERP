@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 97" src="https://img.shields.io/badge/Modul-97-6552c8?style=flat-square">
+<img alt="Modul: 98" src="https://img.shields.io/badge/Modul-98-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 13.36 WIB | **Kas kecil punya layarnya sendiri.** Pengeluaran dicatat beserta bonnya, laci dihitung, dan selisihnya diputuskan orang lain. Faktur yang Faktur Pajaknya sudah terbit juga tidak bisa ditarik diam-diam. [Panduan](docs/modul/keuangan.md#kas-kecil) |
 | 28 Desember 2026, 13.08 WIB | **Uang masuk dan pengembalian dana dalam satu layar.** Dua belas angka yang bisa disaring dan diklik, tenggat pengembalian, dan pola yang perlu ditanyakan. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | 28 Desember 2026, 11.43 WIB | **Nomor dokumen bisa diklik.** Dari surat jalan, faktur, atau pembayaran, satu klik membuka dokumen asalnya, dan nomor dari luar tetap terkunci sebagai teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen) |
 | 28 Desember 2026, 09.21 WIB | **Status barang pesanan yang jelas.** Sales melihat tiap barang sudah sampai mana, dan Pembelian membuat PO langsung dari kebutuhan pesanan. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 08.16 WIB | **Uang muka, pajak, dan kontrak yang tidak terlewat.** Uang muka ke pemasok dipotong sekali klik, kode Faktur Pajak pemungut PPN diperiksa di fakturnya, dan pengingat kontrak selalu sampai ke orang yang aktif. [Panduan](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | 28 Desember 2026, 07.11 WIB | **Uang masuk bisa ditelusuri sampai ke banknya.** Impor mutasi menyimpan rekening pengirim dan baris aslinya, setiap berkas tercatat, dan impor bersamaan tidak menggandakan mutasi. [Panduan](docs/modul/keuangan.md#impor-mutasi-bank) |
 | 28 Desember 2026, 06.54 WIB | **Dua puluh panduan baru, dari aset tetap sampai server mati.** Tutup tahun, lapor PPh, kontrak yang habis, surat peringatan, dan permintaan auditor kini ada langkahnya. Kontak ganda juga bisa digabung dari daftarnya. [Panduan](docs/modul/fondasi.md) |
-| 28 Desember 2026, 05.50 WIB | **Pengiriman dan uang muka yang lebih aman.** Gudang melihat ekspedisi dan uang muka yang belum masuk, uang pesanan yang batal sampai ke Keuangan, kelebihan bayar tersimpan sekali klik, dan sepuluh panduan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,10 +89,10 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-97 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+98 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 17 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 18 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -106,6 +106,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Tindak Lanjut Piutang**<br><sub><code>clickerp_account_followup</code></sub> | Pengingat bertingkat untuk faktur jatuh tempo | [Baca](docs/modul/keuangan.md#tindak-lanjut-piutang) |
 | **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |
 | **Impor Mutasi Bank**<br><sub><code>clickerp_bank_import</code></sub> | CAMT.053, CSV, XLSX, OFX, dan QIF | [Baca](docs/modul/keuangan.md#impor-mutasi-bank) |
+| **Kas Kecil**<br><sub><code>clickerp_petty_cash</code></sub> | Pengeluaran tunai beserta bonnya, isi ulang, dan hitung laci dengan selisih yang diputuskan orang lain | [Baca](docs/modul/keuangan.md#kas-kecil) |
 | **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan bank dengan faktur, termasuk mata uang asing dan transfer gabungan | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
 | **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, serta pengembalian dana dari pengajuan sampai cocok dengan mutasi bank | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |

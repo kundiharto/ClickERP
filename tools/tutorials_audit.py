@@ -263,7 +263,11 @@ for real, shown in ROOTS[:1]:
                     for deco in fn.decorator_list:
                         if isinstance(deco, ast.Call) and getattr(deco.func, 'attr', getattr(deco.func, 'id', '')) == 'route':
                             options = {k.arg: ast.literal_eval(k.value) for k in deco.keywords if isinstance(k.value, (ast.Constant, ast.List, ast.Tuple))}
-                            urls = ast.literal_eval(deco.args[0]) if deco.args else options.get('route', [])
+                            try:
+                                urls = ast.literal_eval(deco.args[0]) if deco.args else options.get('route', [])
+                            except ValueError:      # pembungkus route: alamatnya baru diketahui di pemakainya
+                                print(f'{shown}{path[len(real):]}:{fn.lineno}: alamat halaman tidak terbaca, dilewati', file=sys.stderr)
+                                continue
                             for url in [urls] if isinstance(urls, str) else urls:
                                 routes.append({'module_key': module, 'url': url, 'type': options.get('type', 'http'), 'auth': options.get('auth', 'user'),
                                                'methods': list(options.get('methods') or []), 'source': f'{shown}{path[len(real):]}:{fn.lineno}'})

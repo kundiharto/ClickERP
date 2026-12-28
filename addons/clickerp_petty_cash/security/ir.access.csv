@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_petty_expense_user,Akuntan mencatat pengeluaran kas kecil,clickerp.petty.expense,account.group_account_user,crud,"[('create_uid', '=', user.id)]"
+access_petty_refill_user,Akuntan mengisi ulang kas kecil,clickerp.petty.refill,account.group_account_user,crud,"[('create_uid', '=', user.id)]"
+access_petty_count_read,Hitungan laci terbaca tim akuntansi,clickerp.petty.count,account.group_account_readonly,r,
+access_petty_count_create,Akuntan menghitung laci,clickerp.petty.count,account.group_account_user,c,
+access_petty_count_own,Penghitung mengubah hitungannya sebelum disimpan,clickerp.petty.count,account.group_account_user,ud,"[('state', '=', 'draft'), ('counted_by', '=', user.id)]"
+access_petty_count_company,Hitungan laci mengikuti perusahaan,clickerp.petty.count,,crud,"[('company_id', 'in', company_ids)]"

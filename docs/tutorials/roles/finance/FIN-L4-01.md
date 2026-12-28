@@ -80,6 +80,7 @@ Masanya tetap ditutup supaya tidak terlambat. Bulan berikutnya, angka di pembuku
 - **Masanya mengikuti tanggal Faktur Pajak.** Bila kosong, yang dipakai tanggal pencatatannya.
 - **Masa tertutup menolak dokumen baru.** Faktur ber-PPN di masa itu tidak bisa dikonfirmasi, dan yang sudah dihitung tidak bisa dikembalikan ke draf.
 - **Menutup dengan masalah butuh alasan.** Alasannya tersimpan di riwayat masa.
+- **Faktur Pajak yang fakturnya sudah ditarik ikut disebut** bila belum diurus di Coretax. Klik **Lihat yang Belum Diurus**, lalu ikuti [caranya](/help/FIN-L3-07).
 - **PPN masukan tanpa nomor tidak dikreditkan.** Bila nomornya datang sebelum masa ditutup, isi lalu hitung ulang.
 - **Lebih bayar terbawa ke masa berikutnya**, kecuali ditandai restitusi.
 - **Batas lapor diingatkan di Insights** beberapa hari sebelumnya, beserta jumlah faktur bermasalahnya.

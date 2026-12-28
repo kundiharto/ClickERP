@@ -23,7 +23,7 @@ required_permissions: [clickerp_payroll.group_payroll_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Rekap 2026 memuat karyawan yang berhenti di tengah tahun."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: high_friction
 current_step_count: 8
 automation_potential: partial

@@ -112,6 +112,10 @@ Berkas yang sama boleh diunggah lagi: yang sudah ada dilewati. Absen yang dicata
 - Bawaannya, karyawan tidak bisa mengubah jam absennya langsung. Bisa dimatikan di Kebijakan SDM.
 - Lupa absen keluar, absen berulang, absen saat cuti, dan terlambat berulang muncul di **Masalah Absensi** setiap pagi, lalu hilang sendiri setelah beres.
 
+**Absen lewat tablet (Mode Kios)**
+
+Nama, jabatan, dan jamnya terbaca dari jarak satu meter, apa pun warna situs web perusahaan. Tiap orang ditandai **Sudah masuk** atau **Belum masuk**. Bila nama bisa dipilih tanpa PIN, atau ada karyawan yang belum punya PIN, Pengaturan Absensi mengingatkannya. PIN tetap harus dinyalakan sendiri.
+
 **Lokasi saat absen** mati secara bawaan. Bila dinyalakan, lokasi dicatat hanya saat tombol absen ditekan dan hanya setelah karyawannya mengizinkan. Izinnya bisa ditarik kapan saja.
 
 **Libur dan cuti**

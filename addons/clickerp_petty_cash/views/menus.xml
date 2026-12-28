@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_petty_cash" name="Kas Kecil" parent="account.account_transactions_menu" action="action_petty_drawers" sequence="12" groups="account.group_account_readonly"/>
+</odoo>

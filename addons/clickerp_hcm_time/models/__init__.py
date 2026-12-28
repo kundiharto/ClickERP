@@ -1,5 +1,6 @@
 from . import policy
 from . import attendance
+from . import kiosk
 from . import attendance_import
 from . import correction
 from . import issue

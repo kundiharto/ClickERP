@@ -4,6 +4,7 @@ from . import tax_object
 from . import res_partner
 from . import account_tax
 from . import account_move
+from . import fp_change
 from . import withholding
 from . import vat_period
 from . import number_import

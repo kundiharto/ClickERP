@@ -23,7 +23,7 @@ required_permissions: [clickerp_payroll.group_payroll_user, base.group_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kartu Slip Gaji di Kepegawaian Saya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-28"
 friction_level: smooth
 current_step_count: 3
 automation_potential: none

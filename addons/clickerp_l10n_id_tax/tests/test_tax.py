@@ -382,7 +382,7 @@ class TestIdTax(TransactionCase):
                 action()
             self.assertEqual(inv.state, 'posted')
         jan.action_reopen()
-        inv.button_draft()
+        inv._clickerp_fp_withdraw('replaced')        # Faktur Pajaknya sudah dibuat, jadi keadaannya di Coretax harus dijawab
         self.assertEqual(inv.state, 'draft')
 
     def test_46_uncredited_bill_can_still_be_corrected(self):
