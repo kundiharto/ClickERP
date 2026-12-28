@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 100" src="https://img.shields.io/badge/Modul-100-6552c8?style=flat-square">
+<img alt="Modul: 101" src="https://img.shields.io/badge/Modul-101-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 28 Desember 2026, 19.14 WIB | **Aturan masuk dalam satu halaman.** Kode dari ponsel per peran, kunci layar, dan aturan kata sandi. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk) |
 | 28 Desember 2026, 16.49 WIB | **Dua puluh satu pekerjaan kecil yang kini lebih singkat.** Angka PO tidak diketik ulang, barang yang datang berlebih ditanyakan dulu, kontrak yang hampir berakhir diingatkan, dan surat dokter boleh menyusul. [Panduan](CHANGELOG.md#28-desember-2026) |
 | 28 Desember 2026, 16.15 WIB | **Nomor seri dicatat pada saat yang Anda pilih.** Saat dikirim, sejak diterima, atau diatur per operasi. Stok lama tidak perlu dihitung ulang. [Panduan](docs/modul/manufaktur-mutu.md#nomor-seri) |
 | 28 Desember 2026, 14.27 WIB | **Data dicadangkan sendiri tiap malam.** Hasilnya dibaca ulang, pemulihannya diuji tiap bulan, dan administrator diperingatkan bila terlewat. [Panduan](docs/modul/fondasi.md#pencadangan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 09.21 WIB | **Status barang pesanan yang jelas.** Sales melihat tiap barang sudah sampai mana, dan Pembelian membuat PO langsung dari kebutuhan pesanan. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | 28 Desember 2026, 09.21 WIB | **Kendali tutup buku, persetujuan, dan gudang.** Entri penutup yang masih draf menahan penguncian tahun, penolakan selalu beralasan, dan setiap hitungan stok menyebut penghitungnya. [Panduan](docs/modul/keuangan.md#penutupan-tahun-buku) |
 | 28 Desember 2026, 09.10 WIB | **Dua puluh dua panduan lagi, dari kas kecil sampai uji pemulihan cadangan.** Termasuk pinjaman, anggaran, lowongan, setoran BPJS, kenaikan harga, dan rapat. Totalnya kini 178 kasus. [Panduan](docs/modul/fondasi.md) |
-| 28 Desember 2026, 08.54 WIB | **Uang masuk yang belum dikenal punya penanggung jawab.** Kandidat pemiliknya ditampilkan beserta alasannya, sales bisa ditanya dari kasusnya, dan setiap keputusan tercatat. [Panduan](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-100 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+101 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 18 modul</summary>
@@ -230,7 +230,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 17 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 18 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -248,6 +248,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
 | **Pustaka Sandi**<br><sub><code>clickerp_vault</code></sub> | Sandi data pribadi yang dipakai bersama modul lain | [Baca](docs/modul/fondasi.md#pustaka-sandi) |
+| **Keamanan Masuk**<br><sub><code>clickerp_login_security</code></sub> | Aturan kata sandi, kode masuk per peran, dan kunci layar dalam satu halaman | [Baca](docs/modul/fondasi.md#keamanan-masuk) |
 | **Pencadangan**<br><sub><code>clickerp_backup</code></sub> | Data dicadangkan tiap malam, diuji pemulihannya, dan diingatkan bila terlewat | [Baca](docs/modul/fondasi.md#pencadangan) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |

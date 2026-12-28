@@ -456,6 +456,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/sourcing/"
    }
   },
+  "clickerp_login_security": {
+   "name": "Keamanan Masuk",
+   "chapter": {
+    "title": "Pengguna, peran, dan keamanan masuk",
+    "url": "https://kundiharto.github.io/ClickERP/mulai/pengguna-dan-peran/"
+   }
+  },
   "clickerp_marketing_automation": {
    "name": "Otomasi Pemasaran",
    "chapter": {
@@ -9042,7 +9049,8 @@
    "level": "L3",
    "category": "edge_case",
    "modules": [
-    "base"
+    "base",
+    "clickerp_login_security"
    ],
    "tags": [
     "lupa kata sandi",
@@ -9065,7 +9073,8 @@
    "sandbox_anchor": null,
    "last_verified_at": "2026-12-28",
    "menu_paths": [
-    "Pengaturan ▸ User & Perusahaan ▸ User"
+    "Pengaturan ▸ User & Perusahaan ▸ User",
+    "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
    ],
    "deep_links": [
     {
@@ -9085,7 +9094,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "itm l3 05 lupa kata sandi hp hilang atau akun terasa dipakai orang lain yang masih terbuka di penjualan dan tidak ada memutus aksesnya pulihkan akses dalam beberapa menit putuskan lebih dulu bila perangkatnya it digital markom hr ga manajer direksi password laptop dibajak 2fa autentikator pengaturan user perusahaan base dikerjakan oleh administrator segera setelah diberi tahu karyawannya dibantu atasan memastikan permintaannya benar dari orangnya saat pengguna bisa masuk kehilangan perangkat melihat perubahan ia lakukan harus sudah kepastian bahwa meminta memang pemilik akunnya hasil akhir pemiliknya lagi lama seorang sales kereta mengabari temannya bukan dua hari kemudian baru ingat itu ke daftar pelanggan harga 1 buka pilih percobaan lalu tab keamanan lihat ubah copy reset link status autentikasi faktor 2 jangan mengklik apa pun pada rekan kerja karyawan telepon juga menunggu barangnya ketemu pastikan nomor tercatat data percaya chat 3 klik isi sementara acak semua langsung keluar 4 nya untuk kode menu tiga titik nonaktifkan pasang barunya hanya 5 kirim tautannya grup membuat sandinya sendiri pulih 6 periksa berubah sejak pesanan rekening pemasok gaji 7 luar aplikasi ini email kantor omnicrm whatsapp estafet sdm laporkan kejadiannya termasuk saja terlihat mengganti mengeluarkan karena mencari siapa menonaktifkan nonaktif dipilih sebagai penanggung jawab tetap bekerja dianjurkan keuangan terjadi penyebab dilakukan sampai pengiriman emailnya belum disetel spam pakai berlaku terlalu buat tautan mengaku pimpinan mendesak jadi penipuan lamanya pengecualian jabatan satu satunya kedua selalu punya hubungi pengelola server dengan buatannya membuka aktif"
+   "searchable_text": "itm l3 05 lupa kata sandi hp hilang atau akun terasa dipakai orang lain yang masih terbuka di penjualan dan tidak ada memutus aksesnya pulihkan akses dalam beberapa menit putuskan lebih dulu bila perangkatnya it digital markom hr ga manajer direksi password laptop dibajak 2fa autentikator pengaturan user perusahaan keamanan masuk base clickerp login security dikerjakan oleh administrator segera setelah diberi tahu karyawannya dibantu atasan memastikan permintaannya benar dari orangnya saat pengguna bisa kehilangan perangkat melihat perubahan ia lakukan harus sudah kepastian bahwa meminta memang pemilik akunnya hasil akhir pemiliknya lagi lama seorang sales kereta mengabari temannya bukan dua hari kemudian baru ingat itu ke daftar pelanggan harga 1 buka pilih percobaan lalu tab lihat ubah copy reset link status autentikasi faktor 2 jangan mengklik apa pun pada rekan kerja karyawan telepon juga menunggu barangnya ketemu pastikan nomor tercatat data percaya chat 3 klik isi sementara acak semua langsung keluar 4 nya untuk kode menu tiga titik nonaktifkan kodenya wajib perannya aplikasi menuntun memasangnya hanya 5 kirim tautannya grup membuat sandinya sendiri pulih 6 periksa berubah sejak pesanan rekening pemasok gaji 7 luar ini email kantor omnicrm whatsapp estafet sdm laporkan kejadiannya termasuk saja terlihat mengganti mengeluarkan karena mencari siapa menonaktifkan nonaktif dipilih sebagai penanggung jawab tetap bekerja dianjurkan direktur keuangan aturannya diingatkan memakai mematikannya terjadi penyebab dilakukan sampai pengiriman emailnya belum disetel spam pakai berlaku terlalu buat tautan mengaku pimpinan mendesak jadi penipuan lamanya pengecualian jabatan layar tiba minta kunci menyala ketik pekerjaan satu satunya kedua selalu punya hubungi pengelola server dengan buatannya membuka aktif"
   },
   {
    "id": "ITM-L3-06",
@@ -14980,6 +14989,9 @@
   "/odoo/action-clickerp_landed_cost.action_receipts_need_cost": [
    "GDG-L4-02"
   ],
+  "/odoo/action-clickerp_login_security.action_login_policy": [
+   "ITM-L3-05"
+  ],
   "/odoo/action-clickerp_marketing_automation.action_campaign": [
    "ITM-L4-01"
   ],
@@ -15701,6 +15713,7 @@
   "/odoo/action-clickerp_l10n_id_tax.action_withheld": "clickerp.tax.withheld",
   "/odoo/action-clickerp_landed_cost.action_landed_cost": "stock.landed.cost",
   "/odoo/action-clickerp_landed_cost.action_receipts_need_cost": "stock.picking",
+  "/odoo/action-clickerp_login_security.action_login_policy": "clickerp.login.policy",
   "/odoo/action-clickerp_marketing_automation.action_campaign": "marketing.campaign",
   "/odoo/action-clickerp_mcp.action_client": "clickerp.mcp.client",
   "/odoo/action-clickerp_mcp.action_connection": "clickerp.mcp.connection",

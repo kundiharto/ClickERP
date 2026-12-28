@@ -9273,6 +9273,7 @@
    }
   },
   "files": {
+   "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
    "addons/clickerp_roles/__manifest__.py": "8c6e1f911186fb04"
   }
  },
@@ -9378,7 +9379,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "da7b32721607eba6"
+   "docs/INSTALASI.md": "78dba3c4c511b458"
   }
  },
  "ITM-L4-01": {
@@ -10114,7 +10115,7 @@
   },
   "files": {
    "addons/clickerp_backup/models/backup.py": "a266954d5b6e05f9",
-   "docs/INSTALASI.md": "da7b32721607eba6"
+   "docs/INSTALASI.md": "78dba3c4c511b458"
   }
  },
  "MGT-L1-01": {
@@ -14601,7 +14602,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "e8c334cae82c7b93"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "02bc48a615837612"
   }
  }
 }

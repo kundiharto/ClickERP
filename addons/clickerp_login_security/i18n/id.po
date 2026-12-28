@@ -1,0 +1,108 @@
+# Kalimat layar kode masuk bawaan yang di terjemahannya masih kosong.
+msgid ""
+msgstr ""
+"Project-Id-Version: ClickERP\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp/static/src/services/check_identity/check_identity.xml:0
+msgid "Authentication code"
+msgstr "Kode masuk"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp/static/src/services/check_identity/check_identity.xml:0
+msgid "Verify"
+msgstr "Lanjutkan"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp/static/src/services/check_identity/check_identity.xml:0
+msgid "Use your authenticator app"
+msgstr "Pakai aplikasi autentikator"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp/static/src/services/check_identity/check_identity.xml:0
+msgid "Open your two-factor authenticator (TOTP) app or browser extension to view your authentication code."
+msgstr "Buka aplikasi autentikator di ponsel untuk melihat kodenya."
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp_mail/static/src/services/check_identity/check_identity.xml:0
+msgid "Check your mailbox"
+msgstr "Periksa email Anda"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp_mail/static/src/services/check_identity/check_identity.xml:0
+msgid "We sent a 6-digit code to your email address."
+msgstr "Kode enam angka sudah dikirim ke email Anda."
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp_mail/static/src/services/check_identity/check_identity.xml:0
+msgid "Six-digit authentication code"
+msgstr "Kode enam angka"
+
+#. module: clickerp_login_security
+#. odoo-javascript
+#: code:addons/auth_totp_mail/static/src/services/check_identity/check_identity.xml:0
+msgid "Use an authentication code sent by email"
+msgstr "Pakai kode yang dikirim lewat email"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
+msgid "Scan this barcode in your Authenticator app"
+msgstr "Pindai kode ini dengan aplikasi autentikator di ponsel"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
+msgid "Add this key in your Authenticator app"
+msgstr "Tambahkan kunci ini di aplikasi autentikator"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
+msgid "Write the code given by your app"
+msgstr "Ketik enam angka yang muncul di aplikasinya"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
+msgid "Verification code"
+msgstr "Enam angka"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.auth_totp_form
+msgid "Enter verification code"
+msgstr "Ketik kode masuk"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.auth_totp_form
+msgid ""
+"Check your Authenticator app for your code.\n"
+"                        <br/>"
+msgstr ""
+"Buka aplikasi autentikator di ponsel Anda, lalu ketik enam angka yang muncul.\n"
+"                        <br/>"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp.auth_totp_form
+msgid "Enter code"
+msgstr "Enam angka"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:auth_totp_mail.auth_totp_mail_form
+msgid "Check your inbox! We sent a code to"
+msgstr "Kodenya sudah dikirim ke"
+
+#. module: clickerp_login_security
+#: model_terms:ir.ui.view,arch_db:base.res_users_identitycheck_view_form
+msgid ""
+"Let's first confirm it's you. Enter <span class=\"fw-bolder\">your own</span> "
+"password:"
+msgstr "Ketik kata sandi <span class=\"fw-bolder\">Anda sendiri</span> untuk melanjutkan:"

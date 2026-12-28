@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Keamanan masuk
+
+- **Modul baru `clickerp_login_security`.** Kode masuk, batas waktu, dan panjang kata sandi memakai modul inti `auth_totp_mail`, `auth_timeout`, dan `auth_password_policy`. Nilainya tetap disimpan di tempat yang dibaca inti.
+- **Bawaannya mati.** Panjang kata sandi bawaan inti (8) dinolkan hanya bila baru dibuat oleh pemasangan ini.
+- **Kode wajib tanpa jalan email** tidak mengunci orangnya: dialog di layar menahan sampai aplikasinya disiapkan. Penahanan ini di sisi peramban; kunci API tetap diwajibkan untuk program lain.
+- **Kata sandi lama yang lemah** ditandai saat masuk. Kata sandinya tidak disimpan.
+- **Hasil tes:** 31 tes modul ini dan 620 tes di database bersih lulus, mencakup `clickerp_roles` seluruhnya serta modul masuk bawaan. Dua tes bawaan `auth_totp_mail` gagal bila bahasanya Indonesia karena mencocokkan judul email berbahasa Inggris; tanpa modul ini pun gagal.
+- **Dicoba di layar** dengan salinan data server: menyalakan aturan, menyiapkan kode, masuk dengan kode, layar terkunci dan dibuka lagi, ukuran ponsel, serta pemulihan ponsel hilang lewat perintah di panduan. Pemasangannya dilatih di salinan itu; jumlah datanya tidak berubah.
+- **Tinjauan terpisah** menemukan tujuh masalah penting dan empat kecil. Semuanya diperbaiki, yang bisa diuji beserta tesnya.
+- **Belum diuji:** kode lewat email sampai ke kotak masuk sungguhan, dan passkey.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_login_security -u clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Gabung lead dan nomor cabang pajak
 
 - **Gabung lead (`clickerp_pi_inquiry`):** Inquiry dipindahkan ke lead yang tersisa sebelum lead lain dihapus, juga bila penggabungnya tidak punya hak Inquiry.

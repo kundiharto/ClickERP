@@ -14,6 +14,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
 | [Pustaka sandi](#pustaka-sandi) | Sandi data pribadi yang dipakai bersama modul lain. |
+| [Keamanan Masuk](#keamanan-masuk) | Memilih aturan kata sandi, kode masuk per peran, dan kunci layar. |
 | [Pencadangan](#pencadangan) | Mencadangkan data tiap malam, menguji pemulihannya, dan memperingatkan bila terlewat. |
 | [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
 
@@ -185,6 +186,54 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 
 - **Kunci setiap bidang berbeda:** `HCM_ENCRYPTION_KEY` untuk data karyawan dan `MONEY_ENCRYPTION_KEY` untuk data pelanggan di portal. Keduanya diisi di `.env`, tidak pernah di database.
 - **Mengganti kunci:** tulis kunci baru di depan, misalnya `v2:…,v1:…`. Data baru memakai kunci pertama, dan data lama tetap terbaca selama kunci lamanya masih ada di belakangnya.
+
+## Keamanan Masuk
+
+`clickerp_login_security` — Kata sandi, kode masuk, dan kunci layar diatur di satu halaman. Setelah dipasang tidak ada yang berubah sampai administrator memilihnya.
+
+**Letak:** Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk (administrator)
+
+**Cara memulai**
+
+1. Klik **Ingatkan Dulu**. Administrator, direktur, keuangan, dan SDM diingatkan menyiapkan kode dari ponsel. Tidak ada yang tertahan.
+2. Buka **Belum Memakai Kode** untuk melihat siapa yang belum menyiapkannya.
+3. Setelah semuanya siap, klik **Wajibkan**.
+
+**Yang bisa dipilih**
+
+| Pilihan | Isinya |
+|---|---|
+| Kode masuk, per peran | Tidak diminta, diingatkan, atau wajib |
+| Kunci layar, per peran | Minta kata sandi lagi setelah sekian menit tidak dipakai |
+| Keluar otomatis, per peran | Harus masuk lagi setiap sekian jam |
+| Kata sandi | Panjang minimum, huruf dan angka, serta larangan memuat nama atau login |
+| Kata sandi lama yang lemah | Dibiarkan, diingatkan, atau wajib diganti saat masuk |
+| Salah kata sandi | Ditahan setelah berapa kali, dan berapa lama |
+| Perangkat | Berapa hari perangkat diingat, dan berapa hari sesi yang tidak dipakai berakhir |
+
+**Yang perlu diketahui**
+
+- **Yang memegang beberapa peran** mengikuti pilihan yang paling ketat. Peran manajer membawa pilihan peran stafnya.
+- **Yang wajib tetapi belum menyiapkan kodenya** dituntun memasang aplikasi autentikator sesudah kata sandinya benar. Sampai kodenya disiapkan, akun itu masih dilindungi kata sandi saja. Karena itu mulailah dengan **Ingatkan Dulu**.
+- **Kode lewat email** mati dari awal. Nyalakan hanya setelah email percobaan dari **Pengaturan Umum** benar-benar sampai. Bila emailnya kemudian gagal terkirim, orang yang mengandalkannya tidak bisa masuk.
+- **Ponsel hilang:** administrator membuka data penggunanya, lalu memilih **Nonaktifkan autentikasi dua-faktor**. Pemilik akun yang wajib memakai kode tidak bisa mematikannya sendiri.
+- **Program lain** yang masuk dengan kata sandi milik pengguna yang wajib memakai kode akan ditolak. Pakai kunci API.
+- **Kunci layar di gudang dan bengkel** menambah pekerjaan bagi pemakai pemindai, jadi susunan siap pakai tidak menyentuhnya.
+- **Kata sandi lemah** diketahui saat orangnya masuk. Yang disimpan hanya tandanya, bukan kata sandinya.
+- **Perubahan dari halaman ini** tercatat di riwayatnya. Perubahan lewat Pengaturan Umum atau data kelompok pengguna tidak tercatat di sini.
+- **Bila modulnya dihapus**, batas waktu yang sudah dipilih tetap berlaku. Kosongkan dulu sebelum menghapusnya.
+
+**Bila satu-satunya administrator kehilangan ponselnya**, jalankan perintah ini di komputer server, ganti `admin` dengan loginnya, lalu mulai ulang aplikasinya:
+
+```bash
+docker-compose exec db psql -U odoo -d clickerp -c "UPDATE res_users SET totp_secret = NULL WHERE login = 'admin'"
+```
+
+Bila yang macet adalah kode lewat email, matikan cara itu, lalu mulai ulang aplikasinya:
+
+```bash
+docker-compose exec db psql -U odoo -d clickerp -c "UPDATE ir_config_parameter SET value = 'False' WHERE key = 'clickerp_login.email_code'"
+```
 
 ## Pencadangan
 

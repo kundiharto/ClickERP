@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_login_list" model="ir.ui.view">
+        <field name="name">res.users.list.login</field>
+        <field name="model">res.users</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="name">
+                <field name="name" string="Nama"/>
+                <field name="login" string="Login"/>
+                <field name="login_need" widget="badge" decoration-danger="login_need == 'required'" decoration-warning="login_need == 'remind'" decoration-muted="login_need == 'off'"/>
+                <field name="login_protection" widget="badge" decoration-success="login_protection in ('app', 'email')" decoration-warning="login_protection == 'setup'" decoration-muted="login_protection == 'password'"/>
+                <field name="password_weak"/>
+                <field name="login_date" string="Terakhir Masuk"/>
+            </list>
+        </field>
+    </record>
+</odoo>

@@ -27,7 +27,7 @@ Dua hari kemudian baru ada yang ingat bahwa HP itu masih masuk ke daftar pelangg
 **Perangkat hilang atau akun dipakai orang lain: putuskan dulu**
 
 3. Buka **User**, pilih akunnya, lalu tab **Keamanan**. Klik **Ubah sandi** dan isi sandi sementara yang acak. Semua perangkat yang masih masuk langsung keluar.
-4. Bila HP-nya juga dipakai untuk kode masuk, buka menu tiga titik, lalu pilih **Nonaktifkan autentikasi dua-faktor**. Pasang lagi di HP barunya hari itu juga.
+4. Bila HP-nya juga dipakai untuk kode masuk, buka menu tiga titik, lalu pilih **Nonaktifkan autentikasi dua-faktor**. Bila kodenya wajib untuk perannya, aplikasi menuntun memasangnya lagi di HP baru saat ia masuk.
 
 **Hanya lupa kata sandi**
 
@@ -45,7 +45,8 @@ Dua hari kemudian baru ada yang ingat bahwa HP itu masih masuk ke daftar pelangg
 - **Mengganti sandi mengeluarkan semua perangkat.** Karena itu lakukan dulu, baru mencari HP-nya.
 - **Administrator tidak bisa melihat sandi lama siapa pun.**
 - **Jangan menonaktifkan akunnya hanya karena lupa sandi.** Akun yang nonaktif tidak bisa dipilih lagi sebagai penanggung jawab, dan orangnya tetap tidak bisa bekerja.
-- **Autentikasi dua faktor dianjurkan** untuk administrator, keuangan, dan SDM.
+- **Kode masuk dianjurkan** untuk administrator, direktur, keuangan, dan SDM. Aturannya dipilih di **Keamanan Masuk**: diingatkan dulu, atau wajib.
+- **Yang wajib memakai kode tidak bisa mematikannya sendiri.** Hanya administrator yang bisa.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -54,6 +55,7 @@ Dua hari kemudian baru ada yang ingat bahwa HP itu masih masuk ke daftar pelangg
 | Email reset tidak sampai | Pengiriman emailnya belum disetel, atau masuk spam | Pakai **Copy Reset Password Link** |
 | Tautannya sudah tidak berlaku | Sudah dipakai atau terlalu lama | Buat tautan baru |
 | Yang meminta mengaku pimpinan dan mendesak | Bisa jadi penipuan | Telepon langsung ke nomor lamanya. Tidak ada pengecualian untuk jabatan |
+| Layar tiba-tiba minta kata sandi | Kunci layar untuk perannya menyala | Ketik kata sandinya; pekerjaan yang terbuka tidak hilang |
 | Satu-satunya administrator yang lupa sandi | Tidak ada administrator kedua | Selalu punya dua orang administrator. Bila sudah terjadi, hubungi pengelola server |
 
 ## 7. Checklist Selesai dengan Benar

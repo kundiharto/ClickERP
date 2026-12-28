@@ -125,6 +125,7 @@
 | `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
 | `clickerp_vault` | [Pustaka Sandi](modul/fondasi.md#pustaka-sandi) |
+| `clickerp_login_security` | [Keamanan Masuk](modul/fondasi.md#keamanan-masuk) |
 | `clickerp_backup` | [Pencadangan](modul/fondasi.md#pencadangan) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |

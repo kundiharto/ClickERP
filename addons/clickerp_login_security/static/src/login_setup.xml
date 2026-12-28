@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_login_security.SetupDialog">
+        <Dialog title="this.texts.title" size="'md'">
+            <p t-out="this.texts.required"/>
+            <ol t-if="this.props.kind === 'code'" class="mb-0">
+                <li>Pasang aplikasi autentikator di ponsel, misalnya Google Authenticator atau Microsoft Authenticator.</li>
+                <li>Klik <b>Siapkan Sekarang</b>, lalu ketik kata sandi Anda.</li>
+                <li>Pindai kodenya dengan aplikasi itu, lalu ketik enam angka yang muncul.</li>
+            </ol>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.start()" t-out="this.texts.button"/>
+                <button class="btn btn-secondary" t-on-click="() => this.logout()">Keluar</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

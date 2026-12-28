@@ -43,6 +43,7 @@ export const CLICKERP = {
   clickerp_serial: ['Nomor seri', 'aplikasi/barcode'],
   clickerp_petty_cash: ['Kas kecil', 'aplikasi/faktur-dan-pembayaran'],
   clickerp_backup: ['Pencadangan', 'aplikasi/administrasi'],
+  clickerp_login_security: ['Keamanan masuk', 'mulai/pengguna-dan-peran'],
   clickerp_mrp_shopfloor: ['Shop Floor', 'aplikasi/shop-floor'],
   clickerp_mrp_planning: ['Jadwal produksi', 'aplikasi/perencanaan-produksi'],
   clickerp_mrp_mps: ['Jadwal induk produksi', 'aplikasi/perencanaan-produksi'],
@@ -136,7 +137,7 @@ export const BAWAAN = {
 // Komponen pendukung: tidak punya layar sendiri, dibahas lewat bab yang disebut.
 const P = (bab, nama) => nama.split(' ').map((n) => [n, bab]);
 export const PENDUKUNG = Object.fromEntries([
-  ...P('mulai/pengguna-dan-peran', 'auth_passkey auth_passkey_portal auth_signup auth_totp auth_totp_mail auth_totp_portal'),
+  ...P('mulai/pengguna-dan-peran', 'auth_passkey auth_passkey_portal auth_password_policy auth_password_policy_portal auth_password_policy_signup auth_signup auth_timeout auth_totp auth_totp_mail auth_totp_portal'),
   ...P('mulai/masuk-dan-layar', 'onboarding web_hierarchy web_tour'),
   ...P('mulai/dashboard', 'digest'),
   ...P('mulai/memuat-data-contoh', 'base_import'),

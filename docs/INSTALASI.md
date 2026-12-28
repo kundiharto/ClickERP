@@ -32,7 +32,7 @@ docker-compose run --rm web -d clickerp --db_host=db --db_user=odoo \
 docker-compose up -d web
 ```
 
-Buka <http://127.0.0.1:8069>. Akun awalnya `admin` dengan kata sandi `admin`; **segera ganti kata sandinya**. Setelah itu, beri peran kepada pengguna lain lewat [Izin dan Peran](IZIN_DAN_PERAN.md).
+Buka <http://127.0.0.1:8069>. Akun awalnya `admin` dengan kata sandi `admin`; **segera ganti kata sandinya**. Selama belum diganti, halaman [Keamanan Masuk](modul/fondasi.md#keamanan-masuk) memperingatkannya. Setelah itu, beri peran kepada pengguna lain lewat [Izin dan Peran](IZIN_DAN_PERAN.md).
 
 Data wilayah untuk mesin alamat diunduh terpisah; caranya ada di [Mesin Alamat](address-engine.md).
 

@@ -536,3 +536,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Gabung lead ✅** Tautan Inquiry melarang penghapusan lead, jadi Inquiry harus dipindahkan di `_merge_dependences`.
 - **NITKU cabang ✅** Dua kolom untuk nomor yang sama disatukan; sumbernya identitas TKU per kontak di inti.
 - **Pelajaran:** kontak anak yang baru dibuat belum menerima NPWP induknya saat kolom terbalik (inverse) dijalankan, jadi bandingkan dengan perusahaan induknya.
+
+## 2026-12-28 — Keamanan masuk (`clickerp_login_security`), branch `feat/keamanan-masuk`
+
+- Inti sudah punya hampir semuanya; yang kurang hanya kode masuk per peran, aturan isi kata sandi, dan satu halaman untuk memilihnya.
+- `auth_totp.policy` bawaan mengirim kode lewat email tanpa memeriksa apakah emailnya bisa terkirim. Di server tanpa email keluar, itu mengunci semua orang.
+- Kolom terkait (`related`) yang ditulis bersamaan dibaca basi dalam transaksi yang sama, jadi dibaca ulang sebelum diperiksa.
+- **Pelajaran:** `/web/session/logout` hanya menerima POST di versi 20. Dialog yang dibuka sebelum layar pertama selesai dimuat akan ditutup lagi oleh pemuatan itu. Metode publik yang memakai `sudo()` harus memeriksa hak pemanggilnya dulu.

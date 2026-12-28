@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `19.14 WIB` · **Aturan masuk dipilih di satu halaman.** Kode dari ponsel bisa diingatkan atau diwajibkan per peran, layar yang ditinggal bisa terkunci sendiri, dan kata sandi yang lemah ketahuan. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk)
 - `16.49 WIB` · **Angka di PO pelanggan tidak diketik ulang.** **Revisi, Isi dari PO** menyalin jumlah dan harganya ke penawaran. Yang tidak jelas disebutkan, dan batas harga tetap berlaku. [Panduan](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan)
 - `16.49 WIB` · **Kontrak yang hampir berakhir muncul di Pekerjaan Saya milik salesnya.** Sales juga bisa memperpanjang kontraknya sendiri; sebelumnya ditolak bila fakturnya terbit otomatis. [Panduan](docs/modul/penjualan-layanan.md#langganan)
 - `16.49 WIB` · **Permintaan berhenti dihubungi dicatat langsung dari kontak.** Siapa pun yang bisa membuka kontaknya boleh mencatat. Hanya pengelola WhatsApp yang bisa mencabut. [Panduan](docs/modul/penjualan-layanan.md#whatsapp)

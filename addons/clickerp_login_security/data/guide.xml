@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_login_running" model="clickerp.guide.rule">
+        <field name="code">guide_login_running</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.login.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('rule_ids.second_step', 'in', ('remind', 'required'))]</field>
+        <field name="level">success</field>
+        <field name="title">Kode masuk sudah berjalan</field>
+        <field name="body">Perubahan langsung berlaku. Yang belum menyiapkan kodenya terlihat di “Belum Memakai Kode”. Bila semuanya sudah siap, klik “Wajibkan”.</field>
+    </record>
+    <record id="guide_login_start" model="clickerp.guide.rule">
+        <field name="code">guide_login_start</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.login.policy')]"/>
+        <field name="scope">record</field>
+        <field name="domain">['!', ('rule_ids.second_step', 'in', ('remind', 'required'))]</field>
+        <field name="level">action</field>
+        <field name="title">Semua orang masuk dengan kata sandi saja</field>
+        <field name="body">Kode masuk menahan orang yang mengetahui kata sandi tetapi tidak memegang ponselnya.</field>
+        <field name="steps">Klik “Ingatkan Dulu”. Tidak ada yang tertahan.
+Tunggu sampai semua orang di peran itu menyiapkan kodenya.
+Klik “Wajibkan”.</field>
+        <field name="highlight_buttons">action_preset_remind</field>
+    </record>
+</odoo>

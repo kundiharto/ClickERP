@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_login_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.login.policy.form</field>
+        <field name="model">clickerp.login.policy</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_preset_remind" type="object" string="Ingatkan Dulu" class="btn-primary" invisible="stage != 'off'"
+                            confirm="Administrator, direktur, keuangan, dan SDM diingatkan menyiapkan kode masuk, dan layarnya terkunci setelah 30 menit tidak dipakai. Kata sandi baru minimal 10 huruf. Tidak ada yang tertahan. Lanjutkan?"/>
+                    <field name="stage" invisible="1"/>
+                    <button name="action_preset_required" type="object" string="Wajibkan" class="btn-primary" invisible="stage != 'remind'" confirm="Administrator, direktur, keuangan, dan SDM wajib memakai kode masuk, termasuk Anda bila memegang peran itu. Yang belum menyiapkannya akan dituntun saat masuk. Lanjutkan?"/>
+                    <button name="action_preset_required" type="object" string="Wajibkan" invisible="stage != 'off'"
+                            confirm="Administrator, direktur, keuangan, dan SDM wajib memakai kode masuk, termasuk Anda bila memegang peran itu. Yang belum menyiapkannya akan dituntun saat masuk. Lanjutkan?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_unprotected" type="object" class="oe_stat_button" icon="lock_open">
+                            <field name="unprotected_count" widget="statinfo" string="Belum Memakai Kode"/>
+                        </button>
+                        <button name="action_open_weak" type="object" class="oe_stat_button" icon="key">
+                            <field name="weak_count" widget="statinfo" string="Kata Sandi Lemah"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1>Keamanan Masuk</h1></div>
+                    <field name="default_admin" invisible="1"/>
+                    <field name="mail_ready" invisible="1"/>
+                    <div class="alert alert-danger" role="alert" invisible="not default_admin">
+                        <strong>Akun admin masih memakai kata sandi bawaan.</strong> Siapa pun yang mengenal aplikasi ini bisa masuk sebagai administrator. Ganti sekarang.
+                    </div>
+                    <field name="general_rule" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not general_rule">Pengaturan Umum sudah mewajibkan kode masuk lewat email untuk semua orang. Selama itu menyala, pilihan “Tidak diminta” di bawah tidak berlaku.</div>
+                    <h2>1. Kode masuk dan kunci layar per peran</h2>
+                    <p class="text-muted">Bila seseorang memegang beberapa peran, yang paling ketat berlaku.</p>
+                    <field name="rule_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="group_id" readonly="id" options="{'no_open': True, 'no_create': True}" context="{'login_rule': 1}"/>
+                            <field name="user_count" width="80px"/>
+                            <field name="second_step"/>
+                            <field name="lock_minutes" string="Kunci (menit)" width="130px"/>
+                            <field name="lock_code" optional="hide" width="150px"/>
+                            <field name="logout_hours" string="Keluar (jam)" width="120px"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group string="2. Cara menerima kode">
+                            <field name="email_code"/>
+                            <div colspan="2" class="text-muted" invisible="email_code">Kodenya dari aplikasi autentikator di ponsel. Yang belum menyiapkannya dituntun saat masuk.<span invisible="mail_ready"> Kode lewat email belum bisa dipakai karena email keluar belum disiapkan.</span></div>
+                            <label for="device_days"/>
+                            <div><field name="device_days" class="oe_inline"/> hari</div>
+                        </group>
+                        <group string="3. Kata sandi">
+                            <label for="password_length"/>
+                            <div><field name="password_length" class="oe_inline"/> huruf</div>
+                            <field name="password_mixed"/>
+                            <field name="password_personal"/>
+                            <field name="password_old"/>
+                        </group>
+                        <group string="4. Salah kata sandi">
+                            <label for="attempts"/>
+                            <div><field name="attempts" class="oe_inline"/> kali</div>
+                            <label for="attempts_wait"/>
+                            <div><field name="attempts_wait" class="oe_inline"/> menit</div>
+                        </group>
+                        <group string="5. Lama tetap masuk">
+                            <label for="session_days"/>
+                            <div><field name="session_days" class="oe_inline"/> hari</div>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_login_policy" model="ir.actions.server">
+        <field name="name">Keamanan Masuk</field>
+        <field name="model_id" ref="model_clickerp_login_policy"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <menuitem id="menu_login_policy" name="Keamanan Masuk" parent="base.menu_users" action="action_login_policy" sequence="20" groups="base.group_system"/>
+</odoo>
