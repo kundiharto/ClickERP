@@ -3425,8 +3425,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "docs/modul/keuangan.md: berkas berubah"
+   ],
    "sandbox_anchor": "Kartu Kas Kecil di Dashboard Akuntansi dan entri jurnal Kas Kecil bulan ini.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -5100,8 +5102,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "docs/modul/keuangan.md: berkas berubah"
+   ],
    "sandbox_anchor": "Saldo bank hari ini, Umur Piutang, dan Umur Hutang.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -6306,7 +6310,7 @@
      "FRIC-RCV-01"
     ]
    },
-   "searchable_text": "gdg l3 03 pemasok salah kirim barang atau mengirim lebih dari pesanan yang tidak dipesan masuk stok lalu ikut tertagih dan dibayar pisahkan sesuai sebelum divalidasi supaya tagihannya gudang logistik purchasing sourcing finance ar ap tax kelebihan retur penerimaan inventaris operasi transfer pembelian order stock purchase clickerp return claim klaim dikerjakan oleh staf menerima dibantu memutuskan dengan dipakai saat datang bukan jumlahnya harus sudah ada berstatus siap pembeliannya hasil akhir hanya disepakati ditagih tujuh alat sembilan petugas semuanya karena toh barangnya di depan mata stoknya bertambah dua pernah terbayar tanpa bertanya 1 buka satu 2 bandingkan kolom permintaan surat jalan 3 klik nomor dokumen sumber untuk melihat bila anda punya haknya jangan menekan validasi pada milik latihan hitung cocokkan kode produknya membuka layar beri tanda foto beserta jalannya terima kuantitas boleh besar sebagian isi jumlah benar saja pilih buat backorder estafet ke dipisahkan dicatat sistem sampai keputusan tanyakan diambil kembali ditukar dibeli sekalian minta jawabannya tertulis 4 kabari tanggal penjemputannya penggantinya diterima tadi 5 naikkan tambahkan harga penerimaannya sebutkan keputusannya 6 serahkan setelah ordernya diubah tagihan mengikuti akan ditawarkan mengubah itu perlu menambah sendiri pemeriksaan mutu wajib tetap menahan juga ditambahkan belakangan terjadi penyebab dilakukan kelebihannya terlanjur disamakan tandai sebagai to do hapus baris ditanya soal nol keluar kodenya dicocokkan tahu hari menagih dikirim keuangan pembayarannya membetulkan rusak kerusakan alurnya ikuti kardusnya dibuka help 01 menjemput titipan menumpuk batas simpan terpisah label melebihi kita tersimpan berlabel jawaban"
+   "searchable_text": "gdg l3 03 pemasok salah kirim barang atau mengirim lebih dari pesanan yang tidak dipesan masuk stok lalu ikut tertagih dan dibayar pisahkan sesuai sebelum divalidasi supaya tagihannya gudang logistik purchasing sourcing finance ar ap tax kelebihan retur penerimaan inventaris operasi transfer pembelian order stock purchase clickerp return claim klaim dikerjakan oleh staf menerima dibantu memutuskan dengan dipakai saat datang bukan jumlahnya harus sudah ada berstatus siap pembeliannya hasil akhir hanya disepakati ditagih tujuh alat sembilan petugas semuanya karena toh barangnya di depan mata stoknya bertambah dua pernah terbayar tanpa bertanya 1 buka satu 2 bandingkan kolom permintaan surat jalan 3 klik nomor dokumen sumber untuk melihat harganya tampil jangan menekan validasi pada milik latihan anda hitung cocokkan kode produknya membuka layar beri tanda foto beserta jalannya terima kuantitas boleh besar bila sebagian isi jumlah benar saja pilih buat backorder estafet ke dipisahkan dicatat sistem sampai keputusan tanyakan diambil kembali ditukar dibeli sekalian minta jawabannya tertulis 4 kabari tanggal penjemputannya penggantinya diterima tadi 5 naikkan tambahkan harga penerimaannya sebutkan keputusannya 6 serahkan setelah ordernya diubah tagihan mengikuti akan ditawarkan mengubah itu perlu menambah sendiri pemeriksaan mutu wajib tetap menahan juga ditambahkan belakangan terjadi penyebab dilakukan kelebihannya terlanjur disamakan tandai sebagai to do hapus baris ditanya soal nol keluar kodenya dicocokkan tahu hari menagih dikirim keuangan pembayarannya membetulkan rusak kerusakan punya alurnya ikuti kardusnya dibuka help 01 menjemput titipan menumpuk batas simpan terpisah label melebihi kita tersimpan berlabel jawaban"
   },
   {
    "id": "GDG-L3-04",
@@ -7380,8 +7384,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_plm/__manifest__.py: berkas berubah"
+   ],
    "sandbox_anchor": "BOM yang sudah ada, untuk melihat susunan dan biayanya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -7823,8 +7829,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "docs/IZIN_DAN_PERAN.md: berkas berubah"
+   ],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -8269,8 +8277,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "docs/IZIN_DAN_PERAN.md: berkas berubah"
+   ],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -10797,8 +10807,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_payroll/security/ir.access.csv: berkas berubah"
+   ],
    "sandbox_anchor": "Kartu Slip Gaji di Kepegawaian Saya.",
    "last_verified_at": "2026-12-27",
    "menu_paths": [
@@ -12426,8 +12438,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_approvals/models/request.py: berkas berubah"
+   ],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [
@@ -12493,8 +12507,10 @@
    "status": "verified",
    "feature_status": "active",
    "availability": "ready",
-   "review_state": "current",
-   "review_reasons": [],
+   "review_state": "needs_review",
+   "review_reasons": [
+    "addons/clickerp_approvals/models/request.py: berkas berubah"
+   ],
    "sandbox_anchor": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan.",
    "last_verified_at": "2026-12-28",
    "menu_paths": [

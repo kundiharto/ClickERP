@@ -9,6 +9,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Rekomendasi proaktif](#rekomendasi-proaktif) | Menyaring hal penting dan menyarankan langkah berikutnya. |
 | [Studio](#studio) | Membuat laporan dan otomasi tanpa menulis kode. |
 | [Panduan pengguna](#panduan-pengguna) | Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya. |
+| [Tautan dokumen](#tautan-dokumen) | Nomor dokumen di layar langsung membuka dokumennya. |
 | [Pusat Panduan](#pusat-panduan) | Studi kasus per peran dan bantuan untuk layar yang sedang dibuka. |
 | [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
@@ -77,6 +78,39 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 - Banner per status dan hak pengguna. Yang hanya boleh melihat membaca siapa yang mengerjakannya, misalnya "Dikerjakan oleh Akuntan"
 - Bantuan pada layar kosong
 - [Standar penulisan panduan](../STANDAR_PANDUAN_PENGGUNA.md)
+
+## Tautan dokumen
+
+`clickerp_doc_links` — Nomor dokumen yang tertulis di formulir dan daftar bisa diklik untuk membuka dokumennya.
+
+**Letak:** di semua layar, misalnya **Dokumen Sumber** pada surat jalan dan faktur, **Sumber** pada order pembelian, serta **Memo** pada pembayaran.
+
+**Cara memakai**
+
+1. Klik nomornya untuk membuka dokumennya. Tombol kembali di atas membawa Anda ke dokumen semula.
+2. Tahan **Ctrl** (atau **Cmd** di Mac) saat mengklik untuk membukanya di tab baru.
+3. Satu kolom boleh memuat beberapa nomor. Masing-masing menjadi tautan sendiri.
+
+**Tanda di sebelah nomornya**
+
+| Tanda | Artinya |
+|---|---|
+| Gembok | Terkunci, karena ditulis sistem atau dokumennya sudah berjalan |
+| Pensil | Masih boleh diubah. Klik pensilnya untuk mengetik |
+| Tanpa tanda, berwarna | Tautan ke dokumen ClickERP |
+| Teks biasa | Nomor dari luar ClickERP, atau dokumen yang tidak boleh Anda buka |
+
+**Yang perlu diketahui**
+
+- Nomor PO milik pelanggan dan nomor tagihan milik pemasok sengaja tidak ditautkan, karena bisa kebetulan sama dengan nomor ClickERP.
+- Nomor yang diketik sendiri ikut menjadi tautan bila cocok persis.
+- Asal faktur dan tagihan kini tampil di bagian atas formulirnya.
+- Gudang dan Produksi bisa membuka pesanan dan order pembelian dari surat jalannya, tanpa melihat harganya.
+
+**Batasan saat ini**
+
+- Yang ditautkan hanya nomor yang sama persis. Nomor yang salah ketik tetap menjadi teks.
+- Penguncian berlaku di layar. Impor data masih bisa mengisi kolomnya.
 
 ## Pusat Panduan
 

@@ -156,8 +156,12 @@ class ApprovalMixin(models.AbstractModel):
             texts.append(_('isi baru: %s', ', '.join(added)))
         return texts
 
+    @api.depends_context('uid')
     def _compute_approval_status(self):
         for rec in self:
+            if not rec._approval_visible():
+                rec.approval_status, rec.approval_needed, rec.approval_note = 'none', False, False
+                continue
             rec.approval_status = rec._approval_state() if rec.id else 'none'
             rec.approval_needed = bool(rec.id) and rec._approval_applicable() and rec._approval_required()
             changes = rec._approval_changes() if rec.id else []
@@ -167,6 +171,11 @@ class ApprovalMixin(models.AbstractModel):
             elif rec.approval_needed and rec.approval_status in ('none', 'refused'):
                 note = rec._approval_reason()
             rec.approval_note = note or False
+
+    def _approval_visible(self):
+        """Persetujuannya menilai nominal, jadi tidak ditampilkan ke yang tidak boleh melihat nominalnya. Penjagaannya sendiri tidak memakai kolom ini."""
+        name = self.sudo()._approval_gate().amount_field
+        return not name or name not in self._fields or self.has_field_access(self._fields[name], 'read')
 
     def _approval_applicable(self):
         """Apakah langkah yang dijaga masih di depan. Diisi model pemakainya supaya tombolnya tidak tampil pada transaksi yang sudah selesai."""

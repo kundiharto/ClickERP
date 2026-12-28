@@ -17,8 +17,7 @@
                 <field name="barcode"/>
                 <field name="kind"/>
                 <field name="status" decoration-danger="status in ('error','unknown')" decoration-warning="status == 'warning'" decoration-success="status == 'ok'" widget="badge"/>
-                <field name="res_model"/>
-                <field name="res_id"/>
+                <field name="doc_name"/>
                 <field name="message"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>

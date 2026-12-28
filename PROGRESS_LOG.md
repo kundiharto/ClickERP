@@ -514,3 +514,9 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Kebutuhan Pesanan dan kaitan otomatis ✅** Kaitannya terbentuk sejak PO masih draf, supaya barang yang sama tidak dipesan dua kali.
 - **Berikutnya:** tahap 2, packing list untuk Pembelian.
 - **Pelajaran:** coba fitur bawaan sampai pembatalannya sebelum dipakai. Alokasi bawaan ikut membatalkan pengiriman pelanggan saat PO-nya dibatalkan. Pelepasan alokasi bawaan juga mengubah jumlah kiriman setelah barang datang sebagian, jadi modul ini melepasnya sendiri. Uji juga dengan cache kosong: pesan untuk daftar yang sudah basi baru terlihat saat dicoba dengan dua koneksi.
+
+## 2026-12-28 — Tautan dokumen, branch `feat/tautan-dokumen`
+
+- **Nomor yang bisa diklik ✅** Satu penelusur untuk semua kolom teks, bukan kolom relasi baru di tiap modul.
+- **Formulir untuk semua peran ✅** Setiap jenis dokumen dibuka dengan setiap peran, dan empat yang gagal diperbaiki.
+- **Pelajaran:** tautan membawa orang ke layar yang sebelumnya tidak pernah mereka buka, jadi periksa juga layar tujuannya. Galat yang diperbaiki bisa membuka data yang tadinya tertutup hanya karena galat itu; harga jual hampir terlihat oleh Gudang.

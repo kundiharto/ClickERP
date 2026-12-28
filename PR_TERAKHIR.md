@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Tautan dokumen
+
+- **Modul baru `clickerp_doc_links`.** Nomor di kolom teks dicocokkan persis dengan 29 jenis dokumen saat ditampilkan, lalu disaring dengan hak pembacanya. Tidak ada data yang diubah.
+- **Dipasang otomatis** di formulir dan daftar lewat `_get_view`, jadi tampilan baru ikut mendapatkannya. Daftar kolomnya di `models/doc_link.py`.
+- **Penguncian di layar:** nomor yang ditulis sistem atau yang dokumennya sudah berjalan tidak bisa diketik ulang.
+- **Formulir yang sebelumnya gagal terbuka (`clickerp_roles`, `clickerp_approvals`):** pesanan untuk Gudang dan Produksi, order pembelian untuk Gudang, order produksi untuk Penjualan, dan tagihan dari pengeluaran karyawan untuk Pembelian.
+- **Harga jual** tidak tampil di formulir pesanan bagi Gudang dan Produksi.
+- **Log pindai barcode** menyebut nama dokumennya, bukan nama teknis dan nomor id.
+- **Hasil tes:** 1.383 dari 1.384 tes lulus, mencakup `clickerp_roles` seluruhnya dan modul yang bersinggungan. Yang gagal `test_11_old_payment_does_not_confirm`, karena database ujinya tanpa metode pembayaran.
+- **Dicoba di layar** dengan salinan data simulasi dan akun Administrator, Penjualan, Pembelian, Gudang, dan Akuntan. Di salinan yang sama, 264 pembukaan dokumen oleh semua peran berhasil tanpa galat.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_doc_links -u clickerp_roles,clickerp_approvals,clickerp_barcode,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Pasokan Pesanan, tahap 1
 
 - **Modul baru `clickerp_order_supply`.** Memakai kaitan stok bawaan antara penerimaan dan pengiriman (`move_dest_ids`); tidak ada tabel kaitan, gerakan stok, atau jurnal sendiri. Rancangannya di [docs/rancangan/pasokan-pesanan.md](docs/rancangan/pasokan-pesanan.md).

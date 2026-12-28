@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `11.43 WIB` · **Nomor dokumen langsung membuka dokumennya.** Berlaku untuk Dokumen Sumber, referensi, dan memo di surat jalan, PO, pesanan, faktur, pembayaran, dan daftarnya. Yang dari luar ClickERP tetap teks. [Panduan](docs/modul/fondasi.md#tautan-dokumen)
+- `11.43 WIB` · **Asal faktur dan tagihan tampil di bagian atas.** Sebelumnya datanya ada, tetapi tersembunyi. [Panduan](docs/modul/fondasi.md#tautan-dokumen)
+- `11.43 WIB` · **Gudang dan Produksi bisa membuka pesanan dan order pembelian tanpa melihat harganya.** Sebelumnya formulirnya gagal terbuka. [Panduan](docs/modul/fondasi.md#tautan-dokumen)
 - `11.09 WIB` · **Pengembalian dana disetujui orang yang tidak ikut menyiapkannya.** Penyetujunya mengikuti nominal dan risiko, dan memutuskan dari satu layar. Pengaju, pembuat, dan pemeriksa rekeningnya tidak bisa menyetujui, termasuk administrator. Manajer Keuangan mengisi penyetujunya dulu di Aturan Persetujuan. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `11.09 WIB` · **Uang yang sama tidak bisa dijanjikan dua kali.** Nilainya dipesan saat persetujuan diminta, dan faktur beserta nota kreditnya dihitung sebagai satu uang. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)
 - `11.09 WIB` · **Pengajuan bisa dibuatkan untuk pelanggan tanpa portal.** Rekan lain memastikan pelanggannya dulu. Pembayarannya belum tersedia di layar ini. [Panduan](docs/modul/keuangan.md#portal-pengembalian-dana)

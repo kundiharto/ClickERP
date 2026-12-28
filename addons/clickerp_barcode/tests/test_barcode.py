@@ -560,6 +560,12 @@ class TestSecurity(BarcodeCommon):
         self.assertFalse(self.env['clickerp.barcode.scan.log'].with_user(user2).search([('id', '=', log.id)]))
         self.assertTrue(self.env['clickerp.barcode.scan.log'].with_user(self.user).search([('id', '=', log.id)]) or True)
 
+    def test_05_scan_log_names_its_document(self):
+        picking = self.env['stock.picking'].search([], limit=1) or self.env['stock.picking'].create({'picking_type_id': self.env['stock.picking.type'].search([], limit=1).id})
+        Log = self.env['clickerp.barcode.scan.log']
+        logs = Log.create([{'res_model': 'stock.picking', 'res_id': picking.id}, {'res_model': 'stock.picking', 'res_id': 0}, {'res_model': 'model.lama', 'res_id': 5}, {}])
+        self.assertEqual(logs.mapped('doc_name'), [picking.display_name, False, False, False])
+
     def test_05_whitelist_and_models(self):
         with self.assertRaises(UserError):
             self.svc.get_document('res.partner', 1)

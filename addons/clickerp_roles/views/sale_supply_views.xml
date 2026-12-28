@@ -50,4 +50,15 @@
             </xpath>
         </field>
     </record>
+    <!-- jumlah fakturnya boleh terhitung, tetapi tombolnya hanya untuk yang bisa membuka faktur -->
+    <record id="view_order_form_invoice_button" model="ir.ui.view">
+        <field name="name">sale.order.form.invoice.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_invoice']" position="attributes">
+                <attribute name="groups">sales_team.group_sale_salesman,account.group_account_invoice,account.group_account_readonly</attribute>
+            </xpath>
+        </field>
+    </record>
 </odoo>

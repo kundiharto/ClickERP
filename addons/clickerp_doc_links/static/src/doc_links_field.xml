@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_doc_links.Field">
+        <span t-if="this.showText" class="o_cp_doc_links">
+            <t t-foreach="this.parts" t-as="part" t-key="part_index"><a t-if="part.id" t-att-href="this.url(part)" title="Buka dokumennya" t-on-click="(ev) => this.open(ev, part)" t-out="part.text"/><t t-else="" t-out="part.text"/></t>
+            <button t-if="this.canEdit" type="button" class="btn btn-link p-0 ms-2" title="Ubah nomornya" aria-label="Ubah nomornya" t-on-click="(ev) => this.edit(ev)"><i class="oi" data-icon="edit"/></button>
+            <i t-elif="this.locked" class="oi text-muted ms-2" data-icon="lock" t-att-title="this.lockTitle"/>
+        </span>
+        <t t-else="" t-call="web.CharField"/>
+    </t>
+</templates>

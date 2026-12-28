@@ -5097,7 +5097,7 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "e7bc71068c8a15e4",
+   "addons/clickerp_barcode/__manifest__.py": "529bc8ee5dc0577e",
    "docs/modul/manufaktur-mutu.md": "486929a669891328"
   }
  },
@@ -9230,7 +9230,7 @@
    }
   },
   "files": {
-   "addons/clickerp_roles/__manifest__.py": "9e10591e423b6eb4"
+   "addons/clickerp_roles/__manifest__.py": "62e8b84afca52a81"
   }
  },
  "ITM-L3-06": {
@@ -10646,7 +10646,7 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/gate.py": "d310d1ade5ddb56d",
+   "addons/clickerp_approvals/models/gate.py": "a4947fc231888c7e",
    "addons/clickerp_approvals/views/category_views.xml": "5334796a042cd642",
    "addons/clickerp_roles/models/purchase_raise.py": "0a0a1d4db15478eb"
   }
@@ -11281,7 +11281,7 @@
   },
   "files": {
    "addons/clickerp_account_reports/__manifest__.py": "2f1fe67694fbd7e1",
-   "addons/clickerp_roles/__manifest__.py": "9e10591e423b6eb4"
+   "addons/clickerp_roles/__manifest__.py": "62e8b84afca52a81"
   }
  },
  "PRD-L1-01": {
@@ -14547,7 +14547,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "b71b96614a383456",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "06e6d897e8332c46"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "1da73b8d1a5f8f1c"
   }
  }
 }

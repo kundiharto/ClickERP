@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**817 menu yang membuka layar** dari 150 modul, 753 alamat berbeda: 650 `active`, 12 `partial`, 155 `disabled`.
+**817 menu yang membuka layar** dari 151 modul, 753 alamat berbeda: 650 `active`, 12 `partial`, 155 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -33,6 +33,7 @@ Bekerja di layar modul lain atau di belakang layar.
 - `clickerp_bank_tax`: ClickERP — Rekonsiliasi Bank dan PPh Pelanggan
 - `clickerp_barcode_quality`: ClickERP — Pemeriksaan Mutu di Barcode
 - `clickerp_brand`: ClickERP — Merek
+- `clickerp_doc_links`: ClickERP — Tautan Dokumen
 - `clickerp_duplicate_guard`: ClickERP — Cegah Data Ganda
 - `clickerp_expense_ai`: ClickERP — Baca Struk Pengeluaran
 - `clickerp_helpdesk_repair`: ClickERP — Perbaikan dari Tiket

@@ -18,7 +18,7 @@ Stoknya bertambah sembilan. Tagihannya ikut sembilan, dan dua alat yang tidak pe
 
 1. Buka satu penerimaan berstatus **Siap**.
 2. Bandingkan kolom **Permintaan** dengan barang di surat jalan pemasok.
-3. Klik nomor di **Dokumen Sumber** untuk melihat order pembeliannya, bila Anda punya haknya.
+3. Klik nomor di **Dokumen Sumber** untuk melihat order pembeliannya. Harganya tidak tampil untuk Gudang.
 
 Jangan menekan **Validasi** pada penerimaan yang bukan milik latihan Anda.
 

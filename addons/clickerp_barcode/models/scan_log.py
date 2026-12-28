@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class BarcodeScanLog(models.Model):
@@ -17,3 +17,14 @@ class BarcodeScanLog(models.Model):
     res_model = fields.Char('Model dokumen', readonly=True)
     res_id = fields.Integer('ID dokumen', readonly=True)
     message = fields.Char('Pesan', readonly=True)
+    doc_name = fields.Char('Dokumen', compute='_compute_doc_name')
+
+    @api.depends('res_model', 'res_id')
+    @api.depends_context('uid')
+    def _compute_doc_name(self):
+        self.doc_name = False
+        for model, logs in self.filtered(lambda log: log.res_model in self.env and log.res_id).grouped('res_model').items():
+            records = self.env[model].browse(logs.mapped('res_id')).exists()
+            names = {record.id: record.display_name for record in (records._filtered_access('read') if records.has_access('read') else [])}
+            for log in logs:
+                log.doc_name = names.get(log.res_id, False)
