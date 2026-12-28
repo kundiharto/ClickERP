@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 95" src="https://img.shields.io/badge/Modul-95-6552c8?style=flat-square">
+<img alt="Modul: 96" src="https://img.shields.io/badge/Modul-96-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-95 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+96 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 17 modul</summary>
@@ -107,7 +107,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Pinjaman**<br><sub><code>clickerp_account_loan</code></sub> | Jadwal angsuran dan jurnal otomatis | [Baca](docs/modul/keuangan.md#pinjaman) |
 | **Impor Mutasi Bank**<br><sub><code>clickerp_bank_import</code></sub> | CAMT.053, CSV, XLSX, OFX, dan QIF | [Baca](docs/modul/keuangan.md#impor-mutasi-bank) |
 | **Rekonsiliasi Bank**<br><sub><code>clickerp_bank_reconcile</code></sub> | Pencocokan bank dengan faktur, termasuk mata uang asing dan transfer gabungan | [Baca](docs/modul/keuangan.md#rekonsiliasi-bank) |
-| **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, dan jejak keputusannya | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
+| **Uang Masuk & Pengembalian**<br><sub><code>clickerp_money_control</code></sub> | Pemilik uang masuk yang belum dikenal, bayar ganda, dan portal pengembalian dana (uji coba) | [Baca](docs/modul/keuangan.md#uang-masuk-dan-pengembalian) |
 | **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
@@ -228,7 +228,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 14 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 15 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -244,6 +244,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |
+| **Pustaka Sandi**<br><sub><code>clickerp_vault</code></sub> | Sandi data pribadi yang dipakai bersama modul lain | [Baca](docs/modul/fondasi.md#pustaka-sandi) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |
 | **Situs Web**<br><sub><code>clickerp_website</code></sub> | Tampilan ClickERP di halaman masuk saat situs web aktif | [Baca](docs/modul/fondasi.md#merek-dan-tema) |

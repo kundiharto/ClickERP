@@ -11,4 +11,45 @@
             </div>
         </field>
     </record>
+    <record id="mail_template_code" model="mail.template">
+        <field name="name">Pengembalian dana: kode verifikasi</field>
+        <field name="model_id" ref="model_clickerp_refund_challenge"/>
+        <field name="subject">Kode verifikasi pengembalian dana {{ object.request_id.company_id.name }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                <p>Kode untuk mengirim pengajuan <t t-out="object.request_id.name"/>:</p>
+                <p style="font-size: 28px; font-weight: bold; letter-spacing: 4px;"><t t-out="ctx.get('code')"/></p>
+                <p>Nominal: <t t-out="object.request_id._amount_text()"/><br/>Ke rekening berakhiran: <t t-out="object.request_id.dest_last4"/></p>
+                <p>Kode ini berlaku <t t-out="object.request_id.company_id.money_otp_minutes"/> menit dan hanya sekali. Kami tidak pernah menanyakannya lewat telepon atau pesan.</p>
+                <p>Tidak merasa mengajukan? Abaikan email ini, ganti kata sandi portal Anda, dan beri tahu kami.</p>
+                <p><t t-out="object.request_id.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_contact_changed" model="mail.template">
+        <field name="name">Pengembalian dana: alamat diganti</field>
+        <field name="model_id" ref="model_clickerp_refund_contact"/>
+        <field name="subject">Alamat email Anda di {{ object.company_id.name }} baru diganti</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Alamat email untuk <t t-out="object.partner_id.name"/> di <t t-out="object.company_id.name"/> baru saja diganti.</p>
+                <p>Sampai alamat baru itu kami benarkan, kode verifikasi pengembalian dana tetap dikirim ke alamat ini.</p>
+                <p><b>Bukan Anda yang menggantinya?</b> Segera beri tahu kami dan ganti kata sandi portal Anda.</p>
+            </div>
+        </field>
+    </record>
+    <record id="mail_template_request" model="mail.template">
+        <field name="name">Pengembalian dana: kabar pengajuan</field>
+        <field name="model_id" ref="model_clickerp_refund_request"/>
+        <field name="subject">Pengajuan {{ object.name }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Halo <t t-out="object.requester_id.name"/>,</p>
+                <p style="white-space: pre-line;"><t t-out="ctx.get('message')"/></p>
+                <p>Pengajuan: <t t-out="object.name"/><br/>Nominal: <t t-out="object._amount_text()"/></p>
+                <p><a t-att-href="ctx.get('url')">Lihat pengajuan</a></p>
+                <p><t t-out="object.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
 </odoo>

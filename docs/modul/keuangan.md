@@ -17,6 +17,7 @@ Dari mutasi bank sampai penutupan tahun buku. Semua menu berada di aplikasi **Pe
 | [Impor mutasi bank](#impor-mutasi-bank) | Memasukkan mutasi bank dari berkas dan menandai yang ganda. |
 | [Rekonsiliasi bank](#rekonsiliasi-bank) | Mencocokkan transaksi bank dengan faktur, tagihan, dan pembayaran. |
 | [Uang masuk dan pengembalian](#uang-masuk-dan-pengembalian) | Mencari pemilik uang masuk yang belum dikenal, dengan penanggung jawab, tenggat, dan jejaknya. |
+| [Portal pengembalian dana](#portal-pengembalian-dana) | Pelanggan mengajukan pengembalian dari ponselnya dengan kode verifikasi. Masih uji coba. |
 | [Biaya impor ke nilai stok](#biaya-impor-ke-nilai-stok) | Membagi ongkos kirim, bea masuk, dan biaya lokal ke nilai barang yang diterima. |
 | [Pembayaran batch](#pembayaran-batch) | Mengelompokkan pembayaran dan membuat berkas untuk bank. |
 | [Pencocokan tagihan vendor](#pencocokan-tagihan-vendor) | Membandingkan tagihan dengan order dan barang yang diterima, lalu menandai atau menahan pembayarannya. |
@@ -290,7 +291,7 @@ Pilih fakturnya, lalu klik **Lunasi, sisanya kredit** yang diikuti nama pelangga
 
 ## Uang masuk dan pengembalian
 
-`clickerp_money_control` — Uang masuk yang tidak selesai lewat pencocokan biasa punya penanggung jawab, tenggat, kandidat pemilik, dan jejak yang bisa diperiksa. Pengembalian dana lewat portal dan pencairannya belum tersedia.
+`clickerp_money_control` — Uang masuk yang tidak selesai lewat pencocokan biasa punya penanggung jawab, tenggat, kandidat pemilik, dan jejak yang bisa diperiksa. Pengajuan dari pelanggan ada di [Portal pengembalian dana](#portal-pengembalian-dana).
 
 **Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Dana Belum Dikenal · Kelebihan Bayar · Jejak Kejadian · Pengaturan
 
@@ -337,6 +338,66 @@ Data yang bertentangan menurunkan tingkatnya dan selalu ditampilkan, misalnya re
 - Jejaknya mendeteksi perubahan, bukan membuatnya mustahil: pemilik database tetap bisa mengubah isinya. Isi **Kirim hash harian ke** dengan alamat di luar sistem supaya perubahan seperti itu ketahuan.
 - Rekening pengirim hanya ada pada mutasi yang diimpor sejak 28 Desember 2026, dan hanya bila banknya menuliskannya di berkas.
 - Uang masuk ke kas tidak ikut, hanya rekening bank.
+
+## Portal pengembalian dana
+
+`clickerp_money_control` — Pelanggan mengajukan pengembalian dana sendiri: kelebihan bayar, bayar dua kali, pesanan batal, uang muka, deposit, atau salah transfer. Keuangan menerima pengajuan yang identitasnya sudah diverifikasi dan uangnya sudah ditelusuri.
+
+**Masih uji coba.** Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk. Persetujuan dan pembayarannya belum ada di sistem.
+
+**Letak:** Penagihan ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian · Kontak Portal · Jenis Pengembalian · Pengaturan
+
+**Persiapan**
+
+1. Pengelola server mengisi `MONEY_ENCRYPTION_KEY` di `.env` mengikuti contoh di `.env.example`, lalu menyalakan ulang server. Simpan salinan kuncinya di tempat lain: tanpa kunci itu, nomor rekening dan berkas yang tersimpan tidak bisa dibaca lagi. Bila servernya berada di belakang proxy, nyalakan juga `proxy_mode`.
+2. Administrator memasang server email keluar dan mengisi email perusahaan.
+3. Manajer Keuangan membuka **Pengaturan**, memilih **Uji coba** di Portal Pengembalian, lalu mengeklik **Simpan Pengaturan**. Bila ada yang kurang, layarnya menyebutkan apa.
+4. Akuntan membuka **Kontak Portal**, mengeklik **Undang Pelanggan**, dan memilih orangnya. Orang itu mendapat akun portal lewat email.
+
+**Yang dilakukan pelanggan**
+
+1. Masuk ke portal, buka **Pengembalian Dana**, lalu klik **Ajukan Pengembalian**.
+2. Pilih uangnya. Jenis, nominal, dan rekening asalnya terisi; ia cukup menulis alasan. Untuk salah transfer, pilih **Transfer saya tidak ada di daftar**; nomor pesanan tidak ditanyakan.
+3. Unggah berkas bila diminta, klik **Kirim Kode**, lalu masukkan kode dari emailnya.
+
+**Yang dilakukan Keuangan**
+
+1. Buka pengajuannya dari Pekerjaan Saya. Panduan di atasnya menyebut langkah berikutnya.
+2. Salah transfer? Klik **Hubungkan Uangnya** dan bandingkan dengan bukti transfernya, lalu lanjutkan di kasusnya lewat **Konfirmasi Pemilik**.
+3. Ada berkas? Klik **Buka**, lalu **Terima** atau **Tolak**. Ada yang kurang? Klik **Minta Dilengkapi**.
+4. Tidak bisa diproses? Klik **Tolak**. Alasan internal dan pesan untuk pelanggan ditulis terpisah.
+
+**Berkas yang diminta mengikuti risikonya**
+
+| Risiko | Contohnya | Yang diminta |
+|---|---|---|
+| Rendah | Kembali ke rekening asal, nominalnya di bawah batas | Kode verifikasi saja |
+| Sedang | Rekening lain atas nama yang sama, atau nominalnya di atas batas | Ditambah bukti pemilik rekening |
+| Tinggi | Salah transfer, rekening atas nama orang lain, atau alamat emailnya baru diganti | Ditambah KTP, SIM, atau NPWP, dan diperiksa petugas |
+
+**Pengamanan**
+
+- **Kode verifikasi** hanya dikirim ke alamat yang dicatat saat pelanggan diundang, berlaku sekali, dan terikat pada nominal serta rekening tujuannya. Kodenya tidak disimpan.
+- **Pelanggan mengganti email?** Alamat lama diberi tahu, dan alamat baru baru bisa dibenarkan setelah masa tunggu, oleh orang yang berbeda dari yang menggantinya.
+- **Nomor rekening dan berkas** bersandi di server. Setiap pembukaannya tercatat di Jejak Kejadian, dan isi berkasnya dihapus setelah masa simpannya lewat.
+- **Uang yang sama tidak bisa diajukan dua kali** selama pengajuan pertamanya berjalan.
+- **Bisa Dikembalikan** dihitung dari pembukuan. Pernyataan dan bukti transfer dari pelanggan tidak menaikkan angkanya.
+- **Asisten AI** tidak bisa membaca pengajuan, kontak portal, dan berkasnya.
+
+**Yang bisa dilihat siapa**
+
+- Pelanggan melihat pengajuannya sendiri. Rekannya di perusahaan yang sama hanya melihatnya bila ditandai **Kontak Keuangan** di Kontak Portal.
+- Pelanggan tidak melihat nama petugas, tingkat risiko, atau catatan internal.
+- Akuntan memeriksa, Direktur membaca tanpa membuka berkas atau nomor rekening lengkap, dan Manajer Keuangan mengatur.
+
+**Batasan saat ini**
+
+- Persetujuan, pencairan, dan bukti bayarnya belum ada. Pembayaran tetap lewat alur yang biasa berlaku di perusahaan Anda.
+- Kode verifikasi baru lewat email, belum WhatsApp.
+- Pengajuan hanya dibuat pelanggan dari portalnya; petugas belum bisa membuatkannya.
+- Satu pengajuan untuk satu uang. Dua kelebihan bayar berarti dua pengajuan.
+- Berkas dari pelanggan belum dipindai antivirus. PDF berisi skrip atau lampiran ditolak, dan foto ditulis ulang.
+- Masa simpan KTP bawaannya 90 hari. Pastikan ke penasihat hukum Anda sebelum portalnya dipakai sungguhan.
 
 ## Biaya impor ke nilai stok
 

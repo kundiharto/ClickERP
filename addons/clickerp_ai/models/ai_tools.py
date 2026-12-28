@@ -18,7 +18,7 @@ _logger = logging.getLogger(__name__)
 MAX_LIMIT = 50
 MAX_RESULT_CHARS = 12000
 BLOCKED_MODELS = ('ir.', 'res.users', 'res.groups', 'base.', 'bus.', 'clickerp.ai.', 'mail.mail', 'mail.message',
-                  'auth_', 'res.device', 'change.password', 'payment.token', 'fetchmail.', 'iap.', 'clickerp.mcp.', 'hcm.')
+                  'auth_', 'res.device', 'change.password', 'payment.token', 'fetchmail.', 'iap.', 'clickerp.mcp.', 'hcm.', 'clickerp.refund.')
 SECRET_FIELDS = {'password', 'password_crypt', 'totp_secret', 'api_key', 'oauth_access_token', 'signature_image',
                  'access_token', 'key', 'secret'}
 SECRET_RE = re.compile(r'(^|_)(password|passwd|secret|token|api_?key|private_key|kiosk_key|shared_key|totp)(_|$)')

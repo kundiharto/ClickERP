@@ -26,7 +26,7 @@
 | `clickerp_account_loan` | [Pinjaman](modul/keuangan.md#pinjaman) |
 | `clickerp_bank_import` | [Impor Mutasi Bank](modul/keuangan.md#impor-mutasi-bank) |
 | `clickerp_bank_reconcile` | [Rekonsiliasi Bank](modul/keuangan.md#rekonsiliasi-bank) |
-| `clickerp_money_control` | [Uang Masuk & Pengembalian](modul/keuangan.md#uang-masuk-dan-pengembalian) |
+| `clickerp_money_control` | [Uang Masuk & Pengembalian](modul/keuangan.md#uang-masuk-dan-pengembalian) · [portal pengembalian](modul/keuangan.md#portal-pengembalian-dana) |
 | `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
@@ -121,6 +121,7 @@
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
 | `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
+| `clickerp_vault` | [Pustaka Sandi](modul/fondasi.md#pustaka-sandi) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |
 

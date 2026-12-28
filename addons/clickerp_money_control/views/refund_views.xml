@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_refund_request_list" model="ir.ui.view">
+        <field name="name">clickerp.refund.request.list</field>
+        <field name="model">clickerp.refund.request</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="state in ('draft', 'rejected', 'cancelled')" sample="1">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/><field name="submitted_at" widget="date" string="Diajukan"/><field name="partner_id"/><field name="type_id"/>
+                <field name="requested_amount" width="150px"/>
+                <field name="state" widget="badge" width="150px" decoration-info="state == 'review'" decoration-warning="state in ('submitted', 'revise')" decoration-danger="state == 'rejected'"/>
+                <field name="fund_state" widget="badge" width="190px" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'" invisible="state in ('rejected', 'cancelled')"/>
+                <field name="risk" widget="badge" width="90px" decoration-danger="risk == 'high'" decoration-warning="risk == 'medium'" decoration-success="risk == 'low'"/>
+                <field name="user_id" widget="many2one_avatar_user" width="150px" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_refund_request_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.request.form</field>
+        <field name="model">clickerp.refund.request</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" string="Pengajuan Pengembalian">
+                <header>
+                    <button name="action_link" type="object" string="Hubungkan Uangnya" class="btn-primary" groups="account.group_account_user" invisible="source_move_id or state not in ('submitted', 'review', 'revise')"/>
+                    <button name="action_revise" type="object" string="Minta Dilengkapi" groups="account.group_account_user" invisible="state not in ('submitted', 'review')"/>
+                    <button name="action_message" type="object" string="Kirim Pesan" groups="account.group_account_user" invisible="state not in ('submitted', 'review', 'revise')"/>
+                    <button name="action_reject" type="object" string="Tolak" groups="account.group_account_user" invisible="state not in ('submitted', 'review', 'revise')"/>
+                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-info="state == 'review'" decoration-warning="state in ('submitted', 'revise')" decoration-danger="state == 'rejected'"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/><field name="source_kind" invisible="1"/>
+                    <div class="oe_title"><h1><field name="requested_amount" readonly="1"/></h1><div class="text-muted"><field name="name" readonly="1" class="oe_inline"/> · <field name="type_id" readonly="1" options="{'no_open': True}" class="oe_inline"/></div></div>
+                    <group>
+                        <group string="Dari Pelanggan">
+                            <field name="partner_id" readonly="1"/>
+                            <field name="requester_id" readonly="1" invisible="requester_id == partner_id"/>
+                            <field name="reason" readonly="1"/>
+                            <field name="transfer_date" readonly="1" invisible="not transfer_date"/>
+                            <field name="transfer_journal_id" readonly="1" options="{'no_open': True}" invisible="not transfer_journal_id"/>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state in ('rejected', 'cancelled')"/>
+                        </group>
+                        <group string="Uangnya">
+                            <field name="fund_state" widget="badge" decoration-success="fund_state == 'ready'" decoration-warning="fund_state != 'ready'"/>
+                            <field name="available_amount"/>
+                            <label for="source_move_id" invisible="not source_move_id"/>
+                            <div class="d-flex gap-2 align-items-baseline" invisible="not source_move_id"><field name="source_move_id" readonly="1" options="{'no_open': True}"/><button name="action_open_source" type="object" string="Buka" class="btn-link p-0"/></div>
+                            <label for="fund_case_id" invisible="not fund_case_id"/>
+                            <div class="d-flex gap-2 align-items-baseline" invisible="not fund_case_id"><field name="fund_case_id" readonly="1" options="{'no_open': True}"/><button name="action_open_case" type="object" string="Buka" class="btn-link p-0"/></div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rekening Tujuan">
+                            <field name="dest_origin" readonly="1"/>
+                            <field name="dest_bank" readonly="1" invisible="not dest_bank"/>
+                            <label for="dest_last4"/>
+                            <div class="d-flex gap-2 align-items-baseline"><field name="dest_last4" readonly="1" class="oe_inline w-auto"/><button name="action_show_account" type="object" string="Lihat Nomor" class="btn-link p-0 text-nowrap" groups="account.group_account_user" title="Pembukaannya dicatat"/></div>
+                            <field name="dest_holder" readonly="1"/>
+                            <field name="dest_reason" readonly="1" invisible="not dest_reason"/>
+                        </group>
+                        <group string="Pemeriksaan">
+                            <field name="risk" widget="badge" decoration-danger="risk == 'high'" decoration-warning="risk == 'medium'" decoration-success="risk == 'low'"/>
+                            <field name="risk_note" readonly="1" invisible="not risk_note"/>
+                            <field name="missing_text" invisible="not missing_text"/>
+                            <field name="submitted_at" invisible="not submitted_at"/>
+                            <field name="verified_at" invisible="not verified_at"/>
+                        </group>
+                    </group>
+                    <field name="evidence_ids" readonly="1" invisible="not evidence_ids">
+                        <list create="0" delete="0">
+                            <field name="kind"/><field name="name"/>
+                            <field name="state" widget="badge" decoration-success="state == 'accepted'" decoration-danger="state == 'refused'" decoration-warning="state == 'new'"/>
+                            <field name="checked_by_id" optional="show"/><field name="purged_at" optional="hide"/>
+                            <button name="action_open" type="object" string="Buka" groups="account.group_account_user" invisible="purged_at" title="Pembukaannya dicatat"/>
+                            <button name="action_accept" type="object" string="Terima" groups="account.group_account_user" invisible="state != 'new' or parent.state not in ('submitted', 'review', 'revise')"/>
+                            <button name="action_refuse" type="object" string="Tolak" groups="account.group_account_user" invisible="state != 'new' or parent.state not in ('submitted', 'review', 'revise')"/>
+                        </list>
+                    </field>
+                    <p class="text-muted small" invisible="not evidence_ids">Berkas dari pelanggan belum dipindai antivirus. Buka hanya bila perlu; setiap pembukaan tercatat.</p>
+                    <group invisible="not customer_message and not internal_note">
+                        <field name="customer_message" readonly="1" invisible="not customer_message"/>
+                        <field name="internal_note" readonly="1" invisible="not internal_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_request_search" model="ir.ui.view">
+        <field name="name">clickerp.refund.request.search</field>
+        <field name="model">clickerp.refund.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="partner_id"/><field name="type_id"/>
+                <filter name="live" string="Berjalan" domain="[('state', 'in', ('submitted', 'review', 'revise'))]"/>
+                <filter name="files" string="Periksa Berkas" domain="[('state', '=', 'submitted')]"/>
+                <filter name="review" string="Ditinjau" domain="[('state', '=', 'review')]"/>
+                <filter name="revise" string="Menunggu Pelanggan" domain="[('state', '=', 'revise')]"/>
+                <separator/>
+                <filter name="mine" string="Tugas Saya" domain="[('user_id', '=', uid)]"/>
+                <filter name="risky" string="Risiko Tinggi" domain="[('risk', '=', 'high')]"/>
+                <filter name="unlinked" string="Uangnya Belum Ketemu" domain="[('source_move_id', '=', False)]"/>
+                <separator/>
+                <filter name="submitted_at" string="Tanggal Diajukan" date="submitted_at"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_type" string="Jenis" context="{'group_by': 'type_id'}"/><filter name="by_user" string="Penanggung Jawab" context="{'group_by': 'user_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_refund_request" model="ir.actions.act_window">
+        <field name="name">Pengajuan Pengembalian</field>
+        <field name="res_model">clickerp.refund.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '!=', 'draft')]</field>
+        <field name="context">{'search_default_live': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pengajuan dari pelanggan</p>
+            <p>Pelanggan mengajukan dari portalnya. Undang mereka di menu Kontak Portal, setelah portalnya dibuka di Pengaturan.</p>
+        </field>
+    </record>
+
+    <record id="view_refund_contact_list" model="ir.ui.view">
+        <field name="name">clickerp.refund.contact.list</field>
+        <field name="model">clickerp.refund.contact</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="state == 'revoked'">
+                <header><button name="%(clickerp_money_control.action_refund_invite)d" type="action" string="Undang Pelanggan" class="btn-primary" display="always" groups="account.group_account_user"/></header>
+                <field name="partner_id" options="{'no_open': True}"/><field name="commercial_partner_id" optional="show"/><field name="email"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'waiting'"/>
+                <field name="active_from" optional="hide"/><field name="sees_company"/>
+                <field name="added_by_id" optional="show"/><field name="confirmed_by_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_confirm" type="object" string="Benarkan" groups="account.group_account_user" invisible="state != 'waiting'" confirm="Pastikan dulu lewat telepon ke nomor lama bahwa pelanggan memang mengganti alamatnya. Kode berikutnya dikirim ke alamat baru. Lanjutkan?"/>
+                <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'" confirm="Alamat ini tidak bisa menerima kode lagi. Bila diundang ulang, alamatnya menunggu dibenarkan rekan lain. Lanjutkan?"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_refund_contact_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.contact.form</field>
+        <field name="model">clickerp.refund.contact</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" string="Kontak Portal">
+                <header>
+                    <button name="action_confirm" type="object" string="Benarkan" class="btn-primary" groups="account.group_account_user" invisible="state != 'waiting'" confirm="Kode berikutnya dikirim ke alamat baru, dan alamat lama tidak berlaku lagi. Pelanggannya sudah Anda hubungi?"/>
+                    <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'" confirm="Alamat ini tidak bisa menerima kode lagi. Bila diundang ulang, alamatnya menunggu dibenarkan rekan lain. Lanjutkan?"/>
+                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-success="state == 'active'" decoration-warning="state == 'waiting'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="partner_id" readonly="1"/><field name="commercial_partner_id" invisible="commercial_partner_id == partner_id"/><field name="email" readonly="1"/><field name="known_name"/></group>
+                        <group><field name="sees_company" readonly="state == 'revoked'"/><field name="active_from" invisible="state != 'waiting'"/><field name="added_by_id"/><field name="confirmed_by_id" invisible="not confirmed_by_id"/><field name="confirmed_at" invisible="not confirmed_at"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_evidence_form" model="ir.ui.view">
+        <field name="name">clickerp.refund.evidence.form</field>
+        <field name="model">clickerp.refund.evidence</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0" string="Berkas Pengajuan">
+                <header>
+                    <button name="action_open" type="object" string="Buka" class="btn-primary" groups="account.group_account_user" invisible="purged_at"/>
+                    <button name="action_accept" type="object" string="Terima" groups="account.group_account_user" invisible="state != 'new'"/>
+                    <button name="action_refuse" type="object" string="Tolak" groups="account.group_account_user" invisible="state != 'new'"/>
+                    <field name="state" widget="badge" class="ms-auto fs-6" decoration-success="state == 'accepted'" decoration-danger="state == 'refused'" decoration-warning="state == 'new'"/>
+                </header>
+                <sheet><group><field name="kind"/><field name="name"/><field name="request_id"/><field name="checked_by_id" invisible="not checked_by_id"/><field name="purged_at" invisible="not purged_at"/><field name="sha256"/></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_refund_contact_search" model="ir.ui.view">
+        <field name="name">clickerp.refund.contact.search</field>
+        <field name="model">clickerp.refund.contact</field>
+        <field name="arch" type="xml">
+            <search><field name="partner_id"/><field name="email"/><filter name="waiting" string="Menunggu Dibenarkan" domain="[('state', '=', 'waiting')]"/><filter name="alive" string="Masih Dipakai" domain="[('state', '!=', 'revoked')]"/></search>
+        </field>
+    </record>
+    <record id="action_refund_contact" model="ir.actions.act_window">
+        <field name="name">Kontak Portal</field>
+        <field name="res_model">clickerp.refund.contact</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_alive': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada pelanggan yang diundang</p>
+            <p>Klik “Undang Pelanggan”. Orang itu mendapat akun portal, dan kode verifikasinya dikirim ke alamat yang tercatat di sini.</p>
+        </field>
+    </record>
+
+    <record id="view_refund_type_list" model="ir.ui.view">
+        <field name="name">clickerp.refund.type.list</field>
+        <field name="model">clickerp.refund.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/><field name="name"/><field name="source"/><field name="hint"/><field name="need_proof"/><field name="ask_account" optional="hide"/><field name="high_risk"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_refund_type" model="ir.actions.act_window">
+        <field name="name">Jenis Pengembalian</field>
+        <field name="res_model">clickerp.refund.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

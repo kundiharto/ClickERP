@@ -12,6 +12,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 | [Pusat Panduan](#pusat-panduan) | Studi kasus per peran dan bantuan untuk layar yang sedang dibuka. |
 | [Isian cepat](#isian-cepat) | Mengurangi ketikan: tempel, seret, atau terapkan preset. |
 | [Peran dan integrasi](#peran-dan-integrasi) | Satu peran mengaktifkan seluruh hak yang dibutuhkan suatu jabatan. |
+| [Pustaka sandi](#pustaka-sandi) | Sandi data pribadi yang dipakai bersama modul lain. |
 | [Merek dan tema](#merek-dan-tema) | Identitas dan tampilan ClickERP (`clickerp_brand` dan `clickerp_theme`). |
 
 ## Rekomendasi proaktif
@@ -142,6 +143,13 @@ Isinya ditulis di [docs/tutorials](../tutorials/README.md).
 - Penghubung antarmodul
 - Pengayaan lead lewat layanan luar mati sampai Administrator menyalakannya
 - [Rincian izin](../IZIN_DAN_PERAN.md) dan [konvensi integrasi](../KONVENSI_INTEGRASI.md)
+
+## Pustaka sandi
+
+`clickerp_vault` — Sandi AES-256-GCM dengan pergantian kunci, dipakai bersama oleh [SDM Terpadu](sdm.md#sdm-terpadu) dan [portal pengembalian dana](keuangan.md#portal-pengembalian-dana). Modul ini tidak punya layar.
+
+- **Kunci setiap bidang berbeda:** `HCM_ENCRYPTION_KEY` untuk data karyawan dan `MONEY_ENCRYPTION_KEY` untuk data pelanggan di portal. Keduanya diisi di `.env`, tidak pernah di database.
+- **Mengganti kunci:** tulis kunci baru di depan, misalnya `v2:…,v1:…`. Data baru memakai kunci pertama, dan data lama tetap terbaca selama kunci lamanya masih ada di belakangnya.
 
 ## Merek dan tema
 
