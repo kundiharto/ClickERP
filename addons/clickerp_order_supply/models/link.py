@@ -42,7 +42,7 @@ class SupplyLink(models.AbstractModel):
         for move in moves.filtered(lambda m: links.get(m) and not m._supply_is_native())._supply_sorted():
             key = (move.product_id, move.location_id)
             if key not in free:
-                free[key] = self.env['stock.quant'].sudo()._get_available_quantity(*key)
+                free[key] = self.env['stock.quant'].sudo().with_context(sale_ready_only=True)._get_available_quantity(*key)
             left = move._supply_left()
             if move.product_id.uom_id.compare(left, 0) > 0 and move.product_id.uom_id.compare(free[key], left) >= 0:
                 free[key] -= left

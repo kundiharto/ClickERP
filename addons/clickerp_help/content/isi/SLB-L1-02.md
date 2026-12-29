@@ -38,6 +38,7 @@ Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batal
 - **Calon produk tidak dipilihkan otomatis** walau namanya sama persis. Dua alat dengan nama mirip bisa berbeda rentang ukurnya, jadi keputusannya tetap pada Anda.
 - **Kelayakan dihitung ulang** saat Penawaran Cepat diklik. Produk yang harganya baru saja kedaluwarsa tidak akan lolos.
 - **Harga berasal dari mesin harga**, bukan dari ketikan. Bila berbeda dari harga yang pernah Anda ingat, ikuti yang ini.
+- **Harga Terakhir di baris penawaran hanya pembanding.** Isinya harga yang pernah dibayar pelanggan itu, menurut pesanan yang boleh Anda buka.
 - **Masa berlaku mengikuti batas tersempit**, yaitu masa berlaku harga atau biaya produknya. Karena itu tanggalnya bisa lebih pendek dari biasanya.
 - **Baris yang sudah ditawarkan tidak masuk dua kali.** Klik kedua ditolak dan jumlah penawarannya tetap satu.
 

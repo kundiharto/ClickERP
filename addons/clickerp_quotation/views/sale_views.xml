@@ -48,6 +48,11 @@
                     Diskon sedang menunggu keputusan. Harganya belum berubah. Mengubah isinya membatalkan pengajuan.
                     <button name="action_view_discounts" type="object" string="Lihat Pengajuan" class="btn-link p-0 ms-1" groups="sales_team.group_sale_salesman"/>
                 </div>
+                <div class="alert alert-success" role="alert" invisible="not discount_offer_note or discount_pending">
+                    <strong>Harga disetujui dengan syarat jumlah:</strong> <field name="discount_offer_note" nolabel="1" class="d-inline"/>.
+                    <button name="action_use_approved_price" type="object" string="Pakai Harga Disetujui" class="btn-primary btn-sm ms-2" groups="sales_team.group_sale_salesman"
+                            title="Jumlahnya disesuaikan dan harganya dipakai sekaligus."/>
+                </div>
                 <div class="alert alert-warning" role="alert" invisible="not quote_hold_note or discount_pending">
                     <field name="quote_hold_note" nolabel="1"/>
                 </div>

@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, clickerp_pi_pricing.group
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran draf mana pun milik Anda yang sudah berisi produk dan harga."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
@@ -66,10 +66,11 @@ Ternyata harganya di bawah batas. Sales harus menarik ucapannya, atau perusahaan
 5. Bila ada yang perlu persetujuan, pilih **Alasan**, tulis **Catatan**, lalu klik **Ajukan**.
 6. Tunggu keputusannya. Setelah disetujui, harga barunya masuk sendiri dan riwayat penawaran menulis "Penawaran siap dikirim". Baru klik **Kirim**.
 
-> **Estafet ke Penyetuju Diskon:** permintaannya muncul di Pekerjaan Saya milik penyetuju, dan di **Penjualan ▸ Order ▸ Pengajuan Diskon**. Yang memutuskan memilih **Setujui** atau **Tolak** dengan alasan di **Catatan Keputusan**.
+> **Estafet ke Penyetuju Diskon:** permintaannya muncul di Pekerjaan Saya milik penyetuju, dan di **Penjualan ▸ Order ▸ Pengajuan Diskon**. Yang memutuskan boleh mengubah harga dan **Min. Jumlah** dulu, lalu memilih **Setujui** atau **Tolak** dengan alasan di **Catatan Keputusan**.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
+- **Yang mengikat adalah angka yang disetujui.** Harga atau jumlah yang lebih rendah harus diajukan lagi. Bila disetujui untuk jumlah yang lebih banyak, harganya baru berubah setelah Anda klik **Pakai Harga Disetujui**.
 - **Harga lama tetap berlaku selama menunggu.** Itu termasuk baris yang tadinya langsung berlaku, karena satu pengajuan diputuskan sekaligus.
 - **Layar kirim mengingatkan.** Selama diskonnya menunggu, email dan WhatsApp menulis bahwa pesannya memakai harga lama. Anda tetap boleh mengirimnya.
 - **Termin, DP, dan jumlah minimum yang tertahan ikut diajukan** dalam jendela yang sama. Catatannya menjadi wajib, dan **Kirim** menunggu keduanya disetujui.

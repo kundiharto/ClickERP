@@ -11,6 +11,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Permintaan dari situs](#permintaan-dari-situs) | Formulir kontak di situs langsung menjadi peluang di CRM. |
 | [Penawaran](#penawaran) | Surat penawaran bermerek perusahaan dengan identitas salesperson. |
 | [Kendali Penjualan](#kendali-penjualan) | Termin, uang muka, dan minimum pesanan di luar standar menunggu persetujuan. |
+| [Termin Bertahap](#termin-bertahap) | Pembayaran menurut kejadian: saat dikonfirmasi, saat barang siap, sebelum kirim, atau setelah berita acara. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
 | [Pasokan Pesanan](#pasokan-pesanan) | Status tiap barang di pesanan, dan PO yang dibuat langsung dari kebutuhannya. |
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
@@ -108,17 +109,26 @@ Buka **Website ▸ Laporan ▸ Halaman yang Berujung Permintaan**. Tiap halaman 
 
 **Stock Status**
 
-| Stok yang belum dipesan pelanggan lain | Yang tertulis |
+| Stok di lokasi siap jual yang belum dipesan pelanggan lain | Yang tertulis |
 |---|---|
 | Cukup | `Ready` |
 | Ada sebagian | `Ready 2, sisanya Indent 45 hari` |
 | Kosong | `Indent 45 hari` |
 
+- **Yang dihitung hanya lokasi Siap Jual.** Tandanya ada di Inventaris ▸ Konfigurasi ▸ Lokasi, atau di gudangnya untuk satu gudang sekaligus. Stok utama menyala dari awal, sedangkan penerimaan, pemeriksaan mutu, pengemasan, keluaran, dan karantina mati. Matikan juga untuk retur, unit demo, atau barang rusak; sublokasinya ikut.
+- Pengiriman pelanggan hanya mengambil barang dari lokasi siap jual, dan Pembelian tetap melihatnya sebagai kurang bila yang ada hanya di lokasi lain. Produksi dan mutasi antar lokasi tidak berubah.
 - **Lama indent** diambil dari versi penawaran produk. Bila kosong, dari Lama Waktu produk, lalu dari lama kirim pemasok utamanya. Bila semuanya kosong, atau pemasoknya masih berisi bawaan 1 hari, hanya tertulis `Indent`.
 - **Selama draf** isinya selalu mengikuti stok, juga saat dicetak dan dikirim. **Setelah terkirim** isinya tetap. Bila barang yang dijanjikan `Ready` ternyata habis, pita kuning muncul di atas penawaran.
 - **Teks yang Anda ketik sendiri** tidak ditimpa, misalnya "Indent 10 hari" atau "Ready di gudang pemasok". Kosongkan untuk kembali otomatis.
-- **Tanggal kirim mengikuti hari indent** saat pesanan dikonfirmasi, termasuk yang diketik sendiri dalam hari, minggu, atau bulan. Janji Pengiriman di pesanan dan Lama Waktu baris yang Anda ubah tetap didahulukan. Satu baris punya satu tanggal, jadi barang yang siap sebagian tetap dijadwalkan pada tanggal sisanya; Gudang boleh mengirimnya lebih dulu.
+- **Tanggal kirim mengikuti hari indent** saat pesanan dikonfirmasi, dan barang yang `Ready` dijadwalkan hari itu juga walau Lama Waktu produknya terisi. Teks yang Anda ketik sendiri dalam hari, minggu, atau bulan juga terbaca. Janji Pengiriman di pesanan dan Lama Waktu baris yang Anda ubah tetap didahulukan. Satu baris punya satu tanggal, jadi barang yang siap sebagian tetap dijadwalkan pada tanggal sisanya; Gudang boleh mengirimnya lebih dulu.
 - Penyebutan stok sebagian dan pemakaian lama kirim pemasok bisa dimatikan Manajer Penjualan di **Format Penawaran**.
+
+**Harga Terakhir**
+
+Kolom **Harga Terakhir** di baris penawaran menunjukkan harga bersih, jumlah, dan tanggal penjualan terakhir produk itu ke pelanggan yang sama, termasuk cabangnya. Klik ikon riwayat di sebelahnya untuk melihat semua penjualannya.
+
+- Yang dibaca hanya pesanan yang sudah dikonfirmasi dan yang memang boleh Anda buka. Barang gratis dilewati. Harganya setelah diskon, dalam satuan dan mata uang pesanan itu.
+- Kolomnya bisa disembunyikan lewat pilihan kolom. Biaya dan laba tidak pernah ditampilkan.
 
 ### Barang mundur dan modal naik
 
@@ -191,6 +201,13 @@ Bila pelanggan meminta diskon, klik **Ajukan Diskon** di penawaran, lalu isi **D
 
 Harga di bawah batas yang diketik langsung di penawaran juga ditahan: **Kirim**, **Kirim WA**, dan **Konfirmasi** menunggu persetujuan. Harga yang sudah lolos saat dikirim tidak ditahan lagi saat dikonfirmasi, meskipun biaya naik sesudahnya. Penahan dapat dimatikan di **Format Penawaran ▸ Tahan Harga di Bawah Batas**.
 
+**Penyetuju boleh mengubah angkanya.** Di baris pengajuan ia mengisi **Disc.%** atau harga **Disetujui**, **Min. Jumlah**, dan bila perlu **Maks. Jumlah**, lalu klik **Setujui**. Yang diminta tetap terbaca di sebelahnya.
+
+- Angka itu yang mengikat. Sales boleh menaikkan harga atau jumlahnya, tetapi yang lebih rendah harus diajukan lagi, juga setelah pesanan dikonfirmasi dan saat pelanggan mengubah jumlah di portal.
+- Disetujui untuk jumlah yang lebih banyak, misalnya diminta 5 dan disetujui minimal 10? Harga lama tetap berlaku sampai sales mengklik **Pakai Harga Disetujui**, yang menyesuaikan jumlah dan harganya sekaligus.
+- Harga di atas batas memang bebas dipakai sales tanpa pengajuan, jadi **Min. Jumlah** hanya mengikat harga yang di bawah batas.
+- **Min. Jumlah** terisi jumlah yang diminta. **Maks. Jumlah** kosong berarti tanpa batas, dan terisi sendiri bila barangnya dijual rugi, supaya kerugiannya tidak membesar.
+
 **Setelah pesanan dikonfirmasi,** harga di bawah batas tidak bisa disimpan langsung. Klik **Ajukan Diskon** di pesanan yang sama; begitu disetujui, harga barunya langsung berlaku. Kenaikan harga dan perubahan yang tidak menambah risiko langsung tersimpan. Setiap perubahan harga tercatat di riwayat beserta harga lamanya.
 
 Batasnya sama dengan **Batas Bawah** di Rincian Harga pada Inquiry. Bila biaya produk belum diketahui, pembandingnya daftar harga.
@@ -254,7 +271,7 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 | Piutang melewati batas kredit, bila penahannya dipilih | Batas Rp 100 juta, piutang Rp 90 juta, penawaran ini menambah Rp 20 juta |
 
 1. Klik **Ajukan Persetujuan**, tulis alasannya, lalu klik **Ajukan**. Satu pengajuan mencakup termin, DP, minimum, tunggakan, dan batas kredit sekaligus.
-2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan, lalu klik **Setujui** atau **Tolak**.
+2. Penyetuju melihat yang diminta, standarnya, dan piutang pelanggan. Di bagian **Yang Disetujui** ia boleh mengubah termin, DP, minimum pesanan, dan batas nilainya, lalu klik **Setujui**, atau **Tolak** dengan alasan.
 3. Setelah disetujui, penawaran dapat dikirim seperti biasa.
 4. Termin pesanan yang sudah dikonfirmasi: klik **Ajukan Termin**, pilih termin barunya, lalu tulis alasannya. Termin berganti sendiri setelah disetujui. Termin yang lebih aman bisa langsung diganti.
 
@@ -262,8 +279,12 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 
 - Harganya juga tertahan? Jendelanya memuat harga dan syarat sekaligus dengan satu catatan. Penyetuju Diskon dan penyetuju syarat tetap memutuskan bagiannya sendiri, dan yang memegang kedua hak memutuskan dari satu layar.
 - Pemohon tidak dapat menyetujui pengajuannya sendiri. Persetujuan paksa juga tidak berlaku.
-- Persetujuan gugur bila pelanggan berganti, total naik, atau syaratnya menjadi lebih berisiko. Total yang turun tetap sah.
-- Termin seperti "30% sekarang, sisanya 60 hari" dibaca sebagai DP 30%.
+- Persetujuan gugur bila pelanggan berganti, total naik melewati **Berlaku Sampai Nilai**, atau syaratnya menjadi lebih berisiko. Total yang turun tetap sah.
+- Termin atau DP yang diubah penyetuju langsung masuk ke penawarannya dan mengikat seluruh persetujuan itu, juga bila yang diminta sebenarnya hal lain. Contoh: boleh di bawah minimum, asal DP 50%.
+- Syarat yang ditetapkan penyetuju tetap mengikat setelah pesanan dikonfirmasi, walau standarnya lebih longgar. Terminnya hanya berubah lewat **Ajukan Termin**, dan jumlah di bawah minimum hanya bisa dikurangi lagi oleh penyetuju.
+- Persetujuan termin yang lebih baru menggantikan yang lama.
+- Minimum yang dinaikkan penyetuju, misalnya diminta 5 dan disetujui 8, menahan penawaran sampai jumlahnya mencapai 8. Kenaikan nilainya sudah termasuk persetujuan itu.
+- Termin seperti "30% sekarang, sisanya 60 hari" dibaca sebagai DP 30%. Termin yang lunas sebelum barang berangkat dibaca sebagai 0 hari.
 - Minimum dihitung per varian. Satuan jual dikonversi, dan baris dengan produk yang sama dijumlahkan.
 - Pemeriksaan berlaku untuk penawaran dari formulir, Inquiry, impor, dan AI. Pelanggan yang mengurangi produk opsional di portal juga tidak dapat menyetujui jumlah di bawah minimum.
 - Setelah ada penyetuju, hanya mereka yang dapat mengubah termin dan DP standar pelanggan. Nilai lama, nilai baru, dan pengubahnya tercatat di riwayat kontaknya.
@@ -273,6 +294,22 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 - Selama batas kredit menahan penawaran, yang boleh mengubah batas pelanggan hanya penyetuju, Manajer Keuangan, dan Administrator. Perubahannya tercatat di riwayat kontak.
 - Penahan karena tunggakan atau batas kredit lepas sendiri begitu tagihannya dibayar, dan pengajuan yang masih menunggu ikut ditutup. Pembayaran yang belum dipasangkan ke faktur sudah dihitung.
 - Sales hanya melihat bahwa pelanggannya menunggak atau melewati batas. Nilainya tampil untuk penyetuju dan Keuangan.
+
+**Kode pelanggan**
+
+Kode berurutan seperti `PLG-00125` tersimpan di **Referensi** kontak. Pilih kapan diberikan di bagian **Kode Pelanggan**:
+
+| Pilihan | Yang terjadi |
+|---|---|
+| Diisi sendiri | Tidak ada yang otomatis. Ini bawaannya |
+| Saat penawaran pertamanya dibuat | Kontak yang belum pernah ditawari tidak ikut menghabiskan nomor |
+| Saat dicatat sebagai pelanggan | Begitu dibuat dari menu Pelanggan, atau paling lambat saat penawaran pertamanya |
+
+- Awalan dan nomor berikutnya terisi dari kode yang sudah Anda pakai, jadi penomoran lama berlanjut.
+- Kode yang sudah ada tidak pernah diganti. Cabang dan orang-orangnya mengikuti kode perusahaannya.
+- Selama diberikan otomatis, dua pelanggan tidak bisa memakai kode yang sama.
+- **Beri Kode Sekarang** mengisi pelanggan lama yang belum punya kode, 1.000 sekali klik.
+- Saat dua kontak digabung, kode yang tersisa tetap dipakai atau tetap bisa dicari.
 
 **Status uang muka**
 
@@ -299,6 +336,61 @@ Tombol **Batal** menyebut uang yang sudah diterima, lalu sales memilih: dikembal
 - Penawaran ber-DP yang ditandatangani pelanggan di portal menunggu pembayaran, jadi sales yang mengonfirmasinya bila DP ditransfer langsung.
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
+
+## Termin Bertahap
+
+`clickerp_payment_stage` — Pembayaran mengikuti kejadian di pesanan, misalnya 50% saat dikonfirmasi dan 50% saat barang siap.
+
+**Letak:** Penjualan ▸ Konfigurasi ▸ Termin Bertahap · Penjualan ▸ Konfigurasi ▸ Kendali Penjualan · Akuntansi ▸ Pelanggan ▸ Tahap Pembayaran
+
+**Yang perlu disiapkan**
+
+1. Tiga termin sudah tersedia: **DP 50%, lunas saat barang siap**, **DP 30%, lunas sebelum dikirim**, dan **DP 50%, 40% barang siap, 10% setelah berita acara**. Manajer Keuangan bisa menambah yang lain: isi persennya, lalu pilih **Ditagih Saat**.
+2. Di **Kendali Penjualan**, sesuaikan dengan cara kerja perusahaan:
+
+| Pengaturan | Pilihannya | Bawaan |
+|---|---|---|
+| Barang Dianggap Siap | Sudah disisihkan di lokasi siap jual · juga lolos pemeriksaan mutu · sudah selesai dikemas | Sudah disisihkan |
+| Tahan Pengiriman Sampai Pelunasan Diterima | Hanya diperingatkan, atau ditahan | Diperingatkan |
+| Kabari Pelanggan Saat Barang Siap | Tidak dikabari · ditulis dulu dan petugas yang mengirim · terkirim sendiri lewat email | Petugas yang mengirim |
+| Hari Indent Dihitung Sejak | Pesanan dikonfirmasi, atau uang muka diterima | Pesanan dikonfirmasi |
+| Ingatkan Pembelian Sebelum Janji Kirim | Jumlah hari; 0 berarti mati | 3 hari |
+
+**Yang terjadi pada satu pesanan**
+
+1. Sales memilih terminnya di penawaran. Jadwalnya langsung terbaca, tercetak di surat, dan tampil di portal pelanggan.
+2. Saat dikonfirmasi, tahapnya terkunci di tab **Tahap Pembayaran** dan Keuangan mendapat tugas menagih uang mukanya.
+3. Saat semua barangnya siap, Keuangan mendapat tugas menagih pelunasannya dan sales diingatkan mengabari pelanggan. **Kabari Barang Siap** membuka email yang sudah terisi beserta sisa yang perlu dibayar; tombol WhatsApp memakai pesan yang sama.
+4. Keuangan klik **Buat Faktur Tahap**. Nilai, potongan uang muka, dan jatuh temponya terisi sendiri. Fakturnya tetap disahkan orang.
+5. Begitu lunas, sales dikabari bahwa barangnya boleh dikirim. Catatannya juga masuk ke pengirimannya dan peringatan di layar Gudang hilang.
+
+**Kapan tiap tahap tercapai**
+
+| Ditagih Saat | Tercapai bila |
+|---|---|
+| Pesanan dikonfirmasi | Saat itu juga |
+| Barang siap | Semua barang yang belum terkirim siap, menurut arti yang dipilih |
+| Sebelum dikirim | Sama seperti barang siap, tetapi pengirimannya **selalu** ditahan sampai lunas |
+| Setelah terkirim | Semua barangnya sudah terkirim. Ongkos kirim dan jasa tidak ditunggu |
+| Setelah berita acara | Berita acara diunggah di proyek instalasinya |
+
+- Tahap boleh diberi tempo, misalnya 14 hari setelah terkirim. Tahap "Barang siap" yang bertempo tidak menahan pengiriman.
+- DP di penawaran yang lebih besar daripada DP terminnya memotong tahap berikutnya secara sebanding. Termin yang memuat **Sebelum dikirim** tetap menahan pengiriman walau DP-nya dinaikkan sampai 100%.
+- Mengganti termin ke yang lebih sedikit dilunasi sebelum barang berangkat dihitung lebih berisiko, walau DP dan harinya sama.
+- Pembayaran menutup tahap paling awal dulu. Satu faktur boleh melunasi beberapa tahap. Tahap yang sudah lunas tidak terbuka lagi karena nota kredit untuk barang yang diretur.
+- Tahapnya tidak bisa diubah dengan tangan. Termin baru lewat **Ajukan Termin** menyusunnya ulang, dan yang sudah tercapai tetap tercapai.
+- **Kirim Tanpa Menunggu Bayar** membuka penahan pengiriman, dengan nama dan alasan yang tercatat. Gudang tidak melihat nilainya.
+- Jasa dan pesanan tanpa barang stok tidak punya tanda "siap". Manajer Penjualan atau Keuangan mengklik **Tandai Tercapai**.
+- Bila hari indent dihitung sejak uang muka diterima, jadwal kirimnya bergeser sendiri begitu uangnya masuk, dan suratnya menyebutkan hal itu. **Janji Pengiriman** yang diisi sales tidak diubah.
+- Pembeli mendapat satu tugas per pesanan bila barangnya belum siap menjelang janji kirim. Tanggal janji yang berubah diingatkan lagi. Pesanan yang hari indentnya masih menunggu uang muka belum diingatkan, dan janji yang sudah lewat dikabarkan lewat **Insights**.
+
+**Batasan saat ini**
+
+- Barang dianggap siap untuk seluruh pesanan sekaligus. Pesanan yang dikirim bertahap tetap ditagih setelah semuanya siap.
+- Barang yang sudah dinyatakan siap lalu dipindahkan ke pesanan lain tidak membatalkan tahapnya.
+- WhatsApp selalu dikirim dari tombolnya dan memerlukan sambungan WhatsApp yang menyala.
+- Tahap diperiksa saat stok atau pengirimannya berubah, dan paling lambat tiap jam.
+- Pesanan yang sudah dikonfirmasi sebelum fitur ini dipasang tetap memakai termin lamanya. Ganti terminnya bila ingin bertahap.
 
 ## Konfirmasi Order
 
@@ -686,6 +778,9 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 2. Nomor serinya tidak ada? Isi pelanggannya, klik **Pilih dari Pengiriman**, lalu pilih barangnya.
 
 - Garansi dihitung dari tanggal kirim dan masa garansi yang tertulis di pesanan. Bila datanya kurang, tiket menulis sebabnya, bukan menebak.
+- Alat yang dikirim kembali setelah diservis tetap memakai garansi penjualannya. Bila alatnya dijual ke pelanggan lain, garansinya mulai dari penjualan baru itu. Unit pengganti dengan nomor seri baru dihitung dari tanggal kirimnya sendiri; koreksi **Garansi Mulai** bila mengikuti unit lamanya.
+- Untuk alat yang dipasang lewat proyek instalasi, garansinya bisa dimulai dari berita acara. Pilih di Inventaris ▸ Konfigurasi ▸ Pengaturan, bagian **Garansi**.
+- **Garansi Mulai** tampil bila berbeda dari tanggal kirimnya, dan boleh dikoreksi. Perubahannya tercatat di tiket.
 - Agen Layanan melihat ringkasan pengiriman tanpa harga. Pesanannya hanya bisa dibuka oleh yang berhak.
 - Barang yang harus kembali diteruskan lewat **Buka Kasus Retur**; lihat [Retur dan klaim pemasok](manufaktur-mutu.md#retur-dan-klaim-pemasok).
 

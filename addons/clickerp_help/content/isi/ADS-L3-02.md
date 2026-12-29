@@ -53,6 +53,7 @@ Menu nomor seri hanya tampil bila administrator sudah menyalakan **Nomor Lot & S
 ## 5. Aturan & Guardrail di Balik Layar
 
 - **Garansi di tiket dihitung sampai tanggal tiketnya dibuat,** jadi tidak berubah selama dikerjakan. Order perbaikannya mengikuti hasil itu.
+- **Mengirim kembali alat yang selesai diservis tidak mengulang garansinya.** Hitungannya tetap dari penjualannya.
 - **Garansi di order perbaikan tidak bisa diganti Gudang maupun agen.** Manajer Layanan mengubahnya lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
 - **Satu barang di satu tiket hanya punya satu perbaikan yang berjalan.** Mengklik **Minta Perbaikan** dua kali tidak membuat order kedua.
 - **Gudang hanya meminta penawaran, tidak mengisi harganya.** Pelanggan yang belum punya sales diteruskan ke Admin Penjualan.

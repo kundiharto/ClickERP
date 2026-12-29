@@ -35,6 +35,8 @@ class PriceOverride(models.Model):
     submitter_id = fields.Many2one(string='Pemohon')
     qty = fields.Float('Jumlah', readonly=True)
     uom_id = fields.Many2one('uom.uom', 'Satuan', readonly=True)
+    min_qty = fields.Float('Minimal Jumlah', digits='Product Unit', readonly=True, help='Harga ini berlaku mulai jumlah ini. 0: hanya untuk jumlah yang diajukan.')
+    max_qty = fields.Float('Maksimal Jumlah', digits='Product Unit', readonly=True, help='0: tanpa batas atas.')
     requested_price = fields.Monetary('Harga Diminta', readonly=True)
     floor_price = fields.Monetary('Batas Bawah', readonly=True)
     gap_amount = fields.Monetary('Selisih', readonly=True)
@@ -127,6 +129,13 @@ class PriceOverride(models.Model):
         return override
 
     # ------------------------------------------------------------------ masih berlaku?
+    def _allows_qty(self, qty):
+        """Jumlah (dalam satuan yang disetujui) masih di dalam yang disetujui."""
+        self.ensure_one()
+        if not self.min_qty:
+            return D(self.qty) == D(qty)
+        return self.uom_id.compare(qty, self.min_qty) >= 0 and (not self.max_qty or self.uom_id.compare(qty, self.max_qty) <= 0)
+
     def _covers(self, res, price, ctx):
         """Persetujuan hanya untuk produk, jumlah, dan satuan yang sama; harga tidak lebih rendah; selisih ke batas tidak melebar."""
         if not self or self.state != 'approved':

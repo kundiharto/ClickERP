@@ -18,6 +18,8 @@
                         <field name="inbox_id" options="{'no_create': True, 'no_open': True}" placeholder="Tidak ada nomor yang boleh dipakai"/>
                         <field name="contact_name"/>
                         <field name="phone"/>
+                        <field name="candidate_reach_ids" invisible="1"/>
+                        <field name="reach_id" options="{'no_create': True, 'no_open': True}" invisible="not candidate_reach_ids" placeholder="Nomor lain milik kontak ini"/>
                     </group>
                     <group>
                         <field name="template_id" options="{'no_create': True, 'no_open': True}"/>

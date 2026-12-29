@@ -29,7 +29,7 @@ Jangan klik **Kirim** pada kontak yang memakai alamat email sungguhan.
 3. Untuk menurunkan harga, klik **Ajukan Diskon**. Isi **Disc.%** atau **Harga Baru**, lalu bandingkan dengan **Batas Bawah**.
 4. Bila statusnya **Langsung berlaku**, klik **Terapkan Diskon**. Bila **Perlu persetujuan**, pilih alasannya, lalu klik **Ajukan**.
 
-> **Estafet ke penyetuju diskon:** pengajuannya masuk ke **Penjualan ▸ Order ▸ Pengajuan Diskon**. Penyetuju membuka pengajuan itu lalu klik **Setujui** atau **Tolak**. Harga di penawaran baru berubah setelah disetujui.
+> **Estafet ke penyetuju diskon:** pengajuannya masuk ke **Penjualan ▸ Order ▸ Pengajuan Diskon**. Penyetuju membuka pengajuan itu lalu klik **Setujui** atau **Tolak**. Harga, diskon, dan **Min. Jumlah** boleh ia ubah dulu. Harga di penawaran baru berubah setelah disetujui.
 
 5. Setelah disetujui, klik **Lihat Perubahan** untuk membandingkan dengan versi yang dipegang pelanggan.
 6. Klik **Kirim**. Versi baru tercatat, dan versi lama tidak bisa disetujui lagi.
@@ -48,6 +48,7 @@ Jangan klik **Kirim** pada kontak yang memakai alamat email sungguhan.
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
+| Sudah disetujui, tetapi harganya belum berubah | Disetujui untuk jumlah yang lebih banyak | Tawarkan jumlah itu ke pelanggan, lalu klik **Pakai Harga Disetujui** |
 | "… sudah terkirim, jadi isinya terkunci" | Mengubah baris tanpa revisi | Klik **Buat Revisi** dulu |
 | "Harga di bawah batas" saat mengirim | Harga diketik langsung di baris | Klik **Ajukan Diskon**, atau kembalikan harganya |
 | **Ajukan Diskon** ditolak karena masih menunggu | Pengajuan sebelumnya belum diputuskan | Buka pengajuannya, lalu klik **Tarik Pengajuan** bila angkanya sudah tidak berlaku |

@@ -55,6 +55,11 @@ class WaContactPreference(models.Model):
         rec = self.sudo().search([('phone_e164', '=', phone)], limit=1) if phone else self.sudo().browse()
         return rec or (self.sudo().create({'phone_e164': phone}) if create and phone else rec)
 
+    def _blocks_any(self, category, numbers):
+        """Larangan terketat dari nomor yang dipakai dan semua nomor lain milik kontak yang sama: STOP berasal dari orangnya, bukan dari kartunya."""
+        found = {self._blocks(category), *(rec._blocks(category) for rec in self.sudo().search([('phone_e164', 'in', [n for n in numbers if n])]))} - {False, None, ''}
+        return 'hard_dnc' if 'hard_dnc' in found else next(iter(found), '')
+
     def _blocks(self, category):
         """→ '' | 'hard_dnc' | 'marketing_opt_out' (K5). Negosiasi aktif tidak terblokir oleh penolakan promosi."""
         if self.transactional_opt_out:

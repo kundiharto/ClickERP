@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: null
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 3
 automation_potential: partial
@@ -67,7 +67,7 @@ Minggu depannya promosi tetap masuk. Pelanggan itu memblokir dan melaporkan nomo
 
 - **Balasan STOP dari pelanggan tercatat sendiri** bila WhatsApp sudah tersambung ke OmniCRM.
 - **Siapa pun yang bisa membuka kontaknya boleh mencatat, tetapi hanya pengelola WhatsApp yang bisa mencabut.** Nama pencatatnya tersimpan.
-- **Larangannya melekat pada nomor.** Kontak lain dengan nomor yang sama ikut tertanda.
+- **Larangannya berlaku untuk semua nomor kontak itu.** Kontak lain dengan nomor yang sama ikut tertanda.
 - **Larangan yang dicatat staf tidak bisa dicabut dari luar aplikasi.**
 - **Yang dijaga hanya pesan yang dikirim lewat aplikasi.** HP pribadi sales tetap bisa mengirim, jadi orangnya harus diberi tahu.
 - **Setiap perubahan tercatat** beserta waktu dan orangnya, sebagai bukti bila ada keluhan.

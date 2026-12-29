@@ -19,7 +19,7 @@ required_permissions: [base.group_partner_manager, base.group_user_regular]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Nama perusahaan mana pun di Kontak, ditambah kata Tbk di belakangnya."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none
@@ -69,6 +69,7 @@ Panel **Duplicate Radar** muncul di atas formulir. Klik **Pakai data yang ada** 
 - **Rekan satu perusahaan tidak dianggap ganda** hanya karena alamat atau telepon kantornya sama. Nama yang mirip dengan ponsel atau email pribadi yang sama tetap ditandai.
 - **NPWP yang sama selalu ditolak**, kecuali cabang dengan NITKU berbeda di bawah induk yang sama. NITKU cukup diketik 6 digit terakhirnya, dan dipakai di e-Faktur untuk faktur atas nama cabang itu.
 - **Alamat hasil tempel belum mengubah apa pun** sampai **Terapkan yang dicentang** diklik. Bagian yang sudah terisi ditampilkan berdampingan dengan yang baru.
+- **Nomor kedua tidak perlu kontak kedua.** Isi **Nomor WhatsApp**, atau catat di tab **Nomor & Email Lain**. Semuanya ikut dikenali saat ada yang mengetik nomor itu.
 - **Mengganti telepon atau email kontak lama juga diperiksa.** Nomor milik perusahaan lain akan ditolak.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)

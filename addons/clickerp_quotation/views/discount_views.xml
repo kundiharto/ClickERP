@@ -84,13 +84,15 @@
                         Biaya sebagian produk belum diketahui, jadi proyeksi laba belum lengkap.
                     </div>
                     <div class="alert alert-danger" role="alert" groups="clickerp_pi_core.group_pi_cost" invisible="not below_cost">Ada baris yang dijual di bawah biaya.</div>
-                    <field name="line_ids">
-                        <list create="0" delete="0" edit="0">
+                    <div class="text-muted" invisible="not can_decide">Boleh diubah sebelum disetujui: harga atau diskonnya, serta jumlah minimal dan maksimalnya. Angka itu yang mengikat sales.</div>
+                    <field name="line_ids" readonly="not can_decide">
+                        <list create="0" delete="0" editable="bottom" no_open="1">
                             <field name="currency_id" column_invisible="1"/><field name="cost_known" column_invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
-                            <field name="limit_known" column_invisible="1"/>
-                            <field name="product_id"/><field name="qty"/><field name="uom_id" groups="uom.group_uom"/>
-                            <field name="old_price"/><field name="new_discount"/><field name="new_price"/>
-                            <field name="floor_price"/><field name="gap_pct"/>
+                            <field name="limit_known" column_invisible="1"/><field name="old_price_unit" column_invisible="1"/>
+                            <field name="product_id"/><field name="qty" width="60px"/><field name="uom_id" groups="uom.group_uom" optional="hide"/>
+                            <field name="old_price" width="125px" optional="show"/><field name="new_discount" string="Disc.% Diminta" optional="hide"/><field name="new_price" string="Diminta" width="125px"/>
+                            <field name="ok_discount" string="Disc.%" width="65px"/><field name="ok_price" string="Disetujui" class="fw-bold" width="130px"/><field name="ok_min_qty" width="90px"/><field name="ok_max_qty" optional="hide" width="90px"/>
+                            <field name="floor_price" width="125px" optional="show"/><field name="gap_pct" optional="hide"/>
                             <field name="margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
                             <field name="net_profit" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known" decoration-danger="net_profit &lt; 0"/>
                             <field name="tier"/>
@@ -99,7 +101,7 @@
                     <group>
                         <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note" placeholder="Wajib diisi bila menolak"/>
                         <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/>
-                        <field name="self_approved" invisible="not self_approved"/>
+                        <field name="self_approved" invisible="not self_approved"/><field name="changed" invisible="not changed or state != 'approved'"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -166,10 +168,12 @@
                         <field name="discount_cost_missing" string="Ada Biaya Belum Diketahui" groups="clickerp_pi_core.group_pi_cost" invisible="not discount_cost_missing"/>
                         <field name="discount_tier" string="Besar Selisih"/>
                     </group>
-                    <field name="discount_line_ids" nolabel="1" colspan="2" readonly="1">
-                        <list create="0" delete="0" edit="0">
-                            <field name="currency_id" column_invisible="1"/><field name="cost_known" column_invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
-                            <field name="product_id"/><field name="qty"/><field name="old_price"/><field name="new_price"/><field name="floor_price"/><field name="gap_pct"/>
+                    <div class="text-muted" colspan="2" invisible="not can_approve">Boleh diubah sebelum disetujui: harga atau diskonnya, serta jumlah minimal dan maksimalnya. Angka itu yang mengikat sales.</div>
+                    <field name="discount_line_ids" nolabel="1" colspan="2" readonly="not can_approve" groups="clickerp_pi_pricing.group_discount_approver,sales_team.group_sale_salesman">
+                        <list create="0" delete="0" editable="bottom" no_open="1">
+                            <field name="currency_id" column_invisible="1"/><field name="old_price_unit" column_invisible="1"/><field name="cost_known" column_invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
+                            <field name="product_id"/><field name="qty" width="60px"/><field name="old_price" width="125px" optional="show"/><field name="new_price" string="Diminta" width="125px"/>
+                            <field name="ok_discount" string="Disc.%" width="65px"/><field name="ok_price" string="Disetujui" class="fw-bold" width="130px"/><field name="ok_min_qty" width="90px"/><field name="ok_max_qty" optional="hide" width="90px"/><field name="floor_price" width="125px" optional="show"/><field name="gap_pct" optional="hide"/>
                             <field name="margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
                         </list>
                     </field>

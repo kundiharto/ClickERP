@@ -19,7 +19,7 @@ required_permissions: [account.group_account_invoice]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Satu PDF tagihan yang teksnya bisa disorot dengan kursor."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

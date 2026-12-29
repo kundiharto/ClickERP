@@ -54,6 +54,7 @@
     <record id="action_finance_control" model="ir.actions.server">
         <field name="name">Kendali Keuangan</field>
         <field name="model_id" ref="model_clickerp_finance_control"/>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_manager'), ref('base.group_system')])]"/>
         <field name="state">code</field>
         <field name="code">action = model.action_open_current()</field>
     </record>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_stage" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.stage</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_order_form_dp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_request_exception']" position="before">
+                <field name="pay_stage_tell" invisible="1"/>
+                <button name="action_bill_stage" type="object" string="Buat Faktur Tahap" class="btn-primary" groups="account.group_account_invoice" invisible="not pay_stage_next"/>
+                <button name="action_tell_goods_ready" type="object" string="Kabari Barang Siap" class="btn-primary" groups="sales_team.group_sale_salesman" invisible="not pay_stage_tell"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert" invisible="not pay_stage_next">
+                    <strong>Tahap siap ditagih:</strong> <field name="pay_stage_next" nolabel="1" class="d-inline"/>.
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='order_details']//field[@name='payment_term_id']" position="after">
+                <field name="pay_stage_plan" invisible="not pay_stage_plan"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='other_information']" position="before">
+                <page string="Tahap Pembayaran" name="pay_stages" invisible="not pay_stage_ids">
+                    <field name="lead_start_at" invisible="not lead_start_at"/>
+                    <field name="pay_stage_ids" readonly="1">
+                        <list create="0" delete="0" edit="0" no_open="1">
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="sequence" width="60px"/><field name="name"/><field name="amount" sum="Total" width="140px"/>
+                            <field name="reached_at" string="Tercapai" widget="date" width="110px"/><field name="due_date" width="110px"/>
+                            <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'billed'" decoration-warning="state == 'to_bill'"/>
+                            <field name="reached_uid" optional="hide" widget="many2one_avatar_user"/>
+                            <button name="action_mark_reached" type="object" string="Tandai Tercapai" class="btn-link" invisible="state != 'waiting'"
+                                    groups="sales_team.group_sale_manager,account.group_account_invoice" title="Untuk jasa atau kejadian yang tidak terlihat sistem"
+                                    confirm="Tahap ini langsung menjadi siap ditagih. Lanjutkan?" confirm-label="Ya, Tandai" cancel-label="Kembali"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_form_stage" model="ir.ui.view">
+        <field name="name">stock.picking.form.clickerp.stage</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_picking_form_dp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="stage_held" invisible="1"/>
+                <button name="action_deliver_without_dp" type="object" string="Kirim Tanpa Menunggu Bayar" invisible="not stage_held or dp_held"/>
+            </xpath>
+            <!-- Satu peringatan saja: tahap yang belum lunas sudah menyebut uang mukanya bila itu juga ditunggu -->
+            <xpath expr="//div[field[@name='dp_note']]" position="attributes"><attribute name="invisible" add="stage_held" separator=" or "/></xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not stage_note or dp_override_reason">
+                    Pembayaran sebelum kirim belum diterima: <field name="stage_note" nolabel="1" class="d-inline"/>.
+                    <span invisible="not stage_held">Pengiriman ini ditahan sampai uangnya masuk.</span>
+                    <span invisible="stage_held">Tanyakan ke Penjualan sebelum barangnya berangkat.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stage_list" model="ir.ui.view">
+        <field name="name">clickerp.sale.stage.list</field>
+        <field name="model">clickerp.sale.stage</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" action="action_open_order" type="object">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="order_id"/><field name="partner_id"/><field name="sequence" optional="hide"/><field name="name"/><field name="amount" width="140px"/>
+                <field name="reached_at" widget="date" optional="show"/>
+                <field name="due_date" decoration-danger="due_date and due_date &lt; current_date and state != 'paid'"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'billed'" decoration-warning="state == 'to_bill'"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_stage_search" model="ir.ui.view">
+        <field name="name">clickerp.sale.stage.search</field>
+        <field name="model">clickerp.sale.stage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/><field name="partner_id"/><field name="user_id"/>
+                <filter name="to_bill" string="Siap Ditagih" domain="[('state', '=', 'to_bill')]"/>
+                <filter name="billed" string="Menunggu Pembayaran" domain="[('state', '=', 'billed')]"/>
+                <filter name="waiting" string="Menunggu Kejadian" domain="[('state', '=', 'waiting')]"/>
+                <separator/>
+                <filter name="late" string="Lewat Jatuh Tempo" domain="[('state', 'in', ('to_bill', 'billed')), ('due_date', '&lt;', 'today')]"/>
+                <filter name="mine" string="Pesanan Saya" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_event" string="Ditagih Saat" context="{'group_by': 'event'}"/>
+                    <filter name="by_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_stage" model="ir.actions.act_window">
+        <field name="name">Tahap Pembayaran</field>
+        <field name="res_model">clickerp.sale.stage</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('state', '!=', False)]</field>
+        <field name="context">{'search_default_to_bill': 1, 'search_default_billed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tidak ada tahap yang perlu ditagih</p>
+            <p>Tahap muncul di sini begitu pesanan dengan termin bertahap dikonfirmasi, dan siap ditagih begitu kejadiannya tercapai.</p>
+        </field>
+    </record>
+    <menuitem id="menu_stage_finance" name="Tahap Pembayaran" parent="account.menu_finance_receivables" action="action_stage" sequence="31" groups="account.group_account_invoice"/>
+    <menuitem id="menu_stage_sale" name="Tahap Pembayaran" parent="sale.sale_order_menu" action="action_stage" sequence="26" groups="sales_team.group_sale_salesman"/>
+</odoo>

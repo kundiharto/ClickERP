@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="term_half_ready" model="account.payment.term">
+            <field name="name">DP 50%, lunas saat barang siap</field>
+            <field name="sequence">50</field>
+            <field name="line_ids" eval="[(5, 0, 0), (0, 0, {'value': 'percent', 'value_amount': 50, 'nb_days': 0, 'stage_event': 'order'}), (0, 0, {'value': 'percent', 'value_amount': 50, 'nb_days': 0, 'stage_event': 'ready'})]"/>
+        </record>
+        <record id="term_third_ship" model="account.payment.term">
+            <field name="name">DP 30%, lunas sebelum dikirim</field>
+            <field name="sequence">51</field>
+            <field name="line_ids" eval="[(5, 0, 0), (0, 0, {'value': 'percent', 'value_amount': 30, 'nb_days': 0, 'stage_event': 'order'}), (0, 0, {'value': 'percent', 'value_amount': 70, 'nb_days': 0, 'stage_event': 'ship'})]"/>
+        </record>
+        <record id="term_project" model="account.payment.term">
+            <field name="name">DP 50%, 40% barang siap, 10% setelah berita acara</field>
+            <field name="sequence">52</field>
+            <field name="line_ids" eval="[(5, 0, 0), (0, 0, {'value': 'percent', 'value_amount': 50, 'nb_days': 0, 'stage_event': 'order'}), (0, 0, {'value': 'percent', 'value_amount': 40, 'nb_days': 0, 'stage_event': 'ready'}), (0, 0, {'value': 'percent', 'value_amount': 10, 'nb_days': 0, 'stage_event': 'handover'})]"/>
+        </record>
+        <record id="mail_goods_ready" model="mail.template">
+            <field name="name">Pesanan: Barang Siap</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">Barang pesanan {{ object.name }} sudah siap</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="use_default_to" eval="True"/>
+            <field name="description">Dikirim saat semua barang pesanan siap, beserta sisa yang perlu dilunasi sebelum dikirim.</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Yth. <t t-out="object.partner_id.name or 'Bapak/Ibu'">Bapak/Ibu</t>,</p>
+    <p>Barang untuk pesanan <strong t-out="object.name">S00001</strong> sudah siap.</p>
+    <t t-set="due" t-value="object._stage_due_amount()"/>
+    <p t-if="due">Sesuai kesepakatan, sisa pembayaran sebesar <strong t-out="format_amount(due, object.currency_id)">Rp 0</strong> dilunasi sebelum barang dikirim. Setelah pembayaran kami terima, barangnya segera kami kirimkan.</p>
+    <p t-else="">Kami segera mengatur pengirimannya.</p>
+    <p t-if="due">Rekening tujuan tercantum di faktur yang kami kirimkan.</p>
+    <p>Terima kasih,<br/><t t-out="object.user_id.name or object.company_id.name">Penjualan</t><br/><t t-out="object.company_id.name">Perusahaan</t></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+        <record id="wa_goods_ready" model="clickerp.wa.template">
+            <field name="name">Pesanan: Barang Siap, Mohon Pelunasan</field>
+            <field name="binding_id" ref="clickerp_wa_hub.binding_sale"/>
+            <field name="message_category">transactional</field>
+            <field name="recipient_role">customer</field>
+            <field name="condition_facts">stage=order,goods=ready</field>
+            <field name="priority">40</field>
+            <field name="required_vars">nomor,sisa</field>
+            <field name="optional_fallbacks">nama=Bapak/Ibu</field>
+            <field name="smart_link_scope">portal</field>
+            <field name="body">Halo {{nama}}, barang untuk pesanan *{{nomor}}* sudah siap.
+
+Sisa pembayaran sebelum dikirim: *{{sisa}}*
+
+Rincian pesanan: {{tautan}}
+
+Setelah pembayaran kami terima, barangnya segera kami kirimkan.
+{{pengirim}}, {{perusahaan}}</field>
+            <field name="body_formal">Yth. {{nama}},
+
+Barang untuk pesanan nomor *{{nomor}}* sudah siap. Sesuai kesepakatan, sisa pembayaran sebesar *{{sisa}}* dilunasi sebelum barang dikirim.
+
+Rincian pesanan: {{tautan}}
+
+Hormat kami,
+{{pengirim}}
+{{perusahaan}}</field>
+            <field name="body_brief">Halo {{nama}}, barang pesanan *{{nomor}}* sudah siap. Sisa sebelum dikirim: *{{sisa}}*. {{tautan}} {{pengirim}}</field>
+        </record>
+    </data>
+    <record id="cron_stages" model="ir.cron">
+        <field name="name">Termin Bertahap: periksa tahap yang tercapai</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_stages()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="cron_lead" model="ir.cron">
+        <field name="name">Janji Kirim: ingatkan Pembelian</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_lead_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

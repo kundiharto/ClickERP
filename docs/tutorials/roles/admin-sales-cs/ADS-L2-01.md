@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, stock.group_stock_user, a
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kontak perusahaan mana pun yang punya lebih dari satu lokasi. Tambahkan alamat proyek contoh, lalu arsipkan setelah selesai."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

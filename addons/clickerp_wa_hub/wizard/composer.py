@@ -30,6 +30,8 @@ class WaComposer(models.TransientModel):
     tone = fields.Selection(TONES, 'Gaya Bahasa', default='friendly')
     contact_name = fields.Char('Penerima', readonly=True)
     phone = fields.Char('Nomor WhatsApp Penerima')
+    reach_id = fields.Many2one('partner.alias', 'Pakai Nomor Lain', domain="[('id', 'in', candidate_reach_ids)]")
+    candidate_reach_ids = fields.Many2many('partner.alias', compute='_compute_candidate_reach_ids')
     body = fields.Text('Isi Pesan')
     rendered_body = fields.Text(readonly=True)
     is_edited = fields.Boolean(compute='_compute_state')
@@ -142,6 +144,18 @@ class WaComposer(models.TransientModel):
         else:
             self.kept_edit = True
 
+    @api.depends('res_model', 'res_id')
+    def _compute_candidate_reach_ids(self):
+        """Nomor lain milik penerima dan orang-orang di perusahaannya."""
+        for rec in self:
+            partner = rec._data()['partner'] if rec.res_model and rec.res_id else self.env['res.partner']
+            rec.candidate_reach_ids = (partner | partner.child_ids).reach_ids.filtered(lambda a: a.kind == 'phone') if partner else False
+
+    @api.onchange('reach_id')
+    def _onchange_reach_id(self):
+        if self.reach_id:
+            self.phone = self.reach_id.value
+
     @api.onchange('inbox_id')
     def _onchange_inbox(self):
         if not self.inbox_id:
@@ -185,7 +199,7 @@ class WaComposer(models.TransientModel):
             errors.append(access._explain(result['reasons']))
         if not phone:
             errors.append(env._('Nomor WhatsApp penerima kosong atau tidak valid. Contoh: 0812 3456 7890.'))
-        blocked = preference._blocks(category)
+        blocked = preference._blocks_any(category, data['partner']._all_phones() if data['partner'] else [])
         if blocked == 'hard_dnc':
             errors.append(env._('Pelanggan ini tidak boleh dihubungi sama sekali. Semua pesan diblokir.'))
         elif blocked:

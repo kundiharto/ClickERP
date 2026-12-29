@@ -27,7 +27,7 @@ required_permissions: [account.group_account_invoice, sales_team.group_sale_sale
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pesanan dengan Uang Muka berstatus Diterima dan barangnya belum dikirim."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

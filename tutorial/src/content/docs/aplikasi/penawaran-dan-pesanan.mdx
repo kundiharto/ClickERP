@@ -60,6 +60,10 @@ Keduanya dokumen yang sama dengan status berbeda. Selama masih penawaran, stok d
 - **Total**: Rp 45.232.500,00
 </Hasil>
 
+<Aside type="tip" title="Pernah menjual barang ini ke pelanggan yang sama?">
+Kolom **Harga Terakhir** menampilkan harga setelah diskon dan tanggalnya. Klik ikon riwayat di sebelahnya untuk melihat semua penjualannya.
+</Aside>
+
 <Aside type="tip" title="Ikon grafik merah di samping jumlah">
 Stok barang itu belum cukup. Klik ikonnya untuk melihat **Stok yang Diprakirakan**. Penawaran tetap boleh dikirim. Barangnya dibeli dan dirakit setelah pelanggan setuju.
 </Aside>
@@ -132,7 +136,8 @@ Ratna memutuskannya:
 <Steps>
 1. Masuk sebagai Ratna. Buka **Penjualan ▸ Order ▸ Pengajuan Diskon**, lalu pilih pengajuannya.
 2. Lihat **Nilai Setelah Diskon** dan **Proyeksi Laba Bersih** (3). Tabel di bawahnya membandingkan harga baru dengan batas bawah.
-3. Klik **Setujui** (1). Untuk **Tolak** (2), alasannya wajib diisi.
+3. Angkanya boleh diubah dulu: **Disc.%** atau harga **Disetujui**, dan **Min. Jumlah**. Yang disetujui itulah yang mengikat, sedangkan yang diminta tetap terbaca.
+4. Klik **Setujui** (1). Untuk **Tolak** (2), alasannya wajib diisi.
 
    <Layar nama="ajukan-diskon/03-putuskan" alt="Pengajuan diskon dengan tombol Setujui dan Tolak serta nilai setelah diskon dan proyeksi laba" />
 </Steps>
@@ -144,6 +149,10 @@ Harga baru masuk ke penawaran. Karena sudah pernah dikirim, penawarannya menjadi
 </Hasil>
 
 Diskon yang tidak melewati batas tidak perlu persetujuan. Di bawah batas, yang memutuskan hanya orang yang diberi peran **Penyetuju Diskon** di **Pengaturan ▸ Pengguna**, berapa pun besarnya.
+
+<Aside title="Disetujui untuk jumlah yang lebih banyak">
+Dimas meminta harga khusus untuk 5 unit, dan Ratna menyetujuinya untuk minimal 10? Harga lama tetap berlaku. Setelah pelanggan setuju menambah jumlahnya, Dimas mengklik **Pakai Harga Disetujui** di penawaran; jumlah dan harganya berubah sekaligus. Jumlah yang kurang dari 10 harus diajukan lagi.
+</Aside>
 
 <Aside title="Penyetuju yang berjualan sendiri">
 Bila Ratna sendiri yang membuat penawarannya dan atasannya juga Penyetuju Diskon, atasannya yang memutuskan. Bila tidak ada atasan seperti itu, jendela Ajukan Diskon menampilkan **Ajukan & Setujui**. Diskonnya langsung berlaku, dan riwayatnya ditandai **Disetujui Sendiri** lengkap dengan alasannya. Bila harganya rugi, muncul peringatan dulu.
@@ -175,13 +184,34 @@ Penawaran dengan pelunasan lebih lama, DP lebih kecil, atau jumlah di bawah mini
 
 <Steps>
 1. Klik **Ajukan Persetujuan** di penawarannya, tulis alasannya, lalu klik **Ajukan**.
-2. Penyetuju membuka pengajuannya, membandingkan yang diminta dengan standarnya, lalu mengklik **Setujui** atau **Tolak**.
+2. Penyetuju membuka pengajuannya dan membandingkan yang diminta dengan standarnya. Bila perlu, ia mengubah termin, DP, atau minimumnya di bagian **Yang Disetujui**, lalu mengklik **Setujui** atau **Tolak**.
 </Steps>
 
-Pemohon tidak bisa menyetujui pengajuannya sendiri. Persetujuan gugur bila pelanggan diganti, nilainya naik, atau syaratnya menjadi lebih berisiko.
+Termin dan DP yang ditetapkan penyetuju langsung masuk ke penawarannya dan tidak bisa dilonggarkan lagi oleh sales. Pemohon tidak bisa menyetujui pengajuannya sendiri. Persetujuan gugur bila pelanggan diganti, nilainya naik, atau syaratnya menjadi lebih berisiko.
 
 <Aside title="Yang disiapkan administrator">
 Tunjuk penyetuju dan isi standar umum di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Minimum pesanan diisi di produk, tab **Penjualan**. Selama belum diisi, tidak ada yang ditahan.
+</Aside>
+
+## Dibayar bertahap: DP dulu, lunas saat barang siap
+
+Pilih termin bertahap di penawaran, misalnya **DP 50%, lunas saat barang siap**. Setelah pesanan dikonfirmasi, sistem yang mengingatkan kapan tiap tahap ditagih.
+
+<Steps>
+1. Sales memilih **Termin Pembayaran** di penawaran. **Jadwal Bayar** langsung terbaca di bawahnya dan ikut tercetak di surat.
+2. Setelah pesanan dikonfirmasi, Keuangan mendapat tugas menagih uang mukanya. Ia membuka pesanannya, mengklik **Buat Faktur Tahap**, memeriksa isinya, lalu mengesahkannya.
+3. Begitu semua barangnya siap, Keuangan mendapat tugas menagih pelunasannya. Sales mengklik **Kabari Barang Siap**, memeriksa isi emailnya, lalu mengirimnya.
+4. Setelah pelunasannya masuk, sales dikabari bahwa barangnya boleh dikirim, dan peringatan di layar Gudang hilang.
+</Steps>
+
+<Hasil>
+Tab **Tahap Pembayaran** di pesanan menunjukkan nilai, jatuh tempo, dan status tiap tahap. Semua pesanan terkumpul di **Penjualan ▸ Pesanan ▸ Tahap Pembayaran**.
+</Hasil>
+
+"Siap" berarti barangnya sudah ada di lokasi siap jual, bukan masih di penerimaan, pemeriksaan, atau retur. Pesanan jasa tidak punya tanda itu, jadi Manajer Penjualan atau Keuangan mengklik **Tandai Tercapai**.
+
+<Aside title="Yang disiapkan administrator">
+Di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**, pilih arti barang siap, apakah pengiriman ditahan sampai lunas, cara mengabari pelanggan, dan sejak kapan hari indent dihitung. Termin lain dibuat Manajer Keuangan di **Termin Bertahap**. Lokasi yang bukan untuk dijual dimatikan tanda **Siap Jual**-nya di **Inventaris ▸ Konfigurasi ▸ Lokasi**.
 </Aside>
 
 ## Konfirmasi Order ke pelanggan

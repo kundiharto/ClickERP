@@ -11,3 +11,4 @@ from . import approval_request
 from . import joint_request
 from . import inquiry
 from . import account_move
+from . import customer_code

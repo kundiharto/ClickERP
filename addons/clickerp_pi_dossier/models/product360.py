@@ -311,8 +311,8 @@ class Product360(models.AbstractModel):
         SaleLine = self.env['sale.order.line']
         if SaleLine.has_access('read'):
             lines = SaleLine.search([('product_id.product_tmpl_id', '=', template.id)], order='id desc', limit=20)
-            sections.append(self._tbl(self.env._('Penawaran & pesanan penjualan'), [self.env._('Dokumen'), self.env._('Status'), self.env._('Jumlah'), self.env._('Harga')],
-                                        [[cell(l.order_id.name, None, 'sale.order', l.order_id.id), dict(l.order_id._fields['state'].selection).get(l.order_id.state, ''),
+            sections.append(self._tbl(self.env._('Penawaran & pesanan penjualan'), [self.env._('Dokumen'), self.env._('Pelanggan'), self.env._('Tanggal'), self.env._('Status'), self.env._('Jumlah'), self.env._('Harga')],
+                                        [[cell(l.order_id.name, None, 'sale.order', l.order_id.id), l.order_id.partner_id.commercial_partner_id.name or '', format_date(self.env, l.order_id.date_order), dict(l.order_id._fields['state'].selection).get(l.order_id.state, ''),
                                           self._number(l.product_uom_qty), self._price(l.price_unit, l.currency_id)] for l in lines], self.env._('Belum dipakai di penawaran/pesanan.')))
         tasks = self.env['project.task'].search([('pi_origin_model', '=', 'product.template'), ('pi_origin_id', '=', template.id)], order='id desc', limit=10) \
             if self.env['project.task'].has_access('read') else self.env['project.task']

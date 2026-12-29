@@ -32,6 +32,22 @@
                             <div colspan="2" class="text-muted" invisible="credit_mode == 'off'">Batas khusus diisi di kontak pelanggan, tab Penagihan. 0 berarti tidak dibatasi.</div>
                         </group>
                     </group>
+                    <group string="Kode Pelanggan" name="customer_code">
+                        <group>
+                            <field name="code_mode" string="Diberikan" widget="radio" readonly="not can_edit_standard"/>
+                        </group>
+                        <group invisible="code_mode == 'off'">
+                            <field name="code_prefix" readonly="not can_edit_standard" placeholder="PLG-"/>
+                            <field name="code_digits" readonly="not can_edit_standard"/>
+                            <field name="code_next" readonly="not can_edit_standard"/>
+                            <field name="code_sample"/>
+                            <label for="code_missing"/>
+                            <div><field name="code_missing" class="oe_inline"/>
+                                <button name="action_code_missing" type="object" string="Beri Kode Sekarang" class="btn-link py-0" invisible="not code_missing or not can_edit_standard"
+                                        confirm="Semua pelanggan lama yang belum punya kode diberi kode berurutan. Kode yang sudah ada tidak berubah. Lanjutkan?" confirm-label="Ya, Beri Kode" cancel-label="Kembali"/></div>
+                        </group>
+                        <div colspan="2" class="text-muted">Kodenya tersimpan di Referensi kontak. Cabang dan orang-orangnya mengikuti kode perusahaannya.</div>
+                    </group>
                     <p class="text-muted">Standar umum dipakai untuk pelanggan yang belum punya standar sendiri. Standar khusus diisi di kontak pelanggan,
                         dan minimum pesanan diisi di produk.</p>
                 </sheet>
@@ -42,6 +58,8 @@
     <record id="action_control_current" model="ir.actions.server">
         <field name="name">Kendali Penjualan</field>
         <field name="model_id" ref="model_clickerp_sale_control"/>
+        <!-- Manajer Penjualan hanya membaca; tanpa ini tindakannya menuntut hak mengubah. -->
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager'), ref('group_terms_approver'), ref('base.group_system')])]"/>
         <field name="state">code</field>
         <field name="code">action = model.action_open_current()</field>
     </record>

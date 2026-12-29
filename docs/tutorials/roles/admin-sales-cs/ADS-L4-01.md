@@ -23,7 +23,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, account.group_account_inv
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Langganan ▸ Langganan. Saringan Dalam Proses sudah menyala dan berisi 41 kontrak kalibrasi berkala."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

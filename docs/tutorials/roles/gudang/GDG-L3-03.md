@@ -23,7 +23,7 @@ required_permissions: [stock.group_stock_user, purchase.group_purchase_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan berstatus Siap yang punya order pembelian."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

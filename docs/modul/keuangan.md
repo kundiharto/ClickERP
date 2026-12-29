@@ -693,6 +693,22 @@ Membayar beberapa tagihan sekaligus dari bank yang sama menghasilkan satu batch 
 - Draf jurnal yang ditulis sebelum modul ini dipasang dianggap buatan aplikasi.
 - **Faktur baru setelah dibalik** langsung memposting nota kreditnya. Bila nilainya mencapai batas, pakai **Balik** biasa, lalu ajukan dari nota kreditnya.
 
+## Format Order Pembelian
+
+`clickerp_purchase_print` — Surat order pembelian dan permintaan penawaran dengan format perusahaan.
+
+**Letak:** Pembelian ▸ Konfigurasi ▸ Format Order Pembelian
+
+1. Isi **Syarat Pembelian**, satu per baris, dan syarat penagihannya bila ada.
+2. Pilih bahasa surat dan kolom tanda tangan yang dicetak.
+3. Klik **Lihat Contoh PDF**.
+
+- Logo, slogan, dan kaki halamannya mengikuti **Format Penawaran**, jadi cukup diatur sekali.
+- Bahasanya mengikuti bahasa pemasok: Indonesia atau Inggris. Bisa juga ditetapkan satu bahasa untuk semua.
+- Kolom **Disetujui oleh** memakai nama yang menyetujui order itu di aplikasi, atau nama tetap yang Anda isi.
+- Permintaan penawaran dicetak tanpa harga dan tanpa syarat. Order yang belum dikonfirmasi bertanda **Rancangan**.
+- Kode barang menurut pemasok ikut tercetak bila terisi di data produknya.
+
 ## Pencocokan tagihan vendor
 
 `clickerp_purchase_match` — Membandingkan tagihan vendor dengan order pembelian dan barang yang diterima, per baris, supaya perusahaan tidak membayar barang yang belum datang atau harganya berbeda.

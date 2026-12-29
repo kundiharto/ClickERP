@@ -6,6 +6,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare
 
+from .control import APPROVER
+
 SYNC_ORDER = {'partner_id', 'state', 'currency_id', 'pricelist_id', 'payment_term_id', 'prepayment_percent', 'prepayment_amount', 'order_line', 'fiscal_position_id'}
 SYNC_LINE = {'product_id', 'product_uom_qty', 'product_uom_id', 'price_unit', 'discount', 'tax_ids'}
 
@@ -71,6 +73,10 @@ class SaleOrder(models.Model):
         dp = max(self.prepayment_percent, Control._term_upfront(term))
         return (0 if float_compare(dp, 1.0, precision_digits=4) >= 0 else Control._term_days(term)), dp
 
+    def _control_guard(self, term=None):
+        self.ensure_one()
+        return self.env['clickerp.sale.control']._term_guard(self.payment_term_id if term is None else term, self._control_terms(term)[1])
+
     def _control_moq(self):
         """[(varian, minimum, diminta)] dalam satuan dasar; baris produk yang sama dijumlahkan."""
         self.ensure_one()
@@ -93,13 +99,24 @@ class SaleOrder(models.Model):
         if self.partner_id:
             days, dp = self._control_terms(term)
             standard = self.env['clickerp.sale.control']._standard(self.partner_id, self.company_id or self.env.company)
-            if standard and not any(e._covers_terms(self, days, dp) for e in approvals):
+            guard = self._control_guard(term)
+            # Persetujuan yang lebih baru menggantikan yang lama, juga bila lebih ketat.
+            agreed = approvals.filtered(lambda e: e.terms_needed or e.terms_set).sorted('id')[-1:]
+            covered = bool(agreed) and agreed._covers_terms(self, days, dp, guard)
+            if self.state == 'sale' and agreed.terms_set and not covered:
+                # Setelah dikonfirmasi, yang ditetapkan penyetuju mengikat walau standarnya lebih longgar.
+                texts.append(self.env._('penyetuju menetapkan %s', agreed._agreed_text()))
+            elif standard and not covered:
                 if days > standard['days']:
                     texts.append(self.env._('pelunasan %(a)s hari, standarnya %(b)s', a=days, b=self.env._('%s hari', standard['days']) if standard['days'] else self.env._('tunai')))
                 if float_compare(dp, standard['dp'], precision_digits=4) < 0:
                     texts.append(self.env._('DP %(a)s, standarnya %(b)s', a=_pct(dp), b=_pct(standard['dp'])))
+                if not texts and self.env['clickerp.sale.control']._guard_weaker(guard, standard['guard']):
+                    texts.append(self.env._('lunas sebelum barang dikirim %(a)s, standarnya %(b)s', a=_pct(guard[0]), b=_pct(standard['guard'][0]))
+                                 if float_compare(guard[0], standard['guard'][0], precision_digits=4) < 0 else self.env._('pengirimannya tidak ditahan sampai lunas, padahal itu standarnya'))
             terms = {'days': days, 'dp': dp, 'standard': standard, 'texts': texts}
-        moq = [row for row in self._control_moq() if not any(e._covers_moq(self, row[0], row[2]) for e in approvals)]
+        moq = [(product, min([minimum, *approvals._agreed_minimum(self, product)]), qty) for product, minimum, qty in self._control_moq()
+               if not any(e._covers_moq(self, product, qty) for e in approvals)]
         # Pesanan yang sudah dikonfirmasi tidak ditahan karena tunggakan atau batas kredit; yang ditahan penawaran berikutnya.
         company, Control = self.company_id or self.env.company, self.env['clickerp.sale.control']
         if self.state != 'sale' and not any(e._covers_overdue(self) for e in approvals) and Control._overdue(self.partner_id, company):
@@ -138,19 +155,39 @@ class SaleOrder(models.Model):
         return super()._confirmed_fields() | {'payment_term_id', 'prepayment_percent', 'prepayment_amount'}
 
     def _confirmed_state(self):
-        return {**super()._confirmed_state(), 'terms': self._control_terms()}
+        return {**super()._confirmed_state(), 'terms': (*self._control_terms(), self._control_guard()), 'moq': {product: qty for product, _minimum, qty in self._agreed_minimums()}}
 
     def _riskier_terms(self, old, term=None):
-        """Termin sekarang (atau `term`) lebih berisiko daripada `old` = (hari, DP) dan melampaui standar: uraiannya; kosong bila tidak."""
+        """Termin sekarang (atau `term`) lebih berisiko daripada `old` = (hari, DP, penjaga) dan melampaui standar atau yang ditetapkan penyetuju:
+        uraiannya; kosong bila tidak."""
         days, dp = self._control_terms(term)
-        if days <= old[0] and float_compare(dp, old[1], precision_digits=4) >= 0:
+        if days <= old[0] and float_compare(dp, old[1], precision_digits=4) >= 0 and not self.env['clickerp.sale.control']._guard_weaker(self._control_guard(term), old[2]):
             return []
         return (self._control_issues(term=term)['terms'] or {}).get('texts') or []
 
     def _confirmed_hold_message(self, before):
         texts = self._riskier_terms(before['terms'])
         text = texts and self.env._('Perlu persetujuan: %s. Pesanan ini sudah dikonfirmasi, jadi terminnya hanya dapat dilonggarkan lewat “Ajukan Termin”.', '; '.join(texts))
-        return ' '.join(filter(None, (super()._confirmed_hold_message(before), text))) or False
+        return ' '.join(filter(None, (super()._confirmed_hold_message(before), text, self._agreed_minimum_message(before['moq'])))) or False
+
+    def _agreed_minimums(self):
+        """[(produk, minimum yang disetujui, jumlah sekarang)] dalam satuan dasar, untuk barang yang boleh di bawah minimum lewat persetujuan."""
+        self.ensure_one()
+        agreed = {}
+        for row in self.sudo().exception_ids.filtered(lambda e: e.state == 'approved').sorted('id').line_ids:
+            agreed[row.product_id] = row.ok_minimum
+        qty = {product: sum(line.product_uom_id._compute_quantity(line.product_uom_qty, product.uom_id, round=False) for line in self.order_line if line.product_id == product and not line.display_type)
+               for product in agreed}
+        return [(product, minimum, qty[product]) for product, minimum in agreed.items()]
+
+    def _agreed_minimum_message(self, before):
+        """Jumlah yang disetujui tetap mengikat setelah dikonfirmasi. Penyetuju sendiri boleh mengubahnya langsung."""
+        if self.env.user.has_group(APPROVER):
+            return False
+        low = [(product, minimum) for product, minimum, qty in self._agreed_minimums()
+               if product.uom_id.compare(qty, minimum) < 0 and product.uom_id.compare(qty, before.get(product, qty)) < 0 and product.uom_id.compare(qty, product.sudo().sale_moq) < 0]
+        return low and self.env._('Jumlah yang disetujui: %s. Minta penyetuju Kendali Penjualan mengubahnya bila memang harus kurang.', '; '.join(
+            self.env._('%(p)s minimal %(m)s %(u)s', p=product.name, m=_qty(minimum), u=product.uom_id.name) for product, minimum in low)) or False
 
     def _quote_portal_blocker(self, revision=None):
         """Pelanggan dapat mengubah jumlah produk opsional; jumlahnya tetap harus memenuhi minimum."""

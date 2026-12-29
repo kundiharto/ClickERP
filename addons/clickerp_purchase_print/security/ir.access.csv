@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_purchase_layout_user,purchase.layout.user,clickerp.purchase.layout,purchase.group_purchase_user,r,
+access_purchase_layout_manager,purchase.layout.manager,clickerp.purchase.layout,purchase.group_purchase_manager,cru,
+access_purchase_layout_company,purchase.layout.company,clickerp.purchase.layout,,crud,"[('company_id', 'in', company_ids)]"

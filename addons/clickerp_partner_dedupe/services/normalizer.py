@@ -131,8 +131,22 @@ class NormalizedEmail(NamedTuple):
     is_public: bool
 
 
+def split_emails(raw):
+    """Beberapa alamat dalam satu kolom, dipisah koma, titik koma, garis miring, atau baris baru. Urutannya dipertahankan."""
+    out = []
+    for part in re.split(r'[,;/\n]+', str(raw or '')):
+        email = normalize_email(part).email if part.strip() else ''
+        if email and email not in out:
+            out.append(email)
+    return out
+
+
 def normalize_email(raw, public_domains=None):
+    """Alamat pertama yang benar. Kolomnya boleh berisi beberapa alamat, sama seperti kolom email bawaan."""
     s = str(raw or '').strip().lower()
+    if re.search(r'[,;\n]', s) and s.count('@') > 1:
+        found = [e for part in re.split(r'[,;\n]+', s) if (e := normalize_email(part, public_domains)).email]
+        return found[0] if found else NormalizedEmail('', '', False)
     m = re.search(r'<([^<>]+)>', s)  # "Nama <a@b.com>"
     if m:
         s = m.group(1).strip()

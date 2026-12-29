@@ -20,6 +20,8 @@ class HelpdeskTicket(models.Model):
     delivery_name = fields.Char('Pengiriman', compute='_compute_asset', store=True, copy=False)
     delivered_on = fields.Date('Tanggal Kirim', compute='_compute_asset', store=True, readonly=False, tracking=True, copy=False)
     warranty_months = fields.Integer('Garansi (bulan)', compute='_compute_asset', store=True, readonly=False, tracking=True, copy=False)
+    warranty_start = fields.Date('Garansi Mulai', compute='_compute_warranty_start', store=True, readonly=False, tracking=True, copy=False,
+                                 help='Dari penjualannya ke pelanggan ini. Alat yang dikirim kembali setelah diservis tidak mendapat garansi baru.')
     warranty_end = fields.Date('Garansi Sampai', compute='_compute_warranty', store=True)
     warranty_state = fields.Selection(WARRANTY, 'Garansi', compute='_compute_warranty', store=True,
                                       help='Dibandingkan dengan tanggal tiket dibuat, supaya jawabannya tidak berubah selama tiket dikerjakan.')
@@ -38,17 +40,24 @@ class HelpdeskTicket(models.Model):
             rec.product_id = line.product_id
             rec.delivered_on = line._delivery_date()
             rec.warranty_months = line._delivery_warranty()[0]
-            rec.order_name = line.move_id.sale_line_id.order_id.name
+            rec.order_name = (line.move_id.sale_line_id or line._warranty_origin().move_id.sale_line_id).order_id.name
             rec.delivery_name = line.picking_id.name
 
-    @api.depends('delivered_on', 'warranty_months', 'create_date')
+    @api.depends('delivery_line_id', 'delivered_on')
+    def _compute_warranty_start(self):
+        """Tanggal kirim yang diisi atau dikoreksi orang tetap menjadi dasarnya."""
+        for rec in self:
+            line = rec.sudo().delivery_line_id
+            rec.warranty_start = line._warranty_start()[0] if line and rec.delivered_on == line._delivery_date() else rec.delivered_on
+
+    @api.depends('warranty_start', 'warranty_months', 'create_date')
     def _compute_warranty(self):
         for rec in self:
-            rec.warranty_end = warranty_end(rec.delivered_on, rec.warranty_months)
+            rec.warranty_end = warranty_end(rec.warranty_start, rec.warranty_months)
             day = fields.Datetime.context_timestamp(rec, rec.create_date).date() if rec.create_date else fields.Date.context_today(rec)
             rec.warranty_state = 'unknown' if not rec.warranty_end else 'valid' if day <= rec.warranty_end else 'expired'
 
-    @api.depends('delivery_line_id', 'delivered_on', 'warranty_months')
+    @api.depends('delivery_line_id', 'delivered_on', 'warranty_start', 'warranty_months')
     def _compute_warranty_note(self):
         for rec in self:
             line, note = rec.delivery_line_id, False
@@ -57,6 +66,9 @@ class HelpdeskTicket(models.Model):
                 sent = self.env._('dikirim %s', format_date(self.env, rec.delivered_on))
                 if not line or rec.delivered_on != line._delivery_date():
                     sent += self.env._(' (diisi manual)')
+                if rec.warranty_start and rec.warranty_start != rec.delivered_on:
+                    day, basis = line._warranty_start() if line else (False, '')
+                    sent += self.env._(', garansi mulai %(d)s menurut %(b)s', d=format_date(self.env, rec.warranty_start), b=basis if rec.warranty_start == day else self.env._('isian manual'))
                 if not rec.warranty_months:
                     kept = self.env._('masa garansinya tidak tercatat di pesanan maupun data produk')
                 elif rec.warranty_months == months:

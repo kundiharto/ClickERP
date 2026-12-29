@@ -1,3 +1,25 @@
+# PR_TERAKHIR — Enam hal sebelum dipakai sehari-hari
+
+- **`clickerp_partner_dedupe`:** nomor dan email lain disimpan di alias kontak yang sudah ada, kini dengan kegunaannya. Email masuk dari alamat kedua dikenali, dan kolom berisi beberapa alamat memakai alamat pertamanya, sama seperti bawaannya.
+- **`clickerp_wa_hub`:** memakai nomor WhatsApp kontak lebih dulu. Permintaan berhenti dari satu nomor berlaku untuk semua nomor kontak itu.
+- **`clickerp_quotation`:** kolom Harga Terakhir dibaca dari pesanan terkonfirmasi dengan hak pembacanya sendiri, tanpa tabel baru.
+- **`clickerp_sale_control`:** kode pelanggan memakai kolom Referensi dan `ir.sequence` bawaan. Bawaannya mati, dan polanya ditebak dari kode yang sudah ada.
+- **Modul baru `clickerp_purchase_print`:** surat order pembelian dan permintaan penawaran memakai identitas dari Format Penawaran.
+- **`clickerp_helpdesk_stock`:** garansi dimulai dari penjualannya, bukan dari kiriman kembali setelah servis. Tiket yang sudah ditutup tidak dihitung ulang.
+- **Ikut dibetulkan:** Manajer Penjualan dan Manajer Keuangan ditolak saat membuka menu Kendali Penjualan dan Kendali Keuangan, dan Direktur saat membuka daftar penerimaan barang. Kini ada uji yang membuka setiap menu untuk setiap peran.
+- **Uji:** 2.244 uji di 30 modul terkait lulus, ditambah pemasangan 108 modul dari nol dan gladi di salinan data server. Garansi pada tiket yang sudah ada tidak berubah.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_purchase_print -u clickerp_partner_dedupe,clickerp_wa_hub,clickerp_quotation,clickerp_sale_control,clickerp_pi_dossier,clickerp_helpdesk_stock,clickerp_finance_control,clickerp_barcode,clickerp_help`, dan mulai ulang server.
+
+# PR_TERAKHIR — Persetujuan yang bisa diubah dan termin bertahap
+
+- **`clickerp_quotation`, `clickerp_sale_control`:** pengajuan menyimpan yang diminta dan yang disetujui secara terpisah. Penyetuju mengubah yang kedua di layar pengajuan atau di halaman Persetujuan, dan haknya diperiksa di barisnya. Bukti harga (`pi.price.override`) kini berlaku untuk rentang jumlah, bukan satu jumlah persis.
+- **Setelah dikonfirmasi** syarat yang ditetapkan penyetuju tetap mengikat walau standarnya lebih longgar, dan persetujuan termin yang baru menggantikan yang lama.
+- **Lokasi siap jual:** tanda di `stock.location`, dibaca lewat konteks `sale_ready_only` oleh status penawaran, reservasi pengiriman pelanggan, dan perkiraan kekurangan untuk Pembelian. Produksi dan mutasi tidak berubah.
+- **Modul baru `clickerp_payment_stage`:** kejadian ditulis di baris termin pembayaran yang sudah ada, dan tahapnya disimpan di pesanan saat dikonfirmasi. Sudah ditagih dan sudah dibayar tetap dibaca dari faktur, tanpa catatan uang kedua. Fakturnya lewat pembuat faktur bawaan.
+- **Bawaannya aman:** pengiriman hanya diperingatkan, pesan ke pelanggan dikirim petugas, dan hari indent dihitung sejak konfirmasi. Semuanya diatur di Kendali Penjualan.
+- **Uji:** 2.244 uji di 30 modul terkait lulus, ditambah pemasangan 108 modul dari nol dan gladi di salinan data server dengan jumlah data yang sama.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_payment_stage -u clickerp_pi_pricing,clickerp_quotation,clickerp_sale_control,clickerp_order_supply,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Log perubahan dan jadwal pembayaran
 
 - **Modul baru `clickerp_change_log`:** kait di dasar semua model mencatat perubahan, penghapusan, dan ekspor data yang ada di daftar **Data yang Dicatat**. Beberapa penyimpanan dalam satu transaksi menjadi satu catatan, dan simpan tanpa perubahan tidak dicatat.

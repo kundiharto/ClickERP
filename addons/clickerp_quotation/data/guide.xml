@@ -81,6 +81,7 @@ Pelanggan minta perubahan? Klik “Buat Revisi”. Nomornya tetap sama dan versi
         <field name="title">Putuskan diskon ini</field>
         <field name="body">Bila disetujui, harga baru langsung masuk ke penawaran atau pesanannya, dan pemohon diberi tahu. Pengajuan Anda sendiri ditandai “Disetujui Sendiri”.</field>
         <field name="steps">Baca alasan pemohon, selisih, dan proyeksi laba.
+Perlu angka lain? Ubah harga, diskon, atau jumlah minimalnya di baris barang. Angka itu yang mengikat sales.
 Isi “Catatan Keputusan” (wajib bila menolak).
 Klik “Setujui” atau “Tolak”.</field>
         <field name="highlight_buttons">action_approve,action_reject</field>

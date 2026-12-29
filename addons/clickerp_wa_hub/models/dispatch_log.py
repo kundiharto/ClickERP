@@ -264,7 +264,7 @@ class WaDispatchLog(models.Model):
         if not result['allowed']:
             reason = result['reasons'][0]
             return reason['code'], reason['message']
-        blocked = self.env['clickerp.wa.contact.preference']._get(log.recipient_phone_e164)._blocks(log.message_category)
+        blocked = self.env['clickerp.wa.contact.preference']._get(log.recipient_phone_e164)._blocks_any(log.message_category, log.partner_id._all_phones() if log.partner_id else [])
         return (blocked, self.env._('Pelanggan meminta tidak dihubungi.')) if blocked else ''
 
     def _cancel(self, code, message):

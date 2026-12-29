@@ -20,6 +20,13 @@ class ApprovalRequest(models.Model):
     exception_summary = fields.Text(related='exception_id.summary', string='Yang Diminta Syarat')
     exception_reason_note = fields.Text(related='exception_id.reason_note', string='Alasan Pemohon Syarat')
     exception_amount_total = fields.Monetary(related='exception_id.amount_total', string='Total Penawaran Syarat', currency_field='exception_currency_id')
+    # Diubah penyetuju sebelum menyetujui; haknya diperiksa di pengajuannya
+    exception_term_name = fields.Char(related='exception_id.term_name', string='Termin yang Diminta')
+    exception_dp_percent = fields.Float(related='exception_id.dp_percent', string='DP yang Diminta')
+    exception_ok_term_id = fields.Many2one(related='exception_id.ok_term_id', string='Termin Disetujui', readonly=False)
+    exception_ok_dp_percent = fields.Float(related='exception_id.ok_dp_percent', string='DP Disetujui', readonly=False)
+    exception_ok_amount = fields.Monetary(related='exception_id.ok_amount', string='Berlaku Sampai Nilai', currency_field='exception_currency_id', readonly=False)
+    exception_line_ids = fields.One2many(related='exception_id.line_ids', string='Di Bawah Minimum Syarat', readonly=False)
     exception_decision_note = fields.Text('Catatan Keputusan Syarat', compute='_compute_exception_decision_note', inverse='_inverse_exception_decision_note')
 
     @api.depends('res_model', 'res_id')

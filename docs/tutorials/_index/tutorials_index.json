@@ -1035,7 +1035,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pelanggan perusahaan mana pun yang sudah ada di Kontak, dan satu produk yang kelayakannya Siap Ditawarkan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Penjualan ▸ Order ▸ Penawaran"
@@ -1077,7 +1077,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l1 02 dari inquiry ke penawaran cocokkan produk lalu cepat permintaan sudah tercatat tetapi sales masih menyalin dan harga satu per ubah pelanggan menjadi draf tanpa jumlah b2b industri purchasing sourcing quotation intelijen ruang kerja penjualan order clickerp pi pricing sale product intelligence mesin dikerjakan oleh staf dibantu pembelian bila barangnya belum terdaftar dipakai saat menyebut barang yang dibutuhkan lewat pesan telepon atau surat harus ada di kontak nama barunya kelayakannya siap ditawarkan hasil akhir tertaut asalnya sebuah pabrik meminta untuk tiga alat ukur permintaannya dicatat sebagai membuka kosong mengetik ulang semuanya akibatnya mudah ditebak jumlahnya salah ketik harganya memakai angka bulan penawarannya tidak membatalkan bisa melihat mengapa 1 buka 2 mencari latihan daftar pilih berstatus salin namanya 3 pakai perusahaan mana pun ini membuat setelah selesai batalkan tutup dengan klik baru pelanggannya tab kebutuhan tulis seperti disebut isi baris mengisi kecocokan setiap 4 barisnya bandingkan calon produknya pada benar rekomendasinya langsung terisi anda kembali nya 5 pastikan kesiapan 6 periksa masa berlaku terbuka kirim estafet cocok minta discovery itu menerimanya kelanjutannya help e2e l3 dipilihkan otomatis walau sama persis dua mirip berbeda rentang ukurnya jadi keputusannya tetap kelayakan dihitung diklik saja kedaluwarsa akan lolos berasal bukan ketikan pernah ingat ikuti mengikuti batas tersempit yaitu biaya karena tanggalnya lebih pendek biasanya masuk kali kedua ditolak terjadi penyebab dilakukan tombol terlihat tiap selesaikan langkah berikutnya tertulis semua dipilih bagian atas variannya dulu punya pilihan misalnya ukuran varian lagi ikut lain data lengkap revalidasi tunggu penyetuju terkirim kolom sumbernya nomor diminta menampilkan tepat"
+   "searchable_text": "slb l1 02 dari inquiry ke penawaran cocokkan produk lalu cepat permintaan sudah tercatat tetapi sales masih menyalin dan harga satu per ubah pelanggan menjadi draf tanpa jumlah b2b industri purchasing sourcing quotation intelijen ruang kerja penjualan order clickerp pi pricing sale product intelligence mesin dikerjakan oleh staf dibantu pembelian bila barangnya belum terdaftar dipakai saat menyebut barang yang dibutuhkan lewat pesan telepon atau surat harus ada di kontak nama barunya kelayakannya siap ditawarkan hasil akhir tertaut asalnya sebuah pabrik meminta untuk tiga alat ukur permintaannya dicatat sebagai membuka kosong mengetik ulang semuanya akibatnya mudah ditebak jumlahnya salah ketik harganya memakai angka bulan penawarannya tidak membatalkan bisa melihat mengapa 1 buka 2 mencari latihan daftar pilih berstatus salin namanya 3 pakai perusahaan mana pun ini membuat setelah selesai batalkan tutup dengan klik baru pelanggannya tab kebutuhan tulis seperti disebut isi baris mengisi kecocokan setiap 4 barisnya bandingkan calon produknya pada benar rekomendasinya langsung terisi anda kembali nya 5 pastikan kesiapan 6 periksa masa berlaku terbuka kirim estafet cocok minta discovery itu menerimanya kelanjutannya help e2e l3 dipilihkan otomatis walau sama persis dua mirip berbeda rentang ukurnya jadi keputusannya tetap kelayakan dihitung diklik saja kedaluwarsa akan lolos berasal bukan ketikan pernah ingat ikuti terakhir hanya pembanding isinya dibayar menurut pesanan boleh mengikuti batas tersempit yaitu biaya karena tanggalnya lebih pendek biasanya masuk kali kedua ditolak terjadi penyebab dilakukan tombol terlihat tiap selesaikan langkah berikutnya tertulis semua dipilih bagian atas variannya dulu punya pilihan misalnya ukuran varian lagi ikut lain data lengkap revalidasi tunggu penyetuju terkirim kolom sumbernya nomor diminta menampilkan tepat"
   },
   {
    "id": "SLB-L1-03",
@@ -1190,7 +1190,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran Terkirim milik sendiri. Pengaturan Konfirmasi Order menyala untuk semua pesanan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Konfirmasi Order",
@@ -1273,7 +1273,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun yang berisi satu barang bertuliskan Ready dan satu barang bertuliskan Indent di kolom Stock Status.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
@@ -1351,7 +1351,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1391,7 +1391,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih tulis yang diminta di penawaran lalu keputusan penyetuju sebelum menjanjikannya b2b industri manajer direksi ar ap tax tempo uang muka piutang penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu biasanya keuangan dipakai bayar lama harus sudah ada draf berisi produk harga hasil akhir nya disetujui tercatat alasannya penawarannya boleh dikirim meminta setelah barang tiba langsung mengiyakan supaya pesanannya tidak lari dua minggu pengiriman seperti biasa menunjukkan janji chat uangnya masuk bulan kemudian padahal pemasok dibayar ini 1 buka satu milik anda 2 ubah pembayaran menjadi 30 simpan muncul pita perlu menyebut standarnya 3 klik ajukan untuk melihat isiannya batal 4 kembalikan terminnya semula pitanya hilang sendiri isi persis permintaan baca atasnya bila syaratnya masih dalam batas alasan tunggu keputusannya ke cukup bilang permintaannya sedang diproses 5 kirim estafet pekerjaan saya sana tampil belum lunas lewat jatuh pilih setujui tolak dengan catatan terbawa fakturnya jadi tanggal penagihannya sesuai tertahan bisa dikonfirmasi tetap disimpan diatur perusahaan konfigurasi tertentu punya kontaknya mengubahnya hanya berlaku diajukan totalnya naik pelanggannya diganti pengajuannya gugur lagi pemohon memutuskan selama atasan juga disepakati ikut terpantau pesanan apakah ditagih diterima sekaligus keduanya jendelanya memuat penyetujunya bagiannya masing saja pakai diskon help 04 terjadi penyebab dilakukan ditolak luar diubah sesudahnya terbaru terkirim berubah buat revisi salah satunya diputuskan terpisah perbaiki mengajukan angkanya keliru lihat tarik risikonya terlalu besar catatannya tawarkan pendek pdf sama dibicarakan keluar"
+   "searchable_text": "slb l2 02 pelanggan minta termin lebih panjang atau dp kecil dari standar sales menjanjikan 60 hari tanpa persetujuan dan finance baru tahu saat menagih tulis yang diminta di penawaran lalu keputusan penyetuju sebelum menjanjikannya b2b industri manajer direksi ar ap tax tempo uang muka piutang penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu biasanya keuangan dipakai bayar lama harus sudah ada draf berisi produk harga hasil akhir nya disetujui tercatat alasannya penawarannya boleh dikirim meminta setelah barang tiba langsung mengiyakan supaya pesanannya tidak lari dua minggu pengiriman seperti biasa menunjukkan janji chat uangnya masuk bulan kemudian padahal pemasok dibayar ini 1 buka satu milik anda 2 ubah pembayaran menjadi 30 simpan muncul pita perlu menyebut standarnya 3 klik ajukan untuk melihat isiannya batal 4 kembalikan terminnya semula pitanya hilang sendiri isi persis permintaan baca atasnya bila syaratnya masih dalam batas alasan tunggu keputusannya ke cukup bilang permintaannya sedang diproses 5 lagi mengubahnya angka itu sampaikan kirim estafet pekerjaan saya sana tampil belum lunas lewat jatuh bagian mengubah memilih setujui tolak dengan catatan terbawa fakturnya jadi tanggal penagihannya sesuai tertahan bisa dikonfirmasi tetap disimpan diatur perusahaan konfigurasi tertentu punya kontaknya hanya berlaku diajukan totalnya naik pelanggannya diganti pengajuannya gugur ditetapkan mengikat juga pesanan mengikuti kejadian misalnya 50 siap sering menerima pilihan pelunasannya berangkat pemohon memutuskan selama atasan disepakati ikut terpantau apakah ditagih diterima sekaligus keduanya jendelanya memuat penyetujunya bagiannya masing saja pakai diskon help 04 terjadi penyebab dilakukan ditolak luar diubah sesudahnya terbaru terkirim berubah buat revisi salah satunya diputuskan terpisah perbaiki mengajukan angkanya keliru lihat tarik risikonya terlalu besar catatannya tawarkan pendek pdf sama dibicarakan keluar"
   },
   {
    "id": "SLB-L2-03",
@@ -1428,7 +1428,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk di data latihan belum punya minimum pesanan. Minta Manajer Pembelian & Gudang mengisi Minimum Pesanan di satu produk untuk mencobanya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1468,7 +1468,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l2 03 jumlah pesanan di bawah minimum pembelian moq pelanggan minta 2 unit padahal pemasok hanya melayani minimal 5 kenali yang tawarkan jalan keluarnya ke dan ajukan pengecualian bila memang perlu sales b2b industri manajer direksi purchasing sourcing persetujuan penawaran penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu penyetuju dipakai saat memesan lebih sedikit dari terkecil dilayani harus sudah ada produknya diisi gudang hasil akhir jumlahnya dinaikkan atau pengecualiannya disetujui dulu butuh sensor menawarkan pesanannya dikonfirmasi ketika menjawab perusahaan memilih membeli menyimpan 3 belum tentu laku membatalkan dijanjikan 1 mengisi tab satu produk latihan buat draf untuk itu dengan lalu simpan pitanya menyebut diminta naikkan menjadi hilang 4 setelah selesai angka minimumnya dikosongkan lagi isi sesuai permintaan baca tertulis jangan kirim menaikkan sampai sering kali harga satuannya juga baik setuju ubah langsung tetap kecil tanya apakah mau mengecualikan sisanya bisa lain klik tulis jawaban alasan estafet daftar tampil pertimbangkan siapa menanggung sisa barangnya sebelum setujui beri tahu bahwa ini supaya mereka tidak biasa dikirim tanpa pernah tertahan anda pemasoknya punya angkanya berlaku diajukan diubah masih mencapai diperlukan terjadi penyebab dilakukan pita tetapi menolak mengisinya terulang muncul stok semua diambil gugur sendiri terakhir menunggu keputusan membuka permintaannya hubungi penyetujunya menjanjikan ditawari soal barang"
+   "searchable_text": "slb l2 03 jumlah pesanan di bawah minimum pembelian moq pelanggan minta 2 unit padahal pemasok hanya melayani minimal 5 kenali yang tawarkan jalan keluarnya ke dan ajukan pengecualian bila memang perlu sales b2b industri manajer direksi purchasing sourcing persetujuan penawaran penjualan order pengajuan syarat khusus clickerp sale control approvals kendali dikerjakan oleh staf dibantu penyetuju dipakai saat memesan lebih sedikit dari terkecil dilayani harus sudah ada produknya diisi gudang hasil akhir jumlahnya dinaikkan atau pengecualiannya disetujui dulu butuh sensor menawarkan pesanannya dikonfirmasi ketika menjawab perusahaan memilih membeli menyimpan 3 belum tentu laku membatalkan dijanjikan 1 mengisi tab satu produk latihan buat draf untuk itu dengan lalu simpan pitanya menyebut diminta naikkan menjadi hilang 4 setelah selesai angka minimumnya dikosongkan lagi isi sesuai permintaan baca tertulis jangan kirim menaikkan sampai sering kali harga satuannya juga baik setuju ubah langsung tetap kecil tanya apakah mau mengecualikan sisanya bisa lain klik tulis jawaban alasan estafet daftar tampil pertimbangkan siapa menanggung sisa barangnya boleh misalnya pilih setujui beri tahu bahwa ini supaya mereka tidak biasa dikirim sebelum tanpa pernah tertahan anda pemasoknya punya angkanya berlaku mulai menaikkannya penawarannya diajukan mencapai diperlukan terjadi penyebab dilakukan pita tetapi menolak mengisinya terulang muncul stok semua diambil gugur sendiri dikurangi terakhir menunggu keputusan membuka permintaannya hubungi penyetujunya menjanjikan ditawari soal barang"
   },
   {
    "id": "SLB-L2-04",
@@ -1506,7 +1506,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda yang sudah berisi produk dan harga.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Diskon"
@@ -1550,7 +1550,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l2 04 harga di bawah batas ajukan diskon sebelum mengirim pelanggan menawar rendah dan sales tidak tahu apakah harganya masih boleh dilepas masukkan yang diminta lihat langsung ke penyetuju bila b2b industri manajer direksi khusus nego persetujuan penawaran penjualan order pengajuan clickerp quotation pi pricing approvals product intelligence mesin dikerjakan oleh staf dibantu dipakai saat penawarannya dikirim harus sudah ada draf berisi produk hasil akhir baru tercatat menulis kalau turun sepuluh persen saya pesan hari ini menjawab bisa lewat telepon kemudian bertanya ternyata menarik ucapannya atau perusahaan menjual rugi 1 buka satu milik anda lalu klik 2 ketik kecil baris statusnya naikkan pelan sampai berubah menjadi perlu 3 tutup jendelanya tanpa mengajukan isi barisnya untuk semua sekaligus baca status setiap berlaku berarti 4 terapkan selesai 5 pilih alasan tulis catatan 6 tunggu keputusannya setelah disetujui barunya masuk sendiri riwayat siap kirim estafet permintaannya muncul pekerjaan memutuskan memilih setujui tolak dengan keputusan lama tetap selama menunggu itu termasuk tadinya karena diputuskan layar mengingatkan diskonnya email whatsapp bahwa pesannya memakai mengirimnya termin dp jumlah minimum tertahan ikut diajukan dalam jendela sama catatannya wajib keduanya mengubah membatalkan pengajuannya supaya menyamai pesaing meminta rujukannya dari mana melihat biaya labanya tampil hanya atasannya juga terjadi penyebab dilakukan terkirim diklik peringatan kuning terlanjur kabari lagi tombol hilang pitanya batal diubah terbaru ditolak terlalu tawarkan barang pengganti minta jawaban sekarang belum membuka hubungi penyetujunya jangan menjanjikan pita sedang pdf sebutkan dipahami orang"
+   "searchable_text": "slb l2 04 harga di bawah batas ajukan diskon sebelum mengirim pelanggan menawar rendah dan sales tidak tahu apakah harganya masih boleh dilepas masukkan yang diminta lihat langsung ke penyetuju bila b2b industri manajer direksi khusus nego persetujuan penawaran penjualan order pengajuan clickerp quotation pi pricing approvals product intelligence mesin dikerjakan oleh staf dibantu dipakai saat penawarannya dikirim harus sudah ada draf berisi produk hasil akhir baru tercatat menulis kalau turun sepuluh persen saya pesan hari ini menjawab bisa lewat telepon kemudian bertanya ternyata menarik ucapannya atau perusahaan menjual rugi 1 buka satu milik anda lalu klik 2 ketik kecil baris statusnya naikkan pelan sampai berubah menjadi perlu 3 tutup jendelanya tanpa mengajukan isi barisnya untuk semua sekaligus baca status setiap berlaku berarti 4 terapkan selesai 5 pilih alasan tulis catatan 6 tunggu keputusannya setelah disetujui barunya masuk sendiri riwayat siap kirim estafet permintaannya muncul pekerjaan memutuskan mengubah min jumlah dulu memilih setujui tolak dengan keputusan mengikat adalah angka lebih diajukan lagi banyak pakai lama tetap selama menunggu itu termasuk tadinya karena diputuskan layar mengingatkan diskonnya email whatsapp bahwa pesannya memakai mengirimnya termin dp minimum tertahan ikut dalam jendela sama catatannya wajib keduanya membatalkan pengajuannya supaya menyamai pesaing meminta rujukannya dari mana melihat biaya labanya tampil hanya atasannya juga terjadi penyebab dilakukan terkirim diklik peringatan kuning terlanjur kabari tombol hilang pitanya batal diubah terbaru ditolak terlalu tawarkan barang pengganti minta jawaban sekarang belum membuka hubungi penyetujunya jangan menjanjikan pita sedang pdf sebutkan dipahami orang"
   },
   {
    "id": "SLB-L3-01",
@@ -1584,7 +1584,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran berstatus Penawaran Terkirim yang belum kedaluwarsa.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Diskon"
@@ -1624,7 +1624,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l3 01 pelanggan menawar tiga kali buat revisi tanpa nomor baru beberapa pdf beredar dan menyetujui versi yang sudah tidak berlaku ubah harga penawaran terkirim minta persetujuan diskon pastikan hanya terakhir bisa disetujui sales b2b industri admin cs nego quotation penjualan order pengajuan clickerp dikerjakan oleh staf diputuskan penyetuju dipakai saat meminta atau isi berbeda harus ada berstatus hasil akhir sama terbaru riwayat semua dalam dua minggu setiap membuat mengirim bagian pembelian lalu pertama padahal harganya berubah di sisi anda dokumen dengan laporan menghitungnya sebagai peluang 1 buka 2 pilih satu tanggal berlakunya belum lewat 3 catat nomornya setelah latihan itu tetap jangan klik kirim pada kontak memakai alamat email sungguhan penawarannya statusnya kembali draf stock status ikut menyesuaikan stok hari ini bila jumlah barangnya langsung barisnya untuk menurunkan ajukan disc bandingkan batas bawah 4 terapkan perlu alasannya estafet ke pengajuannya masuk membuka setujui tolak 5 lihat perubahan membandingkan dipegang 6 tercatat lama lagi 7 ulangi dari langkah sepakat konfirmasi diaktifkan tombol tampil mengklik penagihan datanya terkunci mengubah akan ditolak supaya sistem selalu selama direvisi membiarkan menggantung menahan pengiriman batasnya terlihat kolom jendela pengaju memutuskan sendiri pengajunya atasannya juga atasan seperti boleh paket manajer saja memuat hak administrator memberikannya terpisah termin dp tertahan diajukan penyetujunya masing lebih besar naik tingkat berikutnya terjadi penyebab dilakukan jadi isinya baris dulu diketik kembalikan karena masih menunggu sebelumnya tarik angkanya terlanjur batal batalkan diklik tunggu keputusan pesanan dikonfirmasi barunya membayar pembayaran sedang berjalan selesaikan pembayarannya bersama keuangan sebelum merevisi sejak kiriman pernah dikirim"
+   "searchable_text": "slb l3 01 pelanggan menawar tiga kali buat revisi tanpa nomor baru beberapa pdf beredar dan menyetujui versi yang sudah tidak berlaku ubah harga penawaran terkirim minta persetujuan diskon pastikan hanya terakhir bisa disetujui sales b2b industri admin cs nego quotation penjualan order pengajuan clickerp dikerjakan oleh staf diputuskan penyetuju dipakai saat meminta atau isi berbeda harus ada berstatus hasil akhir sama terbaru riwayat semua dalam dua minggu setiap membuat mengirim bagian pembelian lalu pertama padahal harganya berubah di sisi anda dokumen dengan laporan menghitungnya sebagai peluang 1 buka 2 pilih satu tanggal berlakunya belum lewat 3 catat nomornya setelah latihan itu tetap jangan klik kirim pada kontak memakai alamat email sungguhan penawarannya statusnya kembali draf stock status ikut menyesuaikan stok hari ini bila jumlah barangnya langsung barisnya untuk menurunkan ajukan disc bandingkan batas bawah 4 terapkan perlu alasannya estafet ke pengajuannya masuk membuka setujui tolak min boleh ia dulu 5 lihat perubahan membandingkan dipegang 6 tercatat lama lagi 7 ulangi dari langkah sepakat konfirmasi diaktifkan tombol tampil mengklik penagihan datanya terkunci mengubah akan ditolak supaya sistem selalu selama direvisi membiarkan menggantung menahan pengiriman batasnya terlihat kolom jendela pengaju memutuskan sendiri pengajunya atasannya juga atasan seperti paket manajer saja memuat hak administrator memberikannya terpisah termin dp tertahan diajukan penyetujunya masing lebih besar naik tingkat berikutnya terjadi penyebab dilakukan tetapi banyak tawarkan pakai jadi isinya baris diketik kembalikan karena masih menunggu sebelumnya tarik angkanya terlanjur batal batalkan diklik tunggu keputusan pesanan dikonfirmasi barunya membayar pembayaran sedang berjalan selesaikan pembayarannya bersama keuangan sebelum merevisi sejak kiriman pernah dikirim"
   },
   {
    "id": "SLB-L3-02",
@@ -1664,7 +1664,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan milik Anda yang belum difakturkan dan surat jalannya belum divalidasi.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order"
    ],
@@ -1879,7 +1879,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Scorecard satu sales yang punya target bulan ini dan puluhan penawaran terbuka.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Laporan Penjualan ▸ Scorecard Sales",
     "Insights ▸ Rekomendasi"
@@ -2037,7 +2037,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dossier Produk dengan saringan Dossier kurang dari 50%.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk"
@@ -2203,7 +2203,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Langganan ▸ Langganan. Saringan Dalam Proses sudah menyala dan berisi 41 kontrak kalibrasi berkala.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Langganan ▸ Langganan ▸ Langganan",
     "Langganan ▸ Langganan ▸ Penawaran"
@@ -2517,7 +2517,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran berstatus Penawaran mana pun. Cukup buka jendela kirimnya, lalu Buang.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Profil Sales Saya"
@@ -2600,7 +2600,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Nama perusahaan mana pun di Kontak, ditambah kata Tbk di belakangnya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kontak"
    ],
@@ -2632,7 +2632,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "ads l1 02 cek kontak ganda dan alamat sebelum membuat pelanggan baru yang sama tercatat dua kali sehingga riwayat piutangnya terpecah ketik namanya dulu lihat mirip supaya piutang satu tidak admin sales cs b2b industri finance ar ap tax duplikat npwp pic cabang clickerp partner dedupe address contacts anti 4 lapis lookup maps mesin engine dikerjakan oleh staf penjualan atau dibantu manajer bila sudah terlanjur dipakai saat ada harus nama perusahaannya lebih baik lagi dengan telepon email hasil akhir perusahaan sekali di bawahnya bagian pembelian sebuah pabrik menelepon padahal itu menjadi tiga tahun ejaan sedikit berbeda kini tunggakannya lama sedangkan pesanan barunya masuk ke terlihat bersih 1 buka salin 2 klik ditambah tbk lalu tekan tab panel duplicate radar muncul atas formulir pakai data untuk mengakhiri latihan tersimpan baca tandanya sangat hampir pasti orang mungkin perlu dibandingkan teleponnya 3 pilih salah membuka lamanya tambah sebagai memang lain tetap buat alasannya simpan alasan 5 tempel dari pesan urai periksa hasilnya terapkan dicentang estafet anda isi faktur pajak belum mengirimnya tulis catatan menanyakannya menagih bisa disimpan tanpa rekan dianggap hanya karena kantornya ponsel pribadi ditandai selalu ditolak kecuali nitku bawah induk cukup diketik 6 digit terakhirnya e mengubah apa pun sampai diklik terisi ditampilkan berdampingan mengganti juga diperiksa nomor milik akan terjadi penyebab dilakukan menyimpan dijawab tutup tombol beberapa ragu panelnya menampilkan kota daftar bandingkan serta aktif terdaftar nya kelurahan terbaca ditempel lengkap hilangkan centangnya sendiri kontaknya dibuat pemeriksaan ini laporkan digabungkan mencari menghubungi alamatnya punya provinsi"
+   "searchable_text": "ads l1 02 cek kontak ganda dan alamat sebelum membuat pelanggan baru yang sama tercatat dua kali sehingga riwayat piutangnya terpecah ketik namanya dulu lihat mirip supaya piutang satu tidak admin sales cs b2b industri finance ar ap tax duplikat npwp pic cabang clickerp partner dedupe address contacts anti 4 lapis lookup maps mesin engine dikerjakan oleh staf penjualan atau dibantu manajer bila sudah terlanjur dipakai saat ada harus nama perusahaannya lebih baik lagi dengan telepon email hasil akhir perusahaan sekali di bawahnya bagian pembelian sebuah pabrik menelepon padahal itu menjadi tiga tahun ejaan sedikit berbeda kini tunggakannya lama sedangkan pesanan barunya masuk ke terlihat bersih 1 buka salin 2 klik ditambah tbk lalu tekan tab panel duplicate radar muncul atas formulir pakai data untuk mengakhiri latihan tersimpan baca tandanya sangat hampir pasti orang mungkin perlu dibandingkan teleponnya 3 pilih salah membuka lamanya tambah sebagai memang lain tetap buat alasannya simpan alasan 5 tempel dari pesan urai periksa hasilnya terapkan dicentang estafet anda isi faktur pajak belum mengirimnya tulis catatan menanyakannya menagih bisa disimpan tanpa rekan dianggap hanya karena kantornya ponsel pribadi ditandai selalu ditolak kecuali nitku bawah induk cukup diketik 6 digit terakhirnya e mengubah apa pun sampai diklik terisi ditampilkan berdampingan nomor kedua whatsapp catat semuanya ikut dikenali mengetik mengganti juga diperiksa milik akan terjadi penyebab dilakukan menyimpan dijawab tutup tombol beberapa ragu panelnya menampilkan kota daftar bandingkan serta aktif terdaftar nya kelurahan terbaca ditempel lengkap hilangkan centangnya sendiri kontaknya dibuat pemeriksaan ini laporkan digabungkan mencari menghubungi alamatnya punya provinsi"
   },
   {
    "id": "ADS-L1-03",
@@ -2669,7 +2669,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket latihan buatan sendiri, tanpa pelanggan, supaya tidak ada email yang terkirim.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
@@ -2749,7 +2749,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran berstatus Penawaran Terkirim. Isi PO-nya boleh ditempel dari contoh di bagian 3.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran"
    ],
@@ -2816,7 +2816,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kontak perusahaan mana pun yang punya lebih dari satu lokasi. Tambahkan alamat proyek contoh, lalu arsipkan setelah selesai.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Penjualan ▸ Order ▸ Order"
@@ -2975,7 +2975,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Layanan Lapangan ▸ Tugas"
@@ -3053,7 +3053,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket yang sudah mendapat penilaian.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Rating Pelanggan"
    ],
@@ -3117,7 +3117,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan terkonfirmasi yang nomor PO pelanggannya terisi, untuk dicoba dicatat ulang.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
@@ -3239,7 +3239,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya minta ke gudang tanpa mengetik ulang sales cs teknisi qc kalibrasi logistik finance ar ap tax klaim helpdesk saya order inventaris produk lot penjualan penawaran clickerp stock repair barang dari peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca meminta manajer mengubah bila ada alasan khusus menawarkan luar staf menerima mengerjakan perbaikannya akuntan menagih dipakai saat melaporkan hasil akhirnya satu dengan keputusan yang punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 menyiapkan berseri sudah dikirim contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa seluruh menu tampil administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih pengiriman baca sampai dasar hitungan tanggal kirim sumber masa periksa keluhannya tertulis berbayar kabari sebelum estafet daftar lengkap lampirannya 4 tiba ordernya cocokkan label konfirmasi 5 setelah selesai catat suku cadang selesaikan atau 6 mengklik drafnya masuk aktivitas berisi jasanya harganya mintalah persetujuan dikerjakan keuangan disetujui ditagih seperti pesanan biasa 7 anda mendapat tiketnya tutup dihitung dibuat jadi berubah selama mengikuti diganti maupun mengubahnya lewat ubah alasannya wajib ditulis berjalan kali membuat kedua mengisi belum diteruskan penawarannya draf baru isinya ditambah ikut pesanannya diubah oleh berbeda selisihnya terjadi penyebab dilakukan ditemukan tanggalnya diketahui tercatat data tanyakan isi ditolak pelanggannya diisi menerimanya salesperson kontaknya jendela peringatan menyelesaikan cadangnya terpakai jumlah lagi segera datanya buktinya tempat lain atas perlakukan menulis beserta hitungannya sama"
+   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya minta ke gudang tanpa mengetik ulang sales cs teknisi qc kalibrasi logistik finance ar ap tax klaim helpdesk saya order inventaris produk lot penjualan penawaran clickerp stock repair barang dari peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca meminta manajer mengubah bila ada alasan khusus menawarkan luar staf menerima mengerjakan perbaikannya akuntan menagih dipakai saat melaporkan hasil akhirnya satu dengan keputusan yang punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 menyiapkan berseri sudah dikirim contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa seluruh menu tampil administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih pengiriman baca sampai dasar hitungan tanggal kirim sumber masa periksa keluhannya tertulis berbayar kabari sebelum estafet daftar lengkap lampirannya 4 tiba ordernya cocokkan label konfirmasi 5 setelah selesai catat suku cadang selesaikan atau 6 mengklik drafnya masuk aktivitas berisi jasanya harganya mintalah persetujuan dikerjakan keuangan disetujui ditagih seperti pesanan biasa 7 anda mendapat tiketnya tutup dihitung dibuat jadi berubah selama mengikuti mengirim kembali diservis mengulang hitungannya tetap penjualannya diganti maupun mengubahnya lewat ubah alasannya wajib ditulis berjalan kali membuat kedua mengisi belum diteruskan penawarannya draf baru isinya ditambah ikut pesanannya diubah oleh berbeda selisihnya terjadi penyebab dilakukan ditemukan tanggalnya diketahui tercatat data tanyakan isi ditolak pelanggannya diisi menerimanya salesperson kontaknya jendela peringatan menyelesaikan cadangnya terpakai jumlah lagi segera datanya buktinya tempat lain atas perlakukan menulis beserta sama"
   },
   {
    "id": "ADS-L4-01",
@@ -3274,7 +3274,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
@@ -3351,7 +3351,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan dengan saringan Tidak Cocok.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -3587,7 +3587,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan yang isian DP-nya terisi. Saring daftar Order dengan Uang Muka Belum Ditagih.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -3836,7 +3836,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
@@ -3930,7 +3930,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Bukti Potong PPh. Buka satu bukti yang sudah diterbitkan dan telusuri tagihannya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
@@ -4007,7 +4007,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -4101,7 +4101,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan pemasok untuk barang yang dipakai sendiri, bukan untuk dijual.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Item Jurnal",
@@ -4200,7 +4200,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan pemasok berstatus draf untuk jasa yang berlaku beberapa bulan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Beban Dibayar di Muka"
@@ -4281,7 +4281,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pelanggan instansi atau BUMN yang membayar tanpa PPN.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4369,7 +4369,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order pembelian yang pemasoknya meminta DP sebelum mengirim.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
@@ -4446,7 +4446,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu PDF tagihan yang teksnya bisa disorot dengan kursor.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -4593,7 +4593,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan pemasok yang nomor referensinya terisi, untuk dicoba dicatat ulang.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -4802,7 +4802,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan dengan Uang Muka berstatus Diterima dan barangnya belum dikirim.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4890,7 +4890,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Mutasi yang belum dicocokkan di Rekonsiliasi, bila ada.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
@@ -5041,7 +5041,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
@@ -5380,7 +5380,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat tagihan dari order pembelian yang barangnya sudah diterima, lalu naikkan harganya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -5702,7 +5702,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan Penawaran berstatus PPw Dikirim. Klik angka PPw Dikirim di atas daftar.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Permintaan Penawaran",
     "Insights ▸ Rekomendasi"
@@ -5779,7 +5779,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Barang di Perlu Dipesan Ulang yang tanggal Pesan Sebelum-nya berwarna merah.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -5854,7 +5854,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
@@ -6020,7 +6020,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Permintaan Discovery. Buka satu yang sudah selesai dan baca tab Kandidat & Perbandingan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -6821,7 +6821,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Data latihan belum memuat nomor seri. Terima dan kirim satu produk berseri lebih dulu.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot"
@@ -6887,7 +6887,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan berstatus Siap yang punya order pembelian.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Pembelian ▸ Order ▸ Order Pembelian"
@@ -7191,7 +7191,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan dari pemasok luar negeri yang sudah divalidasi, setelah Biaya Impor diaktifkan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
@@ -7704,7 +7704,7 @@
       "clickerp_helpdesk.group_helpdesk_user",
       "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
@@ -7713,7 +7713,7 @@
      "required_permissions": [
       "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
@@ -7949,7 +7949,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order di Shop Floor dengan saringan MO Siap menyala.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -8035,7 +8035,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Manufaktur ▸ Operasi ▸ Order Produksi. Buka satu order yang sudah selesai dan baca tab Komponen. Sensor di data latihan belum dilacak per nomor seri.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -8199,7 +8199,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order produksi yang sudah dikonfirmasi dan memuat work order. Bila tidak ada, buat satu untuk jumlah kecil.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Laporan ▸ Panel Kontrol",
@@ -8926,7 +8926,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kreatif ▸ Katalog & Brosur masih kosong. Buat satu katalog latihan berisi dua produk, klik Susun, dan jangan dirilis.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Produk Intelijen ▸ Kreatif ▸ Katalog & Brosur",
     "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
@@ -9244,7 +9244,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dokumen ▸ Konfigurasi ▸ Sentralisasi File. Ada dua belas aturan. Folder Layanan Pelanggan sudah berisi lampiran tugas lapangan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Dokumen ▸ Konfigurasi ▸ Sentralisasi File",
     "Dokumen ▸ Dokumen",
@@ -9332,7 +9332,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "WhatsApp ▸ Permintaan STOP"
@@ -9365,7 +9365,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "itm l2 06 pelanggan minta berhenti dikirimi whatsapp sudah lewat sales tetapi promosi berikutnya tetap terkirim dan nomornya dilaporkan hormati permintaannya hari itu juga bedakan antara semua pesan lalu simpan buktinya it digital markom b2b industri admin cs stop berlangganan opt out blokir jangan dihubungi kontak permintaan clickerp wa hub omnicrm dikerjakan oleh atau yang menerima dibantu pengelola untuk larangan dipakai saat meminta tidak lagi harus ada nomor pelanggannya maksud hasil akhir tercatat dilarang bisa dikirim seorang menulis ke salesnya tolong kirim promo mengiakan minggu depannya masuk memblokir melaporkan beberapa laporan seperti membuat perusahaan dibatasi 1 buka baca kolom sumbernya dari balasan dicatat staf 2 klik baru melihat isiannya keluar tanpa menyimpan tanyakan maksudnya dengan sopan diinginkan promosinya saja hanya kontaknya catat di bawah teleponnya konfirmasi selesai penawaran tagihan info pengiriman estafet bila mau sama sekali 3 cari nyalakan hubungi setelah pakai email telepon urusan pesanannya sendiri tersambung siapa pun membuka boleh mencatat mencabut nama pencatatnya tersimpan larangannya melekat pada lain ikut tertanda dicabut luar aplikasi dijaga hp pribadi mengirim jadi orangnya diberi tahu setiap perubahan beserta waktu sebagai bukti keluhan diatur terpisah menghentikan terjadi penyebab dilakukan punya dua satu keduanya bertanda mematikan tandanya berubah pikiran ingin pernyataannya secara tertulis tulis alasannya catatan sedang antre datang belum segera periksa apakah masih menunggu persetujuan tampil tanda benar"
+   "searchable_text": "itm l2 06 pelanggan minta berhenti dikirimi whatsapp sudah lewat sales tetapi promosi berikutnya tetap terkirim dan nomornya dilaporkan hormati permintaannya hari itu juga bedakan antara semua pesan lalu simpan buktinya it digital markom b2b industri admin cs stop berlangganan opt out blokir jangan dihubungi kontak permintaan clickerp wa hub omnicrm dikerjakan oleh atau yang menerima dibantu pengelola untuk larangan dipakai saat meminta tidak lagi harus ada nomor pelanggannya maksud hasil akhir tercatat dilarang bisa dikirim seorang menulis ke salesnya tolong kirim promo mengiakan minggu depannya masuk memblokir melaporkan beberapa laporan seperti membuat perusahaan dibatasi 1 buka baca kolom sumbernya dari balasan dicatat staf 2 klik baru melihat isiannya keluar tanpa menyimpan tanyakan maksudnya dengan sopan diinginkan promosinya saja hanya kontaknya catat di bawah teleponnya konfirmasi selesai penawaran tagihan info pengiriman estafet bila mau sama sekali 3 cari nyalakan hubungi setelah pakai email telepon urusan pesanannya sendiri tersambung siapa pun membuka boleh mencatat mencabut nama pencatatnya tersimpan larangannya berlaku lain ikut tertanda dicabut luar aplikasi dijaga hp pribadi mengirim jadi orangnya diberi tahu setiap perubahan beserta waktu sebagai bukti keluhan diatur terpisah menghentikan terjadi penyebab dilakukan punya dua satu keduanya bertanda mematikan tandanya berubah pikiran ingin pernyataannya secara tertulis tulis alasannya catatan sedang antre datang belum segera periksa apakah masih menunggu persetujuan tampil tanda benar"
   },
   {
    "id": "ITM-L2-07",
@@ -9558,7 +9558,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Penjualan ▸ Produk ▸ Produk"
@@ -9853,7 +9853,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Kandidat Duplikat berstatus menunggu tinjauan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
     "Kontak ▸ Kebersihan Duplikat ▸ Jejak Penggabungan"
@@ -9887,7 +9887,7 @@
      "FRIC-MRG-01"
     ]
    },
-   "searchable_text": "itm l3 04 menggabungkan kontak pelanggan yang tercatat dua kali satu punya sehingga piutangnya tampak kecil di masing dan batas kreditnya jebol satukan ternyata sama tanpa kehilangan pesanan tagihan riwayatnya it digital markom admin sales cs finance ar ap tax ganda gabung duplikat dobel bersih data kebersihan kandidat jejak penggabungan clickerp partner dedupe anti 4 lapis lookup maps dikerjakan oleh administrator dibantu penjualan memastikan keduanya memang orang atau perusahaan dipakai saat ditemukan pemasok harus sudah ada kepastian dari mengenal pelanggannya hasil akhir aktif memuat seluruh riwayat pt cv dengan nama terdaftar separuh pesanannya pertama lagi kedua keuangan menagih sementara lain menunggak tiga bulan 1 buka lalu baca kolom 2 klik bandingkan pada baris kolomnya batal membandingkan tidak mengubah apa pun bisa dibatalkan jadi jangan untuk latihan pindai sekarang bila kontaknya baru ditambahkan kerjakan npwp telepon emailnya lebih dulu hanya bernama mirip sering berbeda estafet ke tanyakan apakah benar badan usaha 3 bukan pasangan itu ditawarkan pilih dipertahankan tentukan nilai mana tiap 5 jumlah faktur pembayaran ikut pindah centang saya memeriksa pratinjau gabungkan 6 langsung terbuka periksa alamat terminnya jejaknya kalah diarsipkan dihapus email lamanya tetap dicari semua transaksi cetakan ulang dokumen lama memakai dibuat tersimpan akun pengguna digabung layarnya menjelaskan sebabnya walau pemiliknya terjadi penyebab dilakukan kandidatnya ribuan banyak sedikit demi mulai bertransaksi terlanjur melihat namanya hentikan transaksinya memisahkannya bantuan pengelola sistem terus dicek sebelum bagikan cek membuat help ads l1 02 pasangannya daftar tindakan aman muncul mencari bertambah penggabungannya"
+   "searchable_text": "itm l3 04 menggabungkan kontak pelanggan yang tercatat dua kali satu punya sehingga piutangnya tampak kecil di masing dan batas kreditnya jebol satukan ternyata sama tanpa kehilangan pesanan tagihan riwayatnya it digital markom admin sales cs finance ar ap tax ganda gabung duplikat dobel bersih data kebersihan kandidat jejak penggabungan clickerp partner dedupe anti 4 lapis lookup maps dikerjakan oleh administrator dibantu penjualan memastikan keduanya memang orang atau perusahaan dipakai saat ditemukan pemasok harus sudah ada kepastian dari mengenal pelanggannya hasil akhir aktif memuat seluruh riwayat pt cv dengan nama terdaftar separuh pesanannya pertama lagi kedua keuangan menagih sementara lain menunggak tiga bulan 1 buka lalu baca kolom 2 klik bandingkan pada baris kolomnya batal membandingkan tidak mengubah apa pun bisa dibatalkan jadi jangan untuk latihan pindai sekarang bila kontaknya baru ditambahkan kerjakan npwp telepon emailnya lebih dulu hanya bernama mirip sering berbeda estafet ke tanyakan apakah benar badan usaha 3 bukan pasangan itu ditawarkan pilih dipertahankan tentukan nilai mana tiap 5 jumlah faktur pembayaran ikut pindah centang saya memeriksa pratinjau gabungkan 6 langsung terbuka periksa alamat terminnya jejaknya kalah diarsipkan dihapus email kode lamanya tetap dicari semua transaksi cetakan ulang dokumen lama memakai dibuat tersimpan akun pengguna digabung layarnya menjelaskan sebabnya walau pemiliknya terjadi penyebab dilakukan kandidatnya ribuan banyak sedikit demi mulai bertransaksi terlanjur melihat namanya hentikan transaksinya memisahkannya bantuan pengelola sistem terus dicek sebelum bagikan cek membuat help ads l1 02 pasangannya daftar tindakan aman muncul mencari bertambah penggabungannya"
   },
   {
    "id": "ITM-L3-05",
@@ -9987,7 +9987,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Ringkasan",
     "Penjualan ▸ Order ▸ Penawaran",
@@ -12730,7 +12730,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Karyawan contoh dengan proses keluar yang sudah dijadwalkan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Hak Akhir",
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
@@ -13660,7 +13660,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -13692,11 +13692,11 @@
    ],
    "friction": {
     "friction_level": "smooth",
-    "current_step_count": 5,
+    "current_step_count": 6,
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali tetapkan satu untuk semua penawaran lalu tentukan memutuskan pengecualiannya manajer direksi finance ar ap tax b2b industri uang muka penyetuju penjualan konfigurasi kendali order pengajuan khusus clickerp sale control approvals persetujuan diputuskan oleh atau dibantu keuangan tahu berapa lama sanggup ditunggu penyetujunya ditunjuk administrator atas keputusan dipakai saat awal pemakaian kali kebijakan berubah hasil akhir sesuai berjalan sisanya menunggu tempo 30 hari rekannya 90 kepada pelanggan mirip baru uangnya kunjung masuk 1 buka baca berlaku 2 dengan akun buat ganti terminnya menjadi lebih pesan muncul 3 kembalikan pesannya hilang sepakati pelunasan persen pengecualian tunjuk sedikitnya dua orang isi minta mengisi 4 syaratnya memang berbeda kontaknya di tab purchase tandai ini 5 beri barunya tanggal berlakunya estafet ke luar menampilkan ajukan menulis alasannya ditahan hanya longgar kecil jumlah bawah minimum pesanan ketat langsung jalan mengalahkan umum bisa mengubahnya draf mengikuti sudah dikirim tetap memakai perubahan tercatat riwayat halamannya nilai mengubah diisi produknya bukan halaman terjadi penyebab dilakukan dapat menunjuk dirinya menambahkannya banyak mendadak perlu standarnya saja diperketat sebelum putuskan pengajuannya bersama sama disetujui terlalu umumnya longgarkan layak alasan seorang diketahui kontak mencatat pengubahnya tetapi lihat tanyakan tulis catatan otomatis keduanya tugasnya punya tertulis"
+   "searchable_text": "mgt l4 01 atur standar termin dp dan siapa yang boleh menyetujui setiap sales memberi syarat pembayaran sendiri sehingga risiko piutang tidak terkendali tetapkan satu untuk semua penawaran lalu tentukan memutuskan pengecualiannya manajer direksi finance ar ap tax b2b industri uang muka penyetuju penjualan konfigurasi kendali order pengajuan khusus clickerp sale control approvals persetujuan diputuskan oleh atau dibantu keuangan tahu berapa lama sanggup ditunggu penyetujunya ditunjuk administrator atas keputusan dipakai saat awal pemakaian kali kebijakan berubah hasil akhir sesuai berjalan sisanya menunggu tempo 30 hari rekannya 90 kepada pelanggan mirip baru uangnya kunjung masuk 1 buka baca berlaku 2 dengan akun buat ganti terminnya menjadi lebih pesan muncul 3 kembalikan pesannya hilang sepakati pelunasan persen pengecualian tunjuk sedikitnya dua orang isi minta mengisi 4 syaratnya memang berbeda kontaknya di tab purchase tandai ini 5 bagian bertahap pilih arti barang siap apakah pengiriman ditahan sampai lunas indent sejak kapan dihitung 6 beri barunya tanggal berlakunya estafet ke luar menampilkan ajukan menulis alasannya ia menetapkan minimum lain sebelum angka itu mengikat hanya longgar kecil jumlah bawah pesanan ketat langsung jalan mengalahkan umum bisa mengubahnya draf mengikuti sudah dikirim tetap memakai perubahan tercatat riwayat halamannya nilai mengubah diisi produknya bukan halaman terjadi penyebab dilakukan dapat menunjuk dirinya menambahkannya banyak mendadak perlu standarnya saja diperketat putuskan pengajuannya bersama sama disetujui terlalu umumnya longgarkan layak alasan seorang diketahui kontak mencatat pengubahnya tetapi lihat tanyakan tulis catatan otomatis keduanya tugasnya punya tertulis"
   },
   {
    "id": "MGT-L4-02",
@@ -13734,7 +13734,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Di Rekomendasi, pilih Tim saya lalu cari kata menunggak.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Insights ▸ Rekomendasi",
     "CRM ▸ Penjualan ▸ Pelanggan",
@@ -14306,7 +14306,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Bagian Alasan Kalah di Laporan Tim berisi contoh alasan dan jumlah yang tidak dicatat.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Laporan Penjualan ▸ Laporan Tim",
     "CRM ▸ Penjualan ▸ Pipeline Saya",
@@ -14744,7 +14744,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian kebutuhan inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor pesanannya barangnya 7 centang indentnya sendiri peringatan atas 8 sesuaikan perkiraan kedatangan dengan janji mengirimnya packing list isi resi tibanya melihat statusnya 9 validasi 10 jendela berangkat punya 11 datang mutunya penerimaannya langsung dipesankan sisa 12 pemberitahuan otomatis berubah 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan tanpa sama selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat membuka harga beli lihat pasokan pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut sumber kedua berstatus selesai seluruh"
+   "searchable_text": "e2e l3 01 ready indent syarat khusus po impor kirim parsial pelunasan sebagian barang siap dan diimpor tiap bagian memegang jadwal tagihan berbeda satu pesanan berisi ikuti khususnya uang muka dua kali sampai faktur akhirnya lunas lintas peran sales b2b industri manajer direksi purchasing sourcing gudang logistik finance ar ap tax dp backorder penjualan order penawaran pengajuan pembelian kebutuhan inventaris overview keuangan akuntansi pelanggan pembayaran clickerp quotation sale control stock purchase account kendali and warehouse management penagihan tugasnya di alur ini staf menyusun meminta menagih mengabari penyetuju memutuskan tempo atau luar batas akuntan memosting mencatat memesan ke pemasok mengirim dalam tahap menerima dipakai saat yang ada harus hasil pengiriman sisanya semua tertaut sebuah pabrik alat rak lain perlu sebulan dari mereka minta 60 hari bersedia membayar menjanjikan tanggal untuk semuanya menunggu kabar lengkap tidak tahu mana sudah ditagih buat bertanda pilih termin lebih panjang biasanya supaya muncul siapkan akun 1 susun penawarannya status mengikuti stok bila cukup beserta jumlah harinya belum ganti teksnya hanya memberi waktu 2 pita permintaan persetujuan klik ajukan tulis alasannya estafet pengajuannya masuk bisa dikirim dikonfirmasi 3 baca alasan nilai temponya lalu setujui tolak 4 setelah setuju konfirmasi diaktifkan tombol itu baru tampil anda mengklik menyetujui datanya 5 pastikan pilihannya persentase persennya terisi drafnya mukanya masih draf 6 buka periksa jumlahnya uangnya bayar menjadi diterima pembayarannya dicocokkan kabari sebut nomor pesanannya barangnya 7 centang indentnya sendiri peringatan atas 8 sesuaikan perkiraan kedatangan dengan janji mengirimnya packing list isi resi tibanya melihat statusnya 9 validasi 10 jendela berangkat punya 11 datang mutunya penerimaannya langsung dipesankan sisa 12 pemberitahuan otomatis bertahap berubah tanpa 13 biasa dikurangkan 14 pelunasannya tertahan diputuskan menolak mendahului keputusan ikut tertagih dihitung konfirmasinya diisi didahulukan jatuh perusahaan menahan pengaturan menyala ditolak jalan keluarnya pesan sama selalu berikutnya jadi jangan menguranginya lagi tangan menjaga kiriman memilih berarti dianggap batal mundur dikabarkan lewat insights melewati kirimnya kolom daftar menampilkan tanggalnya nilainya sebelum terjadi penyebab dilakukan ditransfer tetapi fakturnya mencocokkannya rekonsiliasi tertulis lama pun ketik lamanya misalnya 45 mengisi pemasoknya jendelanya ditutup terburu buru beri dipegang namanya biru pemegangnya admin membuat membuka harga beli lihat pasokan pada baris membatalkan impornya berjalan hubungi mengubah mungkin disetujui dipesan menyebut sumber kedua berstatus selesai seluruh"
   },
   {
    "id": "E2E-L3-02",
@@ -15066,7 +15066,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman alat kualitas air yang sudah selesai dan difakturkan, dengan barang yang dibeli lewat order pembelian.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
     "Pembelian ▸ Order ▸ Klaim Pemasok",
@@ -15725,7 +15725,7 @@
       "clickerp_helpdesk.group_helpdesk_user",
       "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
@@ -15734,7 +15734,7 @@
      "required_permissions": [
       "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {

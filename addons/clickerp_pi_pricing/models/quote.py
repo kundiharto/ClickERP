@@ -78,13 +78,13 @@ class SaleOrderLine(models.Model):
         return super().write(vals)
 
     def _pi_override_valid(self):
-        """Override berlaku hanya untuk baris ini, produk, pelanggan, satuan, dan jumlah yang sama, pada harga yang disetujui atau lebih tinggi."""
+        """Override berlaku hanya untuk baris ini, produk, pelanggan, dan satuan yang sama, dalam jumlah dan pada harga yang disetujui atau lebih tinggi."""
         self.ensure_one()
         override = self.sudo().pi_price_override_id
         if override.state != 'approved' or override.line_id.sale_line_id not in (self.browse(), self):
             return False
         same = (override.product_tmpl_id == self.product_id.product_tmpl_id and override.partner_id == self.order_id.partner_id
-                and override.uom_id == self.product_uom_id and D(override.qty) == D(self.product_uom_qty))
+                and override.uom_id == self.product_uom_id and override._allows_qty(self.product_uom_qty))
         requested = override.requested_price
         if override.currency_id != self.currency_id:
             requested = override.currency_id._convert(requested, self.currency_id, self.company_id, override.decided_at.date())

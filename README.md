@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 106" src="https://img.shields.io/badge/Modul-106-6552c8?style=flat-square">
+<img alt="Modul: 108" src="https://img.shields.io/badge/Modul-108-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,9 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 07.43 WIB | **Kontak, penawaran, dan PO siap untuk pemakaian harian.** Beberapa nomor dan email per kontak, harga terakhir di baris penawaran, kode pelanggan otomatis, surat PO berformat perusahaan, dan garansi yang tidak terulang setelah servis. [Panduan](CHANGELOG.md) |
+| 29 Desember 2026, 07.43 WIB | **Pengajuan diskon dan termin bisa disetujui dengan angka lain.** Penyetuju menetapkan harga, jumlah minimal, termin, atau DP-nya, dan angka itu yang mengikat. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
+| 29 Desember 2026, 07.43 WIB | **DP dulu, lunas saat barang siap.** Tiap tahap ditagih saat kejadiannya tercapai, pelanggan dikabari, dan pengiriman bisa ditahan sampai lunas. Ready hanya menghitung lokasi siap jual. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap) |
 | 29 Desember 2026, 05.58 WIB | **Alat sewa punya jadwal sendiri.** Pilih alat dan tanggalnya di penawaran. Bentrok ditolak, tanggal kembali diingatkan, dan deposit tercatat sebagai titipan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat) |
 | 29 Desember 2026, 01.17 WIB | **Perubahan data penting tercatat.** Siapa mengubah rekening, harga, hak akses, atau pengaturan, dan berapa nilai sebelumnya. Catatannya disegel dan disalin ke luar database. [Panduan](docs/modul/fondasi.md#log-perubahan) |
 | 29 Desember 2026, 01.17 WIB | **Jadwal Pembayaran dan tagihan rutin.** Utang tersusun per minggu, tanggalnya bisa dipindahkan, dan draf tagihan sewa atau internet disiapkan sendiri. Bukti Jurnal juga bisa dicetak. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran) |
@@ -29,9 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 28 Desember 2026, 23.38 WIB | **Uang keluar, jurnal manual, dan batas kredit terkendali.** Yang mencapai batas menunggu persetujuan orang lain, dan riwayat jurnalnya bisa dikunci. Bawaannya mati dan diatur di satu halaman. [Panduan](docs/modul/keuangan.md#kendali-keuangan) |
 | 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
 | 28 Desember 2026, 20.58 WIB | **Packing list untuk beberapa PO.** Isi kiriman, resi, dan perkiraan tibanya dicatat sekali, terbaca di pesanan pelanggan, lalu diterima Gudang sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
-| 28 Desember 2026, 20.00 WIB | **Panduan kerja sehari-hari, kini bergambar dan bisa dibaca di situs.** 157 kasus dicari menurut masalah atau peran, dengan isi yang sama seperti di aplikasi. [Buka panduannya](https://kundiharto.github.io/ClickERP/panduan/) |
-| 28 Desember 2026, 19.40 WIB | **Setoran, piutang macet, dan peluang yang kalah tertutup rapi.** BPJS dan PPh 21 dihitung sendiri tiap bulan, piutang dihapus dengan persetujuan, dan satu alasan menutup penawaran beserta peluangnya. Auditor juga bisa diberi akun yang hanya membaca. [Panduan](CHANGELOG.md#28-desember-2026) |
-| 28 Desember 2026, 19.14 WIB | **Aturan masuk dalam satu halaman.** Kode dari ponsel per peran, kunci layar, dan aturan kata sandi. Bawaannya mati sampai administrator memilihnya. [Panduan](docs/modul/fondasi.md#keamanan-masuk) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,10 +89,10 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-106 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+108 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
-<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 20 modul</summary>
+<summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -113,6 +113,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Biaya Impor ke Nilai Stok**<br><sub><code>clickerp_landed_cost</code></sub> | Ongkos kirim dan bea masuk dibagi ke nilai barang yang diterima | [Baca](docs/modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | **Pembayaran Batch**<br><sub><code>clickerp_payment_batch</code></sub> | Pembayaran berkelompok dan berkas untuk bank | [Baca](docs/modul/keuangan.md#pembayaran-batch) |
 | **Kendali Keuangan**<br><sub><code>clickerp_finance_control</code></sub> | Persetujuan pembayaran keluar, jurnal manual, dan nota kredit, serta jejak audit, dalam satu halaman | [Baca](docs/modul/keuangan.md#kendali-keuangan) |
+| **Format Order Pembelian**<br><sub><code>clickerp_purchase_print</code></sub> | Surat order pembelian berformat perusahaan, dengan syarat dan kolom tanda tangan | [Baca](docs/modul/keuangan.md#format-order-pembelian) |
 | **Pencocokan Tagihan Vendor**<br><sub><code>clickerp_purchase_match</code></sub> | Tagihan dibandingkan dengan order dan barang diterima | [Baca](docs/modul/keuangan.md#pencocokan-tagihan-vendor) |
 | **Kurs Otomatis**<br><sub><code>clickerp_currency_rate</code></sub> | Kurs harian Bank Indonesia masuk sendiri ke tabel kurs | [Baca](docs/modul/keuangan.md#kurs-otomatis) |
 | **Digitalisasi Faktur**<br><sub><code>clickerp_invoice_ai</code></sub> | Tagihan vendor dari PDF atau gambar menjadi draf | [Baca](docs/modul/keuangan.md#digitalisasi-faktur) |
@@ -138,7 +139,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 22 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 23 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -146,6 +147,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, status stok yang mengikuti stok sebenarnya, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
 | **Permintaan dari Situs**<br><sub><code>clickerp_website_crm</code></sub> | Formulir kontak di situs langsung menjadi peluang di CRM dengan penanggung jawabnya | [Baca](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
 | **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, minimum pesanan, tunggakan, dan batas kredit di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
+| **Termin Bertahap**<br><sub><code>clickerp_payment_stage</code></sub> | Pembayaran menurut kejadian, misalnya lunas saat barang siap, beserta penahan kirim dan pengingat untuk Keuangan, Pembelian, dan pelanggan | [Baca](docs/modul/penjualan-layanan.md#termin-bertahap) |
 | **Konfirmasi Order**<br><sub><code>clickerp_order_confirm</code></sub> | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi, lewat WhatsApp, email, atau portal | [Baca](docs/modul/penjualan-layanan.md#konfirmasi-order) |
 | **Pasokan Pesanan**<br><sub><code>clickerp_order_supply</code></sub> | Status tiap barang di pesanan, PO dari kebutuhan pesanan, dan packing list yang memuat beberapa PO | [Baca](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 | **Sewa Alat**<br><sub><code>clickerp_rental</code></sub> | Jadwal sewa per unit alat, serah terima dengan foto, pengingat kembali, dan deposit sebagai titipan | [Baca](docs/modul/penjualan-layanan.md#sewa-alat) |
@@ -153,7 +155,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Laporan Penjualan**<br><sub><code>clickerp_sales_marketing_report</code></sub> | Target, scorecard, funnel, laba, piutang, dan risiko pelanggan dari dokumen yang ada, dengan laporan bulanan yang bisa dikunci | [Baca](docs/modul/penjualan-layanan.md#laporan-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
-| **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman | [Baca](docs/partner-dedupe-and-places.md) |
+| **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman, serta beberapa nomor dan email untuk satu kontak | [Baca](docs/partner-dedupe-and-places.md) |
 | **Anti-Duplikat Produk**<br><sub><code>clickerp_product_dedupe</code></sub> | Menemukan produk dan kategori yang ganda, lalu menggabungkannya tanpa mengubah pembukuan dan nilai stok | [Baca](docs/duplikat-produk.md) |
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
 | **Inquiry dari WhatsApp**<br><sub><code>clickerp_inquiry_chat</code></sub> | Pesan pelanggan yang dipilih langsung menjadi Inquiry, tanpa disalin | [Baca](docs/modul/penjualan-layanan.md#mengambil-inquiry-dari-whatsapp) |

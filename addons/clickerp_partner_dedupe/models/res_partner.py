@@ -55,7 +55,7 @@ class ResPartner(models.Model):
     duplicate_override_note = fields.Text('Catatan override duplikat', copy=False)
     merged_into_id = fields.Many2one('res.partner', string='Digabung ke', index='btree_not_null', copy=False, readonly=True,
                                      ondelete='set null')
-    partner_alias_ids = fields.One2many('partner.alias', 'partner_id', string='Alias')
+    partner_alias_ids = fields.One2many('partner.alias', 'partner_id', string='Alias', bypass_search_access=True)     # ikut dicari oleh siapa pun yang boleh mencari kontaknya
 
     # ---- bidang bayangan (turunan, hanya untuk pencocokan)
     name_normalized = fields.Char('Nama ternormalisasi', compute='_compute_dedupe_fields', store=True, readonly=True)

@@ -23,7 +23,7 @@ required_permissions: [mrp.group_mrp_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Order di Shop Floor dengan saringan MO Siap menyala."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

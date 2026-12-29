@@ -75,6 +75,31 @@ class SaleOrderLine(models.Model):
                 held |= line
         return held
 
+    def _quote_discount_of(self, price_unit, price):
+        """Persen potongan dari harga satuan baris ini, dibulatkan."""
+        self.ensure_one()
+        full = self.price_unit or price_unit
+        return round(min(max((1 - price / full) * 100, 0.0), 100.0), 2) if full else 0.0
+
+    def _quote_agreed(self):
+        """Harga yang disetujui penyetuju dan masih menjadi dasar baris ini, atau kosong."""
+        self.ensure_one()
+        override = self.sudo().pi_price_override_id
+        return override if (override.state == 'approved' and override.min_qty and override.product_tmpl_id == self.product_id.product_tmpl_id
+                            and override.uom_id == self.product_uom_id and override.partner_id == self.order_id.partner_id) else override.browse()
+
+    def _quote_agreed_text(self):
+        """“Mesin A: harga khususnya disetujui untuk minimal 10 Unit”, untuk baris yang tertahan karena jumlahnya."""
+        texts = []
+        for line in self:
+            agreed = line._quote_agreed()
+            if not agreed or agreed._allows_qty(line.product_uom_qty):
+                continue
+            low = line.product_uom_id.compare(line.product_uom_qty, agreed.min_qty) < 0
+            text = self.env._('harga khusus %(p)s disetujui untuk minimal %(q)s %(u)s') if low else self.env._('harga khusus %(p)s disetujui untuk maksimal %(q)s %(u)s')
+            texts.append(text % {'p': line.product_id.name, 'q': f'{agreed.min_qty if low else agreed.max_qty:.4f}'.rstrip('0').rstrip('.'), 'u': line.product_uom_id.name})
+        return ' ' + self.env._('Catatan: %s.', '; '.join(texts)) if texts else ''
+
     def _quote_change_is_safe(self, old):
         """Benar bila baris pesanan terkonfirmasi ini tidak lebih berisiko daripada isinya sebelum diubah (`old`)."""
         self.ensure_one()
@@ -83,6 +108,8 @@ class SaleOrderLine(models.Model):
         if self.currency_id.compare_amounts(self._quote_net_price(), old['price']) < 0:
             return False
         change = self.product_uom_id.compare(self.product_uom_qty, old['qty'])
+        if change and self._quote_agreed()[:1] and not self._pi_override_valid():
+            return False    # jumlahnya keluar dari yang disetujui penyetuju
         # Jumlah yang berkurang menaikkan batasnya. Yang sejak awal sudah di bawah batas tidak ditahan lagi karenanya.
         return not change or change < 0 and self._quote_limit(old['price'], old['qty'])['below']
 
@@ -182,7 +209,7 @@ class SaleOrder(models.Model):
         if not lines:
             return False
         return self.env._('Harga di bawah batas: %s. Klik “Ajukan Diskon”, atau naikkan harganya, sebelum penawaran dikirim atau dikonfirmasi.',
-                          ', '.join(dict.fromkeys(lines.product_id.mapped('name'))))
+                          ', '.join(dict.fromkeys(lines.product_id.mapped('name')))) + lines._quote_agreed_text()
 
     def _quote_check_hold(self, states=('draft', 'sent')):
         """Hanya untuk pengguna internal. Pelanggan di portal hanya bisa menyetujui penawaran yang sudah lolos dan terkirim."""
@@ -240,7 +267,7 @@ class SaleOrder(models.Model):
             return False
         return self.env._('Harga di bawah batas: %s. Pesanan ini sudah dikonfirmasi, jadi harganya hanya dapat turun lewat “Ajukan Diskon”. '
                           'Untuk barang baru atau jumlah lain, simpan dulu dengan harga normal, lalu ajukan diskonnya.',
-                          ', '.join(dict.fromkeys(held.product_id.mapped('name'))))
+                          ', '.join(dict.fromkeys(held.product_id.mapped('name')))) + held._quote_agreed_text()
 
     def _log_price_changes(self, before):
         self.ensure_one()
@@ -275,6 +302,47 @@ class SaleOrder(models.Model):
         for request in pending:
             if request._mismatch():
                 request._invalidate()
+
+    # ------------------------------------------------------------------ harga yang disetujui untuk jumlah lain
+    discount_offer_note = fields.Char(compute='_compute_discount_offer_note', compute_sudo=True)
+
+    def _discount_offers(self):
+        """Baris pengajuan yang disetujui tetapi belum dipakai karena jumlah pesanannya tidak cocok. Pengajuan yang lebih baru menggantikannya."""
+        self.ensure_one()
+        offers, seen = self.env['clickerp.quotation.discount.line'].sudo(), set()
+        if self.state not in ('draft', 'sent', 'sale') or self.state == 'sale' and self.locked:
+            return offers
+        for request in self.sudo().discount_ids.filtered(lambda d: d.state in ('pending', 'approved', 'direct')).sorted('id', reverse=True):
+            for row in request.line_ids:
+                line = row.order_line_id
+                if not line or line.id in seen:
+                    continue
+                seen.add(line.id)
+                if (request.state == 'approved' and not row.applied and (line.product_id, line.product_uom_id) == (row.product_id, row.uom_id)
+                        and (request.partner_id, request.currency_id) == (self.partner_id, self.currency_id) and not (self.state == 'sale' and line.qty_invoiced)):
+                    offers |= row
+        return offers
+
+    @api.depends('state', 'partner_id', 'currency_id', 'discount_ids.state', 'discount_ids.line_ids.applied', 'order_line.product_id', 'order_line.product_uom_id')
+    def _compute_discount_offer_note(self):
+        for order in self:
+            rows = order._discount_offers() if order.id else ()
+            order.discount_offer_note = rows and '; '.join(
+                self.env._('%(p)s %(price)s, %(terms)s', p=row.product_id.name, price=formatLang(self.env, row.ok_price, currency_obj=row.currency_id), terms=row._ok_text())
+                for row in rows) or False
+
+    def action_use_approved_price(self):
+        """Sales menerima jumlah yang diwajibkan penyetuju: jumlahnya disesuaikan dan harganya dipakai sekaligus."""
+        self.ensure_one()
+        self.check_access('write')
+        self.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [self.id])
+        self.invalidate_recordset(['state', 'locked'])
+        rows = self._discount_offers()
+        if not rows:
+            raise UserError(self.env._('Tidak ada lagi harga yang disetujui untuk dipakai. Muat ulang halamannya.'))
+        for request, group in rows.grouped('discount_id').items():
+            request._apply(group)
+        return True
 
     # ------------------------------------------------------------------ mengajukan
     def _discount_lines(self):

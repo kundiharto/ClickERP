@@ -294,3 +294,91 @@ class TestStockStatus(TransactionCase):
         self.assertEqual(self._days(order), 45, 'baris lama tidak ikut bergeser')
         order.order_line[:1].product_uom_qty = 3
         self.assertEqual(order.order_line[:1].customer_lead, 45)
+
+    # ------------------------------------------------------------------ hanya lokasi siap jual
+    def _place(self, name, parent=None, **vals):
+        return self.env['stock.location'].create({'name': name, 'usage': 'internal', 'location_id': (parent or self.warehouse.lot_stock_id).id, **vals})
+
+    def _put(self, place, qty):
+        self.env['stock.quant']._update_available_quantity(self.product, place, qty)
+        self.env.invalidate_all()
+
+    def test_50_goods_still_being_received_are_not_ready(self):
+        self.warehouse.write({'reception_steps': 'three_steps', 'delivery_steps': 'pick_pack_ship'})
+        order = self._order((self.product, 2))
+        for name in ('wh_input_stock_loc_id', 'wh_qc_stock_loc_id', 'wh_output_stock_loc_id', 'wh_pack_stock_loc_id'):
+            self.assertFalse(self.warehouse[name].sale_ready, name)
+            self._put(self.warehouse[name], 5)
+            self.assertEqual(order.order_line.quote_stock_status, 'Indent 45 hari', name)
+        self.assertEqual(self.product.with_context(warehouse_id=self.warehouse.id).qty_available, 20, 'hitungan stok biasa tidak berubah')
+        self._put(self._place('Rak Uji'), 5)
+        self.assertEqual(order.order_line.quote_stock_status, 'Ready')
+
+    def test_51_a_place_can_be_marked_not_for_sale(self):
+        demo = self._place('Unit Demo Uji')
+        inside = self._place('Etalase', demo)
+        self._put(inside, 5)
+        order = self._order((self.product, 2))
+        self.assertEqual(order.order_line.quote_stock_status, 'Ready')
+        demo.sale_ready = False
+        self.env.invalidate_all()
+        self.assertEqual(order.order_line.quote_stock_status, 'Indent 45 hari', 'sublokasinya ikut')
+        self.assertEqual(self.env['clickerp.wa.adapter']._read(order)['facts']['stock'], 'indent')
+
+    def test_52_delivery_takes_only_sellable_goods(self):
+        demo = self._place('Unit Demo Uji', sale_ready=False)
+        self._put(demo, 5)
+        order = self._order((self.product, 2))
+        self._confirm(order)
+        move = order.order_line.move_ids
+        move._action_assign()
+        self.assertEqual((move.state, move.quantity), ('confirmed', 0), 'unit demo tidak ikut terkirim')
+        self.assertLess(move.forecast_availability, 0, 'Pembelian tetap tahu barangnya kurang')
+        self._put(self._place('Rak Uji'), 2)
+        move._action_assign()
+        self.assertEqual((move.state, move.move_line_ids.location_id.name), ('assigned', 'Rak Uji'))
+
+    def test_53_other_moves_may_still_use_it(self):
+        demo = self._place('Bahan Uji', sale_ready=False)
+        self._put(demo, 5)
+        move = self.env['stock.move'].create({'product_id': self.product.id, 'product_uom_qty': 3, 'location_id': self.warehouse.lot_stock_id.id,
+                                              'location_dest_id': self.env.ref('stock.stock_location_customers').id, 'picking_type_id': self.warehouse.int_type_id.id})
+        move._action_confirm()
+        move._action_assign()
+        self.assertEqual(move.state, 'assigned')
+
+    def test_55_goods_in_reception_still_count_as_coming(self):
+        """Kalau tidak, Pembelian memesan lagi barang yang sudah datang tetapi belum dipindah ke rak."""
+        self.warehouse.reception_steps = 'two_steps'
+        order = self._order((self.product, 2))
+        self._confirm(order)
+        move = order.order_line.move_ids
+        self.assertLess(move.forecast_availability, 0)
+        self._put(self.warehouse.wh_input_stock_loc_id, 2)
+        self.assertGreaterEqual(move.forecast_availability, 0)
+        move._action_assign()
+        self.assertNotEqual(move.state, 'assigned', 'tetapi belum boleh diambil')
+
+    def test_56_ready_goods_do_not_wait_for_the_product_lead(self):
+        self._stock(5)
+        order = self._order((self.product, 2))
+        days = lambda: (order.expected_date.date() - fields.Datetime.now().date()).days
+        self.assertEqual((order.order_line.quote_stock_status, days()), ('Ready', 0))
+        self._confirm(order)
+        self.assertEqual((order.order_line.customer_lead, days()), (0, 0))
+        order._action_cancel()
+        order.action_draft()
+        self.assertEqual(order.order_line.customer_lead, 45, 'dihitung ulang dari stok saat dikonfirmasi lagi')
+        line = self._order((self.product, 1))
+        line.order_line.customer_lead = 5
+        self._confirm(line)
+        self.assertEqual(line.order_line.customer_lead, 5, 'yang diisi sales tidak ditimpa')
+
+    def test_54_whole_warehouse(self):
+        self._stock(5)
+        order = self._order((self.product, 2))
+        self.warehouse.sale_ready = False
+        self.env.invalidate_all()
+        self.assertEqual(order.order_line.quote_stock_status, 'Indent 45 hari')
+        new = self.env['stock.warehouse'].create({'name': 'Gudang Baru Uji', 'code': 'GBU'})
+        self.assertEqual((new.sale_ready, new.lot_stock_id.sale_ready, new.wh_input_stock_loc_id.sale_ready), (True, True, False))

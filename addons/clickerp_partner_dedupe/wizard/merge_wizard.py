@@ -159,6 +159,14 @@ class PartnerSafeMergeWizard(models.TransientModel):
                           'note': env._('Dari kontak digabung #%s', loser.id)})
             added.append(f'{kind}: {value}')
 
+        # Tanda WhatsApp pemenang tidak boleh digeser nomor kontak yang digabung
+        if survivor.whatsapp_number or survivor.mobile_e164:
+            loser.partner_alias_ids.filtered(lambda a: a.use == 'whatsapp').write({'use': 'other'})
+        code = (loser.ref or '').strip()
+        if code and (survivor.ref or '').strip():      # kedua kodenya tetap bisa dicari
+            add_alias('name', code)
+        elif code:
+            take['ref'] = code
         add_alias('name', loser.name if loser.name_normalized != survivor.name_normalized else '')
         add_alias('phone', loser.phone if loser.phone_e164 and loser.phone_e164 != survivor.phone_e164 else '')
         add_alias('email', loser.email if loser.email_normalized and loser.email_normalized != survivor.email_normalized else '')

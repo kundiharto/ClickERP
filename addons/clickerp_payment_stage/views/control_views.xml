@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_control_form_stage" model="ir.ui.view">
+        <field name="name">clickerp.sale.control.form.stage</field>
+        <field name="model">clickerp.sale.control</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_control_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='credit_mode']/.." position="after">
+                <group string="Termin Bertahap" name="stages">
+                    <field name="stage_ready_rule" widget="radio" readonly="not can_edit_standard"/>
+                    <field name="stage_hold_delivery" readonly="not can_edit_standard"/>
+                    <field name="stage_customer" readonly="not can_edit_standard"/>
+                </group>
+                <group string="Barang Indent" name="lead">
+                    <field name="lead_from" widget="radio" readonly="not can_edit_standard"/>
+                    <field name="lead_remind_days" readonly="not can_edit_standard"/>
+                    <div colspan="2" class="text-muted">Lama indent diambil dari Lama Waktu produk. Bila kosong, dipakai lama kirim pemasok utamanya.</div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

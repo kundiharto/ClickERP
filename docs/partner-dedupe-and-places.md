@@ -39,6 +39,18 @@ Mode (`clickerp_dedupe.override_mode`): `warn` (hanya tampilkan) | `require_reas
 
 `evaluate_incoming_partner(payload)` → `{decision: exact_match|review_required|safe_to_create, best_partner_id, candidates}`.
 
+## Beberapa nomor dan email per kontak
+
+- **Nomor WhatsApp** ada di bawah telepon utama bila telepon utamanya bukan nomor seluler. Nomor itu yang dipakai saat mengirim WhatsApp. Bila kosong dan telepon utamanya nomor kantor, dipakai nomor seluler lain yang Anda catat, kecuali yang bertanda Tagihan.
+- Permintaan berhenti dari satu nomor berlaku untuk semua nomor kontak itu.
+- Tab **Nomor & Email Lain** menampung sisanya, masing-masing dengan kegunaannya: WhatsApp, Kantor, Tagihan, Pribadi, atau Lainnya. Tidak ada batas jumlahnya.
+- Semuanya dikenali saat mencari kontak, memeriksa duplikat, dan menerima email. Email dari alamat kedua masuk ke kontak yang sama, bukan membuat kontak baru.
+- Kolom email yang berisi beberapa alamat dipisah koma juga dikenali; alamat pertama menjadi yang utama.
+- Di jendela Kirim WhatsApp, **Pakai Nomor Lain** menawarkan nomor lain milik kontak itu dan orang-orang di perusahaannya.
+- Orang yang berbeda sebaiknya tetap dibuat sebagai kontak sendiri di bawah perusahaannya.
+
+Datanya disimpan di alias kontak (`partner.alias`) yang sudah dipakai deteksi duplikat, jadi tidak ada tabel kedua.
+
 ## 3. Konfigurasi (Pengaturan ▸ Duplikat Kontak, atau `ir.config_parameter`)
 
 | Kunci (`clickerp_dedupe.`) | Bawaan | Keterangan |

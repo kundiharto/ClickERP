@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_last_price_list" model="ir.ui.view">
+        <field name="name">sale.order.line.list.last.price</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="order_id, id desc">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="order_id" string="Pesanan"/><field name="last_price_day" string="Tanggal" widget="date"/><field name="order_partner_id" string="Pelanggan" optional="show"/>
+                <field name="product_uom_qty" string="Jumlah" width="80px"/><field name="product_uom_id" string="Satuan" width="80px"/>
+                <field name="price_unit" string="Harga Satuan" width="130px"/><field name="discount" string="Disc.%" width="70px"/><field name="price_subtotal" string="Jumlah Sebelum Pajak" width="140px" optional="show"/>
+                <field name="salesman_id" string="Sales" optional="hide" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_order_form_last_price" model="ir.ui.view">
+        <field name="name">sale.order.form.clickerp.last.price</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_quotation.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/column[@name='price_unit']" position="after">
+                <field name="last_price_note" optional="show" width="150px" class="text-wrap"/>
+                <button name="action_last_prices" type="object" icon="history" title="Riwayat harga produk ini untuk pelanggan ini" invisible="not last_price_note"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

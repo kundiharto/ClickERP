@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_location_form_ready" model="ir.ui.view">
+        <field name="name">stock.location.form.clickerp.ready</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='replenish_location']" position="before">
+                <field name="sale_ready" invisible="usage not in ('internal', 'view')"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_location_list_ready" model="ir.ui.view">
+        <field name="name">stock.location.list.clickerp.ready</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usage']" position="after"><field name="sale_ready" optional="show"/></xpath>
+        </field>
+    </record>
+    <record id="view_location_search_ready" model="ir.ui.view">
+        <field name="name">stock.location.search.clickerp.ready</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="sale_ready" string="Siap Jual" domain="[('sale_ready', '=', True), ('usage', '=', 'internal')]"/>
+                <filter name="not_sale_ready" string="Tidak Siap Jual" domain="[('sale_ready', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_warehouse_form_ready" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.clickerp.ready</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after"><field name="sale_ready"/></xpath>
+        </field>
+    </record>
+</odoo>

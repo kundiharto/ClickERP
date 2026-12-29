@@ -1,5 +1,6 @@
 from datetime import datetime, time, timedelta
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -17,6 +18,7 @@ class TestMpsForecast(Base):
     def setUp(self):
         super().setUp()
         self.Line = self.env['clickerp.mps.line'].with_context(tz='Asia/Jakarta')
+        self.today = fields.Date.context_today(self.Line)     # hari yang sama dengan yang dipakai hitungannya, juga pukul 00.00 sampai 07.00 WIB
         self.monday = self.today - timedelta(days=self.today.weekday())
         self.customer = self.env.ref('stock.stock_location_customers')
 

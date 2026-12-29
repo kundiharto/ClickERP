@@ -32,6 +32,7 @@
 | `clickerp_landed_cost` | [Biaya Impor ke Nilai Stok](modul/keuangan.md#biaya-impor-ke-nilai-stok) |
 | `clickerp_payment_batch` | [Pembayaran Batch](modul/keuangan.md#pembayaran-batch) |
 | `clickerp_finance_control` | [Kendali Keuangan](modul/keuangan.md#kendali-keuangan) |
+| `clickerp_purchase_print` | [Format Order Pembelian](modul/keuangan.md#format-order-pembelian) |
 | `clickerp_purchase_match` | [Pencocokan Tagihan Vendor](modul/keuangan.md#pencocokan-tagihan-vendor) |
 | `clickerp_currency_rate` | [Kurs Otomatis](modul/keuangan.md#kurs-otomatis) |
 | `clickerp_invoice_ai` | [Digitalisasi Faktur](modul/keuangan.md#digitalisasi-faktur) |
@@ -53,6 +54,7 @@
 | `clickerp_quotation` | [Penawaran](modul/penjualan-layanan.md#penawaran) |
 | `clickerp_sale_control` | [Kendali Penjualan](modul/penjualan-layanan.md#kendali-penjualan) |
 | `clickerp_order_confirm` | [Konfirmasi Order](modul/penjualan-layanan.md#konfirmasi-order) |
+| `clickerp_payment_stage` | [Termin Bertahap](modul/penjualan-layanan.md#termin-bertahap) |
 | `clickerp_order_supply` | [Pasokan Pesanan](modul/penjualan-layanan.md#pasokan-pesanan) |
 | `clickerp_rental` | [Sewa Alat](modul/penjualan-layanan.md#sewa-alat) |
 | `clickerp_sales_marketing_report` | [Laporan Penjualan](modul/penjualan-layanan.md#laporan-penjualan) · [rumus, izin, dan rancangan](laporan-penjualan.md) |

@@ -8,6 +8,26 @@
             <xpath expr="//sheet" position="before">
                 <widget name="partner_dedupe_radar" invisible="id"/>
             </xpath>
+            <!-- Di bawah telepon utama; tampil bila telepon utamanya bukan nomor seluler, atau bila sudah diisi -->
+            <xpath expr="(//field[@name='phone'])[1]/.." position="after">
+                <field name="mobile_e164" invisible="1"/>
+                <label for="whatsapp_number" class="d-md-none" invisible="mobile_e164 and not whatsapp_number"/>
+                <div class="d-flex align-items-baseline w-md-50 gap-2" invisible="mobile_e164 and not whatsapp_number">
+                    <span class="text-muted d-none d-md-inline">WhatsApp</span>
+                    <field name="whatsapp_number" widget="phone" placeholder="Bila berbeda dari teleponnya"/>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']" position="before">
+                <page string="Nomor &amp; Email Lain" name="reach">
+                    <p class="text-muted">Untuk kontak yang punya beberapa nomor atau email. Semuanya dikenali saat mencari kontak, menerima email, dan memeriksa duplikat.
+                        Orang yang berbeda sebaiknya dibuat sebagai kontak sendiri di bawah perusahaannya.</p>
+                    <field name="reach_ids" context="{'default_kind': 'phone', 'default_use': 'office'}">
+                        <list editable="bottom">
+                            <field name="kind" string="Jenis" readonly="id"/><field name="value" string="Nomor atau Email"/><field name="use"/><field name="note" optional="show"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Identitas &amp; Duplikat" name="dedupe">
                     <group>

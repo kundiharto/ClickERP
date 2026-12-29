@@ -50,16 +50,17 @@ class SaleOrder(models.Model):
             line.quote_stock_saved = line.quote_stock_status
 
     def _quote_apply_lead(self):
-        """Hari indent yang dijanjikan menjadi lama waktu baris. Lama waktu yang sudah diubah sales tidak ditimpa."""
+        """Hari indent yang dijanjikan menjadi lama waktu baris, dan barang yang Ready tidak memakai lama waktu produknya.
+        Lama waktu yang sudah diubah sales tidak ditimpa."""
         for line in self.order_line:
-            days = promised_days(line.quote_stock_status)
-            if days and line.customer_lead == line._quote_default_lead():
+            days = line._quote_lead_days()
+            if days is not None and line.customer_lead == line._quote_default_lead():
                 line.customer_lead = days
 
     def _quote_release_lead(self):
         """Pesanan yang dibuka lagi dihitung ulang dari stok, bukan dari janji lamanya."""
         for line in self.filtered(lambda o: o.state != 'draft').order_line:
-            if line.customer_lead and line.customer_lead == promised_days(line.quote_stock_saved):
+            if line.customer_lead == promised_days(line.quote_stock_saved) and (line.customer_lead or line.quote_stock_saved == READY):
                 line.customer_lead = line._quote_default_lead()
 
     def _quote_restore_stock(self, version):
@@ -140,7 +141,7 @@ class SaleOrderLine(models.Model):
 
     def _quote_stock_product(self):
         order = self.order_id
-        return self.product_id.sudo().with_company(order.company_id or self.env.company).with_context(warehouse_id=order.warehouse_id.id or False)
+        return self.product_id.sudo().with_company(order.company_id or self.env.company).with_context(warehouse_id=order.warehouse_id.id or False, sale_ready_only=True)
 
     def _quote_product_qty(self):
         return self.product_uom_id._compute_quantity(self.product_uom_qty, self.product_id.uom_id) if self.product_uom_id else self.product_uom_qty
@@ -193,16 +194,23 @@ class SaleOrderLine(models.Model):
     def _quote_default_lead(self):
         return self.product_id.with_company(self.company_id).sale_delay or 0
 
+    def _quote_lead_days(self, text=None):
+        """Hari yang dijanjikan menurut status stoknya: 0 bila Ready, None bila statusnya tidak menyebut waktu."""
+        self.ensure_one()
+        text = self.quote_stock_status if text is None else text
+        return 0 if text == READY else promised_days(text) or None
+
     @api.depends('product_id', 'company_id')
     def _compute_customer_lead(self):
         super()._compute_customer_lead()
         for line in self.filtered(lambda l: l.order_id.state == 'sale' and l._quote_has_stock_status()):
-            line.customer_lead = promised_days(line._quote_stock_text()) or line.customer_lead
+            days = line._quote_lead_days(line._quote_stock_text() or '')
+            line.customer_lead = line.customer_lead if days is None else days
 
     def _expected_date(self):
         """Sebelum dikonfirmasi, perkiraan kirimnya sudah memakai hari indent yang tertulis."""
         date = super()._expected_date()
         if self.order_id.state in ('draft', 'sent') and self.customer_lead == self._quote_default_lead():
-            days = promised_days(self.quote_stock_status)
-            return fields.Datetime.add(date, days=days - self.customer_lead) if days else date
+            days = self._quote_lead_days()
+            return date if days is None else fields.Datetime.add(date, days=days - self.customer_lead)
         return date

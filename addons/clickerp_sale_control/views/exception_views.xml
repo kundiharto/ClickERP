@@ -43,6 +43,12 @@
                             <field name="term_name"/><field name="term_days"/><field name="standard_days"/>
                             <field name="dp_percent" widget="percentage"/><field name="standard_dp" widget="percentage"/>
                         </group>
+                        <group string="Yang Disetujui" name="agreed">
+                            <div colspan="2" class="text-muted" invisible="not can_decide">Boleh diubah sebelum disetujui. Termin dan DP langsung masuk ke penawarannya, dan sales tidak dapat melonggarkannya lagi.</div>
+                            <field name="ok_term_id" string="Termin" readonly="not can_decide" options="{'no_create': True, 'no_open': True}" placeholder="Tunai"/>
+                            <field name="ok_dp_percent" string="DP" widget="percentage" readonly="not can_decide"/>
+                            <field name="ok_amount" readonly="not can_decide"/>
+                        </group>
                         <group string="Piutang Pelanggan" groups="clickerp_sale_control.group_terms_approver">
                             <field name="partner_due"/><field name="partner_overdue" decoration-danger="partner_overdue &gt; 0"/>
                             <field name="credit_needed" invisible="1"/>
@@ -50,12 +56,12 @@
                             <field name="partner_credit_used" invisible="not partner_credit_limit" decoration-danger="credit_needed"/>
                         </group>
                     </group>
-                    <field name="line_ids" invisible="not line_ids">
-                        <list create="0" delete="0" edit="0"><field name="product_id"/><field name="minimum"/><field name="qty"/><field name="uom_id"/></list>
+                    <field name="line_ids" invisible="not line_ids" readonly="not can_decide">
+                        <list create="0" delete="0" editable="bottom" no_open="1"><field name="product_id"/><field name="minimum"/><field name="qty"/><field name="ok_minimum" class="fw-bold"/><field name="uom_id"/></list>
                     </field>
                     <group>
                         <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note" placeholder="Wajib diisi bila menolak"/>
-                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/>
+                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/><field name="changed" invisible="not changed"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -116,6 +122,15 @@
                         <field name="exception_reason_note" string="Alasan Pemohon"/>
                         <field name="exception_decision_note" string="Catatan Keputusan" readonly="not can_approve" placeholder="Wajib diisi bila menolak"/>
                     </group>
+                    <group string="Yang Disetujui">
+                        <div colspan="2" class="text-muted" invisible="not can_approve">Boleh diubah sebelum disetujui. Termin dan DP langsung masuk ke penawarannya.</div>
+                        <field name="exception_ok_term_id" string="Termin" readonly="not can_approve" options="{'no_create': True, 'no_open': True}" placeholder="Tunai"/>
+                        <field name="exception_ok_dp_percent" string="DP" widget="percentage" readonly="not can_approve"/>
+                        <field name="exception_ok_amount" readonly="not can_approve"/>
+                    </group>
+                    <field name="exception_line_ids" nolabel="1" colspan="2" invisible="not exception_line_ids" readonly="not can_approve" groups="clickerp_sale_control.group_terms_approver,sales_team.group_sale_salesman">
+                        <list create="0" delete="0" editable="bottom" no_open="1"><field name="product_id"/><field name="minimum"/><field name="qty"/><field name="ok_minimum" class="fw-bold"/><field name="uom_id"/></list>
+                    </field>
                 </group>
             </xpath>
             <xpath expr="//button[@name='action_force_approve']" position="attributes">

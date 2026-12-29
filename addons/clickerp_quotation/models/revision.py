@@ -376,6 +376,9 @@ class SaleOrder(models.Model):
             return self.env._('Penawaran ini sudah diperbarui sejak Anda membukanya. Muat ulang halaman untuk membaca versi terbaru.')
         if self.state == 'draft' and self._quote_hold_message():
             return self.env._('Penawaran ini belum siap disetujui. Hubungi salesperson Anda.')
+        # Harga khusus terikat jumlahnya, termasuk saat pelanggan mengubah jumlah produk opsional sendiri.
+        if self.state == 'sent' and self.order_line.filtered(lambda l: l._quote_agreed())._quote_held():
+            return self.env._('Jumlah barang tidak sesuai dengan harga khusus yang diberikan. Sesuaikan jumlahnya, atau hubungi salesperson Anda.')
         return False
 
 

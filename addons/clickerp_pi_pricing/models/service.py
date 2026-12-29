@@ -95,7 +95,7 @@ class PricingService(models.AbstractModel):
         ctx['top_days'] = self._top_days(ctx['payment_term'])
         ctx['stock_status'] = 'ready'
         if product and product.type != 'service':
-            ctx['stock_status'] = 'ready' if D(product.qty_available) >= qty * factor else 'indent'
+            ctx['stock_status'] = 'ready' if D(product.with_context(sale_ready_only=True).qty_available) >= qty * factor else 'indent'
         return ctx
 
     @api.model

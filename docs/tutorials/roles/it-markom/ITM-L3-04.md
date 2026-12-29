@@ -23,7 +23,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Daftar Kandidat Duplikat berstatus menunggu tinjauan."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: moderate
 current_step_count: 6
 automation_potential: partial
@@ -71,7 +71,7 @@ Membandingkan tidak mengubah apa pun. **Penggabungan tidak bisa dibatalkan denga
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Kontak yang kalah diarsipkan, bukan dihapus.** Nama, telepon, dan email lamanya tetap bisa dicari.
+- **Kontak yang kalah diarsipkan, bukan dihapus.** Nama, telepon, email, dan kode pelanggan lamanya tetap bisa dicari.
 - **Semua transaksi pindah ke kontak yang dipertahankan.**
 - **Cetakan ulang dokumen lama memakai nama kontak yang baru.** Nama saat dokumen itu dibuat tersimpan di **Jejak Penggabungan**.
 - **Dua kontak yang sama-sama punya akun pengguna tidak bisa digabung.** Layarnya menjelaskan sebabnya.

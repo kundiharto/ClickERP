@@ -321,6 +321,127 @@ class TestSaleControl(PricingCommon):
         self.assertEqual(request.state, 'invalidated')
         self.assertIn('diminta 5', self.order.control_note)
 
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def test_36_approver_sets_the_terms(self):
+        self.order.write({'payment_term_id': self.term60.id, 'prepayment_percent': 0})
+        request = self.ask()
+        self.assertEqual((request.ok_term_id, request.ok_dp_percent, request.ok_amount), (self.term60, 0, self.order.amount_total), 'terisi dari permintaannya')
+        with Form(request.with_user(self.boss)) as form:
+            form.ok_dp_percent = 0.4
+        request.with_user(self.boss).action_approve()
+        self.assertEqual((request.state, request.changed, request.dp_percent), ('approved', True, 0), 'yang diminta tetap terbaca')
+        self.assertEqual((self.order.payment_term_id, self.order.prepayment_percent), (self.term60, 0.4), 'langsung masuk ke penawarannya')
+        self.assertFalse(self.order.control_note)
+        self.order.prepayment_percent = 0.5
+        self.assertEqual(request.state, 'approved', 'lebih aman tetap berlaku')
+        self.order.prepayment_percent = 0.3
+        self.assertEqual(request.state, 'invalidated', 'DP yang ditetapkan penyetuju tidak dapat diturunkan')
+        self.assertIn('Perlu persetujuan', self.order.control_note)
+
+    def test_37_shorter_term_from_the_approval_page(self):
+        term45 = self.env['account.payment.term'].create({'name': '45 hari uji', 'line_ids': [Command.create({'value': 'percent', 'value_amount': 100, 'nb_days': 45})]})
+        self.order.payment_term_id = self.term60
+        request = self.ask()
+        page = request.sudo().approval_request_id.with_user(self.boss)
+        with Form(page) as form:
+            form.exception_ok_term_id = term45
+        page.action_approve()
+        self.assertEqual((request.state, self.order.payment_term_id), ('approved', term45))
+        self.assertIn('60 hari uji → 45 hari uji', ' '.join(self.order.message_ids.mapped('body')))
+        self.order.action_quotation_sent()
+        self.order.action_quote_revise()
+        self.order.payment_term_id = self.term60
+        self.assertEqual(request.state, 'invalidated')
+
+    def test_38_approver_raises_the_minimum(self):
+        self.product.sale_moq = 10
+        self.order.order_line.write({'product_uom_qty': 5, 'price_unit': 20 * M})
+        request = self.ask()
+        with Form(request.with_user(self.boss)) as form:
+            with form.line_ids.edit(0) as row:
+                row.ok_minimum = 8
+        request.with_user(self.boss).action_approve()
+        self.assertEqual(request.state, 'approved')
+        self.assertIn('minimum 8', self.order.control_note)
+        with self.assertRaisesRegex(UserError, 'minimum 8'):
+            self.order.action_quotation_sent()
+        self.order.order_line.write({'product_uom_qty': 8, 'price_unit': 20 * M})
+        self.assertEqual(request.state, 'approved', 'nilainya naik karena permintaan penyetuju sendiri')
+        self.assertFalse(self.order.control_note)
+        self.order.action_quotation_sent()
+
+    def test_39_terms_as_the_price_of_an_exception(self):
+        """Boleh di bawah minimum, asal DP-nya 50%: syarat itu mengikat walau terminnya sendiri sudah sesuai standar."""
+        self.product.sale_moq = 10
+        self.order.order_line.write({'product_uom_qty': 5, 'price_unit': 20 * M})
+        request = self.ask()
+        request.with_user(self.boss).write({'ok_dp_percent': 0.5})
+        request.with_user(self.boss).decide('approve')
+        self.assertEqual((self.order.prepayment_percent, self.order.control_note), (0.5, False))
+        self.order.prepayment_percent = 0.2
+        self.assertEqual(request.state, 'invalidated')
+        self.assertIn('minimum 10', self.order.control_note)
+
+    def test_40_confirmed_order_takes_the_agreed_term(self):
+        self.order.action_confirm()
+        wizard = self.env['clickerp.sale.exception.wizard'].with_user(self.seller).browse(self.order.action_request_exception()['res_id'])
+        wizard.write({'payment_term_id': self.term60.id, 'reason_note': 'Proyek pemerintah'})
+        wizard.action_submit()
+        request = self.order.exception_ids
+        self.assertEqual(request.ok_term_id, self.term60)
+        request.with_user(self.boss).write({'ok_dp_percent': 0.4})
+        request.with_user(self.boss).decide('approve')
+        self.assertEqual((self.order.payment_term_id, self.order.prepayment_percent), (self.term60, 0.4))
+
+    def test_43_agreed_terms_bind_after_confirmation(self):
+        """Boleh di bawah minimum asal DP 50%. Setelah dikonfirmasi, sales tidak bisa kembali ke termin standar atau mengurangi jumlahnya."""
+        self.product.sale_moq = 10
+        self.order.order_line.write({'product_uom_qty': 5, 'price_unit': 20 * M})
+        request = self.ask()
+        request.with_user(self.boss).write({'ok_dp_percent': 0.5, 'line_ids': [Command.update(request.line_ids.id, {'ok_minimum': 8})]})
+        request.with_user(self.boss).decide('approve')
+        self.order.order_line.write({'product_uom_qty': 8, 'price_unit': 20 * M})
+        self.order.action_confirm()
+        with self.assertRaisesRegex(UserError, 'penyetuju menetapkan'), self.cr.savepoint():
+            self.order.prepayment_percent = 0.2
+        with self.assertRaisesRegex(UserError, 'minimal 8 '), self.cr.savepoint():
+            self.order.order_line.write({'product_uom_qty': 5, 'price_unit': 20 * M})
+        self.order.order_line.with_user(self.seller).write({'product_uom_qty': 12, 'price_unit': 20 * M})
+        self.order.prepayment_percent = 0.6
+        self.assertEqual((self.order.order_line.product_uom_qty, self.order.prepayment_percent), (12, 0.6), 'yang lebih aman tetap bebas')
+
+    def test_44_newer_approval_replaces_the_older(self):
+        self.order.payment_term_id = self.term60
+        self.ask().with_user(self.boss).decide('approve')
+        self.order.action_confirm()
+        term90 = self.env['account.payment.term'].create({'name': '90 hari uji', 'line_ids': [Command.create({'value': 'percent', 'value_amount': 100, 'nb_days': 90})]})
+        ask = self.env['clickerp.sale.exception.wizard'].with_user(self.seller).browse(self.order.action_request_exception()['res_id'])
+        ask.write({'payment_term_id': term90.id, 'reason_note': 'Lebih lama lagi'})
+        ask.action_submit()
+        request = self.order.exception_ids.sorted('id')[-1]
+        request.with_user(self.boss).write({'ok_term_id': self.term30.id})
+        request.with_user(self.boss).decide('approve')
+        self.assertEqual(self.order.payment_term_id, self.term30)
+        with self.assertRaisesRegex(UserError, 'penyetuju menetapkan'), self.cr.savepoint():
+            self.order.payment_term_id = self.term60
+
+    def test_41_only_the_waiting_approver_changes_the_terms(self):
+        self.order.payment_term_id = self.term60
+        request = self.ask()
+        for user in (self.seller, self.other, self.accountant):
+            with self.assertRaises(AccessError), self.cr.savepoint():
+                request.with_user(user).write({'ok_dp_percent': 0.9})
+        chief = request.with_user(self.boss)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            chief.write({'dp_percent': 0.9})
+        for vals in ({'ok_dp_percent': 1.5}, {'ok_amount': 1}):
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                chief.write(vals)
+                chief.decide('approve')
+        chief.decide('approve')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            chief.write({'ok_dp_percent': 0.9})
+
     def test_33_one_request_covers_everything(self):
         self.product.sale_moq = 10
         self.order.write({'payment_term_id': self.term60.id, 'prepayment_percent': 0})

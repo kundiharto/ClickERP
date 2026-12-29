@@ -35,7 +35,7 @@ Membandingkan tidak mengubah apa pun. **Penggabungan tidak bisa dibatalkan denga
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Kontak yang kalah diarsipkan, bukan dihapus.** Nama, telepon, dan email lamanya tetap bisa dicari.
+- **Kontak yang kalah diarsipkan, bukan dihapus.** Nama, telepon, email, dan kode pelanggan lamanya tetap bisa dicari.
 - **Semua transaksi pindah ke kontak yang dipertahankan.**
 - **Cetakan ulang dokumen lama memakai nama kontak yang baru.** Nama saat dokumen itu dibuat tersimpan di **Jejak Penggabungan**.
 - **Dua kontak yang sama-sama punya akun pengguna tidak bisa digabung.** Layarnya menjelaskan sebabnya.

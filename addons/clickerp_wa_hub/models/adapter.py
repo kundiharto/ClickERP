@@ -38,7 +38,7 @@ class WaAdapter(models.AbstractModel):
         env, names = record.env, record._fields
         partner = record if record._name == 'res.partner' else record.partner_id if 'partner_id' in names else env['res.partner']
         name = partner.name or next((record[f] for f in NAME_FIELDS if f in names and record[f]), '')
-        raw = partner.phone or next((record[f] for f in PHONE_FIELDS if f in names and names[f].type == 'char' and record[f]), '')
+        raw = (partner and partner._wa_phone()) or next((record[f] for f in PHONE_FIELDS if f in names and names[f].type == 'char' and record[f]), '')
         company = record.company_id if 'company_id' in names and record.company_id else env.company
         data = {
             'partner': partner, 'name': name, 'phone_raw': raw or '', 'phone': normalize_phone_e164(raw) or '', 'company': company,
@@ -71,7 +71,9 @@ def stock_status(order):
         needed[line.product_id] = needed.get(line.product_id, 0.0) + qty
     if not needed:
         return 'unknown'
-    context = {'warehouse_id': order.warehouse_id.id} if 'warehouse_id' in order._fields and order.warehouse_id else {}
+    context = {'sale_ready_only': True}      # hanya lokasi siap jual (clickerp_quotation); tanpa modul itu tidak berpengaruh
+    if 'warehouse_id' in order._fields and order.warehouse_id:
+        context['warehouse_id'] = order.warehouse_id.id
     return 'ready' if all(p.sudo().with_company(order.company_id).with_context(**context).free_qty >= qty for p, qty in needed.items()) else 'indent'
 
 

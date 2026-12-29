@@ -1,6 +1,6 @@
 {
  "ADS-L1-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_quotation.menu_profile_mine": {
     "menu_path": "Penjualan ▸ Order ▸ Profil Sales Saya",
@@ -47,22 +47,32 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_quotation/views/menus.xml": "eccba53caa442606",
-   "addons/clickerp_quotation/views/sale_views.xml": "acbd90f89eb681e9"
+   "addons/clickerp_quotation/views/sale_views.xml": "b23689952b1b9b53"
   }
  },
  "ADS-L1-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "contacts.res_partner_menu_contacts": {
     "menu_path": "Kontak ▸ Kontak",
@@ -96,12 +106,12 @@
    }
   },
   "files": {
-   "addons/clickerp_partner_dedupe/models/res_partner.py": "7ed671d281dae18a",
+   "addons/clickerp_partner_dedupe/models/res_partner.py": "b5cbece63c30bee1",
    "addons/clickerp_partner_dedupe/static/src/radar/radar.xml": "e5b12c9f03f6c24c"
   }
  },
  "ADS-L1-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_helpdesk.menu_all_tickets": {
     "menu_path": "Helpdesk ▸ Tiket ▸ Semua Tiket",
@@ -127,9 +137,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -159,9 +169,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -171,11 +181,11 @@
   "files": {
    "addons/clickerp_helpdesk/models/ticket.py": "134894ab30297fe7",
    "addons/clickerp_helpdesk/views/ticket_views.xml": "53e7652011605adf",
-   "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05"
+   "addons/clickerp_helpdesk_stock/models/ticket.py": "89447d972887561a"
   }
  },
  "ADS-L1-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "sale.menu_sale_quotations": {
     "menu_path": "Penjualan ▸ Order ▸ Penawaran",
@@ -207,12 +217,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -222,7 +242,7 @@
   }
  },
  "ADS-L2-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "contacts.res_partner_menu_contacts": {
     "menu_path": "Kontak ▸ Kontak",
@@ -284,12 +304,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -374,7 +404,7 @@
   }
  },
  "ADS-L2-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_field_service.menu_fsm_root": {
     "menu_path": "Layanan Lapangan",
@@ -444,9 +474,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -461,7 +491,7 @@
   }
  },
  "ADS-L2-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_helpdesk.menu_rating": {
     "menu_path": "Helpdesk ▸ Pelaporan ▸ Rating Pelanggan",
@@ -487,9 +517,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -501,7 +531,7 @@
   }
  },
  "ADS-L3-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -533,12 +563,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -571,12 +611,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -613,9 +663,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -657,12 +707,12 @@
    "addons/clickerp_helpdesk_repair/models/quote.py": "2e67823bbbd2cc87",
    "addons/clickerp_helpdesk_repair/models/repair.py": "941e85efc7b2c79d",
    "addons/clickerp_helpdesk_repair/models/ticket.py": "5ff7ba129984c1f8",
-   "addons/clickerp_helpdesk_stock/models/ticket.py": "fd492283ff760a05",
+   "addons/clickerp_helpdesk_stock/models/ticket.py": "89447d972887561a",
    "addons/clickerp_roles/security/ir.access.csv": "bd4cb3204f155323"
   }
  },
  "ADS-L4-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_helpdesk.menu_analysis": {
     "menu_path": "Helpdesk ▸ Pelaporan ▸ Analisis Tiket",
@@ -687,9 +737,9 @@
      "Draf Balasan AI",
      "Terapkan Preset",
      "Simpan sebagai Preset",
-     "Buka Kasus Retur",
      "Minta Perbaikan",
      "Ubah Garansi Perbaikan",
+     "Buka Kasus Retur",
      "Jadikan Peluang",
      "Buat Tugas Lapangan",
      "Perbaikan"
@@ -985,7 +1035,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_order_supply.menu_supply_need": {
@@ -1063,8 +1121,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
      "Minta Izin Pemasok",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -1098,12 +1156,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -1136,12 +1204,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "stock.stock_picking_type_menu": {
@@ -1168,10 +1246,10 @@
   },
   "files": {
    "addons/clickerp_order_supply/models/need.py": "d2dbb60b1bcdd67b",
-   "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02",
-   "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
-   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
+   "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
+   "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "E2E-L3-02": {
@@ -1457,7 +1535,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_insights.menu_inbox": {
@@ -1534,8 +1620,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
      "Minta Izin Pemasok",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -1569,12 +1655,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "stock.in_picking": {
@@ -1620,11 +1716,11 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "E2E-L3-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_refund_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pengembalian",
@@ -1661,7 +1757,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -1699,7 +1803,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_quality.menu_quality_alert": {
@@ -2292,7 +2404,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_account_closing.menu_closing": {
@@ -2442,8 +2562,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
      "Minta Izin Pemasok",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -2477,12 +2597,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "stock.menu_action_inventory_tree": {
@@ -2570,7 +2700,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_customer_calibration.menu_result_helpdesk": {
@@ -2686,12 +2824,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -2699,11 +2847,11 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "FIN-L1-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -2740,7 +2888,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    }
   },
@@ -2888,7 +3044,7 @@
   }
  },
  "FIN-L1-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -2925,7 +3081,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_l10n_id_tax.menu_number_import": {
@@ -2978,18 +3142,28 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_l10n_id_tax/models/number_import.py": "dc58721e9b34d081",
-   "addons/clickerp_sale_control/models/down_payment.py": "e89bb3e7da23d4ca",
+   "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "docs/pajak-indonesia.md": "2bb057942134684d"
   }
  },
@@ -3117,11 +3291,11 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "9735b8b005476fa5"
+   "docs/modul/keuangan.md": "d4a186f777393856"
   }
  },
  "FIN-L2-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3158,7 +3332,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_line": {
@@ -3212,7 +3394,7 @@
   }
  },
  "FIN-L2-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3249,7 +3431,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_withholding": {
@@ -3282,7 +3472,7 @@
   }
  },
  "FIN-L2-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_account_payments_payable": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -3347,7 +3537,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_payment_batch.menu_batch_payment_outbound": {
@@ -3381,7 +3579,7 @@
   }
  },
  "FIN-L2-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_account_moves_all": {
     "menu_path": "Keuangan & Akuntansi ▸ Tinjauan ▸ Kontrol ▸ Item Jurnal",
@@ -3436,7 +3634,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_account_asset.menu_account_asset": {
@@ -3487,7 +3693,7 @@
   }
  },
  "FIN-L2-05": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3524,7 +3730,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_account_deferred.menu_report_deferred_expense": {
@@ -3555,7 +3769,7 @@
   }
  },
  "FIN-L2-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -3592,7 +3806,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_vat_period": {
@@ -3656,7 +3878,7 @@
   }
  },
  "FIN-L2-07": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_account_payments_payable": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -3721,7 +3943,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    }
   },
@@ -3730,7 +3960,7 @@
   }
  },
  "FIN-L2-08": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3767,7 +3997,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    }
   },
@@ -3855,7 +4093,7 @@
   }
  },
  "FIN-L3-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -3892,7 +4130,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    }
   },
@@ -4000,7 +4246,7 @@
   }
  },
  "FIN-L3-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4037,7 +4283,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "account.menu_action_move_out_refund_type": {
@@ -4075,7 +4329,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "sale.menu_sale_order": {
@@ -4108,12 +4370,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -4124,7 +4396,7 @@
   }
  },
  "FIN-L3-05": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4161,7 +4433,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_bank_reconcile.menu_clickerp_bank_matching": {
@@ -4237,7 +4517,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_account_reports.menu_report_aged_receivable": {
@@ -4269,7 +4557,7 @@
   }
  },
  "FIN-L3-07": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -4306,7 +4594,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_l10n_id_tax.menu_tax_fp_change": {
@@ -4558,7 +4854,7 @@
   }
  },
  "FIN-L4-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -4595,7 +4891,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_approvals.menu_review": {
@@ -5134,7 +5438,7 @@
   }
  },
  "GDG-L3-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_barcode.menu_barcode_root": {
     "menu_path": "Barcode",
@@ -5154,13 +5458,13 @@
    }
   },
   "files": {
-   "addons/clickerp_barcode/__manifest__.py": "d305199d0df7cef8",
+   "addons/clickerp_barcode/__manifest__.py": "0cdae6b2d2aacf31",
    "addons/clickerp_serial/models/policy.py": "bd286143a3e1e7c2",
    "docs/modul/manufaktur-mutu.md": "7abb6733920223d6"
   }
  },
  "GDG-L3-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "purchase.menu_purchase_form_action": {
     "menu_path": "Pembelian ▸ Order ▸ Order Pembelian",
@@ -5194,8 +5498,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
      "Minta Izin Pemasok",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -5248,7 +5552,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "GDG-L3-05": {
@@ -5406,7 +5710,7 @@
   }
  },
  "GDG-L4-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_landed_cost.menu_landed_cost_account": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Biaya Impor",
@@ -5473,6 +5777,7 @@
      "Kunci",
      "Buka",
      "Kirim Tanpa DP",
+     "Kirim Tanpa Menunggu Bayar",
      "Pembuangan",
      "Kemasan",
      "Batch"
@@ -7141,7 +7446,7 @@
   }
  },
  "HRG-L3-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -7178,7 +7483,15 @@
      "Kembalikan ke Draf",
      "Kunci",
      "Minta Pembatalan",
-     "Muat Ulang Data"
+     "Muat Ulang Data",
+     "Bagi ke Nilai Stok",
+     "Digitalisasi Dokumen",
+     "Tunda Penagihan",
+     "Hapus Piutang",
+     "Faktur yang Dihapus",
+     "Biaya Pengiriman",
+     "Order Perbaikan",
+     "Unduh"
     ]
    },
    "clickerp_hcm_severance.menu_severance": {
@@ -8154,7 +8467,7 @@
   }
  },
  "ITM-L2-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_creative.menu_pi_asset": {
     "menu_path": "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
@@ -8176,12 +8489,12 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Tanda Tangan",
      "Buka Spreadsheet",
      "Sisipkan Data",
      "Tanya AI",
      "Simpan Versi",
      "Aktif/Nonaktifkan Edit Bersama",
-     "Minta Tanda Tangan",
      "Unduh",
      "Buka Tautan",
      "Buka Dokumen Asal",
@@ -8194,7 +8507,12 @@
      "Kirim Pengingat",
      "Pindah ke Sampah",
      "Pulihkan",
-     "Sematkan Versi Aktif"
+     "Sematkan Versi Aktif",
+     "Ajukan Persetujuan",
+     "Tandai Sudah Diperiksa",
+     "Tinjau & Bandingkan",
+     "Pensiunkan",
+     "Buka Kembali sebagai Draf"
     ]
    },
    "clickerp_pi_creative.menu_pi_catalog": {
@@ -8467,7 +8785,7 @@
   }
  },
  "ITM-L2-05": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_documents.menu_central": {
     "menu_path": "Dokumen ▸ Konfigurasi ▸ Sentralisasi File",
@@ -8512,12 +8830,12 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Tanda Tangan",
      "Buka Spreadsheet",
      "Sisipkan Data",
      "Tanya AI",
      "Simpan Versi",
      "Aktif/Nonaktifkan Edit Bersama",
-     "Minta Tanda Tangan",
      "Unduh",
      "Buka Tautan",
      "Buka Dokumen Asal",
@@ -8530,7 +8848,14 @@
      "Kirim Pengingat",
      "Pindah ke Sampah",
      "Pulihkan",
-     "Sematkan Versi Aktif"
+     "Sematkan Versi Aktif",
+     "Ajukan Persetujuan",
+     "Tandai Sudah Diperiksa",
+     "Tinjau & Bandingkan",
+     "Pensiunkan",
+     "Buka Kembali sebagai Draf",
+     "Gabung / Pisah PDF",
+     "Jalankan Aksi"
     ]
    },
    "clickerp_documents.menu_documents_root": {
@@ -8562,12 +8887,12 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Tanda Tangan",
      "Buka Spreadsheet",
      "Sisipkan Data",
      "Tanya AI",
      "Simpan Versi",
      "Aktif/Nonaktifkan Edit Bersama",
-     "Minta Tanda Tangan",
      "Unduh",
      "Buka Tautan",
      "Buka Dokumen Asal",
@@ -8580,7 +8905,14 @@
      "Kirim Pengingat",
      "Pindah ke Sampah",
      "Pulihkan",
-     "Sematkan Versi Aktif"
+     "Sematkan Versi Aktif",
+     "Ajukan Persetujuan",
+     "Tandai Sudah Diperiksa",
+     "Tinjau & Bandingkan",
+     "Pensiunkan",
+     "Buka Kembali sebagai Draf",
+     "Gabung / Pisah PDF",
+     "Jalankan Aksi"
     ]
    },
    "clickerp_documents.menu_folder": {
@@ -8672,7 +9004,7 @@
   }
  },
  "ITM-L2-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_wa_hub.menu_wa_preference": {
     "menu_path": "WhatsApp ▸ Permintaan STOP",
@@ -8720,7 +9052,7 @@
    }
   },
   "files": {
-   "addons/clickerp_wa_hub/models/preference.py": "974535e4b309fe60"
+   "addons/clickerp_wa_hub/models/preference.py": "9487ca735f0e2d29"
   }
  },
  "ITM-L2-07": {
@@ -8791,7 +9123,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "ITM-L2-08": {
@@ -9030,11 +9362,11 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "ITM-L2-09": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "contacts.res_partner_menu_contacts": {
     "menu_path": "Kontak ▸ Kontak",
@@ -9098,7 +9430,7 @@
    }
   },
   "files": {
-   "docs/partner-dedupe-and-places.md": "2be99562784003e1"
+   "docs/partner-dedupe-and-places.md": "5cbe5e0ed9f76bb3"
   }
  },
  "ITM-L3-01": {
@@ -9313,7 +9645,7 @@
   }
  },
  "ITM-L3-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_partner_dedupe.menu_dedupe_candidates": {
     "menu_path": "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
@@ -9350,7 +9682,7 @@
   },
   "files": {
    "addons/clickerp_partner_dedupe/tests/test_dedupe_engine.py": "8726bd71c777053e",
-   "addons/clickerp_partner_dedupe/wizard/merge_wizard.py": "225db5eb9c83e355"
+   "addons/clickerp_partner_dedupe/wizard/merge_wizard.py": "d433e4fe5a5e96df"
   }
  },
  "ITM-L3-05": {
@@ -9392,11 +9724,11 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "0948a47ec83a2355"
+   "addons/clickerp_roles/__manifest__.py": "3df88fc1c0ffbe86"
   }
  },
  "ITM-L3-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_dashboard.menu_root": {
     "menu_path": "Ringkasan",
@@ -9469,12 +9801,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "stock.out_picking": {
@@ -10477,7 +10819,7 @@
   }
  },
  "MGT-L4-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_roles.menu_clickerp_settings_sale_control": {
     "menu_path": "Pengaturan ▸ ClickERP ▸ Kendali Penjualan",
@@ -10532,12 +10874,12 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
+   "addons/clickerp_sale_control/models/control.py": "3e75513d66b38f2e",
    "addons/clickerp_sale_control/models/partner.py": "87f3c019dbbab4bf"
   }
  },
  "MGT-L4-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -10628,7 +10970,7 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/partner.py": "87f3c019dbbab4bf",
-   "addons/clickerp_sale_control/views/exception_views.xml": "244789b72dff234f"
+   "addons/clickerp_sale_control/views/exception_views.xml": "0df4ea69afd6fde9"
   }
  },
  "MGT-L4-03": {
@@ -11166,7 +11508,7 @@
   }
  },
  "MGT-L4-09": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_inquiry_all": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry",
@@ -11286,7 +11628,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd",
-   "addons/clickerp_quotation/views/discount_views.xml": "ac339309188af017",
+   "addons/clickerp_quotation/views/discount_views.xml": "821029e7700d57d4",
    "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2"
   }
  },
@@ -11384,12 +11726,12 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Tanda Tangan",
      "Buka Spreadsheet",
      "Sisipkan Data",
      "Tanya AI",
      "Simpan Versi",
      "Aktif/Nonaktifkan Edit Bersama",
-     "Minta Tanda Tangan",
      "Unduh",
      "Buka Tautan",
      "Buka Dokumen Asal",
@@ -11402,7 +11744,14 @@
      "Kirim Pengingat",
      "Pindah ke Sampah",
      "Pulihkan",
-     "Sematkan Versi Aktif"
+     "Sematkan Versi Aktif",
+     "Ajukan Persetujuan",
+     "Tandai Sudah Diperiksa",
+     "Tinjau & Bandingkan",
+     "Pensiunkan",
+     "Buka Kembali sebagai Draf",
+     "Gabung / Pisah PDF",
+     "Jalankan Aksi"
     ]
    },
    "clickerp_documents.menu_documents_root": {
@@ -11434,12 +11783,12 @@
     "implementation_status": "active",
     "key_actions": [
      "Baru",
+     "Minta Tanda Tangan",
      "Buka Spreadsheet",
      "Sisipkan Data",
      "Tanya AI",
      "Simpan Versi",
      "Aktif/Nonaktifkan Edit Bersama",
-     "Minta Tanda Tangan",
      "Unduh",
      "Buka Tautan",
      "Buka Dokumen Asal",
@@ -11452,7 +11801,14 @@
      "Kirim Pengingat",
      "Pindah ke Sampah",
      "Pulihkan",
-     "Sematkan Versi Aktif"
+     "Sematkan Versi Aktif",
+     "Ajukan Persetujuan",
+     "Tandai Sudah Diperiksa",
+     "Tinjau & Bandingkan",
+     "Pensiunkan",
+     "Buka Kembali sebagai Draf",
+     "Gabung / Pisah PDF",
+     "Jalankan Aksi"
     ]
    }
   },
@@ -11462,7 +11818,7 @@
   }
  },
  "PRD-L1-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_mrp_shopfloor.menu_clickerp_shopfloor": {
     "menu_path": "Manufaktur ▸ Operasi ▸ Shop Floor",
@@ -11496,7 +11852,17 @@
      "Tambah Komponen",
      "Tambah By-product",
      "Ubah Rute",
-     "Perbarui Instruksi"
+     "Perbarui Instruksi",
+     "Scrap",
+     "Catat",
+     "Buka Pesanan Produksi",
+     "Batal",
+     "Konfirmasi",
+     "Selesai",
+     "Lihat gambar",
+     "Kembali ke Shop Floor",
+     "Lewati",
+     "Ulangi"
     ]
    },
    "mrp.menu_mrp_production_action": {
@@ -11538,7 +11904,7 @@
   }
  },
  "PRD-L2-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_mrp_shopfloor.menu_clickerp_shopfloor": {
     "menu_path": "Manufaktur ▸ Operasi ▸ Shop Floor",
@@ -11572,7 +11938,17 @@
      "Tambah Komponen",
      "Tambah By-product",
      "Ubah Rute",
-     "Perbarui Instruksi"
+     "Perbarui Instruksi",
+     "Scrap",
+     "Catat",
+     "Buka Pesanan Produksi",
+     "Batal",
+     "Konfirmasi",
+     "Selesai",
+     "Lihat gambar",
+     "Kembali ke Shop Floor",
+     "Lewati",
+     "Ulangi"
     ]
    },
    "mrp.menu_mrp_production_action": {
@@ -11673,7 +12049,7 @@
   }
  },
  "PRD-L3-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_mrp_panel.menu_clickerp_mrp_panel": {
     "menu_path": "Manufaktur ▸ Laporan ▸ Panel Kontrol",
@@ -11726,7 +12102,17 @@
      "Tambah Komponen",
      "Tambah By-product",
      "Ubah Rute",
-     "Perbarui Instruksi"
+     "Perbarui Instruksi",
+     "Scrap",
+     "Catat",
+     "Buka Pesanan Produksi",
+     "Batal",
+     "Konfirmasi",
+     "Selesai",
+     "Lihat gambar",
+     "Kembali ke Shop Floor",
+     "Lewati",
+     "Ulangi"
     ]
    },
    "maintenance.menu_m_request_form": {
@@ -11976,7 +12362,7 @@
   }
  },
  "PUR-L1-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -12052,8 +12438,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
-     "Minta Izin Pemasok"
+     "Minta Izin Pemasok",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -12063,7 +12449,7 @@
   }
  },
  "PUR-L1-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_roles.menu_buyer_reorder": {
     "menu_path": "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
@@ -12114,8 +12500,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
-     "Minta Izin Pemasok"
+     "Minta Izin Pemasok",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -12125,7 +12511,7 @@
   }
  },
  "PUR-L2-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_quotation": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
@@ -12205,8 +12591,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
-     "Minta Izin Pemasok"
+     "Minta Izin Pemasok",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -12278,7 +12664,7 @@
   }
  },
  "PUR-L2-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_sourcing.menu_pi_discovery": {
     "menu_path": "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
@@ -12337,8 +12723,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
-     "Minta Izin Pemasok"
+     "Minta Izin Pemasok",
+     "Pesan Tanpa DP"
     ]
    }
   },
@@ -13219,7 +13605,7 @@
   }
  },
  "SLB-L1-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_workspace": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -13284,19 +13670,29 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_pi_inquiry/models/line.py": "9b1b281275dc3dcc",
    "addons/clickerp_pi_inquiry/models/quote.py": "18f9b123ddc6bde9",
-   "addons/clickerp_pi_pricing/models/quote.py": "2bbdac387570c728"
+   "addons/clickerp_pi_pricing/models/quote.py": "d7f447cc760bb8f9"
   }
  },
  "SLB-L1-03": {
@@ -13388,7 +13784,7 @@
   }
  },
  "SLB-L1-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_order_confirm.menu_confirmation_account": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order",
@@ -13481,12 +13877,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -13497,7 +13903,7 @@
   }
  },
  "SLB-L2-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -13529,12 +13935,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "sale.menu_sale_quotations": {
@@ -13567,22 +13983,32 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_quotation/models/sale_order.py": "bcf93e9e632add26",
-   "addons/clickerp_quotation/models/stock_status.py": "fc496a2863764e02"
+   "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2"
   }
  },
  "SLB-L2-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -13638,23 +14064,33 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "c0aa9a14c2a0b15e",
-   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
-   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
+   "addons/clickerp_sale_control/models/control.py": "3e75513d66b38f2e",
+   "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
+   "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L2-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -13710,23 +14146,33 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/exception.py": "6d5e3c295f15ad13",
+   "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
    "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
-   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
+   "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L2-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -13782,23 +14228,33 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_quotation/models/composer.py": "376fb64d43a0e368",
-   "addons/clickerp_quotation/models/discount.py": "eb31917f43403563",
+   "addons/clickerp_quotation/models/discount.py": "20384d30271a1734",
    "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd"
   }
  },
  "SLB-L3-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -13854,23 +14310,33 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd",
-   "addons/clickerp_quotation/models/price_hold.py": "cbe45f7b93559e68",
-   "addons/clickerp_quotation/models/revision.py": "de83ec2376294761"
+   "addons/clickerp_quotation/models/price_hold.py": "5d6cb1d5cf8c6f56",
+   "addons/clickerp_quotation/models/revision.py": "eb29941235804151"
   }
  },
  "SLB-L3-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -13902,18 +14368,28 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/price_hold.py": "cbe45f7b93559e68",
-   "addons/clickerp_sale_control/models/sale_order.py": "d9e5730235e7d727"
+   "addons/clickerp_quotation/models/price_hold.py": "5d6cb1d5cf8c6f56",
+   "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L3-03": {
@@ -13993,8 +14469,8 @@
      "Batal",
      "Kunci",
      "Buka",
-     "Pesan Tanpa DP",
      "Minta Izin Pemasok",
+     "Pesan Tanpa DP",
      "Buat Tagihan"
     ]
    },
@@ -14028,18 +14504,28 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "aa1d9eb525ad00f9"
+   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
   }
  },
  "SLB-L3-04": {
@@ -14069,7 +14555,7 @@
   }
  },
  "SLB-L4-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -14168,12 +14654,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -14240,7 +14736,7 @@
   }
  },
  "SLP-L1-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_pi_dossier.menu_pi_dossier": {
     "menu_path": "Produk Intelijen ▸ Produk ▸ Dossier Produk",
@@ -14303,7 +14799,7 @@
   "files": {
    "addons/clickerp_documents/wizard/wizard.py": "ad645174fc75d5a1",
    "addons/clickerp_pi_dossier/models/dossier_service.py": "96ffebf990761851",
-   "addons/clickerp_pi_dossier/models/product360.py": "0a289af601160649"
+   "addons/clickerp_pi_dossier/models/product360.py": "f5697132888ca1bb"
   }
  },
  "SLP-L2-01": {
@@ -14398,7 +14894,7 @@
   }
  },
  "SLP-L2-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_subscriptions.menu_sub_all": {
     "menu_path": "Langganan ▸ Langganan ▸ Langganan",
@@ -14430,12 +14926,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    },
    "clickerp_subscriptions.menu_sub_quotes": {
@@ -14468,12 +14974,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -14613,12 +15129,22 @@
      "Lewati Konfirmasi Order",
      "Konfirmasi",
      "Kirim WA",
+     "Buat Faktur Tahap",
+     "Kabari Barang Siap",
      "Ajukan Persetujuan",
      "Ajukan Termin",
      "Ajukan Diskon",
      "Buat Revisi",
      "Cocokkan PO",
-     "Batalkan Revisi"
+     "Batalkan Revisi",
+     "Unduh",
+     "Buka",
+     "Pratinjau",
+     "Tandai Kalah",
+     "Buat Proyek Instalasi",
+     "Impor Lampiran Pengeluaran",
+     "Batal",
+     "Buat Nota Kredit"
     ]
    }
   },
@@ -14724,7 +15250,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "9edecd4504d02f3d"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "2a77aef8f39abda3"
   }
  }
 }

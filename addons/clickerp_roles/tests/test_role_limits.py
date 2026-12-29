@@ -30,6 +30,22 @@ class TestRoleLimits(TransactionCase):
         return cls.env['res.users'].with_context(no_reset_password=True).create({
             'name': name, 'login': 'batas_' + name, 'email': name + '@example.com', 'group_ids': [Command.set([cls.env.ref('clickerp_roles.' + r).id for r in roles])]})
 
+    def test_every_visible_menu_can_be_opened(self):
+        """Menu yang menjalankan tindakan server menuntut hak mengubah, kecuali kelompoknya ditulis di tindakannya."""
+        refused = []
+        others = {role: self._person('menu_' + role, 'role_' + role) for role in ('supply_manager', 'finance_manager', 'production_manager', 'hr', 'hr_manager', 'service_manager')}
+        for role, user in {**self.users, **others}.items():
+            seen = self.env['ir.ui.menu'].with_user(user)._visible_menu_ids()
+            for menu in self.env['ir.ui.menu'].sudo().browse(seen):
+                action = menu.action
+                if not action or action._name != 'ir.actions.server' or any(int(up) not in seen for up in menu.parent_path.split('/') if up):
+                    continue
+                try:
+                    action.with_user(user)._can_execute_action_on_records(self.env[action.model_id.model].with_user(user))
+                except AccessError:
+                    refused.append((role, menu.complete_name))
+        self.assertFalse(refused)
+
     def as_(self, role, model):
         return self.env[model].with_user(self.users.get(role) or role)
 

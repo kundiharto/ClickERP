@@ -13,12 +13,15 @@ class ResPartner(models.Model):
     wa_stop_state = fields.Selection([('open', 'Boleh Dihubungi'), ('marketing', 'Berhenti Promosi'), ('all', 'Jangan Hubungi Sama Sekali')], 'Izin WhatsApp', compute='_compute_wa_stop', compute_sudo=True, groups='base.group_user')
     wa_stop_note = fields.Char('Keterangan Berhenti WhatsApp', compute='_compute_wa_stop', compute_sudo=True, groups='base.group_user')
 
-    @api.depends('phone')
+    @api.depends('phone', 'reach_ids.value', 'reach_ids.use')
     def _compute_wa_stop(self):
-        numbers = {partner: normalize_phone_e164(partner.phone) or '' for partner in self}
-        found = {rec.phone_e164: rec for rec in self.env['clickerp.wa.contact.preference'].search([('phone_e164', 'in', [n for n in numbers.values() if n])])}
-        for partner, number in numbers.items():
-            rec = found.get(number)
+        Preference = self.env['clickerp.wa.contact.preference']
+        numbers = {partner: list(dict.fromkeys(n for n in (normalize_phone_e164(partner._wa_phone()), *partner._all_phones()) if n)) for partner in self}
+        found = {rec.phone_e164: rec for rec in Preference.search([('phone_e164', 'in', list({n for group in numbers.values() for n in group}))])}
+        for partner, group in numbers.items():
+            # Yang terketat dari semua nomornya
+            rec = max((found[n] for n in group if n in found), key=lambda r: (bool(r.transactional_opt_out), bool(r.marketing_opt_out)), default=None)
+            number = bool(group)
             state = 'all' if rec and rec.transactional_opt_out else 'marketing' if rec and rec.marketing_opt_out else 'open'
             partner.wa_stop_state = state if number else False
             partner.wa_stop_note = partner._wa_stop_text(rec) if number and state != 'open' else False
@@ -37,7 +40,7 @@ class ResPartner(models.Model):
         if not self.env.user._is_internal():
             raise AccessError(self.env._('Permintaan berhenti hanya dicatat oleh staf.'))
         self.check_access('read')
-        number = normalize_phone_e164(self.phone)
+        number = normalize_phone_e164(self._wa_phone())
         if not number:
             raise UserError(self.env._('Kontak ini belum punya nomor telepon yang benar. Isi nomornya dulu, contohnya 0812 3456 7890.'))
         # sudo sempit: hak kontaknya sudah diperiksa, dan yang ditulis hanya larangan. Hak mengubah atau mencabut Permintaan STOP tidak ikut terbuka.

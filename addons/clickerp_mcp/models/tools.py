@@ -194,9 +194,9 @@ def tool_stock_check(env, args, ctx):
         raise ToolError(f'Produk “{text}” tidak ditemukan.')
     return _dump({'produk': [
         {'id': p.id, 'nama': p.display_name, 'satuan': p.uom_id.name,
-         **({'di_tangan': p.qty_available, 'bebas_dijual': p.free_qty, 'akan_datang': p.incoming_qty, 'akan_keluar': p.outgoing_qty} if p.is_storable
+         **({'di_tangan': p.qty_available, 'bebas_dijual': p.with_context(sale_ready_only=True).free_qty, 'akan_datang': p.incoming_qty, 'akan_keluar': p.outgoing_qty} if p.is_storable
             else {'stok': 'tidak dilacak untuk produk ini'})} for p in products],
-        'keterangan': '“bebas_dijual” sudah dikurangi pesanan yang memesan stok.'})
+        'keterangan': '“bebas_dijual” hanya dari lokasi siap jual dan sudah dikurangi pesanan yang memesan stok.'})
 
 
 # ------------------------------------------------------------------ layanan & pekerjaan hari ini

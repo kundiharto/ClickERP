@@ -26,4 +26,8 @@
     <record id="clickerp_payroll.menu_payroll_root" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_roles.group_business_view'))]"/></record>
     <!-- Aplikasi yang tidak ikut terpasang bawaan; dilewati bila tidak ada. -->
     <function model="res.groups" name="_clickerp_open_optional_apps"/>
+    <!-- Direktur membaca stok tanpa hak mengubah. Tanpa ini, tindakan menunya menuntut hak mengubah; datanya tetap dibatasi hak baca masing-masing. -->
+    <record id="stock.action_view_inventory_tree" model="ir.actions.server"><field name="group_ids" eval="[(4, ref('base.group_user'))]"/></record>
+    <record id="stock.method_action_picking_tree_incoming" model="ir.actions.server"><field name="group_ids" eval="[(4, ref('base.group_user'))]"/></record>
+    <record id="stock.method_action_picking_tree_outgoing" model="ir.actions.server"><field name="group_ids" eval="[(4, ref('base.group_user'))]"/></record>
 </odoo>

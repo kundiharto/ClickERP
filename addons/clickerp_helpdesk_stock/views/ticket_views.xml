@@ -19,6 +19,7 @@
                         <field name="warranty_end" invisible="not warranty_end"/>
                         <field name="order_name" invisible="not order_name"/>
                         <field name="delivered_on" invisible="not product_id"/>
+                        <field name="warranty_start" invisible="not product_id or warranty_start == delivered_on"/>
                         <field name="warranty_months" invisible="not product_id"/>
                         <field name="warranty_note" invisible="not warranty_note"/>
                     </group>

@@ -8,6 +8,17 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `07.43 WIB` · **Satu kontak bisa punya beberapa nomor dan email.** Nomor WhatsApp dipisahkan dari telepon kantor, dan email dari alamat kedua dikenali sebagai kontak yang sama. [Panduan](docs/partner-dedupe-and-places.md#beberapa-nomor-dan-email-per-kontak)
+- `07.43 WIB` · **Harga terakhir untuk pelanggan itu terlihat di baris penawaran.** Klik ikon riwayat untuk melihat semua penjualannya. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- `07.43 WIB` · **Kode pelanggan bisa diberikan otomatis dan berurutan.** Penomoran yang sudah Anda pakai dilanjutkan, dan pelanggan lama bisa diisi sekaligus. Bawaannya mati. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
+- `07.43 WIB` · **Surat order pembelian memakai format perusahaan.** Logonya mengikuti Format Penawaran, dilengkapi syarat pembelian dan kolom tanda tangan, dalam bahasa Indonesia atau Inggris. [Panduan](docs/modul/keuangan.md#format-order-pembelian)
+- `07.43 WIB` · **Garansi tidak lagi terulang setelah alat diservis.** Dihitung dari penjualannya, atau dari berita acara bila Anda memilihnya. [Panduan](docs/modul/penjualan-layanan.md#barang-dan-garansi)
+- `07.43 WIB` · **Penyetuju diskon bisa mengubah angkanya sebelum menyetujui.** Harga, diskon, dan jumlah minimalnya diisi di baris pengajuan, dan yang disetujui itulah yang mengikat sales, juga setelah pesanan dikonfirmasi. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- `07.43 WIB` · **Penyetuju termin bisa menetapkan termin, DP, minimum, dan batas nilainya sendiri.** Syarat itu langsung masuk ke penawaran dan tidak bisa dilonggarkan lagi tanpa pengajuan baru. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
+- `07.43 WIB` · **Pembayaran bertahap menurut kejadian, misalnya DP 50% dan lunas saat barang siap.** Tiap tahap terkunci di pesanan, Keuangan diberi tugas saat waktunya menagih, dan fakturnya dibuat dengan satu klik. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap)
+- `07.43 WIB` · **Pelanggan bisa dikabari begitu barangnya siap,** beserta sisa yang perlu dilunasi. Pesannya sudah tersusun untuk email dan WhatsApp, dan pengiriman bisa ditahan sampai lunas. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap)
+- `07.43 WIB` · **Ready berarti benar-benar siap jual.** Barang yang masih di penerimaan, pemeriksaan, atau retur tidak lagi terhitung, dan tidak ikut terambil untuk pengiriman. Tandanya diatur per lokasi. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- `07.43 WIB` · **Janji kirim barang indent dijaga.** Pembelian diingatkan sebelum tenggatnya, dan hari indent bisa dihitung sejak uang muka diterima. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap)
 - `05.58 WIB` · **Alat yang disewakan punya jadwal per unit.** Sales memilih alat dan tanggalnya di penawaran, dan tanggal yang sudah terpakai tidak bisa dipesan lagi. Gudang mencatat serah terima dengan foto, dan sales diingatkan sebelum alatnya harus kembali. Deposit dicatat sebagai titipan, bukan penjualan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat)
 - `01.17 WIB` · **Perubahan data penting tercatat: siapa, kapan, dan nilai sebelumnya.** Rekening bank, harga, hak akses, pengaturan, penghapusan, dan ekspor. Catatannya disegel tiap 10 menit dan disalin ke luar database. Langsung berjalan sejak dipasang. [Panduan](docs/modul/fondasi.md#log-perubahan)
 - `01.17 WIB` · **Tagihan yang harus dibayar tersusun per minggu di Jadwal Pembayaran.** Tanggalnya bisa dipindahkan tanpa mengubah jatuh tempo, dan langsung terbaca di Prakiraan Arus Kas. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran)
@@ -17,6 +28,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `07.43 WIB` · **Semua menu yang tampil kini bisa dibuka oleh perannya.** Dulu Manajer Penjualan ditolak di Kendali Penjualan, Manajer Keuangan di Kendali Keuangan, dan Direktur di daftar penerimaan barang.
 - `07.25 WIB` · **Panduan Finance, Gudang, Mutu, dan Produksi kini bergambar semua.** 20 kasus lagi menampilkan layarnya, misalnya tagihan ganda, rekening dolar, barang datang berlebih, dan alat standar yang lewat jadwal. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `06.47 WIB` · **Panduan Sales, Admin, dan Layanan kini bergambar semua.** 17 kasus lagi menampilkan layarnya, misalnya penawaran yang perlu persetujuan, PO ganda, dan barang impor yang mundur. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `05.58 WIB` · **Lembur terhitung di pemasangan baru.** Bila negara perusahaan baru diisi setelah pemasangan, jenis kehadirannya dulu tertinggal di negara lama dan aturan lembur Indonesia tidak berjalan. [Panduan](docs/modul/sdm.md#waktu-kerja)

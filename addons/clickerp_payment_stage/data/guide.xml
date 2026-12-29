@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_stage_bill" model="clickerp.guide.rule">
+        <field name="code">guide_stage_bill</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('state', '=', 'sale'), ('pay_stage_ids', 'any', [('state', '=', 'to_bill')])]</field>
+        <field name="level">action</field>
+        <field name="title">Ada tahap pembayaran yang siap ditagih</field>
+        <field name="body">Kejadiannya sudah tercapai. Nilai dan jatuh temponya terisi sendiri dari terminnya.</field>
+        <field name="steps">Klik “Buat Faktur Tahap”.
+Periksa fakturnya, lalu sahkan dan kirim ke pelanggan.</field>
+        <field name="highlight_buttons">action_bill_stage</field>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
+    </record>
+    <record id="guide_stage_line" model="clickerp.guide.rule">
+        <field name="code">guide_stage_line</field>
+        <field name="model_id" ref="model_clickerp_sale_stage"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'to_bill')]</field>
+        <field name="level">info</field>
+        <field name="title">Tahap ini siap ditagih</field>
+        <field name="body">Fakturnya dibuat dari pesanannya, supaya uang mukanya ikut terpotong.</field>
+        <field name="steps">Buka pesanannya, lalu klik “Buat Faktur Tahap”.</field>
+    </record>
+    <record id="guide_stage_tell" model="clickerp.guide.rule">
+        <field name="code">guide_stage_tell</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">7</field>
+        <field name="domain">[('state', '=', 'sale'), ('stage_told_at', '=', False), ('pay_stage_ids', 'any', [('event', 'in', ('ready', 'ship')), ('days', '=', 0), ('reached_at', '!=', False), ('state', '!=', 'paid')])]</field>
+        <field name="level">action</field>
+        <field name="title">Barangnya siap, pelanggan belum dikabari</field>
+        <field name="body">Pelunasannya ditunggu sebelum barang dikirim.</field>
+        <field name="steps">Klik “Kabari Barang Siap” untuk email, atau tombol WhatsApp.
+Pesannya sudah tersusun beserta sisa yang perlu dilunasi. Periksa, lalu kirim.</field>
+        <field name="highlight_buttons">action_tell_goods_ready</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="guide_stage_held" model="clickerp.guide.rule">
+        <field name="code">guide_stage_held</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="scope">record</field>
+        <field name="sequence">6</field>
+        <field name="domain">[('picking_type_code', '=', 'outgoing'), ('state', 'not in', ('done', 'cancel')), ('dp_override_reason', '=', False), ('sale_id.pay_stage_ids', 'any', [('event', '=', 'ship'), ('days', '=', 0), ('state', '!=', 'paid')])]</field>
+        <field name="level">warning</field>
+        <field name="title">Jangan dikirim dulu</field>
+        <field name="body">Pesanan ini harus lunas sebelum barangnya berangkat. Anda dikabari begitu uangnya masuk.</field>
+        <field name="steps">Siapkan dan kemas barangnya seperti biasa.
+Sudah ada izin dari atasan? Klik “Kirim Tanpa Menunggu Bayar” dan tulis alasannya.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('stock.group_stock_user')])]"/>
+    </record>
+</odoo>

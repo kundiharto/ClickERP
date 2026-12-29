@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_order_stages" inherit_id="sale.sale_order_portal_content" name="Jadwal Pembayaran">
+        <xpath expr="//div[@id='total']" position="after">
+            <t t-set="pay_order" t-value="sale_order.sudo()"/>
+            <div t-if="pay_order.pay_stage_ids and pay_order.state == 'sale'" id="pay_stages" class="px-3 px-lg-2 my-3" style="page-break-inside: avoid;">
+                <strong>Jadwal pembayaran</strong>
+                <table class="table table-sm mt-2">
+                    <tbody>
+                        <tr t-foreach="pay_order.pay_stage_ids.sorted('sequence')" t-as="stage">
+                            <td t-out="stage.name"/>
+                            <td class="text-end text-nowrap" t-out="stage.amount" t-options="{'widget': 'monetary', 'display_currency': pay_order.currency_id}"/>
+                            <td class="text-end text-nowrap" t-out="{'paid': 'Lunas', 'billed': 'Menunggu pembayaran', 'to_bill': 'Faktur sedang disiapkan'}.get(stage.state, 'Belum waktunya')"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div t-elif="pay_order.pay_stage_plan" id="pay_stages" class="px-3 px-lg-2 my-3"><strong>Jadwal pembayaran:</strong> <span t-out="pay_order.pay_stage_plan"/></div>
+        </xpath>
+    </template>
+</odoo>

@@ -24,9 +24,10 @@ Satu sales memberi tempo 30 hari, rekannya memberi 90 hari kepada pelanggan yang
 2. Buka **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Isi **Termin Standar** dan **DP Standar**.
 3. Minta Administrator mengisi **Penyetuju**.
 4. Untuk pelanggan yang syaratnya memang berbeda, buka kontaknya di tab **Sales & Purchase**. Isi **Termin Pembayaran**, tandai **DP Khusus Pelanggan Ini**, lalu isi **DP Standar Pelanggan**.
-5. Beri tahu semua sales standar barunya dan tanggal berlakunya.
+5. Di bagian **Termin Bertahap**, pilih arti barang siap dan apakah pengiriman ditahan sampai lunas. Di **Barang Indent**, pilih sejak kapan hari indent dihitung.
+6. Beri tahu semua sales standar barunya dan tanggal berlakunya.
 
-> **Estafet ke Sales:** penawaran di luar standar menampilkan **Ajukan Persetujuan**. Sales menulis alasannya, dan penyetuju memutuskan di **Pengajuan Syarat Khusus**.
+> **Estafet ke Sales:** penawaran di luar standar menampilkan **Ajukan Persetujuan**. Sales menulis alasannya, dan penyetuju memutuskan di **Pengajuan Syarat Khusus**. Ia boleh menetapkan termin, DP, atau minimum lain sebelum menyetujui, dan angka itu yang mengikat.
 
 ## 5. Aturan & Guardrail di Balik Layar
 

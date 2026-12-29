@@ -77,7 +77,7 @@ class QuotationDiscount(models.Model):
         money = lambda value: formatLang(self.env, value, currency_obj=self.currency_id)
         label = lambda name: dict(self._fields[name]._description_selection(self.env)).get(self[name])
         rows = [self.env._('Diskon: %s', label('state')), self.env._('Total potongan: %s', money(self.amount_cut))]
-        rows += [f'{line.product_id.name}: {money(line.old_price)} → {money(line.new_price)}' for line in self.line_ids]
+        rows += [f'{line.product_id.name}: {money(line.old_price)} → {money(line.ok_price)}' for line in self.line_ids]
         rows.append(self.env._('Alasan: %s', '. '.join(filter(None, [label('reason_code'), self.competitor_ref, self.reason_note]))))
         if self.env.user.has_group(COST):
             rows.append(self.env._('Proyeksi laba bersih: %s', money(self.net_profit)) + (self.env._(' (biaya sebagian produk belum diketahui)') if self.cost_missing else ''))

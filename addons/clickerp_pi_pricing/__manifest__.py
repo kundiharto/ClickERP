@@ -4,7 +4,7 @@
     'description': 'Perhitungan pasti tanpa AI: HPP aktif beserta umur dan kursnya, biaya modal termin, aturan penyesuaian berbatas, dan kalibrasi '
                    'riwayat menang/kalah. Harga manual tidak pernah ditimpa; harga di bawah batas memerlukan persetujuan Penyetuju Diskon sebelum '
                    'menjadi penawaran. Biaya dan margin hanya terlihat oleh yang berhak.',
-    'version': '20.0.0.3.1',
+    'version': '20.0.0.3.2',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

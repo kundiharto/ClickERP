@@ -17,6 +17,19 @@ def warranty_months(text):
     return int(found[1]) * (12 if found[2].lower()[0] in 'ty' else 1)
 
 
+class ResCompany(models.Model):
+    _inherit = 'res.company'
+
+    clickerp_warranty_from = fields.Selection([('delivery', 'Tanggal kirim'), ('handover', 'Tanggal berita acara')], 'Garansi Dihitung Sejak', required=True, default='delivery',
+                                              help='“Tanggal berita acara” berlaku untuk pesanan yang dipasang lewat proyek instalasi. Pesanan lain tetap memakai tanggal kirim.')
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    clickerp_warranty_from = fields.Selection(related='company_id.clickerp_warranty_from', readonly=False, required=True)
+
+
 class StockMoveLine(models.Model):
     _inherit = 'stock.move.line'
 
@@ -45,6 +58,35 @@ class StockMoveLine(models.Model):
         tz = self.company_id.sudo().tz if 'tz' in self.company_id._fields else False
         return fields.Datetime.context_timestamp(self.with_context(tz=tz or self.env.user.tz or 'UTC'), self.date).date()
 
+    def _warranty_origin(self):
+        """Pengiriman yang memulai garansi alat ini: penjualannya ke pelanggan itu, bukan pengiriman kembali setelah diservis.
+
+        Yang ditelusuri hanya pengiriman beruntun ke pelanggan yang sama. Alat yang dijual lagi ke pelanggan lain mulai dari penjualan barunya."""
+        self.ensure_one()
+        if not self.lot_id or self.product_id.tracking != 'serial':
+            move = self.move_id         # kiriman kembali setelah diservis adalah retur atas returnya
+            while move.origin_returned_move_id:
+                move = move.origin_returned_move_id
+            lines = move.move_line_ids.filtered(lambda l: l.state == 'done' and l.location_dest_id.usage == 'customer')
+            return lines.filtered(lambda l: l.lot_id == self.lot_id)[:1] or lines[:1] or self
+        customer, chain = self._delivery_customer(), self.browse()
+        earlier = self.search(self._delivered_domain(self.company_id) + [('lot_id', '=', self.lot_id.id), ('date', '<=', self.date)], order='date desc, id desc')
+        for line in self | earlier:
+            if line._delivery_customer() != customer:
+                break
+            chain |= line
+        sold = chain.filtered(lambda l: l.move_id.sale_line_id and not l.move_id.origin_returned_move_id)
+        return sold[:1] or chain[-1:] or self
+
+    def _warranty_start(self):
+        """(tanggal mulai, dasarnya) menurut pilihan perusahaan."""
+        self.ensure_one()
+        origin = self._warranty_origin()
+        order = origin.move_id.sale_line_id.order_id
+        if self.company_id.sudo().clickerp_warranty_from == 'handover' and 'install_project_id' in order._fields and order.install_project_id.install_handover_date:
+            return self.company_id._clickerp_local_day(order.install_project_id.install_handover_date), self.env._('berita acara %s', order.name)
+        return origin._delivery_date(), self.env._('pengiriman %s', origin.picking_id.name or '-')
+
     def _delivery_returned(self):
         """Nomor seri yang sama sudah kembali dari pelanggan sesudah pengiriman ini."""
         self.ensure_one()
@@ -53,9 +95,9 @@ class StockMoveLine(models.Model):
             ('location_dest_id.usage', '!=', 'customer'), '|', ('date', '>', self.date), '&', ('date', '=', self.date), ('id', '>', self.id)], limit=1))
 
     def _delivery_warranty(self):
-        """(bulan, asal angkanya) menurut baris pesanan, lalu data produk."""
+        """(bulan, asal angkanya) menurut baris pesanan yang menjualnya, lalu data produk."""
         self.ensure_one()
-        line = self.move_id.sale_line_id
+        line = self._warranty_origin().move_id.sale_line_id
         months = warranty_months(line.quote_warranty)
         if months:
             return months, self.env._('pesanan %s', line.order_id.name)

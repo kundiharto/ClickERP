@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_stage_sales,sale.stage.sales,clickerp.sale.stage,sales_team.group_sale_salesman,r,"['|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_sale_stage_all_leads,sale.stage.all.leads,clickerp.sale.stage,sales_team.group_sale_salesman_all_leads,r,
+access_sale_stage_invoice,sale.stage.invoice,clickerp.sale.stage,account.group_account_invoice,r,
+access_sale_stage_readonly,sale.stage.readonly,clickerp.sale.stage,account.group_account_readonly,r,
+access_sale_stage_company,sale.stage.company,clickerp.sale.stage,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_term_form_stage" model="ir.ui.view">
+        <field name="name">account.payment.term.form.clickerp.stage</field>
+        <field name="model">account.payment.term</field>
+        <field name="inherit_id" ref="account.view_payment_term_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']//field[@name='value']" position="after">
+                <field name="stage_event" string="Ditagih Saat" placeholder="Tanggal faktur"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']" position="before">
+                <field name="is_staged" invisible="1"/>
+                <div colspan="2" class="text-muted mb-2">Pilih “Ditagih Saat” untuk tahap yang mengikuti pesanan, misalnya 50% Pesanan dikonfirmasi dan 50% Barang siap. Dibiarkan kosong berarti dihitung dari tanggal faktur.</div>
+            </xpath>
+            <xpath expr="//field[@name='example_preview']" position="attributes"><attribute name="invisible">not display_on_invoice or is_staged</attribute></xpath>
+        </field>
+    </record>
+    <record id="action_staged_terms" model="ir.actions.act_window">
+        <field name="name">Termin Bertahap</field>
+        <field name="res_model">account.payment.term</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_staged', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada termin bertahap</p>
+            <p>Klik Baru, tulis namanya, lalu isi persen dan “Ditagih Saat” untuk tiap tahap.</p>
+        </field>
+    </record>
+    <menuitem id="menu_staged_terms" name="Termin Bertahap" parent="sale.menu_sale_config" action="action_staged_terms" sequence="14"
+              groups="account.group_account_manager"/>
+</odoo>

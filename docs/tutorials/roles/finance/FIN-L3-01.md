@@ -19,7 +19,7 @@ required_permissions: [account.group_account_invoice, purchase.group_purchase_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan pemasok yang nomor referensinya terisi, untuk dicoba dicatat ulang."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

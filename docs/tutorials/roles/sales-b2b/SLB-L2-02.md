@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, clickerp_sale_control.gro
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial
@@ -64,9 +64,9 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 2. Baca pita di atasnya. Bila tidak ada pita, syaratnya masih dalam batas dan boleh langsung dikirim.
 3. Bila ada pita "Perlu persetujuan", klik **Ajukan Persetujuan**, tulis **Alasan**, lalu klik **Ajukan**.
 4. Tunggu keputusannya. Ke pelanggan, cukup bilang permintaannya sedang diproses.
-5. Setelah disetujui, klik **Kirim**.
+5. Setelah disetujui, baca lagi termin dan DP-nya. Bila penyetuju mengubahnya, angka itu sudah masuk ke penawarannya. Sampaikan ke pelanggan, lalu klik **Kirim**.
 
-> **Estafet ke Penyetuju:** permintaannya muncul di Pekerjaan Saya dan di **Penjualan ▸ Order ▸ Pengajuan Syarat Khusus**. Di sana tampil piutang pelanggan yang belum lunas dan yang sudah lewat jatuh tempo. Pilih **Setujui**, atau **Tolak** dengan catatan.
+> **Estafet ke Penyetuju:** permintaannya muncul di Pekerjaan Saya dan di **Penjualan ▸ Order ▸ Pengajuan Syarat Khusus**. Di sana tampil piutang pelanggan yang belum lunas dan yang sudah lewat jatuh tempo. Di bagian **Yang Disetujui**, penyetuju boleh mengubah termin dan DP-nya sebelum memilih **Setujui**, atau **Tolak** dengan catatan.
 
 > **Estafet ke Keuangan:** termin yang disetujui terbawa ke fakturnya, jadi tanggal penagihannya sudah sesuai janji.
 
@@ -75,6 +75,8 @@ Dua minggu setelah pengiriman, Keuangan menagih seperti biasa. Pelanggan menunju
 - **Penawaran yang masih tertahan tidak bisa dikirim atau dikonfirmasi.** Draf tetap boleh disimpan.
 - **Standarnya diatur perusahaan** di **Penjualan ▸ Konfigurasi ▸ Kendali Penjualan**. Pelanggan tertentu boleh punya standar sendiri di kontaknya, dan yang bisa mengubahnya hanya penyetuju.
 - **Persetujuan berlaku untuk isi yang diajukan.** Bila totalnya naik, terminnya lebih panjang, DP-nya lebih kecil, atau pelanggannya diganti, pengajuannya gugur dan harus diajukan lagi.
+- **Syarat yang ditetapkan penyetuju mengikat,** juga setelah pesanan dikonfirmasi. Mengubahnya lagi harus lewat pengajuan baru.
+- **Termin bisa mengikuti kejadian,** misalnya **DP 50%, lunas saat barang siap**. Pelanggan yang meminta tempo sering menerima pilihan ini, dan pelunasannya masuk sebelum barang berangkat.
 - **Pemohon tidak memutuskan pengajuannya sendiri** selama ada atasan yang juga penyetuju.
 - **Uang muka yang disepakati ikut terpantau.** Setelah pesanan dikonfirmasi, **Uang Muka** menunjukkan apakah sudah ditagih dan diterima.
 - **Harga dan syarat diajukan sekaligus.** Bila keduanya tertahan, jendelanya memuat keduanya dengan satu catatan. Penyetujunya tetap memutuskan bagiannya masing-masing. Untuk harga saja, pakai [Ajukan Diskon](/help/SLB-L2-04).

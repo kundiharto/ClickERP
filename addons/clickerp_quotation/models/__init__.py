@@ -2,11 +2,13 @@ from . import layout
 from . import profile
 from . import product
 from . import sale_order
+from . import sale_ready
 from . import stock_status
 from . import sales_template
 from . import composer
 from . import brochure
 from . import price_hold
+from . import last_price
 from . import discount
 from . import discount_wizard
 from . import revision

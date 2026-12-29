@@ -38,6 +38,77 @@ class TestTicketAsset(AssetCommon):
             ticket.with_context(tz='Asia/Jakarta')._compute_warranty()
             self.assertEqual(ticket.warranty_state, state, created)
 
+    # ------------------------------------------------------------------ tanggal mulai garansi
+    def back_and_forth(self, picking, sent_again):
+        """Alat kembali untuk diservis, lalu dikirim lagi lewat retur atas returnya."""
+        back = picking._create_return()
+        back.move_ids.product_uom_qty = 1
+        back.action_confirm()
+        back.action_assign()
+        back.move_ids.picked = True
+        back.button_validate()
+        back.move_ids.move_line_ids.date = datetime(2026, 8, 1, 3)
+        again = back._create_return()
+        again.move_ids.product_uom_qty = 1
+        again.action_confirm()
+        again.action_assign()
+        again.move_ids.picked = True
+        again.button_validate()
+        again.move_ids.move_line_ids.date = sent_again
+        self.assertEqual((back.state, again.state), ('done', 'done'))
+        return again
+
+    def test_service_does_not_renew_the_warranty(self):
+        order, picking = self.deliver(self.customer, self.device, 'SN-7010', date=datetime(2026, 1, 10, 3))
+        again = self.back_and_forth(picking, datetime(2026, 9, 1, 3))
+        ticket = self.ticket(serial='SN-7010')
+        self.assertEqual((ticket.delivered_on, ticket.delivery_name), (date(2026, 9, 1), again.name), 'kiriman terakhirnya tetap terbaca')
+        self.assertEqual((ticket.warranty_start, ticket.warranty_end, ticket.order_name), (date(2026, 1, 10), date(2027, 1, 10), order.name))
+        self.assertIn(picking.name, ticket.warranty_note)
+
+    def test_goods_without_a_serial_number_keep_their_start_too(self):
+        _order, picking = self.deliver(self.customer, self.plain, date=datetime(2026, 1, 10, 3))
+        again = self.back_and_forth(picking, datetime(2026, 9, 1, 3))
+        self.assertEqual(again.move_ids.move_line_ids._warranty_start()[0], date(2026, 1, 10))
+
+    def test_sold_to_someone_else_starts_again(self):
+        _order, picking = self.deliver(self.customer, self.device, 'SN-7011', date=datetime(2026, 1, 10, 3))
+        lot = picking.move_ids.move_line_ids.lot_id
+        back = picking._create_return()
+        back.move_ids.product_uom_qty = 1
+        back.action_confirm()
+        back.action_assign()
+        back.move_ids.picked = True
+        back.button_validate()
+        order = self.env['sale.order'].create({'partner_id': self.other.id, 'order_line': [(0, 0, {'product_id': self.device.id, 'product_uom_qty': 1, 'price_unit': 1, 'quote_warranty': '6 bln'})]})
+        order.with_context(skip_duplicate_check=True).action_confirm()
+        order.picking_ids.action_assign()
+        order.picking_ids.move_ids.move_line_ids.lot_id = lot
+        order.picking_ids.move_ids.picked = True
+        order.picking_ids.button_validate()
+        order.picking_ids.move_ids.move_line_ids.date = datetime(2026, 11, 5, 3)
+        ticket = self.ticket(serial='SN-7011')
+        self.assertEqual((ticket.partner_id, ticket.warranty_start, ticket.warranty_months), (self.other, date(2026, 11, 5), 6))
+
+    def test_corrected_date_becomes_the_start(self):
+        self.deliver(self.customer, self.device, 'SN-7012', date=datetime(2026, 1, 10, 3))
+        ticket = self.ticket(serial='SN-7012')
+        ticket.delivered_on = date(2026, 2, 1)
+        self.assertEqual((ticket.warranty_start, ticket.warranty_end), (date(2026, 2, 1), date(2027, 2, 1)))
+        ticket.warranty_start = date(2026, 3, 1)
+        self.assertEqual(ticket.warranty_end, date(2027, 3, 1))
+        self.assertIn('isian manual', ticket.warranty_note)
+
+    def test_starts_at_the_handover_when_chosen(self):
+        if 'install_project_id' not in self.env['sale.order']._fields:
+            self.skipTest('modul proyek instalasi tidak terpasang')
+        order, _picking = self.deliver(self.customer, self.device, 'SN-7013', date=datetime(2026, 1, 10, 3))
+        project = self.env['project.project'].create({'name': 'Instalasi Garansi', 'install_handover_date': datetime(2026, 2, 20, 3)})
+        order.sudo().install_project_id = project
+        self.assertEqual(self.ticket(serial='SN-7013').warranty_start, date(2026, 1, 10), 'bawaannya tanggal kirim')
+        self.env.company.clickerp_warranty_from = 'handover'
+        self.assertEqual(self.ticket(serial='SN-7013').warranty_start, date(2026, 2, 20))
+
     def test_other_customers_serial_warns(self):
         self.deliver(self.other, self.device, 'SN-7003')
         ticket = self.ticket(partner_id=self.customer.id, serial='SN-7003')

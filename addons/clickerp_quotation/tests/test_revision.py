@@ -174,6 +174,8 @@ class TestRevision(RevisionCommon):
     def test_11_old_payment_does_not_confirm(self):
         provider = self.env['payment.provider'].sudo().search([], limit=1)
         method = self.env['payment.method'].sudo().search([], limit=1)
+        if not (provider and method):
+            self.skipTest('belum ada cara bayar di database ini')
         self.order.prepayment_percent = 0.5
         self.send()
         make = lambda ref: self.env['payment.transaction'].sudo().create({

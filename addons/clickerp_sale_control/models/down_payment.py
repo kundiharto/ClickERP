@@ -26,8 +26,7 @@ class SaleOrder(models.Model):
     def _dp_required_percent(self):
         """Bagian (0–1) yang harus dibayar di muka; termin tunai penuh bukan uang muka."""
         self.ensure_one()
-        Control, term = self.env['clickerp.sale.control'], self.payment_term_id
-        return max(self.prepayment_percent, Control._term_upfront(term) if term and Control._term_days(term) else 0.0)
+        return max(self.prepayment_percent, self.env['clickerp.sale.control']._term_asked(self.payment_term_id))
 
     def _dp_figures(self):
         """(wajib, sudah ditagih, sudah diterima) dalam mata uang pesanan."""
@@ -75,7 +74,7 @@ class SaleOrder(models.Model):
             return NotImplemented
         Control = self.env['clickerp.sale.control']
         terms = self.env['account.payment.term'].sudo().with_context(active_test=False).search([]).filtered(
-            lambda t: Control._term_days(t) and Control._term_upfront(t))
+            Control._term_asked)
         candidates = self.sudo().search(Domain('state', '=', 'sale') & (Domain('prepayment_percent', '>', 0) | Domain('payment_term_id', 'in', terms.ids)))
         wanted = set(value)
         found = candidates.filtered(lambda o: o.dp_state in wanted)

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="purchase_letter">
+        <t t-set="q" t-value="o._letter_data(rfq=letter_rfq)"/>
+        <t t-set="t" t-value="q['t']"/>
+        <div class="header ck_quote ck_quote_head">
+            <table style="border-bottom: 1px solid #000;">
+                <tr>
+                    <td style="height: 46px; vertical-align: bottom; padding-bottom: 2px;"><img t-if="q['logo']" t-att-src="image_data_uri(q['logo'])" alt="Logo" style="max-height: 42px; max-width: 320px;"/></td>
+                    <td style="text-align: right; font-size: 16px; padding-top: 4px;" t-out="q['tagline']"/>
+                </tr>
+            </table>
+        </div>
+        <div class="article ck_quote ck_quote_body" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+            <div style="overflow: hidden;"><div class="ck_title" t-out="q['title']"/></div>
+            <div class="ck_inset"><table>
+                <tr>
+                    <td style="width: 39.5%;">
+                        <div class="ck_box ck_address" style="min-height: 100px;">
+                            <div style="margin-bottom: 8px;" t-out="t['vendor']"/>
+                            <strong t-out="q['vendor']['name']"/>
+                            <div t-if="q['vendor']['contact']" t-out="q['vendor']['contact']"/>
+                            <div t-foreach="q['vendor']['lines']" t-as="part" t-out="part"/>
+                            <div t-if="q['vendor']['phone']" t-out="q['vendor']['phone']"/>
+                        </div>
+                        <div class="ck_box" name="ship_to" style="margin-top: 11px;">
+                            <div style="margin-bottom: 8px;" t-out="t['ship']"/>
+                            <strong t-out="q['ship']['name']"/>
+                            <div t-foreach="q['ship']['lines']" t-as="part" t-out="part"/>
+                            <div t-if="q['ship']['phone']" t-out="q['ship']['phone']"/>
+                        </div>
+                    </td>
+                    <td style="width: 3.5%;"/>
+                    <td>
+                        <table class="ck_info">
+                            <tr t-foreach="range(0, len(q['info']), 2)" t-as="start">
+                                <td t-foreach="q['info'][start:start + 2]" t-as="cell" style="width: 50%; padding-bottom: 12px;"><t t-out="cell[0]"/><br/><strong t-out="cell[1]"/></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table></div>
+            <t t-set="columns" t-value="3 if q['rfq'] else 5 + bool(q['show_discount'])"/>
+            <div class="ck_inset"><table class="ck_lines">
+                <thead>
+                    <tr>
+                        <th t-out="t['item']"/>
+                        <th t-if="q['rfq']" t-out="t['expected']"/>
+                        <th class="ck_num" t-out="t['qty']"/>
+                        <t t-if="not q['rfq']">
+                            <th class="ck_num" t-out="t['price']"/>
+                            <th t-if="q['show_discount']" class="ck_num" t-out="t['discount']"/>
+                            <th class="ck_num" t-out="t['taxes']"/>
+                            <th class="ck_num" t-out="t['amount']"/>
+                        </t>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="q['lines']" t-as="row">
+                        <tr t-if="row['type'] == 'line_note'"><td t-att-colspan="columns" style="font-style: italic; white-space: pre-line;" t-out="row['text']"/></tr>
+                        <tr t-elif="row['type']" class="ck_section"><td t-att-colspan="columns" t-out="row['text']"/></tr>
+                        <tr t-else="">
+                            <td><div style="white-space: pre-line;" t-out="row['text']"/><div t-if="row['code']" style="color: #555;" t-out="row['code']"/></td>
+                            <td t-if="q['rfq']" style="white-space: nowrap;" t-out="row['expected']"/>
+                            <td class="ck_num" t-out="row['qty']"/>
+                            <t t-if="not q['rfq']">
+                                <td class="ck_num" t-out="row['price']"/>
+                                <td t-if="q['show_discount']" class="ck_num" t-out="row['discount']"/>
+                                <td class="ck_num" t-out="row['taxes']"/>
+                                <td class="ck_num" t-out="row['amount']"/>
+                            </t>
+                        </tr>
+                    </t>
+                </tbody>
+            </table></div>
+            <table t-if="not q['rfq']" style="page-break-inside: avoid;">
+                <tr>
+                    <td style="width: 62%; padding-top: 6px;"><div t-if="q['words']" class="ck_box"><strong t-out="t['words']"/> <t t-out="q['words']"/></div></td>
+                    <td style="width: 1.7%;"/>
+                    <td style="padding-right: 16px;">
+                        <table class="ck_totals">
+                            <tr><td t-out="t['untaxed']"/><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.{}f}'.format(o.amount_untaxed, q['digits'])"/></tr>
+                            <tr><td t-out="t['tax']"/><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.{}f}'.format(o.amount_tax, q['digits'])"/></tr>
+                            <tr><td t-out="t['total']"/><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.{}f}'.format(o.amount_total, q['digits'])"/></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <div t-if="q['payment'] and not q['rfq']" class="ck_box"><strong t-out="t['payment']"/>: <t t-out="q['payment']"/></div>
+            <div t-if="q['note']" class="ck_box"><strong t-out="t['note']"/><div style="margin-top: 6px;" t-out="q['note']"/></div>
+            <div t-if="q['billing'] and not q['rfq']" class="ck_box"><strong t-out="t['billing']"/><div t-foreach="q['billing']" t-as="text" t-out="text"/></div>
+            <div t-if="q['conditions'] and not q['rfq']" class="ck_box"><strong t-out="t['conditions']"/><ul><li t-foreach="q['conditions']" t-as="text" t-out="text"/></ul></div>
+            <table t-if="q['signs']" name="signs" style="page-break-inside: avoid; margin-top: 14px;">
+                <tr>
+                    <td t-foreach="q['signs']" t-as="sign" t-attf-style="width: {{100 / len(q['signs'])}}%; text-align: center; padding: 0 14px;">
+                        <div t-out="sign[0]"/>
+                        <div style="height: 74px;"/>
+                        <div style="border-top: 1px solid #000; padding-top: 3px; min-height: 20px;" t-out="sign[1] or '\u00a0'"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer ck_quote ck_quote_foot">
+            <table style="border-top: 1px solid #000; line-height: 1.38;">
+                <tr>
+                    <td t-if="q['footer_logo']" style="width: 1%; padding: 10px 14px 0 0; white-space: nowrap;"><img t-att-src="image_data_uri(q['footer_logo'])" alt="Logo" style="max-height: 42px; max-width: 160px;"/></td>
+                    <td t-attf-style="padding: 10px 0 0 {{'10px; border-left: 1px solid #000' if q['footer_logo'] else '0'}};"><strong t-out="q['footer_name']"/><div t-foreach="q['footer_address']" t-as="part" t-out="part"/></td>
+                    <td style="text-align: right; padding-top: 10px;">
+                        <div><t t-if="q['footer_phone']"><t t-out="t['phone']"/>: <t t-out="q['footer_phone']"/></t><t t-if="q['footer_fax']"> | Fax: <t t-out="q['footer_fax']"/></t></div>
+                        <div><t t-if="q['footer_email']">Email: <t t-out="q['footer_email']"/></t><t t-if="q['footer_website']"><t t-if="q['footer_email']"> | </t>Web: <t t-out="q['footer_website']"/></t></div>
+                        <div t-if="report_type == 'pdf'" style="color: #777; margin-top: 14px;"><t t-out="o.name"/> · <t t-out="t['page']"/> <span class="page"/> / <span class="topage"/></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+    <template id="report_purchaseorder" inherit_id="purchase.report_purchaseorder">
+        <xpath expr="//t[@t-call='purchase.report_purchaseorder_document']" position="replace"><t t-call="clickerp_purchase_print.purchase_letter" letter_rfq="False"/></xpath>
+    </template>
+    <template id="report_purchasequotation" inherit_id="purchase.report_purchasequotation">
+        <xpath expr="//t[@t-call='purchase.report_purchasequotation_document']" position="replace"><t t-call="clickerp_purchase_print.purchase_letter" letter_rfq="True"/></xpath>
+    </template>
+    <record id="purchase.action_report_purchase_order" model="ir.actions.report">
+        <field name="paperformat_id" ref="clickerp_quotation.paperformat_quotation"/>
+    </record>
+    <record id="purchase.report_purchase_quotation" model="ir.actions.report">
+        <field name="paperformat_id" ref="clickerp_quotation.paperformat_quotation"/>
+    </record>
+</odoo>

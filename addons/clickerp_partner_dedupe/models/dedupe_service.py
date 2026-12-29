@@ -234,9 +234,9 @@ class PartnerDedupeService(models.AbstractModel):
             return False
         office = partner.parent_id
         shared = {'address', 'domain'}
-        if not norm['mobile_e164'] or norm['mobile_e164'] in (office.phone_e164, office.mobile_e164):
+        if not norm['mobile_e164'] or norm['mobile_e164'] in (office.mobile_e164, *office._all_phones()):
             shared.add('phone')
-        if norm['email_normalized'] and norm['email_normalized'] == office.email_normalized:
+        if norm['email_normalized'] and norm['email_normalized'] in (office.email_normalized, *office.reach_ids.filtered(lambda a: a.kind == 'email').mapped('value_normalized')):
             shared.add('email')
         reasons[:] = [r for r in reasons if r not in shared]
         return True
@@ -256,7 +256,8 @@ class PartnerDedupeService(models.AbstractModel):
         for dom in conds:
             for a in Alias.search(dom + self._company_domain(company_id), limit=20):
                 if a.partner_id.id != exclude_id and a.partner_id.active and not a.partner_id.merged_into_id:
-                    hit(a.partner_id.id, 'alias')
+                    # Nomor atau email yang memang dipakai kontak itu sekarang diperlakukan sama dengan nomor utamanya, bukan sebagai sisa penggabungan.
+                    hit(a.partner_id.id, a.kind if a.use else 'alias')
 
     @api.model
     def _name_similar(self, norm, company_id, exclude_id, cfg, text=None, is_company=None):

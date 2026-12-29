@@ -70,8 +70,7 @@ class SaleControl(models.Model):
     @api.model
     def _credit_upfront(self, order):
         """Bagian yang diminta di muka. Termin tunai tidak dihitung: tanpa uang muka, fakturnya tetap piutang sampai dibayar."""
-        term = order.payment_term_id
-        return max(order.prepayment_percent, self._term_upfront(term) if term and self._term_days(term) else 0.0)
+        return max(order.prepayment_percent, self._term_asked(order.payment_term_id))
 
     @api.model
     def _credit_added(self, order):

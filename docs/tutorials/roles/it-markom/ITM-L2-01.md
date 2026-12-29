@@ -27,7 +27,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kreatif ▸ Katalog & Brosur masih kosong. Buat satu katalog latihan berisi dua produk, klik Susun, dan jangan dirilis."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

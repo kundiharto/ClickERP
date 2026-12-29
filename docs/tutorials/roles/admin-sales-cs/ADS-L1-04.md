@@ -19,7 +19,7 @@ required_permissions: [sales_team.group_sale_salesman, clickerp_roles.group_busi
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran berstatus Penawaran Terkirim. Isi PO-nya boleh ditempel dari contoh di bagian 3."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

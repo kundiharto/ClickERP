@@ -1,0 +1,21 @@
+{
+    'name': 'ClickERP — Termin Bertahap',
+    'summary': 'Pembayaran bertahap menurut kejadian, misalnya 50% saat pesanan dikonfirmasi dan 50% saat barang siap, beserta penahan kirim dan pengingatnya',
+    'description': 'Tahapnya ditulis di termin pembayaran yang sudah ada. Uangnya tetap dibaca dari faktur dan pembayaran, tanpa catatan kedua.',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/Sales',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_order_supply'],
+    'data': [
+        'security/ir.access.csv',
+        'data/stage_data.xml',
+        'views/term_views.xml',
+        'views/stage_views.xml',
+        'views/control_views.xml',
+        'views/portal_templates.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+    'auto_install': True,
+}

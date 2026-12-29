@@ -49,7 +49,7 @@ class Delivered(models.TransientModel):
         today, rows = fields.Date.context_today(self), []
         for line in found[:LIMIT]:
             day, months = line._delivery_date(), line._delivery_warranty()[0]
-            end = warranty_end(day, months)
+            end = warranty_end(line._warranty_start()[0], months)
             rows.append((0, 0, {
                 'move_line_ref': line.id, 'product_id': line.product_id.id, 'serial': line.lot_id.name, 'qty': line.quantity,
                 'order_name': line.move_id.sale_line_id.order_id.name, 'delivery_name': line.picking_id.name, 'delivered_on': day,

@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
+from odoo.tools import float_compare
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_FIELDS, WRITE_DENIED_MODELS
 
@@ -108,6 +109,20 @@ class SaleControl(models.Model):
         return min(sum(now.mapped('value_amount')) / 100, 1.0)
 
     @api.model
+    def _term_asked(self, term):
+        """Bagian (0–1) yang diminta sebagai uang muka. Termin tunai penuh bukan uang muka."""
+        return self._term_upfront(term) if term and self._term_days(term) else 0.0
+
+    @api.model
+    def _term_guard(self, term, down_payment):
+        """(bagian yang seharusnya lunas sebelum barang berangkat, bagian yang pengirimannya selalu ditahan sampai lunas). Di sini hanya uang mukanya."""
+        return down_payment, 0.0
+
+    @api.model
+    def _guard_weaker(self, now, limit):
+        return any(float_compare(a, b, precision_digits=4) < 0 for a, b in zip(now, limit))
+
+    @api.model
     def _overdue(self, partner, company):
         """Tunggakan pelanggan yang melewati batas, dalam mata uang perusahaan; 0 bila penahannya mati atau belum melewati batas."""
         control = self._for(company)
@@ -132,6 +147,5 @@ class SaleControl(models.Model):
             return None
         days = self._term_days(term)
         dp = owner.sale_dp_standard if owner.sale_dp_own else control.dp_percent
-        if days:   # DP yang sudah tertulis di termin standarnya ikut menjadi syarat
-            dp = max(dp, self._term_upfront(term))
-        return {'term': term, 'days': days, 'dp': dp, 'source': 'customer' if own_term else 'company'}
+        dp = max(dp, self._term_asked(term))     # DP yang sudah tertulis di termin standarnya ikut menjadi syarat
+        return {'term': term, 'days': days, 'dp': dp, 'guard': self._term_guard(term, dp), 'source': 'customer' if own_term else 'company'}
