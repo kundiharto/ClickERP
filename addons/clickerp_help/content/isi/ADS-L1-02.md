@@ -36,6 +36,7 @@ Panel **Duplicate Radar** muncul di atas formulir. Klik **Pakai data yang ada** 
 - **Kontak yang mirip tidak bisa disimpan tanpa alasan.** Alasannya tercatat di riwayat kontak.
 - **Rekan satu perusahaan tidak dianggap ganda** hanya karena alamat atau telepon kantornya sama. Nama yang mirip dengan ponsel atau email pribadi yang sama tetap ditandai.
 - **NPWP yang sama selalu ditolak**, kecuali cabang dengan NITKU berbeda di bawah induk yang sama. NITKU cukup diketik 6 digit terakhirnya, dan dipakai di e-Faktur untuk faktur atas nama cabang itu.
+- **NPWP dan rekening yang sudah tersimpan tampil sebagai `••••1234`** bagi yang tidak memerlukannya. Nomor aslinya tetap dipakai di faktur. Untuk menggantinya, hapus lalu ketik nomor lengkapnya.
 - **Alamat hasil tempel belum mengubah apa pun** sampai **Terapkan yang dicentang** diklik. Bagian yang sudah terisi ditampilkan berdampingan dengan yang baru.
 - **Nomor kedua tidak perlu kontak kedua.** Isi **Nomor WhatsApp**, atau catat di tab **Nomor & Email Lain**. Semuanya ikut dikenali saat ada yang mengetik nomor itu.
 - **Mengganti telepon atau email kontak lama juga diperiksa.** Nomor milik perusahaan lain akan ditolak.

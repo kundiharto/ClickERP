@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan."
-last_verified_at: "2026-12-30"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 2
 automation_potential: none

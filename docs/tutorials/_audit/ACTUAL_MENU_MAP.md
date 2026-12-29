@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**925 menu yang membuka layar** dari 177 modul, 838 alamat berbeda: 745 `active`, 19 `partial`, 161 `disabled`.
+**926 menu yang membuka layar** dari 178 modul, 839 alamat berbeda: 746 `active`, 19 `partial`, 161 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -1090,6 +1090,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | ClickERP ▸ Kebijakan SDM | `/odoo/action-clickerp_hcm.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:19` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ Uang Masuk & Pengembalian | `/odoo/action-clickerp_money_control.action_setup_open` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:20` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ ClickPublish | `/odoo/action-clickerp_publish.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:21` | Aksi server: tujuannya ditentukan saat diklik. |
+| Privasi Kontak | `/odoo/action-clickerp_partner_privacy.action_privacy` | active | Administrator ClickERP | - | `addons/clickerp_partner_privacy/views/privacy_views.xml:28` | Aksi server: tujuannya ditentukan saat diklik. |
 | Terjemahan ▸ Bahasa | `/odoo/action-base.res_lang_act_window` | disabled | - | Baru, Aktifkan | `odoo/odoo/addons/base/views/res_lang_views.xml:4` | Hanya tampil dalam mode pengembang. |
 | Terjemahan ▸ Impor / Ekspor ▸ Impor Terjemahan | `/odoo/action-base.action_view_base_import_language` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_import_language_views.xml:5` | Hanya tampil dalam mode pengembang. |
 | Terjemahan ▸ Impor / Ekspor ▸ Ekspor Terjemahan | `/odoo/action-base.action_wizard_lang_export` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_export_language_views.xml:4` | Hanya tampil dalam mode pengembang. |

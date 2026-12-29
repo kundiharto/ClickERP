@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_partner_privacy_admin,Administrator mengatur privasi kontak,clickerp.partner.privacy,base.group_system,ru,
+access_company_partner_privacy,Privasi kontak menurut perusahaan,clickerp.partner.privacy,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

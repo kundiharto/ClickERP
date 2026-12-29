@@ -285,6 +285,32 @@ Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Peru
 - Catatannya tidak dihapus otomatis, jadi ukurannya terus bertambah.
 - **Setelah memulihkan database dari cadangan,** pemeriksaannya menyebut salinan yang lebih baru. Pilih **Tindakan ▸ Mulai Salinan Baru** di Log Perubahan. Salinan lamanya tetap disimpan, dan kejadian itu ikut tercatat.
 
+## Privasi Kontak
+
+`clickerp_partner_privacy` — Nomor rekening dan NPWP pelanggan serta pemasok hanya terlihat lengkap oleh yang memerlukannya.
+
+**Letak:** Pengaturan ▸ Privasi Kontak (administrator)
+
+**Bawaannya:** peran Akuntan, Manajer Keuangan, Staf Pembelian, Manajer Pembelian & Gudang, Direktur, Auditor, dan administrator melihat nomor lengkap. Pengguna lain melihat empat angka terakhirnya, misalnya `••••1234`. Rekening dan NPWP punya daftar pembaca sendiri-sendiri, dan masing-masing bisa dimatikan.
+
+**Yang ikut tersamar**
+
+- Formulir, daftar, nama rekening di pilihan, hasil ekspor, dan jawaban asisten AI.
+- Riwayat perubahan di kontaknya, bagi semua orang. Nomor lama yang sudah tercatat di sana ikut disamarkan saat modul ini dipasang. Perubahan lengkapnya ada di [Log Perubahan](#log-perubahan).
+
+**Yang tetap jalan bagi yang melihat samarannya**
+
+- Mengisi NPWP atau rekening baru, dan menggantinya dengan mengetik nomor lengkap.
+- Mencari kontak dengan nomor lengkap. Sepotong nomor tidak menemukan apa-apa, supaya isinya tidak bisa ditebak.
+- Membuat penawaran, faktur, dan cetakan. Dokumennya memakai nomor aslinya.
+
+**Yang tidak disamarkan:** rekening dan NPWP perusahaan Anda sendiri, karena sales menyebutkannya ke pelanggan.
+
+**Batasannya**
+
+- NPWP pelanggan tetap tercetak di penawaran, surat jalan, dan fakturnya, jadi terbaca oleh yang membuka dokumennya.
+- Nomornya disamarkan di layar, bukan disandikan di database. Rekening karyawan dan NIK punya pembatas sendiri di [SDM](sdm.md#sdm-terpadu).
+
 ## Pencadangan
 
 `clickerp_backup` — Data dicadangkan tiap malam dan dibuktikan bisa dipulihkan, tanpa ada yang harus mengingatnya.
@@ -301,7 +327,7 @@ Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Peru
 
 **Yang tetap Anda kerjakan:** memasang tempat kedua di luar komputer server, menyandikannya, dan menyimpan kunci pembukanya di luar server. Salinan kunci sandi di `.env` juga disimpan terpisah. Caranya di [petunjuk pemasangan](../INSTALASI.md#mencadangkan-dan-memulihkan).
 
-**Batasannya:** isi cadangannya tidak bersandi. Kartu peringatannya hanya terlihat di dalam aplikasi, jadi server yang mati total tidak bisa memberi tahu siapa pun.
+**Batasannya:** cadangan di komputer server tidak bersandi. Kartu peringatannya hanya terlihat di dalam aplikasi, jadi server yang mati total tidak bisa memberi tahu siapa pun.
 
 ## Merek dan tema
 

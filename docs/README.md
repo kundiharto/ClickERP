@@ -142,6 +142,7 @@
 | `clickerp_vault` | [Pustaka Sandi](modul/fondasi.md#pustaka-sandi) |
 | `clickerp_login_security` | [Keamanan Masuk](modul/fondasi.md#keamanan-masuk) |
 | `clickerp_change_log` | [Log Perubahan](modul/fondasi.md#log-perubahan) |
+| `clickerp_partner_privacy` | [Privasi Kontak](modul/fondasi.md#privasi-kontak) |
 | `clickerp_backup` | [Pencadangan](modul/fondasi.md#pencadangan) |
 | `clickerp_brand` | [Merek](modul/fondasi.md#merek-dan-tema) |
 | `clickerp_theme` | [Tema](dashboard.md) |

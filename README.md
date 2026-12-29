@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 119" src="https://img.shields.io/badge/Modul-119-6552c8?style=flat-square">
+<img alt="Modul: 120" src="https://img.shields.io/badge/Modul-120-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-119 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+120 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
@@ -246,7 +246,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 19 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 20 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -266,6 +266,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Pustaka Sandi**<br><sub><code>clickerp_vault</code></sub> | Sandi data pribadi yang dipakai bersama modul lain | [Baca](docs/modul/fondasi.md#pustaka-sandi) |
 | **Keamanan Masuk**<br><sub><code>clickerp_login_security</code></sub> | Aturan kata sandi, kode masuk per peran, dan kunci layar dalam satu halaman | [Baca](docs/modul/fondasi.md#keamanan-masuk) |
 | **Log Perubahan**<br><sub><code>clickerp_change_log</code></sub> | Siapa mengubah atau menghapus harga, rekening, hak akses, dan dokumen, dalam log yang tidak bisa diubah | [Baca](docs/modul/fondasi.md#log-perubahan) |
+| **Privasi Kontak**<br><sub><code>clickerp_partner_privacy</code></sub> | Rekening dan NPWP mitra tersamar bagi yang tidak memerlukannya, dan pembacanya bisa diatur | [Baca](docs/modul/fondasi.md#privasi-kontak) |
 | **Pencadangan**<br><sub><code>clickerp_backup</code></sub> | Data dicadangkan tiap malam, diuji pemulihannya, dan diingatkan bila terlewat | [Baca](docs/modul/fondasi.md#pencadangan) |
 | **Merek**<br><sub><code>clickerp_brand</code></sub> | Identitas ClickERP di seluruh layar | [Baca](docs/modul/fondasi.md#merek-dan-tema) |
 | **Tema**<br><sub><code>clickerp_theme</code></sub> | Design system, tema terang dan gelap | [Baca](docs/dashboard.md) |

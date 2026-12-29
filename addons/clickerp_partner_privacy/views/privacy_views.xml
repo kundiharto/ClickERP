@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_privacy_form" model="ir.ui.view">
+        <field name="name">clickerp.partner.privacy.form</field>
+        <field name="model">clickerp.partner.privacy</field>
+        <field name="arch" type="xml">
+            <form string="Privasi Kontak" create="0" delete="0" duplicate="0">
+                <div role="alert" class="alert alert-info m-0">Yang tidak terpilih hanya melihat empat angka terakhirnya, misalnya ••••1234. Mereka tetap bisa mengisi nomor baru dan mencari dengan nomor lengkap. Faktur dan cetakan tidak berubah.</div>
+                <field name="role_ids" invisible="1"/>
+                <sheet>
+                    <group>
+                        <group string="Nomor Rekening">
+                            <field name="mask_bank"/>
+                            <field name="bank_group_ids" widget="many2many_tags" context="{'short_display_name': True}" options="{'no_create': True}" invisible="not mask_bank" placeholder="Hanya administrator"/>
+                        </group>
+                        <group string="NPWP">
+                            <field name="mask_npwp" string="Samarkan"/>
+                            <field name="npwp_group_ids" string="Yang Melihat Lengkap" widget="many2many_tags" context="{'short_display_name': True}" options="{'no_create': True}" invisible="not mask_npwp" placeholder="Hanya administrator"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Rekening dan NPWP perusahaan Anda sendiri selalu terlihat, karena sales menyebutkannya ke pelanggan. Administrator selalu melihat semuanya.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <menuitem id="menu_privacy" name="Privasi Kontak" parent="base.menu_administration" action="action_privacy" sequence="7" groups="base.group_system"/>
+
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.privacy</field><field name="model">res.partner</field><field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='identifiers']" position="after">
+                <field name="privacy_note" nolabel="1" colspan="2" class="text-muted small" invisible="not privacy_note"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_bank_form" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.privacy</field><field name="model">res.partner.bank</field><field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_number']" position="after">
+                <field name="privacy_note" nolabel="1" colspan="2" class="text-muted small" invisible="not privacy_note"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

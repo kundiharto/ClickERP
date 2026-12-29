@@ -16536,7 +16536,7 @@
   }
  },
  "SLP-L4-01": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-29",
   "screens": {
    "crm.crm_menu_config": {
     "menu_path": "CRM ▸ Konfigurasi",
@@ -16632,7 +16632,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "db70b8ac8d1be607"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "c676d02467342d50"
   }
  }
 }

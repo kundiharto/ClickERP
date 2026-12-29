@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `05.08 WIB` · **Rekening dan NPWP mitra hanya terlihat lengkap oleh yang memerlukannya.** Bawaannya Keuangan dan Pembelian; yang lain melihat empat angka terakhirnya, juga di ekspor, pencarian, dan asisten AI. Pembacanya diatur di Pengaturan ▸ Privasi Kontak. [Panduan](docs/modul/fondasi.md#privasi-kontak)
 - `03.19 WIB` · **Foto yang disetujui langsung menjadi foto utama produknya.** Foto yang dipasang orang tidak ditimpa, dan pilihannya bisa diubah per perusahaan. [Panduan](docs/modul/clickpublish.md#foto-produk)
 - `03.19 WIB` · **Setiap produk punya galeri foto.** Urutannya digeser, dan foto baru bisa ditambah langsung dari halaman produk. [Panduan](docs/modul/clickpublish.md#galeri-produk)
 - `03.19 WIB` · **Brosur dan katalog kini berfoto dan memakai logo perusahaan.** Ada tiga tata letak, dan brosur satu produk jadi dalam satu klik. [Panduan](docs/modul/clickpublish.md#brosur-dan-katalog-berfoto)
