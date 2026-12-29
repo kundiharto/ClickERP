@@ -2659,7 +2659,7 @@
   "files": {
    "addons/clickerp_account_closing/models/closing.py": "0afcdd901445ad48",
    "addons/clickerp_account_reports/__manifest__.py": "c5da82124142dc93",
-   "addons/clickerp_bank_reconcile/__manifest__.py": "37da3f698aab595f"
+   "addons/clickerp_bank_reconcile/__manifest__.py": "e8de532e24de0e17"
   }
  },
  "E2E-L4-02": {
@@ -2959,7 +2959,7 @@
   "files": {
    "addons/clickerp_bank_import/views/bank_import_views.xml": "1f6d92667d168c4e",
    "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c",
-   "addons/clickerp_bank_reconcile/static/src/matching.js": "e8a08811535b9730"
+   "addons/clickerp_bank_reconcile/static/src/matching.js": "2a0480fa42c0b650"
   }
  },
  "FIN-L1-03": {

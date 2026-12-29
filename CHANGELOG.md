@@ -31,6 +31,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `10.50 WIB` · **Waktu pembekuan alamat di penawaran, faktur, pembelian, dan pengiriman kini memakai jam setempat.** Sebelumnya tertulis tujuh jam lebih awal dari WIB.
+- `10.50 WIB` · **Pesan hasil impor kontak, rekonsiliasi otomatis, dan tempel banyak baris tidak lagi kehilangan spasi.**
 - `09.35 WIB` · **Sisa tagihan di faktur dan tagihan pemasok tidak lagi tertimpa angkanya.** Judul kolom di Transaksi Ganda kini berbahasa Indonesia, dan Jejak Audit gaji menulis “Kosong” untuk nilai yang tadinya tidak ada.
 - `08.41 WIB` · **Kolom Harga Terakhir di penawaran lebih ramping,** jadi kolom Jumlah tidak lagi terdesak di layar laptop. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - `08.41 WIB` · **Komisi tetap milik penjualnya walau ia keluar sebelum fakturnya lunas.** Penerusnya hanya menagih. Perusahaan bisa memilih sebaliknya di Kebijakan SDM. [Panduan](docs/modul/sdm.md#komisi-penjualan)

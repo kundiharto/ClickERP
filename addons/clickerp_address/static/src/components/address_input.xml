@@ -102,7 +102,7 @@
             <div t-foreach="this.blocks" t-as="b" t-key="b.role" class="border rounded p-2 mb-2">
                 <div class="fw-bold" t-out="b.title"/>
                 <pre class="mb-1" t-out="b.formatted"/>
-                <span class="badge text-bg-secondary" t-out="'Dibekukan ' + b.captured"/>
+                <span t-if="b.captured" class="badge text-bg-secondary" t-out="'Dibekukan ' + b.captured"/>
             </div>
         </div>
     </t>

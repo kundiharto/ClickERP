@@ -4,7 +4,7 @@
     'description': 'Satu sumber kebenaran alamat: model wilayah + AddressService (pencarian bertingkat/typo, reverse lookup kode pos, validasi, '
                    'format cetak, parser alamat Indonesia, deteksi duplikat) dan komponen Owl AddressInput. Seed lokal lewat perintah '
                    '`odoo-bin seed_addresses`. Tanpa API berbayar; semua data dapat dimuat offline.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.2.1',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -27,6 +27,7 @@
             'clickerp_address/static/src/**/*.xml',
             'clickerp_address/static/src/**/*.scss',
         ],
+        'web.assets_unit_tests': ['clickerp_address/static/tests/**/*.test.js'],
     },
     'post_init_hook': 'post_init_hook',
     'installable': True,

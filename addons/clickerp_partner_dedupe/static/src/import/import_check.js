@@ -10,9 +10,14 @@ export function summarize(warnings) {
         byLabel.set(label, [...(byLabel.get(label) || []), ...rows]);
     }
     return [...byLabel].map(([label, rows]) => {
-        const shown = rows.slice(0, SHOWN).map(([row, value, name]) => `baris ${row} "${value}"${name ? ` (${name})` : ""}`);
+        const shown = rows.slice(0, SHOWN).map(([row, value, name]) => {
+            const who = name ? ` (${name})` : "";
+            return `baris ${row} "${value}"${who}`;
+        });
         const rest = rows.length - shown.length;
-        return `${label} tidak sah di ${rows.length} baris: ${shown.join(", ")}${rest ? `, dan ${rest} baris lain` : ""}.`;
+        const more = rest ? `, dan ${rest} baris lain` : "";
+        const list = shown.join(", ");
+        return `${label} tidak sah di ${rows.length} baris: ${list}${more}.`;
     });
 }
 

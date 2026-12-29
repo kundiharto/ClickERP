@@ -1323,7 +1323,7 @@
   "addons/clickerp_approvals/views/request_views.xml": "c343b7bfff88605e",
   "addons/clickerp_backup/views/backup_views.xml": "67a22556e64ec8ba",
   "addons/clickerp_bank_import/views/bank_import_views.xml": "1f6d92667d168c4e",
-  "addons/clickerp_bank_reconcile/static/src/matching.js": "e8a08811535b9730",
+  "addons/clickerp_bank_reconcile/static/src/matching.js": "2a0480fa42c0b650",
   "addons/clickerp_bank_reconcile/views/bank_rec_views.xml": "4562225e4e035677",
   "addons/clickerp_barcode/static/src/js/barcode_app.js": "c7a000276278445d",
   "addons/clickerp_barcode/views/barcode_views.xml": "d589684e24cea8dc",

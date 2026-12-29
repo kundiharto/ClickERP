@@ -5,7 +5,8 @@ import { summarize } from "@clickerp_partner_dedupe/import/import_check";
 const PHONE = { label: "Telepon", rows: [[3, "abc", "Budi"]] };
 
 function makeModel(answers) {
-    return Object.assign(Object.create(BaseImportModel.prototype), {
+    // formattedImportOptions di induknya hanya bisa dibaca, jadi penggantinya dipasang sebagai deskriptor
+    return Object.create(BaseImportModel.prototype, Object.getOwnPropertyDescriptors({
         importOptionsValues: { skip: { value: 0 } },
         columns: [],
         importMessages: [],
@@ -24,7 +25,7 @@ function makeModel(answers) {
         get formattedImportOptions() {
             return {};
         },
-    });
+    }));
 }
 
 test("peringatan dari semua kelompok baris terkumpul dan tes tetap dianggap berhasil", async () => {

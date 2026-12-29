@@ -259,7 +259,8 @@ export class PasteOrDropZone extends Component {
             const created = out.created || 0;
             const parts = [];
             if (created) {
-                parts.push(`${created} baris ditambahkan${out.low ? `, ${out.low} perlu dicek (disorot kuning)` : ""}`);
+                const low = out.low ? `, ${out.low} perlu dicek (disorot kuning)` : "";
+                parts.push(`${created} baris ditambahkan${low}`);
             }
             if (Object.keys(applied).length) {
                 parts.push(`${Object.keys(applied).length} isian terisi`);

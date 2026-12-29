@@ -323,7 +323,8 @@ export class BankMatching extends Component {
         this.state.error = "";
         try {
             const r = await this.orm.call(ST, "clickerp_auto_reconcile", [this.state.journalId], { line_ids: ids });
-            this.state.notice = `${r.reconciled} transaksi direkonsiliasi otomatis${r.failed ? `, ${r.failed} gagal` : ""}.`;
+            const failed = r.failed ? `, ${r.failed} gagal` : "";
+            this.state.notice = `${r.reconciled} transaksi direkonsiliasi otomatis${failed}.`;
             await this.loadLines();
         } catch (e) {
             this.fail(e);

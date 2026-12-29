@@ -4,7 +4,7 @@
     'description': 'Standar Zero-Friction Data Entry (docs/STANDAR_ZERO_FRICTION.md): hierarki derived → preset → lookup → parse → manual; '
                    'keluaran seragam {value, source, confidence}; komponen PasteOrDropZone; sorotan isian berkeyakinan rendah; '
                    'alat audit "field wajib saat draft". Berjalan penuh tanpa kunci AI; AI hanya fallback opsional lewat clickerp_ai.',
-    'version': '20.0.0.1.2',
+    'version': '20.0.0.1.3',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',
