@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_policy_manager,allocation.policy.manager,clickerp.allocation.policy,sales_team.group_sale_manager,ru,
+access_policy_company,allocation.policy.company,clickerp.allocation.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_curve_manager,allocation.curve.manager,clickerp.allocation.curve,sales_team.group_sale_manager,crud,
+access_curve_company,allocation.curve.company,clickerp.allocation.curve,,crud,"[('company_id', 'in', company_ids)]"
+access_index_self,sales.index.self,clickerp.sales.index,clickerp_sales_marketing_report.group_self,r,"[('user_id', '=', user.id)]"
+access_index_led,sales.index.led,clickerp.sales.index,clickerp_sales_marketing_report.group_self,r,"['|', ('user_id', 'in', user.work_team_user_ids.ids), ('user_id.crm_team_member_ids', 'any', [('active', '=', True), ('crm_team_id.user_id', '=', user.id)])]"
+access_index_org,sales.index.org,clickerp.sales.index,clickerp_sales_marketing_report.group_org,r,
+access_index_manager,sales.index.manager,clickerp.sales.index,sales_team.group_sale_manager,r,
+access_index_company,sales.index.company,clickerp.sales.index,,crud,"[('company_id', 'in', company_ids)]"
+access_index_line_read,sales.index.line.read,clickerp.sales.index.line,clickerp_sales_marketing_report.group_self,r,"[('index_id', 'access', 'read')]"
+access_index_line_company,sales.index.line.company,clickerp.sales.index.line,,crud,"[('index_id.company_id', 'in', company_ids)]"
+access_capacity_self,sales.capacity.self,clickerp.sales.capacity,clickerp_sales_marketing_report.group_self,r,"[('user_id', '=', user.id)]"
+access_capacity_led,sales.capacity.led,clickerp.sales.capacity,clickerp_sales_marketing_report.group_self,r,"['|', ('user_id', 'in', user.work_team_user_ids.ids), ('user_id.crm_team_member_ids', 'any', [('active', '=', True), ('crm_team_id.user_id', '=', user.id)])]"
+access_capacity_org,sales.capacity.org,clickerp.sales.capacity,clickerp_sales_marketing_report.group_org,r,
+access_capacity_manager,sales.capacity.manager,clickerp.sales.capacity,sales_team.group_sale_manager,ru,
+access_capacity_company,sales.capacity.company,clickerp.sales.capacity,,crud,"[('company_id', 'in', company_ids)]"

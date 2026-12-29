@@ -124,6 +124,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Proyek Pasar** (`clickerp_market_project`) memakai grup Penjualan yang sudah ada. Sales mengerjakan proyek yang ia temukan, pegang, atau ikuti sebagai anggota. Sales lain hanya melihat nama, tahap, dan pemegangnya. Manajer Penjualan melihat semuanya, dan memeriksa proyek yang bukan miliknya.
 
+**Performa dan Beban Sales** (`clickerp_sales_allocation`) mengikuti hak Laporan Penjualan: sales melihat miliknya, ketua tim dan atasan melihat orang yang dipimpinnya, dan hak Seluruh Perusahaan melihat semuanya. Aturan dan kapasitas diatur Manajer Penjualan, bukan untuk dirinya sendiri.
+
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).

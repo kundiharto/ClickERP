@@ -1,3 +1,13 @@
+# PR_TERAKHIR — Performa dan beban sales
+
+- **Modul baru `clickerp_sales_allocation`:** hanya mengukur dan menampilkan. Omzet dan targetnya dari mesin Laporan Penjualan, jam kerja dan cutinya dari Kinerja Kerja, jadi tidak ada angka kedua.
+- **Indeks** memakai jendela 30 dan 90 hari, perataan sampel kecil, dan pembanding prospek sejenis. Tiap hasil menyimpan versi dan isi rumusnya, dan tidak bisa diubah orang.
+- **Keadilan:** cuti, prospek alihan, dan balasan yang tidak tercatat tidak dihitung sebagai kegagalan. Pola yang tidak biasa hanya ditandai untuk manajer.
+- **Beban** dihitung per urusan pelanggan, bukan per dokumen. Kapasitas penuh belajar dari beban tim, paling banyak berubah 5% per malam.
+- **`mail.activity.missed_on`** mencatat tenggat yang sudah lewat saat tanggalnya digeser.
+- **Pengujian:** 40 uji untuk modul ini dan 1.952 uji di 24 modul lain lulus. Dipasang di database bersih dan di salinan data, tanpa mengubah jumlah data yang ada. Seluruh indeks dihitung dalam 11 detik.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_sales_allocation -u clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Proyek Pasar
 
 - **Modul baru `clickerp_market_project`:** proyek, paket, pihak terkait, dan bukti sebelum pembelinya diketahui. Bukan proyek pelaksanaan. Penemunya memakai kunci pencatat pertama dari `clickerp_ownership`.

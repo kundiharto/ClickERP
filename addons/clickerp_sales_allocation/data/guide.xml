@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_capacity_over" model="clickerp.guide.rule">
+        <field name="code">guide_sales_capacity_over</field><field name="model_id" ref="model_clickerp_sales_capacity"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('band', 'in', ('critical', 'over')), ('presence', '=', 'ready')]</field><field name="level">info</field>
+        <field name="title">Bebannya sudah penuh</field>
+        <field name="body">Beban turun setelah peluang yang sudah pasti ditutup, bukan setelah dibiarkan.</field>
+        <field name="steps">Buka “Peluang” dan “Penawaran”, lalu tutup yang memang sudah kalah beserta alasannya.
+Masih terlalu banyak? Bicarakan pembagiannya dengan atasan.</field>
+    </record>
+    <record id="guide_capacity_unscored" model="clickerp.guide.rule">
+        <field name="code">guide_sales_capacity_unscored</field><field name="model_id" ref="model_clickerp_sales_capacity"/><field name="scope">record</field><field name="sequence">20</field>
+        <field name="domain">[('scored', '=', False)]</field><field name="level">info</field>
+        <field name="title">Indeksnya belum bisa ditampilkan</field>
+        <field name="body">Terlalu banyak bagian yang belum punya data. Ini tidak dianggap nilai buruk.</field>
+        <field name="steps">Lihat “Dari Mana Nilainya” untuk tahu bagian yang kosong. Target sales diisi di Laporan Penjualan.</field>
+    </record>
+</odoo>

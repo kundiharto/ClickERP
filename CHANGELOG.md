@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `12.13 WIB` · **Beban kerja dan performa tiap sales terlihat di satu daftar.** Siapa yang masih sanggup menerima prospek, siapa yang cuti, dan siapa yang sudah penuh. Belum membagi prospek otomatis, dan tidak dipakai untuk gaji atau komisi. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
+- `12.13 WIB` · **Sales melihat indeksnya sendiri, beserta hal yang paling menaikkan nilainya.** Data yang belum ada tidak dianggap nol, dan hari cuti tidak menurunkan nilai. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
 - `11.19 WIB` · **Proyek dan tender bisa dicatat sebelum pembelinya diketahui.** Bila pemenangnya nanti menghubungi sales lain, sistem mengenalinya, dan nama penemunya tetap tersimpan. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar)
 - `11.19 WIB` · **Satu proyek bisa punya beberapa paket, peserta, dan penanggung jawab.** Mengganti PJ-nya perlu persetujuan, dan proyek yang lama tanpa kegiatan ditinjau atasannya. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar)
 - `11.19 WIB` · **Garansi tiap barang yang pernah dikirim terdaftar sendiri di Kartu Garansi.** Sales diingatkan 30 hari sebelum habis dan menawarkan perpanjangannya dengan satu klik. Unit pengganti mewarisi sisa garansi unit lama. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)

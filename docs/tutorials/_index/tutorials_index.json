@@ -764,6 +764,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
    }
   },
+  "clickerp_sales_allocation": {
+   "name": "Performa dan Beban Sales",
+   "chapter": {
+    "title": "Prospek dan CRM",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/crm/"
+   }
+  },
   "clickerp_sales_marketing_report": {
    "name": "Laporan Penjualan & Pemasaran",
    "chapter": {
@@ -15065,6 +15072,67 @@
    "searchable_text": "mgt l4 10 menyiapkan data untuk auditor atau pemeriksa pajak meminta satu per lewat chat dan akhirnya diberi akun yang bisa membuka gaji semua orang kumpulkan laporan dokumen jejak perubahannya dalam folder tanpa harga ke luar manajer direksi finance ar ap tax it digital markom pemeriksaan sp2dk audit keuangan buku besar akuntansi statement neraca saldo tinjauan kontrol trail log perubahan clickerp account reports documents penagihan dikerjakan oleh dibantu direktur menyetujui apa boleh diserahkan dipakai saat ada tahunan permintaan bank surat dari kantor harus sudah menyebut periode diminta hasil akhir berisi catatan datang faktur kontrak setiap hari baru supaya cepat seseorang memberinya itu kini slip 1 buka pilih tahun lalu klik ekspor xlsx 2 saring minggu lihat siapa mengubah keduanya tidak baca suratnya catat jenis tenggatnya hubungi konsultan anda sebelum menjawab pun minta persetujuan tentang 3 pastikan bukunya dikunci angkanya berubah selama diperiksa caranya di tutup help fin 04 4 administrator membuat auditornya dengan peran hanya mengisi akses berakhir jurnalnya sendiri mengekspornya 5 buat khusus bukti bagikan kepadanya pihak perlu misalnya cukup kirim cetak estafet bagian lain mintalah sertifikat pemiliknya tenggat dua lebih awal 6 berkas tanggal isinya penerimanya bila ditanya sebuah jurnal jawab rekening hak dihapus jangan memberi dibuat akuntan pembukuan membaca saja pembayaran aset pinjaman ia menulis melihat penjualan stok karyawan tampil sebagai angka nama jumlah disembunyikan aksesnya pada bawaannya 90 sesi masih terbuka ikut berhenti terkunci setelannya dinyalakan mati sehingga catatannya menyalakan terbatas pengaturan jauh terbaca diubah layar mana pelanggan dilindungi undang serahkan secara tertulis terjadi penyebab dilakukan beda dulu dikirim lama diposting setelahnya cari sejak jelaskan fakturnya ribuan semuanya tawarkan contoh acak biasanya memilih sampelnya pemeriksaannya belum selesai tetapi habis mengaktifkan akunnya lagi memperbarui tanggalnya foldernya dibagikan tambahkan izin aslinya hilang email keluar salinannya pemasok bahwa salinan setelan menyala daftar serah terimanya memakai punya sama tersimpan setelah"
   },
   {
+   "id": "MGT-L4-11",
+   "title": "Sales mana yang masih sanggup menerima prospek baru",
+   "summary": "Baca beban, ketersediaan, dan indeks tiap sales di satu daftar sebelum menyerahkan prospek atau proyek.",
+   "problem": "Prospek besar diserahkan ke sales yang omzetnya tertinggi, padahal pekerjaannya sudah penuh.",
+   "primary_role": "manajer-direksi",
+   "related_roles": [
+    "sales-b2b",
+    "sales-proyek"
+   ],
+   "department": "Manajemen",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_sales_allocation",
+    "clickerp_sales_marketing_report"
+   ],
+   "tags": [
+    "beban kerja",
+    "kapasitas",
+    "indeks",
+    "performa",
+    "prospek",
+    "konversi",
+    "cuti"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "clickerp_sales_marketing_report.group_self"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Laporan Penjualan ▸ Performa dan Beban. Sales yang datanya sedikit tampil tanpa indeks, dan itu wajar.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "Laporan Penjualan ▸ Performa dan Beban",
+    "CRM ▸ Konfigurasi ▸ Performa dan Beban Sales"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Performa dan Beban",
+     "url": "/odoo/action-clickerp_sales_allocation.action_capacity",
+     "required_permissions": [
+      "clickerp_sales_marketing_report.group_self"
+     ],
+     "menu_xmlid": "clickerp_sales_allocation.menu_capacity",
+     "action_xmlid": "clickerp_sales_allocation.action_capacity"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka urutkan 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya lihat lebih dulu belum absen akan keluar dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis baris dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan membagi sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target respons dinilai balasannya diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai kalah penerimanya tersedia keputusannya omzet"
+  },
+  {
    "id": "E2E-L2-01",
    "title": "Pelamar diterima sampai menerima gaji pertama",
    "summary": "Satu orang diikuti dari lamaran, kontrak, dan akun kerja sampai gajinya ditransfer. Tiap bagian tahu apa yang harus diisi sebelum menyerahkan.",
@@ -17051,6 +17119,12 @@
    "SLB-L2-02",
    "SLB-L2-03"
   ],
+  "/odoo/action-clickerp_sales_allocation.action_capacity": [
+   "MGT-L4-11"
+  ],
+  "/odoo/action-clickerp_sales_allocation.action_policy": [
+   "MGT-L4-11"
+  ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": [
    "MGT-L4-03",
    "MGT-L4-09"
@@ -17578,6 +17652,8 @@
   "/odoo/action-clickerp_roles.action_buyer_reorder": "stock.warehouse.orderpoint",
   "/odoo/action-clickerp_sale_control.action_control_current": "clickerp.sale.control",
   "/odoo/action-clickerp_sale_control.action_exception": "clickerp.sale.exception",
+  "/odoo/action-clickerp_sales_allocation.action_capacity": "clickerp.sales.capacity",
+  "/odoo/action-clickerp_sales_allocation.action_policy": "clickerp.allocation.policy",
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": "clickerp_sales_report",
   "/odoo/action-clickerp_sales_marketing_report.action_page_user": "clickerp_sales_report",
   "/odoo/action-clickerp_sales_marketing_report.action_report": "clickerp.sales.report",

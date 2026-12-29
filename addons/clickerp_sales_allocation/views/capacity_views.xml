@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_capacity_list" model="ir.ui.view">
+        <field name="name">clickerp.sales.capacity.list</field><field name="model">clickerp.sales.capacity</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="presence != 'ready'">
+                <field name="user_id" widget="many2one_avatar_user" width="210px"/>
+                <field name="scored" column_invisible="1"/>
+                <field name="score" invisible="not scored" width="80px"/>
+                <field name="confidence" widget="badge" width="110px" decoration-success="confidence == 'high'" decoration-warning="confidence == 'low'"/>
+                <field name="points" width="110px"/><field name="full_points" optional="hide" width="130px"/>
+                <field name="used" widget="progressbar" options="{'overflow_class': 'bg-danger'}" width="150px"/>
+                <field name="band" widget="badge" width="150px" decoration-success="band == 'normal'" decoration-info="band == 'elevated'" decoration-warning="band == 'high'" decoration-danger="band in ('critical', 'over')"/>
+                <field name="presence" widget="badge" width="150px" decoration-success="presence == 'ready'" decoration-warning="presence in ('leave', 'absent', 'paused', 'off')" decoration-danger="presence in ('leaving', 'gone')"/>
+                <field name="overdue_count" optional="show" width="120px"/><field name="factor" optional="show" width="120px"/>
+                <field name="count_dead" optional="hide"/><field name="count_new" optional="hide"/><field name="count_qualified" optional="hide"/><field name="count_quoted" optional="hide"/><field name="count_negotiation" optional="hide"/><field name="count_complex" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_capacity_form" model="ir.ui.view">
+        <field name="name">clickerp.sales.capacity.form</field><field name="model">clickerp.sales.capacity</field>
+        <field name="arch" type="xml">
+            <form string="Performa dan Beban" create="0" delete="0">
+                <sheet>
+                    <field name="scored" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_history" type="object" class="oe_stat_button" icon="history"><span>Riwayat</span></button>
+                        <button name="action_open_leads" type="object" class="oe_stat_button" icon="handshake"><span>Peluang</span></button>
+                        <button name="action_open_inquiries" type="object" class="oe_stat_button" icon="chat_bubble"><span>Inquiry</span></button>
+                        <button name="action_open_offers" type="object" class="oe_stat_button" icon="description"><span>Penawaran</span></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="user_id" options="{'no_open': True}"/></h1></div>
+                    <div class="alert alert-warning" role="status" invisible="not flags" groups="sales_team.group_sale_manager"><b>Perlu diperiksa.</b> <field name="flags" nolabel="1"/></div>
+                    <group>
+                        <group string="Indeks Performa">
+                            <div class="text-muted" colspan="2" invisible="scored">Belum bisa dinilai, karena datanya belum cukup. Ini tidak dianggap nilai buruk.</div>
+                            <field name="score" invisible="not scored"/><field name="score_30" invisible="not scored"/><field name="score_90" invisible="not scored"/>
+                            <field name="confidence" invisible="not index_date"/><field name="index_date" invisible="not index_date"/><field name="advice" invisible="not advice or not scored"/>
+                        </group>
+                        <group string="Beban Sekarang">
+                            <field name="used" widget="progressbar" options="{'overflow_class': 'bg-danger'}"/><field name="band" widget="badge" decoration-success="band == 'normal'" decoration-info="band == 'elevated'" decoration-warning="band == 'high'" decoration-danger="band in ('critical', 'over')"/>
+                            <field name="points"/><field name="full_points"/><field name="hours_share"/>
+                            <field name="presence" widget="badge" decoration-success="presence == 'ready'" decoration-warning="presence in ('leave', 'absent', 'paused', 'off')" decoration-danger="presence in ('leaving', 'gone')"/>
+                            <field name="presence_note" nolabel="1" colspan="2" class="text-muted" invisible="not presence_note"/>
+                            <field name="factor"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dari Mana Nilainya" name="score">
+                            <field name="line_ids" nolabel="1" readonly="1"><list><field name="used" column_invisible="1"/><field name="part" width="190px"/><field name="weight" width="90px"/><field name="points" width="80px" invisible="not used"/><field name="points_30" width="110px" invisible="not used" optional="show"/><field name="points_90" width="110px" invisible="not used" optional="show"/><field name="basis"/></list></field>
+                        </page>
+                        <page string="Dari Mana Bebannya" name="load">
+                            <group>
+                                <group><field name="count_stale"/><field name="count_new"/><field name="count_qualified"/><field name="count_quoted"/><field name="count_negotiation"/><field name="count_complex"/></group>
+                                <group><field name="overdue_count"/><field name="count_dead"/><button name="action_open_dead" type="object" string="Tutup yang Sudah Mati" class="btn-link p-0" colspan="2" invisible="not count_dead"/></group>
+                            </group>
+                            <p class="text-muted">Peluang, Inquiry, dan penawaran untuk pelanggan yang sama dalam satu urusan dihitung sekali, menurut tahapnya yang paling jauh.</p>
+                        </page>
+                        <page string="Kapasitas" name="capacity" groups="sales_team.group_sale_manager">
+                            <group><group><field name="base_points"/></group><group><field name="paused_until"/><field name="pause_reason" required="paused_until"/></group></group>
+                        </page>
+                    </notebook>
+                    <p class="text-muted small">Indeks ini hanya untuk membagi prospek. Gaji, komisi, dan penilaian karyawan tidak memakainya.</p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_capacity_search" model="ir.ui.view">
+        <field name="name">clickerp.sales.capacity.search</field><field name="model">clickerp.sales.capacity</field>
+        <field name="arch" type="xml">
+            <search><field name="user_id"/><filter name="gone" string="Tidak di Tim Lagi" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_capacity" model="ir.actions.server">
+        <field name="name">Performa dan Beban</field><field name="model_id" ref="model_clickerp_sales_capacity"/><field name="group_ids" eval="[(6, 0, [ref('clickerp_sales_marketing_report.group_self')])]"/><field name="state">code</field><field name="code">action = model._open()</field>
+    </record>
+    <menuitem id="menu_capacity" name="Performa dan Beban" parent="clickerp_sales_marketing_report.menu_root" action="action_capacity" sequence="35"/>
+</odoo>

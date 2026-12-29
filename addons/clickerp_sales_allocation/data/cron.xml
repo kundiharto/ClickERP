@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Jalan sekali begitu terpasang, lalu setiap malam. -->
+    <record id="cron_refresh" model="ir.cron">
+        <field name="name">Performa Sales: hitung indeks dan kapasitas</field><field name="model_id" ref="model_clickerp_sales_index"/><field name="state">code</field><field name="code">model._cron_refresh()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field><field name="nextcall" eval="(DateTime.now() - timedelta(days=1)).strftime('%Y-%m-%d 18:30:00')"/>
+    </record>
+</odoo>

@@ -19,6 +19,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Kartu Garansi](#kartu-garansi) | Garansi tiap barang, perpanjangannya, dan unit penggantinya. |
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
+| [Performa dan Beban Sales](#performa-dan-beban-sales) | Indeks tiap sales, bebannya sekarang, dan apakah ia masih sanggup menerima prospek. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -613,6 +614,56 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 - Kepuasan pelanggan hanya tersedia untuk seluruh perusahaan.
 
 Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjualan.md).
+
+## Performa dan Beban Sales
+
+`clickerp_sales_allocation` — Seberapa baik tiap sales menangani prospek, dan seberapa penuh pekerjaannya sekarang.
+
+**Letak:** Laporan Penjualan ▸ Performa dan Beban · aturannya di CRM ▸ Konfigurasi ▸ Performa dan Beban Sales
+
+Layar ini hanya mengukur. Prospek belum dibagi otomatis, dan angkanya tidak dipakai untuk gaji, komisi, atau penilaian karyawan.
+
+**Indeks performa, 0 sampai 100**
+
+| Bagian | Bobot | Dihitung dari |
+|---|---|---|
+| Konversi Prospek | 25% | Prospek yang sudah berumur 30 hari, dibandingkan dengan prospek sejenis: kanalnya sama, dan sama-sama pelanggan baru atau lama. Menang berarti ada pesanannya. Sama dengan rata-rata tim bernilai 70 |
+| Omzet terhadap Target | 20% | Penjualan bersih dan target di Laporan Penjualan |
+| Respons Pertama | 15% | Pesan atau penawaran yang benar-benar terkirim, dalam jam kerja, sebelum batas SLA Inquiry |
+| Tindak Lanjut | 15% | Aktivitas ke pelanggan yang selesai sebelum tenggatnya. Menggeser tenggat yang sudah lewat tidak menghapus keterlambatannya |
+| Kepuasan Pelanggan | 15% | Nilai tiket pelanggan, dan pelanggan yang minta ganti PJ |
+| Kepatuhan Proses | 10% | Alasan kalah terisi, dan tidak menawari pelanggan terlindungi milik sales lain tanpa izin |
+
+- Indeksnya gabungan 30 hari terakhir (60%) dan 90 hari terakhir (40%). Dihitung setiap malam.
+- **Data kosong bukan nilai nol.** Bobotnya dibagikan ke bagian lain. Bila yang bisa dinilai kurang dari 60%, indeksnya tidak ditampilkan.
+- **Sedikit prospek tidak langsung melambung atau jatuh.** Hasilnya ditarik ke rata-rata tim sampai datanya cukup, dan kolom **Keyakinan** menyebut seberapa bisa dipercaya.
+- **Balasan yang diketik langsung di OmniCRM tidak terbaca, dan tidak dianggap gagal.** Sales yang balasannya kurang dari 30% tercatat di ClickERP tidak dinilai responsnya.
+- **Cuti tidak menurunkan nilai.** Targetnya dikurangi hari cuti, dan permintaan atau tenggat yang jatuh saat cuti tidak dihitung.
+- **Prospek yang dialihkan tetap menjadi hasil orang yang paling lama memegangnya.** Yang menang menjadi milik pemegangnya saat ditutup.
+- Alasan kalah seperti salah sambung ditandai **Bukan Prospek** di CRM ▸ Konfigurasi ▸ Alasan Kalah, supaya tidak menurunkan konversi.
+- Tiap hasil menyimpan versi dan isi rumus yang dipakainya.
+
+**Beban sekarang**
+
+| Tahap urusan | Poin |
+|---|---|
+| Prospek baru | 1 |
+| Penawaran yang baru lewat masa berlaku | 1 |
+| Sedang dikerjakan, atau penawarannya masih draf | 2 |
+| Sudah ditawari | 3 |
+| Negosiasi: penawarannya direvisi, atau diskonnya sedang diajukan | 5 |
+| Proyek Pasar, atau nilainya di atas batas yang Anda tetapkan | 8 |
+
+- Peluang, Inquiry, dan penawaran dalam satu urusan dihitung sekali, menurut tahapnya yang paling jauh.
+- Penawaran yang lewat masa berlaku lebih dari 30 hari tidak lagi menjadi beban, tetapi tampil di **Perlu Ditutup**.
+- Kapasitas penuh mengikuti beban tim yang biasa, atau angka yang Anda tetapkan. Perubahannya paling banyak 5% per malam, supaya lonjakan beban seluruh tim tetap terlihat. Kapasitas tiap orang dikurangi cuti dan jam kerjanya tujuh hari ke depan, dan bisa diatur khusus oleh Manajer Penjualan.
+- **Ketersediaan** membaca cuti, absen, dan tanggal keluar. Akun yang sedang daring tidak dianggap bukti hadir.
+
+**Siapa yang melihat**
+
+- Sales hanya melihat miliknya, beserta hal yang paling menaikkan nilainya.
+- Ketua tim melihat timnya. Manajer Penjualan melihat semuanya, termasuk pola yang perlu diperiksa. Pola itu tidak mengurangi nilai.
+- Tidak ada yang bisa mengubah hasilnya. Bila keliru, yang dibetulkan dokumennya.
 
 ## Langganan
 
