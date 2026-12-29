@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_purchasing, clickerp_pi_core.gr
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Komersial ▸ Masa Berlaku & Revalidasi. Data latihan belum berisi sertifikat dengan masa berlaku, jadi atur satu contoh di produk mana pun."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

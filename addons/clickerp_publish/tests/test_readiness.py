@@ -4,6 +4,7 @@ import time
 from datetime import timedelta
 from unittest.mock import patch
 
+from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
@@ -51,13 +52,32 @@ class TestReadiness(PublishCommon):
 
     def test_approved_photo_asset_is_enough(self):
         product = self.make_product()
-        asset = self.make_asset(product, asset_type=self.type_photo)
+        asset = self.make_photo(product, approve=False)
         self.assertIn('photo', self.lacks(product))
         asset.with_user(self.designer).action_pi_submit_asset()
         asset.pi_approval_request_id.with_user(self.manager).action_approve()
         self.assertNotIn('photo', self.lacks(product))
         asset.with_user(self.manager).action_pi_retire()
         self.assertIn('photo', self.lacks(product))
+
+    def test_photo_counts_only_while_it_can_be_published(self):
+        product = self.make_product()
+        asset = self.make_photo(product)
+        self.assertTrue(product.image_1920)
+        self.assertNotIn('photo', self.lacks(product))
+        asset.with_user(self.designer).write({'pi_usage_rights': 'stock', 'pi_usage_until': fields.Date.today() - timedelta(days=1)})
+        self.assertTrue(self.env['clickerp.product.readiness.mark'].search([('product_tmpl_id', '=', product.id)]))
+        self.assertIn('photo', self.lacks(product), 'hak gunanya habis')
+        asset.with_user(self.designer).pi_usage_until = False
+        self.assertNotIn('photo', self.lacks(product))
+        asset.with_user(self.manager).action_pi_retire()
+        self.assertTrue(product.image_1920, 'fotonya tetap ada')
+        self.assertIn('photo', self.lacks(product), 'tetapi tidak bisa terbit')
+        self.photo(product)
+        self.assertNotIn('photo', self.lacks(product), 'foto yang dipasang orang tetap dihitung')
+        paper = self.make_product('Bukan Gambar')
+        self.make_photo(paper, content=b'%PDF-1.4', name='x.pdf')
+        self.assertIn('photo', self.lacks(paper))
 
     def test_datasheet_only_when_asked_and_only_while_valid(self):
         product = self.make_product()

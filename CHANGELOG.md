@@ -8,7 +8,17 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `03.19 WIB` · **Foto yang disetujui langsung menjadi foto utama produknya.** Foto yang dipasang orang tidak ditimpa, dan pilihannya bisa diubah per perusahaan. [Panduan](docs/modul/clickpublish.md#foto-produk)
+- `03.19 WIB` · **Setiap produk punya galeri foto.** Urutannya digeser, dan foto baru bisa ditambah langsung dari halaman produk. [Panduan](docs/modul/clickpublish.md#galeri-produk)
+- `03.19 WIB` · **Brosur dan katalog kini berfoto dan memakai logo perusahaan.** Ada tiga tata letak, dan brosur satu produk jadi dalam satu klik. [Panduan](docs/modul/clickpublish.md#brosur-dan-katalog-berfoto)
+- `03.19 WIB` · **Tenggat materi, rencana terbit, publikasi, dan masa berlaku harga terlihat di satu kalender.** [Panduan](docs/modul/clickpublish.md#kalender)
 - `00.01 WIB` · **Cadangan di tempat kedua bisa disandikan.** Disk yang hilang tidak bisa dibaca, karena kunci pembukanya tidak ada di server. Bawaannya belum menyala, dan yang lama di sana kini ikut dirapikan. [Panduan](docs/INSTALASI.md#menyandikan-tempat-kedua)
+
+**Lebih baik**
+
+- `03.19 WIB` · **Laporan halaman situs ikut menghitung permintaan yang masuk sebelum pukul 07.00.** Terjadi pada pengguna yang zona waktunya belum diatur. [Panduan](docs/modul/penjualan-layanan.md)
+- `03.19 WIB` · **Galeri dan asal fotonya ikut saat dua produk digabung.** [Panduan](docs/modul/clickpublish.md#galeri-produk)
+- `03.19 WIB` · **Katalog yang sudah dirilis mengunduh berkas yang disetujui.** Sebelumnya PDF-nya digambar ulang dari data terkini. [Panduan](docs/modul/clickpublish.md#brosur-dan-katalog-berfoto)
 
 ## 29 Desember 2026
 

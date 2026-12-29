@@ -23,7 +23,7 @@ required_permissions: [clickerp_product_dedupe.group_product_dedupe_manager]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Buat satu produk salinan dengan nama yang hampir sama, beri stok sedikit, lalu cari di Produk Ganda."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

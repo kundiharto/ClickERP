@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Permintaan dari Situs',
     'summary': 'Formulir kontak di situs langsung menjadi peluang di CRM, lengkap dengan penanggung jawabnya, dan rekap halaman mana yang berujung permintaan',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.2.1',
     'category': 'Hidden',
     'author': 'ClickERP',
     'license': 'LGPL-3',

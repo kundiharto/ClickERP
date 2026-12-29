@@ -5,7 +5,7 @@ from odoo.fields import Domain
 from odoo.addons.clickerp_pi_core.models.util import internal
 
 TYPE_OF = {'photo': 'photo', 'video': 'video', 'graphic': 'graphic', 'illustration': 'illustration', 'copy': 'copy', 'brochure_catalog': 'brochure'}      # jenis permintaan → kode jenis aset
-ASSET_CHANGES = {'pi_creative_state', 'pi_product_ids', 'pi_asset_type_id', 'active'}
+ASSET_CHANGES = {'pi_creative_state', 'pi_product_ids', 'pi_asset_type_id', 'active', 'pi_usage_until'}
 
 
 class Document(models.Model):
@@ -36,7 +36,7 @@ class Document(models.Model):
     def write(self, vals):
         if 'service_source' in vals and not self.env.su:
             raise AccessError(self.env._('Penanda bahan permintaan diisi sistem.'))
-        before = self.sudo().pi_product_ids if ASSET_CHANGES & set(vals) else None
+        before = self.sudo().pi_product_ids | self.sudo().pi_main_product_ids if ASSET_CHANGES & set(vals) else None
         res = super().write(vals)
         if before is not None:
             self.env['clickerp.product.readiness']._mark(before | self.sudo().pi_product_ids)

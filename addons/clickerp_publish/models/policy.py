@@ -3,6 +3,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
+from odoo.addons.clickerp_pi_creative.models.approval import MANAGER as CREATIVE_MANAGER
+from odoo.addons.clickerp_pi_creative.models.photo import PHOTO_MODES
 from odoo.addons.clickerp_pi_dossier.models.spec import category_chain
 
 from ..lib import registry
@@ -27,6 +29,9 @@ class PublishPolicy(models.Model):
     need_description = fields.Boolean('Deskripsi Penjualan', default=True, tracking=True)
     need_datasheet = fields.Boolean('Datasheet', default=False, tracking=True, help='Datasheet yang tertaut ke produk dan masih berlaku.')
     rule_ids = fields.One2many('clickerp.publish.readiness.rule', 'policy_id', 'Syarat per Kategori')
+    photo_mode = fields.Selection(PHOTO_MODES, 'Foto Utama Produk', default='empty', required=True, tracking=True,
+                                  help='Yang terjadi pada foto utama produk begitu aset Foto Produknya disetujui. “Isi bila masih kosong” tidak pernah mengganti foto yang dipasang orang, tetapi versi baru dari aset yang sama tetap menggantikan versi lamanya.')
+    photo_waiting_count = fields.Integer('Produk Belum Berfoto', compute='_compute_photo_waiting_count', help='Produk tanpa foto utama yang fotonya sudah disetujui di Pustaka Aset.')
 
     _company_unique = models.Constraint('unique(company_id)', 'Pengaturan ClickPublish perusahaan ini sudah ada.')
 
@@ -66,6 +71,29 @@ class PublishPolicy(models.Model):
 
     def _recount(self):
         self.env['clickerp.product.readiness']._mark_company(self.company_id)
+
+    # ------------------------------------------------------------------ foto utama produk
+    def _compute_photo_waiting_count(self):
+        for rec in self:
+            rec.photo_waiting_count = len(self.env['product.template']._pi_photo_waiting(rec.company_id))
+
+    def action_fill_photos(self):
+        """Isi foto utama dari foto lama yang sudah disetujui. Hanya produk yang belum berfoto, dan hanya saat tombolnya ditekan."""
+        self.ensure_one()
+        self.check_access('write')
+        if not self.env.user.has_group(CREATIVE_MANAGER):
+            raise AccessError(self.env._('Hanya Manajer Kreatif yang dapat mengisi foto utama sekaligus.'))
+        waiting = self.env['product.template']._pi_photo_waiting(self.company_id)
+        filled, failed = waiting._pi_fill_photos(self.company_id)
+        left, notes = len(waiting) - len(filled) - len(failed), [self.env._('%s produk sudah berfoto.', len(filled))]
+        if failed:
+            shown = [f'{product.name} ({reason})' for product, reason in list(failed.items())[:5]]
+            notes.append(self.env._('%(n)s dilewati: %(p)s.', n=len(failed), p=', '.join(shown) + (', …' if len(failed) > 5 else '')))
+        if left:
+            notes.append(self.env._('%s masih menunggu. Klik sekali lagi untuk melanjutkan.', left))
+        self.message_post(body=' '.join(notes))
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'type': 'warning' if failed or left else 'success', 'sticky': bool(failed or left), 'message': ' '.join(notes), 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
 
 
 class PublishService(models.Model):

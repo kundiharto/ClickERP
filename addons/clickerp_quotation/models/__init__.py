@@ -13,3 +13,4 @@ from . import discount
 from . import discount_wizard
 from . import revision
 from . import mail_failure
+from . import catalog_identity

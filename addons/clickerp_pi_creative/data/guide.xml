@@ -171,9 +171,9 @@ Klik “Susun”.</field>
         <field name="scope">record</field>
         <field name="level">action</field>
         <field name="domain">[('state', '=', 'compiled')]</field>
-        <field name="title">Katalog tersusun — pilih berkas lalu minta rilis</field>
+        <field name="title">Katalog tersusun — buat berkasnya lalu minta rilis</field>
         <field name="body">Rilis hanya dapat dilakukan Manajer Kreatif, dan berkasnya harus sudah disetujui.</field>
-        <field name="steps">Pilih “Berkas Katalog (Aset)” hasil desain.
+        <field name="steps">Klik “Buat PDF sebagai Aset”, atau pilih “Berkas Katalog (Aset)” hasil desain.
 Pastikan berkas berstatus Disetujui.
 Manajer Kreatif: klik “Rilis”.</field>
         <field name="highlight_buttons">action_release</field>

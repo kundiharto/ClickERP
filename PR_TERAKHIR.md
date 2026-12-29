@@ -1,3 +1,13 @@
+# PR_TERAKHIR — ClickPublish: foto, galeri, brosur berfoto, dan satu kalender
+
+- **`clickerp_pi_creative` 20.0.0.4.0:** foto aset yang disetujui mengisi foto utama produk, dan asalnya dicatat. Galeri dibaca dari Pustaka Aset; yang disimpan hanya urutannya.
+- **PDF brosur dan katalog** ditulis ulang dengan tiga tata letak. Identitasnya dari Format Penawaran, dan hurufnya memuat simbol teknis.
+- **`clickerp_publish` 20.0.0.2.0:** satu kalender baca-saja yang hak bacanya mengikuti dokumen asalnya, dan pilihan pengisian foto per perusahaan.
+- **Foto buatan orang** tidak ditimpa tanpa bertanya, dan salinannya disimpan di pesan produk.
+- **Tidak ada pengisian massal saat pembaruan.** Manajer Kreatif menjalankannya dari Pengaturan ClickPublish.
+- **Pengujian:** 2.673 uji di 36 modul. Satu gagal, yaitu laporan halaman situs yang salah tanggal sebelum pukul 07.00 WIB; cacat lama itu dibetulkan dan diberi uji. Dipasang di database bersih dan di salinan data, tanpa galat dan tanpa mengubah jumlah data.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_pi_creative,clickerp_publish,clickerp_quotation,clickerp_product_dedupe,clickerp_website_crm,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — ClickPublish: permintaan layanan, kesiapan produk, dan penerbitan yang terjaga
 
 - **Modul baru `clickerp_publish`:** memperluas permintaan Studio Kreatif dan membaca konten serta publikasi yang ada. Tidak ada mesin kedua untuk aset, persetujuan, atau konten.

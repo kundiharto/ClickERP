@@ -41,7 +41,7 @@ Penulisnya menunggu tiga orang berbeda, dan tidak ada yang tahu siapa menunggu s
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Fotonya ada, tetapi masih dianggap kurang | Asetnya belum disetujui, atau produknya belum dipilih di aset itu | Periksa di Pustaka Aset, saringan **Produk belum dipilih** |
+| Fotonya ada, tetapi masih dianggap kurang | Asetnya ditarik, habis hak gunanya, sedang diperbarui, atau produknya belum dipilih di aset itu | Buka tab **Foto** produknya; sebabnya tertulis di sana |
 | Produknya tidak ada di daftar | Jasa, arsip, atau tidak dijual | Memang tidak dinilai |
 | Tertulis belum dihitung | Produknya baru dibuat | Tunggu beberapa menit, atau klik **Hitung Ulang** |
 | Datasheet tidak diminta | Bawaannya tidak wajib | Nyalakan di Pengaturan ClickPublish, per kategori bila perlu |

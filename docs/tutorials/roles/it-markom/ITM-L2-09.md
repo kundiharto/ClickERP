@@ -23,7 +23,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: null
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

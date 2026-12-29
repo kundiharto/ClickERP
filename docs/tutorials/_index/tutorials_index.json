@@ -2509,7 +2509,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar harga bawaan dan satu kategori produk.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Produk ▸ Daftar Harga",
     "Penjualan ▸ Produk ▸ Produk"
@@ -2583,7 +2583,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dossier Produk dengan saringan Dossier kurang dari 50%.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk"
@@ -3173,7 +3173,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
@@ -6918,7 +6918,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk ▸ Spesifikasi Produk. Saringan Belum diverifikasi sudah menyala, jadi daftarnya langsung bisa dipakai berlatih membaca.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Produk ▸ Spesifikasi Produk",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk",
@@ -7007,7 +7007,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Komersial ▸ Masa Berlaku & Revalidasi. Data latihan belum berisi sertifikat dengan masa berlaku, jadi atur satu contoh di produk mana pun.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Komersial ▸ Masa Berlaku & Revalidasi",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk"
@@ -7529,7 +7529,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Barang yang tersimpan di lebih dari satu rak.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Produk ▸ Produk",
     "Inventaris ▸ Konfigurasi ▸ Pengaturan"
@@ -7931,7 +7931,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pembuangan bulan ini.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Pembuangan",
     "Inventaris ▸ Produk ▸ Produk"
@@ -9512,7 +9512,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
@@ -9796,6 +9796,76 @@
    "searchable_text": "itm l1 05 menyimpan sop supaya orang baru tidak bertanya hal yang sama caranya hanya diketahui satu dan itu sedang cuti tulis sekali di knowledge tentukan siapa boleh mengubah tinjau secara berkala it digital markom sales b2b industri admin cs finance ar ap tax purchasing sourcing gudang logistik teknisi qc kalibrasi produksi perakitan hr ga manajer direksi prosedur dokumentasi petunjuk kerja serah terima artikel templat clickerp dikerjakan oleh paling sering mengerjakannya dibantu atasannya menyetujui isinya dipakai saat pertanyaan muncul tiga kali atau ada akan pindah tugas harus sudah cara disepakati hasil akhir lain bisa dengan membaca mengemas alat laboratorium untuk dikirim ke luar pulau ia tanpa pelindung tiba dalam keadaan retak 1 buka lalu baca salah bawah perusahaan 2 lihat operasional standar cukup dibaca cari dulu mungkin perlu diperbarui pilih klik gunakan 3 langkahnya per nama tombol persis sertakan foto sulit dijelaskan 4 juga mengapa langkah penting apa dilakukan bila gagal 5 minta belum pernah mencoba betulkan bagian membuatnya berhenti estafet atasan kirim artikelnya disetujui bagikan alamatnya channel tim 6 simpan versi setiap perubahan setahun dari diubah pemiliknya langsung tambahkan rekan sebagai anggota biasa mengikuti bawaan awalnya masih semua administrator menggantinya pengaturan sebelumnya berubah sendiri mengganti akses umum menjadi lama dilihat dikembalikan selama disimpan jangan menaruh kata sandi gaji data pelanggan memakai aplikasi pusat panduan kebiasaan khusus anda terjadi penyebab bukan jadi aksesnya terbuka kembalikan versinya ubah membacanya terlalu panjang ditemukan jadikan halaman tautkan tempat kerjanya dua bertentangan ditulis pemilik arsipkan terhapus masuk sampah pulihkan sebelum dihapus permanen berhasil umumnya punya jelas"
   },
   {
+   "id": "ITM-L1-06",
+   "title": "Foto produk baru sampai menjadi brosur",
+   "summary": "Unggah foto di halaman produk, tunggu disetujui, lalu buat brosurnya dengan satu klik.",
+   "problem": "Foto tertinggal di grup obrolan, dan brosurnya disusun dari dokumen lama.",
+   "primary_role": "it-markom",
+   "related_roles": [
+    "sales-b2b",
+    "purchasing"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L1",
+   "category": "daily_ops",
+   "modules": [
+    "clickerp_pi_creative",
+    "clickerp_publish"
+   ],
+   "tags": [
+    "foto produk",
+    "galeri",
+    "brosur",
+    "katalog",
+    "foto utama",
+    "kalender"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "clickerp_pi_core.group_pi_user"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Buka satu produk yang sudah berfoto, lalu lihat tab Foto. Jangan mengunggah foto saat berlatih.",
+   "last_verified_at": "2026-12-30",
+   "menu_paths": [
+    "ClickPublish ▸ Kesiapan Produk",
+    "ClickPublish ▸ Materi ▸ Pustaka Aset",
+    "ClickPublish ▸ Kalender"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Kesiapan Produk",
+     "url": "/odoo/action-clickerp_publish.action_readiness",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_publish.menu_readiness",
+     "action_xmlid": "clickerp_publish.action_readiness"
+    },
+    {
+     "label": "Buka Pustaka Aset",
+     "url": "/odoo/action-clickerp_pi_creative.action_pi_asset",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_publish.menu_asset",
+     "action_xmlid": "clickerp_pi_creative.action_pi_asset"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "itm l1 06 foto produk baru sampai menjadi brosur tertinggal di grup obrolan dan brosurnya disusun dari dokumen lama unggah halaman tunggu disetujui lalu buat dengan satu klik it digital markom sales b2b industri purchasing sourcing galeri katalog utama kalender clickpublish kesiapan materi pustaka aset clickerp pi creative publish product intelligence studio komunikasi pemasaran peran tugasnya alur ini tim kreatif mengunggah mengurutkan membuat manajer menyetujui mengirim yang sudah bersama penawaran dipakai saat selesai diambil atau pelanggan meminta hasil akhirnya produknya berfoto memakai serta angka fotografer lima puluh lewat sebagian dipasang ke ponsel desainer mencari fotonya per menyalin spesifikasi 1 buka tab 2 perhatikan mana bagaimana urutannya 3 matikan salah jenisnya panel samping tambah pilih beberapa sekaligus geser benar ajukan persetujuan setelah masih kosong terisi sendiri lain jadikan bila perlu 4 pdf nya tersimpan sebagai draf 5 periksa persetujuannya estafet ikut terlampir itu tidak dikirim hanya masuk website orang ditimpa anda menggantinya sistem bertanya dulu menyimpan lamanya pesan diverifikasi tercetak harga versi berlaku logo alamatnya mengikuti format jadi cukup diatur sekali terjadi penyebab dilakukan tanpa padahal langsung belum pernah spesifikasinya ada minta verifikasi ditolak diunggah bukan gambar berkasnya rusak terlalu besar simpan ulang jpg lebih kecil muncul diisi otomatis pembaruan mengklik isi pengaturan tepat dibuka dibaca sebelum diajukan"
+  },
+  {
    "id": "ITM-L2-01",
    "title": "Buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa",
    "summary": "Susun katalog dari harga yang masih berlaku. Bila satu harga berakhir, katalognya pensiun sendiri dan harus disusun ulang.",
@@ -9831,7 +9901,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kreatif ▸ Katalog & Brosur masih kosong. Buat satu katalog latihan berisi dua produk, klik Susun, dan jangan dirilis.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Kreatif ▸ Katalog & Brosur",
     "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
@@ -9882,7 +9952,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "itm l2 01 buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa di brosur sering tertinggal lalu pelanggan menagih lama susun dari masih berlaku bila satu berakhir katalognya pensiun sendiri dan harus disusun ulang it digital markom purchasing sourcing sales b2b industri manajer direksi daftar rilis produk intelijen kreatif pustaka aset papan permintaan clickerp pi creative core product intelligence studio komunikasi pemasaran inti dikerjakan oleh tim dibantu staf pembelian memperbarui menyetujui merilis dipakai saat meminta atau memuat jual ada produknya disetujui harganya punya versi penawaran aktif hasil akhir dirilis dengan tanggal jelas bulan beredar whatsapp mengirim fotonya sana padahal pemasok menaikkan dua minggu tidak salah desainnya masalahnya tahu itu 1 buka klik baru beri judul latihan centang 2 pilih tiga baca isi mana termuat mengapa lain dikecualikan 3 sampai mengikuti paling cepat biarkan jenis selalu dipilih alasan pada selesaikan dulu memang 4 berkas pdf sebagai untuk tata letak bawaan 5 asetnya ajukan persetujuan 6 setelah minta mengklik 7 bagikan berkasnya bersama estafet ke kirim karena belum ia sekali lagi memeriksa bukan orang membuat bisa menyetujuinya menyimpan ketikan diambil memensiunkan hal sama terjadi diganti ditarik ikut spesifikasi berubah sejak akan menahannya terkunci tempat penyebab dilakukan semua diblokir alasannya per dikirim ditolak pesannya perbaiki tiba dipensiunkan kembali draf nya berlakunya pendek hampir keluarkan diperbarui terkirim kabari hari juga unduh sebelum tombolnya tersusun jangan luar penting statusnya terbaca pesan pengirimannya digantikan"
+   "searchable_text": "itm l2 01 buat katalog berharga tanpa memakai harga yang sudah kedaluwarsa di brosur sering tertinggal lalu pelanggan menagih lama susun dari masih berlaku bila satu berakhir katalognya pensiun sendiri dan harus disusun ulang it digital markom purchasing sourcing sales b2b industri manajer direksi daftar rilis produk intelijen kreatif pustaka aset papan permintaan clickerp pi creative core product intelligence studio komunikasi pemasaran inti dikerjakan oleh tim dibantu staf pembelian memperbarui menyetujui merilis dipakai saat meminta atau memuat jual ada produknya disetujui harganya punya versi penawaran aktif hasil akhir dirilis dengan tanggal jelas bulan beredar whatsapp mengirim fotonya sana padahal pemasok menaikkan dua minggu tidak salah desainnya masalahnya tahu itu 1 buka klik baru beri judul latihan centang 2 pilih tiga baca isi mana termuat mengapa lain dikecualikan 3 sampai mengikuti paling cepat biarkan jenis selalu dipilih alasan pada selesaikan dulu memang 4 berkas tata letak pdf sebagai nya berfoto berlogo 5 asetnya ajukan persetujuan 6 setelah minta mengklik 7 bagikan berkasnya bersama estafet ke kirim karena belum ia sekali lagi memeriksa bukan orang membuat bisa menyetujuinya menyimpan ketikan diambil memensiunkan hal sama terjadi diganti ditarik ikut spesifikasi berubah sejak akan menahannya terkunci tempat penyebab dilakukan semua diblokir alasannya per dikirim ditolak pesannya perbaiki tiba dipensiunkan kembali draf berlakunya pendek hampir keluarkan diperbarui terkirim kabari hari juga unduh sebelum tombolnya tersusun jangan luar penting statusnya terbaca pesan pengirimannya digantikan"
   },
   {
    "id": "ITM-L2-02",
@@ -9919,7 +9989,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kehadiran Digital ▸ Publikasi. Ada satu artikel yang masih Terjadwal dan 94 yang sudah terbit di dua situs simulasi.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Konten ▸ Kalender Konten",
     "Produk Intelijen ▸ Konten ▸ Konten",
@@ -10012,7 +10082,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
@@ -10159,7 +10229,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dokumen ▸ Konfigurasi ▸ Sentralisasi File. Ada dua belas aturan. Folder Layanan Pelanggan sudah berisi lampiran tugas lapangan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Dokumen ▸ Konfigurasi ▸ Sentralisasi File",
     "Dokumen ▸ Dokumen",
@@ -10488,7 +10558,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Penjualan ▸ Produk ▸ Produk"
@@ -10566,7 +10636,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "ClickPublish ▸ Kesiapan Produk. Saring Hampir siap untuk melihat produk yang tinggal kurang satu atau dua syarat.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "ClickPublish ▸ Kesiapan Produk",
     "ClickPublish ▸ Website ▸ Produk × Website",
@@ -10599,7 +10669,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "itm l2 10 lengkapi produk sampai layak tampil di website halamannya sudah ditulis baru ketahuan fotonya belum ada dan angkanya dicek lihat mana yang hampir siap minta kurang ke orangnya lalu tetapkan tujuannya it digital markom purchasing sourcing teknisi qc kalibrasi sales b2b industri kesiapan foto spesifikasi rencana matriks clickpublish clickerp publish pi dossier content product intelligence 360 konten kehadiran peran tugasnya alur ini memilih meminta menetapkan websitenya verifikator teknis mengisi memverifikasi angka admin deskripsi mengaktifkan produknya dipakai saat akan ditampilkan atau katalog perlu ditambah hasil akhirnya punya terverifikasi sebelum lima puluh harus bulan setelah dua ternyata sepuluh memakai dari brosur lama penulisnya menunggu tiga orang berbeda tidak tahu siapa 1 buka saring 2 satu baca dilengkapi beserta 3 bandingkan kolom dengan publikasinya kurangnya paling sedikit klik tombol samping tiap syarat misalnya centang daftar pilih tindakan 4 5 pantau terbit estafet permintaan masuk sebagai aktivitas pengingatnya selesai sendiri begitu terisi dihitung sistem beberapa menit datanya berubah bisa mengetiknya bawaannya syaratnya per kategori berarti ditahan adalah petunjuk menahan penerbitan persetujuan larangan menayangkan apa pun tetap ditayangkan terjadi penyebab dilakukan tetapi masih dianggap asetnya disetujui dipilih aset itu periksa pustaka saringan jasa arsip dijual memang dinilai tertulis dibuat tunggu hitung ulang datasheet diminta wajib nyalakan pengaturan bila bertanda tampilnya untuk alamat tercatat tayang"
+   "searchable_text": "itm l2 10 lengkapi produk sampai layak tampil di website halamannya sudah ditulis baru ketahuan fotonya belum ada dan angkanya dicek lihat mana yang hampir siap minta kurang ke orangnya lalu tetapkan tujuannya it digital markom purchasing sourcing teknisi qc kalibrasi sales b2b industri kesiapan foto spesifikasi rencana matriks clickpublish clickerp publish pi dossier content product intelligence 360 konten kehadiran peran tugasnya alur ini memilih meminta menetapkan websitenya verifikator teknis mengisi memverifikasi angka admin deskripsi mengaktifkan produknya dipakai saat akan ditampilkan atau katalog perlu ditambah hasil akhirnya punya terverifikasi sebelum lima puluh harus bulan setelah dua ternyata sepuluh memakai dari brosur lama penulisnya menunggu tiga orang berbeda tidak tahu siapa 1 buka saring 2 satu baca dilengkapi beserta 3 bandingkan kolom dengan publikasinya kurangnya paling sedikit klik tombol samping tiap syarat misalnya centang daftar pilih tindakan 4 5 pantau terbit estafet permintaan masuk sebagai aktivitas pengingatnya selesai sendiri begitu terisi dihitung sistem beberapa menit datanya berubah bisa mengetiknya bawaannya syaratnya per kategori berarti ditahan adalah petunjuk menahan penerbitan persetujuan larangan menayangkan apa pun tetap ditayangkan terjadi penyebab dilakukan tetapi masih dianggap asetnya ditarik habis hak gunanya sedang diperbarui dipilih aset itu tab sebabnya tertulis sana jasa arsip dijual memang dinilai dibuat tunggu hitung ulang datasheet diminta wajib nyalakan pengaturan bila bertanda tampilnya untuk alamat tercatat tayang"
   },
   {
    "id": "ITM-L3-01",
@@ -10633,7 +10703,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat satu produk salinan dengan nama yang hampir sama, beri stok sedikit, lalu cari di Produk Ganda.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Produk",
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Jejak Penggabungan"
@@ -15695,7 +15765,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laporan tahun lalu yang bukunya sudah dikunci.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Neraca Saldo",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Statement ▸ Buku Besar",
@@ -16327,7 +16397,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan Discovery berstatus Mencari, atau inquiry baru dengan nama alat yang tidak ada di daftar produk.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Produk Intelijen ▸ Sourcing ▸ Permintaan Discovery",
@@ -16736,7 +16806,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dua inquiry dari pelanggan berbeda yang meminta nama alat yang sama dan belum terdaftar.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Permintaan Tak Terpenuhi",
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -17881,6 +17951,7 @@
    "E2E-L3-05"
   ],
   "/odoo/action-clickerp_pi_creative.action_pi_asset": [
+   "ITM-L1-06",
    "ITM-L2-01"
   ],
   "/odoo/action-clickerp_pi_creative.action_pi_catalog": [
@@ -17966,6 +18037,9 @@
   "/odoo/action-clickerp_product_dedupe.action_product_pairs": [
    "ITM-L3-01"
   ],
+  "/odoo/action-clickerp_publish.action_agenda": [
+   "ITM-L1-06"
+  ],
   "/odoo/action-clickerp_publish.action_home": [
    "SLB-L1-05"
   ],
@@ -17983,6 +18057,7 @@
    "ITM-L2-10"
   ],
   "/odoo/action-clickerp_publish.action_readiness": [
+   "ITM-L1-06",
    "ITM-L2-10"
   ],
   "/odoo/action-clickerp_publish.action_service_request": [
@@ -18609,6 +18684,7 @@
   "/odoo/action-clickerp_plm.action_eco": "clickerp.eco",
   "/odoo/action-clickerp_product_dedupe.action_merge_logs": "clickerp.merge.log",
   "/odoo/action-clickerp_product_dedupe.action_product_pairs": "product.duplicate.pair",
+  "/odoo/action-clickerp_publish.action_agenda": "clickerp.publish.agenda",
   "/odoo/action-clickerp_publish.action_home": "clickerp_publish_home",
   "/odoo/action-clickerp_publish.action_matrix": "pi.product.website",
   "/odoo/action-clickerp_publish.action_my_request": "pi.creative.request",

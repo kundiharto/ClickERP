@@ -19,8 +19,8 @@ class WebPageReport(models.TransientModel):
     _description = 'Halaman yang Berujung Permintaan'
 
     website_id = fields.Many2one('website', 'Situs', required=True, default=lambda self: self._default_website())
-    date_from = fields.Date('Dari', required=True, default=lambda self: fields.Date.context_today(self) - timedelta(days=29))
-    date_to = fields.Date('Sampai', required=True, default=fields.Date.context_today)
+    date_from = fields.Date('Dari', required=True, default=lambda self: self._local_today() - timedelta(days=29))
+    date_to = fields.Date('Sampai', required=True, default=lambda self: self._local_today())
     line_ids = fields.One2many('clickerp.web.page.line', 'report_id', 'Halaman', compute='_compute_lines', store=True)
     source_line_ids = fields.One2many('clickerp.web.source.line', 'report_id', 'Sumber', compute='_compute_lines', store=True)
     show_sales = fields.Boolean(compute='_compute_show')
@@ -71,9 +71,17 @@ class WebPageReport(models.TransientModel):
         return 'order_ids' in self.env['crm.lead']._fields   # milik sale_crm, yang tidak selalu terpasang
 
     # ------------------------------------------------------------------ menghitung
+    def _zone(self):
+        return ZoneInfo(self.env.user.tz or 'Asia/Jakarta')
+
+    @api.model
+    def _local_today(self):
+        """Hari ini di zona yang sama dengan `_bounds`. Bawaannya memakai UTC untuk pengguna tanpa zona waktu, jadi permintaan sebelum pukul 07.00 WIB tidak ikut."""
+        return datetime.now(self._zone()).date()
+
     def _bounds(self):
         """Awal hari pertama dan akhir hari terakhir di zona waktu pengguna, dalam UTC."""
-        zone = ZoneInfo(self.env.user.tz or 'Asia/Jakarta')
+        zone = self._zone()
         return tuple(datetime.combine(day, time.min, tzinfo=zone).astimezone(timezone.utc).replace(tzinfo=None) for day in (self.date_from, self.date_to + timedelta(days=1)))
 
     def _leads(self):

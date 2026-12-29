@@ -27,7 +27,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk ▸ Spesifikasi Produk. Saringan Belum diverifikasi sudah menyala, jadi daftarnya langsung bisa dipakai berlatih membaca."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

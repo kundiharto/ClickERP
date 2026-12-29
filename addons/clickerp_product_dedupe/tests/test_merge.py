@@ -1,4 +1,8 @@
+import base64
+import io
 from unittest.mock import patch
+
+from PIL import Image
 
 from odoo import Command
 from odoo.exceptions import UserError
@@ -218,3 +222,29 @@ class TestProductMerge(MergeCommon):
         self.merge()
         self.b.action_unarchive()
         self.assertFalse(self.b.merged_into_id)
+
+    def test_gallery_follows(self):
+        if not hasattr(self.env['product.template'], '_publish_photos'):
+            self.skipTest('butuh Studio Kreatif')
+        Doc, kind = self.env['clickerp.documents.document'], self.env.ref('clickerp_pi_creative.asset_type_photo')
+
+        def photo(product, color):
+            out = io.BytesIO()
+            Image.new('RGB', (60, 40), color).save(out, 'JPEG')
+            asset = Doc.create({'name': f'{color}.jpg', 'folder_id': self.env.ref('clickerp_pi_creative.folder_pi_creative').id, 'datas': base64.b64encode(out.getvalue()).decode(),
+                                'pi_asset_type_id': kind.id, 'pi_product_ids': [(6, 0, product.ids)]})
+            asset._creative_mark_approved(self.env.user)
+            return asset
+        first, second, third = photo(self.b, 'red'), photo(self.b, 'green'), photo(self.a, 'blue')
+        self.b.sudo().action_pi_gallery_sort([second.id, first.id])
+        self.assertEqual((self.a.pi_photo_asset_id, self.b.pi_photo_asset_id), (third, first))
+        self.merge()
+        self.assertEqual(self.a._publish_photos().document_id.ids, [third.id, first.id, second.id], 'miliknya sendiri di depan, lalu galeri produk lama menurut urutannya')
+        self.assertEqual((first | second).mapped('pi_creative_state'), ['approved', 'approved'])
+        self.assertEqual(self.a.pi_photo_asset_id, third)
+
+        bare, full = self.make('Zeta Polos'), self.make('Zeta Berfoto')
+        shown = photo(full, 'black')
+        self.merge(bare, full)
+        self.assertTrue(bare.image_1920)
+        self.assertEqual((bare.pi_photo_asset_id, bare.pi_photo_version_id), (shown, shown.pi_approved_version_id), 'asal fotonya ikut, jadi versi barunya tetap menggantikannya')

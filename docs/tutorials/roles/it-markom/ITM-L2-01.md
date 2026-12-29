@@ -27,7 +27,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kreatif ▸ Katalog & Brosur masih kosong. Buat satu katalog latihan berisi dua produk, klik Susun, dan jangan dirilis."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
@@ -66,7 +66,7 @@ Tidak ada yang salah dengan desainnya. Masalahnya, tidak ada yang tahu harga di 
 1. Buat katalognya, pilih **Jenis**, lalu centang **Memuat Harga**. Jenis **Daftar Harga** selalu memuat harga.
 2. Isi **Produk Dipilih**, lalu klik **Susun**.
 3. Baca **Alasan Dikecualikan** pada produk yang tidak termuat, dan selesaikan dulu bila produk itu memang harus ada.
-4. Pilih berkas desainnya di **Berkas Katalog (Aset)**, atau klik **Buat PDF sebagai Aset** untuk memakai tata letak bawaan.
+4. Pilih berkas desainnya di **Berkas Katalog (Aset)**, atau pilih **Tata Letak** lalu klik **Buat PDF sebagai Aset**. PDF-nya sudah berfoto dan berlogo.
 5. Buka asetnya dan klik **Ajukan Persetujuan**.
 6. Setelah asetnya disetujui, minta Manajer Kreatif mengklik **Rilis**.
 7. Bagikan berkasnya bersama tanggal **Berlaku Sampai**.

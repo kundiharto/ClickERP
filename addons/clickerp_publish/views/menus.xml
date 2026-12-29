@@ -13,13 +13,15 @@
     <menuitem id="menu_mine" name="Permintaan Saya" parent="menu_requests" action="action_my_request" sequence="20" groups="base.group_user"/>
     <menuitem id="menu_board" name="Permintaan Layanan" parent="menu_requests" action="clickerp_pi_creative.action_pi_creative_request" sequence="30" groups="clickerp_pi_core.group_pi_user"/>
 
+    <menuitem id="menu_agenda" name="Kalender" parent="menu_root" action="action_agenda" sequence="15" groups="base.group_user"/>
+
     <menuitem id="menu_library" name="Materi" parent="menu_root" sequence="20" groups="clickerp_pi_core.group_pi_user"/>
     <menuitem id="menu_asset" name="Pustaka Aset" parent="menu_library" action="clickerp_pi_creative.action_pi_asset" sequence="10"/>
     <menuitem id="menu_catalog" name="Brosur &amp; Katalog" parent="menu_library" action="clickerp_pi_creative.action_pi_catalog" sequence="20"/>
 
     <menuitem id="menu_content" name="Konten" parent="menu_root" sequence="30" groups="clickerp_pi_core.group_pi_user"/>
     <menuitem id="menu_content_all" name="Konten" parent="menu_content" action="clickerp_pi_content.action_pi_content" sequence="10"/>
-    <menuitem id="menu_calendar" name="Kalender" parent="menu_content" action="clickerp_pi_content.action_pi_content_calendar" sequence="20"/>
+    <menuitem id="menu_calendar" name="Kalender Konten" parent="menu_content" action="clickerp_pi_content.action_pi_content_calendar" sequence="20"/>
     <menuitem id="menu_publication" name="Publikasi" parent="menu_content" action="clickerp_pi_content.action_pi_publication" sequence="30"/>
 
     <menuitem id="menu_web" name="Website" parent="menu_root" sequence="40" groups="clickerp_pi_core.group_pi_user"/>

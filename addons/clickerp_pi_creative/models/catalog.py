@@ -11,7 +11,7 @@ from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, seal
 from .approval import MANAGER
 
 CATALOG_STATES = [('draft', 'Draf'), ('compiled', 'Tersusun'), ('released', 'Dirilis'), ('retired', 'Dipensiunkan')]
-SYSTEM_FIELDS = {'state', 'name', 'valid_until', 'released_by', 'released_at', 'retired_reason', 'spec_stale', 'compiled_at', 'line_ids'}
+SYSTEM_FIELDS = {'state', 'name', 'valid_until', 'released_by', 'released_at', 'retired_reason', 'spec_stale', 'compiled_at', 'line_ids', 'quick_version_id'}
 CREATIVE = 'clickerp_pi_core.group_pi_creative'
 
 
@@ -25,6 +25,8 @@ class Catalog(models.Model):
     title = fields.Char('Judul', required=True, tracking=True, help='Mis. "Katalog Alat Ukur Aliran Udara 2027".')
     kind = fields.Selection([('brochure', 'Brosur'), ('catalog', 'Katalog'), ('price_list', 'Daftar Harga')], 'Jenis', required=True, default='brochure',
                             help='Daftar harga selalu memuat harga. Brosur dan katalog boleh tanpa harga.')
+    layout = fields.Selection([('sheet', 'Lembar per Produk'), ('grid', 'Petak Berfoto'), ('list', 'Daftar')], 'Tata Letak', compute='_compute_layout', store=True, readonly=False, precompute=True,
+                              help='Lembar per Produk: satu halaman untuk tiap produk. Petak Berfoto: sembilan produk per halaman. Daftar: paling ringkas. Terisi menurut jenisnya, dan boleh diganti.')
     with_prices = fields.Boolean('Memuat Harga', default=False, tracking=True,
                                  help='Bila dicentang, tiap produk harus punya versi penawaran aktif dan versinya disematkan. Katalog menjadi kedaluwarsa otomatis saat salah satu versi berakhir.')
     state = fields.Selection(CATALOG_STATES, 'Status', default='draft', required=True, readonly=True, copy=False, tracking=True, index=True)
@@ -48,10 +50,18 @@ class Catalog(models.Model):
     retired_reason = fields.Char('Alasan Dipensiunkan', readonly=True, copy=False)
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company)
 
+    quick_version_id = fields.Many2one('clickerp.documents.version', readonly=True, copy=False, ondelete='set null', index='btree_not_null',
+                                       help='Berkas terakhir dari tombol Buat Brosur. Selama asetnya masih berisi berkas ini, tombolnya boleh memperbaruinya.')
+
     @api.depends('name', 'title')
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = '%s — %s' % (rec.name, rec.title) if rec.title else rec.name
+
+    @api.depends('kind')
+    def _compute_layout(self):
+        for rec in self:
+            rec.layout = {'brochure': 'sheet', 'catalog': 'grid'}.get(rec.kind, 'list')
 
     @api.depends('valid_until')
     def _compute_valid_until_label(self):
@@ -148,7 +158,7 @@ class Catalog(models.Model):
             internal(rec.sudo()).write({'line_ids': lines, 'state': 'compiled', 'compiled_at': self.env.cr.now(), 'valid_until': until, 'spec_stale': False})
             rec.sudo()._resolve_impacts()
             summary = rec.excluded_summary or self.env._('Semua produk termuat.')
-            rec.message_post(body=self.env._('Katalog disusun: %(i)s produk termuat. %(s)s', i=rec.included_count, s=summary))
+            rec.message_post(body=self.env._('Katalog disusun: %(i)s produk termuat. %(s)s', i=rec.included_count, s=' '.join(filter(None, [summary, rec._pdf_lost_note()]))))
         return True
 
     def _resolve_impacts(self):

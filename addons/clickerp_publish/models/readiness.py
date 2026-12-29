@@ -95,9 +95,11 @@ class ProductReadiness(models.Model):
         products, policy = products.sudo(), self.env['clickerp.publish.policy']._for(company)
         Attachment, Doc, Dossier = self.env['ir.attachment'].sudo(), self.env['clickerp.documents.document'].sudo(), self.env['pi.dossier.service']
         states = dict(products._fields['pi_state']._description_selection(self.env))
-        with_photo = {res_id for (res_id,) in Attachment._read_group([('res_model', '=', 'product.template'), ('res_field', '=', 'image_1920'), ('res_id', 'in', products.ids)], ['res_id'])}
-        with_photo |= set(Doc.search([('pi_product_ids', 'in', products.ids), ('pi_creative_state', '=', 'approved'), ('pi_asset_type_id.code', '=', 'photo'),
-                                      ('company_id', 'in', (False, company.id))]).pi_product_ids.ids)
+        # Foto yang dipasang orang dihitung apa adanya. Foto dari aset hanya selama asetnya masih boleh terbit, sama dengan `_publish_photos`.
+        own = products.filtered(lambda p: not p.pi_photo_asset_id)
+        with_photo = {res_id for (res_id,) in Attachment._read_group([('res_model', '=', 'product.template'), ('res_field', '=', 'image_1920'), ('res_id', 'in', own.ids)], ['res_id'])}
+        with_photo |= set(Doc.search([('pi_product_ids', 'in', products.ids), ('pi_creative_state', '=', 'approved'), ('pi_asset_type_id', 'in', self.env['pi.asset.type']._photo_types()),
+                                      ('company_id', 'in', (False, company.id))]).filtered(lambda d: not d._pi_photo_problem()).pi_product_ids.ids)
         with_sheet = set(Doc.search([('res_model', '=', 'product.template'), ('res_id', 'in', products.ids), ('pi_document_type_id.group', '=', 'datasheet')]).mapped('res_id'))
         needs, core, out = {}, {}, {}
         for product in products:

@@ -35,6 +35,17 @@
                                 <list editable="bottom"><field name="categ_id" options="{'no_create': True}"/><field name="need_photo"/><field name="need_spec"/><field name="need_description"/><field name="need_datasheet"/></list>
                             </field>
                         </page>
+                        <page string="Foto Produk" name="photos">
+                            <group>
+                                <group string="Saat Foto Disetujui"><field name="photo_mode" widget="radio"/></group>
+                                <group string="Foto yang Sudah Ada">
+                                    <field name="photo_waiting_count"/>
+                                    <button name="action_fill_photos" type="object" string="Isi Foto Utama" class="btn-secondary" colspan="2" invisible="not photo_waiting_count" groups="clickerp_pi_creative.group_pi_creative_manager"
+                                            confirm="Produk yang belum berfoto diisi dengan foto pertama yang sudah disetujui. Foto yang dipasang orang tidak diubah. Lanjutkan?"/>
+                                    <div class="text-muted" colspan="2" invisible="photo_waiting_count">Semua foto yang disetujui sudah menjadi foto produknya.</div>
+                                </group>
+                            </group>
+                        </page>
                     </notebook>
                 </sheet>
                 <chatter/>

@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 30 Desember 2026, 03.19 WIB | **Foto yang disetujui langsung menjadi foto produk, dan brosurnya jadi dalam satu klik.** Brosur dan katalog kini berfoto dan memakai logo perusahaan. Tenggat materi dan rencana terbit terlihat di satu kalender. [Panduan](docs/modul/clickpublish.md#foto-produk) |
 | 29 Desember 2026, 22.45 WIB | **Minta foto, brosur, atau halaman website dari dokumen mana pun.** Data produknya ikut terkirim, dan pemohon dikabari saat selesai. Kesiapan produk dan keadaannya di tiap website terlihat di ClickPublish. [Panduan](docs/modul/clickpublish.md) |
 | 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
 | 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 14.05 WIB | **Usulan sales untuk setiap Inquiry baru.** Sistem mencatat siapa yang paling tepat dan apa sebabnya, tanpa menugaskan siapa pun. Aturannya bisa dicoba dulu di simulasi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek) |
 | 29 Desember 2026, 12.13 WIB | **Terlihat siapa yang masih sanggup menerima prospek.** Beban, ketersediaan, dan indeks performa tiap sales dihitung dari dokumen yang ada. Sales hanya melihat miliknya. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
 | 29 Desember 2026, 11.19 WIB | **Proyek tender tercatat sejak ditemukan.** Permintaan dari pemenangnya dicocokkan dengan proyek yang terdaftar, penerimanya tetap melayani, dan penemunya tidak hilang. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar) |
-| 29 Desember 2026, 11.19 WIB | **Kartu Garansi, kirim langsung, dan unit demo.** Garansi terdaftar sendiri dan diingatkan sebelum habis, pemasok bisa mengirim langsung ke pelanggan, dan unit yang dipinjam tidak lagi terhitung siap jual. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -304,7 +304,7 @@ flowchart LR
 | **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Merek, satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
 | **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
 | **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
-| **ClickPublish**<br><sub><code>clickerp_publish</code></sub> | Minta foto, brosur, artikel, atau halaman website dari dokumen mana pun, beserta kesiapan produk dan keadaannya di tiap website | [Baca](docs/modul/clickpublish.md) |
+| **ClickPublish**<br><sub><code>clickerp_publish</code></sub> | Minta foto, brosur, artikel, atau halaman website dari dokumen mana pun, beserta foto dan galeri produk, brosur berfoto, kesiapan produk, dan satu kalender | [Baca](docs/modul/clickpublish.md) |
 | **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |
 | **Analitik**<br><sub><code>clickerp_pi_analytics</code></sub> | Metrik berdefinisi, prakiraan permintaan, anomali harga | [Baca](docs/product-intelligence-analytics.md) |
 

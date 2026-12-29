@@ -293,6 +293,7 @@ class Document(models.Model):
             rec.message_post(body=self.env._('Aset disetujui oleh %s.', actor.name))
             self.env['clickerp.domain.event']._emit('pi.asset.approved', rec, {'products': rec.pi_product_ids.ids}, 
                                                     key=f'pi.asset.approved:{rec.id}:{(request or rec.pi_request_id.approval_request_id).id}:{version.id or 0}')
+        self._pi_photo_to_products()
 
     def action_pi_retire(self):
         if not self.env.user.has_group(MANAGER):
@@ -310,6 +311,7 @@ class Document(models.Model):
             self.env['clickerp.domain.event']._emit('pi.asset.retired', rec, {'reason': reason}, key=f'pi.asset.retired:{rec.id}')
             owner = rec.owner_id if rec.owner_id and not rec.owner_id.share else rec.pi_request_id.assignee_id
             self.env['pi.creative.tasks'].create_for('creative.asset.retired', rec, owner=owner, product=rec.pi_product_ids[:1])
+            rec._pi_note_orphan_photos()
 
     def action_pi_reopen(self):
         """Aset dipensiunkan dibuka kembali sebagai Draf supaya dapat diperbarui lalu disetujui ulang."""

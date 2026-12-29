@@ -303,6 +303,7 @@ class ProductMerge(models.AbstractModel):
         moved, kept, filled = defaultdict(list), defaultdict(list), []
         effects, same, outdated = self._effects(winner, loser), not self._spec_conflicts(winner, loser), self._spec_assets(loser)
         old, new = self._variant(loser), self._variant(winner)
+        gallery = winner._pi_merged_gallery(loser) if hasattr(winner, '_pi_merged_gallery') else None      # sebelum fotonya berpindah
         stock, value_note = self._transfer_stock(winner, loser)
         self._move_drafts(old, new, moved)
         for model, fname, domain in MOVE:
@@ -340,6 +341,8 @@ class ProductMerge(models.AbstractModel):
         if take:
             internal(winner).with_context(pi_no_dedupe=True, pi_skip_revision=True).write({f: v.id if isinstance(v, models.BaseModel) else v for f, v in take.items()})
             filled = [winner._fields[f]._description_string(self.env) for f in take]
+        if gallery:
+            winner._pi_take_gallery(loser, gallery, 'image_1920' in take)
         for company, cost in costs.items():
             winner.with_company(company).standard_price = cost
             filled.append(self.env._('Harga pokok (%s)', company.name))

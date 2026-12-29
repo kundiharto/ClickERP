@@ -14,7 +14,8 @@ ClickPublish tidak menyimpan salinan. Permintaan dan aset tetap milik Studio Kre
 | **Permintaan ▸ Minta Layanan** | Permintaan tanpa dokumen asal, misalnya spanduk kantor | Semua karyawan |
 | **Permintaan ▸ Permintaan Saya** | Permintaan Anda beserta hasilnya | Semua karyawan |
 | **Permintaan ▸ Permintaan Layanan** | Papan kerja semua permintaan | Tim Produk, Kreatif, dan Konten |
-| **Materi**, **Konten** | Pustaka Aset, Brosur & Katalog, Konten, Kalender, dan Publikasi | Sama seperti sebelumnya |
+| **Kalender** | Tenggat permintaan, rencana terbit konten, publikasi, dan berakhirnya katalog berharga dalam satu kalender | Semua karyawan; isinya hanya dokumen yang boleh ia buka |
+| **Materi**, **Konten** | Pustaka Aset, Brosur & Katalog, Konten, Kalender Konten, dan Publikasi | Sama seperti sebelumnya |
 | **Website ▸ Produk × Website** | Keadaan tiap produk di tiap website | Tim Produk, Kreatif, dan Konten |
 | **Kesiapan Produk** | Produk mana yang siap tampil, dan apa yang masih kurang | Tim Produk, Kreatif, dan Konten |
 | **Pengaturan** | Layanan, peminta, dan syarat kesiapan | Manajer Kreatif dan Manajer Konten |
@@ -71,6 +72,55 @@ Centang beberapa produk di daftar Produk atau Kesiapan Produk, lalu pilih **Tind
 
 Di **Produk × Website**, rencana, konten, persetujuan, publikasi, versi yang tayang, dan galat terakhir tampil di kolom masing-masing. Semuanya dibaca dari sumbernya dan tidak bisa diketik.
 
+### Foto produk
+
+Begitu aset berjenis **Foto Produk** disetujui, fotonya mengisi foto utama produk yang ditampilkannya. Asalnya dicatat, jadi foto dari aset selalu bisa dibedakan dari foto yang dipasang orang.
+
+| Pilihan di **Pengaturan ▸ Foto Produk** | Akibatnya |
+|---|---|
+| **Isi bila masih kosong** (bawaan) | Hanya produk tanpa foto yang diisi. Versi baru dari aset yang sama menggantikan versi lamanya. Foto yang dipasang orang tidak disentuh |
+| **Selalu ganti dengan yang terbaru** | Setiap foto yang baru disetujui menjadi foto utama, termasuk menggantikan foto yang dipasang orang. Foto lamanya disimpan sebagai lampiran di pesan produk |
+| **Jangan diisi otomatis** | Foto produk hanya berubah lewat tombol |
+
+- **Jadikan Foto Utama** di aset, atau **Jadikan utama** di galeri produk, mengganti foto utamanya kapan saja. Bila yang diganti foto buatan orang, Anda ditanya dulu, dan foto lamanya terlampir di pesan produknya.
+- Beberapa foto yang disetujui bersamaan: yang diunggah lebih dulu yang menjadi foto utama.
+- Aset yang dipensiunkan atau habis hak gunanya tidak menghapus fotonya, tetapi galerinya memperingatkan dan produknya tidak lagi dihitung punya foto di Kesiapan Produk. Yang asetnya dipensiunkan juga muncul di saringan **Foto dari aset yang ditarik**, dan foto berikutnya yang disetujui menggantikannya.
+- Produk yang dipakai bersama beberapa perusahaan dan sudah berfoto tidak diganti otomatis oleh perusahaan lain. Bila fotonya dipasang orang, penggantinya selalu dipilih lewat tombol, juga pada pilihan **Selalu ganti**.
+- Produk hasil **Duplikat** tidak membawa foto yang berasal dari aset.
+- Berkas yang rusak, terlalu besar, atau bukan gambar dilewati. Persetujuannya tetap sah, dan alasannya tertulis di pesan asetnya.
+
+**Foto lama yang sudah disetujui** tidak diisi diam-diam. Buka **Pengaturan ▸ Foto Produk**: jumlah produk yang menunggu tertera di sana, dan Manajer Kreatif mengklik **Isi Foto Utama**. Yang dilewati disebut beserta alasannya.
+
+### Galeri produk
+
+Tab **Foto** di halaman Produk dan varian menampilkan semua foto yang disetujui, dengan foto utama di depan. Tim Kreatif bisa menggesernya untuk mengurutkan dan menambah foto langsung di sana. Foto baru menjadi aset Draf; klik **Ajukan Persetujuan** untuk mengirim semua draf sekaligus. Foto yang ditolak diperbaiki dulu di asetnya.
+
+Foto yang dipasang langsung di produk tampil paling depan. Klik **Ajukan foto ini** supaya menjadi aset Draf; setelah disetujui, foto itu ikut ke brosur dan website.
+
+Galeri tidak menyimpan salinan gambar. Yang disimpan hanya urutannya dan mana yang utama.
+
+### Brosur dan katalog berfoto
+
+**Paling cepat:** buka produknya, lalu klik **Buat Brosur**. Brosurnya langsung tersusun, dibuat PDF-nya, dan tersimpan sebagai aset Draf yang siap diajukan. Diklik lagi sebelum diajukan, brosur yang sama diperbarui. Brosur yang sudah disetujui, katalog yang Anda susun sendiri, dan berkas yang sudah diganti desainer tidak disentuh. Bila brosurnya tanpa foto, sebabnya tertulis di pesan asetnya.
+
+Untuk beberapa produk, buat di **Materi ▸ Brosur & Katalog** dan pilih **Tata Letak**:
+
+| Tata letak | Isinya | Bawaan untuk |
+|---|---|---|
+| **Lembar per Produk** | Satu halaman tiap produk: foto besar, sampai tiga foto kecil, uraian, spesifikasi, dan kontak | Brosur |
+| **Petak Berfoto** | Sembilan produk per halaman | Katalog |
+| **Daftar** | Satu baris tiap produk | Daftar Harga |
+
+- Logo, slogan, nama, alamat, dan kontaknya sama dengan **Format Penawaran**. Bagian yang kosong memakai data perusahaan, dan warnanya memakai warna dokumen perusahaan.
+- Hanya spesifikasi yang sudah diverifikasi dan foto yang sudah disetujui yang tercetak. Harga hanya dari versi penawaran yang disematkan, dan rupiah ditulis seperti "Rp 4.250.000".
+- Produk tanpa foto tetap rapi. Foto yang rusak dilewati dan disebut di pesan katalognya.
+- Poin dan centang dari pengolah kata dirapikan. Huruf yang tidak bisa dicetak, misalnya aksara Tionghoa, dibuang; produknya disebut di pesan saat katalog disusun.
+- **Unduh PDF** boleh dipakai siapa pun yang boleh membaca katalognya. Pada katalog yang sudah dirilis, yang terunduh adalah berkas yang disetujui, bukan gambar ulangnya.
+
+### Kalender
+
+Klik salah satu tanggal untuk membuka dokumennya. Warnanya menurut jenis, dan jenisnya bisa dimatikan di panel samping. Tanda ✓ berarti sudah selesai. Saringan **Milik Saya** menampilkan yang Anda kerjakan atau Anda minta. Tanggalnya diubah di dokumennya, bukan di kalender.
+
 ## Aturannya
 
 - **Pemohon hanya melihat permintaannya sendiri** dan hasil yang sudah disetujui atau tayang. Draf, brief, dan permintaan orang lain tidak terbuka.
@@ -98,7 +148,11 @@ Di **Produk × Website**, rencana, konten, persetujuan, publikasi, versi yang ta
 - Belum ada pengiriman otomatis ke website. Halaman ditayangkan orang, lalu alamatnya dicatat; kolom Pengiriman menulis "Dicatat manual".
 - Keberadaan halaman di mesin pencari belum dipantau.
 - Satu konten masih dipakai bersama oleh semua website tujuannya.
-- Foto yang disetujui sudah dihitung sebagai foto, tetapi belum otomatis menjadi foto utama produk.
+- Foto yang dipasang langsung di produk baru masuk brosur dan katalog setelah diajukan dari galeri dan disetujui.
+- Saat aset yang sudah disetujui diganti berkasnya, fotonya keluar dari galeri dan brosur baru sampai versi barunya disetujui. Foto utama produknya tetap.
+- Foto yang hak gunanya sudah berakhir tidak ikut ke brosur dan website.
+- Foto lebih dari 50 megapiksel atau 25 MB harus dikecilkan dulu.
+- Lembar produk yang spesifikasinya sangat banyak bersambung ke halaman kedua.
 - Jasa tidak dinilai di Kesiapan Produk.
 - Kategori tanpa spesifikasi inti cukup punya satu angka teknis yang terverifikasi. Tetapkan spesifikasi intinya supaya syaratnya lebih tepat.
 - Orang yang diminta melengkapi adalah penanggung jawab produknya bila ia berwenang, atau orang pertama di peran itu. Belum ada pembagian bergilir.

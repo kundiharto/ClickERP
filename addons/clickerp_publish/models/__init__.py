@@ -8,4 +8,5 @@ from . import product
 from . import document
 from . import matrix
 from . import home
+from . import agenda
 from . import guide

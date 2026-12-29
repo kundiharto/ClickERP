@@ -1,12 +1,12 @@
 {
     'name': 'ClickERP — Product Intelligence: Studio Komunikasi Pemasaran',
-    'summary': 'Permintaan & brief kreatif, pustaka aset digital berversi, katalog/brosur dengan versi penawaran tersemat, persetujuan kreatif, dan penandaan aset yang kedaluwarsa',
+    'summary': 'Permintaan & brief kreatif, pustaka aset digital berversi, katalog/brosur dengan versi penawaran tersemat, persetujuan kreatif, foto produk dan galerinya, brosur berfoto, dan penandaan aset yang kedaluwarsa',
     'description': 'Fase 5 Product Intelligence: Creative Request (desain grafis, fotografi produk, video, brosur & katalog, copy, ilustrasi) dengan papan kanban '
                    'dan ketergantungan komersial otomatis (materi ber-harga tertahan sampai harga disetujui), brief terstruktur berversi dengan klaim, '
                    'Digital Asset Management sebagai perluasan Dokumen (satu aset banyak produk, hak guna opsional, status kreatif, versi), katalog/brosur '
                    'tersusun yang menyematkan versi penawaran, Creative Approval (pembuat ≠ penyetuju, putaran revisi terbatas lalu eskalasi), aset ber-harga '
                    'otomatis dipensiunkan saat versi penawaran berakhir, dan aset/katalog ditandai kedaluwarsa saat spesifikasi produk direvisi.',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.4.0',
     'category': 'Marketing/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_agenda_calendar" model="ir.ui.view">
+        <field name="name">clickerp.publish.agenda.calendar</field>
+        <field name="model">clickerp.publish.agenda</field>
+        <field name="arch" type="xml">
+            <calendar js_class="clickerp_publish_agenda" string="Kalender" date_start="date" color="kind" mode="month" create="0" edit="0" delete="0" quick_create="0">
+                <field name="kind" filters="1"/>
+                <field name="state_label"/>
+                <field name="user_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_agenda_list" model="ir.ui.view">
+        <field name="name">clickerp.publish.agenda.list</field>
+        <field name="model">clickerp.publish.agenda</field>
+        <field name="arch" type="xml">
+            <list string="Kalender" action="action_open_source" type="object" create="0" edit="0" delete="0" decoration-muted="done">
+                <field name="date" width="110px"/>
+                <field name="kind" width="150px" widget="badge" decoration-info="kind == 'request'" decoration-success="kind == 'publication'" decoration-warning="kind == 'expiry'"/>
+                <field name="name"/>
+                <field name="state_label" width="130px"/>
+                <field name="user_id" width="160px"/>
+                <field name="requester_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="done" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_agenda_search" model="ir.ui.view">
+        <field name="name">clickerp.publish.agenda.search</field>
+        <field name="model">clickerp.publish.agenda</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="mine" string="Milik Saya" domain="['|', ('user_id', '=', uid), ('requester_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Belum selesai" domain="[('done', '=', False)]"/>
+                <filter name="late" string="Terlambat" domain="[('done', '=', False), ('kind', '!=', 'expiry'), ('date', '&lt;', 'today')]"/>
+                <separator/>
+                <filter name="request" string="Tenggat permintaan" domain="[('kind', '=', 'request')]"/>
+                <filter name="content" string="Rencana terbit" domain="[('kind', '=', 'content')]"/>
+                <filter name="publication" string="Publikasi" domain="[('kind', '=', 'publication')]"/>
+                <filter name="expiry" string="Harga berakhir" domain="[('kind', '=', 'expiry')]"/>
+                <group><filter name="group_kind" string="Jenis" context="{'group_by': 'kind'}"/><filter name="group_user" string="Penanggung Jawab" context="{'group_by': 'user_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_agenda" model="ir.actions.act_window">
+        <field name="name">Kalender</field>
+        <field name="res_model">clickerp.publish.agenda</field>
+        <field name="view_mode">calendar,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada tanggal</p>
+            <p>Kalender ini terisi sendiri dari tenggat permintaan, rencana terbit konten, publikasi, dan masa berlaku katalog berharga. Klik salah satunya untuk membuka dokumennya.</p>
+        </field>
+    </record>
+</odoo>

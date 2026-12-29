@@ -25,7 +25,7 @@ Tidak ada yang salah dengan desainnya. Masalahnya, tidak ada yang tahu harga di 
 1. Buat katalognya, pilih **Jenis**, lalu centang **Memuat Harga**. Jenis **Daftar Harga** selalu memuat harga.
 2. Isi **Produk Dipilih**, lalu klik **Susun**.
 3. Baca **Alasan Dikecualikan** pada produk yang tidak termuat, dan selesaikan dulu bila produk itu memang harus ada.
-4. Pilih berkas desainnya di **Berkas Katalog (Aset)**, atau klik **Buat PDF sebagai Aset** untuk memakai tata letak bawaan.
+4. Pilih berkas desainnya di **Berkas Katalog (Aset)**, atau pilih **Tata Letak** lalu klik **Buat PDF sebagai Aset**. PDF-nya sudah berfoto dan berlogo.
 5. Buka asetnya dan klik **Ajukan Persetujuan**.
 6. Setelah asetnya disetujui, minta Manajer Kreatif mengklik **Rilis**.
 7. Bagikan berkasnya bersama tanggal **Berlaku Sampai**.

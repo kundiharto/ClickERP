@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="title"/>
                 <field name="kind"/>
+                <field name="layout" optional="hide"/>
                 <field name="with_prices"/>
                 <field name="included_count"/>
                 <field name="excluded_count"/>
@@ -54,6 +55,7 @@
                     <group>
                         <group>
                             <field name="kind" readonly="state in ('released', 'retired')"/>
+                            <field name="layout" required="1" readonly="state in ('released', 'retired')"/>
                             <field name="with_prices" readonly="state in ('released', 'retired') or kind == 'price_list'"/>
                             <field name="request_id"/>
                             <field name="asset_id" readonly="state == 'retired'" options="{'no_create': True}"/>

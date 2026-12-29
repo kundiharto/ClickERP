@@ -12,6 +12,7 @@ from . import impact
 from . import events
 from . import integrations
 from . import product
+from . import photo
 from . import product360
 from . import insight_rules
 from . import ai_guard

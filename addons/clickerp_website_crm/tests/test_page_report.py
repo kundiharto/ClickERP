@@ -3,6 +3,7 @@ import json
 import zipfile
 from datetime import date, datetime, timedelta
 
+from freezegun import freeze_time
 from lxml import etree, html
 
 from odoo.exceptions import AccessError, UserError
@@ -270,6 +271,11 @@ class TestSearchConsole(PageCase):
         self.assertEqual(self.rows(self.november(self.sales))['/alat'].clicks, 40)
         with self.assertRaises(AccessError):
             self.load(self.pack(Pages=self.PAGES, Chart=self.DATES), who=new_test_user(self.env, 'halaman.biasa', groups='base.group_user'))
+
+    def test_today_follows_the_local_day_before_seven_in_the_morning(self):
+        self.env.user.tz = False
+        with freeze_time('2026-11-10 20:00:00'):      # 03.00 WIB tanggal 11
+            self.assertEqual(self.env['clickerp.web.page.report'].create({}).date_to, date(2026, 11, 11))
 
     def test_wrong_import_can_be_deleted(self):
         self.load(self.pack(Pages=self.PAGES, Chart=self.DATES))

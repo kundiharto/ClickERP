@@ -1,9 +1,9 @@
 {
     'name': 'ClickERP — ClickPublish',
-    'summary': 'Pusat kendali materi, konten, dan website: minta layanan dari dokumen mana pun, kesiapan produk, dan keadaan tiap produk di tiap website',
+    'summary': 'Pusat kendali materi, konten, dan website: minta layanan dari dokumen mana pun, kesiapan produk, keadaan tiap produk di tiap website, foto utama produk, dan satu kalender',
     'description': 'Permintaan, aset, konten, persetujuan, dan website tetap milik Studio Kreatif dan Konten. Modul ini menambah jalan masuknya, syarat siap tampil, '
                    'dan pandangan menyeluruh di atasnya, tanpa salinan data kedua.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.2.0',
     'category': 'Marketing/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -14,6 +14,7 @@
         'views/policy_views.xml',
         'views/readiness_views.xml',
         'views/matrix_views.xml',
+        'views/agenda_views.xml',
         'wizard/wizard_views.xml',
         'views/menus.xml',
         'data/cron.xml',

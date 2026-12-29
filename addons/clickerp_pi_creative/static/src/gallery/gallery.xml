@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_pi_creative.PhotoGallery">
+        <div class="o_pi_gallery" t-ref="this.root" t-att-aria-busy="this.state.busy ? 'true' : 'false'">
+            <p t-if="this.state.error" class="text-danger"><t t-out="this.state.error"/> <button type="button" class="btn btn-link p-0" t-on-click="() => this.load()">Coba lagi</button></p>
+            <t t-if="this.state.data">
+                <div t-if="this.state.data.main.note" t-att-class="this.state.data.main.level === 'warning' ? 'alert alert-warning py-2' : 'text-muted mb-2'" t-out="this.state.data.main.note"/>
+                <div class="o_pi_photos">
+                    <figure t-if="this.state.data.main.src" class="o_pi_photo o_pi_photo_main o_pi_photo_own">
+                        <div class="o_pi_photo_open"><img t-att-src="this.state.data.main.src" alt="Foto utama yang dipasang langsung"/></div>
+                        <figcaption>
+                            <button t-if="this.state.data.main.adoptable" type="button" class="btn btn-link btn-sm p-0" t-att-disabled="this.state.busy" t-on-click="() => this.adopt()">Ajukan foto ini</button>
+                            <span t-else="" class="badge text-bg-primary">Foto utama</span>
+                        </figcaption>
+                    </figure>
+                    <figure t-foreach="this.state.data.photos" t-as="photo" t-key="photo.id" t-att-data-id="photo.id"
+                            t-att-class="'o_pi_photo' + (photo.main ? ' o_pi_photo_main' : '') + (photo.state === 'approved' and !photo.main ? ' o_pi_photo_movable' : '')">
+                        <button type="button" class="o_pi_photo_open" t-att-title="photo.name" t-on-click="() => this.open(photo)">
+                            <img t-if="photo.src" t-att-src="photo.src" t-att-alt="photo.name" loading="lazy" draggable="false"/>
+                            <i t-else="" class="oi oi-2x text-muted" data-icon="link"/>
+                        </button>
+                        <figcaption>
+                            <span t-if="photo.problem" class="badge text-bg-warning" t-att-title="photo.problem">Tidak bisa terbit</span>
+                            <span t-elif="photo.main" class="badge text-bg-primary">Foto utama</span>
+                            <span t-elif="photo.state !== 'approved'" t-att-class="'badge ' + this.badge(photo)" t-out="photo.label"/>
+                            <button t-elif="this.state.data.can_edit" type="button" class="btn btn-link btn-sm p-0" t-att-disabled="this.state.busy" t-on-click="() => this.choose(photo)">Jadikan utama</button>
+                            <span t-else="" class="text-truncate" t-out="photo.name"/>
+                        </figcaption>
+                    </figure>
+                    <label t-if="this.state.data.can_edit" t-att-class="'o_pi_photo_add' + (this.state.dragging ? ' o_pi_photo_over' : '')"
+                           t-on-dragover.prevent="() => this.state.dragging = true" t-on-dragleave="() => this.state.dragging = false" t-on-drop.prevent="(ev) => this.onDrop(ev)">
+                        <i class="oi" data-icon="add_photo_alternate"/>
+                        <span t-out="this.state.busy ? 'Menyimpan…' : 'Tambah foto'"/>
+                        <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple="multiple" t-att-disabled="this.state.busy" t-on-change="(ev) => this.onPick(ev)"/>
+                    </label>
+                </div>
+                <p t-if="!this.state.data.photos.length and !this.state.data.can_edit" class="text-muted">Belum ada foto yang disetujui untuk produk ini.</p>
+                <p t-if="this.state.data.can_edit" class="text-muted small mt-2 mb-0">Geser foto untuk mengurutkannya. Foto baru menjadi draf dulu dan tampil di brosur serta website setelah disetujui.</p>
+                <button t-if="this.state.data.drafts" type="button" class="btn btn-primary mt-2" t-att-disabled="this.state.busy" t-on-click="() => this.submit()">Ajukan Persetujuan (<t t-out="this.state.data.drafts"/>)</button>
+            </t>
+        </div>
+    </t>
+</templates>

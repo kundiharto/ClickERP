@@ -1,6 +1,19 @@
 import base64
+import io
+
+from PIL import Image, ImageDraw
 
 from odoo.addons.clickerp_pi_dossier.tests.common import DossierCommon
+
+
+def picture(color='#336699', size=(640, 480), fmt='JPEG'):
+    """Gambar buatan sendiri. Tiap warna menghasilkan berkas yang berbeda."""
+    image = Image.new('RGB', size, 'white')
+    width, height = size
+    ImageDraw.Draw(image).rounded_rectangle((width * .3, height * .1, width * .7, height * .9), radius=width // 20, fill=color)
+    out = io.BytesIO()
+    image.save(out, fmt)
+    return out.getvalue()
 
 
 class CreativeCommon(DossierCommon):
@@ -35,6 +48,16 @@ class CreativeCommon(DossierCommon):
             'name': 'Brosur Uji.pdf', 'folder_id': self.folder.id, 'datas': base64.b64encode(b'%PDF-uji-1').decode(),
             'pi_asset_type_id': (asset_type or self.type_brochure).id, 'pi_product_ids': [(6, 0, products.ids)],
             'pi_request_id': request.id if request else False, **vals})
+
+    def make_photo(self, products, color='#336699', approve=True, content=None, name='Tampak depan.jpg', **vals):
+        vals.setdefault('datas', base64.b64encode(picture(color) if content is None else content).decode())
+        asset = self.make_asset(products, asset_type=self.type_photo, name=name, **vals)
+        return self.approve_asset(asset) if approve else asset
+
+    def approve_asset(self, asset):
+        asset.with_user(self.designer).action_pi_submit_asset()
+        asset.pi_approval_request_id.with_user(self.manager).action_approve()
+        return asset
 
     def approve_request_flow(self, request):
         """Mulai → unggah aset → kirim review → Manajer Kreatif menyetujui. Mengembalikan aset."""

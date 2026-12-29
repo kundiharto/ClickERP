@@ -14,7 +14,7 @@ UI_TIERS = {
     },
     'pi.catalog': {
         'primary': ['title', 'product_ids'],
-        'secondary': ['kind', 'with_prices', 'asset_id', 'request_id'],
+        'secondary': ['kind', 'layout', 'with_prices', 'asset_id', 'request_id'],
         'advanced': ['company_id'],
     },
 }

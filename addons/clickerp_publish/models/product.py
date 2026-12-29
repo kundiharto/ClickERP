@@ -37,6 +37,9 @@ class ProductTemplate(models.Model):
             self.env['clickerp.product.readiness']._mark(self)
         return res
 
+    def _pi_photo_mode(self, company):
+        return self.env['clickerp.publish.policy']._for(company).photo_mode
+
     def _pi_dossier_refresh(self):
         res = super()._pi_dossier_refresh()
         if self:

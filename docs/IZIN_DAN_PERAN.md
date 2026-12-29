@@ -219,6 +219,13 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - **Kesiapan Produk:** dibaca PI — Pengguna Dasar. Tidak ada yang bisa mengubahnya; isinya dihitung.
 - **Rencana tampil:** ditetapkan PI — Konten & Web, sama seperti sebelumnya.
 
+- **Foto utama produk:** ditulis sistem setelah asetnya sah disetujui. Menyetujui aset tidak memberi hak mengubah produk.
+- **Galeri:** semua karyawan melihat foto yang disetujui. Mengurutkan, memilih foto utama, menambah, dan mengajukan foto hanya PI — Kreatif. Draf di galeri hanya tampil bagi PI — Kreatif.
+- **Isi Foto Utama** (foto lama): PI — Manajer Kreatif.
+- **Buat Brosur** dan **Ajukan foto ini:** PI — Kreatif.
+- **Unduh PDF katalog:** semua yang boleh membaca katalognya.
+- **Kalender:** hak bacanya mengikuti dokumen asalnya, termasuk perusahaannya. Pemohon tanpa peran PI hanya melihat permintaannya sendiri.
+
 Yang berubah di konten dan aset:
 
 | Model | Siapa | Hak |

@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header[@name='pi_header']" position="inside">
                 <button name="action_pi_new_creative_request" type="object" string="Permintaan Kreatif" invisible="not id" groups="clickerp_pi_core.group_pi_sales"/>
+                <button name="action_pi_quick_brochure" type="object" string="Buat Brosur" invisible="not id or pi_state not in ('approved', 'active')" groups="clickerp_pi_core.group_pi_creative"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_pi_open_assets" type="object" class="oe_stat_button" icon="image" invisible="not id" groups="clickerp_pi_core.group_pi_user">
@@ -15,6 +16,23 @@
                 <button name="action_pi_open_creative_requests" type="object" class="oe_stat_button" icon="brush" invisible="not id" groups="clickerp_pi_core.group_pi_user">
                     <field name="pi_creative_request_count" widget="statinfo" string="Permintaan Kreatif"/>
                 </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Foto" name="pi_gallery" invisible="not id">
+                    <widget name="pi_photo_gallery"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pi_photo_product_search" model="ir.ui.view">
+        <field name="name">product.template.search.pi.photo</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="pi_no_photo" string="Belum ada foto utama" domain="[('pi_has_photo', '=', False)]"/>
+                <filter name="pi_photo_retired" string="Foto dari aset yang ditarik" domain="[('pi_photo_asset_id.pi_creative_state', '=', 'retired')]" groups="clickerp_pi_core.group_pi_user"/>
             </xpath>
         </field>
     </record>
