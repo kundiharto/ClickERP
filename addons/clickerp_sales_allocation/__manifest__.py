@@ -1,8 +1,8 @@
 {
     'name': 'ClickERP — Performa dan Beban Sales',
-    'summary': 'Indeks performa 30 dan 90 hari, poin beban, dan kapasitas tiap sales, dihitung dari dokumen yang sudah ada',
-    'description': 'Menjadi dasar pembagian prospek. Omzet dan targetnya dibaca dari Laporan Penjualan, jam kerjanya dari Kinerja Kerja. Tidak dipakai untuk gaji dan komisi, dan tidak menugaskan apa pun.',
-    'version': '20.0.0.1.0',
+    'summary': 'Indeks performa, poin beban, kapasitas tiap sales, dan usulan pembagian prospek baru dalam mode bayangan',
+    'description': 'Prospek baru juga diusulkan ke sales yang paling tepat, lengkap dengan sebabnya. Dalam mode bayangan usulannya hanya dicatat. Omzet dan targetnya dibaca dari Laporan Penjualan, jam kerjanya dari Kinerja Kerja. Tidak dipakai untuk gaji dan komisi.',
+    'version': '20.0.0.2.0',
     'category': 'Sales/CRM',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -10,9 +10,11 @@
     'data': [
         'security/ir.access.csv',
         'data/cron.xml',
+        'data/activity.xml',
         'views/policy_views.xml',
         'views/index_views.xml',
         'views/capacity_views.xml',
+        'views/allocation_views.xml',
         'data/guide.xml',
     ],
     'installable': True,

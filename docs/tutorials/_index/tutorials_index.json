@@ -15149,7 +15149,69 @@
      "FRIC-ALO-03"
     ]
    },
-   "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka urutkan 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya lihat lebih dulu belum absen akan keluar dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis baris dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan membagi sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target respons dinilai balasannya diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai kalah penerimanya tersedia keputusannya omzet"
+   "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka urutkan 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya lihat lebih dulu belum absen akan keluar dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis baris dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan menugaskan sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target respons dinilai balasannya diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai kalah penerimanya tersedia keputusannya omzet"
+  },
+  {
+   "id": "MGT-L4-12",
+   "title": "Menilai usulan pembagian prospek sebelum dinyalakan",
+   "summary": "Bandingkan pembagian menurut sistem dengan kenyataannya, lalu coba aturan lain di simulasi.",
+   "problem": "Sales mengeluh pembagian prospeknya timpang, tetapi tidak ada angka yang bisa ditunjukkan.",
+   "primary_role": "manajer-direksi",
+   "related_roles": [
+    "sales-b2b"
+   ],
+   "department": "Manajemen",
+   "level": "L4",
+   "category": "control_strategy",
+   "modules": [
+    "clickerp_sales_allocation"
+   ],
+   "tags": [
+    "prospek",
+    "pembagian",
+    "giliran",
+    "jatah",
+    "bayangan",
+    "simulasi",
+    "inquiry",
+    "beban kerja"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_manager"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "CRM ▸ Laporan ▸ Simulasi Pembagian. Jalankan dengan rentang bawaan; tidak ada dokumen yang berubah.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "CRM ▸ Laporan ▸ Perbandingan Pembagian",
+    "CRM ▸ Laporan ▸ Usulan Pembagian",
+    "CRM ▸ Laporan ▸ Simulasi Pembagian",
+    "CRM ▸ Konfigurasi ▸ Aturan Khusus Pembagian"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Simulasi Pembagian",
+     "url": "/odoo/action-clickerp_sales_allocation.action_simulation",
+     "required_permissions": [
+      "sales_team.group_sale_manager"
+     ],
+     "menu_xmlid": "clickerp_sales_allocation.menu_simulation",
+     "action_xmlid": "clickerp_sales_allocation.action_simulation"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "mgt l4 12 menilai usulan pembagian prospek sebelum dinyalakan sales mengeluh prospeknya timpang tetapi tidak ada angka yang bisa ditunjukkan bandingkan menurut sistem dengan kenyataannya lalu coba aturan lain di simulasi manajer direksi b2b industri giliran jatah bayangan inquiry beban kerja crm laporan perbandingan konfigurasi khusus clickerp allocation performa dan peran tugasnya alur ini penjualan membandingkan mencoba memutuskan tetap dikerjakan seperti biasa dipakai saat pengingat tinjau muncul atau terasa hasil akhirnya keputusan aturannya sudah pas perlu diubah dulu dua jarang mendapat baru sedangkan satu orang kewalahan jadi pembicaraannya berputar perasaan mode berjalan minggu tiap punya catatan siapa menanganinya akan dipilih apa sebabnya 1 buka klik jalankan tanpa mengubah pun 2 kolom kenyataan 3 ubah pengaruh indeks ke lagi lihat bergeser batangnya paling berbeda antara saring dari beberapa baca bagian atas sebab calon semua calonnya keliru karena keahliannya tambahkan 4 bagiannya terlalu condong 5 hasilnya cocok jadikan berlaku berikutnya memakai itu estafet ketua tim bicarakan otomatis dipertimbangkan penanggung jawab berubah hanya mencatat menghitung pelanggan masih dilayani dibagi terlindungi pj nya permintaannya terbuka melayaninya rendah menutup kesempatan selama tersedia sanggup setiap acakan keadaan sama selalu menghasilkan pilihan tercatat dipakainya ikut tersimpan terjadi penyebab dilakukan kosong belum sejak bayangannya menyala tunggu pakai untuk lewat seorang pernah diusulkan ia ditandai menerima penuh periksa tab kapasitas miliknya cuti bukan pemegang bidangnya syarat sebagian besar pelanggannya memang lama wajar hilang isiannya setelah dijalankan terapkan gagal dihitung galat dicoba sendiri jam banyak lima kali ingin berhenti pilih mati dibaca bidang dikuasai tertentu disimulasikan dijadikan"
   },
   {
    "id": "E2E-L2-01",
@@ -17141,8 +17203,20 @@
   "/odoo/action-clickerp_sales_allocation.action_capacity": [
    "MGT-L4-11"
   ],
+  "/odoo/action-clickerp_sales_allocation.action_compare": [
+   "MGT-L4-12"
+  ],
+  "/odoo/action-clickerp_sales_allocation.action_decision": [
+   "MGT-L4-12"
+  ],
   "/odoo/action-clickerp_sales_allocation.action_policy": [
    "MGT-L4-11"
+  ],
+  "/odoo/action-clickerp_sales_allocation.action_rule": [
+   "MGT-L4-12"
+  ],
+  "/odoo/action-clickerp_sales_allocation.action_simulation": [
+   "MGT-L4-12"
   ],
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": [
    "MGT-L4-03",
@@ -17672,7 +17746,11 @@
   "/odoo/action-clickerp_sale_control.action_control_current": "clickerp.sale.control",
   "/odoo/action-clickerp_sale_control.action_exception": "clickerp.sale.exception",
   "/odoo/action-clickerp_sales_allocation.action_capacity": "clickerp.sales.capacity",
+  "/odoo/action-clickerp_sales_allocation.action_compare": "clickerp.allocation.compare",
+  "/odoo/action-clickerp_sales_allocation.action_decision": "clickerp.allocation.decision",
   "/odoo/action-clickerp_sales_allocation.action_policy": "clickerp.allocation.policy",
+  "/odoo/action-clickerp_sales_allocation.action_rule": "clickerp.allocation.rule",
+  "/odoo/action-clickerp_sales_allocation.action_simulation": "clickerp.allocation.simulation",
   "/odoo/action-clickerp_sales_marketing_report.action_page_team": "clickerp_sales_report",
   "/odoo/action-clickerp_sales_marketing_report.action_page_user": "clickerp_sales_report",
   "/odoo/action-clickerp_sales_marketing_report.action_report": "clickerp.sales.report",

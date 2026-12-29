@@ -150,6 +150,7 @@ class SalesIndex(models.Model):
                         self.env['clickerp.sales.capacity'].sudo()._learn_base(company)
                         self._refresh(company)
                         self._prune(company)
+                        self.env['clickerp.allocation.decision']._remind(company)
             except Exception:       # satu perusahaan yang gagal tidak menghentikan yang lain
                 _logger.exception('Indeks sales perusahaan %s gagal dihitung', company.id)
             self.env['ir.cron']._commit_progress(1)

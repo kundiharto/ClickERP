@@ -1,10 +1,15 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
 
-WRITE_DENIED_MODELS.update({'clickerp.allocation.policy', 'clickerp.allocation.curve', 'clickerp.sales.index', 'clickerp.sales.index.line', 'clickerp.sales.capacity'})
+WRITE_DENIED_MODELS.update({'clickerp.allocation.policy', 'clickerp.allocation.curve', 'clickerp.sales.index', 'clickerp.sales.index.line', 'clickerp.sales.capacity',
+                            'clickerp.allocation.rule', 'clickerp.allocation.decision', 'clickerp.allocation.candidate', 'clickerp.allocation.simulation', 'clickerp.allocation.simulation.line'})
 MANAGER = 'sales_team.group_sale_manager'
+REVIEW_DAYS = 14
+SPLIT = ('owned_rule', 'project_rule', 'perf_push', 'least_share', 'most_share', 'daily_max', 'prefer_boost')      # ikut tersimpan di tiap keputusan
 # kunci: (nama, bobot bawaan)
 PARTS = {'conversion': ('Konversi Prospek', 25), 'revenue': ('Omzet terhadap Target', 20), 'response': ('Respons Pertama', 15), 'followup': ('Tindak Lanjut', 15), 'satisfaction': ('Kepuasan Pelanggan', 15),
          'compliance': ('Kepatuhan Proses', 10)}
@@ -15,7 +20,7 @@ FORMULA = {'share_short', 'par', 'strength', 'min_sample', 'min_coverage', 'matu
 class AllocationPolicy(models.Model):
     _name = 'clickerp.allocation.policy'
     _description = 'Aturan Performa dan Beban Sales'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, readonly=True, default=lambda s: s.env.company, ondelete='cascade')
     version = fields.Integer('Versi Rumus', default=1, required=True, readonly=True, help='Naik setiap kali rumusnya diubah. Tiap hasil menyimpan versi dan isi rumus yang dipakainya.')
@@ -36,6 +41,18 @@ class AllocationPolicy(models.Model):
     min_evidence = fields.Integer('Balasan Tercatat Minimum (%)', default=30, required=True, tracking=True,
                                   help='Sales yang balasannya kurang dari ini tercatat di ClickERP tidak dinilai responsnya. Balasan yang diketik langsung di OmniCRM tidak terbaca, dan tidak dianggap gagal.')
     csat_rule = fields.Selection([('seller', 'Penjual pesanannya'), ('owner', 'PJ pelanggannya'), ('off', 'Tidak dinilai')], 'Nilai Tiket Dibebankan ke', default='seller', required=True, tracking=True)
+    # --- pembagian
+    mode = fields.Selection([('manual', 'Mati'), ('shadow', 'Bayangan: hanya mencatat usulannya')], 'Pembagian Prospek', default='shadow', required=True, tracking=True,
+                            help='Dalam mode bayangan tidak ada penanggung jawab yang berubah, dan sales tidak melihat apa pun.')
+    shadow_since = fields.Datetime('Bayangan Sejak', readonly=True, default=fields.Datetime.now)
+    review_on = fields.Date('Tinjau Hasilnya', tracking=True, default=lambda s: s.env.company._clickerp_local_day() + timedelta(days=REVIEW_DAYS), help='Manajer Penjualan diingatkan pada tanggal ini.')
+    owned_rule = fields.Selection([('protected', 'Hanya yang masih terlindungi'), ('any', 'Semua yang sudah punya PJ')], 'Pelanggan yang Tetap ke PJ-nya', default='protected', required=True, tracking=True)
+    project_rule = fields.Boolean('Permintaan dari Proyek Pasar ke PJ Proyeknya', default=True, tracking=True)
+    perf_push = fields.Selection([('0', 'Tidak dipakai'), ('1', 'Ringan'), ('3', 'Sedang'), ('6', 'Kuat')], 'Pengaruh Indeks Performa', default='3', required=True, tracking=True)
+    least_share = fields.Integer('Bagian Paling Sedikit (%)', default=5, required=True, tracking=True, help='Bagi setiap sales yang tersedia dan masih sanggup.')
+    most_share = fields.Integer('Bagian Paling Banyak (%)', default=35, required=True, tracking=True, help='Supaya satu orang tidak menguasai sebagian besar prospek.')
+    daily_max = fields.Integer('Prospek Baru per Hari, per Orang', tracking=True, help='0 berarti tanpa batas. Bisa diatur khusus per orang.')
+    prefer_boost = fields.Integer('Tambahan bagi yang Didahulukan (%)', default=50, required=True, tracking=True, help='Dipakai oleh Aturan Khusus “Mereka didahulukan”.')
     # --- beban
     p_new = fields.Float('Prospek Baru', default=1, required=True, tracking=True)
     p_qualified = fields.Float('Prospek Dikerjakan', default=2, required=True, tracking=True, help='Kebutuhannya sudah dicocokkan, belum ditawarkan.')
@@ -62,6 +79,7 @@ class AllocationPolicy(models.Model):
                                 'AND min_evidence BETWEEN 0 AND 100 AND leaving_days BETWEEN 0 AND 90)', 'Periksa lagi angkanya.')
     _points = models.Constraint("CHECK(p_new >= 0 AND p_stale >= 0 AND stale_days BETWEEN 0 AND 365 AND p_qualified >= 0 AND p_quoted >= 0 AND p_negotiation >= 0 AND p_complex >= 0 AND (base_mode = 'auto' OR base_points > 0))", 'Poin tidak boleh minus, dan kapasitas penuh harus lebih dari nol.')
     _bands = models.Constraint('CHECK(0 < band_elevated AND band_elevated < band_high AND band_high < band_critical AND band_critical <= 100)', 'Batas keadaannya harus makin besar, paling tinggi 100%.')
+    _shares = models.Constraint('CHECK(least_share BETWEEN 0 AND 50 AND most_share BETWEEN 10 AND 100 AND least_share < most_share AND daily_max >= 0 AND prefer_boost BETWEEN 0 AND 400)', 'Periksa lagi bagian prospeknya.')
 
     @api.constrains(*(f'w_{key}' for key in PARTS))
     def _check_weights(self):
@@ -75,6 +93,8 @@ class AllocationPolicy(models.Model):
             rec.display_name = self.env._('Aturan Performa dan Beban')
 
     def write(self, vals):
+        if vals.get('mode') == 'shadow' and self.filtered(lambda r: r.mode != 'shadow'):
+            vals = {'shadow_since': fields.Datetime.now(), 'review_on': self[:1].company_id._clickerp_local_day() + timedelta(days=REVIEW_DAYS), **vals}
         before = {rec: rec._formula() for rec in self}
         res = super().write(vals)
         if FORMULA & set(vals):

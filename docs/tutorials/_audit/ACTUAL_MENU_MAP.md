@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**878 menu yang membuka layar** dari 172 modul, 806 alamat berbeda: 705 `active`, 12 `partial`, 161 `disabled`.
+**882 menu yang membuka layar** dari 172 modul, 810 alamat berbeda: 709 `active`, 12 `partial`, 161 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -241,6 +241,9 @@ Bekerja di layar modul lain atau di belakang layar.
 | Penjualan ▸ Pelanggan | `/odoo/action-base.action_partner_form` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | - |
 | Penjualan ▸ Penawaran Saya | `/odoo/action-sale.action_quotations` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Cetak Transaksi, Batalkan Transaksi, Buat Faktur, Kirim | `odoo/addons/sale/views/sale_order_views.xml:223` | - |
 | Lead | `/odoo/action-crm.crm_lead_all_leads` | disabled | - | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:315` | Tidak tampil untuk peran mana pun pada pengaturan bawaan; menunggu opsi fitur atau grup khusus. |
+| Laporan ▸ Usulan Pembagian | `/odoo/action-clickerp_sales_allocation.action_decision` | active | Manajer Penjualan, Administrator ClickERP | Baru | `addons/clickerp_sales_allocation/views/allocation_views.xml:3` | - |
+| Laporan ▸ Perbandingan Pembagian | `/odoo/action-clickerp_sales_allocation.action_compare` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_sales_allocation/views/allocation_views.xml:67` | - |
+| Laporan ▸ Simulasi Pembagian | `/odoo/action-clickerp_sales_allocation.action_simulation` | active | Manajer Penjualan, Administrator ClickERP | Baru, Jalankan, Jadikan Aturan yang Berlaku | `addons/clickerp_sales_allocation/views/allocation_views.xml:85` | - |
 | Laporan ▸ Prakiraan | `/odoo/action-crm.crm_lead_action_forecast` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:565` | - |
 | Laporan ▸ Pipeline | `/odoo/action-crm.crm_opportunity_report_action` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich, Pulihkan | `odoo/addons/crm/views/crm_lead_views.xml:3` | - |
 | Laporan ▸ Lead | `/odoo/action-crm.crm_opportunity_report_action_lead` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich, Pulihkan | `odoo/addons/crm/views/crm_lead_views.xml:3` | - |
@@ -248,7 +251,8 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Riwayat PJ | `/odoo/action-clickerp_ownership.action_ownership_history` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `addons/clickerp_ownership/views/ownership_views.xml:82` | - |
 | Konfigurasi | `/odoo/crm` | active | Manajer Penjualan, Administrator ClickERP | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:498` | - |
 | Konfigurasi ▸ Proyek Pasar | `/odoo/action-clickerp_market_project.action_rule` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_market_project/views/rule_views.xml:23` | Aksi server: tujuannya ditentukan saat diklik. |
-| Konfigurasi ▸ Performa dan Beban Sales | `/odoo/action-clickerp_sales_allocation.action_policy` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_sales_allocation/views/policy_views.xml:38` | Aksi server: tujuannya ditentukan saat diklik. |
+| Konfigurasi ▸ Performa dan Beban Sales | `/odoo/action-clickerp_sales_allocation.action_policy` | active | Manajer Penjualan, Administrator ClickERP | - | `addons/clickerp_sales_allocation/views/policy_views.xml:47` | Aksi server: tujuannya ditentukan saat diklik. |
+| Konfigurasi ▸ Aturan Khusus Pembagian | `/odoo/action-clickerp_sales_allocation.action_rule` | active | Manajer Penjualan, Administrator ClickERP | Baru | `addons/clickerp_sales_allocation/views/allocation_views.xml:114` | - |
 | Konfigurasi ▸ Pengaturan | `/odoo/action-crm.crm_config_settings_action` | active | Administrator ClickERP | Baru | `odoo/addons/crm/views/res_config_settings_views.xml:4` | - |
 | Konfigurasi ▸ Tim Penjualan | `/odoo/action-sales_team.crm_team_action_config` | active | Manajer Penjualan, Administrator ClickERP | Baru, Tugaskan Lead | `odoo/addons/sales_team/views/crm_team_views.xml:95` | - |
 | Konfigurasi ▸ Anggota Tim | `/odoo/action-sales_team.crm_team_member_action` | disabled | - | Baru | `odoo/addons/sales_team/views/crm_team_member_views.xml:43` | Hanya tampil dalam mode pengembang. |

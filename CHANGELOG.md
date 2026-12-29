@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `14.05 WIB` · **Setiap Inquiry baru punya usulan sales, lengkap dengan sebabnya.** Dihitung dari beban, ketersediaan, dan indeksnya, lalu dibagi bergiliran. Masih mode bayangan: hanya dicatat, dan tidak ada penanggung jawab yang berubah. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
+- `14.05 WIB` · **Pembagian prospek bisa disimulasikan sebelum aturannya dipakai.** Inquiry yang sudah lewat dibagi ulang di layar, dan hasilnya disandingkan dengan kenyataan. Bidang, kota, atau kanal yang dipegang orang tertentu diatur di Aturan Khusus. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `12.13 WIB` · **Beban kerja dan performa tiap sales terlihat di satu daftar.** Siapa yang masih sanggup menerima prospek, siapa yang cuti, dan siapa yang sudah penuh. Belum membagi prospek otomatis, dan tidak dipakai untuk gaji atau komisi. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
 - `12.13 WIB` · **Sales melihat indeksnya sendiri, beserta hal yang paling menaikkan nilainya.** Data yang belum ada tidak dianggap nol, dan hari cuti tidak menurunkan nilai. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
 - `11.19 WIB` · **Proyek dan tender bisa dicatat sebelum pembelinya diketahui.** Bila pemenangnya nanti menghubungi sales lain, sistem mengenalinya, dan nama penemunya tetap tersimpan. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar)
@@ -38,6 +40,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `14.05 WIB` · **Judul kolom Kirim Langsung di baris penawaran tidak lagi terpotong.** [Panduan](docs/modul/penjualan-layanan.md#kirim-langsung)
 - `13.22 WIB` · **Panduan Performa dan Beban sales kini bergambar.** 182 dari 183 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `12.54 WIB` · **Panduan kirim langsung, garansi yang segera habis, pinjaman demo, dan proyek tender kini bergambar.** 181 dari 182 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `11.19 WIB` · **Garansi yang diketik sendiri di tiket menunggu keputusan Manajer Layanan** bila berbeda dari data pengirimannya. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)

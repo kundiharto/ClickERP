@@ -15,7 +15,7 @@ from .workload import STEPS
 BANDS = [('normal', 'Normal'), ('elevated', 'Mulai Padat'), ('high', 'Tinggi'), ('critical', 'Kritis'), ('over', 'Melebihi Kapasitas')]
 PRESENCE = [('ready', 'Tersedia'), ('leave', 'Cuti'), ('absent', 'Belum Absen'), ('leaving', 'Akan Keluar'), ('paused', 'Dihentikan Sementara'), ('off', 'Tidak Ada Jam Kerja'), ('gone', 'Akunnya Nonaktif')]
 HORIZON = 7
-SET_BY_MANAGER = {'base_points', 'paused_until', 'pause_reason'}
+SET_BY_MANAGER = {'base_points', 'paused_until', 'pause_reason', 'receives', 'daily_max'}
 
 
 class SalesCapacity(models.Model):
@@ -33,6 +33,10 @@ class SalesCapacity(models.Model):
     base_points = fields.Float('Kapasitas Khusus (poin)', tracking=True, help='Kosong berarti mengikuti aturan perusahaan. Isi lebih kecil untuk sales baru atau yang merangkap tugas lain.')
     paused_until = fields.Date('Tidak Menerima Prospek Sampai', tracking=True)
     pause_reason = fields.Char('Sebabnya', tracking=True)
+    receives = fields.Boolean('Ikut Menerima Prospek', default=True, tracking=True, help='Matikan untuk ketua tim atau orang yang tidak lagi menerima prospek baru.')
+    daily_max = fields.Integer('Prospek Baru per Hari', tracking=True, help='0 berarti mengikuti aturan perusahaan.')
+    credit = fields.Float('Jatah', readonly=True, copy=False, groups=MANAGER, help='Jatah giliran yang terkumpul. Yang paling besar dipilih berikutnya.')
+    last_picked = fields.Datetime('Terakhir Diusulkan', readonly=True, copy=False, groups=MANAGER)
     # --- beban sekarang
     points = fields.Float('Beban (poin)', compute='_compute_now', digits=(8, 1))
     count_dead = fields.Integer('Perlu Ditutup', compute='_compute_now', help='Penawaran tanpa peluang yang sudah lama lewat masa berlakunya. Tidak lagi dihitung sebagai beban.')
@@ -48,10 +52,10 @@ class SalesCapacity(models.Model):
     band = fields.Selection(BANDS, 'Tingkat Beban', compute='_compute_now')
     presence = fields.Selection(PRESENCE, 'Ketersediaan', compute='_compute_now')
     presence_note = fields.Char(compute='_compute_now')
-    factor = fields.Float('Bagian Prospek (%)', compute='_compute_now', digits=(5, 0), help='Perkiraan seberapa penuh orang ini bisa menerima prospek baru. Belum dipakai untuk membagi apa pun.')
+    factor = fields.Float('Bagian Prospek (%)', compute='_compute_now', digits=(5, 0), help='Seberapa penuh orang ini bisa menerima prospek baru. Dipakai Pembagian Prospek.')
     overdue_count = fields.Integer('Tindak Lanjut Terlambat', compute='_compute_now')
     # --- hasil terakhir
-    index_id = fields.Many2one('clickerp.sales.index', compute='_compute_index_id')
+    index_id = fields.Many2one('clickerp.sales.index', compute='_compute_index_id', search='_search_index_id')
     scored = fields.Boolean(related='index_id.scored')
     score = fields.Float('Indeks', related='index_id.score')
     score_30 = fields.Float('30 Hari', related='index_id.score_30')
@@ -64,7 +68,7 @@ class SalesCapacity(models.Model):
     flags = fields.Text(related='index_id.flags', groups=MANAGER)
 
     _once = models.Constraint('unique(user_id, company_id)', 'Sales ini sudah ada di daftar.')
-    _base = models.Constraint('CHECK(base_points >= 0)', 'Kapasitas tidak boleh minus.')
+    _base = models.Constraint('CHECK(base_points >= 0 AND daily_max >= 0)', 'Kapasitas dan batas hariannya tidak boleh minus.')
 
     # ------------------------------------------------------------------ isi daftar
     @api.model
@@ -72,8 +76,9 @@ class SalesCapacity(models.Model):
         """Daftarnya mengikuti anggota tim penjualan. Yang keluar dari tim disembunyikan, bukan dihapus."""
         members = self.env['crm.team.member'].sudo().search([('active', '=', True), '|', ('crm_team_id.company_id', '=', company.id), ('crm_team_id.company_id', '=', False)])
         users = members.user_id.filtered(lambda u: company in u.company_ids and not u.share)
+        leaders = members.crm_team_id.user_id        # ketua tim membagi, bukan menerima; bisa dinyalakan per orang
         rows = self.sudo().with_context(active_test=False).search([('company_id', '=', company.id)])
-        self.sudo().with_context(mail_create_nosubscribe=True, mail_create_nolog=True).create([{'user_id': user.id, 'company_id': company.id} for user in users - rows.user_id])
+        self.sudo().with_context(mail_create_nosubscribe=True, mail_create_nolog=True).create([{'user_id': user.id, 'company_id': company.id, 'receives': user not in leaders} for user in users - rows.user_id])
         for row in rows:
             if row.active != (row.user_id in users):
                 row.active = row.user_id in users
@@ -91,7 +96,7 @@ class SalesCapacity(models.Model):
 
     def write(self, vals):
         if not self.env.su:
-            if set(vals) & {'user_id', 'company_id', 'active'}:
+            if set(vals) & {'user_id', 'company_id', 'active', 'credit', 'last_picked'}:
                 raise AccessError(self.env._('Daftarnya mengikuti anggota tim penjualan.'))
             if SET_BY_MANAGER & set(vals) and (not self.env.user.has_group(MANAGER) or self.env.user in self.user_id):
                 raise AccessError(self.env._('Kapasitas diatur Manajer Penjualan, dan bukan untuk dirinya sendiri.'))
@@ -103,6 +108,11 @@ class SalesCapacity(models.Model):
         Index = self.env['clickerp.sales.index'].sudo()
         for rec in self:
             rec.index_id = Index.search([('user_id', '=', rec.user_id.id), ('company_id', '=', rec.company_id.id)], limit=1).with_env(self.env)
+
+    def _search_index_id(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        return [('user_id', 'in', self.env['clickerp.sales.index'].sudo().browse(value).user_id.ids)]
 
     @api.depends('base_points', 'paused_until')
     def _compute_now(self):

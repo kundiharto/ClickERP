@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_decision_list" model="ir.ui.view">
+        <field name="name">clickerp.allocation.decision.list</field><field name="model">clickerp.allocation.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="outcome in ('owned', 'project')">
+                <field name="asked_at" width="125px"/><field name="inquiry_id" width="100px"/><field name="partner_id" optional="hide" width="200px"/>
+                <field name="outcome" widget="badge" width="150px" decoration-success="outcome == 'picked'" decoration-info="outcome in ('owned', 'project')" decoration-warning="outcome == 'nobody'" decoration-danger="outcome == 'error'"/>
+                <field name="picked_id" width="160px"/><field name="handler_id" width="160px"/><field name="same" width="70px"/><field name="reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_decision_form" model="ir.ui.view">
+        <field name="name">clickerp.allocation.decision.form</field><field name="model">clickerp.allocation.decision</field>
+        <field name="arch" type="xml">
+            <form string="Usulan Pembagian" create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="inquiry_id"/></h1><field name="reason"/></div>
+                    <group>
+                        <group><field name="outcome" widget="badge" decoration-success="outcome == 'picked'" decoration-info="outcome in ('owned', 'project')" decoration-warning="outcome == 'nobody'" decoration-danger="outcome == 'error'"/><field name="picked_id" invisible="not picked_id"/><field name="handler_id"/><field name="first_owner_id" invisible="first_owner_id == handler_id"/></group>
+                        <group><field name="partner_id" invisible="not partner_id"/><field name="asked_at"/><field name="policy_version"/><field name="cost" invisible="outcome != 'picked'"/></group>
+                    </group>
+                    <notebook invisible="outcome not in ('picked', 'nobody')">
+                        <page string="Semua Calonnya" name="candidates">
+                            <field name="candidate_ids" nolabel="1"><list decoration-bf="picked" decoration-muted="why != 'ok'">
+                                <field name="picked" column_invisible="1"/><field name="indexed" column_invisible="1"/>
+                                <field name="user_id" width="165px"/><field name="why" widget="badge" width="215px" decoration-success="why == 'ok'" decoration-warning="why != 'ok'"/><field name="note" optional="show"/>
+                                <field name="index" invisible="not indexed" width="75px"/><field name="used" width="85px"/>
+                                <field name="performance" width="80px" optional="show"/><field name="capacity" width="80px" optional="show"/><field name="expertise" width="85px" optional="hide"/><field name="weight" width="80px" optional="hide"/>
+                                <field name="share" invisible="why != 'ok'" width="95px"/><field name="credit_before" optional="hide" width="120px"/><field name="credit_after" digits="[8, 2]" optional="show" width="120px"/><field name="last_picked" optional="hide" width="140px"/>
+                            </list></field>
+                            <p class="text-muted">Indeks × Ruang × Bidang menjadi bobot, lalu dijadikan bagian. Tiap giliran, jatah setiap calon bertambah sebesar bagiannya. Yang jatahnya terbesar dipilih, lalu jatahnya dikurangi satu.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_decision_search" model="ir.ui.view">
+        <field name="name">clickerp.allocation.decision.search</field><field name="model">clickerp.allocation.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="inquiry_id"/><field name="picked_id"/><field name="handler_id"/>
+                <filter name="split" string="Dibagi" domain="[('outcome', '=', 'picked')]"/><filter name="stuck" string="Belum Ada yang Bisa" domain="[('outcome', 'in', ('nobody', 'error'))]"/><separator/>
+                <filter name="differ" string="Berbeda dari Kenyataan" domain="[('picked_id', '!=', False), ('same', '=', False)]"/><separator/><filter name="asked_at" date="asked_at"/>
+                <group><filter name="by_picked" string="Usulan Sistem" context="{'group_by': 'picked_id'}"/><filter name="by_outcome" string="Hasil" context="{'group_by': 'outcome'}"/><filter name="by_day" string="Hari" context="{'group_by': 'asked_at:day'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_decision" model="ir.actions.act_window">
+        <field name="name">Usulan Pembagian</field><field name="res_model">clickerp.allocation.decision</field><field name="view_mode">list,form</field><field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada usulan</p><p>Setiap ada Inquiry baru, sistem mencatat sales yang akan dipilihnya beserta sebabnya. Penanggung jawabnya tidak berubah.</p></field>
+    </record>
+
+    <record id="view_compare_graph" model="ir.ui.view">
+        <field name="name">clickerp.allocation.compare.graph</field><field name="model">clickerp.allocation.compare</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0" string="Perbandingan Pembagian"><field name="user_id"/><field name="side"/><field name="count" type="measure"/></graph>
+        </field>
+    </record>
+    <record id="view_compare_pivot" model="ir.ui.view">
+        <field name="name">clickerp.allocation.compare.pivot</field><field name="model">clickerp.allocation.compare</field>
+        <field name="arch" type="xml">
+            <pivot string="Perbandingan Pembagian"><field name="user_id" type="row"/><field name="side" type="col"/><field name="count" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_compare_list" model="ir.ui.view">
+        <field name="name">clickerp.allocation.compare.list</field><field name="model">clickerp.allocation.compare</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="asked_on"/><field name="decision_id"/><field name="side"/><field name="user_id" widget="many2one_avatar_user"/><field name="outcome" widget="badge"/><field name="won"/></list>
+        </field>
+    </record>
+    <record id="view_compare_search" model="ir.ui.view">
+        <field name="name">clickerp.allocation.compare.search</field><field name="model">clickerp.allocation.compare</field>
+        <field name="arch" type="xml">
+            <search><field name="user_id"/><filter name="split" string="Yang Dibagi" domain="[('outcome', 'in', ('picked', 'nobody'))]"/><separator/><filter name="asked_on" date="asked_on"/>
+                <group><filter name="by_user" string="Sales" context="{'group_by': 'user_id'}"/><filter name="by_side" string="Menurut" context="{'group_by': 'side'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_compare" model="ir.actions.act_window">
+        <field name="name">Perbandingan Pembagian</field><field name="res_model">clickerp.allocation.compare</field><field name="view_mode">graph,pivot,list</field><field name="domain">[('company_id', 'in', allowed_company_ids)]</field><field name="context">{'search_default_split': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada yang bisa dibandingkan</p><p>Grafiknya terisi setelah ada Inquiry baru yang diusulkan pembagiannya.</p></field>
+    </record>
+
+    <record id="view_simulation_form" model="ir.ui.view">
+        <field name="name">clickerp.allocation.simulation.form</field><field name="model">clickerp.allocation.simulation</field>
+        <field name="arch" type="xml">
+            <form string="Simulasi Pembagian">
+                <header><button name="action_run" type="object" string="Jalankan" class="btn-primary"/><button name="action_apply" type="object" string="Jadikan Aturan yang Berlaku" invisible="not fresh" confirm="Aturan Pembagian Prospek diganti dengan pengaturan simulasi ini."/></header>
+                <sheet>
+                    <field name="done" invisible="1"/><field name="fresh" invisible="1"/>
+                    <div class="alert alert-warning" role="status" invisible="not done or fresh">Isiannya berubah. Klik <b>Jalankan</b> untuk melihat hasilnya yang baru.</div><field name="company_id" invisible="1"/>
+                    <group>
+                        <group string="Prospek yang Diputar Ulang"><field name="date_from"/><field name="date_to"/><field name="owned_rule" widget="radio"/><field name="project_rule"/></group>
+                        <group string="Aturan yang Dicoba"><field name="perf_push"/><field name="least_share"/><field name="most_share"/><field name="daily_max"/><field name="prefer_boost"/></group>
+                    </group>
+                    <group invisible="not done">
+                        <group><field name="split"/><field name="kept"/><field name="nobody" invisible="not nobody"/></group>
+                        <group><field name="top_actual"/><field name="top_proposed"/></group>
+                    </group>
+                    <field name="line_ids" nolabel="1" invisible="not done"><list create="0" edit="0" delete="0">
+                        <field name="joins" column_invisible="1"/><field name="user_id"/><field name="actual" sum="Jumlah" width="110px"/><field name="proposed" sum="Jumlah" invisible="not joins" width="110px"/><field name="actual_share" width="130px"/><field name="proposed_share" invisible="not joins" width="120px"/>
+                        <field name="load_actual" optional="show" invisible="not joins" width="130px"/><field name="load_proposed" optional="show" invisible="not joins" width="150px"/><field name="peak_actual" optional="hide" invisible="not joins" width="130px"/><field name="peak_proposed" optional="hide" invisible="not joins" width="160px"/>
+                    </list></field>
+                    <p class="text-muted" invisible="not done">Hanya prospek yang dibagi yang dihitung per sales. Yang kolom Simulasinya kosong tidak ikut menerima prospek, misalnya karena sudah keluar. Indeks dan kapasitasnya memakai keadaan hari ini, dan bebannya diperkirakan dari jumlah peluang yang terbuka saat itu. Menang atau kalahnya tidak diperkirakan.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_simulation" model="ir.actions.act_window">
+        <field name="name">Simulasi</field><field name="res_model">clickerp.allocation.simulation</field><field name="view_mode">form</field><field name="target">current</field>
+    </record>
+
+    <record id="view_rule_list" model="ir.ui.view">
+        <field name="name">clickerp.allocation.rule.list</field><field name="model">clickerp.allocation.rule</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="keywords"/><field name="channel_ids" widget="many2many_tags" optional="show"/><field name="places"/><field name="kind"/><field name="user_ids" widget="many2many_avatar_user"/></list>
+        </field>
+    </record>
+    <record id="view_rule_form" model="ir.ui.view">
+        <field name="name">clickerp.allocation.rule.form</field><field name="model">clickerp.allocation.rule</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Khusus">
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/><field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Contoh: Detektor gas"/></h1></div>
+                    <group>
+                        <group string="Berlaku Bila"><field name="keywords" placeholder="gas detector, H2S"/><field name="channel_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="places" placeholder="Surabaya, Jawa Timur"/></group>
+                        <group string="Diberikan ke"><field name="user_ids" widget="many2many_avatar_user"/><field name="kind" widget="radio"/><field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_rule_search" model="ir.ui.view">
+        <field name="name">clickerp.allocation.rule.search</field><field name="model">clickerp.allocation.rule</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="keywords"/><field name="user_ids"/><filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_rule" model="ir.actions.act_window">
+        <field name="name">Aturan Khusus Pembagian</field><field name="res_model">clickerp.allocation.rule</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada aturan khusus</p><p>Tanpa aturan khusus, semua sales bisa menerima prospek apa pun. Tambahkan bila ada bidang, kota, atau kanal yang dipegang orang tertentu.</p></field>
+    </record>
+
+    <menuitem id="menu_decision" name="Usulan Pembagian" parent="crm.crm_menu_report" action="action_decision" sequence="60" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_compare" name="Perbandingan Pembagian" parent="crm.crm_menu_report" action="action_compare" sequence="61" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_simulation" name="Simulasi Pembagian" parent="crm.crm_menu_report" action="action_simulation" sequence="62" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_rule" name="Aturan Khusus Pembagian" parent="crm.crm_menu_config" action="action_rule" sequence="63" groups="sales_team.group_sale_manager"/>
+</odoo>

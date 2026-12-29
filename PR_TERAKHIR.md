@@ -1,3 +1,13 @@
+# PR_TERAKHIR — Pembagian prospek, mode bayangan
+
+- **`clickerp_sales_allocation` 20.0.0.2.0:** pekerjaan terjadwal menghitung usulan sekitar satu menit setelah Inquiry masuk. Pembuatan Inquiry tidak menunggu dan tidak bisa gagal karenanya.
+- **Antrean berjatah,** bukan acakan. Tiap usulan menyimpan semua calon, faktor, sebab ditolak, jatah sebelum dan sesudah, dan isi aturannya. Satu Inquiry satu usulan, dijaga kunci dan batas unik.
+- **Tidak dibagi:** pelanggan terlindungi, yang sedang dilayani, dan permintaan proyek yang sudah ada PJ-nya. Simulasi memakai aturan yang sama.
+- **Simulasi hanya membaca.** Beban masa lalu diperkirakan dari jumlah peluang yang terbuka saat itu.
+- **Ketua tim** bawaannya tidak ikut menerima prospek, juga di database yang sudah berjalan.
+- **Pengujian:** 97 uji untuk modul ini dan 2.163 uji di 29 modul terkait lulus. Dipasang di database bersih dan di salinan data tanpa mengubah jumlah data atau penanggung jawab mana pun. Simulasi 6.700 Inquiry selesai dalam dua detik.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_sales_allocation,clickerp_dropship,clickerp_help`, dan mulai ulang server. Mode bayangan langsung menyala; matikan di CRM ▸ Konfigurasi ▸ Performa dan Beban Sales.
+
 # PR_TERAKHIR — Performa dan beban sales
 
 - **Modul baru `clickerp_sales_allocation`:** hanya mengukur dan menampilkan. Omzet dan targetnya dari mesin Laporan Penjualan, jam kerja dan cutinya dari Kinerja Kerja, jadi tidak ada angka kedua.

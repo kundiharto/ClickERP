@@ -15,3 +15,15 @@ access_capacity_led,sales.capacity.led,clickerp.sales.capacity,clickerp_sales_ma
 access_capacity_org,sales.capacity.org,clickerp.sales.capacity,clickerp_sales_marketing_report.group_org,r,
 access_capacity_manager,sales.capacity.manager,clickerp.sales.capacity,sales_team.group_sale_manager,ru,
 access_capacity_company,sales.capacity.company,clickerp.sales.capacity,,crud,"[('company_id', 'in', company_ids)]"
+access_rule_manager,allocation.rule.manager,clickerp.allocation.rule,sales_team.group_sale_manager,crud,
+access_rule_company,allocation.rule.company,clickerp.allocation.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_decision_manager,allocation.decision.manager,clickerp.allocation.decision,sales_team.group_sale_manager,r,
+access_decision_company,allocation.decision.company,clickerp.allocation.decision,,crud,"[('company_id', 'in', company_ids)]"
+access_candidate_manager,allocation.candidate.manager,clickerp.allocation.candidate,sales_team.group_sale_manager,r,
+access_candidate_company,allocation.candidate.company,clickerp.allocation.candidate,,crud,"[('company_id', 'in', company_ids)]"
+access_compare_manager,allocation.compare.manager,clickerp.allocation.compare,sales_team.group_sale_manager,r,
+access_compare_company,allocation.compare.company,clickerp.allocation.compare,,crud,"[('company_id', 'in', company_ids)]"
+access_simulation_manager,allocation.simulation.manager,clickerp.allocation.simulation,sales_team.group_sale_manager,crud,
+access_simulation_company,allocation.simulation.company,clickerp.allocation.simulation,,crud,"[('company_id', 'in', company_ids)]"
+access_simulation_line_manager,allocation.simulation.line.manager,clickerp.allocation.simulation.line,sales_team.group_sale_manager,crud,
+access_simulation_line_company,allocation.simulation.line.company,clickerp.allocation.simulation.line,,crud,"[('simulation_id.company_id', 'in', company_ids)]"

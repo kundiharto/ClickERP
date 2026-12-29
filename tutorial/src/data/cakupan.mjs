@@ -16,7 +16,7 @@ export const CLICKERP = {
   clickerp_product_dedupe: ['Produk dan kategori ganda', 'aplikasi/inventaris'],
   clickerp_customer_protection: ['Perlindungan dan pergantian PJ pelanggan', 'aplikasi/crm'],
   clickerp_market_project: ['Proyek dan tender yang dicatat sebelum pembelinya diketahui', 'aplikasi/crm'],
-  clickerp_sales_allocation: ['Indeks performa dan beban kerja tiap sales', 'aplikasi/crm'],
+  clickerp_sales_allocation: ['Indeks performa, beban kerja, dan usulan pembagian prospek', 'aplikasi/crm'],
   clickerp_ownership: ['Riwayat PJ', 'aplikasi/crm'],
   clickerp_website_crm: ['Permintaan dari situs', 'aplikasi/crm'],
   clickerp_subscriptions: ['Langganan', 'aplikasi/langganan'],

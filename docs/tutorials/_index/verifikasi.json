@@ -1250,7 +1250,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "E2E-L3-02": {
@@ -1718,7 +1718,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "E2E-L3-04": {
@@ -2851,7 +2851,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "fb1e535ba116a3c7",
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "FIN-L1-01": {
@@ -5557,7 +5557,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "GDG-L3-05": {
@@ -8101,7 +8101,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "c530b6f1f46ff4dc",
-   "docs/IZIN_DAN_PERAN.md": "0ed12b757fdd105b"
+   "docs/IZIN_DAN_PERAN.md": "f94d82650c21e960"
   }
  },
  "ITM-L1-03": {
@@ -8726,7 +8726,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "0ed12b757fdd105b"
+   "docs/IZIN_DAN_PERAN.md": "f94d82650c21e960"
   }
  },
  "ITM-L2-04": {
@@ -9128,7 +9128,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "ITM-L2-08": {
@@ -9367,7 +9367,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "ITM-L2-09": {
@@ -11846,9 +11846,36 @@
    }
   },
   "files": {
-   "addons/clickerp_sales_allocation/models/capacity.py": "ffd95256b2a1f01c",
+   "addons/clickerp_sales_allocation/models/capacity.py": "66545e8f8ab74804",
    "addons/clickerp_sales_allocation/models/measures.py": "6dc13b0cfb4e3c49",
    "addons/clickerp_sales_allocation/models/workload.py": "d75e964746ab71d2"
+  }
+ },
+ "MGT-L4-12": {
+  "verified_at": "2026-12-29",
+  "screens": {
+   "clickerp_sales_allocation.menu_simulation": {
+    "menu_path": "CRM ▸ Laporan ▸ Simulasi Pembagian",
+    "route_url": "/odoo/action-clickerp_sales_allocation.action_simulation",
+    "required_permissions": [
+     "sales_team.group_sale_manager"
+    ],
+    "visible_to_roles": [
+     "clickerp_roles.role_sales_manager",
+     "clickerp_roles.role_admin"
+    ],
+    "implementation_status": "active",
+    "key_actions": [
+     "Baru",
+     "Jalankan",
+     "Jadikan Aturan yang Berlaku"
+    ]
+   }
+  },
+  "files": {
+   "addons/clickerp_sales_allocation/lib/queue.py": "879efde8e7234faa",
+   "addons/clickerp_sales_allocation/models/allocation.py": "e254aaf63a340d05",
+   "addons/clickerp_sales_allocation/models/simulation.py": "6bd150da42010d88"
   }
  },
  "PRD-L1-01": {
@@ -14718,7 +14745,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "d816bc1de1154529"
+   "docs/modul/penjualan-layanan.md": "c5cc62906513acaf"
   }
  },
  "SLB-L3-04": {
@@ -15603,7 +15630,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "907f8f9e494e400d"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "3659fed57ca09861"
   }
  }
 }

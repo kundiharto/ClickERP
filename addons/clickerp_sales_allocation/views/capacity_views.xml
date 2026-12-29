@@ -13,7 +13,7 @@
                 <field name="band" widget="badge" width="150px" decoration-success="band == 'normal'" decoration-info="band == 'elevated'" decoration-warning="band == 'high'" decoration-danger="band in ('critical', 'over')"/>
                 <field name="presence" widget="badge" width="150px" decoration-success="presence == 'ready'" decoration-warning="presence in ('leave', 'absent', 'paused', 'off')" decoration-danger="presence in ('leaving', 'gone')"/>
                 <field name="overdue_count" optional="show" width="120px"/><field name="factor" optional="show" width="120px"/>
-                <field name="count_dead" optional="hide"/><field name="count_new" optional="hide"/><field name="count_qualified" optional="hide"/><field name="count_quoted" optional="hide"/><field name="count_negotiation" optional="hide"/><field name="count_complex" optional="hide"/>
+                <field name="receives" optional="hide" width="110px"/><field name="count_dead" optional="hide"/><field name="count_new" optional="hide"/><field name="count_qualified" optional="hide"/><field name="count_quoted" optional="hide"/><field name="count_negotiation" optional="hide"/><field name="count_complex" optional="hide"/>
             </list>
         </field>
     </record>
@@ -57,7 +57,7 @@
                             <p class="text-muted">Peluang, Inquiry, dan penawaran untuk pelanggan yang sama dalam satu urusan dihitung sekali, menurut tahapnya yang paling jauh.</p>
                         </page>
                         <page string="Kapasitas" name="capacity" groups="sales_team.group_sale_manager">
-                            <group><group><field name="base_points"/></group><group><field name="paused_until"/><field name="pause_reason" required="paused_until"/></group></group>
+                            <group><group string="Menerima Prospek"><field name="receives"/><field name="daily_max" invisible="not receives"/><field name="credit" invisible="not receives"/><field name="last_picked" invisible="not last_picked"/></group><group string="Kapasitas"><field name="base_points"/><field name="paused_until"/><field name="pause_reason" required="paused_until"/></group></group>
                         </page>
                     </notebook>
                     <p class="text-muted small">Indeks ini hanya untuk membagi prospek. Gaji, komisi, dan penilaian karyawan tidak memakainya.</p>

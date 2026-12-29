@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 14.05 WIB | **Usulan sales untuk setiap Inquiry baru.** Sistem mencatat siapa yang paling tepat dan apa sebabnya, tanpa menugaskan siapa pun. Aturannya bisa dicoba dulu di simulasi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek) |
 | 29 Desember 2026, 12.13 WIB | **Terlihat siapa yang masih sanggup menerima prospek.** Beban, ketersediaan, dan indeks performa tiap sales dihitung dari dokumen yang ada. Sales hanya melihat miliknya. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
 | 29 Desember 2026, 11.19 WIB | **Proyek tender tercatat sejak ditemukan.** Permintaan dari pemenangnya dicocokkan dengan proyek yang terdaftar, penerimanya tetap melayani, dan penemunya tidak hilang. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar) |
 | 29 Desember 2026, 11.19 WIB | **Kartu Garansi, kirim langsung, dan unit demo.** Garansi terdaftar sendiri dan diingatkan sebelum habis, pemasok bisa mengirim langsung ke pelanggan, dan unit yang dipinjam tidak lagi terhitung siap jual. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 07.43 WIB | **DP dulu, lunas saat barang siap.** Tiap tahap ditagih saat kejadiannya tercapai, pelanggan dikabari, dan pengiriman bisa ditahan sampai lunas. Ready hanya menghitung lokasi siap jual. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap) |
 | 29 Desember 2026, 05.58 WIB | **Alat sewa punya jadwal sendiri.** Pilih alat dan tanggalnya di penawaran. Bentrok ditolak, tanggal kembali diingatkan, dan deposit tercatat sebagai titipan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat) |
 | 29 Desember 2026, 01.17 WIB | **Perubahan data penting tercatat.** Siapa mengubah rekening, harga, hak akses, atau pengaturan, dan berapa nilai sebelumnya. Catatannya disegel dan disalin ke luar database. [Panduan](docs/modul/fondasi.md#log-perubahan) |
-| 29 Desember 2026, 01.17 WIB | **Jadwal Pembayaran dan tagihan rutin.** Utang tersusun per minggu, tanggalnya bisa dipindahkan, dan draf tagihan sewa atau internet disiapkan sendiri. Bukti Jurnal juga bisa dicetak. [Panduan](docs/modul/keuangan.md#jadwal-pembayaran) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -155,7 +155,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Pinjaman Demo**<br><sub><code>clickerp_demo_loan</code></sub> | Unit contoh yang dipinjam pelanggan tetap tercatat, diingatkan kembalinya, dan bisa langsung dijual | [Baca](docs/modul/penjualan-layanan.md#pinjaman-demo) |
 | **Cocokkan PO**<br><sub><code>clickerp_po_match</code></sub> | PO pelanggan dibandingkan dengan penawaran per baris, dan selisihnya diputuskan sebelum pesanan dikonfirmasi | [Baca](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
 | **Laporan Penjualan**<br><sub><code>clickerp_sales_marketing_report</code></sub> | Target, scorecard, funnel, laba, piutang, dan risiko pelanggan dari dokumen yang ada, dengan laporan bulanan yang bisa dikunci | [Baca](docs/modul/penjualan-layanan.md#laporan-penjualan) |
-| **Performa dan Beban Sales**<br><sub><code>clickerp_sales_allocation</code></sub> | Indeks performa 30 dan 90 hari, beban per urusan pelanggan, dan siapa yang masih sanggup menerima prospek | [Baca](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
+| **Performa dan Beban Sales**<br><sub><code>clickerp_sales_allocation</code></sub> | Indeks performa dan beban tiap sales, serta usulan pembagian prospek baru beserta sebabnya, dalam mode bayangan | [Baca](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman, serta beberapa nomor dan email untuk satu kontak | [Baca](docs/partner-dedupe-and-places.md) |

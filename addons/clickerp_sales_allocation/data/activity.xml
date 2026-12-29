@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="activity_review" model="mail.activity.type">
+        <field name="name">Tinjau Pembagian Prospek</field><field name="res_model">clickerp.allocation.policy</field><field name="icon">flag</field><field name="delay_count">0</field>
+    </record>
+    <record id="cron_decide" model="ir.cron">
+        <field name="name">Pembagian Prospek: catat usulan</field><field name="model_id" ref="model_clickerp_allocation_decision"/><field name="state">code</field><field name="code">model._cron_decide()</field>
+        <field name="interval_number">30</field><field name="interval_type">minutes</field>
+    </record>
+</odoo>

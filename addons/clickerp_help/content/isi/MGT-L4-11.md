@@ -36,7 +36,7 @@ Rekan di sebelahnya sedang longgar dan konversinya sama baiknya, tetapi tidak ad
 - **Konversi dibandingkan dengan prospek sejenis,** jadi sales yang memegang kanal sulit tidak langsung terlihat buruk.
 - **Cuti dan prospek alihan diperhitungkan.** Targetnya dikurangi hari cuti, dan prospek yang dioper tetap menjadi hasil orang yang paling lama memegangnya.
 - **Penawaran yang sudah lama mati tidak dihitung sebagai beban,** tetapi tampil di **Perlu Ditutup** supaya dibereskan.
-- **Indeks ini tidak dipakai untuk gaji, komisi, dan penilaian karyawan,** dan belum membagi prospek dengan sendirinya.
+- **Indeks ini tidak dipakai untuk gaji, komisi, dan penilaian karyawan,** dan tidak menugaskan prospek dengan sendirinya.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 

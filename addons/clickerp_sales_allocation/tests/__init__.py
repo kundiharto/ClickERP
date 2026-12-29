@@ -1,1 +1,1 @@
-from . import test_index, test_load, test_scoring
+from . import test_scoring, test_index, test_load, test_queue, test_replay, test_allocation

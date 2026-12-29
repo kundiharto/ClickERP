@@ -138,8 +138,8 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 **Batasan**
 
-- Gambarnya memakai data perusahaan contoh, dan satu kasus tanpa gambar karena terjadi saat aplikasinya tidak bisa dibuka.
-- Semua 183 kasus sudah ditulis.
+- Gambarnya memakai data perusahaan contoh, satu kasus tanpa gambar karena terjadi saat aplikasinya tidak bisa dibuka, dan satu kasus baru menunggu gambarnya.
+- Semua 184 kasus sudah ditulis.
 - Tautan ke layar yang dibuka di tab baru masih bisa memunculkan jendela konfirmasi berbahasa Inggris untuk beberapa layar. Klik biasa langsung membukanya.
 - Laporan dari pengguna belum bisa diberi status atau dibalas dari aplikasi.
 

@@ -20,6 +20,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Performa dan Beban Sales](#performa-dan-beban-sales) | Indeks tiap sales, bebannya sekarang, dan apakah ia masih sanggup menerima prospek. |
+| [Pembagian Prospek](#pembagian-prospek) | Usulan sales untuk tiap Inquiry baru beserta sebabnya, dalam mode bayangan. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
@@ -621,7 +622,7 @@ Rumus, aturan skor, dan izin: [Laporan Penjualan & Pemasaran](../laporan-penjual
 
 **Letak:** Laporan Penjualan ▸ Performa dan Beban · aturannya di CRM ▸ Konfigurasi ▸ Performa dan Beban Sales
 
-Layar ini hanya mengukur. Prospek belum dibagi otomatis, dan angkanya tidak dipakai untuk gaji, komisi, atau penilaian karyawan.
+Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-prospek), dan tidak dipakai untuk gaji, komisi, atau penilaian karyawan.
 
 **Indeks performa, 0 sampai 100**
 
@@ -664,6 +665,51 @@ Layar ini hanya mengukur. Prospek belum dibagi otomatis, dan angkanya tidak dipa
 - Sales hanya melihat miliknya, beserta hal yang paling menaikkan nilainya.
 - Ketua tim melihat timnya. Manajer Penjualan melihat semuanya, termasuk pola yang perlu diperiksa. Pola itu tidak mengurangi nilai.
 - Tidak ada yang bisa mengubah hasilnya. Bila keliru, yang dibetulkan dokumennya.
+
+## Pembagian Prospek
+
+`clickerp_sales_allocation` — Setiap ada Inquiry baru, sistem mencatat sales yang akan dipilihnya beserta sebabnya.
+
+**Letak:** CRM ▸ Laporan ▸ Usulan Pembagian, Perbandingan Pembagian, dan Simulasi Pembagian · aturannya di CRM ▸ Konfigurasi ▸ Performa dan Beban Sales, tab **Pembagian Prospek**
+
+**Sekarang berjalan dalam mode bayangan.** Penanggung jawab Inquiry tidak berubah, sales tidak menerima kabar, dan tidak ada langkah tambahan bagi siapa pun. Setelah 14 hari, Manajer Penjualan diingatkan untuk membandingkan hasilnya.
+
+**Cara memakai**
+
+1. Buka **Perbandingan Pembagian**. Grafiknya menyandingkan jumlah prospek tiap sales menurut kenyataan dan menurut usulan sistem.
+2. Ada yang janggal? Buka **Usulan Pembagian**, lalu klik Inquiry-nya. Semua calon tampil, lengkap dengan sebab yang tidak dipilih.
+3. Ingin mencoba aturan lain? Buka **Simulasi Pembagian**, ubah angkanya, lalu klik **Jalankan**. Prospek yang sudah lewat dibagi ulang di layar itu saja.
+4. Hasilnya cocok? Klik **Jadikan Aturan yang Berlaku**.
+
+**Yang tidak dibagi**
+
+| Keadaan | Diusulkan ke |
+|---|---|
+| Pelanggan yang masih terlindungi | PJ-nya |
+| Pelanggan yang permintaan lainnya masih dikerjakan, termasuk yang baru dikenali dari email atau nomornya | Sales yang sedang melayaninya |
+| Permintaan yang ditautkan ke Proyek Pasar, atau sangat mungkin termasuk proyek yang sudah terverifikasi | PJ proyeknya |
+| Peluangnya sudah dikerjakan seseorang sebelum Inquiry-nya dibuat | Sales yang mengerjakannya |
+
+**Cara memilih**
+
+- **Syarat diperiksa dulu.** Yang cuti, belum absen, penuh, mencapai batas harian, bukan pemegang bidangnya, atau ditolak pelanggannya tidak ikut. Indeks rendah tidak pernah menjadi sebab ditolak.
+- **Bagian tiap orang** dihitung dari indeksnya, ruang kerjanya, dan bidangnya. Bawaannya paling sedikit 5% dan paling banyak 35%.
+- **Bergiliran menurut bagian, tanpa acakan.** Tiap giliran jatah setiap calon bertambah sebesar bagiannya, dan yang terbanyak dipilih. Yang sedang cuti atau penuh tidak kehilangan jatahnya.
+- Bila bagiannya sama, yang paling lama belum terpilih didahulukan.
+- Beban dihitung seandainya semua usulan sebelumnya memang dijalankan.
+- **Yang Menangani** selalu pemegangnya sekarang, juga bila peluang atau Inquiry-nya sudah dialihkan.
+- Tiap usulan menyimpan isi aturan yang dipakainya, dan tidak bisa diubah orang.
+
+**Yang bisa diatur**
+
+- **Aturan Khusus Pembagian** di menu Konfigurasi: bidang, kota, atau kanal yang hanya boleh dipegang orang tertentu, atau yang didahulukan untuk mereka.
+- **Per orang** di Performa dan Beban, tab **Kapasitas**: ikut menerima prospek atau tidak, dan batas hariannya. Ketua tim bawaannya tidak ikut.
+- **Pembagian Prospek** bisa dimatikan kapan saja. Inquiry tetap berjalan seperti biasa.
+
+**Batasan saat ini**
+
+- Belum menugaskan otomatis. Itu baru dibuka setelah hasil bayangannya Anda tinjau.
+- Simulasi memakai indeks, kapasitas, dan aturan perlindungan hari ini, dan memperkirakan beban dari jumlah peluang yang terbuka saat itu. Menang atau kalahnya tidak diperkirakan.
 
 ## Langganan
 
