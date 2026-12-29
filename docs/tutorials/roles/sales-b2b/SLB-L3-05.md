@@ -14,7 +14,7 @@ menu_paths:
 deep_links:
   - label: "Buka Pinjaman Demo"
     url: "/odoo/action-clickerp_demo_loan.action_loan"
-    required_permissions: [stock.group_stock_user]
+    required_permissions: [sales_team.group_sale_salesman]
 tags: [demo, pinjam, unit contoh, kembali, tanda terima]
 required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted

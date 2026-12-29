@@ -61,7 +61,7 @@ Di pelanggan lain, kontraktor membeli alat untuk sebuah pabrik. Setahun kemudian
 1. Buka kontak perusahaannya, lalu buka kartu orangnya di tab Kontak.
 2. Pilih perannya, misalnya Pembelian atau Keuangan / Penagihan.
 3. Di tab **Profil** perusahaannya, tambahkan hubungan, misalnya "Kontraktor untuk", lalu pilih kontak satunya.
-4. Isi **Industri Tambahan** bila usahanya lebih dari satu.
+4. Usahanya lebih dari satu? Isi **Industri Tambahan** di tab **Sales & Purchase**.
 5. Kirim penawaran atau faktur seperti biasa. Periksa penerimanya sebelum mengirim.
 
 > **Estafet ke Manajer Penjualan:** penerima dokumen baru mengikuti peran setelah dinyalakan di **Kontak ▸ Pengaturan Profil ▸ Penerima Dokumen**.

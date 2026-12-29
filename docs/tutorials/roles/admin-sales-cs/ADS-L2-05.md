@@ -25,10 +25,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Helpdesk ▸ Kartu Garansi. Pilih alat yang punya tiket, atau buat tiket contoh dengan nomor serinya."
 last_verified_at: "2026-12-29"
-friction_level: smooth
+friction_level: moderate
 current_step_count: 5
 automation_potential: partial
-friction_refs: []
+friction_refs: [FRIC-WAR-01]
 key_buttons: []
 evidence_files:
   - addons/clickerp_warranty/models/policy.py
@@ -63,8 +63,8 @@ Pemasoknya sebenarnya mau mengganti unit. Klaimnya tidak pernah diajukan.
 1. Buka tiketnya, lalu isi nomor seri. Belum tahu nomornya? Klik **Pilih dari Pengiriman**.
 2. Baca masa garansi, keluhan sebelumnya, dan ketentuannya di bagian **Barang dan Garansi**.
 3. Ada tanda **Kerusakan Berulang**? Beri tahu Manajer Layanan dan Pembelian sebelum memperbaikinya lagi.
-4. Lanjutkan perbaikannya bila ditanggung. Bila tidak, tolak dengan alasan dari daftar.
-5. Ada ongkos di luar stok, misalnya ongkos kirim? Klik **Catat Ongkos Garansi**.
+4. Klik **Minta Perbaikan**. Bila kerusakannya tidak ditanggung, minta Manajer Layanan mengklik **Ubah Garansi Perbaikan** dan memilih alasannya dari daftar.
+5. Ada ongkos di luar stok, misalnya ongkos kirim? Tulis jumlahnya di **Log catatan**, lalu minta rekan yang berhak melihat harga pokok mengklik **Catat Ongkos Garansi**.
 
 > **Estafet ke Pembelian:** alat yang masih bergaransi pemasok bisa diklaim ke pemasoknya. Penggantiannya mengurangi **Biaya Garansi**.
 
@@ -82,6 +82,7 @@ Pemasoknya sebenarnya mau mengganti unit. Klaimnya tidak pernah diajukan.
 |---|---|---|
 | Kartu Garansi masih kosong | Pengisian pertamanya berjalan malam hari | Manajer mengklik **Isi dari Pengiriman Sekarang** di Aturan Garansi |
 | Tidak ditandai berulang | Barangnya tanpa nomor seri dan jumlahnya lebih dari satu | Isi nomor serinya di Kartu Garansi |
+| Tombol **Catat Ongkos Garansi** tidak tampil | Hanya untuk yang berhak melihat harga pokok | Minta Pembelian atau Manajer Penjualan mencatatnya |
 | Garansinya tertulis belum diketahui | Barangnya belum dihubungkan ke pengirimannya | Klik **Pilih dari Pengiriman** |
 | Pelanggan tidak melihat alatnya di portal | Pengaturannya mati, atau alatnya atas nama perusahaan lain | Periksa Aturan Garansi dan pelanggan di kartunya |
 

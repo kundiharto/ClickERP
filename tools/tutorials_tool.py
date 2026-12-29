@@ -285,6 +285,12 @@ class Library:
             return [e for e in self.by_route.get(url[:-4], []) if 'Baru' in e['key_actions']]
         return []
 
+    def entry_for(self, link, role):
+        """Satu layar bisa punya beberapa menu, misalnya milik Penjualan dan milik Keuangan. Yang dipakai menu yang terlihat oleh peran utamanya,
+        lalu yang izinnya sama dengan yang tertulis di panduannya."""
+        packs, wanted = set(role['rbac']), sorted(link['required_permissions'])
+        return max(self.entries_for(link['url']), key=lambda e: (bool(packs & set(e['visible_to_roles'])), sorted(e['required_permissions']) == wanted))
+
     def check_articles(self):
         fric = {f.get('id'): f for f in self.friction['items']}
         for code, art in self.articles.items():
@@ -349,8 +355,10 @@ class Library:
             usable = [e for e in entries if e['implementation_status'] in USABLE]
             if data['status'] == 'verified' and not usable:
                 self.error(where, f'tutorial verified menunjuk {url} yang berstatus {entries[0]["implementation_status"]}')
-            if sorted(link['required_permissions']) not in [sorted(e['required_permissions']) for e in entries]:
-                self.error(where, f'izin deep link {url} tidak sama dengan peta menu: {entries[0]["required_permissions"]}')
+            role = next((r for r in self.roles if r['slug'] == data['primary_role']), None)
+            entry = self.entry_for(link, role) if role else entries[0]
+            if sorted(link['required_permissions']) != sorted(entry['required_permissions']):
+                self.error(where, f'izin deep link {url} tidak sama dengan peta menu: {entry["required_permissions"]}')
         known = {label for link in data['deep_links'] for e in self.entries_for(link['url']) for label in e['key_actions']}
         for button in data.get('key_buttons', []):
             if button not in known:
@@ -515,7 +523,7 @@ class Library:
                 'deep_links': [], 'friction': {k: data[k] for k in ('friction_level', 'current_step_count', 'automation_potential', 'friction_refs') if k in data},
             }
             for link in data.get('deep_links', []):
-                entry = next(iter(self.entries_for(link['url'])))
+                entry = self.entry_for(link, role)
                 item['deep_links'].append({**link, 'menu_xmlid': entry['menu_xmlid'], 'action_xmlid': entry['action_xmlid']})
             targets = {link['url'].removesuffix('/new') for link in item['deep_links']} | {self.by_menu[m]['route_url'] for m in row['menus'] if m in self.by_menu}
             for route in sorted(targets):

@@ -165,6 +165,28 @@ class TestValid(ToolCase):
             self.assertNotIn('fric', case['searchable_text'].split())
 
 
+class TestLinks(ToolCase):
+
+    def test_a_link_opens_the_menu_of_its_reader(self):
+        """Satu layar bisa punya dua menu. Yang dipakai menu pembaca utamanya, bukan yang kebetulan tertulis lebih dulu."""
+        index = json.loads((self.base / '_index/tutorials_index.json').read_text(encoding='utf-8'))
+        entries = json.loads((self.base / '_audit/actual_menu_map.json').read_text(encoding='utf-8'))['entries']
+        packs, menus = {r['slug']: set(r['rbac']) for r in index['roles']}, {e['menu_xmlid']: e for e in entries}
+        seen = lambda entry, item: packs[item['primary_role']] & set(entry['visible_to_roles'])      # noqa: E731
+        locked = [f'{item["id"]} {link["label"]}' for item in index['tutorials'] for link in item['deep_links']
+                  if not seen(menus[link['menu_xmlid']], item) and any(seen(e, item) for e in entries if e['route_url'] == link['url'])]
+        self.assertEqual(locked, [])
+
+    def test_the_wrong_permission_for_a_shared_screen_is_refused(self):
+        path = next(self.base.glob('roles/*/SLP-L2-04.md'))
+        text = path.read_text(encoding='utf-8')
+        path.write_text(re.sub(r'(action_bond"\n\s+required_permissions: )\[[^]]*\]', r'\1[account.group_account_readonly]', text), encoding='utf-8')
+        code, out = self.run_tool('validate')
+        self.assertNotEqual(code, 0)
+        self.assertIn('SLP-L2-04', out)
+        self.assertIn('izin deep link', out)
+
+
 class TestInvalid(ToolCase):
     def test_duplicate_id(self):
         shutil.copy(self.pilot, self.pilot.with_name('salinan.md'))

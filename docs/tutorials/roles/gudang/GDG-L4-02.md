@@ -17,7 +17,7 @@ deep_links:
     required_permissions: [purchase.group_purchase_user]
   - label: "Buka Biaya Impor"
     url: "/odoo/action-clickerp_landed_cost.action_landed_cost"
-    required_permissions: [account.group_account_user]
+    required_permissions: [purchase.group_purchase_user]
 tags: [biaya impor, landed cost, ongkos kirim, bea masuk, nilai stok, harga pokok, laba]
 required_permissions: [account.group_account_user, purchase.group_purchase_user, stock.group_stock_user]
 visibility: role_restricted

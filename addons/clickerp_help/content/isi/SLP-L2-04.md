@@ -16,13 +16,13 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka satu peluang tender dan klik **Jaminan**.
+1. Buka satu proyek di **Proyek Pasar** dan klik **Jaminan**, lalu **Baru**.
 2. Pilih jenisnya, isi persentasenya, dan perhatikan nilainya terhitung sendiri.
 3. Buka **Uang Jaminan Belum Kembali** sebagai Keuangan untuk melihat jumlah seluruhnya.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka proyek pasar, peluang, atau pesanannya, lalu klik **Jaminan**.
+1. Buka proyek pasarnya, lalu klik **Jaminan**. Tendernya tidak dicatat sebagai proyek pasar? Buka **CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender**, klik **Baru**, lalu pilih peluang atau pesanannya.
 2. Isi jenis, bentuk, nilai, penerbit, nomor, dan masa berlakunya. Isi **Biaya Provisi** dan **Uang yang Ditahan** bila ada.
 3. Klik **Nyatakan Berlaku**.
 4. Pekerjaannya mundur? Klik **Perpanjang** begitu pengingatnya masuk.
@@ -43,6 +43,7 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
+| Tombol **Jaminan** tidak ada di peluang atau pesanan | Belum terhubung ke proyek pasar, dan belum punya jaminan | Buat dari daftar **Jaminan Tender** |
 | Tombol jurnalnya menolak | Jurnal atau akunnya belum diatur | Minta Manajer Keuangan mengisinya di Akuntansi ▸ Konfigurasi ▸ Jaminan Tender |
 | Jurnal uang kembali tertahan | Tambahan setoran belum diposting | Posting dulu setorannya |
 | Ditandai boleh ditarik padahal belum | Proyek atau pesanannya sudah selesai di sistem | Manajer mengklik **Kembalikan Status** |
@@ -50,6 +51,6 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 
 ## 7. Checklist Selesai dengan Benar
 
-- [ ] Aslinya sudah kembali dan statusnya **Sudah Dikembalikan**.
+- [ ] Aslinya sudah kembali dan statusnya **Dikembalikan**.
 - [ ] Uangnya tidak lagi tampil di **Uang Jaminan Belum Kembali**.
 - [ ] Biaya provisinya sudah dibukukan.

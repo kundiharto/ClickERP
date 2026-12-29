@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `23.42 WIB` · **Enam panduan baru kini bergambar.** Pembagian komisi, titip jual dua arah, peran kontak, jaminan tender, dan klaim garansi berulang. Langkah yang tidak cocok dengan layarnya ikut dibetulkan. [Panduan](docs/modul/fondasi.md#pusat-panduan)
+- `23.42 WIB` · **Tautan di enam panduan tidak lagi terkunci bagi pembacanya.** Layar yang punya dua menu kini dibuka lewat menu milik perannya, bukan milik bagian lain. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `22.45 WIB` · **Foto, brosur, artikel, dan halaman website bisa diminta langsung dari Produk, Inquiry, Peluang, atau Proyek Pasar.** Semua karyawan boleh meminta, data produknya ikut terkirim, dan pemohon dikabari saat selesai. [Panduan](docs/modul/clickpublish.md#meminta-layanan)
 - `22.45 WIB` · **Spanduk, video perusahaan, dan materi lain tanpa produk kini bisa diminta dan dikerjakan.** [Panduan](docs/modul/clickpublish.md#meminta-layanan)
 - `22.45 WIB` · **Setiap produk menunjukkan apa yang masih kurang sebelum layak tampil di website, dan siapa yang melengkapinya.** Syaratnya bisa berbeda per kategori. [Panduan](docs/modul/clickpublish.md#melengkapi-produk-supaya-siap-tampil)

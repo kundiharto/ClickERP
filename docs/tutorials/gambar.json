@@ -1420,5 +1420,73 @@
    "nama": "panduan/bagi-dibantu",
    "alt": "Inquiry dengan usulan penerima dan sebabnya, beserta tombol Serahkan ke Usulannya, Pilih yang Lain, dan Biarkan"
   }
+ ],
+ "MGT-L4-13": [
+  {
+   "nama": "panduan/komisi-bukti",
+   "alt": "Tab Siapa Mengerjakan Apa: lima kontribusi dari dua sales, masing-masing dengan bobot dan buktinya"
+  },
+  {
+   "nama": "panduan/komisi-pembagian",
+   "alt": "Pembagian komisi satu pesanan: dua orang dengan bagian 72 dan 28 persen, beserta tombol Setujui dan Tolak yang ditandai"
+  }
+ ],
+ "SLB-L2-07": [
+  {
+   "nama": "panduan/titip-toko",
+   "alt": "Satu toko penerima titipan dengan barang yang ada di sana dan umurnya, beserta tombol Kirim Barang, Catat yang Laku, dan Tarik Kembali"
+  },
+  {
+   "nama": "panduan/titip-laku",
+   "alt": "Catatan barang laku: sisa yang dihitung diisi, dan jumlah lakunya terhitung sendiri. Tombol Buat Pesanan ditandai"
+  }
+ ],
+ "SLB-L2-08": [
+  {
+   "nama": "panduan/kontak-peran",
+   "alt": "Orang-orang di satu perusahaan pelanggan, masing-masing dengan perannya: Pembelian, Keuangan / Penagihan, dan Teknis / Pengguna"
+  },
+  {
+   "nama": "panduan/kontak-hubungan",
+   "alt": "Tab Profil perusahaan dengan hubungan Kontraktor untuk perusahaan lain, sejak kapan, dan catatannya"
+  },
+  {
+   "nama": "panduan/tawar-penerima",
+   "alt": "Jendela kirim penawaran dengan penerima yang sudah terisi orang Pembelian, bukan email umum perusahaannya"
+  }
+ ],
+ "SLP-L2-04": [
+  {
+   "nama": "panduan/jaminan-draf",
+   "alt": "Jaminan pelaksanaan yang masih disiapkan: nilainya terhitung dari persentase, uang yang ditahan terisi, dan tombol Nyatakan Berlaku ditandai"
+  },
+  {
+   "nama": "panduan/jaminan-tarik",
+   "alt": "Jaminan penawaran yang sudah boleh ditarik, dengan tombol Sudah Dikembalikan dan Perpanjang yang ditandai"
+  },
+  {
+   "nama": "panduan/jaminan-uang",
+   "alt": "Daftar Uang Jaminan Belum Kembali: dua jaminan dengan jumlah yang belum kembali dan totalnya"
+  }
+ ],
+ "PUR-L2-06": [
+  {
+   "nama": "panduan/pemasok-penitip",
+   "alt": "Pemasok penitip dengan harga titip tiap barang, beserta tombol Terima Barang dan Tagihkan yang Laku"
+  },
+  {
+   "nama": "panduan/pemasok-laku",
+   "alt": "Daftar barang titipan yang sudah laku: tiap pengiriman dengan jumlah yang belum ditagihkan dan harga titipnya"
+  }
+ ],
+ "ADS-L2-05": [
+  {
+   "nama": "panduan/klaim-berulang",
+   "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, dan tombol Minta Perbaikan"
+  },
+  {
+   "nama": "panduan/klaim-riwayat",
+   "alt": "Riwayat Klaim Garansi: dua klaim untuk nomor seri yang sama, keduanya ditanggung"
+  }
  ]
 }

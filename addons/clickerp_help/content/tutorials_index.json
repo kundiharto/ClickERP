@@ -1298,9 +1298,32 @@
      "label": "Petugas: Konfirmasi Order",
      "url": "/odoo/action-clickerp_order_confirm.action_confirmation",
      "required_permissions": [
-      "account.group_account_invoice"
+      "account.group_account_basic",
+      "account.group_account_invoice",
+      "account.group_account_manager",
+      "account.group_account_readonly",
+      "account.group_account_user",
+      "clickerp_l10n_id_tax.group_tax_manager",
+      "clickerp_l10n_id_tax.group_tax_user",
+      "clickerp_money_control.group_money_payer",
+      "clickerp_money_control.group_money_verifier",
+      "clickerp_pi_core.group_pi_sales",
+      "clickerp_quotation.group_pick_salesperson",
+      "clickerp_roles.group_business_view",
+      "clickerp_roles.role_accountant",
+      "clickerp_roles.role_admin",
+      "clickerp_roles.role_director",
+      "clickerp_roles.role_finance_manager",
+      "clickerp_roles.role_sales",
+      "clickerp_roles.role_sales_admin",
+      "clickerp_roles.role_sales_manager",
+      "clickerp_subscriptions.group_subscription_manager",
+      "clickerp_subscriptions.group_subscription_user",
+      "sales_team.group_sale_manager",
+      "sales_team.group_sale_salesman",
+      "sales_team.group_sale_salesman_all_leads"
      ],
-     "menu_xmlid": "clickerp_order_confirm.menu_confirmation_account",
+     "menu_xmlid": "clickerp_order_confirm.menu_confirmation_sale",
      "action_xmlid": "clickerp_order_confirm.action_confirmation"
     }
    ],
@@ -1831,10 +1854,9 @@
      "label": "Buka Kartu Garansi",
      "url": "/odoo/action-clickerp_warranty.action_warranty",
      "required_permissions": [
-      "clickerp_helpdesk.group_helpdesk_user",
-      "clickerp_roles.group_business_view"
+      "sales_team.group_sale_salesman"
      ],
-     "menu_xmlid": "clickerp_warranty.menu_warranty_helpdesk",
+     "menu_xmlid": "clickerp_warranty.menu_warranty_sale",
      "action_xmlid": "clickerp_warranty.action_warranty"
     }
    ],
@@ -1888,7 +1910,16 @@
     "Penjualan ▸ Order ▸ Titipan ke Pelanggan ▸ Penerima Titipan",
     "Penjualan ▸ Order ▸ Titipan ke Pelanggan ▸ Barang di Titipan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/titip-toko.webp",
+     "alt": "Satu toko penerima titipan dengan barang yang ada di sana dan umurnya, beserta tombol Kirim Barang, Catat yang Laku, dan Tarik Kembali"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/titip-laku.webp",
+     "alt": "Catatan barang laku: sisa yang dihitung diisi, dan jumlah lakunya terhitung sendiri. Tombol Buat Pesanan ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penerima Titipan",
@@ -1959,7 +1990,20 @@
     "Kontak ▸ Kontak",
     "Kontak ▸ Pengaturan Profil ▸ Penerima Dokumen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kontak-peran.webp",
+     "alt": "Orang-orang di satu perusahaan pelanggan, masing-masing dengan perannya: Pembelian, Keuangan / Penagihan, dan Teknis / Pengguna"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kontak-hubungan.webp",
+     "alt": "Tab Profil perusahaan dengan hubungan Kontraktor untuk perusahaan lain, sejak kapan, dan catatannya"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/tawar-penerima.webp",
+     "alt": "Jendela kirim penawaran dengan penerima yang sudah terisi orang Pembelian, bukan email umum perusahaannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -1987,7 +2031,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "slb l2 08 kirim penawaran dan faktur ke orang yang tepat masuk email umum tidak pernah sampai bagian keuangan beri peran pada di perusahaan pelanggan catat hubungannya dengan lain sales b2b industri admin cs proyek instansi manajer direksi kontak penerima dokumen hubungan kontraktor pengaturan profil clickerp contact profile contacts sale tugasnya alur ini mengisi perusahaannya penjualan mengirim dokumennya diusulkan menyalakan mengatur daftar perannya dipakai saat satu punya beberapa atau barangnya dibeli untuk hasil akhirnya pembelian pengguna diketahui dikirim baru ketahuan jatuh temponya lewat membeli alat sebuah pabrik setahun kemudian itu minta kalibrasi ada tahu alatnya dari kita 1 buka lalu tab 2 pilih 3 ketik pencarian kartu orangnya misalnya penagihan tambahkan satunya 4 isi tambahan bila usahanya lebih 5 seperti biasa periksa penerimanya sebelum estafet mengikuti setelah dinyalakan dicatat sekali terbaca kedua sisi penanggung jawab piutangnya berubah hanya informasi bukan dikunci masih bisa diganti pemberitahuan pengiriman langsung memakai aturannya karena sendiri oleh sistem laporan tetap utama terjadi penyebab dilakukan mati lengkapi emailnya salah dua sama didahulukan ditolak sudah tercatat perbarui sana tampil mengaturnya pembelinya diperiksa"
+   "searchable_text": "slb l2 08 kirim penawaran dan faktur ke orang yang tepat masuk email umum tidak pernah sampai bagian keuangan beri peran pada di perusahaan pelanggan catat hubungannya dengan lain sales b2b industri admin cs proyek instansi manajer direksi kontak penerima dokumen hubungan kontraktor pengaturan profil clickerp contact profile contacts sale tugasnya alur ini mengisi perusahaannya penjualan mengirim dokumennya diusulkan menyalakan mengatur daftar perannya dipakai saat satu punya beberapa atau barangnya dibeli untuk hasil akhirnya pembelian pengguna diketahui dikirim baru ketahuan jatuh temponya lewat membeli alat sebuah pabrik setahun kemudian itu minta kalibrasi ada tahu alatnya dari kita 1 buka lalu tab 2 pilih 3 ketik pencarian kartu orangnya misalnya penagihan tambahkan satunya 4 usahanya lebih isi tambahan purchase 5 seperti biasa periksa penerimanya sebelum estafet mengikuti setelah dinyalakan dicatat sekali terbaca kedua sisi penanggung jawab piutangnya berubah hanya informasi bukan dikunci masih bisa diganti pemberitahuan pengiriman langsung memakai aturannya karena sendiri oleh sistem laporan tetap utama terjadi penyebab dilakukan mati lengkapi emailnya salah dua sama didahulukan ditolak sudah tercatat perbarui sana tampil mengaturnya bila pembelinya diperiksa"
   },
   {
    "id": "SLB-L3-01",
@@ -2334,9 +2378,9 @@
      "label": "Buka Pinjaman Demo",
      "url": "/odoo/action-clickerp_demo_loan.action_loan",
      "required_permissions": [
-      "stock.group_stock_user"
+      "sales_team.group_sale_salesman"
      ],
-     "menu_xmlid": "clickerp_demo_loan.menu_loan_stock",
+     "menu_xmlid": "clickerp_demo_loan.menu_loan",
      "action_xmlid": "clickerp_demo_loan.action_loan"
     }
    ],
@@ -2894,15 +2938,28 @@
     "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Uang Jaminan Belum Kembali"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/jaminan-draf.webp",
+     "alt": "Jaminan pelaksanaan yang masih disiapkan: nilainya terhitung dari persentase, uang yang ditahan terisi, dan tombol Nyatakan Berlaku ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/jaminan-tarik.webp",
+     "alt": "Jaminan penawaran yang sudah boleh ditarik, dengan tombol Sudah Dikembalikan dan Perpanjang yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/jaminan-uang.webp",
+     "alt": "Daftar Uang Jaminan Belum Kembali: dua jaminan dengan jumlah yang belum kembali dan totalnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Jaminan Tender",
      "url": "/odoo/action-clickerp_tender_bond.action_bond",
      "required_permissions": [
-      "account.group_account_readonly"
+      "sales_team.group_sale_salesman"
      ],
-     "menu_xmlid": "clickerp_tender_bond.menu_bond_books",
+     "menu_xmlid": "clickerp_tender_bond.menu_bond",
      "action_xmlid": "clickerp_tender_bond.action_bond"
     },
     {
@@ -2916,12 +2973,14 @@
     }
    ],
    "friction": {
-    "friction_level": "smooth",
+    "friction_level": "moderate",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": []
+    "friction_refs": [
+     "FRIC-BND-01"
+    ]
    },
-   "searchable_text": "slp l2 04 jaminan tender dari terbit sampai uangnya kembali tendernya kalah dan uang jaminannya tidak pernah diminta catat proyek atau peluangnya perpanjang sebelum habis lalu minta aslinya sales instansi finance ar ap tax b2b industri manajer direksi bank garansi penawaran pelaksanaan provisi setoran crm penjualan pasar keuangan akuntansi transaksi belum clickerp bond market project account penagihan peran tugasnya di alur ini mencatat memperpanjang meminta membukukan yang mengatur jenis membetulkan status keliru dipakai saat kontrak muka pemeliharaan hasil akhirnya tengah pekerjaan seluruhnya pada bulan maret penawarannya masih panitia ditahan lain pekerjaannya mundur dua pelaksanaannya lebih dulu pemilik menahan pembayaran 1 buka satu peluang klik 2 pilih jenisnya isi persentasenya perhatikan nilainya terhitung sendiri 3 sebagai untuk melihat jumlah pesanannya bentuk nilai penerbit nomor masa berlakunya biaya bila ada nyatakan berlaku 4 begitu pengingatnya masuk 5 setelah ditandai boleh ditarik sudah dikembalikan 6 mengklik siapkan jurnal estafet ke menyiapkan setorannya dibukukan tetap tampil daftarnya diingatkan 30 hari 7 penanggung jawab ditutup hilang muncul lagi tiap 14 selama jurnalnya selalu draf memeriksa mempostingnya riwayat perpanjangan tersimpan lengkap dengan tanggal lamanya hanya miliknya tanggalnya dibetulkan terjadi penyebab dilakukan tombol menolak akunnya diatur mengisinya konfigurasi tertahan tambahan diposting posting padahal selesai sistem kembalikan lewat jalur statusnya provisinya"
+   "searchable_text": "slp l2 04 jaminan tender dari terbit sampai uangnya kembali tendernya kalah dan uang jaminannya tidak pernah diminta catat proyek atau peluangnya perpanjang sebelum habis lalu minta aslinya sales instansi finance ar ap tax b2b industri manajer direksi bank garansi penawaran pelaksanaan provisi setoran crm penjualan pasar keuangan akuntansi transaksi belum clickerp bond market project account penagihan peran tugasnya di alur ini mencatat memperpanjang meminta membukukan yang mengatur jenis membetulkan status keliru dipakai saat kontrak muka pemeliharaan hasil akhirnya tengah pekerjaan seluruhnya pada bulan maret penawarannya masih panitia ditahan lain pekerjaannya mundur dua pelaksanaannya lebih dulu pemilik menahan pembayaran 1 buka satu klik baru 2 pilih jenisnya isi persentasenya perhatikan nilainya terhitung sendiri 3 sebagai untuk melihat jumlah pasarnya dicatat peluang pesanannya bentuk nilai penerbit nomor masa berlakunya biaya bila ada nyatakan berlaku 4 begitu pengingatnya masuk 5 setelah ditandai boleh ditarik sudah dikembalikan 6 mengklik siapkan jurnal estafet ke menyiapkan setorannya dibukukan tetap tampil daftarnya diingatkan 30 hari 7 penanggung jawab ditutup hilang muncul lagi tiap 14 selama jurnalnya selalu draf memeriksa mempostingnya riwayat perpanjangan tersimpan lengkap dengan tanggal lamanya hanya miliknya tanggalnya dibetulkan terjadi penyebab dilakukan tombol pesanan terhubung punya buat daftar menolak akunnya diatur mengisinya konfigurasi tertahan tambahan diposting posting padahal selesai sistem kembalikan lewat jalur statusnya provisinya"
   },
   {
    "id": "SLP-L3-01",
@@ -3801,7 +3860,16 @@
     "Helpdesk ▸ Kartu Garansi",
     "Helpdesk ▸ Pelaporan ▸ Riwayat Klaim Garansi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/klaim-berulang.webp",
+     "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, dan tombol Minta Perbaikan"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/klaim-riwayat.webp",
+     "alt": "Riwayat Klaim Garansi: dua klaim untuk nomor seri yang sama, keduanya ditanggung"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kartu Garansi",
@@ -3825,12 +3893,14 @@
     }
    ],
    "friction": {
-    "friction_level": "smooth",
+    "friction_level": "moderate",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": []
+    "friction_refs": [
+     "FRIC-WAR-01"
+    ]
    },
-   "searchable_text": "ads l2 05 alat yang sama rusak lagi cek klaim dan ketentuan garansinya satu masuk servis tiga kali tiap petugas mengira itu pertama baca riwayat di tiketnya cocokkan dengan ketentuannya lalu putuskan alasan tercatat admin sales cs teknisi qc kalibrasi purchasing sourcing manajer direksi garansi kerusakan berulang penolakan biaya portal helpdesk tiket semua kartu pelaporan clickerp warranty stock barang peran tugasnya alur ini layanan mengisi barangnya membaca riwayatnya mengabari pelanggan memperbaiki mencatat suku cadangnya memutuskan ragu mengatur dipakai saat mengeluhkan pernah diservis atau meminta mungkin tidak ditanggung hasil akhirnya keputusannya siapa pun melayani alasannya bisa dibaca sebuah refraktometer ketiga kalinya dalam setahun ditangani orang berbeda jadi ada sadar alatnya pemasoknya sebenarnya mau mengganti unit klaimnya diajukan 1 buka masa dasarnya 2 sudah diisi lihat bagian 3 kelompokkan menurut produk isi nomor seri belum tahu nomornya klik pilih dari pengiriman keluhan sebelumnya tanda beri pembelian sebelum memperbaikinya 4 lanjutkan perbaikannya bila tolak daftar 5 ongkos luar stok misalnya kirim catat estafet ke masih bergaransi pemasok diklaim penggantiannya mengurangi dua 12 bulan ditandai ditolak dihitung angkanya diubah paling khusus merek kategori umum tampil hanya tertulis bahwa disampaikan oleh tim ditulis diketahui bukan nol berhak melihat harga pokok membukanya mati sejak awal menyalakannya setelah diperiksa terjadi penyebab dilakukan kosong pengisian pertamanya berjalan malam hari mengklik sekarang aturan tanpa jumlahnya lebih serinya dihubungkan pengirimannya pengaturannya atas nama perusahaan lain periksa kartunya terisi judul keluhannya penolakannya memakai dicatat"
+   "searchable_text": "ads l2 05 alat yang sama rusak lagi cek klaim dan ketentuan garansinya satu masuk servis tiga kali tiap petugas mengira itu pertama baca riwayat di tiketnya cocokkan dengan ketentuannya lalu putuskan alasan tercatat admin sales cs teknisi qc kalibrasi purchasing sourcing manajer direksi garansi kerusakan berulang penolakan biaya portal helpdesk tiket semua kartu pelaporan clickerp warranty stock barang peran tugasnya alur ini layanan mengisi barangnya membaca riwayatnya mengabari pelanggan memperbaiki mencatat suku cadangnya memutuskan ragu mengatur dipakai saat mengeluhkan pernah diservis atau meminta mungkin tidak ditanggung hasil akhirnya keputusannya siapa pun melayani alasannya bisa dibaca sebuah refraktometer ketiga kalinya dalam setahun ditangani orang berbeda jadi ada sadar alatnya pemasoknya sebenarnya mau mengganti unit klaimnya diajukan 1 buka masa dasarnya 2 sudah diisi lihat bagian 3 kelompokkan menurut produk isi nomor seri belum tahu nomornya klik pilih dari pengiriman keluhan sebelumnya tanda beri pembelian sebelum memperbaikinya 4 minta perbaikan bila kerusakannya mengklik ubah memilih daftar 5 ongkos luar stok misalnya kirim tulis jumlahnya log catatan rekan berhak melihat harga pokok catat estafet ke masih bergaransi pemasok diklaim penggantiannya mengurangi dua 12 bulan ditandai ditolak dihitung angkanya diubah paling khusus merek kategori umum tampil hanya tertulis bahwa disampaikan oleh tim ditulis diketahui bukan nol membukanya mati sejak awal menyalakannya setelah diperiksa terjadi penyebab dilakukan kosong pengisian pertamanya berjalan malam hari sekarang aturan tanpa lebih serinya tombol untuk penjualan mencatatnya dihubungkan pengirimannya pengaturannya atas nama perusahaan lain periksa kartunya terisi judul keluhannya penolakannya memakai dicatat"
   },
   {
    "id": "ADS-L3-01",
@@ -7019,7 +7089,16 @@
     "Pembelian ▸ Order ▸ Titipan Pemasok ▸ Pemasok Penitip",
     "Pembelian ▸ Order ▸ Titipan Pemasok ▸ Barang Laku"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pemasok-penitip.webp",
+     "alt": "Pemasok penitip dengan harga titip tiap barang, beserta tombol Terima Barang dan Tagihkan yang Laku"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pemasok-laku.webp",
+     "alt": "Daftar barang titipan yang sudah laku: tiap pengiriman dengan jumlah yang belum ditagihkan dan harga titipnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pemasok Penitip",
@@ -8037,9 +8116,9 @@
      "label": "Buka Biaya Impor",
      "url": "/odoo/action-clickerp_landed_cost.action_landed_cost",
      "required_permissions": [
-      "account.group_account_user"
+      "purchase.group_purchase_user"
      ],
-     "menu_xmlid": "clickerp_landed_cost.menu_landed_cost_account",
+     "menu_xmlid": "clickerp_landed_cost.menu_landed_cost_purchase",
      "action_xmlid": "clickerp_landed_cost.action_landed_cost"
     }
    ],
@@ -8534,7 +8613,7 @@
      "required_permissions": [
       "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {
@@ -9222,7 +9301,7 @@
       "mrp.group_mrp_manager",
       "mrp.group_mrp_user"
      ],
-     "menu_xmlid": "stock.menu_stock_scrap",
+     "menu_xmlid": "mrp.menu_mrp_scrap",
      "action_xmlid": "stock.stock_scrapped_moves_action"
     }
    ],
@@ -9451,7 +9530,7 @@
      "required_permissions": [
       "base.group_system"
      ],
-     "menu_xmlid": "base.menu_action_res_users",
+     "menu_xmlid": "clickerp_roles.menu_clickerp_settings_users",
      "action_xmlid": "base.action_res_users"
     }
    ],
@@ -12269,7 +12348,7 @@
       "clickerp_payroll.group_payroll_user",
       "clickerp_roles.group_business_view"
      ],
-     "menu_xmlid": "clickerp_hcm_payroll.menu_deposit_account",
+     "menu_xmlid": "clickerp_hcm_payroll.menu_deposit",
      "action_xmlid": "clickerp_hcm_payroll.action_deposit"
     },
     {
@@ -15882,7 +15961,16 @@
     "Laporan Penjualan ▸ Kontribusi ▸ Per Orang",
     "CRM ▸ Konfigurasi ▸ Kontribusi Penjualan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/komisi-bukti.webp",
+     "alt": "Tab Siapa Mengerjakan Apa: lima kontribusi dari dua sales, masing-masing dengan bobot dan buktinya"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/komisi-pembagian.webp",
+     "alt": "Pembagian komisi satu pesanan: dua orang dengan bagian 72 dan 28 persen, beserta tombol Setujui dan Tolak yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontribusi per Pesanan",
@@ -16003,7 +16091,7 @@
      "required_permissions": [
       "base.group_system"
      ],
-     "menu_xmlid": "base.menu_action_res_users",
+     "menu_xmlid": "clickerp_roles.menu_clickerp_settings_users",
      "action_xmlid": "base.action_res_users"
     },
     {
@@ -16890,7 +16978,7 @@
      "required_permissions": [
       "base.group_system"
      ],
-     "menu_xmlid": "base.menu_action_res_users",
+     "menu_xmlid": "clickerp_roles.menu_clickerp_settings_users",
      "action_xmlid": "base.action_res_users"
     },
     {
@@ -17205,7 +17293,7 @@
      "required_permissions": [
       "clickerp_quality.group_quality_user"
      ],
-     "menu_xmlid": "clickerp_customer_calibration.menu_result_helpdesk",
+     "menu_xmlid": "clickerp_customer_calibration.menu_result_quality",
      "action_xmlid": "clickerp_customer_calibration.action_result"
     },
     {

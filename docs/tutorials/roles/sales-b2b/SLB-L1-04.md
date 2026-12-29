@@ -18,7 +18,7 @@ deep_links:
     required_permissions: [clickerp_roles.group_business_view, sales_team.group_sale_salesman]
   - label: "Petugas: Konfirmasi Order"
     url: "/odoo/action-clickerp_order_confirm.action_confirmation"
-    required_permissions: [account.group_account_invoice]
+    required_permissions: [account.group_account_basic, account.group_account_invoice, account.group_account_manager, account.group_account_readonly, account.group_account_user, clickerp_l10n_id_tax.group_tax_manager, clickerp_l10n_id_tax.group_tax_user, clickerp_money_control.group_money_payer, clickerp_money_control.group_money_verifier, clickerp_pi_core.group_pi_sales, clickerp_quotation.group_pick_salesperson, clickerp_roles.group_business_view, clickerp_roles.role_accountant, clickerp_roles.role_admin, clickerp_roles.role_director, clickerp_roles.role_finance_manager, clickerp_roles.role_sales, clickerp_roles.role_sales_admin, clickerp_roles.role_sales_manager, clickerp_subscriptions.group_subscription_manager, clickerp_subscriptions.group_subscription_user, sales_team.group_sale_manager, sales_team.group_sale_salesman, sales_team.group_sale_salesman_all_leads]
 tags: [konfirmasi order, minta penagihan, ekspedisi, alamat kirim, pelanggan setuju, petugas]
 required_permissions: [sales_team.group_sale_salesman, account.group_account_invoice, clickerp_roles.group_business_view]
 visibility: role_restricted

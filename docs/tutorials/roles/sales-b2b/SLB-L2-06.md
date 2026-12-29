@@ -14,7 +14,7 @@ menu_paths:
 deep_links:
   - label: "Buka Kartu Garansi"
     url: "/odoo/action-clickerp_warranty.action_warranty"
-    required_permissions: [clickerp_helpdesk.group_helpdesk_user, clickerp_roles.group_business_view]
+    required_permissions: [sales_team.group_sale_salesman]
 tags: [garansi, perpanjangan, habis, penawaran, pengingat]
 required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
