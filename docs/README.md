@@ -56,6 +56,7 @@
 | `clickerp_order_confirm` | [Konfirmasi Order](modul/penjualan-layanan.md#konfirmasi-order) |
 | `clickerp_payment_stage` | [Termin Bertahap](modul/penjualan-layanan.md#termin-bertahap) |
 | `clickerp_order_supply` | [Pasokan Pesanan](modul/penjualan-layanan.md#pasokan-pesanan) |
+| `clickerp_dropship` | [Kirim Langsung](modul/penjualan-layanan.md#kirim-langsung) |
 | `clickerp_rental` | [Sewa Alat](modul/penjualan-layanan.md#sewa-alat) |
 | `clickerp_sales_marketing_report` | [Laporan Penjualan](modul/penjualan-layanan.md#laporan-penjualan) · [rumus, izin, dan rancangan](laporan-penjualan.md) |
 | `clickerp_subscriptions` | [Langganan](modul/penjualan-layanan.md#langganan) |
@@ -63,6 +64,9 @@
 | `clickerp_wa_hub` | [WhatsApp](modul/penjualan-layanan.md#whatsapp) · [rancangan dan kontrak](smart-whatsapp/README.md) |
 | `clickerp_wa_marketing` | [Kampanye WhatsApp](modul/penjualan-layanan.md#otomasi-pemasaran) · [aturan dan batas](smart-whatsapp/05-DESAIN-MODUL-DAN-TEMPLATE.md) |
 | `clickerp_customer_protection` | [Perlindungan Pelanggan](modul/penjualan-layanan.md#perlindungan-pelanggan) |
+| `clickerp_warranty` | [Kartu Garansi](modul/penjualan-layanan.md#kartu-garansi) |
+| `clickerp_demo_loan` | [Pinjaman Demo](modul/penjualan-layanan.md#pinjaman-demo) |
+| `clickerp_market_project` | [Proyek Pasar](modul/penjualan-layanan.md#proyek-pasar) |
 | `clickerp_ownership` | [Riwayat PJ](modul/penjualan-layanan.md#riwayat-pj) |
 | `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
 | `clickerp_product_dedupe` | [Anti-Duplikat Produk](duplikat-produk.md) |

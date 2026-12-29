@@ -22,10 +22,11 @@
                 <field name="name" string="Nomor" optional="hide"/>
                 <field name="list_vendor_ids" widget="many2many_tags"/>
                 <field name="list_purchase_ids" widget="many2many_tags"/>
+                <field name="forwarder_id" optional="hide" width="140px"/>
                 <field name="waybill_ref" string="Resi" optional="show" width="140px"/>
                 <field name="etd" optional="show" width="110px"/>
                 <field name="eta" string="Tiba" width="110px"/>
-                <field name="list_stage" string="Status" width="110px" widget="badge" decoration-info="list_stage == 'shipped'" decoration-success="list_stage == 'arrived'" decoration-muted="list_stage in ('preparing', 'cancel')"/>
+                <field name="list_stage" string="Status" width="110px" widget="badge" decoration-info="list_stage in ('shipped', 'port', 'customs', 'released')" decoration-success="list_stage == 'arrived'" decoration-muted="list_stage in ('preparing', 'cancel')"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
             </list>
         </field>
@@ -41,10 +42,10 @@
                     <field name="packing_list" invisible="1"/>
                     <field name="list_can_plan" invisible="1"/>
                     <field name="state" invisible="1"/>
-                    <button name="action_done" type="object" string="Terima Barang" class="btn-primary" invisible="state != 'in_progress' or list_stage != 'shipped'" groups="stock.group_stock_user"/>
-                    <button name="action_done" type="object" string="Terima Barang" invisible="state != 'in_progress' or list_stage == 'shipped'" groups="stock.group_stock_user"/>
+                    <button name="action_done" type="object" string="Terima Barang" class="btn-primary" invisible="state != 'in_progress' or list_stage not in ('shipped', 'port', 'customs', 'released')" groups="stock.group_stock_user"/>
+                    <button name="action_done" type="object" string="Terima Barang" invisible="state != 'in_progress' or list_stage in ('shipped', 'port', 'customs', 'released')" groups="stock.group_stock_user"/>
                     <button name="action_packing_edit" type="object" string="Ubah Isi" invisible="state != 'in_progress'" groups="purchase.group_purchase_user"/>
-                    <button name="action_packing_landed_cost" type="object" string="Biaya Impor" invisible="list_stage not in ('shipped', 'arrived')" groups="purchase.group_purchase_user,account.group_account_user,stock.group_stock_manager"/>
+                    <button name="action_packing_landed_cost" type="object" string="Biaya Impor" invisible="list_stage not in ('shipped', 'port', 'customs', 'released', 'arrived')" groups="purchase.group_purchase_user,account.group_account_user,stock.group_stock_manager"/>
                     <button name="action_print" type="object" string="Cetak" invisible="state != 'in_progress'" groups="stock.group_stock_user"/>
                     <button name="action_packing_cancel" type="object" string="Batalkan" invisible="state != 'in_progress' or list_stage == 'arrived'" groups="purchase.group_purchase_user"
                             confirm="Barangnya kembali menunggu di PO masing-masing, dengan jadwal PO-nya. Lanjutkan?"/>
@@ -60,6 +61,7 @@
                     </div>
                     <group>
                         <group>
+                            <field name="forwarder_id" readonly="not list_can_plan" options="{'no_create_edit': True}" placeholder="Misalnya: DHL, atau nama forwarder"/>
                             <field name="waybill_ref" readonly="not list_can_plan"/>
                             <field name="list_vendor_ids" widget="many2many_tags"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -67,6 +69,7 @@
                         <group>
                             <field name="etd" readonly="not list_can_plan or state != 'in_progress'"/>
                             <field name="eta" readonly="not list_can_plan or state != 'in_progress'"/>
+                            <field name="transit_step" readonly="not list_can_plan or state != 'in_progress'"/>
                         </group>
                     </group>
                     <field name="list_move_ids" nolabel="1" readonly="1">

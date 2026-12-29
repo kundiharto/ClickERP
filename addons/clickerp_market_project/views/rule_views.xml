@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rule_form" model="ir.ui.view">
+        <field name="name">clickerp.market.rule.form</field><field name="model">clickerp.market.rule</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Proyek Pasar" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1></div>
+                    <group>
+                        <group string="Siapa yang Melihat"><field name="visibility" widget="radio"/></group>
+                        <group string="Syarat Terverifikasi"><field name="official_enough"/><field name="commercial_needed"/></group>
+                        <group string="Penemu dan PJ"><field name="finder_rule" widget="radio"/><field name="pj_change" widget="radio"/></group>
+                        <group string="Ditinjau Lagi Setelah"><field name="review_registered"/><field name="review_active"/><field name="review_tender"/><field name="dormant_days"/><field name="match_months"/></group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_rule" model="ir.actions.server">
+        <field name="name">Aturan Proyek Pasar</field><field name="model_id" ref="model_clickerp_market_rule"/><field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/><field name="state">code</field><field name="code">action = model._open()</field>
+    </record>
+    <menuitem id="menu_rule" name="Proyek Pasar" parent="crm.crm_menu_config" action="action_rule" sequence="60" groups="sales_team.group_sale_manager"/>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.form.warranty</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_stock.view_ticket_form_asset"/>
+        <field name="arch" type="xml">
+            <field name="warranty_note" position="after"><field name="unit_id" invisible="not unit_id" options="{'no_create': True}"/></field>
+        </field>
+    </record>
+    <record id="view_request_form" model="ir.ui.view">
+        <field name="name">clickerp.repair.request.form.warranty</field>
+        <field name="model">clickerp.repair.request</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_repair.view_repair_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/*[1]" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not decision_note"><field name="decision_note" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_repair_form" model="ir.ui.view">
+        <field name="name">repair.order.form.warranty.pending</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_repair.view_repair_form_ticket"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not warranty_pending">Garansinya masih diputuskan Manajer Layanan. <field name="warranty_pending" invisible="1"/>Jangan menagih atau menjanjikan gratis dulu.</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_alert_form" model="ir.ui.view">
+        <field name="name">clickerp.quality.alert.form.replacement</field>
+        <field name="model">clickerp.quality.alert</field>
+        <field name="inherit_id" ref="clickerp_return_claim.view_alert_form_claim"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_customer_return']/.." position="after">
+                <field name="replacement_name" invisible="not replacement_name"/>
+                <field name="replacement_state" invisible="not replacement_name" widget="badge"/>
+                <button name="action_send_replacement" type="object" string="Kirim Pengganti" class="btn-secondary" colspan="2" invisible="not can_send_replacement or not customer_delivery_id"/><field name="can_send_replacement" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_form" model="ir.ui.view">
+        <field name="name">product.template.form.warranty.extension</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales']" position="inside">
+                <group string="Perpanjangan Garansi" invisible="type != 'service'"><group><field name="warranty_extension_months"/></group></group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

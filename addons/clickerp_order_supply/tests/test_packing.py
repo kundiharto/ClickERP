@@ -52,6 +52,18 @@ class TestPackingContent(PackingCase):
         self.assertEqual((packing.list_ref, packing.waybill_ref, packing.state, packing.list_stage), ('PL-UJI', 'AWB-1', 'in_progress', 'preparing'))
         self.assertEqual(packing.sudo().list_purchase_ids, first | second)
 
+    def test_import_steps(self):
+        purchase = self.buy({self.goods: 9})
+        packing = self.pack(purchase, {self.goods: 9})
+        today = self.env.company._clickerp_local_day()
+        forwarder = self.env['clickerp.expedition'].with_user(self.buyer).create({'name': 'Forwarder Uji'})
+        packing.with_user(self.buyer).write({'forwarder_id': forwarder.id, 'etd': today, 'eta': today})
+        self.assertEqual(packing.list_stage, 'shipped')
+        packing.with_user(self.buyer).transit_step = 'customs'
+        self.assertEqual((packing.list_stage, packing.list_late), ('customs', False))
+        with self.assertRaises(AccessError):
+            packing.with_user(self.picker).transit_step = 'released'
+
     def test_everything_left_is_the_default(self):
         purchase = self.buy({self.goods: 9})
         self.pack(purchase, {self.goods: 5})

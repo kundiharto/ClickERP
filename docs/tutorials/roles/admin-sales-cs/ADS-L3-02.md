@@ -97,6 +97,8 @@ Menu nomor seri hanya tampil bila administrator sudah menyalakan **Nomor Lot & S
 - **Garansi di tiket dihitung sampai tanggal tiketnya dibuat,** jadi tidak berubah selama dikerjakan. Order perbaikannya mengikuti hasil itu.
 - **Mengirim kembali alat yang selesai diservis tidak mengulang garansinya.** Hitungannya tetap dari penjualannya.
 - **Garansi di order perbaikan tidak bisa diganti Gudang maupun agen.** Manajer Layanan mengubahnya lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
+- **Garansi yang diketik sendiri menunggu Manajer Layanan.** Bila tanggal atau lamanya berbeda dari data pengiriman, perbaikannya tercatat berbayar sampai manajer memutuskannya.
+- **Perpanjangan yang sudah dibeli ikut terbaca di tiket.** Lihat [Garansi pelanggan hampir habis: tawarkan perpanjangannya](/help/SLB-L2-06).
 - **Satu barang di satu tiket hanya punya satu perbaikan yang berjalan.** Mengklik **Minta Perbaikan** dua kali tidak membuat order kedua.
 - **Gudang hanya meminta penawaran, tidak mengisi harganya.** Pelanggan yang belum punya sales diteruskan ke Admin Penjualan.
 - **Selama penawarannya masih draf atau baru dikirim, isinya mengikuti order perbaikan.** Suku cadang yang ditambah Gudang ikut masuk.

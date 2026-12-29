@@ -15,6 +15,8 @@ class TestRepairQuote(AssetCommon):
         cls.keeper = new_test_user(cls.env, 'gudang_penawaran', 'base.group_user,' + ('clickerp_roles.role_warehouse' if warehouse else 'stock.group_stock_user'))
         cls.seller = new_test_user(cls.env, 'sales_perbaikan', 'base.group_user,sales_team.group_sale_salesman', name='Sales Perbaikan')
         cls.customer.user_id = cls.seller
+        if 'clickerp.warranty.policy' in cls.env:
+            cls.env['clickerp.warranty.policy']._for(cls.env.company).repair_rule = 'free'       # aturan ini diuji di modul garansi
         cls.work = cls.env['product.product'].create({'name': 'Jasa Bongkar', 'type': 'service', 'list_price': 250_000})
         cls.plain.list_price = 90_000
         cls.stock_in(cls.plain, qty=20)

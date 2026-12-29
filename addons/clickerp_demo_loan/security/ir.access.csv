@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_loan_sales,demo.loan.sales,clickerp.demo.loan,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_loan_sales_read,demo.loan.sales.read,clickerp.demo.loan,sales_team.group_sale_salesman,r,
+access_loan_manager,demo.loan.manager,clickerp.demo.loan,sales_team.group_sale_manager,crud,
+access_loan_stock,demo.loan.stock,clickerp.demo.loan,stock.group_stock_user,r,
+access_loan_company,demo.loan.company,clickerp.demo.loan,,crud,"[('company_id', 'in', company_ids)]"
+access_loan_line_sales,demo.loan.line.sales,clickerp.demo.loan.line,sales_team.group_sale_salesman,crud,"[('loan_id.user_id', '=', user.id)]"
+access_loan_line_sales_read,demo.loan.line.sales.read,clickerp.demo.loan.line,sales_team.group_sale_salesman,r,
+access_loan_line_manager,demo.loan.line.manager,clickerp.demo.loan.line,sales_team.group_sale_manager,crud,
+access_loan_line_stock,demo.loan.line.stock,clickerp.demo.loan.line,stock.group_stock_user,r,
+access_loan_line_company,demo.loan.line.company,clickerp.demo.loan.line,,crud,"[('loan_id.company_id', 'in', company_ids)]"
+access_rule_manager,demo.rule.manager,clickerp.demo.rule,sales_team.group_sale_manager,ru,
+access_rule_company,demo.rule.company,clickerp.demo.rule,,crud,"[('company_id', 'in', company_ids)]"

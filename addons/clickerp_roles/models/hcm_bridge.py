@@ -24,6 +24,7 @@ class HcmOffboarding(models.Model):
         return [
             {'key': 'customer', 'label': _('Pelanggan dan kontak'), 'model': 'res.partner', 'domain': mine, 'critical': True, **own},
             {'key': 'lead', 'label': _('Prospek dan peluang terbuka'), 'model': 'crm.lead', 'domain': [*mine, ('stage_id.is_won', '=', False)], 'critical': True, **own},
+            {'key': 'market_project', 'label': _('Proyek pasar yang dipegangnya'), 'model': 'clickerp.market.project', 'domain': [*mine, ('stage', 'not in', ['fulfilled', 'closed', 'cancelled'])], 'critical': True, **own},
             {'key': 'quotation', 'label': _('Penawaran belum dijawab'), 'model': 'sale.order', 'domain': [*mine, ('state', 'in', ['draft', 'sent'])], 'critical': True, **own},
             {'key': 'order', 'label': _('Pesanan belum dikirim atau ditagih'), 'model': 'sale.order', 'critical': True, **own,
              'domain': [*mine, ('state', '=', 'sale'), '|', ('invoice_status', '=', 'to invoice'), ('delivery_status', 'in', ['pending', 'started', 'partial'])]},

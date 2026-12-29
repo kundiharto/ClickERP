@@ -36,7 +36,7 @@ class StockPicking(models.Model):
     def _compute_dp_note(self):
         for picking in self:
             sale = picking.sale_id
-            waiting = picking.picking_type_code == 'outgoing' and not picking.return_id and picking.state not in ('done', 'cancel') and sale.dp_state in ('to_invoice', 'waiting')
+            waiting = picking.picking_type_code in ('outgoing', 'dropship') and not picking.return_id and picking.state not in ('done', 'cancel') and sale.dp_state in ('to_invoice', 'waiting')
             picking.dp_note = f'{sale.name} ({sale._dp_label().lower()})' if waiting else False
             picking.dp_held = bool(waiting) and not picking.dp_override_reason and self.env['clickerp.sale.control']._for(picking.company_id).dp_hold_delivery
 

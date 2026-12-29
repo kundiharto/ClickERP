@@ -16,7 +16,7 @@ Sebuah rumah sakit membeli empat alat ukur tahun lalu. Kalibrasi tahunannya jatu
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Penjualan ▸ Order ▸ Alat Pelanggan**. Hapus saringan **Perlu Ditawarkan** untuk melihat semua alat.
+1. Buka **Penjualan ▸ Order ▸ Alat Pelanggan**. Hapus saringan **Perlu Ditawarkan** untuk melihat semua alat, termasuk barang yang terdaftar hanya karena garansinya.
 2. Buka satu alat, lalu baca **Jatuh Tempo** dan tab **Ikut Ditawarkan**.
 3. Klik **Buat Penawaran Kalibrasi**. Periksa isinya, lalu batalkan penawarannya. Alatnya kembali ke daftar.
 

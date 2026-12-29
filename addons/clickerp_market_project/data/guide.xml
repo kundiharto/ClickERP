@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_registered" model="clickerp.guide.rule">
+        <field name="code">guide_market_registered</field><field name="model_id" ref="model_clickerp_market_project"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('stage', 'in', ('detected', 'registered')), ('verify_state', 'in', ('none', 'more', 'rejected')), ('parent_id', '=', False)]</field><field name="level">action</field>
+        <field name="title">Lengkapi buktinya, lalu ajukan</field>
+        <field name="body">Sebelum terverifikasi, yang terjaga baru tanggal pencatatannya.</field>
+        <field name="steps">Isi pengguna akhir atau kotanya, dan kebutuhannya.
+Tambahkan bukti: satu pengumuman resmi, atau beberapa catatan kegiatan Anda.
+Klik “Ajukan Pemeriksaan”.</field>
+        <field name="highlight_buttons">action_submit</field>
+    </record>
+    <record id="guide_verify" model="clickerp.guide.rule">
+        <field name="code">guide_market_verify</field><field name="model_id" ref="model_clickerp_market_project"/><field name="scope">record</field><field name="sequence">5</field>
+        <field name="domain">[('verify_state', '=', 'pending'), ('user_id', '!=', uid), ('first_touch_user_id', '!=', uid)]</field><field name="level">warning</field>
+        <field name="title">Menunggu pemeriksaan</field>
+        <field name="body">Diperiksa Manajer Penjualan yang bukan penemu, PJ, atau pengajunya.</field>
+        <field name="steps">Baca buktinya, dan putuskan dugaan proyek ganda bila ada.
+Klik “Verifikasi”, atau tulis catatannya lalu minta bukti tambahan.</field>
+        <field name="highlight_buttons">action_verify</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+    </record>
+    <record id="guide_running" model="clickerp.guide.rule">
+        <field name="code">guide_market_running</field><field name="model_id" ref="model_clickerp_market_project"/><field name="scope">record</field><field name="sequence">20</field>
+        <field name="domain">[('stage', 'in', ('qualified', 'development', 'procurement'))]</field><field name="level">info</field>
+        <field name="title">Permintaan yang masuk dicocokkan sendiri</field>
+        <field name="body">Bila pemenangnya menghubungi sales lain, sales itu tetap melayaninya, dan Anda dikabari. Nama penemunya tidak hilang.</field>
+        <field name="steps">Isi nomor pengadaan dan tonggak berikutnya supaya kecocokannya tepat dan pengingatnya pas.</field>
+    </record>
+    <record id="guide_market_match" model="clickerp.guide.rule">
+        <field name="code">guide_market_match</field><field name="model_id" ref="model_clickerp_market_match"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'open')]</field><field name="level">info</field>
+        <field name="title">Dugaan yang perlu dijawab</field>
+        <field name="body">Menautkan tidak mengganti siapa yang melayani pelanggannya.</field>
+        <field name="steps">Baca sebabnya, lalu jawab termasuk proyek ini atau bukan. Yang sudah dijawab tidak ditanyakan lagi.</field>
+    </record>
+    <record id="guide_market_handover" model="clickerp.guide.rule">
+        <field name="code">guide_market_handover</field><field name="model_id" ref="model_clickerp_market_handover"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'pending')]</field><field name="level">info</field>
+        <field name="title">Pergantian PJ menunggu keputusan</field>
+        <field name="body">Diputuskan Manajer Penjualan yang bukan PJ lama, calon PJ, atau pengajunya. Penemu proyeknya tidak berubah.</field>
+        <field name="steps">Penyetujunya memutuskan dari aplikasi Persetujuan.</field>
+    </record>
+</odoo>

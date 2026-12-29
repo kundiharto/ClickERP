@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sekali saat pemasangan, supaya pilihan Administrator sesudahnya tidak ditimpa. -->
+<odoo noupdate="1">
+    <function model="res.groups" name="_clickerp_turn_on_warnings"/>
+</odoo>

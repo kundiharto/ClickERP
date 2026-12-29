@@ -86,6 +86,12 @@ class TestHcmOffboarding(HcmCase):
             self.assertEqual(line.decision, 'keep' if rule == 'wait' else 'done')
             record.unlink()
 
+    def test_market_project_moves_but_its_finder_stays(self):
+        project = self.env['clickerp.market.project'].with_user(self.staff_user).sudo().create({'name': 'Proyek Uji', 'city': 'Solo', 'need': 'timbangan', 'user_id': self.staff_user.id})
+        record = self.scanned()
+        record.impact_ids.filtered(lambda i: i.key == 'market_project').action_transfer()
+        self.assertEqual((project.user_id, project.first_touch_user_id), (self.boss_user, self.staff_user))
+
     def test_company_may_credit_the_heir(self):
         self.env['hcm.policy']._for(self.company).commission_leaver_credit = 'heir'
         move = self._unpaid()

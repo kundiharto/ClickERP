@@ -8,6 +8,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `11.19 WIB` · **Proyek dan tender bisa dicatat sebelum pembelinya diketahui.** Bila pemenangnya nanti menghubungi sales lain, sistem mengenalinya, dan nama penemunya tetap tersimpan. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar)
+- `11.19 WIB` · **Satu proyek bisa punya beberapa paket, peserta, dan penanggung jawab.** Mengganti PJ-nya perlu persetujuan, dan proyek yang lama tanpa kegiatan ditinjau atasannya. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar)
+- `11.19 WIB` · **Garansi tiap barang yang pernah dikirim terdaftar sendiri di Kartu Garansi.** Sales diingatkan 30 hari sebelum habis dan menawarkan perpanjangannya dengan satu klik. Unit pengganti mewarisi sisa garansi unit lama. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+- `11.19 WIB` · **Barang bisa dikirim pemasok langsung ke pelanggan.** Centang di baris penawaran, PO-nya disiapkan, dan resi, nomor seri, serta bukti terimanya dicatat Pembelian. [Panduan](docs/modul/penjualan-layanan.md#kirim-langsung)
+- `11.19 WIB` · **Unit demo yang dipinjam pelanggan tercatat dan diingatkan kembalinya.** Tidak lagi terhitung siap jual, dan bisa langsung dijual bila pelanggannya cocok. [Panduan](docs/modul/penjualan-layanan.md#pinjaman-demo)
 - `08.41 WIB` · **Pelanggan terlindungi setelah ditawari dan setelah membeli.** Sales lain yang menawarinya diberi tahu siapa PJ-nya dan sampai kapan. Lamanya dan akibatnya diatur di Kendali Penjualan. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
 - `08.41 WIB` · **Mengganti PJ pelanggan perlu persetujuan orang yang tidak berkepentingan.** Penyetuju melihat keadaan pelanggannya dan boleh memilih PJ lain. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
 - `08.41 WIB` · **Pelanggan dari karyawan yang keluar tidak lagi terlewat.** Penerusnya langsung melayani, dan Penjualan menetapkan PJ tetapnya. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
@@ -31,6 +36,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `11.19 WIB` · **Garansi yang diketik sendiri di tiket menunggu keputusan Manajer Layanan** bila berbeda dari data pengirimannya. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+- `11.19 WIB` · **Packing list impor menyebut forwarder dan posisinya:** tiba di pelabuhan, proses bea cukai, atau menuju gudang. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
+- `11.19 WIB` · **Peringatan yang ditulis di produk sekarang tampil saat barangnya dimasukkan ke penawaran dan PO.** [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - `10.50 WIB` · **Waktu pembekuan alamat di penawaran, faktur, pembelian, dan pengiriman kini memakai jam setempat.** Sebelumnya tertulis tujuh jam lebih awal dari WIB.
 - `10.50 WIB` · **Pesan hasil impor kontak, rekonsiliasi otomatis, dan tempel banyak baris tidak lagi kehilangan spasi.**
 - `09.35 WIB` · **Sisa tagihan di faktur dan tagihan pemasok tidak lagi tertimpa angkanya.** Judul kolom di Transaksi Ganda kini berbahasa Indonesia, dan Jejak Audit gaji menulis “Kosong” untuk nilai yang tadinya tidak ada.

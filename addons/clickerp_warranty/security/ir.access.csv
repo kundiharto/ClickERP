@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_warranty_policy_service,warranty.policy.service,clickerp.warranty.policy,clickerp_helpdesk.group_helpdesk_manager,ru,
+access_warranty_policy_sales,warranty.policy.sales,clickerp.warranty.policy,sales_team.group_sale_manager,ru,
+access_warranty_policy_company,warranty.policy.company,clickerp.warranty.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_warranty_extension_sales,warranty.extension.sales,clickerp.warranty.extension,sales_team.group_sale_salesman,r,
+access_warranty_extension_helpdesk,warranty.extension.helpdesk,clickerp.warranty.extension,clickerp_helpdesk.group_helpdesk_user,r,
+access_warranty_extension_quality,warranty.extension.quality,clickerp.warranty.extension,clickerp_quality.group_quality_user,r,
+access_warranty_extension_company,warranty.extension.company,clickerp.warranty.extension,,crud,"[('company_id', 'in', company_ids)]"
+access_warranty_grant_service,warranty.grant.service,clickerp.warranty.grant,clickerp_helpdesk.group_helpdesk_manager,cru,"[('create_uid', '=', user.id)]"
+access_warranty_grant_sales,warranty.grant.sales,clickerp.warranty.grant,sales_team.group_sale_manager,cru,"[('create_uid', '=', user.id)]"

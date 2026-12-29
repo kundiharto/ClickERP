@@ -247,7 +247,8 @@ CODE_RULES = {
     'pi_repeated_unmet_demand': ('Permintaan berulang tak terpenuhi', 'product'), 'pi_content_stale': ('Konten perlu diperbarui', 'marketing'), 'pi_publication_broken': ('Halaman rusak', 'marketing'), 'pi_product_link_broken': ('Tautan produk rusak', 'marketing'),
     'pi_presence_missing': ('Produk belum tampil di website', 'marketing'), 'pi_unpublish_pending': ('Halaman menunggu diturunkan', 'marketing'), 'currency_feed_problem': ('Kurs gagal diperbarui', 'finance'), 'pi_dossier_incomplete': ('Data produk belum lengkap', 'product'),
     'pi_spec_impact_open': ('Dampak perubahan spesifikasi', 'product'), 'vendor_claims_waiting': ('Klaim pemasok belum dijawab', 'purchase'),
-    'calibration_due': ('Alat standar mendekati jadwal kalibrasi', 'operation'), 'recal_due': ('Alat pelanggan perlu dikalibrasi ulang', 'sales')}
+    'calibration_due': ('Alat standar mendekati jadwal kalibrasi', 'operation'), 'recal_due': ('Alat pelanggan perlu dikalibrasi ulang', 'sales'),
+    'warranty_ending': ('Garansi barang pelanggan segera habis', 'sales')}
 
 
 class InsightRule(models.Model):

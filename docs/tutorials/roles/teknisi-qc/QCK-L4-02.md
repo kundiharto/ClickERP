@@ -27,7 +27,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, clickerp_quality.g
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penjualan ▸ Order ▸ Alat Pelanggan. Daftarnya terisi setelah Manajer Penjualan mengatur jarak kalibrasi satu kategori."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
@@ -58,7 +58,7 @@ Sebuah rumah sakit membeli empat alat ukur tahun lalu. Kalibrasi tahunannya jatu
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Penjualan ▸ Order ▸ Alat Pelanggan**. Hapus saringan **Perlu Ditawarkan** untuk melihat semua alat.
+1. Buka **Penjualan ▸ Order ▸ Alat Pelanggan**. Hapus saringan **Perlu Ditawarkan** untuk melihat semua alat, termasuk barang yang terdaftar hanya karena garansinya.
 2. Buka satu alat, lalu baca **Jatuh Tempo** dan tab **Ikut Ditawarkan**.
 3. Klik **Buat Penawaran Kalibrasi**. Periksa isinya, lalu batalkan penawarannya. Alatnya kembali ke daftar.
 

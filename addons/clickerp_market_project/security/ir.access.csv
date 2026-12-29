@@ -1,0 +1,22 @@
+id,name,model_id,group_id/id,operation,domain
+access_project_own,market.project.own,clickerp.market.project,sales_team.group_sale_salesman,crud,"['|', '|', '|', ('user_id', '=', user.id), ('first_touch_user_id', '=', user.id), ('member_ids', 'in', user.id), ('parent_id.user_id', '=', user.id)]"
+access_project_package,market.project.package,clickerp.market.project,sales_team.group_sale_salesman,r,"['|', ('package_ids.user_id', '=', user.id), ('package_ids.member_ids', 'in', user.id)]"
+access_project_open,market.project.open,clickerp.market.project,sales_team.group_sale_salesman,r,"[('company_id.clickerp_market_open', '=', True)]"
+access_project_manager,market.project.manager,clickerp.market.project,sales_team.group_sale_manager,crud,
+access_project_company,market.project.company,clickerp.market.project,,crud,"[('company_id', 'in', company_ids)]"
+access_party_own,market.party.own,clickerp.market.party,sales_team.group_sale_salesman,crud,"[('project_id', 'access', 'write')]"
+access_party_read,market.party.read,clickerp.market.party,sales_team.group_sale_salesman,r,"[('project_id', 'access', 'read')]"
+access_evidence_own,market.evidence.own,clickerp.market.evidence,sales_team.group_sale_salesman,crud,"[('project_id', 'access', 'write')]"
+access_match_read,market.match.read,clickerp.market.match,sales_team.group_sale_salesman,r,"['|', '|', '|', ('asker_id', '=', user.id), ('holder_id', '=', user.id), ('project_id', 'access', 'read'), ('twin_id', 'access', 'read')]"
+access_match_company,market.match.company,clickerp.market.match,,crud,"[('company_id', 'in', company_ids)]"
+access_board_sales,market.board.sales,clickerp.market.board,sales_team.group_sale_salesman,r,
+access_board_company,market.board.company,clickerp.market.board,,crud,"[('company_id', 'in', company_ids)]"
+access_handover_own,market.handover.own,clickerp.market.handover,sales_team.group_sale_salesman,r,"['|', '|', ('submitter_id', '=', user.id), ('old_id', '=', user.id), ('new_id', '=', user.id)]"
+access_handover_manager,market.handover.manager,clickerp.market.handover,sales_team.group_sale_manager,ru,
+access_handover_company,market.handover.company,clickerp.market.handover,,crud,"[('company_id', 'in', company_ids)]"
+access_rule_manager,market.rule.manager,clickerp.market.rule,sales_team.group_sale_manager,ru,
+access_rule_company,market.rule.company,clickerp.market.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_winner,market.winner,clickerp.market.winner,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_reason,market.reason,clickerp.market.reason,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_party_company,market.party.company,clickerp.market.party,,crud,"[('project_id.company_id', 'in', company_ids)]"
+access_evidence_company,market.evidence.company,clickerp.market.evidence,,crud,"[('project_id.company_id', 'in', company_ids)]"

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_policy" model="clickerp.guide.rule">
+        <field name="code">guide_warranty_policy</field>
+        <field name="model_id" ref="model_clickerp_warranty_policy"/>
+        <field name="scope">record</field>
+        <field name="domain">[('extension_product_id', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Pilih jasa perpanjangannya</field>
+        <field name="body">Garansi sudah tercatat tanpa ini. Jasanya hanya diperlukan saat perpanjangan ditawarkan.</field>
+        <field name="steps">Buat jasa, misalnya “Perpanjangan Garansi 1 Tahun”, lengkap dengan harganya.
+Pilih di “Jasa Perpanjangan Bawaan”.</field>
+    </record>
+    <record id="guide_unit_ending" model="clickerp.guide.rule">
+        <field name="code">guide_warranty_ending</field>
+        <field name="model_id" ref="clickerp_customer_calibration.model_clickerp_customer_unit"/>
+        <field name="scope">record</field>
+        <field name="sequence">12</field>
+        <field name="domain">[('warranty_state', 'in', ['soon']), ('extension_open', '=', False), ('extension_skip', '=', False)]</field>
+        <field name="level">action</field>
+        <field name="title">Garansinya segera habis</field>
+        <field name="body">Barang lain milik pelanggan ini yang garansinya juga segera habis ikut masuk ke satu penawaran.</field>
+        <field name="steps">Klik “Tawarkan Perpanjangan”, periksa harganya, lalu kirim.
+Pelanggannya tidak berminat? Klik “Tidak Diperpanjang”.</field>
+        <field name="highlight_buttons">action_offer_extension</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="guide_warranty_extension" model="clickerp.guide.rule">
+        <field name="code">guide_warranty_extension</field><field name="model_id" ref="model_clickerp_warranty_extension"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'quoted')]</field><field name="level">info</field>
+        <field name="title">Menunggu pelanggan menyetujui</field>
+        <field name="body">Garansinya bertambah sendiri setelah pesanannya dikonfirmasi.</field>
+        <field name="steps">Lanjutkan dari penawarannya. Tidak ada yang perlu diisi di sini.</field>
+    </record>
+    <!-- Barang yang terdaftar hanya karena garansinya tidak perlu diminta jadwal kalibrasi. -->
+    <record id="clickerp_customer_calibration.guide_unit_none" model="clickerp.guide.rule"><field name="domain">[('step', '=', 'none'), ('warranty_end', '=', False)]</field></record>
+</odoo>

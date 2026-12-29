@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loan_form" model="ir.ui.view">
+        <field name="name">clickerp.demo.loan.form</field><field name="model">clickerp.demo.loan</field>
+        <field name="arch" type="xml">
+            <form string="Pinjaman Demo">
+                <header>
+                    <button name="action_prepare" type="object" string="Siapkan" class="btn-primary" invisible="state != 'draft' or not mine_to_change"/>
+                    <button name="action_return" type="object" string="Unit Kembali" class="btn-primary" invisible="state != 'out' or returning or sold or not mine_to_change"/>
+                    <button name="action_quote" type="object" string="Jadi Dibeli" class="btn-secondary" invisible="state != 'out' or returning or not mine_to_change"/>
+                    <button name="%(action_receipt)d" type="action" string="Cetak Tanda Terima" class="btn-secondary" invisible="state in ('draft', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="state not in ('draft', 'ready') or not mine_to_change" confirm="Batalkan pinjaman ini?" confirm-label="Ya, Batalkan" cancel-label="Kembali"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,out,done"/>
+                </header>
+                <sheet>
+                    <field name="returning" invisible="1"/><field name="sold" invisible="1"/><field name="mine_to_change" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_pickings" type="object" class="oe_stat_button" icon="local_shipping" invisible="not picking_count" groups="stock.group_stock_user"><field name="picking_count" widget="statinfo" string="Transfer"/></button>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not late_days">Sudah lewat <field name="late_days" class="oe_inline"/> hari dari tanggal kembalinya.</div>
+                    <div class="alert alert-info" role="status" invisible="not returning">Transfer baliknya menunggu diterima Gudang.</div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="partner_id" readonly="state != 'draft'"/><field name="user_id" widget="many2one_avatar_user"/><field name="note" placeholder="Misalnya: uji coba di laboratorium mutu"/></group>
+                        <group><field name="date_out" readonly="state != 'draft'"/><field name="date_back" readonly="state in ('done', 'cancel')"/><field name="order_id" invisible="not order_id"/><field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                    <field name="line_ids" nolabel="1" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="tracking" column_invisible="1"/>
+                            <field name="product_id" options="{'no_create': True}"/><field name="lot_id" options="{'no_create': True}" readonly="tracking == 'none'"/><field name="qty"/><field name="condition" placeholder="Tas, charger, buku manual"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_loan_list" model="ir.ui.view">
+        <field name="name">clickerp.demo.loan.list</field><field name="model">clickerp.demo.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="late_days" decoration-muted="state in ('done', 'cancel')">
+                <field name="name"/><field name="partner_id"/><field name="line_ids" widget="many2many_tags" string="Unit"/><field name="user_id" widget="many2one_avatar_user"/>
+                <field name="date_out" optional="show"/><field name="date_back"/><field name="late_days" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'ready'" decoration-warning="state == 'out'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loan_search" model="ir.ui.view">
+        <field name="name">clickerp.demo.loan.search</field><field name="model">clickerp.demo.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/><field name="name"/><field name="line_ids" string="Barang atau Nomor Seri" filter_domain="['|', ('line_ids.product_id', 'ilike', self), ('line_ids.lot_id', 'ilike', self)]"/><field name="user_id"/>
+                <filter name="open" string="Belum Selesai" domain="[('state', 'in', ('draft', 'ready', 'out'))]"/>
+                <filter name="late" string="Lewat Tanggal Kembali" domain="[('state', '=', 'out'), ('date_back', '&lt;', 'today')]"/>
+                <filter name="mine" string="Pinjaman Saya" domain="[('user_id', '=', uid)]"/>
+                <group><filter name="by_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/><filter name="by_user" string="Sales" context="{'group_by': 'user_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_loan" model="ir.actions.act_window">
+        <field name="name">Pinjaman Demo</field><field name="res_model">clickerp.demo.loan</field><field name="view_mode">list,form</field><field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada unit demo yang dipinjam</p><p>Klik Baru, pilih pelanggan dan unitnya. Tanggal kembalinya terisi sendiri.</p></field>
+    </record>
+    <record id="view_rule_form" model="ir.ui.view">
+        <field name="name">clickerp.demo.rule.form</field><field name="model">clickerp.demo.rule</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Pinjaman Demo" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1></div>
+                    <group><group string="Lamanya"><field name="days"/><field name="max_days"/><field name="remind_days"/></group><group string="Lokasinya"><field name="source_id" options="{'no_create': True}" placeholder="Stok gudang utama"/><field name="location_id"/></group></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_rule" model="ir.actions.server">
+        <field name="name">Aturan Pinjaman Demo</field><field name="model_id" ref="model_clickerp_demo_rule"/><field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+        <field name="state">code</field><field name="code">action = model._open()</field>
+    </record>
+    <menuitem id="menu_loan" name="Pinjaman Demo" parent="sale.sale_order_menu" action="action_loan" sequence="32" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_loan_stock" name="Pinjaman Demo" parent="stock.menu_stock_transfers" action="action_loan" sequence="40" groups="stock.group_stock_user"/>
+    <menuitem id="menu_rule" name="Pinjaman Demo" parent="sale.menu_sale_config" action="action_rule" sequence="17" groups="sales_team.group_sale_manager"/>
+</odoo>

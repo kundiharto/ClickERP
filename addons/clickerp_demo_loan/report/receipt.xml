@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_receipt" model="ir.actions.report">
+        <field name="name">Tanda Terima Pinjaman</field><field name="model">clickerp.demo.loan</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_demo_loan.report_receipt</field><field name="binding_model_id" ref="model_clickerp_demo_loan"/>
+        <field name="print_report_name">'Tanda Terima %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+    <template id="report_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Tanda Terima Pinjaman Unit Demo</h2>
+                        <p>Nomor <b t-out="o.name"/></p>
+                        <table class="table table-borderless table-sm">
+                            <tr><td style="width:28%">Peminjam</td><td><b t-out="o.partner_id.display_name"/></td></tr>
+                            <tr><td>Dipinjam</td><td><span t-field="o.date_out"/> sampai <b t-field="o.date_back"/></td></tr>
+                            <tr t-if="o.note"><td>Keperluan</td><td t-out="o.note"/></tr>
+                            <tr><td>Penanggung jawab</td><td t-out="o.user_id.name"/></tr>
+                        </table>
+                        <table class="table table-sm">
+                            <thead><tr><th>Unit</th><th>Nomor Seri</th><th class="text-end">Jumlah</th><th>Kelengkapan</th></tr></thead>
+                            <tbody><tr t-foreach="o.line_ids" t-as="l"><td t-out="l.product_id.display_name"/><td t-out="l.lot_id.name or '-'"/><td class="text-end" t-out="'%g' % l.qty"/><td t-out="l.condition or '-'"/></tr></tbody>
+                        </table>
+                        <p>Unit ini milik <t t-out="o.company_id.name"/> dan dipinjamkan untuk dicoba. Mohon dikembalikan dalam keadaan lengkap paling lambat pada tanggal di atas.</p>
+                        <table class="table table-borderless mt-5"><tr><td class="text-center">Diserahkan oleh<br/><br/><br/><br/>( ............................ )</td><td class="text-center">Diterima oleh<br/><br/><br/><br/>( ............................ )</td></tr></table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

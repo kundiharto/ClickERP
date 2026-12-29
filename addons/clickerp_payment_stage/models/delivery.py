@@ -12,7 +12,7 @@ class StockPicking(models.Model):
     @api.depends('state', 'picking_type_code', 'return_id', 'sale_id.state', 'sale_id.pay_stage_ids.state', 'sale_id.pay_stage_strict', 'dp_override_reason')
     def _compute_stage_note(self):
         for picking in self:
-            order, active = picking.sale_id, picking.picking_type_code == 'outgoing' and not picking.return_id and picking.state not in ('done', 'cancel')
+            order, active = picking.sale_id, picking.picking_type_code in ('outgoing', 'dropship') and not picking.return_id and picking.state not in ('done', 'cancel')
             none = self.env['clickerp.sale.stage']
             held = order._stage_unpaid(held=True) if active and order else none
             unpaid = (order._stage_unpaid() if active and order else none) | held

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_purchase_direct" model="clickerp.guide.rule">
+        <field name="code">guide_purchase_direct</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="scope">record</field>
+        <field name="sequence">8</field>
+        <field name="domain">[('state', '=', 'purchase'), ('picking_ids', 'any', [('picking_type_id.code', '=', 'dropship'), ('state', 'not in', ('done', 'cancel'))])]</field>
+        <field name="level">action</field>
+        <field name="title">Dikirim pemasok langsung ke pelanggan</field>
+        <field name="body">Barangnya tidak lewat gudang, jadi Anda yang mencatat perjalanannya. Sales membacanya di pesanannya.</field>
+        <field name="steps">Pemasok sudah mengirim? Klik “Kiriman ke Pelanggan”, isi resinya, lalu “Baru Dikirim”.
+Sudah sampai? Isi tanggal, nomor seri, dan bukti terimanya, lalu “Sudah Diterima Pelanggan”.</field>
+        <field name="highlight_buttons">action_direct_receive</field>
+        <field name="group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
+    </record>
+</odoo>

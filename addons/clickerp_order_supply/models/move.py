@@ -62,7 +62,7 @@ class StockMove(models.Model):
         self.ensure_one()
         if not self.purchase_line_id:
             return 'incoming'
-        return 'shipped' if self.picking_id.packing_list_id.list_stage == 'shipped' else 'ordered'
+        return 'shipped' if self.picking_id.packing_list_id.list_stage in ('shipped', 'port', 'customs', 'released') else 'ordered'
 
     def _supply_left(self):
         """Yang belum disisihkan, dalam satuan produk."""

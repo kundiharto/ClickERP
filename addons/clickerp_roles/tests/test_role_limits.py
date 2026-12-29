@@ -30,6 +30,14 @@ class TestRoleLimits(TransactionCase):
         return cls.env['res.users'].with_context(no_reset_password=True).create({
             'name': name, 'login': 'batas_' + name, 'email': name + '@example.com', 'group_ids': [Command.set([cls.env.ref('clickerp_roles.' + r).id for r in roles])]})
 
+    def test_product_warning_is_shown(self):
+        self.product.sale_line_warn_msg = 'Produk ini akan dihentikan'
+        self.product.purchase_line_warn_msg = 'Minimal pesan 10'
+        order = self.as_('sales', 'sale.order').create({'partner_id': self.customer.id, 'order_line': [Command.create({'product_id': self.product.id})]})
+        self.assertIn('dihentikan', order.sale_warning_text)
+        purchase = self.as_('supply', 'purchase.order').create({'partner_id': self.vendor.id, 'order_line': [Command.create({'product_id': self.product.id})]})
+        self.assertIn('Minimal pesan 10', purchase.purchase_warning_text)
+
     def test_every_visible_menu_can_be_opened(self):
         """Menu yang menjalankan tindakan server menuntut hak mengubah, kecuali kelompoknya ditulis di tindakannya."""
         refused = []

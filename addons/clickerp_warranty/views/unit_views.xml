@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_grant_form" model="ir.ui.view">
+        <field name="name">clickerp.warranty.grant.form</field>
+        <field name="model">clickerp.warranty.grant</field>
+        <field name="arch" type="xml">
+            <form string="Perpanjang Tanpa Biaya">
+                <group><field name="unit_id"/><field name="months"/><field name="reason" placeholder="Misalnya: kompensasi servis yang terlambat"/></group>
+                <footer><button name="action_confirm" type="object" string="Perpanjang" class="btn-primary"/><button string="Batal" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_unit_form" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.form.warranty</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="inherit_id" ref="clickerp_customer_calibration.view_unit_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='step']" position="before">
+                <button name="action_offer_extension" type="object" string="Tawarkan Perpanjangan" invisible="not id or not active or extension_open or warranty_state == 'none'" groups="sales_team.group_sale_salesman"/>
+            </xpath>
+            <xpath expr="//group[@name='due']" position="before">
+                <group string="Garansi" name="warranty">
+                    <field name="extension_open" invisible="1"/><field name="extension_skip" invisible="1"/>
+                    <field name="warranty_state" widget="badge" decoration-success="warranty_state == 'valid'" decoration-warning="warranty_state == 'soon'" decoration-danger="warranty_state == 'expired'"/>
+                    <field name="warranty_end" invisible="not warranty_end"/>
+                    <field name="warranty_start"/>
+                    <field name="warranty_months"/>
+                    <field name="warranty_source" invisible="not warranty_source"/>
+                    <field name="replaces_id" invisible="not replaces_id"/>
+                    <button name="action_skip_extension" type="object" string="Tidak Diperpanjang" class="btn-link p-0" colspan="2" invisible="warranty_state != 'soon' or extension_open or extension_skip" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_grant_extension" type="object" string="Perpanjang Tanpa Biaya" class="btn-link p-0" colspan="2" invisible="not id" groups="clickerp_helpdesk.group_helpdesk_manager,sales_team.group_sale_manager"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Perpanjangan Garansi" name="extensions" invisible="not extension_ids">
+                    <field name="extension_ids" nolabel="1" readonly="1">
+                        <list no_open="1"><field name="given_on"/><field name="months"/><field name="order_name"/><field name="granted_by"/><field name="reason"/><field name="state" widget="badge"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_unit_list_warranty" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.list.warranty</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="warranty_end, id" decoration-muted="not active">
+                <header>
+                    <button name="action_offer_extension" type="object" string="Tawarkan Perpanjangan" groups="sales_team.group_sale_salesman"/>
+                    <button name="action_skip_extension" type="object" string="Tidak Diperpanjang" groups="sales_team.group_sale_salesman"/>
+                </header>
+                <field name="active" column_invisible="1"/>
+                <field name="partner_id"/><field name="product_id"/><field name="serial"/><field name="qty" optional="show"/>
+                <field name="delivered_on" optional="hide"/><field name="warranty_start" optional="show"/><field name="warranty_months" optional="hide"/><field name="warranty_end"/>
+                <field name="warranty_state" widget="badge" decoration-success="warranty_state == 'valid'" decoration-warning="warranty_state == 'soon'" decoration-danger="warranty_state == 'expired'"/>
+                <field name="extension_open" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="order_name" optional="hide"/><field name="warranty_source" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_unit_search" model="ir.ui.view">
+        <field name="name">clickerp.customer.unit.search.warranty</field>
+        <field name="model">clickerp.customer.unit</field>
+        <field name="inherit_id" ref="clickerp_customer_calibration.view_unit_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='due']" position="before">
+                <filter name="warranty_soon" string="Garansi Segera Habis" domain="[('warranty_state', 'in', ['soon'])]"/>
+                <filter name="warranty_valid" string="Masih Garansi" domain="[('warranty_state', 'in', ['soon', 'valid'])]"/>
+                <filter name="warranty_expired" string="Garansi Habis" domain="[('warranty_state', 'in', ['expired'])]"/>
+                <filter name="extended" string="Pernah Diperpanjang" domain="[('extension_ids.state', '=', 'active')]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='by_month']" position="after">
+                <filter name="by_warranty_month" string="Bulan Garansi Habis" context="{'group_by': 'warranty_end:month'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_warranty" model="ir.actions.act_window">
+        <field name="name">Kartu Garansi</field>
+        <field name="res_model">clickerp.customer.unit</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_unit_list_warranty')}), (0, 0, {'view_mode': 'form', 'view_id': ref('clickerp_customer_calibration.view_unit_form')})]"/>
+        <field name="domain">[('warranty_end', '!=', False)]</field>
+        <field name="context">{'search_default_warranty_valid': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada garansi yang tercatat</p><p>Daftarnya diisi setiap malam dari pengiriman yang masa garansinya tertulis. Buka Aturan Garansi untuk mengisinya sekarang.</p></field>
+    </record>
+    <menuitem id="menu_warranty_sale" name="Kartu Garansi" parent="sale.sale_order_menu" action="action_warranty" sequence="31" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_warranty_helpdesk" name="Kartu Garansi" parent="clickerp_helpdesk.menu_helpdesk_root" action="action_warranty" sequence="18"/>
+</odoo>

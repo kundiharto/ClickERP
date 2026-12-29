@@ -26,6 +26,8 @@ class UnitCommon(AssetCommon):
         cls.plain.product_tmpl_id.recal_skip = True
         cls.bulk = cls.env['product.product'].create({'name': 'Termometer Tanpa Seri', 'type': 'consu', 'is_storable': True, 'categ_id': cls.categ.id})
         cls.service = cls.env['product.product'].create({'name': 'Jasa Kalibrasi Uji', 'type': 'service', 'list_price': 650000})
+        if 'clickerp.warranty.policy' in cls.env:
+            cls.env['clickerp.warranty.policy']._for(cls.env.company).track = 'off'      # yang diuji di sini hanya karena kalibrasinya
         cls.policy = cls.env['clickerp.recal.policy']._for(cls.env.company)
         cls.policy.write({'service_product_id': cls.service.id, 'ahead_days': 60, 'history_months': 36, 'remind': True})
         cls.customer.user_id = cls.sales

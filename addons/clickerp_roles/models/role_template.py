@@ -17,6 +17,15 @@ class ResGroups(models.Model):
     role_deny = fields.Text('Tidak Boleh')
 
     @api.model
+    def _clickerp_turn_on_warnings(self):
+        """Pesan peringatan di produk dan kontak tampil bagi semua orang. Administrator tetap bisa mematikannya di Pengaturan."""
+        everyone = self.env.ref('base.group_user')
+        for xmlid in ('sale.group_warning_sale', 'purchase.group_warning_purchase'):
+            group = self.env.ref(xmlid, raise_if_not_found=False)
+            if group and group not in everyone.implied_ids:
+                everyone.sudo().implied_ids = [(4, group.id)]
+
+    @api.model
     def _clickerp_open_optional_apps(self):
         """Hak baca pimpinan untuk aplikasi pilihan. Tidak ditulis di ir.access.csv karena modelnya belum tentu ada."""
         group = self.env.ref('clickerp_roles.group_business_view')

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_form" model="ir.ui.view">
+        <field name="name">clickerp.market.project.form</field><field name="model">clickerp.market.project</field>
+        <field name="arch" type="xml">
+            <form string="Proyek Pasar">
+                <header>
+                    <button name="action_verify" type="object" string="Verifikasi" class="btn-primary" invisible="not can_verify"/>
+                    <button name="action_need_more" type="object" string="Perlu Bukti Tambahan" class="btn-secondary" invisible="not can_verify"/>
+                    <button name="action_reject" type="object" string="Tolak" class="btn-secondary" invisible="not can_verify"/>
+                    <button name="action_submit" type="object" string="Ajukan Pemeriksaan" class="btn-primary" invisible="stage != 'registered' or confirmed"/>
+                    <button name="action_develop" type="object" string="Mulai Pengembangan" class="btn-primary" invisible="stage not in ('qualified', 'dormant') or not confirmed"/>
+                    <button name="action_procure" type="object" string="Masuk Pengadaan" class="btn-secondary" invisible="stage not in ('qualified', 'development', 'dormant') or not confirmed"/>
+                    <button name="action_award" type="object" string="Ada Pemenang" class="btn-secondary" invisible="stage not in ('qualified', 'development', 'procurement')"/>
+                    <button name="action_execute" type="object" string="Mulai Pelaksanaan" class="btn-secondary" invisible="stage != 'awarded'"/>
+                    <button name="action_close" type="object" string="Tutup" class="btn-secondary" invisible="stage not in ('awarded', 'execution', 'fulfilled')"/>
+                    <button name="action_reopen" type="object" string="Buka Lagi" class="btn-secondary" invisible="not (stage == 'cancelled' and not merged_into_id or stage == 'dormant' and not confirmed)"/>
+                    <button name="action_sleep" type="object" string="Tidurkan" class="btn-secondary" invisible="stage not in ('registered', 'qualified', 'development', 'procurement')"/>
+                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="stage in ('fulfilled', 'closed', 'cancelled')"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="registered,qualified,development,procurement,awarded,execution"/>
+                </header>
+                <sheet>
+                    <field name="can_verify" invisible="1"/><field name="confirmed" invisible="1"/>
+                    <div class="alert alert-secondary" role="status" invisible="not merged_into_id">Digabung ke <field name="merged_into_id" class="oe_inline"/>.</div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_leads" type="object" class="oe_stat_button" icon="handshake" invisible="not id"><span>Peluang</span></button>
+                        <button name="action_open_orders" type="object" class="oe_stat_button" icon="description" invisible="not id"><field name="sold_total" widget="statinfo" string="Dipesan"/></button>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not match_open"><field name="match_open" class="oe_inline"/> permintaan mungkin termasuk proyek ini. Putuskan di tab Kecocokan.</div>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya: Alat laboratorium RSUD, tahap 2"/></h1><field name="code" class="text-muted"/></div>
+                    <group>
+                        <group>
+                            <field name="end_user_id" options="{'no_quick_create': True}"/>
+                            <field name="end_user_name" invisible="end_user_id" placeholder="Bila belum ada di Kontak"/>
+                            <field name="city"/>
+                            <field name="need" placeholder="Alat apa, berapa, dan syarat pentingnya"/>
+                            <field name="fiscal_year"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="id"/>
+                            <button name="action_change_owner" type="object" string="Ganti PJ" class="btn-link p-0" colspan="2" invisible="not id or stage in ('closed', 'cancelled')"/>
+                            <field name="first_touch_user_id" widget="many2one_avatar_user" invisible="not id"/>
+                            <field name="co_finder_ids" widget="many2many_tags_avatar" invisible="not co_finder_ids"/>
+                            <field name="member_ids" widget="many2many_tags_avatar" options="{'no_create': True}"/>
+                            <field name="guard" invisible="not id"/>
+                            <field name="verify_state" invisible="not id" widget="badge" decoration-success="verify_state == 'verified'" decoration-warning="verify_state in ('pending', 'more')" decoration-danger="verify_state == 'rejected'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pengadaan dan Nilai" name="tender">
+                            <group>
+                                <group><field name="segment" widget="radio"/><field name="tender_system" placeholder="SPSE, e-Katalog, atau portal perusahaan"/><field name="tender_no"/><field name="aliases" placeholder="Satu sebutan per baris"/></group>
+                                <group><field name="currency_id" invisible="1"/><field name="value" invisible="package_ids"/><field name="value_total" invisible="not package_ids"/><field name="milestone" placeholder="Misalnya: pembukaan penawaran"/><field name="milestone_on"/><field name="review_on" invisible="not id"/><field name="last_touch" invisible="not id"/></group>
+                            </group>
+                        </page>
+                        <page string="Bukti" name="evidence">
+                            <p class="text-muted">Dokumen pengadaan yang belum diumumkan dan penawaran pesaing tidak boleh disimpan di sini.</p>
+                            <field name="evidence_ids" nolabel="1"><list editable="bottom"><field name="date"/><field name="kind"/><field name="source_class"/><field name="name"/><field name="link"/><field name="attachment_ids" widget="many2many_binary" optional="show"/><field name="user_id" optional="hide"/></list></field>
+                            <group invisible="verify_state == 'none'"><field name="verify_note" readonly="not can_verify" placeholder="Wajib diisi bila menolak atau meminta bukti tambahan"/><field name="verified_by" invisible="not verified_by"/><field name="verified_on" invisible="not verified_on"/></group>
+                        </page>
+                        <page string="Pihak Terkait" name="party">
+                            <field name="party_ids" nolabel="1"><list editable="bottom"><field name="partner_id" options="{'no_quick_create': True}"/><field name="role"/><field name="proven"/><field name="source"/><field name="cleared" readonly="0" groups="sales_team.group_sale_manager"/></list></field>
+                        </page>
+                        <page string="Paket" name="package" invisible="parent_id">
+                            <field name="package_ids" nolabel="1" context="{'default_end_user_id': end_user_id, 'default_end_user_name': end_user_name, 'default_city': city, 'default_fiscal_year': fiscal_year, 'default_segment': segment, 'default_tender_system': tender_system}">
+                                <list editable="bottom" open_form_view="1"><field name="currency_id" column_invisible="1"/><field name="name" string="Nama Paket"/><field name="need"/><field name="tender_no"/><field name="user_id" widget="many2one_avatar_user" readonly="id"/><field name="value" sum="Jumlah"/><field name="stage" widget="badge"/></list>
+                            </field>
+                        </page>
+                        <page string="Kecocokan" name="match" invisible="not match_view_ids">
+                            <field name="match_view_ids" nolabel="1" readonly="1">
+                                <list no_open="1"><field name="kind"/><field name="inquiry_id" optional="show"/><field name="lead_id" optional="hide"/><field name="project_name" optional="hide"/><field name="twin_name"/><field name="asker_id" widget="many2one_avatar_user"/><field name="level" width="125px" widget="badge" decoration-success="level == 'exact'" decoration-info="level == 'high'"/><field name="reasons"/><field name="state" width="165px" widget="badge"/>
+                                    <button name="action_link" type="object" string="Termasuk" invisible="state != 'open'"/><button name="action_other" type="object" string="Bukan" invisible="state != 'open'"/></list>
+                            </field>
+                        </page>
+                        <page string="Riwayat PJ" name="ownership"><field name="ownership_timeline" nolabel="1" readonly="1"/></page>
+                    </notebook>
+                    <p class="text-muted small">Penemu dan PJ hanya mengatur koordinasi dan pengakuan di dalam perusahaan. Ini bukan hak atas proyek, instansi, atau pengadaannya.</p>
+                    <field name="parent_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_project_list" model="ir.ui.view">
+        <field name="name">clickerp.market.project.list</field><field name="model">clickerp.market.project</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="stage in ('closed', 'cancelled')">
+                <field name="code" optional="show"/><field name="name"/><field name="end_user_id" optional="show"/><field name="city" optional="show"/><field name="currency_id" column_invisible="1"/><field name="value_total" sum="Jumlah"/>
+                <field name="user_id" widget="many2one_avatar_user"/><field name="first_touch_user_id" widget="many2one_avatar_user" optional="show"/><field name="milestone_on" optional="show"/><field name="review_on" optional="show" widget="remaining_days"/>
+                <field name="verify_state" optional="hide" widget="badge"/><field name="stage" widget="badge" decoration-info="stage in ('qualified', 'development', 'procurement')" decoration-success="stage in ('awarded', 'execution', 'fulfilled')" decoration-warning="stage in ('checking', 'dormant')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_project_kanban" model="ir.ui.view">
+        <field name="name">clickerp.market.project.kanban</field><field name="model">clickerp.market.project</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage" records_draggable="0" group_create="0" quick_create="0">
+                <field name="currency_id"/>
+                <progressbar field="verify_state" colors='{"verified": "success", "pending": "warning", "rejected": "danger"}' sum_field="value_total"/>
+                <templates><t t-name="card"><field name="name" class="fw-bold"/><field name="end_user_id" class="small"/><div class="small text-muted"><field name="city"/></div><div class="d-flex justify-content-between mt-2"><field name="value_total" widget="monetary"/><field name="user_id" widget="many2one_avatar_user"/></div></t></templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_project_pivot" model="ir.ui.view">
+        <field name="name">clickerp.market.project.pivot</field><field name="model">clickerp.market.project</field>
+        <field name="arch" type="xml">
+            <pivot sample="1"><field name="first_touch_user_id" type="row"/><field name="stage" type="col"/><field name="value_total" type="measure"/></pivot></field>
+    </record>
+    <record id="view_project_search" model="ir.ui.view">
+        <field name="name">clickerp.market.project.search</field><field name="model">clickerp.market.project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Nama, Sebutan Lain, atau Nomor" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('aliases', 'ilike', self), ('tender_no', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="end_user_id" filter_domain="['|', ('end_user_id', 'ilike', self), ('end_user_name', 'ilike', self)]"/><field name="party_ids" string="Pihak Terkait" filter_domain="[('party_ids.partner_id', 'ilike', self)]"/><field name="user_id"/><field name="city"/>
+                <filter name="top" string="Tanpa Paketnya" domain="[('parent_id', '=', False)]"/>
+                <separator/>
+                <filter name="running" string="Berjalan" domain="[('stage', 'not in', ('fulfilled', 'closed', 'cancelled'))]"/>
+                <separator/>
+                <filter name="mine" string="Saya PJ-nya" domain="[('user_id', '=', uid)]"/><filter name="found" string="Saya Penemunya" domain="[('first_touch_user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="pending" string="Menunggu Pemeriksaan" domain="[('verify_state', '=', 'pending')]"/>
+                <filter name="no_winner" string="Belum Ada Pemenang" domain="[('party_ids', 'not any', [('role', '=', 'winner')])]"/>
+                <filter name="review" string="Waktunya Ditinjau" domain="[('review_on', '&lt;=', 'today')]"/><filter name="dormant" string="Tidur" domain="[('stage', '=', 'dormant')]"/>
+                <filter name="to_match" string="Ada Kecocokan" domain="[('match_ids.state', '=', 'open')]"/>
+                <group><filter name="by_stage" string="Tahap" context="{'group_by': 'stage'}"/><filter name="by_user" string="PJ" context="{'group_by': 'user_id'}"/><filter name="by_finder" string="Penemu" context="{'group_by': 'first_touch_user_id'}"/><filter name="by_year" string="Tahun Anggaran" context="{'group_by': 'fiscal_year'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_project" model="ir.actions.act_window">
+        <field name="name">Proyek Pasar</field><field name="res_model">clickerp.market.project</field><field name="view_mode">list,kanban,form,pivot</field><field name="context">{'search_default_top': 1, 'search_default_running': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada proyek yang tercatat</p><p>Catat proyek begitu Anda mengetahuinya, walau pembelinya belum jelas. Nama Anda tersimpan sebagai penemunya.</p></field>
+    </record>
+    <record id="view_board_list" model="ir.ui.view">
+        <field name="name">clickerp.market.board.list</field><field name="model">clickerp.market.board</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="name"/><field name="segment"/><field name="city"/><field name="fiscal_year"/><field name="stage" widget="badge"/><field name="user_id" widget="many2one_avatar_user"/></list></field>
+    </record>
+    <record id="view_board_search" model="ir.ui.view">
+        <field name="name">clickerp.market.board.search</field><field name="model">clickerp.market.board</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="city"/><field name="user_id"/><group><filter name="by_user" string="PJ" context="{'group_by': 'user_id'}"/><filter name="by_stage" string="Tahap" context="{'group_by': 'stage'}"/></group></search></field>
+    </record>
+    <record id="action_board" model="ir.actions.act_window">
+        <field name="name">Daftar Proyek Perusahaan</field><field name="res_model">clickerp.market.board</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada proyek</p><p>Lihat di sini sebelum mendaftarkan proyek baru. Isinya hanya terbuka bagi anggotanya; hubungi PJ-nya bila Anda perlu ikut.</p></field>
+    </record>
+    <record id="view_match_list" model="ir.ui.view">
+        <field name="name">clickerp.market.match.list</field><field name="model">clickerp.market.match</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="project_name"/><field name="holder_id" widget="many2one_avatar_user"/><field name="kind"/><field name="inquiry_id"/><field name="lead_id" optional="show"/><field name="twin_name" optional="show"/><field name="asker_id" widget="many2one_avatar_user"/>
+                <field name="level" width="125px" widget="badge" decoration-success="level == 'exact'" decoration-info="level == 'high'"/><field name="reasons"/><field name="state" width="165px" widget="badge"/>
+                <button name="action_link" type="object" string="Termasuk Proyek Ini" invisible="state != 'open'"/><button name="action_other" type="object" string="Bukan" invisible="state != 'open'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_match_search" model="ir.ui.view">
+        <field name="name">clickerp.market.match.search</field><field name="model">clickerp.market.match</field>
+        <field name="arch" type="xml">
+            <search><field name="project_name"/><filter name="open" string="Belum Diputuskan" domain="[('state', '=', 'open')]"/><filter name="twin" string="Proyek Ganda" domain="[('kind', '=', 'twin')]"/><group><filter name="by_project" string="Proyek" context="{'group_by': 'project_id'}"/></group></search></field>
+    </record>
+    <record id="action_match" model="ir.actions.act_window">
+        <field name="name">Kecocokan Proyek</field><field name="res_model">clickerp.market.match</field><field name="view_mode">list</field><field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada yang perlu diputuskan</p><p>Permintaan yang mirip proyek terdaftar tampil di sini. Menautkannya tidak mengganti siapa yang melayani pelanggannya.</p></field>
+    </record>
+    <menuitem id="menu_market" name="Proyek Pasar" parent="crm.crm_menu_sales" sequence="25" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_project" name="Proyek" parent="menu_market" action="action_project" sequence="10"/>
+    <menuitem id="menu_match" name="Kecocokan" parent="menu_market" action="action_match" sequence="20"/>
+    <menuitem id="menu_board" name="Daftar Proyek Perusahaan" parent="menu_market" action="action_board" sequence="30"/>
+</odoo>

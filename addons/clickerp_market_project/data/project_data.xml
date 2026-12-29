@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_project" model="ir.sequence"><field name="name">Proyek Pasar</field><field name="code">clickerp.market.project</field><field name="prefix">PRY-%(year)s-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="activity_project" model="mail.activity.type"><field name="name">Proyek pasar</field><field name="icon">flag</field><field name="res_model">clickerp.market.project</field></record>
+    <record id="category_handover" model="clickerp.approval.category"><field name="name">Pergantian PJ Proyek</field><field name="has_reference">optional</field><field name="approval_minimum">1</field><field name="company_id" eval="False"/></record>
+    <record id="cron_match" model="ir.cron">
+        <field name="name">Proyek Pasar: cocokkan permintaan lama</field><field name="model_id" ref="model_clickerp_market_project"/><field name="state">code</field><field name="code">model._cron_match()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field><field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:40:00')"/>
+    </record>
+    <record id="cron_review" model="ir.cron">
+        <field name="name">Proyek Pasar: tinjau yang sudah waktunya</field><field name="model_id" ref="model_clickerp_market_project"/><field name="state">code</field><field name="code">model._cron_review()</field>
+        <field name="interval_number">1</field><field name="interval_type">days</field><field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:20:00')"/>
+    </record>
+</odoo>

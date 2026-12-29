@@ -23,7 +23,7 @@ required_permissions: [hr_holidays.group_hr_holidays_responsible]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pengajuan berstatus Akan Disetujui di Cuti ▸ Manajemen ▸ Cuti."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

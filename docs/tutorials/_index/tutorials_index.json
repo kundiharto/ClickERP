@@ -330,11 +330,25 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/crm/"
    }
   },
+  "clickerp_demo_loan": {
+   "name": "Pinjaman Demo",
+   "chapter": {
+    "title": "Penawaran dan pesanan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
+   }
+  },
   "clickerp_documents": {
    "name": "Dokumen",
    "chapter": {
     "title": "Dokumen",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/dokumen/"
+   }
+  },
+  "clickerp_dropship": {
+   "name": "Kirim Langsung dari Pemasok",
+   "chapter": {
+    "title": "Penawaran dan pesanan",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/penawaran-dan-pesanan/"
    }
   },
   "clickerp_duplicate_guard": {
@@ -475,6 +489,13 @@
    "chapter": {
     "title": "Pengguna, peran, dan keamanan masuk",
     "url": "https://kundiharto.github.io/ClickERP/mulai/pengguna-dan-peran/"
+   }
+  },
+  "clickerp_market_project": {
+   "name": "Proyek Pasar",
+   "chapter": {
+    "title": "Prospek dan CRM",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/crm/"
    }
   },
   "clickerp_marketing_automation": {
@@ -790,6 +811,13 @@
    "chapter": {
     "title": "Otomasi pemasaran",
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/otomasi-pemasaran/"
+   }
+  },
+  "clickerp_warranty": {
+   "name": "Kartu Garansi",
+   "chapter": {
+    "title": "Helpdesk",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/helpdesk/"
    }
   },
   "clickerp_website_crm": {
@@ -1560,6 +1588,138 @@
    "searchable_text": "slb l2 04 harga di bawah batas ajukan diskon sebelum mengirim pelanggan menawar rendah dan sales tidak tahu apakah harganya masih boleh dilepas masukkan yang diminta lihat langsung ke penyetuju bila b2b industri manajer direksi khusus nego persetujuan penawaran penjualan order pengajuan clickerp quotation pi pricing approvals product intelligence mesin dikerjakan oleh staf dibantu dipakai saat penawarannya dikirim harus sudah ada draf berisi produk hasil akhir baru tercatat menulis kalau turun sepuluh persen saya pesan hari ini menjawab bisa lewat telepon kemudian bertanya ternyata menarik ucapannya atau perusahaan menjual rugi 1 buka satu milik anda lalu klik 2 ketik kecil baris statusnya naikkan pelan sampai berubah menjadi perlu 3 tutup jendelanya tanpa mengajukan isi barisnya untuk semua sekaligus baca status setiap berlaku berarti 4 terapkan selesai 5 pilih alasan tulis catatan 6 tunggu keputusannya setelah disetujui barunya masuk sendiri riwayat siap kirim estafet permintaannya muncul pekerjaan memutuskan mengubah min jumlah dulu memilih setujui tolak dengan keputusan mengikat adalah angka lebih diajukan lagi banyak pakai lama tetap selama menunggu itu termasuk tadinya karena diputuskan layar mengingatkan diskonnya email whatsapp bahwa pesannya memakai mengirimnya termin dp minimum tertahan ikut dalam jendela sama catatannya wajib keduanya membatalkan pengajuannya supaya menyamai pesaing meminta rujukannya dari mana melihat biaya labanya tampil hanya atasannya juga terjadi penyebab dilakukan terkirim diklik peringatan kuning terlanjur kabari tombol hilang pitanya batal diubah terbaru ditolak terlalu tawarkan barang pengganti minta jawaban sekarang belum membuka hubungi penyetujunya jangan menjanjikan pita sedang pdf sebutkan dipahami orang"
   },
   {
+   "id": "SLB-L2-05",
+   "title": "Barang dikirim pemasok langsung ke pelanggan",
+   "summary": "Tandai barisnya di penawaran. PO disiapkan sendiri, dan posisinya terlihat di pesanan sampai pelanggan menerima.",
+   "problem": "Posisi barang yang tidak lewat gudang hanya diketahui Pembelian, dan nomor serinya tidak tercatat.",
+   "primary_role": "sales-b2b",
+   "related_roles": [
+    "purchasing"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_dropship",
+    "sale",
+    "purchase"
+   ],
+   "tags": [
+    "kirim langsung",
+    "dropship",
+    "pemasok",
+    "resi",
+    "bukti terima",
+    "nomor seri"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pilih produk yang sudah punya pemasok dan lama kirim di data latihan.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Penawaran",
+    "Pembelian ▸ Order ▸ Permintaan Penawaran"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Penawaran",
+     "url": "/odoo/sales",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "sale.menu_sale_quotations",
+     "action_xmlid": "sale.action_quotations_with_onboarding"
+    },
+    {
+     "label": "Buka Permintaan Penawaran",
+     "url": "/odoo/purchase",
+     "required_permissions": [
+      "clickerp_roles.group_business_view",
+      "purchase.group_purchase_manager",
+      "purchase.group_purchase_user"
+     ],
+     "menu_xmlid": "purchase.menu_purchase_rfq",
+     "action_xmlid": "purchase.purchase_rfq"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l2 05 barang dikirim pemasok langsung ke pelanggan posisi yang tidak lewat gudang hanya diketahui pembelian dan nomor serinya tercatat tandai barisnya di penawaran po disiapkan sendiri posisinya terlihat pesanan sampai menerima sales b2b industri purchasing sourcing kirim dropship resi bukti terima seri penjualan order permintaan clickerp sale purchase dari peran tugasnya alur ini menandai mengabari staf mengonfirmasi lalu mencatat terimanya dipakai saat besar atau jauh lebih cepat lokasi hasil akhirnya terkirim tanpa pernah masuk stok luar pulau memesan alat berat mengirimnya berarti dua kali ongkos telepon mencatatnya berkas bertanya tahu barangnya sudah mana 1 buat untuk satu produk punya 2 tampilkan kolom centang lihat status stoknya berubah menjadi indent 3 konfirmasi minta membuka draf nya daftar klik tombol kanan baris mengikuti lama seperti biasa pemasoknya tersedia dengan alamat sebagai tujuannya estafet drafnya ada harga beli diperiksa sana sebelum dikonfirmasi 4 setelah berangkat kiriman isi baru 5 lagi tanggal diterima nama penerima kabar pesanannya ikut bila mencentang boleh dilihat 6 teruskan resinya nilai pokoknya tetap terhitung tampil garansi mulai bukan datang sebagian dicatat sisanya ditunggu dp belum dibayar meminta menunggu menulis alasan telanjur disimpan karena surat jalan biasanya memuat namanya terjadi penyebab dilakukan ditolak produknya mengisinya bisa diubah tentukan batalkan jumlah sama semua dipisahkan koma diminta mengisi pelunasan disyaratkan tunggu pembayarannya tulis alasannya salah hubungi apa pun tertulis tersimpan"
+  },
+  {
+   "id": "SLB-L2-06",
+   "title": "Garansi pelanggan hampir habis: tawarkan perpanjangannya",
+   "summary": "Anda diingatkan sebelum garansinya habis. Satu klik menyiapkan penawaran untuk semua barang pelanggan itu.",
+   "problem": "Pelanggan baru tahu garansinya habis saat alatnya rusak.",
+   "primary_role": "sales-b2b",
+   "related_roles": [
+    "admin-sales-cs",
+    "manajer-direksi"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_warranty",
+    "sale"
+   ],
+   "tags": [
+    "garansi",
+    "perpanjangan",
+    "habis",
+    "penawaran",
+    "pengingat"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Saring Kartu Garansi dengan Segera Habis. Bila kosong, minta manajer mengisinya dari pengiriman lebih dulu.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Kartu Garansi",
+    "Penjualan ▸ Konfigurasi ▸ Aturan Garansi"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Kartu Garansi",
+     "url": "/odoo/action-clickerp_warranty.action_warranty",
+     "required_permissions": [
+      "clickerp_helpdesk.group_helpdesk_user",
+      "clickerp_roles.group_business_view"
+     ],
+     "menu_xmlid": "clickerp_warranty.menu_warranty_helpdesk",
+     "action_xmlid": "clickerp_warranty.action_warranty"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 4,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l2 06 garansi pelanggan hampir habis tawarkan perpanjangannya baru tahu garansinya saat alatnya rusak anda diingatkan sebelum satu klik menyiapkan penawaran untuk semua barang itu sales b2b industri admin cs manajer direksi perpanjangan pengingat penjualan order kartu konfigurasi aturan clickerp warranty sale peran tugasnya di alur ini menawarkan atau mencatat bahwa pelanggannya tidak berminat layanan memilih jasa sekali awal dan mengatur pengingatnya dipakai segera hasil akhirnya terjual tertulis jelas diperpanjang menelepon karena dua minggu lalu ada yang pernah memberi perbaikannya jadi berbayar kecewa padahal ia mau membeli seandainya ditawari 1 buka saring 2 baca dari mana masa dihitung 3 lihat apa saja ikut masuk barangnya aktivitas lain milik juga ke periksa harganya kirim seperti biasa setelah dikonfirmasi bertambah sendiri 4 bila supaya lagi estafet perlu dikirim tiket berikutnya langsung membaca pengirimannya memakai lama pesanan produknya menyambung membelinya lebih merugikan angka hanya dikoreksi namanya tercatat unit pengganti mewarisi sisa kecuali perusahaan terjadi penyebab dilakukan meminta jasanya dipilih belum ditentukan minta mengisinya daftar maupun produk melengkapi mengisi ulang pengiriman pesanannya ditolak jumlahnya berbeda memperpanjang sebagian batalkan penawarannya pilih sudah dikembalikan retur divalidasi gudang keluar setiap berakhir dengan tanda tanggal terlihat dibeli"
+  },
+  {
    "id": "SLB-L3-01",
    "title": "Pelanggan menawar tiga kali: Buat Revisi tanpa nomor baru",
    "summary": "Ubah harga penawaran yang sudah terkirim tanpa nomor baru, minta persetujuan diskon, dan pastikan hanya versi terakhir yang bisa disetujui.",
@@ -1852,6 +2012,66 @@
     "friction_refs": []
    },
    "searchable_text": "slb l3 04 sales cuti siapa yang membalas whatsapp pelanggannya pelanggan menunggu jawaban karena nomor penjualan dipegang orang sedang beri rekan satu tim hak sementara untuk mengirim dari dengan batas waktu berakhir sendiri b2b industri manajer direksi delegasi pengganti clickerp wa hub omnicrm dikerjakan oleh atau pengelola dipakai menggantikan saat pemegang sakit bertugas di luar jangkauan harus sudah ada pemiliknya terdaftar dan akun penggantinya dipasangkan hasil akhir dibalas ia kenal seorang lima hari terus pesan ke itu termasuk siap memesan rekannya pribadi bingung percakapannya terpecah tidak tahu apa dijanjikan 1 masuk sebagai lalu buka 2 pilih milik 3 isi besok setelah latihan klik akhiri sekarang data pengirimannya masih mode uji jadi keluar akan tulis janji belum selesai setiap penawaran peluang terbuka estafet sebutkan tanggal diusulkan sedikitnya sehari sebelumnya baru pengguna dititipkan 4 berlaku sampai terakhir cutinya alasannya catatan simpan mana kapan 5 pesanan kirim pesannya dikirim atas nama pemilik dokumen 6 bila kembali lebih cepat delegasinya wajib punya lewat haknya berhenti tanpa perlu diingat bisa memberi kepada dirinya ingin meminta hanya massal boleh tetapi mengubah harga jumlah tetap diubah admin terjadi penyebab dilakukan ini masanya minta membuatnya anda hubungi sebelum mulai menu bukan sampaikan diperpanjang waktunya lama buat tambahannya mendadak titipan langsung membuat membaca riwayat aktif pertama mencoba membuka"
+  },
+  {
+   "id": "SLB-L3-05",
+   "title": "Pelanggan meminjam unit demo",
+   "summary": "Unit yang dipinjam tetap tercatat, tanggal kembalinya diingatkan, dan bisa langsung dijual bila pelanggannya cocok.",
+   "problem": "Unit demo yang dibawa pelanggan masih terlihat siap jual, dan tidak ada yang mengingatkan kembalinya.",
+   "primary_role": "sales-b2b",
+   "related_roles": [
+    "gudang",
+    "manajer-direksi"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L3",
+   "category": "edge_case",
+   "modules": [
+    "clickerp_demo_loan",
+    "sale",
+    "stock"
+   ],
+   "tags": [
+    "demo",
+    "pinjam",
+    "unit contoh",
+    "kembali",
+    "tanda terima"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Pakai satu unit bernomor seri yang ada di stok data latihan.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "Penjualan ▸ Order ▸ Pinjaman Demo",
+    "Inventaris ▸ Operasi ▸ Transfer ▸ Pinjaman Demo"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Pinjaman Demo",
+     "url": "/odoo/action-clickerp_demo_loan.action_loan",
+     "required_permissions": [
+      "stock.group_stock_user"
+     ],
+     "menu_xmlid": "clickerp_demo_loan.menu_loan_stock",
+     "action_xmlid": "clickerp_demo_loan.action_loan"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 5,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slb l3 05 pelanggan meminjam unit demo yang dibawa masih terlihat siap jual dan tidak ada mengingatkan kembalinya dipinjam tetap tercatat tanggal diingatkan bisa langsung dijual bila pelanggannya cocok sales b2b industri gudang logistik manajer direksi pinjam contoh kembali tanda terima penjualan order pinjaman inventaris operasi transfer clickerp loan sale stock peran tugasnya di alur ini mencatat menawarkan pembeliannya staf mengeluarkan memeriksanya saat menyetujui lebih lama dari batasnya dipakai ingin mencoba alat sebelum membeli hasil akhirnya unitnya atau berubah menjadi ke dengan surat jalan tulisan tangan tiga minggu kemudian itu dijanjikan lain karena stok ingat siapa membawanya pernah 1 buat untuk satu bernomor seri lalu klik siapkan 2 akun validasi transfernya 3 buka produknya lagi terhitung baru pilih sudah terisi estafet daftar setelah divalidasi terimanya dicetak simpan ditandatangani anda lewat 4 memeriksa memvalidasi 5 jadi dibeli penawarannya memakai milik perusahaan sampai pesanannya dikonfirmasi dikirim dipinjamkan dua kali hanya oleh termasuk memperpanjang sedikit demi terjadi penyebab dilakukan ditolak bebas sedang tanyakan melewati batas minta mengisinya baliknya disiapkan membatalkan tampil dipesan batalkan dulu dikembalikan dalam keadaan rusak terpakai lapangan keadaannya membuat perbaikan pinjamannya berstatus selesai tanpa kabar"
   },
   {
    "id": "SLB-L4-01",
@@ -2254,6 +2474,98 @@
     "friction_refs": []
    },
    "searchable_text": "slp l2 02 kontrak kalibrasi tahunan buat tagih dan perpanjang jasa berkala terlewat ditagih atau habis tanpa ada yang menawarkan perpanjangan sekali biarkan sistem menagih tiap periode lalu tawarkan sebelum pelanggan mencari penyedia lain sales proyek instansi finance ar ap tax teknisi qc langganan penawaran clickerp subscriptions sale dikerjakan oleh dibantu keuangan memantau pembayaran mengerjakan jasanya dipakai saat setuju memakai sama setiap bulan tahun harus sudah produk bertanda berulang plan penagihannya dibuat hasil akhir faktur terbit ditawarkan waktunya sebuah rumah sakit mengontrak untuk 40 alat pertama lancar karena semua orang ingat kedua memegangnya pindah tidak kontraknya jatuh ke pesaing sadar 1 buka baca kolom berikutnya mrr 2 satu tab tombol di atasnya 3 hapus saringan dalam proses cari berhenti alasan penutupan nya seperti biasa pilih bulanan pesanan hanya isi baris biaya bayar misalnya survei awal boleh ditulis tersendiri mulai bila berjalan hari ini konfirmasi setelah 4 memeriksa menerbitkan 5 tunggu pengingatnya 60 masa berakhir muncul pekerjaan saya 6 dari sana klik membuat baru 7 sesuaikan harganya itu dikirim ikut disalin tulis lagi memang ulang dikonfirmasi lama ditutup sendiri estafet beri tahu meminta nomor po termin khusus otomatis jadi permintaan tercatat tanggal tagihnya sebutkan jadwal kunjungannya daftar alatnya pada kontak mengurus tagihan tempo bergeser hasilnya dicatat masuk memuat dimulai selesai dua kali belum tertagih sengaja sekarang menampilkan jumlahnya dulu jeda kecuali anda memilihnya lanjutkan menanyakannya hilang perpanjangannya batal dikirimi apa pun tetap terlihat milik manajer penjualan diingatkan setahun dihitung mulainya jumlah harinya diatur konfigurasi pengaturan penagihan sampai diperpanjang dijeda gagal ditandai pengecualian penjualnya mendapat aktivitas pernah bisa dibatalkan gunakan tutup alasannya terjadi penyebab dilakukan diklik padahal jadwalnya lebih memintanya banyak sekaligus juga dipilih keliru minta membatalkannya dengan nota kredit pilihan produknya berlangganan tambahkan barisnya tandanya diperbaiki data ditolak pertamanya kosong periksa menambah tengah perlu upsell sisa periodenya sebagian terisi benar harga terbaru lamanya berstatus"
+  },
+  {
+   "id": "SLP-L2-03",
+   "title": "Catat proyek tender sebelum pembelinya diketahui",
+   "summary": "Daftarkan proyeknya beserta bukti, supaya nama Anda tetap tercatat walau pemenangnya nanti menghubungi sales lain.",
+   "problem": "Pemenang tender menghubungi sales lain, dan yang menemukan proyeknya tidak tercatat.",
+   "primary_role": "sales-proyek",
+   "related_roles": [
+    "sales-b2b",
+    "manajer-direksi"
+   ],
+   "department": "Penjualan & Pemasaran",
+   "level": "L2",
+   "category": "variation",
+   "modules": [
+    "clickerp_market_project",
+    "clickerp_pi_inquiry",
+    "crm"
+   ],
+   "tags": [
+    "tender",
+    "proyek",
+    "pengadaan",
+    "instansi",
+    "pemenang",
+    "kontraktor",
+    "penemu",
+    "paket"
+   ],
+   "visibility": "role_restricted",
+   "required_permissions": [
+    "sales_team.group_sale_salesman"
+   ],
+   "status": "verified",
+   "feature_status": "active",
+   "availability": "ready",
+   "review_state": "current",
+   "review_reasons": [],
+   "sandbox_anchor": "Belum ada proyek di data latihan. Buat satu proyek contoh, lalu buat Inquiry yang menyebut pengguna akhir dan kebutuhannya.",
+   "last_verified_at": "2026-12-29",
+   "menu_paths": [
+    "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Proyek",
+    "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Kecocokan",
+    "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Daftar Proyek Perusahaan",
+    "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
+   ],
+   "images": [],
+   "deep_links": [
+    {
+     "label": "Buka Proyek Pasar",
+     "url": "/odoo/action-clickerp_market_project.action_project",
+     "required_permissions": [
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_market_project.menu_project",
+     "action_xmlid": "clickerp_market_project.action_project"
+    },
+    {
+     "label": "Buka Kecocokan Proyek",
+     "url": "/odoo/action-clickerp_market_project.action_match",
+     "required_permissions": [
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_market_project.menu_match",
+     "action_xmlid": "clickerp_market_project.action_match"
+    },
+    {
+     "label": "Buka Daftar Proyek Perusahaan",
+     "url": "/odoo/action-clickerp_market_project.action_board",
+     "required_permissions": [
+      "sales_team.group_sale_salesman"
+     ],
+     "menu_xmlid": "clickerp_market_project.menu_board",
+     "action_xmlid": "clickerp_market_project.action_board"
+    },
+    {
+     "label": "Buka Semua Inquiry",
+     "url": "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry",
+     "required_permissions": [
+      "clickerp_pi_core.group_pi_user"
+     ],
+     "menu_xmlid": "clickerp_pi_inquiry.menu_pi_inquiry_all",
+     "action_xmlid": "clickerp_pi_inquiry.action_pi_inquiry"
+    }
+   ],
+   "friction": {
+    "friction_level": "smooth",
+    "current_step_count": 6,
+    "automation_potential": "partial",
+    "friction_refs": []
+   },
+   "searchable_text": "slp l2 03 catat proyek tender sebelum pembelinya diketahui pemenang menghubungi sales lain dan yang menemukan proyeknya tidak tercatat daftarkan beserta bukti supaya nama anda tetap walau pemenangnya nanti instansi b2b industri manajer direksi pengadaan kontraktor penemu paket crm penjualan pasar kecocokan daftar perusahaan produk intelijen inquiry semua clickerp market project pi product intelligence peran tugasnya di alur ini mencatat menambah mengembangkannya memeriksa buktinya memutuskan dugaan ganda menjawab apakah permintaan ia terima termasuk itu dipakai saat mengetahui sebuah tetapi belum tahu siapa akan membeli hasil akhirnya terverifikasi dengan bisa dihapus enam bulan menemani menyusun kebutuhan alatnya tendernya dimenangkan nomor kantor permintaannya masuk ke tanpa catatan ada berasal dari mengulang awal rekomendasi sudah berikan terpakai 1 buat contoh pengguna akhir kota kebutuhannya lalu tambahkan dua 2 akun menyebut sama 3 lihat pita jawab buka cari bila hubungi pj nya klik baru isi atau kotanya peluang cukup jadikan tab satu pengumuman resmi tautan nomornya diumumkan kegiatan misalnya rapat spesifikasi diminta 4 ajukan pemeriksaan estafet mendapat aktivitas membaca mengklik verifikasi perlu tambahan bukan pengajunya 5 setelah tonggak berikutnya menerima 6 baca melayani pelanggan dikabari begitu ditautkan membagikan disepakati terkunci mengganti penemunya sendiri sistem hanya menduga sebabnya orang lot jelas berbeda berarti datang lebih dulu ikut diperiksa sampai didaftarkan melihat tahap nilainya untuk anggota dokumen penawaran pesaing boleh disimpan memang ketahui pengakuan dalam hak atas pengadaannya terjadi penyebab dilakukan ditolak tautannya lagi terdaftar menampilkan langsung menunggu memutuskannya tidur lama perubahan mulai pengembangan masih berjalan berganti resminya terbit ganti namanya tersimpan sebutan dicocokkan tertulis sebagai terisi setiap cocok dijawab"
   },
   {
    "id": "SLP-L3-01",
@@ -3246,7 +3558,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya minta ke gudang tanpa mengetik ulang sales cs teknisi qc kalibrasi logistik finance ar ap tax klaim helpdesk saya order inventaris produk lot penjualan penawaran clickerp stock repair barang dari peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca meminta manajer mengubah bila ada alasan khusus menawarkan luar staf menerima mengerjakan perbaikannya akuntan menagih dipakai saat melaporkan hasil akhirnya satu dengan keputusan yang punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 menyiapkan berseri sudah dikirim contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa seluruh menu tampil administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih pengiriman baca sampai dasar hitungan tanggal kirim sumber masa periksa keluhannya tertulis berbayar kabari sebelum estafet daftar lengkap lampirannya 4 tiba ordernya cocokkan label konfirmasi 5 setelah selesai catat suku cadang selesaikan atau 6 mengklik drafnya masuk aktivitas berisi jasanya harganya mintalah persetujuan dikerjakan keuangan disetujui ditagih seperti pesanan biasa 7 anda mendapat tiketnya tutup dihitung dibuat jadi berubah selama mengikuti mengirim kembali diservis mengulang hitungannya tetap penjualannya diganti maupun mengubahnya lewat ubah alasannya wajib ditulis berjalan kali membuat kedua mengisi belum diteruskan penawarannya draf baru isinya ditambah ikut pesanannya diubah oleh berbeda selisihnya terjadi penyebab dilakukan ditemukan tanggalnya diketahui tercatat data tanyakan isi ditolak pelanggannya diisi menerimanya salesperson kontaknya jendela peringatan menyelesaikan cadangnya terpakai jumlah lagi segera datanya buktinya tempat lain atas perlakukan menulis beserta sama"
+   "searchable_text": "ads l3 02 alat pelanggan rusak cek garansi lalu buka perbaikan mengaku masih tetapi admin harus mencari faktur dan nomor seri untuk memastikannya ketik serinya di tiket melihat garansinya minta ke gudang tanpa mengetik ulang sales cs teknisi qc kalibrasi logistik finance ar ap tax klaim helpdesk saya order inventaris produk lot penjualan penawaran clickerp stock repair barang dari peran tugasnya alur ini agen layanan mencatat keluhan sebagai membaca meminta manajer mengubah bila ada alasan khusus menawarkan luar staf menerima mengerjakan perbaikannya akuntan menagih dipakai saat melaporkan hasil akhirnya satu dengan keputusan yang punya bukti menelepon alatnya mati menurutnya ia hanya menyebut nama perkiraan bulan beli per karena lama diiyakan saja padahal itu dibeli dua tahun 1 menyiapkan berseri sudah dikirim contoh 2 cari 3 lanjutkan akun sesuai perannya tidak bisa seluruh menu tampil administrator menyalakan pengaturan buat labelnya tulis gejalanya sejak kapan terbaca klik pilih pengiriman baca sampai dasar hitungan tanggal kirim sumber masa periksa keluhannya tertulis berbayar kabari sebelum estafet daftar lengkap lampirannya 4 tiba ordernya cocokkan label konfirmasi 5 setelah selesai catat suku cadang selesaikan atau 6 mengklik drafnya masuk aktivitas berisi jasanya harganya mintalah persetujuan dikerjakan keuangan disetujui ditagih seperti pesanan biasa 7 anda mendapat tiketnya tutup dihitung dibuat jadi berubah selama mengikuti mengirim kembali diservis mengulang hitungannya tetap penjualannya diganti maupun mengubahnya lewat ubah alasannya wajib ditulis diketik sendiri menunggu lamanya berbeda data tercatat memutuskannya perpanjangan ikut lihat hampir habis tawarkan perpanjangannya help slb l2 06 berjalan kali membuat kedua mengisi belum diteruskan penawarannya draf baru isinya ditambah pesanannya diubah oleh selisihnya terjadi penyebab dilakukan ditemukan tanggalnya diketahui tanyakan isi ditolak pelanggannya diisi menerimanya salesperson kontaknya jendela peringatan menyelesaikan cadangnya terpakai jumlah lagi segera datanya buktinya tempat lain atas perlakukan menulis beserta sama"
   },
   {
    "id": "ADS-L4-01",
@@ -6492,7 +6804,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman berstatus Siap. Urutkan menurut tanggal terjadwalnya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
     "Barcode"
@@ -7690,7 +8002,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buka satu alat di Alat Pelanggan, lalu klik Isi Hasil Kalibrasi. Alat standarnya dijadwalkan lebih dulu di Mutu ▸ Kontrol ▸ Alat Standar.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Helpdesk ▸ Kalibrasi ▸ Hasil Kalibrasi",
     "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan",
@@ -7870,7 +8182,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan. Daftarnya terisi setelah Manajer Penjualan mengatur jarak kalibrasi satu kategori.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang",
@@ -7918,7 +8230,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa pernah dikirim terdaftar sendiri sales diingatkan menawarkan kalibrasinya sekali klik teknisi qc admin cs b2b industri pengingat nomor seri penawaran penjualan order konfigurasi helpdesk clickerp customer calibration sale peran tugasnya di alur ini manajer menentukan apa berkala saja menghubungi membuat penawarannya atau agen layanan melengkapi mencatat hasilnya dipakai saat mendekati jadwal hasil akhirnya dihubungi berikutnya terhitung pesan terkirim ke sistem hanya mengingatkan salesnya sebuah rumah sakit membeli empat ukur tahunannya bulan mereka memakai jasa lain 1 buka hapus saringan perlu ditawarkan untuk melihat semua 2 satu baca tab ikut 3 buat periksa isinya batalkan kembali daftar daftarnya masih kosong kerjakan persiapan bawah lebih dulu dengan akun oleh atur kategori isi jarak bulannya misalnya 12 bawahnya centang aksesori larutan pengaturannya pilih bawaan ambil dari pengiriman dua terakhir langsung masuk setiap kali barisnya pekerjaan saya baris berapa pun jumlah hubungi tanyakan apakah sekaligus belum tercatat itu berdekatan dalam draf sama 4 harga jumlahnya kirim konfirmasi setelah setuju statusnya menjadi sudah dipesan estafet tampil 5 catat dikerjakan ikuti panduan help l3 03 laboratorium luar sertifikat berkasnya 6 sertifikatnya bergeser mau tunda hentikan tanggal alasannya diperbarui malam barang tanpa per diretur keluar bila diketahui bertanda retur dihitung selama boleh menyusul tempel beberapa dipisahkan koma dipecah muat barunya menu menampilkan anda semuanya batal kedaluwarsa lagi rekan bisa tawari pengingatnya dimatikan pengaturan begitu juga harinya bawaannya 60 hari terjadi penyebab dilakukan punya mengerjakan persiapannya kategorinya induknya pada produknya ditolak karena jasanya dipilih memilihnya jaraknya diatur tanggalnya khusus membawa dibeli tempat pengirimannya baru terakhirnya atas nama cocokkan label ditunda alasan sehingga temponya diselesaikan"
+   "searchable_text": "qck l4 02 ingatkan pelanggan sebelum kalibrasi tahunan alatnya jatuh tempo alat yang terjual tahun lalu waktunya dikalibrasi ulang tetapi tidak ada tahu unit mana dan milik siapa pernah dikirim terdaftar sendiri sales diingatkan menawarkan kalibrasinya sekali klik teknisi qc admin cs b2b industri pengingat nomor seri penawaran penjualan order konfigurasi helpdesk clickerp customer calibration sale peran tugasnya di alur ini manajer menentukan apa berkala saja menghubungi membuat penawarannya atau agen layanan melengkapi mencatat hasilnya dipakai saat mendekati jadwal hasil akhirnya dihubungi berikutnya terhitung pesan terkirim ke sistem hanya mengingatkan salesnya sebuah rumah sakit membeli empat ukur tahunannya bulan mereka memakai jasa lain 1 buka hapus saringan perlu ditawarkan untuk melihat semua termasuk barang karena garansinya 2 satu baca tab ikut 3 buat periksa isinya batalkan kembali daftar daftarnya masih kosong kerjakan persiapan bawah lebih dulu dengan akun oleh atur kategori isi jarak bulannya misalnya 12 bawahnya centang aksesori larutan pengaturannya pilih bawaan ambil dari pengiriman dua terakhir langsung masuk setiap kali barisnya pekerjaan saya baris berapa pun jumlah hubungi tanyakan apakah sekaligus belum tercatat itu berdekatan dalam draf sama 4 harga jumlahnya kirim konfirmasi setelah setuju statusnya menjadi sudah dipesan estafet tampil 5 catat dikerjakan ikuti panduan help l3 03 laboratorium luar sertifikat berkasnya 6 sertifikatnya bergeser mau tunda hentikan tanggal alasannya diperbarui malam tanpa per diretur keluar bila diketahui bertanda retur dihitung selama boleh menyusul tempel beberapa dipisahkan koma dipecah muat barunya menu menampilkan anda semuanya batal kedaluwarsa lagi rekan bisa tawari pengingatnya dimatikan pengaturan begitu juga harinya bawaannya 60 hari terjadi penyebab dilakukan punya mengerjakan persiapannya kategorinya induknya pada produknya ditolak jasanya dipilih memilihnya jaraknya diatur tanggalnya khusus membawa dibeli tempat pengirimannya baru terakhirnya atas nama cocokkan label ditunda alasan sehingga temponya diselesaikan"
   },
   {
    "id": "PRD-L1-01",
@@ -10931,7 +11243,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan berstatus Akan Disetujui di Cuti ▸ Manajemen ▸ Cuti.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Cuti ▸ Overview"
@@ -16213,6 +16525,9 @@
   "/odoo/action-clickerp_customer_protection.action_interim": [
    "E2E-L3-06"
   ],
+  "/odoo/action-clickerp_demo_loan.action_loan": [
+   "SLB-L3-05"
+  ],
   "/odoo/action-clickerp_documents.action_central": [
    "ITM-L2-05"
   ],
@@ -16393,6 +16708,15 @@
   ],
   "/odoo/action-clickerp_login_security.action_login_policy": [
    "ITM-L3-05"
+  ],
+  "/odoo/action-clickerp_market_project.action_board": [
+   "SLP-L2-03"
+  ],
+  "/odoo/action-clickerp_market_project.action_match": [
+   "SLP-L2-03"
+  ],
+  "/odoo/action-clickerp_market_project.action_project": [
+   "SLP-L2-03"
   ],
   "/odoo/action-clickerp_marketing_automation.action_campaign": [
    "ITM-L4-01"
@@ -16598,7 +16922,8 @@
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_inquiry": [
    "MGT-L4-09",
-   "SLB-L1-01"
+   "SLB-L1-01",
+   "SLP-L2-03"
   ],
   "/odoo/action-clickerp_pi_inquiry.action_pi_unmet": [
    "E2E-L3-05"
@@ -16739,6 +17064,12 @@
   ],
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": [
    "ITM-L4-01"
+  ],
+  "/odoo/action-clickerp_warranty.action_policy": [
+   "SLB-L2-06"
+  ],
+  "/odoo/action-clickerp_warranty.action_warranty": [
+   "SLB-L2-06"
   ],
   "/odoo/action-crm.crm_lead_action_forecast": [
    "SLP-L4-01"
@@ -16937,7 +17268,8 @@
    "PUR-L1-01",
    "PUR-L1-02",
    "PUR-L2-01",
-   "PUR-L2-03"
+   "PUR-L2-03",
+   "SLB-L2-05"
   ],
   "/odoo/purchase-orders": [
    "E2E-L3-01",
@@ -16975,6 +17307,7 @@
    "SLB-L2-02",
    "SLB-L2-03",
    "SLB-L2-04",
+   "SLB-L2-05",
    "SLB-L3-01",
    "SLB-L4-01",
    "SLP-L3-02"
@@ -17079,6 +17412,7 @@
   "/odoo/action-clickerp_customer_calibration.action_unit": "clickerp.customer.unit",
   "/odoo/action-clickerp_customer_calibration.action_unit_sale": "clickerp.customer.unit",
   "/odoo/action-clickerp_customer_protection.action_interim": "res.partner",
+  "/odoo/action-clickerp_demo_loan.action_loan": "clickerp.demo.loan",
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",
@@ -17130,6 +17464,9 @@
   "/odoo/action-clickerp_landed_cost.action_landed_cost": "stock.landed.cost",
   "/odoo/action-clickerp_landed_cost.action_receipts_need_cost": "stock.picking",
   "/odoo/action-clickerp_login_security.action_login_policy": "clickerp.login.policy",
+  "/odoo/action-clickerp_market_project.action_board": "clickerp.market.board",
+  "/odoo/action-clickerp_market_project.action_match": "clickerp.market.match",
+  "/odoo/action-clickerp_market_project.action_project": "clickerp.market.project",
   "/odoo/action-clickerp_marketing_automation.action_campaign": "marketing.campaign",
   "/odoo/action-clickerp_mcp.action_client": "clickerp.mcp.client",
   "/odoo/action-clickerp_mcp.action_connection": "clickerp.mcp.connection",
@@ -17226,6 +17563,8 @@
   "/odoo/action-clickerp_wa_hub.action_wa_preference": "clickerp.wa.contact.preference",
   "/odoo/action-clickerp_wa_marketing.action_wa_approval": "marketing.campaign",
   "/odoo/action-clickerp_wa_marketing.action_wa_auto_control": "clickerp.wa.auto.control",
+  "/odoo/action-clickerp_warranty.action_policy": "clickerp.warranty.policy",
+  "/odoo/action-clickerp_warranty.action_warranty": "clickerp.customer.unit",
   "/odoo/action-crm.crm_lead_action_forecast": "crm.lead",
   "/odoo/action-hr_attendance.action_hr_attendance_settings": "res.config.settings",
   "/odoo/action-hr_holidays.hr_leave_allocation_action_approve_department": "hr.leave.allocation",

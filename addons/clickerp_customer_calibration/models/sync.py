@@ -1,9 +1,14 @@
 """Isi daftar Alat Pelanggan dari pengiriman. Aman dijalankan berulang: yang sudah tercatat tidak dibuat dua kali, dan yang diretur dikeluarkan."""
+import logging
 from collections import defaultdict
 
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+from odoo.fields import Domain
+
+_logger = logging.getLogger(__name__)
+BATCH = 500
 
 
 class CustomerUnit(models.Model):
@@ -18,9 +23,7 @@ class CustomerUnit(models.Model):
     def _sync_deliveries(self, company):
         self = self.sudo().with_company(company).with_context(tracking_disable=True, mail_create_nolog=True, active_test=False)
         Line = self.env['stock.move.line']
-        products = self.env['product.product'].search([('product_tmpl_id.recal_effective', '>', 0)])
-        since = fields.Datetime.now() - relativedelta(months=self.env['clickerp.recal.policy']._for(company).history_months)
-        fresh = Line.search([*Line._delivered_domain(company), ('product_id', 'in', products.ids), ('date', '>=', since)])
+        fresh = Line.search(Domain(Line._delivered_domain(company)) & self._sync_scope(company))
         known = self.search([('company_id', '=', company.id), ('move_line_id', '!=', False)]).grouped('move_line_id')
         lines = (fresh | Line.browse([line.id for line in known])).sorted(lambda l: (l.date, l.id))
         kept, vals_list = self._still_there(lines), []
@@ -39,9 +42,49 @@ class CustomerUnit(models.Model):
                 typed.write(vals)
                 continue
             vals_list.append(vals)
-        units = self.create(vals_list)
-        units._adopt_results()
-        return len(units)
+        return self._add_units(vals_list)
+
+    @api.model
+    def _add_units(self, vals_list):
+        """Dibuat bertahap. Satu baris yang bermasalah dilewati dan dicatat, supaya yang lain tetap terdaftar."""
+        self = self.with_context(serial_whole=True)
+        taken = {(u.product_id.id, u.serial.lower()) for u in self.search([('company_id', '=', self.env.company.id), ('active', '=', True), ('serial', '!=', False)])}
+        clean, count = [], 0
+        for vals in vals_list:
+            key = (vals['product_id'], (vals.get('serial') or '').strip().lower())
+            if key[1] and key in taken:
+                _logger.warning('Alat pelanggan dilewati: nomor seri ganda di produk %s, kiriman %s', key[0], vals.get('picking_name'))
+                continue
+            taken.add(key)
+            clean.append(vals)
+        for start in range(0, len(clean), BATCH):
+            chunk = clean[start:start + BATCH]
+            count += len(self._add_chunk(chunk))
+            if self.env.context.get('ir_cron_progress_id'):
+                self.env['ir.cron']._commit_progress(len(chunk), remaining=len(clean) - start - len(chunk))
+        return count
+
+    def _add_chunk(self, vals_list):
+        try:
+            with self.env.cr.savepoint():
+                units = self.create(vals_list)
+                units._adopt_results()
+                return units
+        except Exception:       # dicoba satu per satu untuk menemukan barisnya
+            if len(vals_list) == 1:
+                _logger.exception('Alat pelanggan tidak bisa didaftarkan dari kiriman %s', vals_list[0].get('picking_name'))
+                return self.browse()
+        units = self.browse()
+        for vals in vals_list:
+            units |= self._add_chunk([vals])
+        return units
+
+    @api.model
+    def _sync_scope(self, company):
+        """Pengiriman mana yang didaftarkan. Modul lain menambah alasannya sendiri dengan `|`."""
+        products = self.env['product.product'].search([('product_tmpl_id.recal_effective', '>', 0)])
+        since = fields.Datetime.now() - relativedelta(months=self.env['clickerp.recal.policy']._for(company).history_months)
+        return Domain('product_id', 'in', products.ids) & Domain('date', '>=', since)
 
     def _still_there(self, lines):
         """{baris pengiriman: jumlah yang masih di pelanggan}. Nomor seri yang kembali atau dikirim lagi kemudian tidak lagi dihitung di kiriman lamanya."""

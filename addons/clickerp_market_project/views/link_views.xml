@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lead_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.market</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside"><button name="action_make_project" type="object" class="oe_stat_button" icon="flag" invisible="not id or not market_readable"><span invisible="market_project_id">Jadikan Proyek</span><span invisible="not market_project_id">Proyek Pasar</span></button></xpath>
+            <xpath expr="//page[@name='extra']//field[@name='source_id']" position="before"><field name="market_project_id" options="{'no_create': True, 'no_open': True}"/></xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="market_readable" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="not market_note"><field name="market_note" nolabel="1"/>
+                    <button name="action_market_link" type="object" string="Termasuk Proyek Itu" class="btn-link p-0 ms-2"/><button name="action_market_other" type="object" string="Bukan" class="btn-link p-0 ms-2"/></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_inquiry_form" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.market</field><field name="model">pi.inquiry</field><field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="status" invisible="not market_note"><field name="market_note" nolabel="1"/>
+                    <button name="action_market_link" type="object" string="Termasuk Proyek Itu" class="btn-link p-0 ms-2"/><button name="action_market_other" type="object" string="Bukan" class="btn-link p-0 ms-2"/></div>
+            </xpath>
+            <xpath expr="//field[@name='owner_id']" position="after"><field name="market_project_id" options="{'no_create': True, 'no_open': True}" invisible="origin != 'customer'"/></xpath>
+        </field>
+    </record>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.market</field><field name="model">sale.order</field><field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='client_order_ref']" position="after"><field name="market_project_id" options="{'no_create': True, 'no_open': True}" groups="sales_team.group_sale_salesman"/></xpath>
+        </field>
+    </record>
+</odoo>

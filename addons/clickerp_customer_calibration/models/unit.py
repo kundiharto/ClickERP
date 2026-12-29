@@ -132,7 +132,8 @@ class CustomerUnit(models.Model):
     def create(self, vals_list):
         texts, clean = [], []
         for vals in vals_list:
-            serials = self._split_text(vals.get('serial'))
+            whole = (vals.get('serial') or '').strip()
+            serials = [whole] if whole and self.env.context.get('serial_whole') else self._split_text(whole)       # nomor dari stok tidak dipecah
             texts.append(serials)
             partner = self.env['res.partner'].browse(vals.get('partner_id')).sudo()
             clean.append({**vals, 'serial': serials[0] if serials else False, **({'partner_id': partner.commercial_partner_id.id, 'contact_id': vals.get('contact_id') or partner.id} if partner else {})})

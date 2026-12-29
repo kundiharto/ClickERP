@@ -16,9 +16,11 @@ from .move import plain
 
 BUYER, STOCK = 'purchase.group_purchase_user', 'stock.group_stock_user'
 READERS = f'{BUYER},{STOCK},clickerp_roles.group_business_view'
-HEADER = {'list_ref', 'waybill_ref', 'etd', 'eta', 'description'}
+HEADER = {'list_ref', 'waybill_ref', 'etd', 'eta', 'description', 'forwarder_id', 'transit_step'}
+ON_THE_WAY = ('shipped', 'port', 'customs', 'released')
 TALK = ('message_', 'activity_', 'website_message_')
-STAGES = [('preparing', 'Disiapkan'), ('shipped', 'Berangkat'), ('arrived', 'Tiba'), ('cancel', 'Batal')]
+TRANSIT = [('port', 'Tiba di Pelabuhan'), ('customs', 'Proses Bea Cukai'), ('released', 'Menuju Gudang')]
+STAGES = [('preparing', 'Disiapkan'), ('shipped', 'Berangkat'), *TRANSIT, ('arrived', 'Tiba'), ('cancel', 'Batal')]
 
 
 class StockPickingBatch(models.Model):
@@ -26,7 +28,9 @@ class StockPickingBatch(models.Model):
 
     packing_list = fields.Boolean('Packing List', readonly=True, copy=False, index=True)
     list_ref = fields.Char('Nomor Packing List', tracking=True, copy=False)
-    waybill_ref = fields.Char('Nomor Resi', tracking=True, copy=False)
+    waybill_ref = fields.Char('Nomor Resi, AWB, atau BL', tracking=True, copy=False)
+    forwarder_id = fields.Many2one('clickerp.expedition', 'Forwarder atau Ekspedisi', tracking=True, copy=False, ondelete='restrict')
+    transit_step = fields.Selection(TRANSIT, 'Posisi Terakhir', tracking=True, copy=False, help='Untuk kiriman impor. Dikosongkan berarti masih di perjalanan. Setiap perubahan tercatat beserta tanggalnya.')
     etd = fields.Date('Berangkat', tracking=True, copy=False)
     eta = fields.Date('Perkiraan Tiba', tracking=True, copy=False, help='Dipakai untuk semua barang di packing list ini, dan langsung terlihat di pesanan pelanggan yang menunggunya.')
     list_picking_ids = fields.One2many('stock.picking', 'packing_list_id', 'Penerimaan', readonly=True, groups=READERS)
@@ -59,7 +63,7 @@ class StockPickingBatch(models.Model):
             if states and states <= {'done', 'cancel'}:
                 packing.state = 'done' if 'done' in states else 'cancel'
 
-    @api.depends('state', 'etd', 'eta', 'list_picking_ids.state')
+    @api.depends('state', 'etd', 'eta', 'transit_step', 'list_picking_ids.state')
     def _compute_list_stage(self):
         for batch in self:
             today = batch.company_id._clickerp_local_day()
@@ -69,9 +73,9 @@ class StockPickingBatch(models.Model):
             elif batch.state == 'cancel':
                 stage = 'cancel'
             else:
-                stage = 'shipped' if 'done' in states or batch.etd and batch.etd <= today else 'preparing'
+                stage = batch.transit_step or ('shipped' if 'done' in states or batch.etd and batch.etd <= today else 'preparing')
             batch.list_stage = stage
-            batch.list_late = bool(stage in ('preparing', 'shipped') and batch.eta and batch.eta < today)
+            batch.list_late = bool(stage not in ('arrived', 'cancel') and batch.eta and batch.eta < today)
 
     @api.depends_context('uid')
     def _compute_list_can_plan(self):
@@ -115,7 +119,7 @@ class StockPickingBatch(models.Model):
             if other and not self.env.user.has_group(STOCK):
                 raise AccessError(self.env._('Pembelian mengubah nomor dan tanggalnya; barangnya diterima oleh Gudang.'))
         out = super().write(vals)
-        if lists and {'etd', 'eta'} & set(vals):
+        if lists and {'etd', 'eta', 'transit_step'} & set(vals):
             lists._packing_dates()
             lists._packing_sync()
         return out
@@ -468,7 +472,7 @@ class PurchaseOrderLine(models.Model):
         if slipped:     # tambahannya masuk ke penerimaan terbuka mana pun, juga yang sudah disusun untuk barang lain
             Batch._packing_take_back(slipped)
         for line, parts in held.items():
-            for packing, product, qty in sorted(parts, key=lambda part: (part[0].list_stage != 'shipped', part[0].eta or fields.Date.to_date('9999-12-31'), part[0].id)):
+            for packing, product, qty in sorted(parts, key=lambda part: (part[0].list_stage not in ON_THE_WAY, part[0].eta or fields.Date.to_date('9999-12-31'), part[0].id)):
                 free = sum(Batch._packing_moves_of(line.order_id).filtered(lambda m: m.purchase_line_id == line and m.product_id == product and not m.picking_id.packing_list_id).mapped('product_qty'))
                 if product.uom_id.compare(min(qty, free), 0) > 0:
                     packing._packing_set({(line, product): min(qty, free)})

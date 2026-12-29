@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_winner_form" model="ir.ui.view">
+        <field name="name">clickerp.market.winner.form</field><field name="model">clickerp.market.winner</field>
+        <field name="arch" type="xml">
+            <form string="Ada Pemenang">
+                <p class="text-muted">Pemenangnya ditambahkan ke Pihak Terkait. Siapa yang melayaninya tidak berubah.</p>
+                <group><field name="project_id" invisible="1"/><field name="partner_id" options="{'no_quick_create': True}"/><field name="source" placeholder="Misalnya: pengumuman di portal pengadaan"/></group>
+                <footer><button name="action_confirm" type="object" string="Simpan" class="btn-primary"/><button string="Batal" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_reason_form" model="ir.ui.view">
+        <field name="name">clickerp.market.reason.form</field><field name="model">clickerp.market.reason</field>
+        <field name="arch" type="xml">
+            <form string="Alasan">
+                <group><field name="project_id" invisible="1"/><field name="kind" invisible="1"/><field name="new_owner_id" widget="many2one_avatar_user" options="{'no_create': True}" invisible="kind != 'owner'" required="kind == 'owner'"/><field name="reason"/></group>
+                <footer><button name="action_confirm" type="object" string="Simpan" class="btn-primary"/><button string="Batal" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

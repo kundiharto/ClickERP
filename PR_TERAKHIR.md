@@ -1,3 +1,20 @@
+# PR_TERAKHIR — Proyek Pasar
+
+- **Modul baru `clickerp_market_project`:** proyek, paket, pihak terkait, dan bukti sebelum pembelinya diketahui. Bukan proyek pelaksanaan. Penemunya memakai kunci pencatat pertama dari `clickerp_ownership`.
+- **Pencocokan** dihitung dari teks tanpa AI dan selalu menyebut sebabnya. Tidak ada yang ditautkan atau digabung tanpa keputusan orang.
+- **Verifikasi dan pergantian PJ** diputuskan orang yang tidak terlibat. Sales lain hanya melihat nama, tahap, dan pemegangnya.
+- **Perlindungan pelanggan:** penjual proyek terverifikasi boleh menawari pihak proyek yang disetujui manajer, dan penawarannya tetap tercatat.
+- **Pemasangan:** `-i clickerp_market_project -u clickerp_roles,clickerp_help`, dan mulai ulang server.
+
+# PR_TERAKHIR — Kartu garansi, kirim langsung, dan pinjaman demo
+
+- **Modul baru `clickerp_warranty`:** memperluas alat pelanggan yang sudah ada (`clickerp.customer.unit`), bukan daftar kedua. Garansinya memakai hitungan yang sama dengan tiket. Perpanjangan ikut saat baris dipecah, alat kembali dari servis, dan unit diganti.
+- **Modul baru `clickerp_dropship`:** memakai rute dan jenis operasi kirim langsung bawaan. Yang ditambahkan: pilihan di baris penawaran, status di pesanan, dan pencatatan terima oleh Pembelian. Penahan DP dan pelunasan ikut berlaku.
+- **Modul baru `clickerp_demo_loan`:** unitnya pindah ke lokasi internal, jadi tetap persediaan perusahaan. Transfer balik dan penjualannya memakai nomor seri pinjaman itu sendiri.
+- **Sinkron alat pelanggan** dibuat bertahap. Satu kiriman yang bermasalah dilewati dan dicatat, tidak menggagalkan sisanya.
+- **Pengujian:** pemasangan 113 modul dari nol tanpa galat, 2.706 uji di 40 modul, ditambah gladi di salinan data dengan jumlah data yang sama sebelum dan sesudahnya. Pengisian 9.480 kartu garansi pertama selesai dalam 9 detik.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_warranty,clickerp_dropship,clickerp_demo_loan -u clickerp_customer_calibration,clickerp_sale_control,clickerp_payment_stage,clickerp_order_supply,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Perlindungan dan pergantian PJ pelanggan
 
 - **Modul baru `clickerp_customer_protection`:** PJ tetap `res.partner.user_id`. Yang baru hanya alasan dan masa berlakunya, dihitung ulang dari penawaran, pesanan, dan faktur, jadi aman dijalankan berkali-kali. Yang berakhir tidak dihapus.

@@ -14,6 +14,9 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Termin Bertahap](#termin-bertahap) | Pembayaran menurut kejadian: saat dikonfirmasi, saat barang siap, sebelum kirim, atau setelah berita acara. |
 | [Konfirmasi Order](#konfirmasi-order) | Data pesanan dicocokkan dan disetujui pelanggan sebelum pesanan dikonfirmasi. |
 | [Pasokan Pesanan](#pasokan-pesanan) | Status tiap barang di pesanan, dan PO yang dibuat langsung dari kebutuhannya. |
+| [Kirim Langsung](#kirim-langsung) | Pemasok mengirim langsung ke pelanggan, tanpa lewat gudang. |
+| [Pinjaman Demo](#pinjaman-demo) | Unit contoh yang dipinjam pelanggan, dan kapan kembalinya. |
+| [Kartu Garansi](#kartu-garansi) | Garansi tiap barang, perpanjangannya, dan unit penggantinya. |
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
@@ -21,6 +24,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
 | [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
 | [Perlindungan Pelanggan](#perlindungan-pelanggan) | Pelanggan terlindungi setelah ditawari atau membeli, dan pergantian PJ-nya disetujui. |
+| [Proyek Pasar](#proyek-pasar) | Tender dan proyek yang ditemukan sales sebelum pembelinya diketahui. |
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
 | [Kalibrasi alat pelanggan](#kalibrasi-alat-pelanggan) | Alat yang pernah dikirim diingatkan, ditawarkan, dan dicatat hasil kalibrasinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
@@ -241,6 +245,7 @@ Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomorny
 - Brosur harus PDF, PNG, JPG, atau WebP, paling besar 25 MB. Lewat WhatsApp, brosur perlu alamat publik ClickERP dan tidak dapat dikirim di jalur resmi di luar 24 jam.
 - Penahan harga tidak mencegah sales mengunduh PDF atau membuka pratinjau. Bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Riwayat menyimpan isi tiap versi, bukan berkas PDF-nya. Perubahan yang terjadi sebelum pembaruan 24 Desember 2026 tidak dapat dipulihkan; penawaran yang saat itu sedang terkirim menjadi versi pertamanya.
+- Peringatan yang ditulis di produk tampil di penawaran begitu barangnya dimasukkan, misalnya “butuh kabel tambahan”. Peringatan untuk pembelian ditulis terpisah dan tampil di PO.
 - Penawaran yang pernah terkirim tidak dapat dihapus, hanya dibatalkan.
 - Email dikirim dari alamat akun salesperson, bukan dari email di Profil Sales.
 
@@ -473,7 +478,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 **Saat pemasok mengirim barangnya: packing list**
 
 1. Centang PO-nya di daftar order pembelian, lalu pilih **Tindakan ▸ Buat Packing List**. Untuk satu PO, tombolnya juga ada di PO itu.
-2. Isi nomor packing list, resi, tanggal berangkat, dan perkiraan tibanya. Semuanya boleh menyusul.
+2. Isi nomor packing list, resi, tanggal berangkat, dan perkiraan tibanya. Semuanya boleh menyusul. Untuk impor, isi juga **Forwarder** dan perbarui **Posisi Terakhir**: tiba di pelabuhan, proses bea cukai, atau menuju gudang.
 3. Kolom **Dikirim** sudah terisi semua sisa. Ubah hanya yang jumlahnya berbeda, lalu klik **Simpan**. Sisanya tetap menunggu di PO masing-masing.
 4. Jadwalnya mundur? Ubah **Perkiraan Tiba**. Pesanan yang menunggunya langsung ikut, dan salesnya dikabari bila barangnya jadi terlambat.
 5. **Gudang** membuka packing list itu dan mengklik **Terima Barang**, atau memindai nomor packing list atau resinya di aplikasi Barcode. Yang kurang kembali menunggu di PO.
@@ -745,6 +750,49 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 - Dokumen lama diisi dari pembuat catatannya, sehingga riwayat sebelum pemasangan tidak ada.
 - Saat dua peluang digabung, pencatat dan PJ keduanya tetap tertulis. Pencatat pertamanya adalah yang lebih dulu mencatat.
 
+## Kirim Langsung
+
+`clickerp_dropship` — Barang dikirim pemasok langsung ke pelanggan, tanpa masuk gudang.
+
+**Letak:** centang **Kirim Langsung** di baris penawaran · tombol **Kiriman ke Pelanggan** di order pembelian
+
+**Cara memakai**
+
+1. Sales menampilkan kolom **Kirim Langsung** lewat tombol kolom di kanan daftar barang, lalu mencentangnya di baris yang bersangkutan. Status stoknya mengikuti lama kirim pemasok, bukan stok gudang.
+2. Saat pesanan dikonfirmasi, draf PO ke pemasoknya sudah siap dengan alamat pelanggan. Pembelian memeriksa dan mengonfirmasinya.
+3. Setelah pemasok berangkat, Pembelian mengklik **Kiriman ke Pelanggan** di PO itu, mengisi nomor resinya, lalu mengklik **Baru Dikirim**.
+4. Setelah pelanggan menerima, isi tanggal terima, nama penerima, nomor seri, dan bukti terimanya, lalu klik **Sudah Diterima Pelanggan**.
+
+**Aturannya**
+
+- Barangnya tidak pernah tercatat masuk stok gudang. Nilai pokoknya tetap terhitung.
+- Sales melihat posisi dan resinya di pesanan, tanpa nama pemasok dan harga beli.
+- Yang datang sebagian dicatat sebagian. Sisanya tetap ditunggu.
+- Bila pelanggan belum membayar DP atau pelunasan yang disyaratkan, Pembelian melihat peringatannya di PO. Barang yang telanjur berangkat tetap bisa dicatat, dengan alasan yang terbaca oleh sales.
+- Bukti terima disimpan Pembelian. Centang **Bukti Boleh Dilihat Sales** hanya bila tidak memuat nama pemasok.
+- Garansinya mulai dari tanggal diterima pelanggan.
+- Produk tanpa pemasok ditolak saat dikonfirmasi, supaya tidak ada pesanan yang tidak dibelikan.
+
+## Pinjaman Demo
+
+`clickerp_demo_loan` — Unit yang dipinjam pelanggan untuk dicoba tetap tercatat milik perusahaan.
+
+**Letak:** Penjualan ▸ Order ▸ Pinjaman Demo · Inventaris ▸ Operasi ▸ Transfer ▸ Pinjaman Demo · aturannya di Penjualan ▸ Konfigurasi ▸ Pinjaman Demo
+
+**Cara memakai**
+
+1. Sales memilih pelanggan dan unitnya, lalu mengklik **Siapkan**. Tanggal kembalinya terisi 14 hari.
+2. Gudang memvalidasi transfernya. Tanda terimanya dicetak dari pinjaman itu.
+3. Sales diingatkan dua hari sebelum tanggal kembali, dan lagi bila sudah lewat.
+4. Bila unitnya kembali, klik **Unit Kembali**. Gudang memeriksa lalu memvalidasi transfernya.
+5. Bila pelanggannya jadi membeli, klik **Jadi Dibeli**. Penawarannya memakai unit yang sudah ada di pelanggan, jadi tidak perlu dikirim ulang.
+
+**Aturannya**
+
+- Unit yang dipinjam tidak terhitung siap jual, dan tidak bisa dipinjamkan dua kali.
+- Lebih dari 30 hari, atau diperpanjang melewatinya, hanya oleh Manajer Penjualan. Lama bawaan, batas, dan pengingatnya bisa diubah.
+- Lokasi asal unit demo bisa dipilih. Bila kosong, diambil dari stok gudang utama.
+
 ## Perlindungan Pelanggan
 
 `clickerp_customer_protection` — Pelanggan tetap dipegang PJ-nya selama masa tertentu, dan mengganti PJ perlu keputusan orang yang tidak berkepentingan.
@@ -796,6 +844,55 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 - Pelanggan yang belum punya PJ bebas diisi. Faktur uang muka dan faktur yang seluruhnya dikembalikan tidak melindungi.
 - Perusahaan induk dan anak di bawahnya dihitung sebagai satu pelanggan.
 - Perlindungan yang berakhir tetap tersimpan beserta sebabnya.
+
+## Proyek Pasar
+
+`clickerp_market_project` — Proyek dan tender dicatat begitu sales mengetahuinya, walau pembelinya belum jelas. Bila pemenangnya nanti menghubungi sales lain, penemunya tetap tercatat.
+
+**Letak:** CRM ▸ Penjualan ▸ Proyek Pasar · aturannya di CRM ▸ Konfigurasi ▸ Proyek Pasar
+
+**Mendaftarkan proyek**
+
+1. Klik **Baru**, lalu isi nama proyek, pengguna akhir atau kotanya, dan kebutuhannya. Dari peluang yang sudah ada, klik **Jadikan Proyek** dan isiannya terbawa.
+2. Tambahkan bukti: satu pengumuman resmi beserta tautan atau nomornya, atau dua catatan kegiatan Anda.
+3. Klik **Ajukan Pemeriksaan**. Manajer Penjualan yang bukan penemu, PJ, atau pengajunya mengklik **Verifikasi**, **Perlu Bukti Tambahan**, atau **Tolak**.
+
+**Bila permintaannya masuk ke sales lain**
+
+- Inquiry dan peluang baru dicocokkan sendiri dengan proyek yang terdaftar: nomor pengadaan, pengguna akhir, kebutuhan, kota, dan tahunnya. Instansi, kota, atau nomor lot yang jelas berbeda berarti proyek lain.
+- Penerimanya melihat pita berisi nama proyek, PJ-nya, dan sebabnya. Ia mengklik **Termasuk Proyek Itu** atau **Bukan**. Yang sudah dijawab tidak ditanyakan lagi.
+- Menautkannya tidak mengganti siapa yang melayani pelanggan itu. PJ proyek dikabari, dan nama penemunya tidak berubah.
+
+**Yang dijaga di tiap tahap**
+
+| Tahap | Perlindungannya |
+|---|---|
+| Terdaftar | Tanggal pencatatannya |
+| Diperiksa | Sementara |
+| Layak, Pengembangan, Pengadaan, Ada Pemenang, Pelaksanaan | Penuh |
+| Terpenuhi, Ditutup, Batal | Pengakuan penemunya |
+
+**Aturannya**
+
+- Satu proyek bisa punya beberapa paket, dan tiap paket punya PJ dan nilainya sendiri. Nilai proyeknya dihitung dari paketnya.
+- Satu proyek bisa punya banyak peserta, kontraktor, dan distributor. Itu wajar, dan bukan data ganda.
+- Dugaan proyek ganda diputuskan Manajer Penjualan yang tidak terlibat, dan verifikasinya menunggu keputusan itu. Yang sudah terverifikasi dipertahankan; bila sama, yang lebih dulu dicatat.
+- Permintaan yang masuk sebelum proyeknya didaftarkan ikut diperiksa, sampai enam bulan ke belakang.
+- Setelah terverifikasi, pengguna akhir dan jenisnya hanya diubah Manajer Penjualan.
+- Mengganti PJ proyek perlu persetujuan. Penemunya tetap, dan PJ lama menjadi anggota.
+- Penjual yang memegang proyek terverifikasi boleh menawari pelanggan sales lain untuk proyek itu, bila pelanggan itu termasuk pihak yang disetujui manajer. PJ pelanggannya tidak berubah, dan penawarannya tetap tercatat.
+- Proyek yang 90 hari tanpa kegiatan masuk tahap Tidur dan ditinjau atasannya. Yang menunggu tonggak tertentu tidak ikut tidur.
+- Dokumen pengadaan yang belum diumumkan dan penawaran pesaing tidak boleh disimpan di sini.
+- Penemu dan PJ hanya mengatur koordinasi dan pengakuan di dalam perusahaan, bukan hak atas proyek atau pengadaannya. Pembagian komisinya belum dihitung dari sini.
+
+| Yang bisa diatur | Pilihan | Bawaan |
+|---|---|---|
+| Terlihat oleh Sales Lain | Hanya anggota, nama dan pemegangnya, atau seluruh isinya | Nama dan pemegangnya |
+| Syarat Terverifikasi | Satu rujukan resmi cukup atau tidak, dan jumlah bukti lainnya | Satu resmi, atau dua bukti lain |
+| Dua Orang Mendaftarkan Proyek yang Sama | Yang lebih dulu, atau keduanya | Yang lebih dulu |
+| Mengganti PJ Proyek | Perlu disetujui, atau bebas | Perlu disetujui |
+| Ditinjau Lagi Setelah | Jumlah hari tiap tahap | 30, 30, dan 45 hari |
+| Menjadi Tidur Setelah | Jumlah hari | 90 hari |
 
 ## Helpdesk
 
@@ -858,6 +955,37 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 - Cuti petugas belum diperhitungkan saat penugasan.
 - Tautan penilaian menampilkan formulir; nilai baru tersimpan setelah pelanggan menekan tombolnya.
 - Live chat dan pemisahan tiket belum tersedia.
+
+## Kartu Garansi
+
+`clickerp_warranty` — Garansi tiap barang yang pernah dikirim tercatat sendiri, dan sales mengetahuinya sebelum habis.
+
+**Letak:** Penjualan ▸ Order ▸ Kartu Garansi · Helpdesk ▸ Kartu Garansi · aturannya di Penjualan ▸ Konfigurasi ▸ Aturan Garansi
+
+**Yang berjalan sendiri**
+
+- Setiap malam, barang bergaransi yang sudah dikirim masuk ke daftar. Masa garansinya dari pesanan, atau dari produknya bila di pesanan tidak tertulis.
+- Sales diingatkan 30 hari sebelum garansi habis. Klik **Tawarkan Perpanjangan**, dan barang lain milik pelanggan itu yang juga segera habis ikut masuk ke satu penawaran.
+- Setelah perpanjangannya dibeli, masa garansinya bertambah tanpa diketik.
+- Tiket membaca garansi dari kartu ini, termasuk yang sudah diperpanjang.
+
+**Bila garansi di tiket diketik sendiri.** Berbeda dari data pengirimannya berarti menunggu keputusan Manajer Layanan. Sebelum diputuskan, perbaikannya tercatat berbayar, dan alasannya tersimpan.
+
+**Mengirim unit pengganti.** Di Klaim, klik **Kirim Pengganti**. Gudang menerima tugas kirimnya, dan unit baru mewarisi sisa garansi unit lama. Jumlahnya tidak bisa melebihi yang dulu dikirim.
+
+**Yang dijaga**
+
+- Masa garansi di pesanan yang barangnya sudah dikirim hanya diubah Manajer Penjualan atau Manajer Layanan.
+- Perpanjangan ikut ke semua nomor seri saat barisnya dipecah, dan tetap berlaku setelah alatnya kembali dari servis.
+- Bila pelanggan hanya memperpanjang sebagian alatnya, batalkan penawarannya, lalu pilih alatnya di Kartu Garansi dan tawarkan lagi.
+
+| Yang bisa diatur | Pilihan | Bawaan |
+|---|---|---|
+| Yang Didaftarkan | Semua barang bergaransi, hanya yang bernomor seri, atau tidak dicatat | Semua |
+| Garansi yang Diketik Sendiri | Diputuskan Manajer Layanan, atau langsung berlaku | Diputuskan manajer |
+| Garansi Perbaikan Tanpa Tiket | Hanya manajer, atau siapa pun yang membuat perbaikan | Hanya manajer |
+| Garansi Unit Pengganti | Sisa garansi unit lama, atau garansi baru | Sisa garansi |
+| Pengingat | Mati atau menyala, jumlah hari, dan harga barang paling rendah | 30 hari, semua harga |
 
 ## Kalibrasi alat pelanggan
 
