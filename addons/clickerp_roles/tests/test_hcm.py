@@ -6,6 +6,7 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.clickerp_hcm.tests.common import HcmCase
+from odoo.addons.clickerp_hcm_commission.models.engine import CommissionFacts
 
 TAGS = ('post_install', '-at_install', 'clickerp_roles')
 HCM_RULES = ('hcm_contract_expiring', 'hcm_probation_review_due', 'hcm_attendance_anomaly_nudge', 'hcm_leave_pending_approval', 'hcm_asset_return_overdue',
@@ -46,6 +47,50 @@ class TestHcmOffboarding(HcmCase):
         self.assertEqual((waiting.sudo().approver_ids.user_id, decided.sudo().approver_ids.user_id, category.approver_ids.user_id), (self.boss_user, self.staff_user, self.boss_user))
         waiting.with_user(self.boss_user).action_approve()
         self.assertEqual(waiting.state, 'approved')
+
+    def _unpaid(self):
+        move = self.env['account.move'].create({'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': fields.Date.today(), 'invoice_user_id': self.staff_user.id,
+                                                'invoice_line_ids': [(0, 0, {'product_id': self.product.id, 'quantity': 1, 'price_unit': 1000, 'tax_ids': [(5,)]})]})
+        move.action_post()
+        return move
+
+    def _move_invoices(self):
+        record = self.leaving()
+        record.successor_id = self.boss
+        record.action_scan()
+        record.impact_ids.filtered(lambda i: i.key == 'invoice').action_transfer()
+
+    def test_unpaid_invoice_keeps_its_seller(self):
+        move = self._unpaid()
+        self._move_invoices()
+        self.assertEqual((move.invoice_user_id, move.sold_by_user_id), (self.boss_user, self.staff_user), 'penerus menagih, penjualannya tetap milik penjualnya')
+        facts = CommissionFacts(self.env, self.company, fields.Date.today(), fields.Date.today())
+        self.assertEqual((facts.invoice[move.id].user_id, facts.invoice[move.id].holder_id), (self.staff_user.id, self.boss_user.id))
+        refund = move._reverse_moves([{'invoice_date': move.invoice_date}])
+        self.assertEqual(refund.sold_by_user_id, self.staff_user, 'nota kreditnya mengurangi penjual yang sama')
+        move.invoice_user_id = self.staff_user
+        self.assertFalse(move.sold_by_user_id, 'dikembalikan ke penjualnya')
+
+    def test_customers_of_a_leaver_are_reviewed(self):
+        self.partner.customer_rank = 1
+        control = self.env['clickerp.sale.control']._for(self.company) or self.env['clickerp.sale.control'].create({'company_id': self.company.id})
+        for rule, owner, interim in (('wait', self.staff_user, True), ('review', self.boss_user, True), ('move', self.boss_user, False)):
+            self.partner.write({'user_id': self.staff_user.id, 'owner_interim': False})
+            control.leaver_customers = rule
+            record = self.leaving()
+            record.successor_id = self.boss
+            record.action_scan()
+            record.impact_ids.filtered(lambda i: i.key == 'customer').action_transfer()
+            self.assertEqual((self.partner.user_id, self.partner.owner_interim), (owner, interim), rule)
+            line = record.impact_ids.filtered(lambda i: i.key == 'customer')
+            self.assertEqual(line.decision, 'keep' if rule == 'wait' else 'done')
+            record.unlink()
+
+    def test_company_may_credit_the_heir(self):
+        self.env['hcm.policy']._for(self.company).commission_leaver_credit = 'heir'
+        move = self._unpaid()
+        self._move_invoices()
+        self.assertEqual((move.invoice_user_id, move.sold_by_user_id), (self.boss_user, self.env['res.users']))
 
     def test_shared_tasks_keep_the_colleague(self):
         task = self.env['project.task'].create({'name': 'Tugas Uji', 'project_id': self.env['project.project'].create({'name': 'Proyek Uji'}).id, 'user_ids': [(6, 0, (self.staff_user | self.other_user).ids)]})

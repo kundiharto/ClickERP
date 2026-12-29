@@ -1,0 +1,23 @@
+{
+    'name': 'ClickERP — Perlindungan Pelanggan',
+    'summary': 'Pelanggan terlindungi 14 hari setelah ditawari dan 12 bulan setelah membeli; mengganti penanggung jawabnya perlu persetujuan',
+    'description': 'Menyediakan pergantian PJ pelanggan dengan persetujuan, pendampingan sementara, dan peninjauan pelanggan dari karyawan yang keluar.',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/CRM',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_ownership', 'clickerp_sale_control', 'clickerp_pi_inquiry'],
+    'data': [
+        'security/protection_security.xml',
+        'security/ir.access.csv',
+        'data/protection_data.xml',
+        'views/transfer_views.xml',
+        'views/protection_views.xml',
+        'views/partner_views.xml',
+        'views/order_views.xml',
+        'views/control_views.xml',
+        'data/guide.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+}

@@ -40,13 +40,19 @@ class SaleOrderLine(models.Model):
             latest = Line._last_price_ids(lines._last_price_domain(order) & Domain('product_id', 'in', lines.product_id._origin.ids))
             for line in lines:
                 last = Line.browse(latest.get(line.product_id._origin.id))
-                line.last_price_note = last._last_price_text() if last else False
+                line.last_price_note = last._last_price_text(line) if last else False
 
-    def _last_price_text(self):
+    def _last_price_text(self, line):
+        """Pendek, supaya kolom Jumlah tidak terdesak. Mata uang dan satuannya disebut hanya bila berbeda; jumlahnya ada di riwayat."""
         self.ensure_one()
-        number = f'{self.product_uom_qty:.2f}'.rstrip('0').rstrip('.')
-        day = format_date(self.env, fields.Datetime.context_timestamp(self, self.order_id.date_order).date(), date_format='d MMM y')
-        return f'{formatLang(self.env, self._quote_net_price(), currency_obj=self.currency_id)} · {number} {self.product_uom_id.name} · {day}'
+        price = self._quote_net_price()
+        digits = 0 if self.currency_id.compare_amounts(price, round(price)) == 0 else 2
+        amount = formatLang(self.env, price, digits=digits)
+        if self.currency_id != line.currency_id:
+            amount = f'{self.currency_id.name} {amount}'
+        if self.product_uom_id != line.product_uom_id:
+            amount = f'{amount}/{self.product_uom_id.name}'
+        return f'{amount} · {format_date(self.env, fields.Datetime.context_timestamp(self, self.order_id.date_order).date(), date_format="d MMM y")}'
 
     def action_last_prices(self):
         """Semua penjualan produk ini ke pelanggan ini, yang terbaru di atas."""

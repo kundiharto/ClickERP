@@ -769,7 +769,7 @@
   }
  },
  "E2E-L2-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -966,7 +966,7 @@
    "addons/clickerp_hcm_recruit/models/applicant.py": "2ebf6c17205ce47f",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "6fe7d56d64504262",
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "E2E-L3-01": {
@@ -1249,7 +1249,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "E2E-L3-02": {
@@ -1716,7 +1716,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "E2E-L3-04": {
@@ -2197,7 +2197,7 @@
   }
  },
  "E2E-L3-06": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -2360,10 +2360,10 @@
   },
   "files": {
    "addons/clickerp_hcm/models/offboarding.py": "f95803a354ec734e",
-   "addons/clickerp_ownership/models/history.py": "124251bcc97ae9fe",
+   "addons/clickerp_ownership/models/history.py": "43087f5d91528e73",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
-   "addons/clickerp_roles/models/hcm_bridge.py": "14c9c9d21b0def44",
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "addons/clickerp_roles/models/hcm_bridge.py": "cb3c194fb5ea0f16",
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "E2E-L4-01": {
@@ -2847,7 +2847,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "61214d54da534a9d",
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "FIN-L1-01": {
@@ -5552,7 +5552,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "GDG-L3-05": {
@@ -7141,7 +7141,7 @@
   }
  },
  "HRG-L2-15": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "hr.menu_hr_employee_payroll": {
     "menu_path": "Karyawan ▸ Manajemen",
@@ -7187,7 +7187,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "HRG-L2-16": {
@@ -7218,7 +7218,7 @@
   }
  },
  "HRG-L2-17": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_hcm_growth.menu_manpower": {
     "menu_path": "Kinerja ▸ Tim ▸ Tambahan Orang",
@@ -7281,11 +7281,11 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "HRG-L2-18": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "hr.menu_hr_employee_payroll": {
     "menu_path": "Karyawan ▸ Manajemen",
@@ -7336,7 +7336,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "HRG-L3-01": {
@@ -8096,7 +8096,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "c530b6f1f46ff4dc",
-   "docs/IZIN_DAN_PERAN.md": "0b5425a673477e3b"
+   "docs/IZIN_DAN_PERAN.md": "9d89e1e01da9fa7f"
   }
  },
  "ITM-L1-03": {
@@ -8721,7 +8721,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "0b5425a673477e3b"
+   "docs/IZIN_DAN_PERAN.md": "9d89e1e01da9fa7f"
   }
  },
  "ITM-L2-04": {
@@ -9123,7 +9123,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "ITM-L2-08": {
@@ -9362,7 +9362,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "ITM-L2-09": {
@@ -9724,7 +9724,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "fb98bf563668450c",
-   "addons/clickerp_roles/__manifest__.py": "3df88fc1c0ffbe86"
+   "addons/clickerp_roles/__manifest__.py": "055e25f14287a713"
   }
  },
  "ITM-L3-06": {
@@ -9910,7 +9910,7 @@
   }
  },
  "ITM-L4-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_ai.menu_ai_actions": {
     "menu_path": "AI ▸ Usulan Tindakan",
@@ -9933,6 +9933,7 @@
      "clickerp_barcode.group_barcode_manager",
      "clickerp_barcode.group_barcode_user",
      "clickerp_customer_calibration.group_issuer",
+     "clickerp_customer_protection.group_owner_approver",
      "clickerp_help.group_help_manager",
      "clickerp_helpdesk.group_helpdesk_manager",
      "clickerp_insights.group_insight_admin",
@@ -10093,6 +10094,7 @@
      "clickerp_barcode.group_barcode_manager",
      "clickerp_barcode.group_barcode_user",
      "clickerp_customer_calibration.group_issuer",
+     "clickerp_customer_protection.group_owner_approver",
      "clickerp_help.group_help_manager",
      "clickerp_helpdesk.group_helpdesk_manager",
      "clickerp_insights.group_insight_admin",
@@ -10251,6 +10253,7 @@
      "clickerp_barcode.group_barcode_manager",
      "clickerp_barcode.group_barcode_user",
      "clickerp_customer_calibration.group_issuer",
+     "clickerp_customer_protection.group_owner_approver",
      "clickerp_help.group_help_manager",
      "clickerp_helpdesk.group_helpdesk_manager",
      "clickerp_insights.group_insight_admin",
@@ -10746,7 +10749,7 @@
   }
  },
  "MGT-L3-01": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_performance.menu_my": {
     "menu_path": "Kinerja ▸ Kinerja Saya",
@@ -10815,7 +10818,7 @@
   },
   "files": {
    "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "2ca3411aac415402"
+   "docs/modul/sdm.md": "5575ac0a8d169ff5"
   }
  },
  "MGT-L4-01": {
@@ -10974,7 +10977,7 @@
   }
  },
  "MGT-L4-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_sales_marketing_report.menu_report": {
     "menu_path": "Laporan Penjualan ▸ Laporan Terkunci",
@@ -11069,7 +11072,7 @@
    }
   },
   "files": {
-   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2",
+   "addons/clickerp_sales_marketing_report/models/page.py": "0259cbafe270d2f8",
    "addons/clickerp_sales_marketing_report/models/snapshot.py": "6d8afb40d7e0cf28",
    "addons/clickerp_sales_marketing_report/models/target.py": "ee916b7642de9d2f"
   }
@@ -11629,7 +11632,7 @@
   "files": {
    "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd",
    "addons/clickerp_quotation/views/discount_views.xml": "821029e7700d57d4",
-   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2"
+   "addons/clickerp_sales_marketing_report/models/page.py": "0259cbafe270d2f8"
   }
  },
  "MGT-L4-10": {
@@ -14525,7 +14528,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "689d3977795d70c7"
+   "docs/modul/penjualan-layanan.md": "1b0fb3a763b5cfb8"
   }
  },
  "SLB-L3-04": {
@@ -14675,7 +14678,7 @@
   },
   "files": {
    "addons/clickerp_sales_marketing_report/lib/metrics.py": "e136d4c83ef95f5e",
-   "addons/clickerp_sales_marketing_report/models/page.py": "5c2dbf2f87787dd2"
+   "addons/clickerp_sales_marketing_report/models/page.py": "0259cbafe270d2f8"
   }
  },
  "SLB-L4-02": {
@@ -15250,7 +15253,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "2a77aef8f39abda3"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "9e90de44eae45df1"
   }
  }
 }

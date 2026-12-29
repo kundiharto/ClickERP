@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-KINDS = [('owner', 'Penanggung Jawab'), ('first_touch', 'Pencatat Pertama'), ('lead_source', 'Sumber Lead')]
+KINDS = [('owner', 'Penanggung Jawab'), ('first_touch', 'Pencatat Pertama'), ('lead_source', 'Sumber Lead'), ('merged', 'Digabung Dari')]
 
 
 class OwnershipHistory(models.Model):

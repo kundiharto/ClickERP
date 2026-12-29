@@ -18,6 +18,8 @@ class HcmPolicy(models.Model):
     commission_group_ids = fields.Many2many('res.groups', 'hcm_policy_commission_group_rel', string='Peran yang Menyetujui Komisi', default=_commission_groups, tracking=True)
     commission_user_ids = fields.Many2many('res.users', 'hcm_policy_commission_user_rel', string='Orang Tertentu untuk Komisi', domain="[('share', '=', False)]", tracking=True)
     commission_auto = fields.Boolean('Siapkan Komisi Tiap Awal Bulan', default=True, tracking=True, help='Komisi bulan lalu dihitung sendiri setiap hari sampai dikirim untuk diperiksa.')
+    commission_leaver_credit = fields.Selection([('seller', 'Penjual asal'), ('heir', 'Penerusnya')], 'Faktur Belum Lunas Saat Penjualnya Keluar', default='seller', required=True, tracking=True,
+                                                help='Milik siapa omzet dan komisinya bila faktur itu lunas setelah penjualnya keluar. Penagihannya selalu pindah ke penerus. Pembagian untuk satu faktur tetap bisa diatur di Pembagian Komisi.')
     commission_new_days = fields.Integer('Pelanggan Dianggap Baru Selama (hari)', default=365, required=True, tracking=True, help='Dihitung dari faktur pertamanya. Dipakai skema Pelanggan Baru dan Pelanggan Lama.')
 
     commission_total_group_ids = fields.Many2many('res.groups', 'hcm_policy_commission_total_group_rel', string='Peran yang Membaca Total Komisi', tracking=True,

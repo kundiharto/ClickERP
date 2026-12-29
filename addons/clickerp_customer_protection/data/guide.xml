@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_transfer_review" model="clickerp.guide.rule">
+        <field name="code">guide_transfer_review</field>
+        <field name="model_id" ref="model_clickerp_customer_transfer"/>
+        <field name="scope">record</field>
+        <field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]</field>
+        <field name="level">warning</field>
+        <field name="title">Menunggu keputusan Anda</field>
+        <field name="body">PJ-nya baru berganti setelah disetujui. Pesanan, faktur, dan komisi lama tetap atas nama PJ sebelumnya.</field>
+        <field name="steps">Baca sebabnya dan keadaan pelanggannya di “Pertimbangan”.
+Lebih cocok orang lain? Ganti “PJ yang Ditetapkan”.
+Klik “Setujui”, atau tulis alasannya lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_transfer_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_transfer_waiting</field>
+        <field name="model_id" ref="model_clickerp_customer_transfer"/>
+        <field name="scope">record</field>
+        <field name="sequence">20</field>
+        <field name="domain">[('state', '=', 'pending'), ('submitter_id', '=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Pengajuan Anda sedang ditinjau</field>
+        <field name="body">Anda diberi tahu begitu ada keputusan. PJ sekarang masih melayani pelanggannya.</field>
+        <field name="steps">Tidak jadi? Klik “Tarik Pengajuan”.</field>
+    </record>
+    <record id="guide_owner_interim" model="clickerp.guide.rule">
+        <field name="code">guide_owner_interim</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="scope">record</field>
+        <field name="sequence">15</field>
+        <field name="domain">[('owner_interim', '=', True)]</field>
+        <field name="level">action</field>
+        <field name="title">Pilih PJ tetap untuk pelanggan ini</field>
+        <field name="body">PJ sebelumnya sudah keluar kerja.</field>
+        <field name="steps">Buka tab “Riwayat PJ”.
+Klik “Pertahankan PJ Ini” bila penerusnya sudah tepat, atau “Ganti PJ” untuk memilih orang lain.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_owner_approver')])]"/>
+    </record>
+</odoo>

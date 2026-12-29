@@ -126,6 +126,16 @@ class TestCommission(CommissionCase):
         with self.assertRaises(UserError):
             split.unlink()
 
+    def test_a_leaver_keeps_the_commission_of_the_sale(self):
+        invoice = self.full().invoice_ids
+        invoice._keep_seller()
+        invoice.invoice_user_id = self.budi       # dialihkan karena Ani keluar
+        period = self.period()
+        self.assertEqual((self.sum(period), self.sum(period, self.mate)), (20, 0))
+        with Form(self.env['hcm.commission.split']) as form:
+            form.invoice_id = invoice
+        self.assertEqual(form.record.line_ids.employee_id, self.employee)
+
     def test_split_starts_with_the_seller(self):
         invoice = self.full().invoice_ids
         with Form(self.env['hcm.commission.split']) as form:

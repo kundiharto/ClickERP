@@ -275,7 +275,7 @@ class SalesReportEngine(models.AbstractModel):
     # ------------------------------------------------------------------ H. piutang
     def _receivables(self, res, facts, scope, cutoff):
         lines, credit = facts.receivables(cutoff)
-        lines = [row for row in lines if scope.match(row.invoice.user_id, row.invoice.team_id)]
+        lines = [row for row in lines if scope.match(row.invoice.holder_id, row.invoice.team_id)]       # piutang milik yang menagihnya sekarang
         amounts, documents = defaultdict(lambda: ZERO), defaultdict(set)
         open_docs, late_docs = defaultdict(lambda: ZERO), defaultdict(lambda: ZERO)
         for row in lines:

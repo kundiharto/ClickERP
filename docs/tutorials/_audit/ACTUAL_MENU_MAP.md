@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**859 menu yang membuka layar** dari 165 modul, 790 alamat berbeda: 686 `active`, 12 `partial`, 161 `disabled`.
+**864 menu yang membuka layar** dari 166 modul, 795 alamat berbeda: 691 `active`, 12 `partial`, 161 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -225,6 +225,11 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
+| Penjualan ▸ PJ Pelanggan ▸ Pergantian PJ | `/odoo/action-clickerp_customer_protection.action_transfer` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru, Setujui, Tolak, Tarik Pengajuan | `addons/clickerp_customer_protection/views/transfer_views.xml:43` | - |
+| Penjualan ▸ PJ Pelanggan ▸ Pelanggan Terlindungi | `/odoo/action-clickerp_customer_protection.action_protection` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_customer_protection/views/protection_views.xml:3` | - |
+| Penjualan ▸ PJ Pelanggan ▸ Pendampingan | `/odoo/action-clickerp_customer_protection.action_delegate` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_customer_protection/views/protection_views.xml:42` | - |
+| Penjualan ▸ PJ Pelanggan ▸ PJ Perlu Ditinjau | `/odoo/action-clickerp_customer_protection.action_interim` | active | Manajer Penjualan, Administrator ClickERP | Baru | `odoo/odoo/addons/base/views/res_partner_views.xml:13` | - |
+| Penjualan ▸ PJ Pelanggan ▸ Penawaran ke Pelanggan Sales Lain | `/odoo/action-clickerp_customer_protection.action_crossed` | active | Manajer Penjualan, Administrator ClickERP | Baru, Cetak Transaksi, Batalkan Transaksi, Buat Faktur, Kirim | `odoo/addons/sale/views/sale_order_views.xml:190` | - |
 | Penjualan ▸ Pipeline Saya | `/odoo/crm` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:498` | - |
 | Penjualan ▸ Aktivitas Saya | `/odoo/action-crm.crm_lead_action_my_activities` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:801` | - |
 | Penjualan ▸ Tim | `/odoo/action-sales_team.crm_team_action_pipeline` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru, Tugaskan Lead | `odoo/addons/sales_team/views/crm_team_views.xml:127` | - |
@@ -235,7 +240,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | Laporan ▸ Pipeline | `/odoo/action-crm.crm_opportunity_report_action` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich, Pulihkan | `odoo/addons/crm/views/crm_lead_views.xml:3` | - |
 | Laporan ▸ Lead | `/odoo/action-crm.crm_opportunity_report_action_lead` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich, Pulihkan | `odoo/addons/crm/views/crm_lead_views.xml:3` | - |
 | Laporan ▸ Aktivitas | `/odoo/action-crm.crm_activity_report_action` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | - | `odoo/addons/crm/report/crm_activity_report_views.xml:26` | - |
-| Laporan ▸ Riwayat PJ | `/odoo/action-clickerp_ownership.action_ownership_history` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `addons/clickerp_ownership/views/ownership_views.xml:74` | - |
+| Laporan ▸ Riwayat PJ | `/odoo/action-clickerp_ownership.action_ownership_history` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +2 | Baru | `addons/clickerp_ownership/views/ownership_views.xml:82` | - |
 | Konfigurasi | `/odoo/crm` | active | Manajer Penjualan, Administrator ClickERP | Baru, Penawaran Baru, Berhasil, Konversi Menjadi Peluang, Enrich | `odoo/addons/crm/views/crm_lead_views.xml:498` | - |
 | Konfigurasi ▸ Pengaturan | `/odoo/action-crm.crm_config_settings_action` | active | Administrator ClickERP | Baru | `odoo/addons/crm/views/res_config_settings_views.xml:4` | - |
 | Konfigurasi ▸ Tim Penjualan | `/odoo/action-sales_team.crm_team_action_config` | active | Manajer Penjualan, Administrator ClickERP | Baru, Tugaskan Lead | `odoo/addons/sales_team/views/crm_team_views.xml:95` | - |

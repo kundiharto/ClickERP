@@ -102,7 +102,7 @@ class Facts:
     # ------------------------------------------------------------------ faktur, kas, piutang
     def _invoices(self):
         self.invoices = self.rows(f"""
-            SELECT m.id, m.name, m.move_type, m.invoice_date AS date, m.invoice_user_id AS user_id, m.team_id, m.payment_state,
+            SELECT m.id, m.name, m.move_type, m.invoice_date AS date, COALESCE(m.sold_by_user_id, m.invoice_user_id) AS user_id, m.invoice_user_id AS holder_id, m.team_id, m.payment_state,
                    m.amount_untaxed_signed::text AS net, m.amount_total_signed::text AS total, {CUSTOMER} AS customer
               FROM account_move m {CUSTOMER_JOIN.format('m')}
              WHERE m.company_id = %(company)s AND m.state = 'posted' AND m.move_type IN ('out_invoice', 'out_receipt', 'out_refund') AND m.invoice_date IS NOT NULL ORDER BY m.id""")

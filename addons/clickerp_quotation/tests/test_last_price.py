@@ -35,7 +35,7 @@ class TestLastPrice(TransactionCase):
         self.sold(self.company_partner, 7000, confirm=False)
         note = self.note(self.company_partner)
         self.assertIn('3,000', note.replace('.', ',').replace('3,000,00', '3,000'), 'harga bersih, dari cabangnya')
-        self.assertIn(' 3 ', note)
+        self.assertNotIn('Unit', note, 'satuannya sama, jadi tidak disebut')
         self.assertEqual(note, self.note(self.branch))
 
     def test_02_nothing_to_show(self):

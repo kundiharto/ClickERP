@@ -20,6 +20,7 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
 | [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
+| [Perlindungan Pelanggan](#perlindungan-pelanggan) | Pelanggan terlindungi setelah ditawari atau membeli, dan pergantian PJ-nya disetujui. |
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
 | [Kalibrasi alat pelanggan](#kalibrasi-alat-pelanggan) | Alat yang pernah dikirim diingatkan, ditawarkan, dan dicatat hasil kalibrasinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
@@ -125,7 +126,7 @@ Buka **Website ▸ Laporan ▸ Halaman yang Berujung Permintaan**. Tiap halaman 
 
 **Harga Terakhir**
 
-Kolom **Harga Terakhir** di baris penawaran menunjukkan harga bersih, jumlah, dan tanggal penjualan terakhir produk itu ke pelanggan yang sama, termasuk cabangnya. Klik ikon riwayat di sebelahnya untuk melihat semua penjualannya.
+Kolom **Harga Terakhir** di baris penawaran menunjukkan harga bersih dan tanggal penjualan terakhir produk itu ke pelanggan yang sama, termasuk cabangnya. Klik ikon riwayat di sebelahnya untuk melihat semua penjualannya.
 
 - Yang dibaca hanya pesanan yang sudah dikonfirmasi dan yang memang boleh Anda buka. Barang gratis dilewati. Harganya setelah diskon, dalam satuan dan mata uang pesanan itu.
 - Kolomnya bisa disembunyikan lewat pilihan kolom. Biaya dan laba tidak pernah ditampilkan.
@@ -736,12 +737,65 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 **Cara memakai**
 
-1. Ganti penanggung jawab seperti biasa. Riwayatnya tercatat sendiri.
+1. Ganti penanggung jawab prospek atau penawaran seperti biasa. Riwayatnya tercatat sendiri. Untuk pelanggan, pakai [Ganti PJ](#perlindungan-pelanggan).
 2. Untuk memperbaiki pencatat pertama atau sumber lead, Manajer Penjualan mengklik **Koreksi Atribusi** dan mengisi alasannya.
 
 **Batasan saat ini**
 
 - Dokumen lama diisi dari pembuat catatannya, sehingga riwayat sebelum pemasangan tidak ada.
+- Saat dua peluang digabung, pencatat dan PJ keduanya tetap tertulis. Pencatat pertamanya adalah yang lebih dulu mencatat.
+
+## Perlindungan Pelanggan
+
+`clickerp_customer_protection` — Pelanggan tetap dipegang PJ-nya selama masa tertentu, dan mengganti PJ perlu keputusan orang yang tidak berkepentingan.
+
+**Letak:** CRM ▸ Penjualan ▸ PJ Pelanggan · kontak pelanggan, tab **Riwayat PJ** · aturannya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan
+
+**Kapan pelanggan terlindungi**
+
+| Dasar | Mulai | Lamanya |
+|---|---|---|
+| Penawaran | Pertama kali dikirim | 14 hari. Merevisinya tidak mengulang hitungan |
+| Pembelian | Tanggal faktur terakhir | 12 bulan |
+| Pesanan berjalan | Tanggal pesanan | Sampai ditagih, paling lama 12 bulan |
+
+Bila lebih dari satu berlaku, yang dipakai yang paling lama. Penawaran yang disusulkan terus-menerus melindungi paling lama 42 hari berturut-turut, kecuali pelanggannya membeli.
+
+**Yang terjadi bila sales lain menawari pelanggan itu**
+
+| Pilihan | Akibatnya |
+|---|---|
+| Mati | Tidak ada perlindungan |
+| Catat saja | Tercatat di **Penawaran ke Pelanggan Sales Lain** |
+| Peringatkan (bawaan) | Pita di penawaran dan Inquiry menyebut PJ-nya. Tetap bisa dikirim |
+| Tahan sampai disetujui | Penawaran menunggu lewat **Ajukan Persetujuan** |
+
+PJ-nya sendiri tidak melihat pita atau langkah tambahan apa pun.
+
+**Mengganti PJ**
+
+1. Di kontak pelanggan, klik **Ganti PJ**. Pilih PJ barunya, sebabnya, lalu tulis penjelasannya.
+2. Penyetuju melihat keadaan pelanggannya: perlindungan, penawaran dan peluang terbuka, faktur terakhir, dan jumlah pelanggan calon PJ-nya.
+3. Penyetuju boleh memilih orang lain di **PJ yang Ditetapkan**, lalu mengklik **Setujui** atau **Tolak** dengan alasan.
+
+Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yang sama, tetap dengan alasan. Beberapa pelanggan sekaligus: centang di daftar **Kontak**, lalu pilih **Tindakan ▸ Ganti PJ**.
+
+**Pendamping sementara.** PJ atau penyetuju menunjuk sales lain di **Pendampingan**, paling lama 90 hari. PJ-nya tidak berubah, dan pendampingannya berakhir bila PJ-nya berganti.
+
+**Saat PJ-nya keluar kerja.** Penerusnya langsung melayani, dan pelanggannya tampil di **PJ Perlu Ditinjau**. Klik **Pertahankan PJ** atau **Ganti PJ**. Pilihan lain ada di Kendali Penjualan.
+
+**Aturannya**
+
+- Pengaju, PJ lama, dan calon PJ tidak bisa memutuskan. Bila tim PJ lama punya ketua yang termasuk penyetuju, ia yang memutuskan lebih dulu.
+- Yang ikut pindah hanya peluang, Inquiry, dan penawaran yang belum selesai. Pesanan, faktur, dan komisi lama tetap atas nama PJ sebelumnya.
+- Pelanggan yang meminta tidak dilayani seseorang ditandai saat itu juga. Tandanya hilang bila pengajuannya ditolak atau ditarik, dan penyetuju bisa mencabutnya.
+- Yang melindungi hanya penawaran dari PJ atau pendampingnya. Penawaran sales lain tidak memperpanjang apa pun.
+- Calon pelanggan yang sudah punya peluang, Inquiry, atau penawaran diperlakukan sama. Kontak yang belum digarap siapa pun bebas diganti PJ-nya.
+- Mengganti induk perusahaan dan menggabungkan kontak mengikuti aturan yang sama, supaya tidak menjadi jalan pintas.
+- Kontak yang pindah perusahaan tidak membawa pelanggannya. Kepindahannya tercatat di tab **Riwayat PJ**.
+- Pelanggan yang belum punya PJ bebas diisi. Faktur uang muka dan faktur yang seluruhnya dikembalikan tidak melindungi.
+- Perusahaan induk dan anak di bawahnya dihitung sebagai satu pelanggan.
+- Perlindungan yang berakhir tetap tersimpan beserta sebabnya.
 
 ## Helpdesk
 

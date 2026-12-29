@@ -1,1 +1,1 @@
-from . import history, mixin, documents
+from . import history, mixin, documents, account_move

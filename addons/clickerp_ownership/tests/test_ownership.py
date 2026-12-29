@@ -23,6 +23,19 @@ class TestOwnership(TransactionCase):
         record = record or self.lead
         return self.env['clickerp.ownership.correction'].with_user(user).create({'res_model': record._name, 'res_id': record.id, 'reason': 'Data pameran salah', **vals})
 
+    def test_merging_keeps_everyone_who_found_it(self):
+        later = self.env['crm.lead'].with_user(self.budi).create({'name': 'Kafe Baru cabang', 'type': 'opportunity', 'user_id': self.budi.id, 'probability': 90})
+        self.env.cr.execute("UPDATE crm_lead SET create_date = '2026-01-05 03:00:00' WHERE id = %s", (self.lead.id,))
+        self.env.cr.execute("UPDATE crm_lead SET create_date = '2026-03-05 03:00:00' WHERE id = %s", (later.id,))
+        self.env.invalidate_all()
+        kept = (self.lead | later).with_user(self.maya).merge_opportunity()
+        self.assertEqual(kept.first_touch_user_id, self.rina, 'yang paling dulu mencatat, siapa pun yang menang saat digabung')
+        merged = self._history(kept, 'merged')
+        self.assertEqual(len(merged), 1)
+        self.assertIn('Rina' if kept == later else 'Budi', merged.summary)
+        owners = self._history(kept, 'owner').new_owner_id
+        self.assertEqual(owners & (self.rina | self.budi), self.rina | self.budi, 'riwayat peluang yang kalah ikut terbawa')
+
     def test_first_touch_is_the_creator(self):
         self.assertEqual(self.lead.first_touch_user_id, self.rina)
         faked = self.env['crm.lead'].with_user(self.rina).create({'name': 'X', 'first_touch_user_id': self.budi.id})

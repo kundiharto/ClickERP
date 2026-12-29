@@ -358,6 +358,7 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 - **Dikerjakan beberapa orang?** Isi **Pembagian Komisi** pada fakturnya. Tanpa itu, komisinya penuh untuk penjual di faktur.
 - **Barang diretur setelah komisinya dibayar?** Komisinya ditarik kembali di bulan berikutnya, sebanding nilainya. Bila hasilnya minus, sisanya dibawa ke bulan depan dan tidak memotong gaji pokok.
 - **Modal barang belum pasti?** Komisinya ditahan sampai Manajer Keuangan memastikannya, bukan dihitung nol.
+- **Penjualnya keluar sebelum fakturnya lunas?** Penagihannya pindah ke penerus, sedangkan omzet dan komisinya tetap milik penjual asal. Ubah di Aturan SDM ▸ Komisi bila perusahaan memberikannya kepada penerus.
 - **Ada faktur lunas yang belum berkomisi?** Pita di Komisi Bulanan menulis penjual dan sebabnya. **Lengkapi** membuka data yang kurang, dan **Tidak Berkomisi** menandai penjualnya untuk seterusnya.
 - **Direksi hanya melihat totalnya, dan hanya bila ditunjuk** di Kebijakan SDM. Layar **Total Komisi** berisi bulan, jumlah, dan status, tanpa nama.
 - **Satu faktur tidak bisa dibayar dua kali** untuk orang yang sama.

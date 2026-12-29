@@ -68,7 +68,9 @@ class Assign(Handler):
     @classmethod
     def run(cls, env, record, values):
         user = env['res.users'].browse(values['user_id'])
-        record.write({cls.field(record): user.id})
+        if hasattr(record, '_clickerp_assign'):     # modelnya punya aturan pergantian sendiri
+            return {'text': record._clickerp_assign(user, env._('Dialihkan dari Insights'))}
+        record.with_context(ownership_reason=env._('Dialihkan dari Insights')).write({cls.field(record): user.id})
         return {'text': env._('Dialihkan ke %s', user.name)}
 
 

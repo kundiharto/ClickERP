@@ -323,6 +323,13 @@
     "url": "https://kundiharto.github.io/ClickERP/aplikasi/mutu/"
    }
   },
+  "clickerp_customer_protection": {
+   "name": "Perlindungan Pelanggan",
+   "chapter": {
+    "title": "Prospek dan CRM",
+    "url": "https://kundiharto.github.io/ClickERP/aplikasi/crm/"
+   }
+  },
   "clickerp_documents": {
    "name": "Dokumen",
    "chapter": {
@@ -2479,7 +2486,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset isi dan penawaran sekaligus lalu koreksi tender supaya per bisa dipercaya sales instansi manajer direksi pipeline crm laporan penjualan saya peran tugasnya alur ini mengisi mengoreksi membaca seluruh tim menanyakan janggal dipakai saat rapat mingguan atau menyusun rencana kas hasil akhirnya perkiraan tanggalnya masih masuk akal lima diperkirakan selesai november menyiapkan pembelian barang impor berdasarkan angka itu panitia ternyata mengundurkan tiga pengumuman ke tahun anggaran berikutnya sudah tahu sejak dua minggu sebelumnya diubah 1 buka punya berkumpul kolom ada 2 klik ubah penutupan satu baris depan 3 kartu kartunya pindah bulannya masing latihan mengubah data lakukan server kosong diusulkan terakhir setiap untuk ganti dengan pemenang tanda tangan kontrak usulannya hanya masa berlaku pada penawarannya lewat jadi 4 ingin diisi dihapus dulu 5 probabilitas peluangnya bila anda alasan jelas misalnya lolos evaluasi teknis 6 muncul pekerjaan kerjakan perbarui tandai kalah estafet sebut berpindah sebabnya 7 hapus saringan atas adalah dikalikan menangnya 8 beberapa tanyakan dasar sebelum memakainya pendapatan 500 juta 40 dihitung 200 awal sistem riwayat serupa setelah mengubahnya dimulai berjalan tampil sampai orang ditimpa direvisi dikirim draf batal berhasil tanpa berisi terbuka terjadi penyebab dilakukan menampilkan nol catatan kurs mata uang minta finance kursnya ketik nilainya dalam rupiah hilang cari terlambat diketahui jadwal keluar paling lambat tulis dasarnya permintaannya dicatat kali gabungkan"
+   "searchable_text": "slp l4 01 prakiraan nilai proyek dari peluang yang belum diputuskan besar jatuh di bulan sama tetapi tanggal keputusannya tidak pernah diperbarui sehingga meleset isi dan penawaran sekaligus lalu koreksi tender supaya per bisa dipercaya sales instansi manajer direksi pipeline crm laporan penjualan saya peran tugasnya alur ini mengisi mengoreksi membaca seluruh tim menanyakan janggal dipakai saat rapat mingguan atau menyusun rencana kas hasil akhirnya perkiraan tanggalnya masih masuk akal lima diperkirakan selesai november menyiapkan pembelian barang impor berdasarkan angka itu panitia ternyata mengundurkan tiga pengumuman ke tahun anggaran berikutnya sudah tahu sejak dua minggu sebelumnya diubah 1 buka punya berkumpul kolom ada 2 klik ubah penutupan satu baris depan 3 kartu kartunya pindah bulannya masing latihan mengubah data lakukan server kosong diusulkan terakhir setiap untuk ganti dengan pemenang tanda tangan kontrak usulannya hanya masa berlaku pada penawarannya lewat jadi 4 ingin diisi dihapus dulu 5 probabilitas peluangnya bila anda alasan jelas misalnya lolos evaluasi teknis 6 muncul pekerjaan kerjakan perbarui tandai kalah estafet sebut berpindah sebabnya 7 hapus saringan atas adalah dikalikan menangnya 8 beberapa tanyakan dasar sebelum memakainya pendapatan 500 juta 40 dihitung 200 awal sistem riwayat serupa setelah mengubahnya dimulai berjalan tampil sampai orang ditimpa direvisi dikirim draf batal berhasil tanpa berisi terbuka terjadi penyebab dilakukan menampilkan nol catatan kurs mata uang minta finance kursnya ketik nilainya dalam rupiah hilang cari terlambat diketahui jadwal keluar paling lambat tulis dasarnya permintaannya dicatat kali gabungkan kedua pencatatnya tetap tertulis tab pj"
   },
   {
    "id": "ADS-L1-01",
@@ -10212,7 +10219,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "AI ▸ Log Audit",
     "AI ▸ Usulan Tindakan",
@@ -10247,6 +10254,7 @@
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
       "clickerp_customer_calibration.group_issuer",
+      "clickerp_customer_protection.group_owner_approver",
       "clickerp_help.group_help_manager",
       "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
@@ -10383,6 +10391,7 @@
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
       "clickerp_customer_calibration.group_issuer",
+      "clickerp_customer_protection.group_owner_approver",
       "clickerp_help.group_help_manager",
       "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
@@ -10519,6 +10528,7 @@
       "clickerp_barcode.group_barcode_manager",
       "clickerp_barcode.group_barcode_user",
       "clickerp_customer_calibration.group_issuer",
+      "clickerp_customer_protection.group_owner_approver",
       "clickerp_help.group_help_manager",
       "clickerp_helpdesk.group_helpdesk_manager",
       "clickerp_insights.group_insight_admin",
@@ -12437,7 +12447,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan cuti yang lamanya lebih dari dua minggu.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Karyawan ▸ Manajemen"
@@ -12576,7 +12586,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Jabatan yang sudah punya lamaran.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kinerja ▸ Tim ▸ Tambahan Orang",
     "Perekrutan ▸ Lamaran ▸ Berdasarkan Jabatan Kerja",
@@ -12662,7 +12672,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Absensi ▸ Mode Kios",
     "Absensi ▸ Konfigurasi ▸ Pengaturan",
@@ -13793,7 +13803,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pekerjaan selesai yang dinilai terlambat di periode yang belum dikunci.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Kinerja ▸ Kinerja Saya",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi"
@@ -14041,7 +14051,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laporan Januari sampai November 2026 sudah terkunci.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Laporan Penjualan ▸ Target",
     "Laporan Penjualan ▸ Laporan Tim",
@@ -14759,7 +14769,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu pelamar berstatus Wawancara di Semua Aplikasi, lalu pay run untuk bulan yang belum pernah dibuat.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Karyawan ▸ Manajemen",
@@ -15614,6 +15624,7 @@
     "hr",
     "clickerp_hcm",
     "clickerp_ownership",
+    "clickerp_customer_protection",
     "crm",
     "sale",
     "clickerp_approvals",
@@ -15639,12 +15650,13 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu sales dengan beberapa kontak, peluang terbuka, penawaran, dan faktur yang belum lunas.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Kontak ▸ Kontak",
     "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "CRM ▸ Laporan ▸ Riwayat PJ",
+    "CRM ▸ Penjualan ▸ PJ Pelanggan ▸ PJ Perlu Ditinjau",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
@@ -15719,7 +15731,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri serah terima pindah berhenti karyawan manajemen kontak masuk kerja crm laporan riwayat pj pengaturan clickerp pengguna payroll slip pay run hcm ownership sale approvals sdm terpadu penanggung jawab persetujuan tugasnya di alur ini staf menjalankan proses membayar terakhir penjualan menentukan penggantinya membagi bila lebih dari satu administrator memastikan perangkatnya kembali pengganti menghubungi diterimanya dipakai saat memberi tanggal hasil akhirnya setiap punya masih bekerja tagihan tak bertuan semuanya lewat halaman tombol data karyawannya rincian halamannya help hrg 04 pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang faktur hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah buka untuk server latihan klik lanjut baca pekerjaan ditemukan rencana belum dijadwalkan mengubah apa pun mengakhiri sama mematikan lakukan pada sedang lain 1 2 isi alasan penerima terisi atasannya ganti 3 ditinggalkan sampaikan jumlahnya ke estafet tentukan siapa menerima 4 minta menulis janji selesai terbukanya 5 sebutkan pelanggannya dibagi beberapa bagi sekarang cari centang barisnya sekaligus sisanya mengikuti kirim penerimanya tiap jenis 6 dialihkan baris berbeda alihkan hanya perlu berpindah 7 sampai langkah jadwalkan baru sendiri ia tugas berjudul 8 saya hubungi dulu disebut dahulukan sebut nomornya memperkenalkan 9 pastikan pergantiannya tercatat akal 10 nonaktif cabut akses luar aplikasi misalnya email ponsel kantor 11 bulan namanya ikut kerjanya benar lihat dashboard lama terbuka belakangan tepat ditutup ditandai dibiarkan disentuh mendapat bukan per dokumen balasan ternyata diganti bisa menjadi pergantian lengkap waktu alasannya dihitung menurut diarsipkan sisa cuti uang pisahnya keduanya hak akhir 03 terjadi penyebab dilakukan terlanjur langsung susulan selesaikan 80 semua diklik ulangi atau biarkan keterangan menyebut membuka isinya perannya mencakup bagian menambah pekerjaannya sebagian boleh diterima ajukan percakapan whatsapp nya tertinggal datanya omnicrm sana lagi menemukan aktif lunas dicabut mengenal barunya"
+   "searchable_text": "e2e l3 06 sales resign pelanggan penawaran dan tagihannya tidak telantar setelah keluar penawarannya tetap atas nama akun yang sudah mati ada menindaklanjuti seorang mengundurkan diri peluang dipindahkan sebelum akunnya dimatikan lalu gaji terakhirnya dibayar lintas peran hr ga it digital markom manajer direksi b2b industri serah terima pindah berhenti karyawan manajemen kontak masuk kerja crm laporan riwayat pj penjualan perlu ditinjau pengaturan clickerp pengguna payroll slip pay run hcm ownership customer protection sale approvals sdm terpadu penanggung jawab perlindungan persetujuan tugasnya di alur ini staf menjalankan proses membayar terakhir menentukan penggantinya membagi bila lebih dari satu administrator memastikan perangkatnya kembali pengganti menghubungi diterimanya dipakai saat memberi tanggal hasil akhirnya setiap punya masih bekerja tagihan tak bertuan semuanya lewat halaman tombol data karyawannya rincian halamannya help hrg 04 pamit jumat sore hari itu juga pekan depannya dua menelepon menanyakan orang pergi daftar tindak lanjutnya hilang faktur hampir jatuh tempo menagih pilih dengan pencarian penjual catat jumlah kontaknya sesudah buka untuk server latihan klik lanjut baca pekerjaan ditemukan rencana belum dijadwalkan mengubah apa pun mengakhiri sama mematikan lakukan pada sedang lain 1 2 isi alasan penerima terisi atasannya ganti 3 ditinggalkan sampaikan jumlahnya ke estafet tentukan siapa menerima 4 minta menulis janji selesai terbukanya 5 sebutkan pelanggannya dibagi beberapa bagi sekarang cari centang barisnya tindakan tulis alasannya sisanya mengikuti kirim penerimanya tiap jenis 6 dialihkan baris berbeda alihkan hanya berpindah 7 sampai langkah jadwalkan baru sendiri ia tugas berjudul 8 saya hubungi dulu disebut dahulukan sebut nomornya memperkenalkan 9 penerusnya tepat pertahankan pergantiannya tercatat 10 pastikan nonaktif cabut akses luar aplikasi misalnya email ponsel kantor 11 bulan namanya ikut kerjanya benar lihat dashboard lama terbuka belakangan ditutup ditandai dibiarkan disentuh mendapat bukan per dokumen balasan ternyata diganti bisa menjadi lunas ditagih sedangkan omzet komisinya milik asal perusahaan memilih sebaliknya kebijakan pergantian lengkap waktu dihitung menurut diarsipkan sisa cuti uang pisahnya keduanya hak akhir 03 terjadi penyebab dilakukan terlanjur langsung susulan selesaikan 80 semua diklik ulangi paling banyak 200 sekali atau biarkan keterangan menyebut membuka isinya perannya mencakup bagian menambah pekerjaannya sebagian boleh diterima ajukan percakapan whatsapp nya tertinggal datanya omnicrm sana lagi menemukan aktif dicabut mengenal barunya"
   },
   {
    "id": "E2E-L4-01",
@@ -16197,6 +16209,9 @@
   "/odoo/action-clickerp_customer_calibration.action_unit_sale": [
    "E2E-L4-02",
    "QCK-L4-02"
+  ],
+  "/odoo/action-clickerp_customer_protection.action_interim": [
+   "E2E-L3-06"
   ],
   "/odoo/action-clickerp_documents.action_central": [
    "ITM-L2-05"
@@ -17063,6 +17078,7 @@
   "/odoo/action-clickerp_customer_calibration.action_result": "clickerp.calibration.result",
   "/odoo/action-clickerp_customer_calibration.action_unit": "clickerp.customer.unit",
   "/odoo/action-clickerp_customer_calibration.action_unit_sale": "clickerp.customer.unit",
+  "/odoo/action-clickerp_customer_protection.action_interim": "res.partner",
   "/odoo/action-clickerp_documents.action_central": "clickerp.documents.central",
   "/odoo/action-clickerp_documents.action_document": "clickerp.documents.document",
   "/odoo/action-clickerp_documents.action_folder": "clickerp.documents.folder",

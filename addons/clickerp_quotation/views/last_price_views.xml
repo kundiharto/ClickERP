@@ -20,7 +20,7 @@
         <field name="inherit_id" ref="clickerp_quotation.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='order_line']/list/column[@name='price_unit']" position="after">
-                <field name="last_price_note" optional="show" width="150px" class="text-wrap"/>
+                <field name="last_price_note" optional="show" width="105px" class="text-wrap"/>
                 <button name="action_last_prices" type="object" icon="history" title="Riwayat harga produk ini untuk pelanggan ini" invisible="not last_price_note"/>
             </xpath>
         </field>

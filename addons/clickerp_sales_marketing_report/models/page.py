@@ -132,6 +132,7 @@ class SalesReportPage(models.AbstractModel):
         if access._has('org'):
             self.env.cr.execute("""SELECT DISTINCT user_id FROM sale_order WHERE company_id = %(c)s AND user_id IS NOT NULL
                                    UNION SELECT invoice_user_id FROM account_move WHERE company_id = %(c)s AND invoice_user_id IS NOT NULL AND move_type IN ('out_invoice', 'out_refund', 'out_receipt')
+                                   UNION SELECT sold_by_user_id FROM account_move WHERE company_id = %(c)s AND sold_by_user_id IS NOT NULL
                                    UNION SELECT user_id FROM clickerp_sales_target WHERE company_id = %(c)s AND user_id IS NOT NULL
                                    UNION SELECT m.user_id FROM crm_team_member m JOIN crm_team t ON t.id = m.crm_team_id WHERE m.active AND COALESCE(t.company_id, %(c)s) = %(c)s""", {'c': company.id})
             ids = {row[0] for row in self.env.cr.fetchall()}

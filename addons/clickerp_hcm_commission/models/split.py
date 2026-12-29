@@ -33,7 +33,7 @@ class HcmCommissionSplit(models.Model):
     @api.onchange('invoice_id')
     def _onchange_invoice_id(self):
         if self.invoice_id and not self.line_ids:
-            seller = self.env['hcm.commission.period']._seller(self.invoice_id.invoice_user_id, self.invoice_id.company_id)
+            seller = self.env['hcm.commission.period']._seller(self.invoice_id.sold_by_user_id or self.invoice_id.invoice_user_id, self.invoice_id.company_id)
             if seller:
                 self.line_ids = [(0, 0, {'employee_id': seller.id, 'percent': 100})]
 

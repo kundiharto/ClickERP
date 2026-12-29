@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_transfer_form" model="ir.ui.view">
+        <field name="name">clickerp.customer.transfer.form</field>
+        <field name="model">clickerp.customer.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Pergantian PJ" create="0" delete="0">
+                <header>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" class="btn-secondary" invisible="not can_decide"/>
+                    <button name="action_cancel_request" type="object" string="Tarik Pengajuan" class="btn-secondary" invisible="state != 'pending' or submitter_id != uid"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_decide" invisible="1"/>
+                    <div class="oe_title"><h1><field name="partner_id" options="{'no_create': True}"/></h1></div>
+                    <group>
+                        <group string="Yang Diminta">
+                            <field name="old_owner_id" widget="many2one_avatar_user"/>
+                            <field name="new_owner_id" widget="many2one_avatar_user"/>
+                            <field name="reason_code"/>
+                            <field name="reason_note"/>
+                            <field name="refuse_old" invisible="not refuse_old"/>
+                            <field name="submitter_id"/>
+                        </group>
+                        <group string="Pertimbangan">
+                            <field name="advice" widget="badge" decoration-danger="advice == 'priority'" decoration-warning="advice in ('conflict', 'protected', 'open')" decoration-success="advice == 'recommended'"/>
+                            <field name="evidence"/>
+                        </group>
+                        <group string="Yang Ditetapkan">
+                            <field name="ok_owner_id" widget="many2one_avatar_user" readonly="not can_decide" options="{'no_create': True}"/>
+                            <field name="move_open" readonly="not can_decide"/>
+                            <field name="decision_note" readonly="not can_decide" placeholder="Wajib diisi bila menolak"/>
+                            <field name="approved_by" string="Diputuskan Oleh" invisible="not approved_by"/>
+                            <field name="approved_at" string="Diputuskan Pada" invisible="not approved_at"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_transfer_list" model="ir.ui.view">
+        <field name="name">clickerp.customer.transfer.list</field>
+        <field name="model">clickerp.customer.transfer</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="id desc">
+                <field name="create_date" string="Diajukan" widget="date"/>
+                <field name="partner_id"/>
+                <field name="old_owner_id" widget="many2one_avatar_user"/>
+                <field name="ok_owner_id" string="PJ Baru" widget="many2one_avatar_user"/>
+                <field name="reason_code"/>
+                <field name="advice" widget="badge" decoration-danger="advice == 'priority'" decoration-warning="advice in ('conflict', 'protected', 'open')" decoration-success="advice == 'recommended'" optional="show"/>
+                <field name="submitter_id" optional="show"/>
+                <field name="direct" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_transfer_search" model="ir.ui.view">
+        <field name="name">clickerp.customer.transfer.search</field>
+        <field name="model">clickerp.customer.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/><field name="old_owner_id"/><field name="ok_owner_id"/><field name="submitter_id"/>
+                <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
+                <filter name="customer" string="Permintaan Pelanggan" domain="[('reason_code', '=', 'customer')]"/>
+                <filter name="conflict" string="Pengajuan Berebut" domain="[('advice', '=', 'conflict')]"/>
+                <filter name="direct" string="Diputuskan Langsung" domain="[('direct', '=', True)]"/>
+                <group><filter name="by_reason" string="Sebab" context="{'group_by': 'reason_code'}"/><filter name="by_new" string="PJ Baru" context="{'group_by': 'ok_owner_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_transfer" model="ir.actions.act_window">
+        <field name="name">Pergantian PJ</field>
+        <field name="res_model">clickerp.customer.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada pergantian yang menunggu</p><p>Pengajuan dibuat dari tombol “Ganti PJ” di kontak pelanggan.</p></field>
+    </record>
+    <record id="view_owner_wizard_form" model="ir.ui.view">
+        <field name="name">clickerp.customer.owner.wizard.form</field>
+        <field name="model">clickerp.customer.owner.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ganti PJ">
+                <group>
+                    <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="new_owner_id" widget="many2one_avatar_user" options="{'no_create': True}" placeholder="Pilih sales"/>
+                    <field name="reason_code"/>
+                    <field name="reason_note" placeholder="Misalnya: Bu Rini meminta ditangani Andi karena satu wilayah"/>
+                    <field name="refuse_old" invisible="reason_code != 'customer'"/>
+                    <field name="move_open"/>
+                </group>
+                <p class="text-muted"><field name="result_note"/></p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Ganti PJ" class="btn-primary"/>
+                    <button string="Batal" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

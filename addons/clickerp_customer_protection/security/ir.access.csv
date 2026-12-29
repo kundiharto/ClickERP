@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_protection_sales,customer.protection.sales,clickerp.customer.protection,sales_team.group_sale_salesman,r,
+access_protection_approver,customer.protection.approver,clickerp.customer.protection,group_owner_approver,r,
+access_protection_company,customer.protection.company,clickerp.customer.protection,,crud,"[('company_id', 'in', company_ids)]"
+access_delegate_sales,customer.delegate.sales,clickerp.customer.delegate,sales_team.group_sale_salesman,cru,
+access_delegate_approver,customer.delegate.approver,clickerp.customer.delegate,group_owner_approver,cru,
+access_delegate_company,customer.delegate.company,clickerp.customer.delegate,,crud,"[('company_id', 'in', company_ids)]"
+access_transfer_sales,customer.transfer.sales,clickerp.customer.transfer,sales_team.group_sale_salesman,r,"['|', '|', ('submitter_id', '=', user.id), ('old_owner_id', '=', user.id), '&', ('state', '=', 'approved'), ('ok_owner_id', '=', user.id)]"
+access_transfer_approver,customer.transfer.approver,clickerp.customer.transfer,group_owner_approver,ru,
+access_transfer_company,customer.transfer.company,clickerp.customer.transfer,,crud,"[('company_id', 'in', company_ids)]"
+access_owner_wizard_sales,customer.owner.wizard.sales,clickerp.customer.owner.wizard,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_owner_wizard_approver,customer.owner.wizard.approver,clickerp.customer.owner.wizard,group_owner_approver,cru,"[('create_uid', '=', user.id)]"

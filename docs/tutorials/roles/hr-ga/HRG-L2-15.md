@@ -23,7 +23,7 @@ required_permissions: [hr.group_hr_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pengajuan cuti yang lamanya lebih dari dua minggu."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

@@ -120,6 +120,8 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **WhatsApp** (`clickerp_wa_hub`) menambah grup **Pengelola WhatsApp**, **WhatsApp: Hapus Log Pesan** (keduanya lewat Administrator ClickERP), dan **CS Ringkasan Terbatas** (lewat Agen Layanan Pelanggan). Hak mengirim tidak datang dari grup, melainkan dari Izin Nomor: dokumen ∩ nomor ∩ cakupan nomor. CS yang merangkap Penjualan tetap memegang hak Penjualan penuh. Manajer Penjualan boleh memberi delegasi nomor.
 
+**Perlindungan Pelanggan** (`clickerp_customer_protection`) menambah grup **Penyetuju Pergantian PJ Pelanggan**. Manajer Penjualan otomatis termasuk; orang lain ditunjuk Administrator di Kendali Penjualan. Sales mengajukan dan melihat pengajuannya sendiri.
+
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).

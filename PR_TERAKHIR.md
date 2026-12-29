@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Perlindungan dan pergantian PJ pelanggan
+
+- **Modul baru `clickerp_customer_protection`:** PJ tetap `res.partner.user_id`. Yang baru hanya alasan dan masa berlakunya, dihitung ulang dari penawaran, pesanan, dan faktur, jadi aman dijalankan berkali-kali. Yang berakhir tidak dihapus.
+- **Pergantian PJ** memakai mesin persetujuan yang ada. Pengaju, PJ lama, dan calon PJ tidak bisa memutuskan. Penggantian lewat induk perusahaan, penggabungan kontak, dan Insights mengikuti aturan yang sama.
+- **`clickerp_ownership`:** `account.move.sold_by_user_id` menyimpan penjual asal saat faktur dialihkan karena keluar kerja. Laporan Penjualan dan komisi membacanya; piutang tetap mengikuti penagihnya.
+- **Bawaannya aman:** penawaran ke pelanggan sales lain hanya diperingatkan, dan PJ-nya sendiri tidak melihat langkah tambahan.
+- **Uji:** 2.112 uji lulus, ditambah pemasangan 109 modul dari nol dan gladi di salinan data server: jumlah data dan PJ setiap pelanggan tidak berubah.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_customer_protection -u clickerp_ownership,clickerp_sales_marketing_report,clickerp_hcm_commission,clickerp_insights,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Enam hal sebelum dipakai sehari-hari
 
 - **`clickerp_partner_dedupe`:** nomor dan email lain disimpan di alias kontak yang sudah ada, kini dengan kegunaannya. Email masuk dari alamat kedua dikenali, dan kolom berisi beberapa alamat memakai alamat pertamanya, sama seperti bawaannya.

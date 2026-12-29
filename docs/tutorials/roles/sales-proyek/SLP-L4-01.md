@@ -95,7 +95,7 @@ Latihan ini mengubah data peluang. Lakukan di server latihan.
 | Nilai kosong dengan catatan kurs | Kurs mata uang penawarannya belum diisi | Minta Finance mengisi kursnya, atau ketik nilainya dalam rupiah |
 | Proyek hilang dari Prakiraan | Tanggalnya sudah lewat | Buka dari **Pekerjaan Saya**, atau cari di Pipeline dengan saringan **Peluang yang Terlambat** |
 | Tanggal pengumuman belum diketahui | Jadwal panitia belum keluar | Isi perkiraan paling lambat yang masuk akal, lalu tulis dasarnya di catatan |
-| Dua peluang untuk satu proyek | Permintaannya dicatat dua kali | Gabungkan, supaya nilainya tidak dihitung dua kali |
+| Dua peluang untuk satu proyek | Permintaannya dicatat dua kali | Gabungkan, supaya nilainya tidak dihitung dua kali. Kedua pencatatnya tetap tertulis di tab **Riwayat PJ** |
 
 ## 7. Checklist Selesai dengan Benar
 

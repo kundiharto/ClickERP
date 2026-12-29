@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.protection</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="clickerp_ownership.view_partner_form_ownership"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//field[@name='user_id']" position="attributes"><attribute name="readonly">owner_locked</attribute></xpath>
+            <xpath expr="//page[@name='sales_purchases']//field[@name='user_id']" position="after">
+                <field name="owner_locked" invisible="1"/>
+                <button name="action_change_owner" type="object" string="Ganti PJ" class="btn-link p-0" colspan="2" invisible="not owner_locked" groups="sales_team.group_sale_salesman,clickerp_customer_protection.group_owner_approver"/>
+            </xpath>
+            <xpath expr="//page[@name='ownership']/group" position="before">
+                <group invisible="parent_id" name="protection">
+                    <group>
+                        <field name="user_id" string="PJ" widget="many2one_avatar_user" readonly="1"/>
+                        <field name="protection_note" invisible="not protection_note"/>
+                        <div colspan="2" class="text-muted" invisible="protection_note">Tidak sedang terlindungi.</div>
+                        <field name="owner_refused_ids" widget="many2many_tags_avatar" invisible="not owner_refused_ids"/>
+                        <field name="owner_interim" invisible="not owner_interim"/>
+                    </group>
+                    <group>
+                        <button name="action_change_owner" type="object" string="Ganti PJ" class="btn-secondary" invisible="not id or not user_id" colspan="2"/>
+                        <button name="action_clear_refused" type="object" string="Cabut Tanda Tidak Ingin Dilayani" class="btn-link p-0" invisible="not owner_refused_ids" colspan="2" groups="clickerp_customer_protection.group_owner_approver"/>
+                        <button name="action_keep_owner" type="object" string="Pertahankan PJ Ini" class="btn-secondary" invisible="not owner_interim" colspan="2" groups="clickerp_customer_protection.group_owner_approver"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.search.protection</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="is_protected" string="Terlindungi" domain="[('is_protected', '=', True)]" groups="sales_team.group_sale_salesman"/>
+                <filter name="owner_interim" string="PJ Perlu Ditinjau" domain="[('owner_interim', '=', True)]" groups="sales_team.group_sale_salesman"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_change_owner_many" model="ir.actions.server">
+        <field name="name">Ganti PJ</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman'), ref('group_owner_approver')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_change_owner()</field>
+    </record>
+    <record id="action_keep_owner_many" model="ir.actions.server">
+        <field name="name">Pertahankan PJ</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_owner_approver')])]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_keep_owner()</field>
+    </record>
+</odoo>

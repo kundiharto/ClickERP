@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 108" src="https://img.shields.io/badge/Modul-108-6552c8?style=flat-square">
+<img alt="Modul: 109" src="https://img.shields.io/badge/Modul-109-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 08.41 WIB | **Pelanggan punya PJ yang jelas dan terlindungi.** 14 hari setelah ditawari, 12 bulan setelah membeli. Mengganti PJ perlu persetujuan, dan komisi lama tetap milik penjualnya. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan) |
 | 29 Desember 2026, 07.43 WIB | **Kontak, penawaran, dan PO siap untuk pemakaian harian.** Beberapa nomor dan email per kontak, harga terakhir di baris penawaran, kode pelanggan otomatis, surat PO berformat perusahaan, dan garansi yang tidak terulang setelah servis. [Panduan](CHANGELOG.md) |
 | 29 Desember 2026, 07.43 WIB | **Pengajuan diskon dan termin bisa disetujui dengan angka lain.** Penyetuju menetapkan harga, jumlah minimal, termin, atau DP-nya, dan angka itu yang mengikat. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | 29 Desember 2026, 07.43 WIB | **DP dulu, lunas saat barang siap.** Tiap tahap ditagih saat kejadiannya tercapai, pelanggan dikabari, dan pengiriman bisa ditahan sampai lunas. Ready hanya menghitung lokasi siap jual. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 00.12 WIB | **Pesangon dihitung dari Keluar Kerja.** Pilih alasan berhentinya; masa kerja, upah, dan sisa cuti sudah terisi. Orang kedua menyetujui, lalu tagihannya masuk ke Keuangan. [Panduan](docs/modul/sdm.md#hak-akhir) |
 | 28 Desember 2026, 23.38 WIB | **Uang keluar, jurnal manual, dan batas kredit terkendali.** Yang mencapai batas menunggu persetujuan orang lain, dan riwayat jurnalnya bisa dikunci. Bawaannya mati dan diatur di satu halaman. [Panduan](docs/modul/keuangan.md#kendali-keuangan) |
 | 28 Desember 2026, 21.21 WIB | **Prakiraan arus kas 13 minggu ke depan.** Saldo tiap minggu dari piutang, utang, gaji, pajak, dan angsuran, dengan pengingat sebelum turun di bawah batas aman. [Panduan](docs/modul/keuangan.md#prakiraan-arus-kas) |
-| 28 Desember 2026, 20.58 WIB | **Packing list untuk beberapa PO.** Isi kiriman, resi, dan perkiraan tibanya dicatat sekali, terbaca di pesanan pelanggan, lalu diterima Gudang sekaligus. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-108 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+109 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
@@ -139,7 +139,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 23 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 24 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -160,6 +160,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
 | **Inquiry dari WhatsApp**<br><sub><code>clickerp_inquiry_chat</code></sub> | Pesan pelanggan yang dipilih langsung menjadi Inquiry, tanpa disalin | [Baca](docs/modul/penjualan-layanan.md#mengambil-inquiry-dari-whatsapp) |
 | **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
+| **Perlindungan Pelanggan**<br><sub><code>clickerp_customer_protection</code></sub> | Pelanggan tetap dipegang PJ-nya setelah ditawari atau membeli, dan pergantian PJ perlu persetujuan | [Baca](docs/modul/penjualan-layanan.md#perlindungan-pelanggan) |
 | **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |
 | **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
 | **Barang dan Garansi di Tiket**<br><sub><code>clickerp_helpdesk_stock</code></sub> | Barang, nomor seri, pesanan asal, dan sisa garansi terlihat di tiket | [Baca](docs/modul/penjualan-layanan.md#barang-dan-garansi) |

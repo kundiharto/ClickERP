@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.protection</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not owner_note"><field name="owner_note" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_inquiry_form" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.protection</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not owner_note"><field name="owner_note" nolabel="1"/></div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

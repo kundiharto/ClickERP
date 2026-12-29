@@ -74,7 +74,24 @@ class HcmOffboardingImpact(models.Model):
             for event in records.with_context(dont_notify=True, no_mail_to_attendees=True):
                 event.write({'user_id': target.id, **({'partner_ids': [(3, old.partner_id.id), (4, target.partner_id.id)]} if old.partner_id in event.partner_ids else {})})
             return len(records)
+        if self.key == 'customer':
+            rule = self.env['clickerp.sale.control'].sudo()._protection(self.offboarding_id.company_id).leaver_customers
+            held = records.filtered(lambda p: p.customer_rank > 0 and not p.parent_id)
+            if rule != 'move':      # Penjualan memilih PJ tetapnya di “PJ Perlu Ditinjau”
+                held.owner_interim = True
+            if rule == 'wait':
+                records -= held
+                if not records:
+                    return 0
+        if self.key == 'invoice' and self.env['hcm.policy']._for(self.offboarding_id.company_id).commission_leaver_credit == 'seller':
+            records._keep_seller()
         return super()._reassign(records.with_context(ownership_reason=reason), target, heir)
+
+    def _transfer(self, final=False):
+        super()._transfer(final)
+        for line in self.filtered(lambda i: i.key == 'customer' and i.count):
+            if self.env['clickerp.sale.control'].sudo()._protection(line.offboarding_id.company_id).leaver_customers == 'wait':
+                line.sudo().write({'decision': 'keep', 'note': self.env._('%s pelanggan menunggu keputusan Penjualan di “PJ Perlu Ditinjau”.', line.count)})
 
     def _access_note(self, target):
         return False if self.key in NO_DOCUMENT else super()._access_note(target)

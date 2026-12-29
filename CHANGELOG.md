@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `08.41 WIB` · **Pelanggan terlindungi setelah ditawari dan setelah membeli.** Sales lain yang menawarinya diberi tahu siapa PJ-nya dan sampai kapan. Lamanya dan akibatnya diatur di Kendali Penjualan. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
+- `08.41 WIB` · **Mengganti PJ pelanggan perlu persetujuan orang yang tidak berkepentingan.** Penyetuju melihat keadaan pelanggannya dan boleh memilih PJ lain. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
+- `08.41 WIB` · **Pelanggan dari karyawan yang keluar tidak lagi terlewat.** Penerusnya langsung melayani, dan Penjualan menetapkan PJ tetapnya. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan)
 - `07.43 WIB` · **Satu kontak bisa punya beberapa nomor dan email.** Nomor WhatsApp dipisahkan dari telepon kantor, dan email dari alamat kedua dikenali sebagai kontak yang sama. [Panduan](docs/partner-dedupe-and-places.md#beberapa-nomor-dan-email-per-kontak)
 - `07.43 WIB` · **Harga terakhir untuk pelanggan itu terlihat di baris penawaran.** Klik ikon riwayat untuk melihat semua penjualannya. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - `07.43 WIB` · **Kode pelanggan bisa diberikan otomatis dan berurutan.** Penomoran yang sudah Anda pakai dilanjutkan, dan pelanggan lama bisa diisi sekaligus. Bawaannya mati. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
@@ -28,6 +31,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `08.41 WIB` · **Kolom Harga Terakhir di penawaran lebih ramping,** jadi kolom Jumlah tidak lagi terdesak di layar laptop. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
+- `08.41 WIB` · **Komisi tetap milik penjualnya walau ia keluar sebelum fakturnya lunas.** Penerusnya hanya menagih. Perusahaan bisa memilih sebaliknya di Kebijakan SDM. [Panduan](docs/modul/sdm.md#komisi-penjualan)
+- `08.41 WIB` · **Menggabungkan dua peluang tidak lagi menghapus nama pencatatnya.** [Panduan](docs/modul/penjualan-layanan.md#riwayat-pj)
 - `08.20 WIB` · **Hampir semua kasus di Pusat Panduan kini bergambar.** 56 kasus SDM, IT, Manajemen, dan lintas peran menyusul, jadi 177 dari 178 kasus menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `07.43 WIB` · **Semua menu yang tampil kini bisa dibuka oleh perannya.** Dulu Manajer Penjualan ditolak di Kendali Penjualan, Manajer Keuangan di Kendali Keuangan, dan Direktur di daftar penerimaan barang.
 - `07.25 WIB` · **Panduan Finance, Gudang, Mutu, dan Produksi kini bergambar semua.** 20 kasus lagi menampilkan layarnya, misalnya tagihan ganda, rekening dolar, barang datang berlebih, dan alat standar yang lewat jadwal. [Panduan](docs/modul/fondasi.md#pusat-panduan)

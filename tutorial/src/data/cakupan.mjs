@@ -14,6 +14,7 @@ export const CLICKERP = {
   clickerp_address: ['Mesin alamat', 'aplikasi/kontak'],
   clickerp_partner_dedupe: ['Anti-duplikat kontak', 'aplikasi/kontak'],
   clickerp_product_dedupe: ['Produk dan kategori ganda', 'aplikasi/inventaris'],
+  clickerp_customer_protection: ['Perlindungan dan pergantian PJ pelanggan', 'aplikasi/crm'],
   clickerp_ownership: ['Riwayat PJ', 'aplikasi/crm'],
   clickerp_website_crm: ['Permintaan dari situs', 'aplikasi/crm'],
   clickerp_subscriptions: ['Langganan', 'aplikasi/langganan'],

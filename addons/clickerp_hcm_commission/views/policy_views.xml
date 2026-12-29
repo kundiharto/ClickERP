@@ -16,6 +16,7 @@
                         <group string="Perhitungan" name="engine">
                             <field name="commission_auto"/>
                             <field name="commission_new_days"/>
+                            <field name="commission_leaver_credit"/>
                             <field name="commission_exempt_user_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Belum ada"/>
                             <button name="action_commission_plans" type="object" string="Isi Skema Komisi" class="btn-secondary" colspan="2"/>
                         </group>
