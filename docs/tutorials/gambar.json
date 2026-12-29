@@ -63,6 +63,22 @@
    "alt": "Penawaran dengan pemberitahuan bahwa diskon sedang menunggu keputusan"
   }
  ],
+ "SLB-L2-05": [
+  {
+   "nama": "panduan/kirim-langsung",
+   "alt": "Baris penawaran dengan kolom Kirim Langsung yang dicentang dan status stok Indent 14 hari"
+  },
+  {
+   "nama": "panduan/kiriman-ke-pelanggan",
+   "alt": "Jendela Kiriman ke Pelanggan dengan Nomor Resi, tombol Baru Dikirim, dan Sudah Diterima Pelanggan yang ditandai"
+  }
+ ],
+ "SLB-L2-06": [
+  {
+   "nama": "panduan/kartu-garansi",
+   "alt": "Kartu Garansi berstatus Segera Habis dengan tombol Tawarkan Perpanjangan dan Tidak Diperpanjang yang ditandai"
+  }
+ ],
  "SLB-L3-01": [
   {
    "nama": "ajukan-diskon/04-revisi",
@@ -85,6 +101,12 @@
   {
    "nama": "panduan/delegasi-whatsapp",
    "alt": "Formulir delegasi: Ratna memegang nomor Dimas sampai 5 Januari, dengan tombol Akhiri Sekarang"
+  }
+ ],
+ "SLB-L3-05": [
+  {
+   "nama": "panduan/pinjaman-demo",
+   "alt": "Pinjaman Demo yang unitnya sedang di pelanggan, dengan tombol Unit Kembali dan Jadi Dibeli yang ditandai"
   }
  ],
  "SLB-L4-01": [
@@ -123,6 +145,16 @@
   {
    "nama": "langganan/02-berjalan",
    "alt": "Langganan berjalan dengan satu faktur, tanggal faktur berikutnya setahun kemudian, dan MRR Rp 200.000"
+  }
+ ],
+ "SLP-L2-03": [
+  {
+   "nama": "panduan/proyek-bukti",
+   "alt": "Proyek dengan dua catatan kegiatan di tab Bukti dan tombol Ajukan Pemeriksaan yang ditandai"
+  },
+  {
+   "nama": "panduan/permintaan-dari-proyek",
+   "alt": "Inquiry dengan pita biru yang menduga permintaannya termasuk sebuah proyek, beserta tombol Termasuk Proyek Itu dan Bukan"
   }
  ],
  "SLP-L3-01": [

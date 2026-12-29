@@ -1627,7 +1627,16 @@
     "Penjualan ▸ Order ▸ Penawaran",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kirim-langsung.webp",
+     "alt": "Baris penawaran dengan kolom Kirim Langsung yang dicentang dan status stok Indent 14 hari"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kiriman-ke-pelanggan.webp",
+     "alt": "Jendela Kiriman ke Pelanggan dengan Nomor Resi, tombol Baru Dikirim, dan Sudah Diterima Pelanggan yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penawaran",
@@ -1698,7 +1707,12 @@
     "Penjualan ▸ Order ▸ Kartu Garansi",
     "Penjualan ▸ Konfigurasi ▸ Aturan Garansi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kartu-garansi.webp",
+     "alt": "Kartu Garansi berstatus Segera Habis dengan tombol Tawarkan Perpanjangan dan Tidak Diperpanjang yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kartu Garansi",
@@ -2053,7 +2067,12 @@
     "Penjualan ▸ Order ▸ Pinjaman Demo",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pinjaman Demo"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pinjaman-demo.webp",
+     "alt": "Pinjaman Demo yang unitnya sedang di pelanggan, dengan tombol Unit Kembali dan Jadi Dibeli yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pinjaman Demo",
@@ -2520,7 +2539,16 @@
     "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Daftar Proyek Perusahaan",
     "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/proyek-bukti.webp",
+     "alt": "Proyek dengan dua catatan kegiatan di tab Bukti dan tombol Ajukan Pemeriksaan yang ditandai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/permintaan-dari-proyek.webp",
+     "alt": "Inquiry dengan pita biru yang menduga permintaannya termasuk sebuah proyek, beserta tombol Termasuk Proyek Itu dan Bukan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Proyek Pasar",

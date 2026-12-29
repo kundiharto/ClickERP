@@ -36,6 +36,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `12.54 WIB` · **Panduan kirim langsung, garansi yang segera habis, pinjaman demo, dan proyek tender kini bergambar.** 181 dari 182 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `11.19 WIB` · **Garansi yang diketik sendiri di tiket menunggu keputusan Manajer Layanan** bila berbeda dari data pengirimannya. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
 - `11.19 WIB` · **Packing list impor menyebut forwarder dan posisinya:** tiba di pelabuhan, proses bea cukai, atau menuju gudang. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `11.19 WIB` · **Peringatan yang ditulis di produk sekarang tampil saat barangnya dimasukkan ke penawaran dan PO.** [Panduan](docs/modul/penjualan-layanan.md#penawaran)
