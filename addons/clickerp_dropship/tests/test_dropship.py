@@ -117,3 +117,30 @@ class TestDropship(SupplyCase):
             order.order_line.direct_ship = False
         Form(purchase.with_user(self.buyer))
         Form(order)
+
+    def test_offered_only_where_it_fits(self):
+        """Tombolnya tampil saat barangnya berpemasok dan stoknya kurang. Sekali klik menandai semua yang cocok, dan kolomnya baru tampil sesudah itu."""
+        bare = self.env['product.product'].create({'name': 'Alat Tanpa Pemasok', 'type': 'consu', 'is_storable': True, 'list_price': 1000, 'quote_warranty_months': 12})
+        stocked = self.env['product.product'].create({'name': 'Alat Ada Stok', 'type': 'consu', 'is_storable': True, 'list_price': 1000, 'quote_warranty_months': 12,
+                                                      'seller_ids': [Command.create({'partner_id': self.supplier.id, 'price': 700})]})
+        self.env['stock.quant']._update_available_quantity(stocked, self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1).lot_stock_id, 5)
+        order = self.env['sale.order'].with_user(self.seller).create({'partner_id': self.customer.id, 'order_line': [Command.create({'product_id': p.id, 'product_uom_qty': 2}) for p in (bare, stocked)]})
+        self.assertEqual((order.direct_offer, order.direct_used), (False, False))
+        order.order_line = [Command.create({'product_id': self.tool.id, 'product_uom_qty': 2})]
+        self.assertEqual((order.direct_offer, order.direct_used), (True, False))
+        order.action_direct_ship()
+        self.assertEqual(order.order_line.filtered('direct_ship').product_id, self.tool)
+        self.assertEqual((order.direct_offer, order.direct_used), (False, True))
+        order.order_line.filtered('direct_ship').direct_ship_shown = False
+        self.assertEqual((order.direct_offer, order.direct_used), (True, False), 'dibatalkan dari kolomnya')
+        order.order_line.filtered(lambda l: l.product_id == stocked).product_uom_qty = 9
+        order.action_direct_ship()
+        self.assertEqual(order.order_line.filtered('direct_ship').product_id, self.tool | stocked, 'stoknya kini kurang')
+
+    def test_not_offered_after_confirmation(self):
+        order = self.env['sale.order'].with_user(self.seller).create({'partner_id': self.customer.id, 'order_line': [Command.create({'product_id': self.tool.id, 'product_uom_qty': 1})]})
+        order.with_context(skip_duplicate_check=True).sudo().action_confirm()
+        self.assertEqual((order.direct_offer, order.direct_used), (False, False))
+        with self.assertRaises(UserError):
+            order.action_direct_ship()
+        self.assertTrue(self.confirmed()[0].direct_used)

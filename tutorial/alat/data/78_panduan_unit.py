@@ -54,7 +54,7 @@ def kirim_langsung():
     pendingin = alat("g_chiller", "Pendingin Ruang Bersih 10 PK", "PRB-10", 96_000_000,
                      seller_ids=[(0, 0, {"partner_id": R("pemasok_ac").id, "price": 71_000_000, "delay": 14})])
     tawar = pesanan("g_langsung", klinik, pendingin, 2)
-    tawar.order_line.direct_ship = True
+    tawar.order_line.direct_ship = False    # yang dipotret tombolnya, sebelum diklik
 
     def jadi():
         jual = pesanan("g_langsung_jadi", klinik, pendingin, 1)

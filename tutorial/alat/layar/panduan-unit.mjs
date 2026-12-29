@@ -6,17 +6,9 @@ await alur(async (hal) => {
   await semua(hal, {
     'SLB-L2-05': async () => {
       await buka(hal, 'dimas', `sales/${nomor.g_langsung}`);
-      const kolom = hal.locator('.o_field_widget[name=order_line] th[data-name=direct_ship]');
-      if (!(await kolom.count())) {
-        await hal.locator('.o_field_widget[name=order_line] .o_optional_columns button').first().click();
-        await hal.locator('.o_optional_columns_dropdown .o-dropdown-item', { hasText: 'Kirim Langsung' }).first().click();
-        await kolom.waitFor({ timeout: 5000 });
-        await hal.keyboard.press('Escape');
-        await beres(hal);
-      }
-      const baris = hal.locator('.o_field_widget[name=order_line] .o_data_row').first();
-      await baris.evaluate((b) => b.scrollIntoView({ block: 'center' }));
-      await foto(hal, 'kirim-langsung', [[kolom, 'atas']]);
+      const tombol = hal.locator('button[name=action_direct_ship]');
+      await tombol.evaluate((b) => b.scrollIntoView({ block: 'center' }));
+      await foto(hal, 'kirim-langsung', [[tombol, 'bawah']]);
       await buka(hal, 'bayu', `action-purchase.purchase_form_action/${nomor.g_langsung_po}`);
       await klik(hal, 'Kiriman ke Pelanggan');
       await foto(hal, 'kiriman-ke-pelanggan', [[hal.locator('.modal [name=waybill]').first(), 'kanan'], [kancing(hal, 'Baru Dikirim'), 'atas'], [kancing(hal, 'Sudah Diterima Pelanggan'), 'atas']]);

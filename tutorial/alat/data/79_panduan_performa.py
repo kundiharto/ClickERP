@@ -119,7 +119,7 @@ def balasan():
 def terbuka():
     """Urusan yang sedang berjalan, dari prospek baru sampai negosiasi."""
     for orang, (*_lain, (baru, dikerjakan, ditawari, nego)) in TIM.items():
-        if env["crm.lead"].search_count([("user_id", "=", orang.id), ("won_status", "=", "pending")]):
+        if env["sale.order"].search_count([("user_id", "=", orang.id), ("order_line.product_id", "=", jasa.id)]):
             continue
         baris = env["crm.lead"].create([{"name": judul(n + 1), "type": "opportunity", "user_id": orang.id, "company_id": kantor.id, "partner_id": pembeli[(n + 1) % 6].id, "expected_revenue": 24_000_000}
                                         for n in range(baru + dikerjakan + ditawari + nego)])
@@ -147,8 +147,8 @@ def tindak_lanjut():
 
 def hitung():
     aturan = env["clickerp.allocation.policy"]._for(kantor)
-    aturan.write({"base_mode": "fixed", "base_points": 62})
     daftar = env["clickerp.sales.capacity"]._ensure(kantor)
+    aturan.write({"base_mode": "fixed", "base_points": round(daftar.filtered(lambda d: d.user_id == dimas).points / 0.97)})     # Dimas hampir penuh, juga bila skrip lain menambah penawarannya
     daftar.filtered(lambda d: d.user_id == tari).base_points = 25     # masih baru
     env["clickerp.sales.index"]._refresh(kantor)
     env.flush_all(), env.invalidate_all()

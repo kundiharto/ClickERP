@@ -19,7 +19,7 @@ await alur(async (hal) => {
     'MGT-L4-11': async () => {
       await daftar(hal);
       const kepala = (nama) => hal.locator(`.o_list_view th[data-name=${nama}]`);
-      await foto(hal, 'performa-daftar', [[kepala('presence'), 'atas'], [kepala('used'), 'atas'], [kepala('confidence'), 'atas']]);
+      await foto(hal, 'performa-daftar', [[kepala('presence'), 'atas'], [kepala('used'), 'atas'], [kepala('score'), 'atas']]);
       await orang(hal, 'Dimas');
       const nilai = await tab(hal, 'Dari Mana Nilainya');
       await nilai.evaluate((b) => { b.style.scrollMarginTop = '300px'; b.scrollIntoView({ block: 'start' }); });

@@ -24,12 +24,13 @@ last_verified_at: "2026-12-29"
 friction_level: moderate
 current_step_count: 5
 automation_potential: partial
-friction_refs: [FRIC-ALO-01, FRIC-ALO-02, FRIC-ALO-03]
+friction_refs: [FRIC-ALO-01]
 key_buttons: []
 evidence_files:
   - addons/clickerp_sales_allocation/models/measures.py
   - addons/clickerp_sales_allocation/models/workload.py
   - addons/clickerp_sales_allocation/models/capacity.py
+  - addons/clickerp_sales_allocation/models/shortcuts.py
 ---
 
 ## 1. Kartu Identitas
@@ -49,13 +50,13 @@ Rekan di sebelahnya sedang longgar dan konversinya sama baiknya, tetapi tidak ad
 
 ## 3. Latihan Langsung di Data Sandbox 2026
 
-1. Buka **Performa dan Beban**, lalu urutkan sendiri siapa yang paling longgar.
+1. Buka **Performa dan Beban**, lalu lihat siapa yang paling longgar di baris teratas.
 2. Buka satu orang dan baca **Dari Mana Nilainya**.
 3. Buka **Dari Mana Bebannya** dan cocokkan dengan jumlah peluangnya.
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka **Performa dan Beban**. Lihat **Ketersediaan** lebih dulu: yang cuti, belum absen, atau akan keluar tidak perlu dipertimbangkan.
+1. Buka **Performa dan Beban**. Yang tersedia dan paling longgar ada di atas. Yang cuti, belum absen, atau akan keluar ada di bawah dan tidak perlu dipertimbangkan.
 2. Lihat **Terpakai (%)** dan **Tingkat Beban**. Pilih yang masih **Normal** atau **Mulai Padat**.
 3. Baru bandingkan **Indeks**, beserta **Keyakinan**-nya. Indeks dengan keyakinan **Rendah** belum cukup untuk memutuskan.
 4. Serahkan prospeknya dengan mengganti penanggung jawabnya di peluang atau Inquiry.
@@ -76,7 +77,7 @@ Rekan di sebelahnya sedang longgar dan konversinya sama baiknya, tetapi tidak ad
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Indeks seseorang kosong | Terlalu banyak bagian tanpa data, biasanya targetnya belum diisi | Isi targetnya di **Laporan Penjualan ▸ Target** |
+| Indeks seseorang kosong | Terlalu banyak bagian tanpa data, biasanya targetnya belum diisi | Buka orangnya, lalu klik **Isi Target** di **Dari Mana Nilainya**. Nilainya ikut dihitung malam itu |
 | Respons seseorang tidak dinilai | Balasannya lebih banyak diketik langsung di OmniCRM | Tidak perlu apa-apa. Bobotnya sudah dibagikan ke bagian lain |
 | Semua orang terlihat penuh | Kapasitas penuhnya angka tetap yang terlalu kecil | Pilih **Dari beban tim yang biasa** di aturannya |
 | Orangnya tidak ada di daftar | Belum menjadi anggota tim penjualan | Tambahkan di **CRM ▸ Konfigurasi ▸ Tim Penjualan** |

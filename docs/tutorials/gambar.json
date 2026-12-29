@@ -66,7 +66,7 @@
  "SLB-L2-05": [
   {
    "nama": "panduan/kirim-langsung",
-   "alt": "Baris penawaran dengan kolom Kirim Langsung yang dicentang dan status stok Indent 14 hari"
+   "alt": "Penawaran barang indent dengan tombol Kirim Langsung yang ditandai di bawah daftar barang"
   },
   {
    "nama": "panduan/kiriman-ke-pelanggan",
@@ -1388,7 +1388,7 @@
  "MGT-L4-11": [
   {
    "nama": "panduan/performa-daftar",
-   "alt": "Daftar lima sales dengan kolom Keyakinan, Terpakai, dan Ketersediaan yang ditandai; satu orang kritis dan satu orang cuti"
+   "alt": "Daftar lima sales, yang paling longgar di atas dan yang cuti di bawah, dengan kolom Ketersediaan, Terpakai, dan Indeks yang ditandai"
   },
   {
    "nama": "panduan/performa-nilai",

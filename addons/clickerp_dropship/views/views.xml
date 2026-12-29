@@ -44,7 +44,12 @@
         <field name="inherit_id" ref="clickerp_quotation.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='order_line']/list//field[@name='quote_stock_status']" position="after">
-                <field name="direct_ship" optional="hide" width="115px" invisible="display_type or is_downpayment" readonly="parent.state not in ('draft', 'sent')"/>
+                <field name="direct_ship" optional="hide" width="115px" column_invisible="parent.direct_used" invisible="display_type or is_downpayment" readonly="parent.state not in ('draft', 'sent')"/>
+                <field name="direct_ship_shown" optional="show" width="115px" column_invisible="not parent.direct_used" invisible="display_type or is_downpayment" readonly="parent.state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//div[@name='so_button_below_order_lines']" position="inside">
+                <field name="direct_offer" invisible="1"/><field name="direct_used" invisible="1"/>
+                <button name="action_direct_ship" type="object" string="Kirim Langsung" class="btn btn-secondary" invisible="not direct_offer" title="Barang yang stoknya kurang dikirim pemasok langsung ke pelanggan"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//label[@for='customer_lead']" position="before">
                 <field name="direct_ship" invisible="display_type" readonly="parent.state not in ('draft', 'sent')"/>

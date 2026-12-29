@@ -9,6 +9,8 @@ class SaleOrderLine(models.Model):
 
     direct_ship = fields.Boolean('Kirim Langsung', compute='_compute_direct_ship', inverse='_inverse_direct_ship', help='Pemasok mengirimnya langsung ke pelanggan, tanpa lewat gudang. PO-nya disiapkan sendiri saat pesanan dikonfirmasi.')
 
+    direct_ship_shown = fields.Boolean('Kirim Langsung', related='direct_ship', readonly=False)     # kolom yang tampil setelah dipakai; pilihannya tetap satu
+
     @api.depends('route_ids')
     def _compute_direct_ship(self):
         route = self.env.ref(ROUTE, raise_if_not_found=False)
@@ -30,6 +32,14 @@ class SaleOrderLine(models.Model):
     def _quote_ready_qty(self):
         """Stok gudang tidak dipakai untuk barang yang dikirim langsung."""
         return 0.0 if self.direct_ship else super()._quote_ready_qty()
+
+    def _direct_sellers(self):
+        company = self.order_id.company_id
+        return self.product_id.sudo().with_company(company).seller_ids.filtered(lambda s: not s.company_id or s.company_id == company)
+
+    def _direct_fits(self):
+        """Berpemasok, dan stok gudangnya tidak cukup."""
+        return self.product_id.is_storable and bool(self._direct_sellers()) and self._quote_ready_qty() < self.product_uom_qty
 
     # ------------------------------------------------------------------ status pasokan
     def _direct_moves(self):
@@ -66,10 +76,30 @@ class SaleOrderLine(models.Model):
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
+    direct_offer = fields.Boolean(compute='_compute_direct', compute_sudo=True)
+    direct_used = fields.Boolean(compute='_compute_direct', compute_sudo=True)
+
+    @api.depends('state', 'warehouse_id', 'order_line.route_ids', 'order_line.product_id', 'order_line.product_uom_qty', 'order_line.product_uom_id')
+    def _compute_direct(self):
+        """Kolomnya hanya tampil setelah dipakai, supaya kolom Jumlah tidak terdorong keluar layar di penawaran lain."""
+        for order in self:
+            order.direct_used = any(order.order_line.mapped('direct_ship'))
+            order.direct_offer = bool(order._direct_candidates())
+
+    def _direct_candidates(self):
+        return self.order_line.filtered(lambda l: l.product_id and not l.is_downpayment and not l.direct_ship and l._direct_fits()) if self.state in ('draft', 'sent') else self.env['sale.order.line']
+
+    def action_direct_ship(self):
+        """Tandai semua barang yang stoknya kurang dan punya pemasok. Yang tidak perlu dilepas lagi dari kolomnya."""
+        self.ensure_one()
+        if self.state not in ('draft', 'sent'):
+            raise UserError(self.env._('Cara kirimnya ditentukan sebelum pesanan dikonfirmasi.'))
+        self._direct_candidates().direct_ship = True
+
     def action_confirm(self):
         for order in self:
             lines = order.order_line.filtered(lambda l: l.direct_ship and l.product_id)
-            blank = lines.filtered(lambda l: not l.product_id.sudo().with_company(order.company_id).seller_ids.filtered(lambda s: not s.company_id or s.company_id == order.company_id))
+            blank = lines.filtered(lambda l: not l._direct_sellers())
             if blank:
                 raise UserError(self.env._('%s belum punya pemasok, jadi belum bisa dikirim langsung. Minta Pembelian mengisi pemasoknya di produk.', blank[0].product_id.display_name))
         res = super().action_confirm()

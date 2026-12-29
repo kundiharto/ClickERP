@@ -13,7 +13,7 @@ Masih terlalu banyak? Bicarakan pembagiannya dengan atasan.</field>
         <field name="domain">[('scored', '=', False)]</field><field name="level">info</field>
         <field name="title">Indeksnya belum bisa ditampilkan</field>
         <field name="body">Terlalu banyak bagian yang belum punya data. Ini tidak dianggap nilai buruk.</field>
-        <field name="steps">Lihat “Dari Mana Nilainya” untuk tahu bagian yang kosong. Target sales diisi di Laporan Penjualan.</field>
+        <field name="steps">Lihat “Dari Mana Nilainya” untuk tahu bagian yang kosong. Bila omzetnya kosong karena targetnya, Manajer Penjualan mengisinya lewat “Isi Target” di sana.</field>
     </record>
     <record id="guide_decision_nobody" model="clickerp.guide.rule">
         <field name="code">guide_allocation_nobody</field><field name="model_id" ref="model_clickerp_allocation_decision"/><field name="scope">record</field><field name="sequence">10</field>

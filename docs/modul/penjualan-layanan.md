@@ -637,6 +637,7 @@ Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-
 
 - Indeksnya gabungan 30 hari terakhir (60%) dan 90 hari terakhir (40%). Dihitung setiap malam.
 - **Data kosong bukan nilai nol.** Bobotnya dibagikan ke bagian lain. Bila yang bisa dinilai kurang dari 60%, indeksnya tidak ditampilkan.
+- Bila omzetnya kosong karena target bulan ini belum diisi, yang berhak mengatur target mengisinya lewat **Isi Target** di layar orangnya. Nilainya ikut dihitung malam itu.
 - **Sedikit prospek tidak langsung melambung atau jatuh.** Hasilnya ditarik ke rata-rata tim sampai datanya cukup, dan kolom **Keyakinan** menyebut seberapa bisa dipercaya.
 - **Balasan yang diketik langsung di OmniCRM tidak terbaca, dan tidak dianggap gagal.** Sales yang balasannya kurang dari 30% tercatat di ClickERP tidak dinilai responsnya.
 - **Cuti tidak menurunkan nilai.** Targetnya dikurangi hari cuti, dan permintaan atau tenggat yang jatuh saat cuti tidak dihitung.
@@ -658,6 +659,7 @@ Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-
 - Peluang, Inquiry, dan penawaran dalam satu urusan dihitung sekali, menurut tahapnya yang paling jauh.
 - Penawaran yang lewat masa berlaku lebih dari 30 hari tidak lagi menjadi beban, tetapi tampil di **Perlu Ditutup**.
 - Kapasitas penuh mengikuti beban tim yang biasa, atau angka yang Anda tetapkan. Perubahannya paling banyak 5% per malam, supaya lonjakan beban seluruh tim tetap terlihat. Kapasitas tiap orang dikurangi cuti dan jam kerjanya tujuh hari ke depan, dan bisa diatur khusus oleh Manajer Penjualan.
+- Daftarnya dibuka dengan yang tersedia dan paling longgar di atas. Yang cuti atau tidak menerima prospek ada di bawah.
 - **Ketersediaan** membaca cuti, absen, dan tanggal keluar. Akun yang sedang daring tidak dianggap bukti hadir.
 
 **Siapa yang melihat**
@@ -851,11 +853,11 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 
 `clickerp_dropship` — Barang dikirim pemasok langsung ke pelanggan, tanpa masuk gudang.
 
-**Letak:** centang **Kirim Langsung** di baris penawaran · tombol **Kiriman ke Pelanggan** di order pembelian
+**Letak:** tombol **Kirim Langsung** di bawah daftar barang penawaran · tombol **Kiriman ke Pelanggan** di order pembelian
 
 **Cara memakai**
 
-1. Sales menampilkan kolom **Kirim Langsung** lewat tombol kolom di kanan daftar barang, lalu mencentangnya di baris yang bersangkutan. Status stoknya mengikuti lama kirim pemasok, bukan stok gudang.
+1. Bila ada barang yang punya pemasok dan stoknya kurang, sales mengklik **Kirim Langsung** di bawah daftar barang. Semua barang itu ditandai sekaligus, dan bisa dilepas lagi per baris. Untuk barang lain, kolomnya ditampilkan lewat tombol kolom di kanan daftar barang. Status stoknya mengikuti lama kirim pemasok, bukan stok gudang.
 2. Saat pesanan dikonfirmasi, draf PO ke pemasoknya sudah siap dengan alamat pelanggan. Pembelian memeriksa dan mengonfirmasinya.
 3. Setelah pemasok berangkat, Pembelian mengklik **Kiriman ke Pelanggan** di PO itu, mengisi nomor resinya, lalu mengklik **Baru Dikirim**.
 4. Setelah pelanggan menerima, isi tanggal terima, nama penerima, nomor seri, dan bukti terimanya, lalu klik **Sudah Diterima Pelanggan**.

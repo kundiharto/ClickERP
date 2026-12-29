@@ -3,16 +3,16 @@
     <record id="view_capacity_list" model="ir.ui.view">
         <field name="name">clickerp.sales.capacity.list</field><field name="model">clickerp.sales.capacity</field>
         <field name="arch" type="xml">
-            <list create="0" delete="0" decoration-muted="presence != 'ready'">
-                <field name="user_id" widget="many2one_avatar_user" width="210px"/>
+            <list create="0" delete="0" default_order="turn, user_name" decoration-muted="presence != 'ready'">
+                <field name="user_id" widget="many2one_avatar_user" width="190px"/>
                 <field name="scored" column_invisible="1"/>
-                <field name="score" invisible="not scored" width="80px"/>
+                <field name="score" invisible="not scored" width="70px"/>
                 <field name="confidence" widget="badge" width="110px" decoration-success="confidence == 'high'" decoration-warning="confidence == 'low'"/>
-                <field name="points" width="110px"/><field name="full_points" optional="hide" width="130px"/>
-                <field name="used" widget="progressbar" options="{'overflow_class': 'bg-danger'}" width="150px"/>
-                <field name="band" widget="badge" width="150px" decoration-success="band == 'normal'" decoration-info="band == 'elevated'" decoration-warning="band == 'high'" decoration-danger="band in ('critical', 'over')"/>
-                <field name="presence" widget="badge" width="150px" decoration-success="presence == 'ready'" decoration-warning="presence in ('leave', 'absent', 'paused', 'off')" decoration-danger="presence in ('leaving', 'gone')"/>
-                <field name="overdue_count" optional="show" width="120px"/><field name="factor" optional="show" width="120px"/>
+                <field name="points" optional="hide" width="110px"/><field name="full_points" optional="hide" width="130px"/>
+                <field name="used" widget="progressbar" options="{'overflow_class': 'bg-danger'}" width="140px"/>
+                <field name="band" widget="badge" width="140px" decoration-success="band == 'normal'" decoration-info="band == 'elevated'" decoration-warning="band == 'high'" decoration-danger="band in ('critical', 'over')"/>
+                <field name="presence" widget="badge" width="145px" decoration-success="presence == 'ready'" decoration-warning="presence in ('leave', 'absent', 'paused', 'off')" decoration-danger="presence in ('leaving', 'gone')"/>
+                <field name="overdue_count" string="Terlambat" optional="show" width="90px"/><field name="factor" optional="show" width="165px"/>
                 <field name="receives" optional="hide" width="110px"/><field name="count_dead" optional="hide"/><field name="count_new" optional="hide"/><field name="count_qualified" optional="hide"/><field name="count_quoted" optional="hide"/><field name="count_negotiation" optional="hide"/><field name="count_complex" optional="hide"/>
             </list>
         </field>
@@ -47,6 +47,8 @@
                     </group>
                     <notebook>
                         <page string="Dari Mana Nilainya" name="score">
+                            <field name="target_missing" invisible="1"/>
+                            <div class="alert alert-info d-flex align-items-center gap-3" role="status" invisible="not target_missing"><span>Target bulan ini belum diisi, jadi omzetnya belum ikut dinilai. Setelah diisi, nilainya dihitung malam ini.</span><button name="action_fill_target" type="object" string="Isi Target" class="btn-primary"/></div>
                             <field name="line_ids" nolabel="1" readonly="1"><list><field name="used" column_invisible="1"/><field name="part" width="190px"/><field name="weight" width="90px"/><field name="points" width="80px" invisible="not used"/><field name="points_30" width="110px" invisible="not used" optional="show"/><field name="points_90" width="110px" invisible="not used" optional="show"/><field name="basis"/></list></field>
                         </page>
                         <page string="Dari Mana Bebannya" name="load">

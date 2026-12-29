@@ -40,6 +40,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `16.32 WIB` · **Daftar Performa dan Beban dibuka dengan sales yang tersedia dan paling longgar di atas,** dan semua kolomnya terlihat di layar laptop. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
+- `16.32 WIB` · **Target sales yang masih kosong diisi langsung dari layar orangnya** lewat tombol **Isi Target**, dengan nama dan bulan yang sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
+- `16.32 WIB` · **Barang yang stoknya kurang ditandai kirim langsung dengan satu klik** lewat tombol **Kirim Langsung** di bawah daftar barang penawaran. [Panduan](docs/modul/penjualan-layanan.md#kirim-langsung)
 - `14.05 WIB` · **Judul kolom Kirim Langsung di baris penawaran tidak lagi terpotong.** [Panduan](docs/modul/penjualan-layanan.md#kirim-langsung)
 - `13.22 WIB` · **Panduan Performa dan Beban sales kini bergambar.** 182 dari 183 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `12.54 WIB` · **Panduan kirim langsung, garansi yang segera habis, pinjaman demo, dan proyek tender kini bergambar.** 181 dari 182 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)

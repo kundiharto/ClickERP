@@ -1566,7 +1566,7 @@
   "addons/clickerp_sale_control/views/control_views.xml": "49e951b3a3776e2a",
   "addons/clickerp_sale_control/views/exception_views.xml": "0df4ea69afd6fde9",
   "addons/clickerp_sales_allocation/views/allocation_views.xml": "98224250d8cfc003",
-  "addons/clickerp_sales_allocation/views/capacity_views.xml": "f326ac8360fd0ce0",
+  "addons/clickerp_sales_allocation/views/capacity_views.xml": "6950ee9efcb15b23",
   "addons/clickerp_sales_allocation/views/policy_views.xml": "caafa0c061f19315",
   "addons/clickerp_sales_marketing_report/static/src/report/report.js": "fd697f845d722335",
   "addons/clickerp_sales_marketing_report/views/menus.xml": "2d60bfdb25508ac3",

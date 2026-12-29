@@ -2,7 +2,7 @@
     'name': 'ClickERP — Kirim Langsung dari Pemasok',
     'summary': 'Barang dikirim pemasok langsung ke pelanggan; posisinya terbaca di pesanan, dan bukti terimanya dicatat Pembelian',
     'description': 'Memakai rute kirim langsung bawaan. Barangnya tidak pernah masuk stok gudang, tetapi garansi dan nomor serinya tetap tercatat.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',
