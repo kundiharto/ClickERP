@@ -1,4 +1,5 @@
 """Jejak perubahan yang memengaruhi gaji: isi slip yang diubah orang dan nilai tarif."""
+import re
 from os.path import commonprefix
 
 from lxml import html
@@ -11,6 +12,7 @@ from odoo.tools import formatLang
 ENGINE = object()
 AUDITED = {'hr.employee': 'Data Karyawan', 'hr.version': 'Data Karyawan', 'hr.payslip': 'Slip Gaji', 'hr.payslip.run': 'Pay Run',
            'hr.salary.attachment': 'Penyesuaian', 'hr.rule.parameter': 'Tarif'}
+EMPTY = re.compile(r'(?:^|(?<=: ))None(?= → )|(?<= → )None(?= \()')     # nilai kosong selalu ditulis inti sebagai “None”, apa pun bahasanya
 
 
 def difference(old, new, around=24, limit=160):
@@ -100,7 +102,8 @@ class MailMessage(models.Model):
             for tag in root.iter('br', 'div', 'p', 'li'):
                 if tag is not root:
                     tag.text = '\n' + (tag.text or '')
-            message.payroll_change = '\n'.join(line for line in (' '.join(raw.split()) for raw in root.text_content().split('\n')) if line)
+            lines = (' '.join(raw.split()) for raw in root.text_content().split('\n'))
+            message.payroll_change = '\n'.join(EMPTY.sub(self.env._('Kosong'), line) for line in lines if line)
 
     @api.depends('model', 'res_id')
     def _compute_payroll_audit(self):

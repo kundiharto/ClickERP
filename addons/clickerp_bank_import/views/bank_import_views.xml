@@ -99,13 +99,13 @@
                     <p class="text-muted">Transaksi dianggap duplikat bila jumlah, tanggal, dan nomor rekeningnya sama. Pilih yang akan dihapus; transaksi yang sudah direkonsiliasi tidak dapat dihapus.</p>
                     <field name="line_ids" readonly="0">
                         <list editable="bottom" create="0" delete="0" decoration-muted="is_reconciled">
-                            <field name="selected"/>
-                            <field name="group_no"/>
-                            <field name="date"/>
+                            <field name="selected" width="60px"/>
+                            <field name="group_no" width="60px"/>
+                            <field name="date" width="90px"/>
                             <field name="payment_ref"/>
-                            <field name="amount"/>
+                            <field name="amount" width="150px"/>
                             <field name="currency_id" column_invisible="1"/>
-                            <field name="is_reconciled"/>
+                            <field name="is_reconciled" width="160px"/>
                         </list>
                     </field>
                 </sheet>

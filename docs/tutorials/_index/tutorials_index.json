@@ -3425,7 +3425,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
@@ -13375,7 +13375,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Riwayat perubahan 2026 di Payroll ▸ Laporan ▸ Log ▸ Jejak Audit.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-29",
    "menu_paths": [
     "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit"
    ],

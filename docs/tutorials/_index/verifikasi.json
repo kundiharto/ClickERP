@@ -2907,7 +2907,7 @@
   }
  },
  "FIN-L1-02": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_bank_import.menu_clickerp_bank_import": {
     "menu_path": "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
@@ -2957,7 +2957,7 @@
    }
   },
   "files": {
-   "addons/clickerp_bank_import/views/bank_import_views.xml": "3bc25855ae13bd91",
+   "addons/clickerp_bank_import/views/bank_import_views.xml": "1f6d92667d168c4e",
    "addons/clickerp_bank_reconcile/models/bank_rec.py": "3ab4dbf08887115c",
    "addons/clickerp_bank_reconcile/static/src/matching.js": "e8a08811535b9730"
   }
@@ -7831,7 +7831,7 @@
   }
  },
  "HRG-L4-01": {
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-29",
   "screens": {
    "clickerp_payroll.menu_audit_trail": {
     "menu_path": "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit",
@@ -7850,7 +7850,7 @@
    }
   },
   "files": {
-   "addons/clickerp_payroll/models/audit.py": "5ffaedc52468abca",
+   "addons/clickerp_payroll/models/audit.py": "a2199e86153775d6",
    "addons/clickerp_payroll/views/report_views.xml": "99c12f0740d2957e"
   }
  },

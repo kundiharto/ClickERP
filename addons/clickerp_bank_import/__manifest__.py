@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Impor Mutasi Bank',
     'summary': 'Impor mutasi bank dari CAMT.053, CSV, XLSX, OFX, QIF; deteksi duplikat; riwayat berkas dan data asal dari bank',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.3.1',
     'category': 'Accounting/Accounting',
     'author': 'ClickERP',
     'license': 'LGPL-3',

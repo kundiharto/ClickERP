@@ -19,7 +19,7 @@ required_permissions: [clickerp_payroll.group_payroll_manager]
 visibility: management_only
 status: verified
 sandbox_anchor: "Riwayat perubahan 2026 di Payroll ▸ Laporan ▸ Log ▸ Jejak Audit."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 4
 automation_potential: none

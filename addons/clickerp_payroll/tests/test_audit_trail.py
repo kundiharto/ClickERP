@@ -1,5 +1,6 @@
 """Jejak Audit menampilkan setiap perubahan yang memengaruhi gaji: siapa, nilai lama, dan nilai baru."""
 from lxml import etree
+from markupsafe import Markup
 
 from odoo import Command
 from odoo.exceptions import UserError
@@ -48,6 +49,22 @@ class TestAuditTrail(PayrollCommon):
         found = self._trail(employee)
         self.assertChange(found, '8000000', '9500000')
         self.assertEqual(found.author_id, self.manager.partner_id)
+
+    def test_audit_empty_value_in_indonesian(self):
+        """Inti menulis “None” untuk nilai yang kosong. Yang dibaca pengguna: Kosong, juga pada riwayat lama."""
+        employee = self._emp()
+        self._start(employee)
+        employee.job_title = 'Teknisi'
+        text = '\n'.join(self._trail(employee).mapped('payroll_change')) or ''
+        message = employee.sudo().message_ids[:1]
+        for body, expected in (
+                ('<div>None → <b>Aktif</b> <i>(Status Kerja)</i></div>', 'Kosong → Aktif (Status Kerja)'),
+                ('<div>Aktif → <b>None</b> <i>(Status Kerja)</i></div>', 'Aktif → Kosong (Status Kerja)'),
+                ('<div><em>PT A: </em>None → <b>Rp 5</b> <i>(Gaji)</i></div>', 'PT A: Kosong → Rp 5 (Gaji)'),
+                ('<div>None <b>Such</b> → <b>Nonet</b> <i>(Catatan)</i></div>', 'None Such → Nonet (Catatan)')):
+            message.body = Markup(body)
+            self.assertEqual(message.payroll_change, expected)
+        self.assertNotIn('None', text)
 
     def test_audit_adjustment(self):
         rule = self.struct.rule_ids.filtered(lambda r: r.input_usage in ('employee', 'both'))[:1]

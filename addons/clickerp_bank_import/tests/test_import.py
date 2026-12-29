@@ -177,6 +177,11 @@ class TestBankImport(TransactionCase):
         st = self.env['account.bank.statement.line'].search(action['domain']).statement_id
         self.assertAlmostEqual(st.balance_end_real, 749999.50)
 
+    def test_duplicate_columns_have_indonesian_titles(self):
+        titles = {name: info['string'] for name, info in self.env['clickerp.bank.duplicate.line'].fields_get(attributes=['string']).items()}
+        self.assertEqual([titles[name] for name in ('selected', 'group_no', 'date', 'payment_ref', 'amount', 'is_reconciled')],
+                         ['Pilih', 'Grup', 'Tanggal', 'Keterangan', 'Jumlah', 'Sudah Direkonsiliasi'])
+
     def test_duplicate_finder_and_delete(self):
         St = self.env['account.bank.statement.line']
         mk = lambda ref: St.create({'journal_id': self.journal.id, 'date': date(2031, 10, 1), 'payment_ref': ref, 'amount': 123.0})  # noqa: E731

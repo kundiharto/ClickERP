@@ -57,3 +57,8 @@
 }
 
 .ck-theme-button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; }
+
+// Sisa tagihan di bawah total: tulisan Indonesianya lebih panjang daripada aslinya, jadi judulnya tidak boleh menyusut sampai tertimpa angkanya.
+.o_form_view .oe_subtotal_footer .d-flex > .o_form_label {
+    flex: none;
+}
