@@ -1406,7 +1406,7 @@
   },
   {
    "nama": "panduan/bagi-usulan",
-   "alt": "Satu usulan pembagian dengan sebabnya di atas, dan kolom Syarat yang menjelaskan calon yang cuti atau bukan pemegang bidangnya"
+   "alt": "Satu usulan pembagian dengan sebabnya di atas, kolom Syarat tiap calon, dan tombol Buat Aturan Khusus yang ditandai"
   },
   {
    "nama": "panduan/bagi-simulasi",

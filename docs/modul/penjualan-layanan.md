@@ -704,7 +704,7 @@ Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-
 
 **Yang bisa diatur**
 
-- **Aturan Khusus Pembagian** di menu Konfigurasi: bidang, kota, atau kanal yang hanya boleh dipegang orang tertentu, atau yang didahulukan untuk mereka.
+- **Aturan Khusus Pembagian** di menu Konfigurasi: bidang, kota, atau kanal yang hanya boleh dipegang orang tertentu, atau yang didahulukan untuk mereka. Usulan yang keliru bisa langsung dijadikan aturan lewat **Buat Aturan Khusus** di layarnya; kebutuhan dan salesnya sudah terisi.
 - **Per orang** di Performa dan Beban, tab **Kapasitas**: ikut menerima prospek atau tidak, dan batas hariannya. Ketua tim bawaannya tidak ikut.
 - **Pembagian Prospek** bisa dimatikan kapan saja. Inquiry tetap berjalan seperti biasa.
 

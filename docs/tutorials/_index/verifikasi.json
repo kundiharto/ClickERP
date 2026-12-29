@@ -1250,7 +1250,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "75e2ef0c48b9f4be",
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "E2E-L3-02": {
@@ -1718,7 +1718,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "E2E-L3-04": {
@@ -2851,7 +2851,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "fb1e535ba116a3c7",
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "FIN-L1-01": {
@@ -5557,7 +5557,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "GDG-L3-05": {
@@ -9128,7 +9128,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "ITM-L2-08": {
@@ -9367,7 +9367,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "ITM-L2-09": {
@@ -11875,7 +11875,7 @@
   },
   "files": {
    "addons/clickerp_sales_allocation/lib/queue.py": "879efde8e7234faa",
-   "addons/clickerp_sales_allocation/models/allocation.py": "e254aaf63a340d05",
+   "addons/clickerp_sales_allocation/models/allocation.py": "0e218eb75bdcf6ec",
    "addons/clickerp_sales_allocation/models/simulation.py": "6bd150da42010d88"
   }
  },
@@ -14746,7 +14746,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "279fa12e99ccfe0e"
+   "docs/modul/penjualan-layanan.md": "d3469d662fb3f901"
   }
  },
  "SLB-L3-04": {

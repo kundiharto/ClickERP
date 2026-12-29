@@ -11,7 +11,7 @@ from psycopg2 import OperationalError
 from psycopg2.errors import UniqueViolation
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, LockError
+from odoo.exceptions import AccessError, LockError, UserError
 from odoo.tools import html2plaintext
 
 from odoo.addons.clickerp_pi_core.models.util import pi_timezone
@@ -51,6 +51,8 @@ class AllocationDecision(models.Model):
     cost = fields.Float('Jatah Terpakai', readonly=True, default=1.0)
     policy_version = fields.Integer('Versi Rumus Indeks', readonly=True)
     settings = fields.Json('Isi Aturan', readonly=True)
+    can_make_rule = fields.Boolean(compute='_compute_can_make_rule')
+    blocked_by_rule = fields.Boolean(compute='_compute_can_make_rule', help='Yang menanganinya ditolak oleh aturan khusus yang sudah ada.')
 
     _once = models.Constraint('unique(inquiry_id)', 'Inquiry ini sudah punya usulan.')
 
@@ -71,6 +73,13 @@ class AllocationDecision(models.Model):
         for rec in self:
             rec.same = bool(rec.picked_id) and rec.picked_id == rec.handler_id
 
+    @api.depends('outcome', 'same', 'handler_id', 'candidate_ids.why')
+    def _compute_can_make_rule(self):
+        for rec in self:
+            differs = rec.outcome in ('picked', 'nobody') and not rec.same and bool(rec.handler_id)
+            rec.blocked_by_rule = differs and any(c.why == 'rule' for c in rec.candidate_ids if c.user_id == rec.handler_id)
+            rec.can_make_rule = differs and not rec.blocked_by_rule
+
     @api.model_create_multi
     def create(self, vals_list):
         if not self.env.su:
@@ -81,6 +90,33 @@ class AllocationDecision(models.Model):
         if not self.env.su:
             raise AccessError(self.env._('Usulan yang sudah tercatat tidak diubah.'))
         return super().write(vals)
+
+    # ------------------------------------------------------------------ usulan yang keliru menjadi aturan
+    def action_make_rule(self):
+        """Aturan Khusus baru, terisi kebutuhan dan sales yang menanganinya. Kotanya tidak diisikan: semua syarat harus terpenuhi, jadi aturannya akan diam-diam terbatas di kota itu."""
+        self.ensure_one()
+        if not self.env.user.has_group(MANAGER):
+            raise AccessError(self.env._('Aturan khusus dibuat Manajer Penjualan.'))
+        needs, channel = self._needs(), self.sudo().inquiry_id.channel_id
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Aturan Khusus dari %s', self.display_name), 'res_model': 'clickerp.allocation.rule', 'views': [(False, 'form')], 'target': 'new',
+                'context': {'default_company_id': self.company_id.id, 'default_name': needs[0] if needs else channel.name, 'default_keywords': ', '.join(needs), 'default_user_ids': [(6, 0, self.handler_id.ids)],
+                            **({'default_channel_ids': [(6, 0, channel.ids)]} if channel and not needs else {})}}      # manajer yang tidak membaca Inquiry juga tidak boleh menulis kanalnya
+
+    def action_open_blocking_rule(self):
+        """Aturan yang menolaknya. Menambah aturan kedua tidak menolong, karena semua aturan "Hanya mereka" berlaku bersamaan."""
+        self.ensure_one()
+        if not self.env.user.has_group(MANAGER):
+            raise AccessError(self.env._('Aturan khusus dibuat Manajer Penjualan.'))
+        ask = self.sudo()._ask(self.sudo().inquiry_id, self.env['clickerp.allocation.policy']._for(self.company_id))
+        rules = self.env['clickerp.allocation.rule'].search([('company_id', '=', self.company_id.id), ('kind', '=', 'must')]).filtered(lambda r: r._fits(ask) and self.handler_id not in r.user_ids)
+        if not rules:
+            raise UserError(self.env._('Aturannya sudah diubah atau diarsipkan sejak usulan ini dibuat. Usulan berikutnya memakai aturan yang sekarang.'))
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Aturan Khusus'), 'res_model': 'clickerp.allocation.rule', 'res_id': rules[:1].id, 'views': [(False, 'form')], 'target': 'current'}
+
+    def _needs(self):
+        """Nama barang yang diminta. Koma memisahkan kata di aturan, jadi hanya bagian sebelum koma yang dipakai."""
+        names = [line.name.split(',')[0].strip() for line in self.sudo().inquiry_id.line_ids if line.name]
+        return list({name.casefold(): name for name in names if name}.values())[:5]
 
     # ------------------------------------------------------------------ antrean
     @api.model

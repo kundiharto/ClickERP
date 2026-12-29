@@ -23,7 +23,7 @@ Mode bayangan sudah berjalan dua minggu. Tiap prospek punya catatan: siapa yang 
 
 1. Buka **Perbandingan Pembagian**. Lihat siapa yang batangnya paling berbeda antara **Kenyataan** dan **Usulan Sistem**.
 2. Buka **Usulan Pembagian**, saring **Berbeda dari Kenyataan**, lalu buka beberapa. Baca sebabnya di bagian atas, dan sebab tiap calon di **Semua Calonnya**.
-3. Ada usulan yang keliru karena keahliannya? Tambahkan di **Aturan Khusus Pembagian**.
+3. Ada usulan yang keliru karena keahliannya? Klik **Buat Aturan Khusus** di usulan itu. Kebutuhan dan salesnya sudah terisi. Sisakan kata yang khas, pilih **Hanya mereka** atau **Mereka didahulukan**, lalu simpan.
 4. Bagiannya terlalu condong ke satu orang? Coba angka lain di **Simulasi Pembagian**, lalu klik **Jalankan**.
 5. Hasilnya cocok? Klik **Jadikan Aturan yang Berlaku**. Usulan berikutnya memakai aturan itu.
 
@@ -46,6 +46,8 @@ Mode bayangan sudah berjalan dua minggu. Tiap prospek punya catatan: siapa yang 
 | Hasilnya **Belum Ada yang Bisa** | Semua calon penuh, cuti, atau bukan pemegang bidangnya | Baca kolom **Syarat** tiap calon |
 | Sebagian besar **Tetap ke PJ-nya** | Pelanggannya memang pelanggan lama | Wajar. Yang dibagi hanya pelanggan baru dan yang sudah tidak terlindungi |
 | **Jadikan Aturan yang Berlaku** hilang | Isiannya diubah setelah simulasi dijalankan | Klik **Jalankan** lagi, lihat hasilnya, baru terapkan |
+| Tombolnya **Buka Aturan Khususnya** | Yang menanganinya ditolak oleh aturan **Hanya mereka** yang sudah ada | Klik, lalu tambahkan namanya di aturan itu bila memang memegang bidangnya |
+| Aturan khusus tidak pernah kena | Katanya terlalu lengkap, atau kotanya ikut diisi padahal bidangnya berlaku di mana saja | Sisakan kata yang khas, dan kosongkan kotanya |
 | Hasilnya **Gagal Dihitung** | Ada galat saat menghitung | Dicoba lagi sendiri tiap jam, paling banyak lima kali |
 | Ingin berhenti | | Pilih **Mati** di **Konfigurasi ▸ Performa dan Beban Sales**, tab **Pembagian Prospek** |
 

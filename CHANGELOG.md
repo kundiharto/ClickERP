@@ -40,6 +40,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `18.47 WIB` · **Usulan pembagian yang keliru langsung bisa dijadikan aturan khusus** lewat tombol **Buat Aturan Khusus**, dengan kebutuhan dan salesnya sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `17.27 WIB` · **Panduan pembagian prospek kini bergambar.** 183 dari 184 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `16.32 WIB` · **Daftar Performa dan Beban dibuka dengan sales yang tersedia dan paling longgar di atas,** dan semua kolomnya terlihat di layar laptop. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
 - `16.32 WIB` · **Target sales yang masih kosong diisi langsung dari layar orangnya** lewat tombol **Isi Target**, dengan nama dan bulan yang sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)

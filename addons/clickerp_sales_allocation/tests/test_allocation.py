@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, LockError, UserError, ValidationError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.clickerp_customer_protection.models.protection import internal
 
@@ -415,3 +415,49 @@ class TestAllocation(SalesCase):
     def test_simulation_range(self):
         with self.assertRaises(ValidationError):
             self.env['clickerp.allocation.simulation'].create({'date_from': self.today, 'date_to': self.today - timedelta(days=1)})
+
+    # ------------------------------------------------------------------ dari usulan yang keliru ke aturan khusus
+    def rule_form(self, decision):
+        action = decision.with_user(self.boss).action_make_rule()
+        return Form(self.env[action['res_model']].with_user(self.boss).with_context(action['context']))
+
+    def test_a_wrong_proposal_becomes_a_rule(self):
+        """Isian yang tersisa hanya memangkas katanya. Kotanya tidak ikut, karena semua syarat harus terpenuhi."""
+        self.customer.city = 'Surabaya'
+        self.profile(self.citra).receives = False
+        decision = self.decide(partner_id=self.customer.id, owner=self.citra, lines=('Detektor gas H2S', 'Selang'))
+        self.assertTrue(decision.can_make_rule)
+        form = self.rule_form(decision)
+        self.assertEqual((form.name, form.keywords, form.places, form.kind), ('Detektor gas H2S', 'Detektor gas H2S, Selang', False, 'prefer'))
+        self.assertEqual(form.user_ids[:], self.citra)
+        rule = form.save()
+        self.assertEqual(rule.company_id, self.company)
+        self.profile(self.citra).receives = True
+        later = self.decide('PT Lain', owner=self.ani, lines=('Detektor gas H2S',))
+        self.assertGreater(later.candidate_ids.filtered(lambda c: c.user_id == self.citra).expertise, 1)
+
+    def test_commas_do_not_split_a_need(self):
+        """Koma memisahkan kata. "AC 1,5 PK" tidak boleh menjadi "5 PK", yang cocok dengan barang lain."""
+        self.profile(self.citra).receives = False
+        decision = self.decide(owner=self.citra, lines=('AC 1,5 PK', 'AC 1,5 PK', 'Kabel, 10 meter'))
+        self.assertEqual(self.rule_form(decision).keywords, 'AC 1, Kabel')
+
+    def test_only_a_differing_proposal_offers_it(self):
+        self.profile(self.budi).receives = self.profile(self.citra).receives = False
+        self.assertFalse(self.decide(owner=self.ani).can_make_rule, 'sama dengan kenyataannya')
+        self.profile(self.ani).receives = False
+        self.assertTrue(self.decide('PT Tanpa Calon', owner=self.ani).can_make_rule, 'belum ada yang bisa')
+        with self.assertRaises(AccessError):
+            self.decide('PT Ketiga', owner=self.citra).with_user(self.ani).action_make_rule()
+
+    def test_an_existing_rule_is_opened_instead(self):
+        """Ditolak oleh aturan yang sudah ada: aturan kedua tidak akan menolong, jadi yang lama yang dibuka."""
+        rule = self.env['clickerp.allocation.rule'].create({'name': 'Gas', 'company_id': self.company.id, 'keywords': 'gas', 'kind': 'must', 'user_ids': [Command.set(self.budi.ids)]})
+        self.env['clickerp.allocation.rule'].create({'name': 'Lain', 'company_id': self.company.id, 'keywords': 'pompa', 'kind': 'must', 'user_ids': [Command.set(self.budi.ids)]})
+        decision = self.decide(owner=self.ani, lines=('Detektor gas',))
+        self.assertEqual((decision.can_make_rule, decision.blocked_by_rule), (False, True))
+        action = decision.with_user(self.boss).action_open_blocking_rule()
+        self.assertEqual((action['res_model'], action['res_id']), ('clickerp.allocation.rule', rule.id))
+        rule.active = False
+        with self.assertRaises(UserError):
+            decision.with_user(self.boss).action_open_blocking_rule()

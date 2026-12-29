@@ -28,6 +28,7 @@ Bila karena bidangnya, periksa Konfigurasi ▸ Aturan Khusus Pembagian.</field>
         <field name="domain">[('outcome', 'in', ('picked', 'owned', 'project'))]</field><field name="level">info</field>
         <field name="title">Usulan ini hanya dicatat</field>
         <field name="body">Penanggung jawab Inquiry tidak berubah, dan sales tidak menerima kabar apa pun.</field>
-        <field name="steps">Bandingkan jumlahnya per sales di CRM ▸ Laporan ▸ Perbandingan Pembagian.</field>
+        <field name="steps">Bandingkan jumlahnya per sales di CRM ▸ Laporan ▸ Perbandingan Pembagian.
+Usulannya keliru karena bidangnya? Klik “Buat Aturan Khusus”, atau “Buka Aturan Khususnya” bila sudah ada.</field>
     </record>
 </odoo>
