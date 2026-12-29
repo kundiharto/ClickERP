@@ -2,7 +2,7 @@
     'name': 'ClickERP — Performa dan Beban Sales',
     'summary': 'Indeks performa, poin beban, kapasitas tiap sales, dan usulan pembagian prospek baru dalam mode bayangan',
     'description': 'Prospek baru juga diusulkan ke sales yang paling tepat, lengkap dengan sebabnya. Dalam mode bayangan usulannya hanya dicatat. Omzet dan targetnya dibaca dari Laporan Penjualan, jam kerjanya dari Kinerja Kerja. Tidak dipakai untuk gaji dan komisi.',
-    'version': '20.0.0.3.1',
+    'version': '20.0.0.4.0',
     'category': 'Sales/CRM',
     'author': 'ClickERP',
     'license': 'LGPL-3',

@@ -15,6 +15,9 @@ from .allocation import FRESH
 from .policy import SPLIT
 
 LONGEST = 366
+# Susunan yang dicoba bersama aturan yang berlaku: (nama, pengaruh indeks, paling sedikit, paling banyak). Hanya titik awal; barisnya bisa diubah.
+OPTIONS = [('Merata', '0', 10, 30), ('Sedikit mengikuti indeks', '1', 5, 35), ('Mengikuti indeks', '3', 5, 35), ('Mengutamakan performa', '6', 5, 50)]
+TRIED = ('perf_push', 'least_share', 'most_share', 'daily_max')
 
 
 class AllocationSimulation(models.TransientModel):
@@ -32,6 +35,7 @@ class AllocationSimulation(models.TransientModel):
     daily_max = fields.Integer('Prospek Baru per Hari, per Orang')
     prefer_boost = fields.Integer('Tambahan bagi yang Didahulukan (%)')
     line_ids = fields.One2many('clickerp.allocation.simulation.line', 'simulation_id', 'Hasil', readonly=True)
+    option_ids = fields.One2many('clickerp.allocation.simulation.option', 'simulation_id', 'Susunan')
     project_rule = fields.Boolean('Permintaan dari Proyek Pasar ke PJ Proyeknya')
     tried = fields.Json(readonly=True)
     done = fields.Boolean(readonly=True)
@@ -72,14 +76,8 @@ class AllocationSimulation(models.TransientModel):
     def action_run(self):
         self.ensure_one()
         self.check_access('write')
-        asks, others, people = self.sudo()._history()
-        if not asks:
-            raise UserError(self.env._('Tidak ada Inquiry pelanggan pada rentang ini.'))
-        if not people:
-            raise UserError(self.env._('Belum ada sales yang menerima prospek. Periksa di Laporan Penjualan ▸ Performa dan Beban.'))
-        policy = self.env['clickerp.allocation.policy']._for(self.company_id)
-        active = set(self.env['res.users'].sudo().search([('share', '=', False)]).ids)
-        result = replay.run(asks, others, people, active, [(p.used, p.factor) for p in policy.curve_ids], self.least_share / 100, self.most_share / 100, self.daily_max)
+        asks, others, people = self._material([self.perf_push])
+        result = self._replay(asks, others, people[self.perf_push], self)
         rows, split = result['rows'], result['split']
 
         def share(count):
@@ -89,6 +87,51 @@ class AllocationSimulation(models.TransientModel):
         lines += [{'user_id': uid, 'actual': count, 'actual_share': share(count)} for uid, count in result['outside'].items()]
         self.sudo().write({'done': True, 'tried': self._inputs(), 'kept': result['kept'], 'split': split, 'nobody': result['nobody'], 'top_actual': max(line['actual_share'] for line in lines), 'top_proposed': max(line.get('proposed_share', 0.0) for line in lines),
                            'line_ids': [(5, 0, 0), *((0, 0, line) for line in lines)]})
+        return self._reopen()
+
+    def _material(self, pushes):
+        """Prospeknya dibaca sekali, berapa pun susunan yang dicoba."""
+        asks, others, people = self.sudo()._history(pushes)
+        if not asks:
+            raise UserError(self.env._('Tidak ada Inquiry pelanggan pada rentang ini.'))
+        if not people:
+            raise UserError(self.env._('Belum ada sales yang menerima prospek. Periksa di Laporan Penjualan ▸ Performa dan Beban.'))
+        return asks, others, people
+
+    def _replay(self, asks, others, people, settings):
+        """`settings`: simulasi ini, atau salah satu susunannya."""
+        policy = self.env['clickerp.allocation.policy']._for(self.company_id)
+        active = set(self.env['res.users'].sudo().search([('share', '=', False)]).ids)
+        return replay.run(asks, others, people, active, [(p.used, p.factor) for p in policy.curve_ids], settings.least_share / 100, settings.most_share / 100, settings.daily_max)
+
+    def action_compare(self):
+        """Beberapa susunan diputar sekaligus. Tidak ada aturan yang berubah."""
+        self.ensure_one()
+        self.check_access('write')
+        if not self.option_ids:
+            self.option_ids = [(0, 0, vals) for vals in self._first_options()]
+        self.option_ids._check_input()
+        asks, others, people = self._material(sorted(set(self.option_ids.mapped('perf_push'))))
+        for option in self.option_ids:
+            result = self._replay(asks, others, people[option.perf_push], option)
+            rows, split = result['rows'].values(), result['split']
+            option.sudo().write({'nobody': result['nobody'], 'peak': max((row['peak_proposed'] for row in rows), default=0.0), 'top': 100 * max((row['proposed'] for row in rows), default=0) / split if split else 0.0, 'tried': option._inputs()})
+        winner = min(self.option_ids, key=lambda o: (o.nobody, round(o.peak), round(o.top), o.sequence, o.id))
+        for option in self.option_ids:
+            option.sudo().best = option == winner
+        return self._reopen()
+
+    def _first_options(self):
+        """Aturan yang berlaku lebih dulu, lalu isian di layar bila berbeda, lalu titik awal lainnya."""
+        policy, _ = self.env['clickerp.allocation.policy']._for(self.company_id), self.env._
+        names = {'Merata': _('Merata'), 'Sedikit mengikuti indeks': _('Sedikit mengikuti indeks'), 'Mengikuti indeks': _('Mengikuti indeks'), 'Mengutamakan performa': _('Mengutamakan performa')}
+        wanted = [(_('Aturan yang berlaku'), *(policy[name] for name in TRIED)), (_('Isian di layar ini'), *(self[name] for name in TRIED)), *((names[name], push, least, most, policy.daily_max) for name, push, least, most in OPTIONS)]
+        unique = {}
+        for name, *values in wanted:
+            unique.setdefault(tuple(values), name)
+        return [{'sequence': number, 'name': name, **dict(zip(TRIED, values))} for number, (values, name) in enumerate(unique.items())]
+
+    def _reopen(self):
         return {'type': 'ir.actions.act_window', 'name': self.env._('Simulasi'), 'res_model': self._name, 'res_id': self.id, 'views': [(False, 'form')], 'target': 'current'}
 
     def action_apply(self):
@@ -101,7 +144,7 @@ class AllocationSimulation(models.TransientModel):
         return policy._open()
 
     # ------------------------------------------------------------------ bahan
-    def _history(self):
+    def _history(self, pushes):
         """Indeks dan kapasitasnya memakai keadaan sekarang. Beban tiap hari diperkirakan dari jumlah peluang yang saat itu terbuka."""
         company, Decision = self.company_id, self.env['clickerp.allocation.decision']
         self = self.with_company(company).with_context(allowed_company_ids=company.ids)
@@ -132,7 +175,7 @@ class AllocationSimulation(models.TransientModel):
                                WHERE (l.company_id = %s OR l.company_id IS NULL) AND l.user_id IS NOT NULL AND l.create_date < %s AND ((l.won_status = 'pending' AND l.active) OR COALESCE(l.date_closed, l.write_date) > %s) AND NOT l.id = ANY(%s)""",
                             [company.id, finish, begin, list(born)])
         others = [(start, end, uid, lead, self._tags(partner, email, phone)) for start, end, uid, lead, partner, email, phone in self.env.cr.fetchall()]
-        return asks, others, self._people(profiles, begin, finish)
+        return asks, others, {push: self._people(profiles, begin, finish, push) for push in pushes}
 
     @staticmethod
     def _closed(lead):
@@ -143,7 +186,7 @@ class AllocationSimulation(models.TransientModel):
         """Tanda pengenal pelanggan. Yang belum menjadi kontak dikenali dari email atau nomornya."""
         return [('partner', partner)] if partner else [(kind, value) for kind, value in (('email', email), ('phone', phone)) if value]
 
-    def _people(self, profiles, begin, finish):
+    def _people(self, profiles, begin, finish, push):
         company, hours = self.company_id, self.env['clickerp.work.hours']
         open_now = {user.id: count for user, count in self.env['crm.lead']._read_group([('user_id', 'in', profiles.user_id.ids), ('won_status', '=', 'pending'), ('company_id', 'in', (False, company.id))], ['user_id'], ['__count'])}
         # Berapa poin rata-rata satu peluang di tim ini sekarang; dipakai menerjemahkan kapasitas menjadi jumlah peluang
@@ -156,7 +199,7 @@ class AllocationSimulation(models.TransientModel):
             employee = hours._employee(profile.user_id, company)
             index = queue.trusted(profile.score if profile.scored else None, average, profile.confidence)
             full = profile.full_points / (profile.hours_share / 100) if profile.hours_share else profile.base_points or self.env['clickerp.allocation.policy']._for(company)._base()
-            people[profile.user_id.id] = {'full': full / (points or 1.0), 'performance': queue.push(index, average, float(self.perf_push)), 'boost': 1 + self.prefer_boost / 100, 'daily': profile.daily_max,
+            people[profile.user_id.id] = {'full': full / (points or 1.0), 'performance': queue.push(index, average, float(push)), 'boost': 1 + self.prefer_boost / 100, 'daily': profile.daily_max,
                                           'away': [(begin, max(first.get(profile.user_id.id, finish), begin)), *(self.env['clickerp.work.capacity.service']._absences(employee, begin, finish) if employee else [])]}
         return people
 
@@ -193,6 +236,48 @@ class AllocationSimulation(models.TransientModel):
         for row in self.env['clickerp.ownership.history'].search([('res_model', '=', 'res.partner'), ('res_id', 'in', partners.ids), ('kind', '=', 'owner')], order='changed_at, id'):
             out[row.res_id].append((row.changed_at, row.previous_owner_id.id))
         return out
+
+
+class AllocationSimulationOption(models.TransientModel):
+    _name = 'clickerp.allocation.simulation.option'
+    _description = 'Susunan Aturan yang Dibandingkan'
+    _order = 'sequence, id'
+
+    simulation_id = fields.Many2one('clickerp.allocation.simulation', required=True, ondelete='cascade', index=True)
+    sequence = fields.Integer(default=100)
+    name = fields.Char('Susunan', required=True)
+    perf_push = fields.Selection(lambda s: s.env['clickerp.allocation.policy']._fields['perf_push'].selection, 'Pengaruh Indeks', required=True, default='3')
+    least_share = fields.Integer('Sedikitnya (%)', default=5)
+    most_share = fields.Integer('Sebanyaknya (%)', default=35)
+    daily_max = fields.Integer('Per Hari', help='Prospek baru per hari, per orang. 0 berarti tanpa batas.')
+    tried = fields.Json(readonly=True)
+    ran = fields.Boolean(compute='_compute_ran', help='Hasilnya memang berasal dari angka yang sekarang.')
+    top = fields.Float('Bagian Terbesar (%)', readonly=True, digits=(5, 0))
+    peak = fields.Float('Puncak Beban (%)', readonly=True, digits=(5, 0))
+    nobody = fields.Integer('Tidak Kebagian', readonly=True)
+    best = fields.Boolean('Paling Merata', readonly=True)
+
+    def _inputs(self):
+        self.ensure_one()
+        shared = {name: str(self.simulation_id[name]) for name in ('date_from', 'date_to', 'owned_rule', 'project_rule', 'prefer_boost')}
+        return {**shared, **{name: str(self[name]) for name in TRIED}}
+
+    @api.depends('tried', *TRIED, *(f'simulation_id.{name}' for name in ('date_from', 'date_to', 'owned_rule', 'project_rule', 'prefer_boost')))
+    def _compute_ran(self):
+        for rec in self:
+            rec.ran = bool(rec.tried) and rec.tried == rec._inputs()
+
+    @api.constrains('least_share', 'most_share', 'daily_max')
+    def _check_input(self):
+        for rec in self:
+            if not (0 <= rec.least_share <= 50 and 10 <= rec.most_share <= 100 and rec.least_share < rec.most_share and rec.daily_max >= 0):
+                raise ValidationError(self.env._('Periksa lagi bagian prospek di susunan “%s”.', rec.name))
+
+    def action_use(self):
+        """Mengisi simulasinya dan menampilkan hasil per orang. Aturan yang berlaku baru berubah lewat tombolnya sendiri."""
+        self.ensure_one()
+        self.simulation_id.write({name: self[name] for name in TRIED})
+        return self.simulation_id.action_run()
 
 
 class AllocationSimulationLine(models.TransientModel):

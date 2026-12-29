@@ -1409,8 +1409,16 @@
    "alt": "Satu usulan pembagian dengan sebabnya di atas, kolom Syarat tiap calon, dan tombol Buat Aturan Khusus yang ditandai"
   },
   {
+   "nama": "panduan/bagi-susunan",
+   "alt": "Beberapa susunan aturan berdampingan dengan bagian terbesar, puncak beban, dan tanda Paling Merata, beserta tombol Pakai"
+  },
+  {
    "nama": "panduan/bagi-simulasi",
    "alt": "Hasil simulasi per sales dengan tombol Jalankan, kolom Simulasi, dan tombol Jadikan Aturan yang Berlaku yang ditandai"
+  },
+  {
+   "nama": "panduan/bagi-dibantu",
+   "alt": "Inquiry dengan usulan penerima dan sebabnya, beserta tombol Serahkan ke Usulannya, Pilih yang Lain, dan Biarkan"
   }
  ]
 }

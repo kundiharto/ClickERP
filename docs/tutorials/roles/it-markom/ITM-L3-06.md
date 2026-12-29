@@ -28,10 +28,10 @@ visibility: all_internal
 status: verified
 sandbox_anchor: null
 last_verified_at: "2026-12-29"
-friction_level: moderate
+friction_level: smooth
 current_step_count: 7
 automation_potential: partial
-friction_refs: [FRIC-SRV-01]
+friction_refs: []
 key_buttons: []
 evidence_files:
   - docs/INSTALASI.md
@@ -64,7 +64,7 @@ Tidak ada latihan di data. Lakukan latihannya di meja: tanyakan ke tiap bagian, 
 3. Satu orang menghubungi pengelola server dan mengumumkan keadaannya. Yang lain tidak perlu ikut menelepon.
 4. Selama mati, catat di kertas bernomor urut: jam, pelanggan, barang, jumlah, dan nama Anda. **Yang boleh jalan:** menerima pesanan dan mengirim barang yang surat jalannya sudah tercetak. **Yang ditunda:** pembayaran ke pemasok, perubahan harga, dan janji stok.
 
-> **Estafet ke pengelola server:** nyalakan database lebih dulu, baru aplikasinya. Perintahnya ada di petunjuk pemasangan. Jangan memasang ulang atau menghapus apa pun.
+> **Estafet ke pengelola server:** pastikan komputer servernya menyala. Database dan aplikasinya menyusul sendiri dalam beberapa menit. Bila tidak, perintah untuk memeriksanya ada di petunjuk pemasangan. Jangan memasang ulang atau menghapus apa pun.
 
 5. Setelah hidup, buka dokumen terakhir sebelum mati dan periksa isinya.
 6. **Satu orang per bagian** memasukkan catatan kertasnya, dengan tanggal kejadian yang sebenarnya. Tulis nomor dokumennya di kertas itu, lalu coret.
@@ -74,7 +74,7 @@ Tidak ada latihan di data. Lakukan latihannya di meja: tanyakan ke tiap bagian, 
 
 - **Yang belum disimpan bisa hilang.** Yang sudah tersimpan aman di server.
 - **Nomor dokumen dibuat aplikasi.** Jangan mengarang nomor faktur atau surat jalan di kertas.
-- **Setelah listrik padam, server belum tentu menyala sendiri.** Pastikan pengelolanya tahu.
+- **Setelah listrik padam, server hidup lagi sendiri** begitu komputernya menyala. Ini berlaku bila sudah dipasang menurut petunjuk pemasangan; pastikan pengelolanya tahu.
 - **Cadangan data harus disimpan di luar komputer server** dan pernah dicoba dipulihkan. Cadangan yang belum pernah dicoba belum bisa diandalkan.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
@@ -82,6 +82,7 @@ Tidak ada latihan di data. Lakukan latihannya di meja: tanyakan ke tiap bagian, 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Hanya satu komputer yang tidak bisa membuka | Masalah di komputer itu | Coba dari HP dengan internet lain |
+| Mati lagi setiap servernya ditinggal | Komputernya tidur | Pengelola mematikan mode tidurnya. Caranya ditulis oleh alat pemeriksa di petunjuk pemasangan |
 | Aplikasinya terbuka tetapi sangat lambat | Server sedang memulihkan diri | Tunggu beberapa menit. Jangan mengklik tombol simpan berulang kali |
 | Ragu apakah dokumennya sempat tersimpan | Mati tepat saat menyimpan | Cari dulu sebelum membuat lagi |
 | Datanya rusak atau hilang | Gangguan yang berat | Hentikan semua input. Pengelola memulihkan dari cadangan terakhir, lalu semua orang mengulang catatan setelah jam itu |

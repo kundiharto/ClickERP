@@ -28,3 +28,5 @@ access_simulation_company,allocation.simulation.company,clickerp.allocation.simu
 access_simulation_line_manager,allocation.simulation.line.manager,clickerp.allocation.simulation.line,sales_team.group_sale_manager,crud,
 access_simulation_line_company,allocation.simulation.line.company,clickerp.allocation.simulation.line,,crud,"[('simulation_id.company_id', 'in', company_ids)]"
 access_channel_manager,pi.inquiry.channel.sale_manager,pi.inquiry.channel,sales_team.group_sale_manager,r,
+access_simulation_option_manager,allocation.simulation.option.manager,clickerp.allocation.simulation.option,sales_team.group_sale_manager,crud,
+access_simulation_option_company,allocation.simulation.option.company,clickerp.allocation.simulation.option,,crud,"[('simulation_id.company_id', 'in', company_ids)]"

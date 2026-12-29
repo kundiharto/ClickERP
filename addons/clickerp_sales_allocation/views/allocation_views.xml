@@ -3,10 +3,11 @@
     <record id="view_decision_list" model="ir.ui.view">
         <field name="name">clickerp.allocation.decision.list</field><field name="model">clickerp.allocation.decision</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0" decoration-muted="outcome in ('owned', 'project')">
+            <list create="0" edit="0" delete="0" decoration-muted="outcome in ('owned', 'project')" decoration-bf="pending">
+                <header><button name="action_accept" type="object" string="Serahkan ke Usulannya"/><button name="action_keep" type="object" string="Biarkan"/></header>
                 <field name="asked_at" width="125px"/><field name="inquiry_id" width="100px"/><field name="partner_id" optional="hide" width="200px"/>
                 <field name="outcome" widget="badge" width="150px" decoration-success="outcome == 'picked'" decoration-info="outcome in ('owned', 'project')" decoration-warning="outcome == 'nobody'" decoration-danger="outcome == 'error'"/>
-                <field name="picked_id" width="160px"/><field name="handler_id" width="160px"/><field name="same" width="70px"/><field name="reason"/>
+                <field name="picked_id" width="160px"/><field name="handler_id" width="160px"/><field name="same" width="70px"/><field name="reason"/><field name="pending" column_invisible="1"/><field name="settled_by_id" optional="hide" width="160px"/>
             </list>
         </field>
     </record>
@@ -14,12 +15,12 @@
         <field name="name">clickerp.allocation.decision.form</field><field name="model">clickerp.allocation.decision</field>
         <field name="arch" type="xml">
             <form string="Usulan Pembagian" create="0" edit="0" delete="0">
-                <header><field name="can_make_rule" invisible="1"/><button name="action_make_rule" type="object" string="Buat Aturan Khusus" class="btn-secondary" invisible="not can_make_rule" groups="sales_team.group_sale_manager"/><field name="blocked_by_rule" invisible="1"/><button name="action_open_blocking_rule" type="object" string="Buka Aturan Khususnya" class="btn-secondary" invisible="not blocked_by_rule" groups="sales_team.group_sale_manager"/></header>
+                <header><field name="pending" invisible="1"/><button name="action_accept" type="object" string="Serahkan ke Usulannya" class="btn-primary" invisible="not pending"/><button name="action_keep" type="object" string="Biarkan" class="btn-secondary" invisible="not pending"/><field name="can_make_rule" invisible="1"/><button name="action_make_rule" type="object" string="Buat Aturan Khusus" class="btn-secondary" invisible="not can_make_rule" groups="sales_team.group_sale_manager"/><field name="blocked_by_rule" invisible="1"/><button name="action_open_blocking_rule" type="object" string="Buka Aturan Khususnya" class="btn-secondary" invisible="not blocked_by_rule" groups="sales_team.group_sale_manager"/></header>
                 <sheet>
                     <div class="oe_title"><h1><field name="inquiry_id"/></h1><field name="reason"/></div>
                     <group>
                         <group><field name="outcome" widget="badge" decoration-success="outcome == 'picked'" decoration-info="outcome in ('owned', 'project')" decoration-warning="outcome == 'nobody'" decoration-danger="outcome == 'error'"/><field name="picked_id" invisible="not picked_id"/><field name="handler_id"/><field name="first_owner_id" invisible="first_owner_id == handler_id"/></group>
-                        <group><field name="partner_id" invisible="not partner_id"/><field name="asked_at"/><field name="policy_version"/><field name="cost" invisible="outcome != 'picked'"/></group>
+                        <group><field name="partner_id" invisible="not partner_id"/><field name="asked_at"/><field name="policy_version"/><field name="cost" invisible="outcome != 'picked'"/><field name="settled_id" invisible="not settled_id"/><field name="settled_by_id" invisible="not settled_id"/><field name="settled_at" invisible="not settled_id"/></group>
                     </group>
                     <notebook invisible="outcome not in ('picked', 'nobody')">
                         <page string="Semua Calonnya" name="candidates">
@@ -27,8 +28,9 @@
                                 <field name="picked" column_invisible="1"/><field name="indexed" column_invisible="1"/>
                                 <field name="user_id" width="165px"/><field name="why" widget="badge" width="215px" decoration-success="why == 'ok'" decoration-warning="why != 'ok'"/><field name="note" optional="show"/>
                                 <field name="index" invisible="not indexed" width="75px"/><field name="used" width="85px"/>
-                                <field name="performance" width="80px" optional="show"/><field name="capacity" width="80px" optional="show"/><field name="expertise" width="85px" optional="hide"/><field name="weight" width="80px" optional="hide"/>
+                                <field name="performance" width="80px" optional="show" column_invisible="parent.pending"/><field name="capacity" width="80px" optional="show" column_invisible="parent.pending"/><field name="expertise" width="85px" optional="hide"/><field name="weight" width="80px" optional="hide"/>
                                 <field name="share" invisible="why != 'ok'" width="95px"/><field name="credit_before" optional="hide" width="120px"/><field name="credit_after" digits="[8, 2]" optional="show" width="120px"/><field name="last_picked" optional="hide" width="140px"/>
+                                <field name="can_choose" column_invisible="1"/><button name="action_choose" type="object" string="Serahkan" class="btn-link p-0" invisible="not can_choose" column_invisible="not parent.pending"/>
                             </list></field>
                             <p class="text-muted">Indeks × Ruang × Bidang menjadi bobot, lalu dijadikan bagian. Tiap giliran, jatah setiap calon bertambah sebesar bagiannya. Yang jatahnya terbesar dipilih, lalu jatahnya dikurangi satu.</p>
                         </page>
@@ -42,10 +44,20 @@
         <field name="arch" type="xml">
             <search>
                 <field name="inquiry_id"/><field name="picked_id"/><field name="handler_id"/>
+                <filter name="pending" string="Menunggu Keputusan" domain="[('pending', '=', True)]"/><separator/>
                 <filter name="split" string="Dibagi" domain="[('outcome', '=', 'picked')]"/><filter name="stuck" string="Belum Ada yang Bisa" domain="[('outcome', 'in', ('nobody', 'error'))]"/><separator/>
                 <filter name="differ" string="Berbeda dari Kenyataan" domain="[('picked_id', '!=', False), ('same', '=', False)]"/><separator/><filter name="asked_at" date="asked_at"/>
                 <group><filter name="by_picked" string="Usulan Sistem" context="{'group_by': 'picked_id'}"/><filter name="by_outcome" string="Hasil" context="{'group_by': 'outcome'}"/><filter name="by_day" string="Hari" context="{'group_by': 'asked_at:day'}"/></group>
             </search>
+        </field>
+    </record>
+    <record id="view_inquiry_form" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.allocation</field><field name="model">pi.inquiry</field><field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="status" invisible="not allocation_note"><field name="allocation_note" nolabel="1"/>
+                    <button name="action_allocation_accept" type="object" string="Serahkan ke Usulannya" class="btn-primary ms-2"/><button name="action_allocation_choose" type="object" string="Pilih yang Lain" class="btn-link p-0 ms-3" groups="sales_team.group_sale_manager"/><button name="action_allocation_keep" type="object" string="Biarkan" class="btn-link p-0 ms-3"/></div>
+            </xpath>
         </field>
     </record>
     <record id="action_decision" model="ir.actions.act_window">
@@ -87,7 +99,7 @@
         <field name="name">clickerp.allocation.simulation.form</field><field name="model">clickerp.allocation.simulation</field>
         <field name="arch" type="xml">
             <form string="Simulasi Pembagian">
-                <header><button name="action_run" type="object" string="Jalankan" class="btn-primary"/><button name="action_apply" type="object" string="Jadikan Aturan yang Berlaku" invisible="not fresh" confirm="Aturan Pembagian Prospek diganti dengan pengaturan simulasi ini."/></header>
+                <header><button name="action_run" type="object" string="Jalankan" class="btn-primary"/><button name="action_apply" type="object" string="Jadikan Aturan yang Berlaku" invisible="not fresh" confirm="Aturan Pembagian Prospek diganti dengan pengaturan simulasi ini."/><button name="action_compare" type="object" string="Bandingkan Beberapa Susunan" class="btn-secondary"/></header>
                 <sheet>
                     <field name="done" invisible="1"/><field name="fresh" invisible="1"/>
                     <div class="alert alert-warning" role="status" invisible="not done or fresh">Isiannya berubah. Klik <b>Jalankan</b> untuk melihat hasilnya yang baru.</div><field name="company_id" invisible="1"/>
@@ -95,6 +107,15 @@
                         <group string="Prospek yang Diputar Ulang"><field name="date_from"/><field name="date_to"/><field name="owned_rule" widget="radio"/><field name="project_rule"/></group>
                         <group string="Aturan yang Dicoba"><field name="perf_push"/><field name="least_share"/><field name="most_share"/><field name="daily_max"/><field name="prefer_boost"/></group>
                     </group>
+                    <div invisible="not option_ids">
+                        <separator string="Beberapa Susunan Sekaligus"/>
+                        <field name="option_ids" nolabel="1"><list editable="bottom" decoration-bf="best">
+                            <field name="ran" column_invisible="1"/><field name="name" width="185px"/><field name="perf_push" string="Indeks" width="100px"/><field name="least_share" string="Min (%)" width="70px"/><field name="most_share" string="Maks (%)" width="80px"/><field name="daily_max" width="75px"/>
+                            <field name="top" string="Terbesar (%)" invisible="not ran" width="105px"/><field name="peak" string="Puncak (%)" invisible="not ran" width="95px"/><field name="nobody" string="Tersisa" invisible="not ran" width="75px"/><field name="best" widget="boolean" invisible="not ran" width="120px"/>
+                            <button name="action_use" type="object" string="Pakai" class="btn-link p-0" invisible="not ran"/>
+                        </list></field>
+                        <p class="text-muted">Terbesar adalah bagian prospek orang yang paling banyak menerima, Puncak adalah beban tertinggi yang sempat terjadi, dan Tersisa adalah prospek yang tidak kebagian siapa pun. Yang ditandai membagi paling merata: paling sedikit prospek yang tidak kebagian, lalu puncak beban dan bagian terbesarnya paling kecil. Barisnya bisa diubah atau ditambah, lalu klik “Bandingkan Beberapa Susunan” lagi. “Pakai” hanya mengisi simulasi ini.</p>
+                    </div>
                     <group invisible="not done">
                         <group><field name="split"/><field name="kept"/><field name="nobody" invisible="not nobody"/></group>
                         <group><field name="top_actual"/><field name="top_proposed"/></group>

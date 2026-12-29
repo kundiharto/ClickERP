@@ -24,7 +24,7 @@ Rekan di sebelahnya sedang longgar dan konversinya sama baiknya, tetapi tidak ad
 1. Buka **Performa dan Beban**. Yang tersedia dan paling longgar ada di atas. Yang cuti, belum absen, atau akan keluar ada di bawah dan tidak perlu dipertimbangkan.
 2. Lihat **Terpakai (%)** dan **Tingkat Beban**. Pilih yang masih **Normal** atau **Mulai Padat**.
 3. Baru bandingkan **Indeks**, beserta **Keyakinan**-nya. Indeks dengan keyakinan **Rendah** belum cukup untuk memutuskan.
-4. Serahkan prospeknya dengan mengganti penanggung jawabnya di peluang atau Inquiry.
+4. Serahkan prospeknya dengan mengganti penanggung jawabnya di peluang atau Inquiry. Bila pembagian prospeknya sudah **Dibantu**, cukup klik **Serahkan ke Usulannya** di Inquiry.
 5. Ada yang merangkap tugas lain atau masih baru? Buka orangnya, lalu isi **Kapasitas Khusus** di tab **Kapasitas**. Untuk berhenti sementara, isi **Tidak Menerima Prospek Sampai** beserta sebabnya.
 
 > **Estafet ke Sales:** sales yang bebannya **Kritis** melihat peringatan yang sama di layarnya, beserta cara menurunkannya.

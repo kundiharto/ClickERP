@@ -24,14 +24,17 @@ Mode bayangan sudah berjalan dua minggu. Tiap prospek punya catatan: siapa yang 
 1. Buka **Perbandingan Pembagian**. Lihat siapa yang batangnya paling berbeda antara **Kenyataan** dan **Usulan Sistem**.
 2. Buka **Usulan Pembagian**, saring **Berbeda dari Kenyataan**, lalu buka beberapa. Baca sebabnya di bagian atas, dan sebab tiap calon di **Semua Calonnya**.
 3. Ada usulan yang keliru karena keahliannya? Klik **Buat Aturan Khusus** di usulan itu. Kebutuhan dan salesnya sudah terisi. Sisakan kata yang khas, pilih **Hanya mereka** atau **Mereka didahulukan**, lalu simpan.
-4. Bagiannya terlalu condong ke satu orang? Coba angka lain di **Simulasi Pembagian**, lalu klik **Jalankan**.
+4. Bagiannya terlalu condong ke satu orang? Buka **Simulasi Pembagian**, lalu klik **Bandingkan Beberapa Susunan**. Klik **Pakai** di susunan yang cocok; yang paling merata sudah ditandai.
 5. Hasilnya cocok? Klik **Jadikan Aturan yang Berlaku**. Usulan berikutnya memakai aturan itu.
+6. Usulannya sudah bisa dipercaya? Pilih **Dibantu** di **Konfigurasi ▸ Performa dan Beban Sales**, tab **Pembagian Prospek**. Sejak itu usulannya tampil di Inquiry, dan prospeknya berpindah setelah Anda klik **Serahkan ke Usulannya**.
 
 > **Estafet ke ketua tim:** bicarakan hasilnya dengan ketua tim sebelum pembagian otomatis dipertimbangkan.
 
 ## 5. Aturan & Guardrail di Balik Layar
 
-- **Tidak ada penanggung jawab yang berubah.** Usulan, perbandingan, dan simulasi hanya mencatat dan menghitung.
+- **Dalam mode Bayangan tidak ada penanggung jawab yang berubah.** Dalam mode Dibantu, baru berubah setelah Manajer Penjualan atau ketua timnya menyetujui.
+- **Memilih orang lain memindahkan gilirannya juga,** jadi yang tidak jadi menerima tidak dirugikan.
+- **PJ kontak pelanggannya tidak ikut berganti.** Itu punya persetujuannya sendiri.
 - **Pelanggan yang masih dilayani tidak dibagi.** Yang terlindungi tetap ke PJ-nya, dan yang permintaannya masih terbuka tetap ke sales yang melayaninya.
 - **Indeks rendah tidak menutup kesempatan.** Selama tersedia dan sanggup, setiap sales tetap mendapat bagian.
 - **Tanpa acakan.** Keadaan yang sama selalu menghasilkan pilihan yang sama.

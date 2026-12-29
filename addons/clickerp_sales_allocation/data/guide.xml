@@ -23,9 +23,18 @@ Masih terlalu banyak? Bicarakan pembagiannya dengan atasan.</field>
         <field name="steps">Lihat kolom “Syarat”. Bila banyak yang penuh, periksa kapasitasnya di Laporan Penjualan ▸ Performa dan Beban.
 Bila karena bidangnya, periksa Konfigurasi ▸ Aturan Khusus Pembagian.</field>
     </record>
+    <record id="guide_decision_pending" model="clickerp.guide.rule">
+        <field name="code">guide_allocation_pending</field><field name="model_id" ref="model_clickerp_allocation_decision"/><field name="scope">record</field><field name="sequence">15</field>
+        <field name="domain">[('pending', '=', True)]</field><field name="level">action</field>
+        <field name="title">Prospek ini menunggu keputusan Anda</field>
+        <field name="body">Penanggung jawabnya baru berganti setelah Anda memilih.</field>
+        <field name="steps">Setuju dengan usulannya? Klik “Serahkan ke Usulannya”.
+Ada yang lebih tepat? Klik “Serahkan” di baris orangnya, di “Semua Calonnya”.
+Sudah benar di tangan yang sekarang? Klik “Biarkan”.</field>
+    </record>
     <record id="guide_decision_shadow" model="clickerp.guide.rule">
         <field name="code">guide_allocation_shadow</field><field name="model_id" ref="model_clickerp_allocation_decision"/><field name="scope">record</field><field name="sequence">20</field>
-        <field name="domain">[('outcome', 'in', ('picked', 'owned', 'project'))]</field><field name="level">info</field>
+        <field name="domain">[('outcome', 'in', ('picked', 'owned', 'project')), ('pending', '=', False), ('settled_at', '=', False)]</field><field name="level">info</field>
         <field name="title">Usulan ini hanya dicatat</field>
         <field name="body">Penanggung jawab Inquiry tidak berubah, dan sales tidak menerima kabar apa pun.</field>
         <field name="steps">Bandingkan jumlahnya per sales di CRM ▸ Laporan ▸ Perbandingan Pembagian.

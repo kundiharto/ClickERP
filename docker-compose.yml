@@ -10,9 +10,26 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
     volumes:
       - clickerp-db:/var/lib/postgresql/data
+    # Hidup lagi sendiri setelah komputernya mati, kecuali memang dihentikan orang (docs/INSTALASI.md#menyala-sendiri).
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s      # setelah mati mendadak, databasenya memulihkan diri dulu
   web:
     build: .
-    depends_on: [db]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8069/web/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
     ports:
       - "127.0.0.1:8069:8069"
     environment:

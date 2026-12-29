@@ -18,7 +18,7 @@
                         </page>
                         <page string="Pembagian Prospek" name="split">
                             <group>
-                                <group string="Keadaan"><field name="mode" widget="radio"/><field name="shadow_since" invisible="mode != 'shadow'"/><field name="review_on" invisible="mode != 'shadow'"/></group>
+                                <group string="Keadaan"><field name="mode" widget="radio"/><field name="shadow_since" invisible="mode != 'shadow'"/><field name="assist_since" invisible="mode != 'assist'"/><field name="review_on" invisible="mode != 'shadow'"/></group>
                                 <group string="Tidak Dibagi"><field name="owned_rule" widget="radio"/><field name="project_rule"/></group>
                                 <group string="Bagian Tiap Sales"><field name="perf_push"/><field name="least_share"/><field name="most_share"/></group>
                                 <group string="Batas dan Bidang"><field name="daily_max"/><field name="prefer_boost"/></group>

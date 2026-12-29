@@ -124,7 +124,7 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Proyek Pasar** (`clickerp_market_project`) memakai grup Penjualan yang sudah ada. Sales mengerjakan proyek yang ia temukan, pegang, atau ikuti sebagai anggota. Sales lain hanya melihat nama, tahap, dan pemegangnya. Manajer Penjualan melihat semuanya, dan memeriksa proyek yang bukan miliknya.
 
-**Performa dan Beban Sales** (`clickerp_sales_allocation`) mengikuti hak Laporan Penjualan: sales melihat miliknya, ketua tim dan atasan melihat orang yang dipimpinnya, dan hak Seluruh Perusahaan melihat semuanya. Aturan dan kapasitas diatur Manajer Penjualan, bukan untuk dirinya sendiri. Usulan, perbandingan, dan simulasi pembagian prospek hanya terlihat oleh Manajer Penjualan.
+**Performa dan Beban Sales** (`clickerp_sales_allocation`) mengikuti hak Laporan Penjualan: sales melihat miliknya, ketua tim dan atasan melihat orang yang dipimpinnya, dan hak Seluruh Perusahaan melihat semuanya. Aturan dan kapasitas diatur Manajer Penjualan, bukan untuk dirinya sendiri. Usulan, perbandingan, dan simulasi pembagian prospek hanya terlihat oleh Manajer Penjualan. Dalam mode Dibantu, ketua tim juga melihat usulan untuk anggotanya di Inquiry dan bisa menyerahkannya.
 
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 

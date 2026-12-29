@@ -9,6 +9,7 @@ WRITE_DENIED_MODELS.update({'clickerp.allocation.policy', 'clickerp.allocation.c
                             'clickerp.allocation.rule', 'clickerp.allocation.decision', 'clickerp.allocation.candidate', 'clickerp.allocation.simulation', 'clickerp.allocation.simulation.line'})
 MANAGER = 'sales_team.group_sale_manager'
 REVIEW_DAYS = 14
+RUNNING = ('shadow', 'assist')      # usulannya dihitung
 SPLIT = ('owned_rule', 'project_rule', 'perf_push', 'least_share', 'most_share', 'daily_max', 'prefer_boost')      # ikut tersimpan di tiap keputusan
 # kunci: (nama, bobot bawaan)
 PARTS = {'conversion': ('Konversi Prospek', 25), 'revenue': ('Omzet terhadap Target', 20), 'response': ('Respons Pertama', 15), 'followup': ('Tindak Lanjut', 15), 'satisfaction': ('Kepuasan Pelanggan', 15),
@@ -42,9 +43,10 @@ class AllocationPolicy(models.Model):
                                   help='Sales yang balasannya kurang dari ini tercatat di ClickERP tidak dinilai responsnya. Balasan yang diketik langsung di OmniCRM tidak terbaca, dan tidak dianggap gagal.')
     csat_rule = fields.Selection([('seller', 'Penjual pesanannya'), ('owner', 'PJ pelanggannya'), ('off', 'Tidak dinilai')], 'Nilai Tiket Dibebankan ke', default='seller', required=True, tracking=True)
     # --- pembagian
-    mode = fields.Selection([('manual', 'Mati'), ('shadow', 'Bayangan: hanya mencatat usulannya')], 'Pembagian Prospek', default='shadow', required=True, tracking=True,
-                            help='Dalam mode bayangan tidak ada penanggung jawab yang berubah, dan sales tidak melihat apa pun.')
+    mode = fields.Selection([('manual', 'Mati'), ('shadow', 'Bayangan: hanya mencatat usulannya'), ('assist', 'Dibantu: usulannya tampil di Inquiry, atasan yang memutuskan')], 'Pembagian Prospek', default='shadow', required=True, tracking=True,
+                            help='Dalam mode bayangan tidak ada yang berubah. Dalam mode dibantu, penanggung jawab baru berganti setelah Manajer Penjualan atau ketua timnya menyetujui.')
     shadow_since = fields.Datetime('Bayangan Sejak', readonly=True, default=fields.Datetime.now)
+    assist_since = fields.Datetime('Dibantu Sejak', readonly=True, help='Usulan sebelum waktu ini tidak ikut menunggu keputusan.')
     review_on = fields.Date('Tinjau Hasilnya', tracking=True, default=lambda s: s.env.company._clickerp_local_day() + timedelta(days=REVIEW_DAYS), help='Manajer Penjualan diingatkan pada tanggal ini.')
     owned_rule = fields.Selection([('protected', 'Hanya yang masih terlindungi'), ('any', 'Semua yang sudah punya PJ')], 'Pelanggan yang Tetap ke PJ-nya', default='protected', required=True, tracking=True)
     project_rule = fields.Boolean('Permintaan dari Proyek Pasar ke PJ Proyeknya', default=True, tracking=True)
@@ -93,7 +95,11 @@ class AllocationPolicy(models.Model):
             rec.display_name = self.env._('Aturan Performa dan Beban')
 
     def write(self, vals):
-        if vals.get('mode') == 'shadow' and self.filtered(lambda r: r.mode != 'shadow'):
+        if vals.get('mode') == 'assist' and self.filtered(lambda r: r.mode != 'assist'):
+            vals = {'assist_since': fields.Datetime.now(), **vals}
+            if self.filtered(lambda r: r.mode == 'manual'):
+                vals = {'shadow_since': fields.Datetime.now(), **vals}
+        if vals.get('mode') == 'shadow' and self.filtered(lambda r: r.mode == 'manual'):
             vals = {'shadow_since': fields.Datetime.now(), 'review_on': self[:1].company_id._clickerp_local_day() + timedelta(days=REVIEW_DAYS), **vals}
         before = {rec: rec._formula() for rec in self}
         res = super().write(vals)
@@ -119,6 +125,12 @@ class AllocationPolicy(models.Model):
         """Ditambah angka dari luar aturan ini yang ikut menentukan hasilnya."""
         limit = self.env['clickerp.sales.measures'].sudo()._response_limit(self.company_id, self.env.cr.now())
         return {**self._formula(), 'response_hours': limit / 3600, 'not_a_prospect': self.env['crm.lost.reason'].sudo().with_context(active_test=False).search([('not_a_prospect', '=', True)]).ids}
+
+    def _person(self):
+        """Manajer Penjualan yang diingatkan. Administrator hanya bila tidak ada yang lain."""
+        self.ensure_one()
+        people = self.env.ref(MANAGER).all_user_ids.filtered(lambda u: u.active and not u.share and self.company_id in u.company_ids and u.id != self.env.ref('base.user_root').id)
+        return people.sorted(lambda u: (u.has_group('base.group_system'), u.id))[:1]
 
     def _base(self):
         """Poin kapasitas penuh yang berlaku."""

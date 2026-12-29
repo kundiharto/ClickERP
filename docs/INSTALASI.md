@@ -130,6 +130,28 @@ docker-compose exec cadangan sh /cadangkan.sh sekali
 docker-compose exec cadangan sh /cadangkan.sh uji
 ```
 
+## Menyala sendiri
+
+Database, aplikasi, dan pencadangan mulai ulang sendiri setelah servernya mati, dan aplikasinya menunggu sampai databasenya siap. Yang Anda hentikan sendiri dengan `docker stop` tetap berhenti.
+
+Di server Linux, pasang sekali:
+
+```bash
+sudo tools/mulai_sendiri.sh pasang
+```
+
+Lihat keadaannya kapan saja, tanpa mengubah apa pun:
+
+```bash
+tools/mulai_sendiri.sh periksa
+```
+
+- Tanpa `sudo`, perintah yang membutuhkan hak administrator hanya ditulis di layar.
+- **Komputernya sendiri juga harus menyala saat listrik kembali.** Atur di BIOS atau UEFI, biasanya bernama Restore on AC Power Loss.
+- **Bila diskanya disandikan,** seseorang harus memasukkan sandinya saat menyala, atau pakai TPM. Jangan mematikan penyandiannya demi ini.
+- Pakai UPS, supaya databasenya sempat ditutup dengan benar.
+- Di Mac atau Windows untuk pengembangan, jalankan Dockernya sendiri; layanannya menyusul.
+
 ## Memperbarui inti
 
 Inti ERP adalah Odoo 20.0 Community dan tidak disunting langsung; semua perubahan ClickERP ada di `addons/` dan `brand-assets/`. Commit-nya dikunci agar hasil pemasangan selalu sama. **Jangan jalankan `git submodule update --remote`.** Naikkan versinya dengan sengaja, lalu jalankan regresi penuh sebelum menggabungkannya.

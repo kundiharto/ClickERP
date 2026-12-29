@@ -674,14 +674,25 @@ Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-
 
 **Letak:** CRM ▸ Laporan ▸ Usulan Pembagian, Perbandingan Pembagian, dan Simulasi Pembagian · aturannya di CRM ▸ Konfigurasi ▸ Performa dan Beban Sales, tab **Pembagian Prospek**
 
-**Sekarang berjalan dalam mode bayangan.** Penanggung jawab Inquiry tidak berubah, sales tidak menerima kabar, dan tidak ada langkah tambahan bagi siapa pun. Setelah 14 hari, Manajer Penjualan diingatkan untuk membandingkan hasilnya.
+**Bawaannya mode bayangan.** Penanggung jawab Inquiry tidak berubah, sales tidak menerima kabar, dan tidak ada langkah tambahan bagi siapa pun. Setelah 14 hari, Manajer Penjualan diingatkan untuk membandingkan hasilnya.
 
 **Cara memakai**
 
 1. Buka **Perbandingan Pembagian**. Grafiknya menyandingkan jumlah prospek tiap sales menurut kenyataan dan menurut usulan sistem.
 2. Ada yang janggal? Buka **Usulan Pembagian**, lalu klik Inquiry-nya. Semua calon tampil, lengkap dengan sebab yang tidak dipilih.
 3. Ingin mencoba aturan lain? Buka **Simulasi Pembagian**, ubah angkanya, lalu klik **Jalankan**. Prospek yang sudah lewat dibagi ulang di layar itu saja.
-4. Hasilnya cocok? Klik **Jadikan Aturan yang Berlaku**.
+4. Tidak yakin angkanya? Klik **Bandingkan Beberapa Susunan**. Aturan yang berlaku disandingkan dengan beberapa susunan lain: bagian terbesar, puncak beban, dan prospek yang tidak kebagian. Yang paling merata ditandai, dan **Pakai** mengisikannya ke simulasi.
+5. Hasilnya cocok? Klik **Jadikan Aturan yang Berlaku**.
+
+**Mode Dibantu**
+
+Setelah hasil bayangannya Anda setujui, pilih **Dibantu** di tab **Pembagian Prospek**. Usulannya lalu tampil di Inquiry yang penanganannya berbeda:
+
+- **Serahkan ke Usulannya** memindahkan Inquiry dan peluangnya, dan penerimanya mendapat aktivitas.
+- **Pilih yang Lain** membuka semua calonnya, lalu klik **Serahkan** di baris orangnya. Giliran yang terpakai ikut berpindah ke orang itu.
+- **Biarkan** mencatat bahwa penanganannya sudah benar.
+
+Manajer Penjualan memutuskan untuk semua orang, dan ketua tim untuk anggotanya. Sales tidak melihat usulannya. Yang menunggu bisa diselesaikan sekaligus di **Usulan Pembagian**, saringan **Menunggu Keputusan**. PJ kontak pelanggannya tidak ikut berganti, karena punya persetujuannya sendiri. Usulan dari masa bayangan tidak ikut menunggu.
 
 **Yang tidak dibagi**
 
@@ -710,7 +721,7 @@ Layar ini hanya mengukur. Angkanya menjadi bahan [Pembagian Prospek](#pembagian-
 
 **Batasan saat ini**
 
-- Belum menugaskan otomatis. Itu baru dibuka setelah hasil bayangannya Anda tinjau.
+- Belum menugaskan otomatis. Dalam mode Dibantu pun, penanggung jawab baru berganti setelah seseorang menyetujuinya.
 - Simulasi memakai indeks, kapasitas, dan aturan perlindungan hari ini, dan memperkirakan beban dari jumlah peluang yang terbuka saat itu. Menang atau kalahnya tidak diperkirakan.
 
 ## Langganan

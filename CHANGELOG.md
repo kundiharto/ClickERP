@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `20.55 WIB` · **Pembagian prospek punya mode Dibantu.** Usulannya tampil di Inquiry, dan atasan menyerahkannya dengan satu klik. Bawaannya tetap Bayangan sampai Anda menyalakannya. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
+- `20.55 WIB` · **Beberapa susunan aturan pembagian bisa dibandingkan sekaligus** di Simulasi Pembagian, dan yang paling merata ditandai. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `14.05 WIB` · **Setiap Inquiry baru punya usulan sales, lengkap dengan sebabnya.** Dihitung dari beban, ketersediaan, dan indeksnya, lalu dibagi bergiliran. Masih mode bayangan: hanya dicatat, dan tidak ada penanggung jawab yang berubah. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `14.05 WIB` · **Pembagian prospek bisa disimulasikan sebelum aturannya dipakai.** Inquiry yang sudah lewat dibagi ulang di layar, dan hasilnya disandingkan dengan kenyataan. Bidang, kota, atau kanal yang dipegang orang tertentu diatur di Aturan Khusus. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `12.13 WIB` · **Beban kerja dan performa tiap sales terlihat di satu daftar.** Siapa yang masih sanggup menerima prospek, siapa yang cuti, dan siapa yang sudah penuh. Belum membagi prospek otomatis, dan tidak dipakai untuk gaji atau komisi. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
@@ -40,6 +42,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `20.55 WIB` · **Server hidup lagi sendiri setelah mati mendadak,** dan aplikasinya menunggu databasenya siap. Ada alat pemeriksa untuk server Linux. [Panduan](docs/INSTALASI.md#menyala-sendiri)
 - `18.47 WIB` · **Usulan pembagian yang keliru langsung bisa dijadikan aturan khusus** lewat tombol **Buat Aturan Khusus**, dengan kebutuhan dan salesnya sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `17.27 WIB` · **Panduan pembagian prospek kini bergambar.** 183 dari 184 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `16.32 WIB` · **Daftar Performa dan Beban dibuka dengan sales yang tersedia dan paling longgar di atas,** dan semua kolomnya terlihat di layar laptop. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales)
