@@ -16,7 +16,8 @@ TEST_EVERY = timedelta(days=30)
 TEST_LATE = timedelta(days=60)
 NIGHT_LENGTH = timedelta(hours=5)           # uji pemulihan membebani database, jadi hanya menyusul pencadangan malam
 OPEN = ('requested', 'running')
-PLACES = [('off', 'Belum diatur'), ('ok', 'Tersimpan'), ('absent', 'Tidak tersambung'), ('failed', 'Gagal disalin')]
+PLACES = [('off', 'Belum diatur'), ('ok', 'Tersimpan, belum bersandi'), ('sealed', 'Tersimpan dan bersandi'), ('mixed', 'Salinan lama belum bersandi'),
+          ('badkey', 'Kunci sandinya salah'), ('absent', 'Tidak tersambung'), ('failed', 'Gagal disalin')]
 
 
 def readable(size):
@@ -107,6 +108,10 @@ class BackupPolicy(models.Model):
                     notes.append(_('%s lampiran rusak di aplikasi, jadi tidak ikut dicadangkan.', good.damaged_count))
                 if good.second_place in ('absent', 'failed'):
                     notes.append(_('Salinan di tempat kedua belum ada: %s.', dict(PLACES)[good.second_place].lower()))
+                if good.second_place == 'badkey':
+                    notes.append(_('Salinan di tempat kedua dihentikan: kunci sandinya (BACKUP_SEAL_KEY) salah atau hilang dari berkas .env server. Datanya tidak disalin tanpa sandi.'))
+                elif good.second_place == 'mixed':
+                    notes.append(_('Salinan baru di tempat kedua sudah bersandi, tetapi yang lama belum bersandi. Setelah salinan yang bersandi teruji, hapus yang lama di sana.'))
                 if good.error:
                     notes.append(good.error)
                 if trial.state == 'failed':

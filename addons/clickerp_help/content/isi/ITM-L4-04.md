@@ -28,6 +28,7 @@ Data enam bulan harus dimasukkan ulang dari kertas dan ingatan.
 - Tanyakan ke pimpinan berapa jam data yang boleh hilang. Untuk kebanyakan perusahaan, satu malam sekali sudah cukup.
 - Atur jam dan berapa cadangan yang disimpan di **Pengaturan ▸ Pencadangan**, lalu klik **Cadangkan Sekarang**.
 - Pasang **tempat kedua** di luar komputer server. Caranya ada di petunjuk pemasangan, bagian **Mencadangkan dan memulihkan**.
+- **Sandikan tempat kedua itu.** Kunci pembukanya Anda simpan di dua tempat di luar server, lalu buktikan sekali bahwa kuncinya bisa membuka. Langkahnya di bagian **Menyandikan tempat kedua**.
 - Simpan salinan kunci sandi di berkas `.env` terpisah dari cadangannya.
 
 **Sebelum pekerjaan besar,** misalnya impor ribuan data atau pembaruan aplikasi, klik **Cadangkan Sekarang** dan tunggu hasilnya.
@@ -43,7 +44,9 @@ Data enam bulan harus dimasukkan ulang dari kertas dan ingatan.
 - **Lampiran disimpan sekali saja,** jadi cadangan harian tidak menggandakan foto dan PDF yang sama.
 - **Yang lama dihapus sendiri** menurut jumlah harian, mingguan, dan bulanan. Semua yang dua hari terakhir selalu disimpan. Cadangan yang Anda buat sendiri di folder yang sama tidak disentuh.
 - **Disk luar yang tercabut dilaporkan,** bukan diam-diam ditulis ke komputer yang sama.
-- **Isi cadangannya tidak bersandi.** Simpan di disk yang bersandi, karena isinya termasuk gaji.
+- **Cadangan di komputer server tidak bersandi.** Simpan di disk yang bersandi, karena isinya termasuk gaji.
+- **Tempat kedua bersandi setelah kuncinya dipasang.** Server hanya bisa mengunci. Bila kunci pembukanya hilang, tidak ada yang bisa membuka salinan di sana.
+- **Kunci yang salah menghentikan penyalinan,** bukan menyalin tanpa sandi.
 
 ## 6. Jebakan Umum & Rencana Darurat (Fallback)
 
@@ -52,6 +55,8 @@ Data enam bulan harus dimasukkan ulang dari kertas dan ingatan.
 | Keadaannya **Layanan tidak berjalan** | Layanannya belum dinyalakan, atau Docker baru dipasang ulang | Jalankan `docker-compose up -d cadangan` di komputer server |
 | Gagal karena ruang disk | Disknya hampir penuh | Kosongkan disknya, atau kurangi jumlah yang disimpan. Pencadangan dicoba lagi sejam kemudian |
 | Tempat kedua **Tidak tersambung** | Disk luarnya tercabut, atau tandanya belum dibuat | Sambungkan, lalu klik **Cadangkan Sekarang** |
+| Tempat kedua **Kunci sandinya salah** | `BACKUP_SEAL_KEY` di `.env` salah tulis atau terhapus | Betulkan dari catatan Anda, lalu jalankan ulang layanannya |
+| Tempat kedua **Salinan lama belum bersandi** | Ada salinan dari sebelum kuncinya dipasang | Uji dulu salinan yang bersandi, lalu hapus yang lama di sana |
 | Ada **Lampiran Rusak** | Berkasnya rusak di disk server | Cari di cadangan lama, dan periksa kesehatan disknya |
 | Data terhapus tidak sengaja, tetapi servernya baik | Hanya satu dokumen | Pulihkan ke database percobaan, lalu salin yang hilang saja |
 | Aplikasinya tidak bisa dibuka | Server bermasalah | Cadangan tetap bisa dibuat dan diuji dari komputer server. Lihat bagian **Tanpa aplikasi** di petunjuk pemasangan |
@@ -59,5 +64,6 @@ Data enam bulan harus dimasukkan ulang dari kertas dan ingatan.
 ## 7. Checklist Selesai dengan Benar
 
 - [ ] Keadaannya **Berjalan baik**.
-- [ ] Tempat kedua **Tersimpan**, dan letaknya bukan di komputer server.
+- [ ] Tempat kedua **Tersimpan dan bersandi**, dan letaknya bukan di komputer server.
+- [ ] Kunci pembukanya ada di dua tempat di luar server, dan sudah pernah dicoba.
 - [ ] Ada dua orang yang pernah memulihkannya sendiri.

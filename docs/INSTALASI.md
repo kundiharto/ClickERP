@@ -93,7 +93,49 @@ docker-compose up -d cadangan
 
 Folder itu harus bisa dibaca Docker. Di Mac dengan Colima, bawaannya hanya folder pengguna; disk luar perlu ditambahkan di pengaturan Colima.
 
-**Isi cadangannya tidak bersandi dan memuat gaji serta data pelanggan.** Simpan di disk yang bersandi, dan jangan di folder yang dibagikan.
+Yang lama di tempat kedua ikut dirapikan menurut aturan yang sama. Lampirannya tidak dihapus di sana.
+
+**Isi cadangannya memuat gaji dan data pelanggan.** Di komputer server isinya tidak bersandi, jadi pakai disk yang bersandi dan jangan folder yang dibagikan. Untuk tempat kedua, ikuti langkah berikut.
+
+### Menyandikan tempat kedua
+
+Server hanya diberi kunci untuk mengunci. Kunci pembukanya Anda yang simpan, jadi disk yang hilang tidak bisa dibaca, bahkan dengan bantuan servernya.
+
+1. Di komputer Anda sendiri, bukan di server, pasang [age](https://github.com/FiloSottile/age), lalu buat kuncinya:
+
+   ```bash
+   age-keygen -o kunci-cadangan.txt
+   ```
+
+2. Simpan `kunci-cadangan.txt` di dua tempat yang aman, misalnya pengelola kata sandi dan brankas. **Bila berkas ini hilang, salinan di tempat kedua tidak bisa dibuka oleh siapa pun.**
+3. Salin tulisan berawalan `age1` yang muncul di layar ke `.env` server. Bila ada dua pemegang kunci, tulis keduanya dipisah spasi, di dalam tanda kutip:
+
+   ```
+   BACKUP_SEAL_KEY=age1...
+   ```
+
+4. Jalankan ulang layanannya:
+
+   ```bash
+   docker-compose up -d --build cadangan
+   ```
+
+5. Klik **Cadangkan Sekarang**, dan pastikan Tempat Kedua bertuliskan **Tersimpan dan bersandi**.
+6. **Buktikan kuncinya bisa membuka.** Lakukan di komputer yang bukan server, dengan disk keduanya terpasang:
+
+   ```bash
+   docker build -t clickerp-cadangan -f tools/cadangan.Dockerfile tools
+   ```
+
+   ```bash
+   docker run --rm -i --network none -v /alamat/disk/kedua:/kedua:ro -v "$HOME/hasil-buka:/buka" -v "$PWD/tools/cadangkan.sh:/c.sh:ro" --entrypoint sh clickerp-cadangan /c.sh buka /kedua /buka < kunci-cadangan.txt
+   ```
+
+   Setiap berkas dicocokkan dengan sidiknya. Hasilnya folder cadangan biasa tanpa sandi, siap untuk langkah Memulihkan. Hapus setelah selesai.
+
+- Salinan lama yang belum bersandi tidak dihapus sendiri. Layarnya mengingatkan sampai Anda menghapusnya.
+- Kunci yang salah tulis atau hilang menghentikan penyalinan ke tempat kedua, dan administrator diperingatkan. Datanya tidak pernah disalin tanpa sandi sebagai gantinya.
+- Uji pemulihan bulanan memakai cadangan di server. Untuk tempat kedua, ulangi langkah 6 sedikitnya setahun sekali.
 
 **Berkas `.env` tidak ikut dicadangkan.** Kunci `HCM_ENCRYPTION_KEY` dan `MONEY_ENCRYPTION_KEY` di dalamnya diperlukan untuk membaca data pribadi dan rekening yang bersandi. Simpan salinannya di tempat lain.
 

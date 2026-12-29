@@ -299,7 +299,7 @@ Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Peru
 - Yang lama dirapikan: bawaannya tujuh harian, empat mingguan, dan enam bulanan. Semua cadangan dua hari terakhir selalu disimpan, termasuk yang Anda buat sendiri sebelum pekerjaan besar.
 - Administrator mendapat kartu di Insights bila cadangannya terlambat, gagal, atau layanannya tidak berjalan.
 
-**Yang tetap Anda kerjakan:** memasang tempat kedua di luar komputer server, dan menyimpan salinan kunci sandi di `.env`. Caranya di [petunjuk pemasangan](../INSTALASI.md#mencadangkan-dan-memulihkan).
+**Yang tetap Anda kerjakan:** memasang tempat kedua di luar komputer server, menyandikannya, dan menyimpan kunci pembukanya di luar server. Salinan kunci sandi di `.env` juga disimpan terpisah. Caranya di [petunjuk pemasangan](../INSTALASI.md#mencadangkan-dan-memulihkan).
 
 **Batasannya:** isi cadangannya tidak bersandi. Kartu peringatannya hanya terlihat di dalam aplikasi, jadi server yang mati total tidak bisa memberi tahu siapa pun.
 

@@ -4,7 +4,8 @@
 set -u
 C=uji-cadangan-$$
 here=$(cd "$(dirname "$0")" && pwd)
-docker run -d --rm --name $C --cpus 1 --memory 500m -e POSTGRES_HOST_AUTH_METHOD=trust -v "$here:/t:ro" postgres:16-alpine >/dev/null || exit 1
+docker build -q -t clickerp-cadangan-uji -f "$here/cadangan.Dockerfile" "$here" >/dev/null || exit 1
+docker run -d --rm --name $C --cpus 1 --memory 500m -e POSTGRES_HOST_AUTH_METHOD=trust -v "$here:/t:ro" clickerp-cadangan-uji >/dev/null || exit 1
 trap 'docker rm -f $C >/dev/null 2>&1' EXIT
 for i in $(seq 40); do docker exec $C psql -U postgres -h 127.0.0.1 -Atc 'select 1' >/dev/null 2>&1 && break; sleep 1; done
 docker exec -i $C sh <<'DALAM'
@@ -61,6 +62,41 @@ printf 'tiga\n' >> $BACKUP_LOG; c sekali; cek "tambahannya menyusul tanpa salina
 printf 'satu\nDIUBAH\n' > $BACKUP_LOG; c sekali; cek "log yang diubah tidak menimpa salinan lama" "grep -q tiga /cadangan/log-perubahan.lama-*.jsonl && grep -q 'berbeda dari salinan' /tmp/log"
 rm $BACKUP_LOG; c sekali; cek "log yang hilang disebut dan salinannya tetap ada" "[ $? = 0 ] && grep -q 'tidak ada lagi' /tmp/log && [ -f /cadangan/log-perubahan.jsonl ]"
 rm -f /cadangan/log-perubahan* /kedua/log-perubahan*
+
+echo "tempat kedua bersandi"
+age-keygen -o /tmp/kunci 2>/dev/null; age-keygen -o /tmp/kunci2 2>/dev/null; age-keygen -o /tmp/kunci-asing 2>/dev/null
+P=$(age-keygen -y /tmp/kunci) P2=$(age-keygen -y /tmp/kunci2)
+kosongkan() { rm -rf /cadangan/* /kedua/* /tmp/buka; }
+polos() { find /kedua -type f ! -name '*.age' ! -name .clickerp-cadangan | wc -l | tr -d ' '; }
+sandi() { BACKUP_SECOND=/kedua BACKUP_SEAL_KEY="$1" c sekali; }
+export BACKUP_LOG=/data/log.jsonl; printf 'satu\n' > $BACKUP_LOG
+kosongkan; sandi "$P"; cek "tidak ada satu berkas pun yang polos" "[ $? = 0 ] && grep -q 'tempat kedua: sealed' /tmp/log && [ $(polos) = 0 ] && [ $(find /kedua/berkas -name '*.age' | wc -l) = 3 ] && [ -f /kedua/log-perubahan.jsonl.age ]"
+cek "tempat pertama tetap bisa diuji tiap bulan" "c uji"
+cek "isinya tidak terbaca tanpa kunci" "! grep -rqa -e 'Kontak 1' -e faktur -e PGDMP /kedua"
+t=$(find /kedua/berkas -type f | sort | xargs stat -c '%i' | tr '\n' ' '); sleep 1; sandi "$P"
+cek "lampiran lama tidak disandikan ulang" "[ \"$(find /kedua/berkas -type f | sort | xargs stat -c '%i' | tr '\n' ' ')\" = \"$t\" ]"
+cek "sisa sementaranya tidak tertinggal" "[ -z \"$(find /kedua /cadangan -name '.*' -type f ! -name .clickerp-cadangan)\" ] && [ ! -e /cadangan/.kerja ]"
+rm -rf /cadangan/*; c buka /kedua /tmp/buka < /tmp/kunci; cek "dibuka dengan kuncinya" "[ $? = 0 ] && [ $(find /tmp/buka/berkas -type f | wc -l) = 3 ] && cmp -s $BACKUP_LOG /tmp/buka/log-perubahan.jsonl"
+BACKUP_SHELF=/tmp/buka c uji; cek "yang sudah dibuka bisa dipulihkan" "[ $? = 0 ]"
+cek "kunci pembuka tidak tertinggal" "! grep -rqs AGE-SECRET-KEY /cadangan /kedua /tmp/buka /dev/shm"
+rm -rf /tmp/buka; c buka /kedua /tmp/buka < /tmp/kunci-asing; cek "kunci orang lain ditolak" "[ $? != 0 ] && grep -q 'bukan kunci' /tmp/log && [ -z \"$(find /tmp/buka -type f 2>/dev/null)\" ]"
+mkdir -p /tmp/buka; touch /tmp/buka/milik-orang; c buka /kedua /tmp/buka < /tmp/kunci; cek "folder yang sudah berisi tidak ditimpa" "[ $? != 0 ] && [ $(find /tmp/buka -type f | wc -l) = 1 ]"
+rm -rf /tmp/buka; f=$(find /kedua/berkas -type f | head -1); cp $f /tmp/asli; printf x >> $f; c buka /kedua /tmp/buka < /tmp/kunci; cek "lampiran bersandi yang rusak ketahuan" "[ $? != 0 ] && grep -q 'rusak' /tmp/log"
+cp /tmp/asli $f
+kosongkan; sandi "$P $P2"; c buka /kedua /tmp/buka < /tmp/kunci2; cek "pemegang kunci kedua juga bisa membuka" "[ $? = 0 ]"
+
+kosongkan; sandi salah; cek "kunci yang salah tulis tidak menyalin polos" "[ $? = 0 ] && grep -q 'tempat kedua: badkey' /tmp/log && [ -z \"$(ls -A /kedua | grep -v clickerp-cadangan)\" ]"
+sandi "$(grep SECRET /tmp/kunci)"; cek "kunci pembuka yang keliru dipasang ditolak dan tidak ditulis di log" "grep -q 'tempat kedua: badkey' /tmp/log && ! grep -q AGE-SECRET /tmp/log"
+kosongkan; sandi "$P"; n=$(find /kedua -type f | wc -l); sandi ""; cek "kunci yang hilang tidak kembali ke salinan polos" "grep -q 'tempat kedua: badkey' /tmp/log && [ $(find /kedua -type f | wc -l) = $n ]"
+kosongkan; sandi ""; sandi "$P"; cek "salinan lama yang masih polos disebut dan tidak dihapus" "grep -q 'tempat kedua: mixed' /tmp/log && [ $(polos) -gt 0 ]"
+kosongkan; sandi "$P"; echo lama > /kedua/harian/clickerp-20200101-0100.dump; sandi "$P"; cek "sisa polos sekecil apa pun ketahuan" "grep -q 'tempat kedua: mixed' /tmp/log"
+
+echo "tempat kedua dirapikan"; export BACKUP_DAILY=1 BACKUP_WEEKLY=0 BACKUP_MONTHLY=0
+tua() { mkdir -p /kedua/harian; for x in dump daftar.gz info; do echo tua > /kedua/harian/clickerp-20200101-0100.$x$1; done; echo milik > /kedua/harian/gaji.xlsx; }
+kosongkan; tua .age; sandi "$P"; cek "cadangan bersandi yang lama dihapus" "[ $(ls /kedua/harian | grep -c 20200101) = 0 ] && [ $(ls /kedua/harian | grep -c '\.age$') = 3 ] && [ -f /kedua/harian/gaji.xlsx ]"
+kosongkan; tua ""; sandi ""; cek "cadangan polos yang lama dihapus" "[ $(ls /kedua/harian | grep -c 20200101) = 0 ] && [ $(ls /kedua/harian | grep -c '^clickerp') = 3 ] && [ -f /kedua/harian/gaji.xlsx ]"
+kosongkan; tua ""; sandi salah; cek "tidak ada yang dihapus bila salinan barunya gagal" "[ $(ls /kedua/harian | grep -c 20200101) = 3 ]"
+kosongkan; rm $BACKUP_LOG; BACKUP_SECOND=/kedua c sekali; export BACKUP_LOG=/tidak/ada
 
 echo "lewat aplikasi"
 sql "create table clickerp_backup_policy(id int, service_seen timestamp, second_place text); insert into clickerp_backup_policy values (1);

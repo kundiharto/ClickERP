@@ -130,6 +130,15 @@ class TestBackup(TransactionCase):
         self.assertEqual(self.policy.health, 'warning')
         self.assertIn('Jumlah isinya berbeda', self.policy.health_note)
 
+    def test_the_second_place_and_its_lock(self):
+        self.at(NIGHT)
+        self.cron()
+        for place, health, said in (('sealed', 'ok', ''), ('mixed', 'warning', 'belum bersandi'), ('badkey', 'warning', 'kunci')):
+            run = self.Run.create({'kind': 'backup', 'policy_id': self.policy.id})
+            self.finish(run, second_place=place)
+            self.assertEqual(self.policy.health, health, place)
+            self.assertIn(said, self.policy.health_note.lower())
+
     def test_only_administrators_are_told(self):
         self.at(NIGHT)
         found = self._card(self.admin)

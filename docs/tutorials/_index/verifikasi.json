@@ -10293,7 +10293,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "3518db6e63583d79"
+   "docs/INSTALASI.md": "cc3efe6aa72b4d93"
   }
  },
  "ITM-L3-07": {
@@ -11119,8 +11119,8 @@
    }
   },
   "files": {
-   "addons/clickerp_backup/models/backup.py": "a266954d5b6e05f9",
-   "docs/INSTALASI.md": "3518db6e63583d79"
+   "addons/clickerp_backup/models/backup.py": "c6e7eea6fa9afb39",
+   "docs/INSTALASI.md": "cc3efe6aa72b4d93"
   }
  },
  "MGT-L1-01": {

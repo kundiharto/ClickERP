@@ -1400,7 +1400,7 @@
   "addons/clickerp_approvals/views/delegation_views.xml": "4e3330ef579a3c5a",
   "addons/clickerp_approvals/views/menus.xml": "5e72eb084041088b",
   "addons/clickerp_approvals/views/request_views.xml": "c343b7bfff88605e",
-  "addons/clickerp_backup/views/backup_views.xml": "67a22556e64ec8ba",
+  "addons/clickerp_backup/views/backup_views.xml": "4c986cc573996f6d",
   "addons/clickerp_bank_import/views/bank_import_views.xml": "1f6d92667d168c4e",
   "addons/clickerp_bank_reconcile/static/src/matching.js": "2a0480fa42c0b650",
   "addons/clickerp_bank_reconcile/views/bank_rec_views.xml": "4562225e4e035677",

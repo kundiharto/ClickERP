@@ -4,6 +4,12 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 30 Desember 2026
+
+**Baru**
+
+- `00.01 WIB` · **Cadangan di tempat kedua bisa disandikan.** Disk yang hilang tidak bisa dibaca, karena kunci pembukanya tidak ada di server. Bawaannya belum menyala, dan yang lama di sana kini ikut dirapikan. [Panduan](docs/INSTALASI.md#menyandikan-tempat-kedua)
+
 ## 29 Desember 2026
 
 **Baru**

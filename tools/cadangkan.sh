@@ -9,6 +9,7 @@
 #   berkas SUMBER RAK DAFTAR     salin lampiran yang belum ada di rak
 #   rapikan TEMPAT H M B         hapus cadangan lama dan lampiran yang tidak dipakai cadangan mana pun
 #   tersambung FOLDER            apakah tempat kedua benar-benar terpasang
+#   buka SUMBER TUJUAN [NAMA]    buka salinan bersandi ke folder kosong; kunci pembukanya dari masukan standar
 #
 # Isi tempat cadangan: harian/<nama>.dump (database), harian/<nama>.daftar.gz (lampiran yang dipakainya), harian/<nama>.info,
 # log-perubahan.jsonl (salinan Log Perubahan), dan berkas/ (semua lampiran, sekali saja: namanya adalah sidik isinya, jadi isi yang sama tidak pernah disimpan dua kali).
@@ -22,14 +23,15 @@ FILES=${BACKUP_FILES:-/data/filestore/$DB}
 LOG=${BACKUP_LOG:-/data/change_log/$DB/log.jsonl}
 SHELF=${BACKUP_SHELF:-/cadangan}
 SECOND=${BACKUP_SECOND:-}
+SEAL=${BACKUP_SEAL_KEY:-}      # kunci untuk mengunci saja (age1...), boleh lebih dari satu dipisah spasi; pembukanya tidak pernah ada di server
 TRIAL=${DB}_uji_pulih
 NAME='^clickerp-[0-9]\{8\}-[0-9]\{4\}$'
 MARK=.clickerp-cadangan
 COUNTED='res_partner sale_order account_move account_move_line stock_quant ir_attachment'
-TMP=
+TMP= OPENER=
 
 catat() { echo "$(date '+%F %T') $*" >&2; }
-bersihkan() { [ -z "$TMP" ] || rm -rf "$TMP"; }
+bersihkan() { [ -z "$TMP" ] || rm -rf "$TMP"; [ -z "$OPENER" ] || rm -rf "$OPENER"; }
 trap bersihkan EXIT
 trap 'exit 1' INT TERM
 sidik() { if command -v sha1sum >/dev/null; then sha1sum "$@"; else shasum "$@"; fi; }
@@ -105,6 +107,85 @@ rapikan() {
 
 tersambung() { [ -d "$1" ] && [ -e "$1/$MARK" ]; }
 
+# ---------------------------------------------------------------- sandi tempat kedua
+# Di tempat kedua semua nama sama dengan di tempat pertama, ditambah .age. Server hanya bisa mengunci, tidak bisa membuka.
+kunci() { for k in $SEAL; do case $k in age1*) printf ' -r %s' "$k" ;; *) return 1 ;; esac; done; }
+kunci_sah() { opts=$(kunci) && echo coba | age $opts > /dev/null 2>&1; }
+isi_sandi() { (cd "$1" && find . -type f -name '*.age' | sed 's|^\./||; s|\.age$||' | grep '^[0-9a-f][0-9a-f]/[0-9a-f]\{40\}$' | sort); }
+
+# off: belum diatur, absent: tidak tersambung, badkey: kuncinya salah atau hilang, mixed: masih ada salinan lama yang polos, sealed: bersandi, ok: polos
+keadaan_kedua() {
+    [ -n "$SECOND" ] || { echo off; return; }
+    tersambung "$SECOND" || { echo absent; return; }
+    if [ -z "$SEAL" ]; then
+        # Pernah bersandi lalu kuncinya hilang dari pengaturan: berhenti, jangan diam-diam menyalin polos.
+        if ls "$SECOND"/harian/*.age >/dev/null 2>&1; then echo badkey; else echo ok; fi
+    elif ! kunci_sah; then echo badkey
+    elif [ -n "$(ls "$SECOND"/harian/*.info "$SECOND"/harian/*.dump "$SECOND"/harian/*.gz "$SECOND"/log-perubahan*.jsonl 2>/dev/null)" ]; then echo mixed
+    else echo sealed; fi
+}
+
+# Disandikan di tempat pertama dulu, lalu hasil salinannya dicocokkan.
+sandikan() {
+    age $(kunci) -o "$TMP/sandi" "$1" 2>/dev/null && cp "$TMP/sandi" "$2.sementara" && cmp -s "$TMP/sandi" "$2.sementara" && mv "$2.sementara" "$2" && return 0
+    rm -f "$TMP/sandi" "$2.sementara"; return 1
+}
+
+salin_bersandi() {
+    mkdir -p "$SECOND/harian" "$SECOND/berkas" || return 1
+    isi_folder "$SHELF/berkas" > "$TMP/pertama"; isi_sandi "$SECOND/berkas" > "$TMP/kedua"
+    comm -23 "$TMP/pertama" "$TMP/kedua" > "$TMP/kurang"
+    while read -r f; do
+        mkdir -p "$SECOND/berkas/${f%/*}" && sandikan "$SHELF/berkas/$f" "$SECOND/berkas/$f.age" || return 1
+    done < "$TMP/kurang"
+    for f in "$SHELF"/log-perubahan*.jsonl; do
+        [ -f "$f" ] || continue
+        case $f in */log-perubahan.lama-*) [ ! -f "$SECOND/${f##*/}.age" ] || continue ;; esac
+        sandikan "$f" "$SECOND/${f##*/}.age" || return 1
+    done
+    for ext in dump daftar.gz info; do sandikan "$SHELF/harian/$1.$ext" "$SECOND/harian/$1.$ext.age" || return 1; done
+    rm -f "$TMP/sandi"
+}
+
+# Setelah salinan barunya aman. Lampirannya dibiarkan: daftar yang bersandi tidak bisa dibaca di sini, jadi tidak diketahui mana yang masih dibutuhkan.
+rapikan_kedua() {
+    ext=$1; shift
+    ls "$SECOND/harian" | sed -n "s/\\.info$ext\$//p" | grep "$NAME" | sort > "$TMP/ada2"
+    pilih "$@" < "$TMP/ada2" | sort | comm -23 "$TMP/ada2" - | while read -r n; do
+        for x in info dump daftar.gz; do rm -f "$SECOND/harian/$n.$x$ext"; done
+        catat "cadangan lama di tempat kedua dihapus: $n"
+    done
+}
+
+terbuka() { age -d -i "$OPENER/kunci" -o "$2" "$1" 2>/dev/null; }
+
+# Hasilnya folder cadangan biasa di TUJUAN, siap untuk "uji" atau dipulihkan. Semua isinya dicocokkan dengan sidiknya.
+buka() {
+    from=${1:-} to=${2:-} name=${3:-}
+    [ -d "$from/harian" ] && [ -n "$to" ] || { catat 'pakai: buka SUMBER TUJUAN [NAMA] < berkas-kunci'; return 2; }
+    [ -z "$(ls -A "$to" 2>/dev/null)" ] || { catat "folder tujuan sudah berisi: $to"; return 1; }
+    [ -n "$name" ] || name=$(ls "$from/harian" | sed -n 's/\.info\.age$//p' | grep "$NAME" | sort -r | head -n 1)
+    [ -n "$name" ] && [ -f "$from/harian/$name.info.age" ] || { catat 'tidak ada cadangan bersandi di sana'; return 1; }
+    # Di memori bila bisa, supaya kunci pembukanya tidak pernah menyentuh disk.
+    if [ -w /dev/shm ]; then OPENER=$(mktemp -d /dev/shm/kunci.XXXXXX); else OPENER=$(mktemp -d); fi || return 1
+    cat > "$OPENER/kunci"
+    terbuka "$from/harian/$name.info.age" "$OPENER/info" || { catat 'berkas itu bukan kunci untuk cadangan ini, atau cadangannya rusak'; return 1; }
+    mkdir -p "$to/harian" "$to/berkas" || return 1
+    for ext in dump daftar.gz; do terbuka "$from/harian/$name.$ext.age" "$to/harian/$name.$ext" || { catat "rusak atau tidak ada: $name.$ext"; return 1; }; done
+    [ "sha256=$(sha256sum "$to/harian/$name.dump" | cut -d' ' -f1)" = "$(grep '^sha256=' "$OPENER/info")" ] || { catat "rusak: isi $name.dump tidak cocok dengan sidiknya"; return 1; }
+    gzip -dc "$to/harian/$name.daftar.gz" > "$OPENER/daftar" || { catat 'rusak: daftar lampiran'; return 1; }
+    wrong=0
+    while read -r f; do
+        mkdir -p "$to/berkas/${f%/*}"
+        if terbuka "$from/berkas/$f.age" "$to/berkas/$f" && [ "$(sidik "$to/berkas/$f" | cut -d' ' -f1)" = "${f#*/}" ]; then continue; fi
+        rm -f "$to/berkas/$f"; wrong=$((wrong + 1)); catat "lampiran rusak atau tidak ada: $f"
+    done < "$OPENER/daftar"
+    [ ! -f "$from/log-perubahan.jsonl.age" ] || terbuka "$from/log-perubahan.jsonl.age" "$to/log-perubahan.jsonl" || catat 'Log Perubahan tidak terbuka'
+    cp "$OPENER/info" "$to/harian/$name.info" || return 1
+    [ "$wrong" -eq 0 ] || { catat "$name dibuka, tetapi $wrong lampiran rusak atau tidak ada"; return 1; }
+    catat "$name dibuka ke $to, $(wc -l < "$OPENER/daftar" | tr -d ' ') lampiran"
+}
+
 # ---------------------------------------------------------------- mencadangkan
 hitung() {
     for t in $COUNTED; do
@@ -152,7 +233,7 @@ cadangkan() {
     gzip -c "$TMP/daftar" > "$TMP/daftar.gz" || { ERR='Daftar lampiran gagal ditulis.'; return 1; }
     mv "$TMP/db.dump" "$SHELF/harian/$R_NAME.dump" && mv "$TMP/daftar.gz" "$SHELF/harian/$R_NAME.daftar.gz" && mv "$TMP/info" "$SHELF/harian/$R_NAME.info" || { ERR='Hasil cadangan gagal disimpan.'; return 1; }
     salin_log "$SHELF"
-    salin_kedua "$R_NAME"
+    salin_kedua "$R_NAME" "$@"
     rapikan "$SHELF" "$@" || ERR='Cadangannya tersimpan, tetapi yang lama belum bisa dirapikan.'
     R_FREE=$(bebas "$SHELF"); rm -rf "$TMP"
     catat "selesai: $R_NAME, $(mb "$R_BYTES"), $R_TABLES tabel, $R_FILES lampiran ($R_NEW baru), tempat kedua: $R_SECOND"
@@ -160,17 +241,25 @@ cadangkan() {
 
 # Tempat kedua yang bermasalah tidak membatalkan cadangan yang pertama, tetapi dilaporkan.
 salin_kedua() {
-    R_SECOND=off
-    [ -n "$SECOND" ] || return 0
-    R_SECOND=absent
-    tersambung "$SECOND" || return 0
+    copy=$1; shift
+    state=$(keadaan_kedua); R_SECOND=$state
+    case $state in off|absent) return 0 ;; badkey) catat 'tempat kedua tidak disalin: kunci sandinya salah atau hilang dari .env'; return 0 ;; esac
     R_SECOND=failed
+    if [ -n "$SEAL" ]; then
+        salin_bersandi "$copy" || return 0
+        rapikan_kedua .age "$@"
+        R_SECOND=$state
+        [ -z "$(find "$SECOND/berkas" -type f ! -name '*.age' | head -n 1)" ] || R_SECOND=mixed
+        return 0
+    fi
     mkdir -p "$SECOND/harian" || return 0
-    for ext in dump daftar.gz; do cp "$SHELF/harian/$1.$ext" "$SECOND/harian/.$1.$ext" && mv "$SECOND/harian/.$1.$ext" "$SECOND/harian/$1.$ext" || return 0; done
-    [ "sha256=$(sha256sum "$SECOND/harian/$1.dump" | cut -d' ' -f1)" = "$(grep '^sha256=' "$SHELF/harian/$1.info")" ] || return 0
+    for ext in dump daftar.gz; do cp "$SHELF/harian/$copy.$ext" "$SECOND/harian/.$copy.$ext" && mv "$SECOND/harian/.$copy.$ext" "$SECOND/harian/$copy.$ext" || return 0; done
+    [ "sha256=$(sha256sum "$SECOND/harian/$copy.dump" | cut -d' ' -f1)" = "$(grep '^sha256=' "$SHELF/harian/$copy.info")" ] || return 0
     berkas "$SHELF/berkas" "$SECOND/berkas" "$TMP/kedua" > /dev/null || return 0
     [ ! -f "$SHELF/log-perubahan.jsonl" ] || salin_log "$SECOND"
-    cp "$SHELF/harian/$1.info" "$SECOND/harian/$1.info" && R_SECOND=ok
+    cp "$SHELF/harian/$copy.info" "$SECOND/harian/$copy.info" || return 0
+    R_SECOND=ok
+    rapikan_kedua '' "$@"
 }
 
 # ---------------------------------------------------------------- uji pemulihan
@@ -228,7 +317,7 @@ layani() {
     q -c "update clickerp_backup_run set state = 'failed', finished = now() at time zone 'UTC', error = 'Layanan pencadangan berhenti di tengah jalan.' where state = 'running'" >/dev/null 2>&1
     buang_percobaan
     while :; do
-        if q -c "update clickerp_backup_policy set service_seen = now() at time zone 'UTC', second_place = '$(if [ -z "$SECOND" ]; then echo off; elif tersambung "$SECOND"; then echo ok; else echo absent; fi)'" >/dev/null 2>&1; then
+        if q -c "update clickerp_backup_policy set service_seen = now() at time zone 'UTC', second_place = '$(keadaan_kedua)'" >/dev/null 2>&1; then
             job=$(q -F ' ' -c "update clickerp_backup_run set state = 'running', started = now() at time zone 'UTC'
                                where id = (select min(id) from clickerp_backup_run where state = 'requested') returning id, kind, keep_daily, keep_weekly, keep_monthly" 2>/dev/null)
             [ -z "$job" ] || kerjakan $job
@@ -243,6 +332,7 @@ case $perintah in
     sekali) R_SECOND=off; cadangkan "${BACKUP_DAILY:-7}" "${BACKUP_WEEKLY:-4}" "${BACKUP_MONTHLY:-6}" && [ -z "$ERR" ] || { catat "GAGAL: $ERR"; exit 1; } ;;
     uji) uji || { catat "GAGAL: $ERR"; exit 1; } ;;
     daftar) nama_cadangan "$SHELF" ;;
+    buka) buka "$@" || exit 1 ;;
     pilih|berkas|rapikan|tersambung) "$perintah" "$@" ;;
     *) echo "Perintah tidak dikenal: $perintah" >&2; exit 2 ;;
 esac

@@ -28,6 +28,7 @@
                 <div role="alert" class="alert alert-danger m-0" invisible="health not in ('never', 'late', 'service', 'off') or (busy and health == 'never')"><field name="health_note" nolabel="1" readonly="1"/></div>
                 <div role="alert" class="alert alert-warning m-0" invisible="health != 'warning'"><field name="health_note" nolabel="1" readonly="1"/></div>
                 <div role="alert" class="alert alert-info m-0" invisible="second_place != 'off' or health not in ('ok', 'warning')">Cadangannya baru ada di komputer server. Bila komputer itu rusak atau hilang, cadangannya ikut hilang. Cara memasang tempat kedua ada di petunjuk pemasangan, bagian Mencadangkan dan memulihkan.</div>
+                <div role="alert" class="alert alert-info m-0" invisible="second_place != 'ok' or health not in ('ok', 'warning')">Salinan di tempat kedua belum bersandi. Siapa pun yang memegang disknya bisa membaca gaji dan data pelanggan. Cara menyandikannya ada di petunjuk pemasangan, bagian Menyandikan tempat kedua.</div>
                 <sheet>
                     <div class="oe_title"><h1><field name="health" readonly="1"/></h1></div>
                     <group>
@@ -47,6 +48,7 @@
                         <group string="Berapa yang Disimpan"><field name="keep_daily"/><field name="keep_weekly"/><field name="keep_monthly"/></group>
                         <group string="Yang Tidak Ikut Dicadangkan">
                             <div colspan="2">Kunci sandi data pribadi dan rekening di berkas <strong>.env</strong> server. Tanpa kunci itu, data yang bersandi di cadangan tidak bisa dibaca. Simpan salinannya di tempat terpisah dari cadangannya.</div>
+                            <div colspan="2" invisible="second_place not in ('sealed', 'mixed')">Kunci pembuka tempat kedua juga tidak ada di server ini. Bila hilang, salinan di sana tidak bisa dibuka oleh siapa pun.</div>
                         </group>
                     </group>
                     <notebook><page string="Riwayat" name="runs"><field name="run_ids" readonly="1"/></page></notebook>
