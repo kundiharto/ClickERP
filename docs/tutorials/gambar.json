@@ -1398,5 +1398,19 @@
    "nama": "panduan/performa-kapasitas",
    "alt": "Tab Kapasitas milik sales baru dengan Kapasitas Khusus 25 poin dan isian Tidak Menerima Prospek Sampai"
   }
+ ],
+ "MGT-L4-12": [
+  {
+   "nama": "panduan/bagi-perbandingan",
+   "alt": "Grafik Perbandingan Pembagian: satu sales nyatanya menerima 14 prospek, sedangkan usulan sistem membaginya ke tiga orang lain"
+  },
+  {
+   "nama": "panduan/bagi-usulan",
+   "alt": "Satu usulan pembagian dengan sebabnya di atas, dan kolom Syarat yang menjelaskan calon yang cuti atau bukan pemegang bidangnya"
+  },
+  {
+   "nama": "panduan/bagi-simulasi",
+   "alt": "Hasil simulasi per sales dengan tombol Jalankan, kolom Simulasi, dan tombol Jadikan Aturan yang Berlaku yang ditandai"
+  }
  ]
 }

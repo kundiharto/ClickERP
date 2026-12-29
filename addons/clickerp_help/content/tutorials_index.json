@@ -15189,7 +15189,20 @@
     "CRM ▸ Laporan ▸ Simulasi Pembagian",
     "CRM ▸ Konfigurasi ▸ Aturan Khusus Pembagian"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/bagi-perbandingan.webp",
+     "alt": "Grafik Perbandingan Pembagian: satu sales nyatanya menerima 14 prospek, sedangkan usulan sistem membaginya ke tiga orang lain"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/bagi-usulan.webp",
+     "alt": "Satu usulan pembagian dengan sebabnya di atas, dan kolom Syarat yang menjelaskan calon yang cuti atau bukan pemegang bidangnya"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/bagi-simulasi.webp",
+     "alt": "Hasil simulasi per sales dengan tombol Jalankan, kolom Simulasi, dan tombol Jadikan Aturan yang Berlaku yang ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Simulasi Pembagian",
@@ -15202,10 +15215,14 @@
     }
    ],
    "friction": {
-    "friction_level": "smooth",
+    "friction_level": "moderate",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": []
+    "friction_refs": [
+     "FRIC-ALO-01",
+     "FRIC-ALO-04",
+     "FRIC-ALO-05"
+    ]
    },
    "searchable_text": "mgt l4 12 menilai usulan pembagian prospek sebelum dinyalakan sales mengeluh prospeknya timpang tetapi tidak ada angka yang bisa ditunjukkan bandingkan menurut sistem dengan kenyataannya lalu coba aturan lain di simulasi manajer direksi b2b industri giliran jatah bayangan inquiry beban kerja crm laporan perbandingan konfigurasi khusus clickerp allocation performa dan peran tugasnya alur ini penjualan membandingkan mencoba memutuskan tetap dikerjakan seperti biasa dipakai saat pengingat tinjau muncul atau terasa hasil akhirnya keputusan aturannya sudah pas perlu diubah dulu dua jarang mendapat baru sedangkan satu orang kewalahan jadi pembicaraannya berputar perasaan mode berjalan minggu tiap punya catatan siapa menanganinya akan dipilih apa sebabnya 1 buka klik jalankan tanpa mengubah pun 2 kolom kenyataan 3 ubah pengaruh indeks ke lagi lihat bergeser batangnya paling berbeda antara saring dari beberapa baca bagian atas sebab calon semua calonnya keliru karena keahliannya tambahkan 4 bagiannya terlalu condong 5 hasilnya cocok jadikan berlaku berikutnya memakai itu estafet ketua tim bicarakan otomatis dipertimbangkan penanggung jawab berubah hanya mencatat menghitung pelanggan masih dilayani dibagi terlindungi pj nya permintaannya terbuka melayaninya rendah menutup kesempatan selama tersedia sanggup setiap acakan keadaan sama selalu menghasilkan pilihan tercatat dipakainya ikut tersimpan terjadi penyebab dilakukan kosong belum sejak bayangannya menyala tunggu pakai untuk lewat seorang pernah diusulkan ia ditandai menerima penuh periksa tab kapasitas miliknya cuti bukan pemegang bidangnya syarat sebagian besar pelanggannya memang lama wajar hilang isiannya setelah dijalankan terapkan gagal dihitung galat dicoba sendiri jam banyak lima kali ingin berhenti pilih mati dibaca bidang dikuasai tertentu disimulasikan dijadikan"
   },
