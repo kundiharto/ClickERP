@@ -12,7 +12,7 @@ await alur(async (hal) => {
   await isiBaris(hal, 'Tambahkan Baris', [['AC Split', 2]], 'product_uom_qty');
   await simpanForm(hal);
   await tekan(hal, 'Kirim');
-  await jendela.waitFor();
+  await jendela.waitFor({ timeout: 120000 }); // surat PDF pertama lama dibuat saat server baru menyala
   await tenang(hal);
   await jendela.locator('footer button.btn-primary').first().click();
   await hal.waitForSelector('.modal', { state: 'detached' });
@@ -50,6 +50,8 @@ await alur(async (hal) => {
   await bukaBaris(hal, nomor);
   await isi(hal, 'PENGAJUAN');
   await foto(hal, 'ajukan-diskon/03-putuskan', { tanda: [[kancing(hal, 'Setujui'), 'bawah'], [kancing(hal, 'Tolak'), 'bawah'], [hal.locator('.o_form_view [name=amount_new]').first(), 'kanan']] });
+  const angka = hal.locator('.o_form_view .o_data_row').first();
+  await foto(hal, 'ajukan-diskon/03-ubah-angka', { tanda: [[angka.locator('[name=ok_price]').first(), 'atas'], [angka.locator('[name=ok_min_qty]').first(), 'bawah']] });
   await tekan(hal, 'Setujui');
   await sepi(hal);
 

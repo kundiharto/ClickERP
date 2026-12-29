@@ -47,6 +47,7 @@ pesan("g_po_dobel", R("klinik"), [barang("sk200", 5)], client_order_ref="PO/KSB/
 pesan("g_konfirmasi", rumah, [barang("ac", 3), barang("jasa_pasang", 3)])
 
 # Sewa alat.
+ratna.write({"group_ids": [(4, env.ref("clickerp_pi_pricing.group_discount_approver").id)]})  # data dasar yang lama belum menunjuknya
 kategori = simpan("g_kat_alat", "maintenance.equipment.category", {"name": "Alat Sewa"})
 alat = simpan("g_dehum", "maintenance.equipment", {"name": "Dehumidifier Industri 50 L", "serial_no": "DHI-50-001", "category_id": kategori.id, "rental_ok": True, "rental_day_price": 350_000, "rental_week_price": 2_000_000, "rental_deposit": 1_500_000})
 simpan("g_blower", "maintenance.equipment", {"name": "Blower Pengering Lantai", "serial_no": "BLW-02", "category_id": kategori.id, "rental_ok": True, "rental_day_price": 125_000})
