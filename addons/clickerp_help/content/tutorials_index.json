@@ -3755,7 +3755,12 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Dashboard"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kas-kecil.webp",
+     "alt": "Layar Kas Kecil dengan saldo Rp 1.745.000 dan tombol Catat Pengeluaran, Isi Ulang, dan Hitung Laci ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kas Kecil",
@@ -4282,7 +4287,12 @@
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/faktur-pemungut-ppn.webp",
+     "alt": "Faktur untuk dinas dengan kotak kuning Kode Faktur Pajaknya belum sesuai dan dua pilihan jenis pemungut"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -4364,7 +4374,12 @@
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/dp-pemasok.webp",
+     "alt": "Bagian Debet belum lunas di tagihan pemasok, dengan tombol Tambah pada DP Rp 7.500.000 ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pembayaran Vendor",
@@ -4435,7 +4450,12 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/baca-tagihan.webp",
+     "alt": "Draf tagihan yang masih kosong dengan tombol Digitalisasi Dokumen ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Tagihan",
@@ -4577,7 +4597,12 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/tagihan-ganda.webp",
+     "alt": "Pita merah Data ini sudah ada: nomor dan tanggal tagihan sama dengan TAGIHAN/2026/12/0003"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka tagihan pemasok",
@@ -4637,7 +4662,12 @@
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/rekonsiliasi-dolar.webp",
+     "alt": "Rekonsiliasi rekening dolar: tagihan NW-5521 dipilih, dan tabel Yang akan dibukukan menampilkan kurs serta selisihnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rekonsiliasi",
@@ -5018,7 +5048,12 @@
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak yang Ditarik",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/faktur-pajak-salah.webp",
+     "alt": "Jendela Bagaimana Faktur Pajaknya di Coretax dengan pilihan sudah diganti, sudah dibatalkan, atau belum diurus"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Faktur",
@@ -5110,7 +5145,12 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Riwayat Impor Mutasi",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/mutasi-ganda.webp",
+     "alt": "Jendela Transaksi Ganda dengan dua grup mutasi yang sama, salinannya sudah tercentang"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Temukan Transaksi Duplikat",
@@ -5576,7 +5616,12 @@
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Pengeluaran Rutin",
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/prakiraan-arus-kas.webp",
+     "alt": "Prakiraan Arus Kas: saldo cukup sampai pertengahan Januari, lalu di bawah batas mulai minggu 19 Januari"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Prakiraan Arus Kas",
@@ -6148,7 +6193,12 @@
     "Produk Intelijen ▸ Komersial ▸ Masa Berlaku & Revalidasi",
     "Produk Intelijen ▸ Produk ▸ Dossier Produk"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/masa-berlaku.webp",
+     "alt": "Daftar Masa Berlaku dengan dua sertifikat produk yang segera berakhir"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Masa Berlaku & Revalidasi",
@@ -6584,7 +6634,12 @@
     "Inventaris ▸ Produk ▸ Produk",
     "Inventaris ▸ Konfigurasi ▸ Pengaturan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pindah-rak.webp",
+     "alt": "Transfer internal enam filter dari stok ke Rak B-02, dengan tombol Validasi ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Produk",
@@ -6771,7 +6826,12 @@
     "Barcode",
     "Inventaris ▸ Produk ▸ Nomor Seri / Lot"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/lacak-nomor-seri.webp",
+     "alt": "Laporan Penelusuran satu nomor seri: diterima dari pemasok, lalu dikirim ke PT Klinik Sehat Bersama"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Barcode",
@@ -6832,7 +6892,12 @@
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Pembelian ▸ Order ▸ Order Pembelian"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/datang-berlebih.webp",
+     "alt": "Jendela Jumlah Melebihi Pesanan: dipesan 20, datang 24, dengan tombol Terima Sesuai Pesanan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Gudang: Penerimaan",
@@ -6904,7 +6969,12 @@
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/salah-kirim.webp",
+     "alt": "Surat jalan yang sudah selesai dengan tombol Retur ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pengiriman",
@@ -7126,7 +7196,12 @@
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/biaya-impor.webp",
+     "alt": "Dokumen Biaya Impor dengan ongkos kirim laut dibagi menurut berat dan bea masuk menurut nilai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penerimaan Perlu Biaya Impor",
@@ -7529,7 +7604,12 @@
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/ukur-unit-berseri.webp",
+     "alt": "Tabel uji lima unit berseri: dua sesuai batas, satu di luar batas, dan dua belum diukur"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penerimaan",
@@ -7610,7 +7690,12 @@
     "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
     "Mutu ▸ Kontrol ▸ Alat Standar"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/hasil-kalibrasi.webp",
+     "alt": "Lembar hasil kalibrasi satu termometer dengan alat standar dan kondisi ruangnya, tombol Ajukan ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Teknisi: Hasil Kalibrasi",
@@ -7691,7 +7776,12 @@
     "Maintenance ▸ Peralatan",
     "Maintenance ▸ Maintenance ▸ Permintaan Maintenance"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/alat-standar.webp",
+     "alt": "Daftar Alat Standar: satu mendekati jadwal, satu lewat jadwal, dan satu belum dijadwalkan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Alat Standar",
@@ -7779,7 +7869,12 @@
     "Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang",
     "Helpdesk ▸ Kalibrasi ▸ Alat Pelanggan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kalibrasi-ulang-pelanggan.webp",
+     "alt": "Alat pelanggan yang perlu ditawarkan kalibrasi ulang, dengan tombol Buat Penawaran Kalibrasi ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Sales: Alat Pelanggan",
@@ -7945,7 +8040,12 @@
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/shop-floor-nomor-komponen.webp",
+     "alt": "Kartu kerja di Shop Floor dengan nomor sensor yang dipesankan dan tombol Catat Lot"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Shop Floor",

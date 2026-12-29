@@ -287,6 +287,12 @@
    "alt": "Jendela Laporan PPh dengan tombol Daftar Bukti Potong PDF dan Ekspor XLSX yang ditandai"
   }
  ],
+ "FIN-L1-06": [
+  {
+   "nama": "panduan/kas-kecil",
+   "alt": "Layar Kas Kecil dengan saldo Rp 1.745.000 dan tombol Catat Pengeluaran, Isi Ulang, dan Hitung Laci ditandai"
+  }
+ ],
  "FIN-L2-01": [
   {
    "nama": "faktur/09-nomor-pajak",
@@ -341,10 +347,40 @@
    "alt": "Laporan Beban Dibayar di Muka: Biaya Asuransi total Rp 12.000.000, Rp 1.000.000 pada Desember, dan Rp 11.000.000 mendatang"
   }
  ],
+ "FIN-L2-06": [
+  {
+   "nama": "panduan/faktur-pemungut-ppn",
+   "alt": "Faktur untuk dinas dengan kotak kuning Kode Faktur Pajaknya belum sesuai dan dua pilihan jenis pemungut"
+  }
+ ],
+ "FIN-L2-07": [
+  {
+   "nama": "panduan/dp-pemasok",
+   "alt": "Bagian Debet belum lunas di tagihan pemasok, dengan tombol Tambah pada DP Rp 7.500.000 ditandai"
+  }
+ ],
+ "FIN-L2-08": [
+  {
+   "nama": "panduan/baca-tagihan",
+   "alt": "Draf tagihan yang masih kosong dengan tombol Digitalisasi Dokumen ditandai"
+  }
+ ],
  "FIN-L2-09": [
   {
    "nama": "anggaran-dan-pinjaman/03-pinjaman",
    "alt": "Pinjaman Mesin Press dengan jumlah, akun hutang, dan angsuran pertama yang ditandai"
+  }
+ ],
+ "FIN-L3-01": [
+  {
+   "nama": "panduan/tagihan-ganda",
+   "alt": "Pita merah Data ini sudah ada: nomor dan tanggal tagihan sama dengan TAGIHAN/2026/12/0003"
+  }
+ ],
+ "FIN-L3-02": [
+  {
+   "nama": "panduan/rekonsiliasi-dolar",
+   "alt": "Rekonsiliasi rekening dolar: tagihan NW-5521 dipilih, dan tabel Yang akan dibukukan menampilkan kurs serta selisihnya"
   }
  ],
  "FIN-L3-03": [
@@ -369,6 +405,18 @@
   {
    "nama": "tindak-lanjut-piutang/01-umur",
    "alt": "Laporan Umur Piutang dengan Rp 2.775.000,00 milik CV Kopi Sudut Kota di kolom 31 sampai 60 hari"
+  }
+ ],
+ "FIN-L3-07": [
+  {
+   "nama": "panduan/faktur-pajak-salah",
+   "alt": "Jendela Bagaimana Faktur Pajaknya di Coretax dengan pilihan sudah diganti, sudah dibatalkan, atau belum diurus"
+  }
+ ],
+ "FIN-L3-08": [
+  {
+   "nama": "panduan/mutasi-ganda",
+   "alt": "Jendela Transaksi Ganda dengan dua grup mutasi yang sama, salinannya sudah tercentang"
   }
  ],
  "FIN-L4-01": [
@@ -421,6 +469,12 @@
    "alt": "Anggaran Kantor 2026 dengan kolom Dianggarkan, Tercapai, dan Pencapaian yang ditandai"
   }
  ],
+ "FIN-L4-06": [
+  {
+   "nama": "panduan/prakiraan-arus-kas",
+   "alt": "Prakiraan Arus Kas: saldo cukup sampai pertengahan Januari, lalu di bawah batas mulai minggu 19 Januari"
+  }
+ ],
  "PUR-L1-01": [
   {
    "nama": "pembelian-app/02-ppw-dikirim",
@@ -469,6 +523,12 @@
    "alt": "Verifikasi teknis AC Split 1 PK dengan catatan pemeriksaan dan tombol Nyatakan Lulus"
   }
  ],
+ "PUR-L2-05": [
+  {
+   "nama": "panduan/masa-berlaku",
+   "alt": "Daftar Masa Berlaku dengan dua sertifikat produk yang segera berakhir"
+  }
+ ],
  "PUR-L3-01": [
   {
    "nama": "harga/01-kutipan",
@@ -507,10 +567,34 @@
    "alt": "Jendela Buat Backorder dengan pilihan Buat Backorder, Tidak Backorder, dan Buang. Dua pilihan pertama ditandai"
   }
  ],
+ "GDG-L2-02": [
+  {
+   "nama": "panduan/pindah-rak",
+   "alt": "Transfer internal enam filter dari stok ke Rak B-02, dengan tombol Validasi ditandai"
+  }
+ ],
  "GDG-L3-01": [
   {
    "nama": "mutu/04-peringatan",
    "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
+  }
+ ],
+ "GDG-L3-02": [
+  {
+   "nama": "panduan/lacak-nomor-seri",
+   "alt": "Laporan Penelusuran satu nomor seri: diterima dari pemasok, lalu dikirim ke PT Klinik Sehat Bersama"
+  }
+ ],
+ "GDG-L3-03": [
+  {
+   "nama": "panduan/datang-berlebih",
+   "alt": "Jendela Jumlah Melebihi Pesanan: dipesan 20, datang 24, dengan tombol Terima Sesuai Pesanan"
+  }
+ ],
+ "GDG-L3-04": [
+  {
+   "nama": "panduan/salah-kirim",
+   "alt": "Surat jalan yang sudah selesai dengan tombol Retur ditandai"
   }
  ],
  "GDG-L3-05": [
@@ -527,6 +611,12 @@
   {
    "nama": "barcode/04-terapkan",
    "alt": "Penyesuaian Inventaris di akun Ratna dengan tombol Terapkan yang ditandai"
+  }
+ ],
+ "GDG-L4-02": [
+  {
+   "nama": "panduan/biaya-impor",
+   "alt": "Dokumen Biaya Impor dengan ongkos kirim laut dibagi menurut berat dan bea masuk menurut nilai"
   }
  ],
  "QCK-L1-01": [
@@ -569,6 +659,30 @@
    "alt": "Peringatan mutu dengan Penyebab, tab Tindakan Korektif, dan tahap Sedang Ditangani yang ditandai"
   }
  ],
+ "QCK-L3-02": [
+  {
+   "nama": "panduan/ukur-unit-berseri",
+   "alt": "Tabel uji lima unit berseri: dua sesuai batas, satu di luar batas, dan dua belum diukur"
+  }
+ ],
+ "QCK-L3-03": [
+  {
+   "nama": "panduan/hasil-kalibrasi",
+   "alt": "Lembar hasil kalibrasi satu termometer dengan alat standar dan kondisi ruangnya, tombol Ajukan ditandai"
+  }
+ ],
+ "QCK-L4-01": [
+  {
+   "nama": "panduan/alat-standar",
+   "alt": "Daftar Alat Standar: satu mendekati jadwal, satu lewat jadwal, dan satu belum dijadwalkan"
+  }
+ ],
+ "QCK-L4-02": [
+  {
+   "nama": "panduan/kalibrasi-ulang-pelanggan",
+   "alt": "Alat pelanggan yang perlu ditawarkan kalibrasi ulang, dengan tombol Buat Penawaran Kalibrasi ditandai"
+  }
+ ],
  "PRD-L1-01": [
   {
    "nama": "shop-floor/01-kartu",
@@ -581,6 +695,12 @@
   {
    "nama": "shop-floor/04-tutup",
    "alt": "Tab Ringkasan dengan order WH/MO/00002 berstatus Siap Ditutup dan tombol Tutup Produksi yang ditandai"
+  }
+ ],
+ "PRD-L2-01": [
+  {
+   "nama": "panduan/shop-floor-nomor-komponen",
+   "alt": "Kartu kerja di Shop Floor dengan nomor sensor yang dipesankan dan tombol Catat Lot"
   }
  ],
  "PRD-L2-02": [
