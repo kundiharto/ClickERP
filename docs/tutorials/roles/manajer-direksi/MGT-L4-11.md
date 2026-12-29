@@ -21,10 +21,10 @@ visibility: role_restricted
 status: verified
 sandbox_anchor: "Laporan Penjualan ▸ Performa dan Beban. Sales yang datanya sedikit tampil tanpa indeks, dan itu wajar."
 last_verified_at: "2026-12-29"
-friction_level: smooth
+friction_level: moderate
 current_step_count: 5
 automation_potential: partial
-friction_refs: []
+friction_refs: [FRIC-ALO-01, FRIC-ALO-02, FRIC-ALO-03]
 key_buttons: []
 evidence_files:
   - addons/clickerp_sales_allocation/models/measures.py

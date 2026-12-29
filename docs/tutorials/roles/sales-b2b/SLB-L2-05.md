@@ -27,7 +27,7 @@ last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
-friction_refs: []
+friction_refs: [FRIC-DRP-01]
 key_buttons: ["Kiriman ke Pelanggan"]
 evidence_files:
   - addons/clickerp_dropship/models/sale.py

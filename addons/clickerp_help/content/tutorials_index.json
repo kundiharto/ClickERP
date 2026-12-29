@@ -1671,7 +1671,9 @@
     "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": []
+    "friction_refs": [
+     "FRIC-DRP-01"
+    ]
    },
    "searchable_text": "slb l2 05 barang dikirim pemasok langsung ke pelanggan posisi yang tidak lewat gudang hanya diketahui pembelian dan nomor serinya tercatat tandai barisnya di penawaran po disiapkan sendiri posisinya terlihat pesanan sampai menerima sales b2b industri purchasing sourcing kirim dropship resi bukti terima seri penjualan order permintaan clickerp sale purchase dari peran tugasnya alur ini menandai mengabari staf mengonfirmasi lalu mencatat terimanya dipakai saat besar atau jauh lebih cepat lokasi hasil akhirnya terkirim tanpa pernah masuk stok luar pulau memesan alat berat mengirimnya berarti dua kali ongkos telepon mencatatnya berkas bertanya tahu barangnya sudah mana 1 buat untuk satu produk punya 2 tampilkan kolom centang lihat status stoknya berubah menjadi indent 3 konfirmasi minta membuka draf nya daftar klik tombol kanan baris mengikuti lama seperti biasa pemasoknya tersedia dengan alamat sebagai tujuannya estafet drafnya ada harga beli diperiksa sana sebelum dikonfirmasi 4 setelah berangkat kiriman isi baru 5 lagi tanggal diterima nama penerima kabar pesanannya ikut bila mencentang boleh dilihat 6 teruskan resinya nilai pokoknya tetap terhitung tampil garansi mulai bukan datang sebagian dicatat sisanya ditunggu dp belum dibayar meminta menunggu menulis alasan telanjur disimpan karena surat jalan biasanya memuat namanya terjadi penyebab dilakukan ditolak produknya mengisinya bisa diubah tentukan batalkan jumlah sama semua dipisahkan koma diminta mengisi pelunasan disyaratkan tunggu pembayarannya tulis alasannya salah hubungi apa pun tertulis tersimpan"
   },
@@ -15112,7 +15114,20 @@
     "Laporan Penjualan ▸ Performa dan Beban",
     "CRM ▸ Konfigurasi ▸ Performa dan Beban Sales"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/performa-daftar.webp",
+     "alt": "Daftar lima sales dengan kolom Keyakinan, Terpakai, dan Ketersediaan yang ditandai; satu orang kritis dan satu orang cuti"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/performa-nilai.webp",
+     "alt": "Rincian nilai seorang sales di tab Dari Mana Nilainya, dengan saran yang paling menaikkan nilai"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/performa-kapasitas.webp",
+     "alt": "Tab Kapasitas milik sales baru dengan Kapasitas Khusus 25 poin dan isian Tidak Menerima Prospek Sampai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Performa dan Beban",
@@ -15125,10 +15140,14 @@
     }
    ],
    "friction": {
-    "friction_level": "smooth",
+    "friction_level": "moderate",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": []
+    "friction_refs": [
+     "FRIC-ALO-01",
+     "FRIC-ALO-02",
+     "FRIC-ALO-03"
+    ]
    },
    "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka urutkan 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya lihat lebih dulu belum absen akan keluar dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis baris dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan membagi sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target respons dinilai balasannya diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai kalah penerimanya tersedia keputusannya omzet"
   },

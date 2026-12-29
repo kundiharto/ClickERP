@@ -1384,5 +1384,19 @@
    "nama": "panduan/kalibrasi-ulang-pelanggan",
    "alt": "Alat pelanggan yang waktunya ditawarkan kalibrasi ulang, dengan tombol Buat Penawaran Kalibrasi ditandai"
   }
+ ],
+ "MGT-L4-11": [
+  {
+   "nama": "panduan/performa-daftar",
+   "alt": "Daftar lima sales dengan kolom Keyakinan, Terpakai, dan Ketersediaan yang ditandai; satu orang kritis dan satu orang cuti"
+  },
+  {
+   "nama": "panduan/performa-nilai",
+   "alt": "Rincian nilai seorang sales di tab Dari Mana Nilainya, dengan saran yang paling menaikkan nilai"
+  },
+  {
+   "nama": "panduan/performa-kapasitas",
+   "alt": "Tab Kapasitas milik sales baru dengan Kapasitas Khusus 25 poin dan isian Tidak Menerima Prospek Sampai"
+  }
  ]
 }
