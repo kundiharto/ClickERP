@@ -69,6 +69,20 @@ class ContentEvents(models.AbstractModel):
         if asset:
             self._contents([('asset_ids', 'in', asset.id)])._mark_update_needed([self.env._('Aset "%s" dipensiunkan.', asset.name)])
 
+    @on_event('pi.asset.approved')
+    def _asset_approved(self, event, payload):
+        """Aset diganti lalu disetujui ulang: konten yang memakai berkas lamanya harus dilihat lagi."""
+        asset = self.env['clickerp.documents.document'].sudo().browse(event.res_id).exists()
+        sources = self.env['pi.content.sources']
+        for content in self._contents([('asset_ids', 'in', asset.ids)]) if asset else ():
+            rewriting = content.state in ('drafting', 'review')
+            version = content.approved_version_id
+            if not version or (rewriting and not content.publication_ids.filtered(lambda p: p.state == 'published')):
+                continue
+            problems = sources.problems(version)
+            if problems:
+                content._mark_update_needed(problems)
+
     @on_event('pi.product.state.changed')
     def _product_state(self, event, payload):
         product = self.env['product.template'].sudo().browse(event.res_id).exists()

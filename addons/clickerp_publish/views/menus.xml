@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_home" model="ir.actions.client">
+        <field name="name">ClickPublish</field>
+        <field name="tag">clickerp_publish_home</field>
+    </record>
+    <!-- Semua karyawan boleh meminta layanan, jadi aplikasinya terbuka. Tiap menu mengikuti hak modelnya. -->
+    <menuitem id="menu_root" name="ClickPublish" sequence="37" web_icon="clickerp_publish,static/description/icon.png" groups="base.group_user"/>
+    <menuitem id="menu_home" name="Beranda" parent="menu_root" action="action_home" sequence="5" groups="base.group_user"/>
+
+    <menuitem id="menu_requests" name="Permintaan" parent="menu_root" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_ask" name="Minta Layanan" parent="menu_requests" action="action_service_request" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_mine" name="Permintaan Saya" parent="menu_requests" action="action_my_request" sequence="20" groups="base.group_user"/>
+    <menuitem id="menu_board" name="Permintaan Layanan" parent="menu_requests" action="clickerp_pi_creative.action_pi_creative_request" sequence="30" groups="clickerp_pi_core.group_pi_user"/>
+
+    <menuitem id="menu_library" name="Materi" parent="menu_root" sequence="20" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_asset" name="Pustaka Aset" parent="menu_library" action="clickerp_pi_creative.action_pi_asset" sequence="10"/>
+    <menuitem id="menu_catalog" name="Brosur &amp; Katalog" parent="menu_library" action="clickerp_pi_creative.action_pi_catalog" sequence="20"/>
+
+    <menuitem id="menu_content" name="Konten" parent="menu_root" sequence="30" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_content_all" name="Konten" parent="menu_content" action="clickerp_pi_content.action_pi_content" sequence="10"/>
+    <menuitem id="menu_calendar" name="Kalender" parent="menu_content" action="clickerp_pi_content.action_pi_content_calendar" sequence="20"/>
+    <menuitem id="menu_publication" name="Publikasi" parent="menu_content" action="clickerp_pi_content.action_pi_publication" sequence="30"/>
+
+    <menuitem id="menu_web" name="Website" parent="menu_root" sequence="40" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_matrix" name="Produk × Website" parent="menu_web" action="action_matrix" sequence="10"/>
+    <menuitem id="menu_plan" name="Tetapkan Rencana Tampil" parent="menu_web" action="action_plan" sequence="15" groups="clickerp_pi_core.group_pi_content"/>
+    <menuitem id="menu_presence" name="Peta Kehadiran" parent="menu_web" action="clickerp_pi_content.action_pi_presence_map" sequence="20"/>
+    <menuitem id="menu_website" name="Daftar Website" parent="menu_web" action="clickerp_pi_content.action_pi_website" sequence="30"/>
+
+    <menuitem id="menu_readiness" name="Kesiapan Produk" parent="menu_root" action="action_readiness" sequence="50" groups="clickerp_pi_core.group_pi_user"/>
+    <menuitem id="menu_policy" name="Pengaturan" parent="menu_root" action="action_policy" sequence="90" groups="clickerp_pi_creative.group_pi_creative_manager,clickerp_pi_content.group_pi_content_manager"/>
+</odoo>

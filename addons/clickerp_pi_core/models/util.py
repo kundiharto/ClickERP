@@ -25,6 +25,19 @@ def is_internal(env):
     return env.context.get('pi_internal') is INTERNAL
 
 
+def sealed(model, vals_list, names):
+    """Untuk `create` yang bukan dari sistem: isian `names` selalu bernilai awalnya. Membuangnya dari `vals` saja tidak cukup, karena
+    `default_...` di konteks layar dan nilai bawaan pengguna mengisinya lagi. Mengembalikan (model berkonteks bersih, vals_list baru)."""
+    context = {k: v for k, v in model.env.context.items() if not (k.startswith('default_') and k[8:] in names)}
+    model = model.with_context(context)
+    initial = {}
+    for name in names:
+        field = model._fields.get(name)
+        if field and not field.compute and not field.related and model.has_field_access(field, 'write'):
+            initial[name] = [] if field.type in ('one2many', 'many2many') else field.default(model.browse()) if field.default else False
+    return model, [{**{k: v for k, v in vals.items() if k not in names}, **initial} for vals in vals_list]
+
+
 def pi_timezone(env, company=None):
     """Zona perusahaan untuk semua perhitungan masa berlaku (DK-21).
     `res.company.tz` otomatis terisi 'UTC' oleh Odoo; 'UTC' dianggap belum diisi sehingga dipakai parameter

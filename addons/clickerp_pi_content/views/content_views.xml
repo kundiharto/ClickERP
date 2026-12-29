@@ -19,7 +19,7 @@
         <field name="name">pi.content.kanban</field>
         <field name="model">pi.content</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state" records_draggable="false" group_create="false">
+            <kanban default_group_by="state" records_draggable="false" group_create="false" quick_create="false">
                 <field name="state"/>
                 <templates>
                     <t t-name="card">
@@ -102,12 +102,15 @@
                     <div class="alert alert-warning" role="alert" invisible="not update_reason">
                         <strong>Alasan perlu diperbarui:</strong> <field name="update_reason" readonly="1" nolabel="1"/>
                     </div>
+                    <div class="alert alert-warning" role="alert" invisible="not publish_warning">
+                        <strong>Perhatikan sebelum terbit</strong><field name="publish_warning" readonly="1" nolabel="1"/>
+                    </div>
                     <div class="oe_title"><label for="title"/><h1><field name="title" placeholder="mis. Cara kerja anemometer hot-wire"/></h1><h3><field name="name"/></h3></div>
                     <group>
                         <group string="Konten">
                             <field name="type"/>
                             <field name="product_ids" widget="many2many_tags" readonly="state not in ('idea', 'planned', 'drafting')"/>
-                            <field name="keywords"/>
+                            <field name="keywords" readonly="state not in ('idea', 'planned', 'drafting')"/>
                             <field name="commercial_dependency"/>
                         </group>
                         <group string="Rencana terbit">
@@ -200,6 +203,9 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not publish_warning">
+                        <strong>Perhatikan sebelum terbit</strong><field name="publish_warning" readonly="1" nolabel="1"/>
+                    </div>
                     <div class="oe_title"><h2><field name="content_id" readonly="1"/> · V<field name="version_no" class="oe_inline"/></h2></div>
                     <group>
                         <field name="title" readonly="state not in ('draft', 'rejected')"/>
@@ -214,7 +220,9 @@
                             <group>
                                 <field name="seo_title" readonly="state not in ('draft', 'rejected')"/>
                                 <field name="seo_description" readonly="state not in ('draft', 'rejected')"/>
-                                <field name="seo_slug" readonly="state not in ('draft', 'rejected')"/>
+                                <field name="slug_locked" invisible="1"/>
+                                <field name="seo_slug" readonly="slug_locked or state not in ('draft', 'rejected')"/>
+                                <div class="text-muted small" colspan="2" invisible="not slug_locked">Halamannya sudah tayang, jadi slug mengikuti alamatnya. Untuk memindahkannya, klik "Ganti Alamat" di publikasinya.</div>
                             </group>
                         </page>
                         <page string="Jejak" name="trace">

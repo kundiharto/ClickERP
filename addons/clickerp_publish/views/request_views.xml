@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bagi pemohon tanpa peran PI. Isinya hanya yang ia tulis dan hasil yang sudah disetujui. -->
+    <record id="view_my_request_form" model="ir.ui.view">
+        <field name="name">pi.creative.request.form.requester</field>
+        <field name="model">pi.creative.request</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Permintaan Layanan" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')" confirm="Permintaan ini dibatalkan. Lanjutkan?"/>
+                    <field name="is_mine" invisible="1"/>
+                    <field name="state" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="title" readonly="1"/></h1><h3><field name="name"/></h3></div>
+                    <group>
+                        <group string="Permintaan">
+                            <field name="service_code" invisible="not service_code"/>
+                            <field name="progress" class="fw-bold"/>
+                            <label for="origin_name" invisible="not origin_name"/>
+                            <div class="d-flex flex-wrap align-items-baseline gap-2" invisible="not origin_name"><field name="origin_name" nolabel="1"/><button name="action_open_origin" type="object" string="Buka" class="btn-link p-0"/></div>
+                            <field name="product_ids" widget="many2many_tags" readonly="1" invisible="not product_ids"/>
+                        </group>
+                        <group string="Pengerjaan">
+                            <field name="assignee_id" readonly="1"/>
+                            <field name="due_date" readonly="1"/>
+                            <field name="create_date" string="Diminta Pada"/>
+                        </group>
+                    </group>
+                    <group string="Kebutuhan" invisible="not request_note"><field name="request_note" nolabel="1" colspan="2"/></group>
+                    <group string="Hasil">
+                        <field name="result_html" nolabel="1" colspan="2" invisible="not result_html"/>
+                        <div class="text-muted" colspan="2" invisible="result_html">Hasilnya muncul di sini setelah disetujui atau tayang. Anda dikabari saat selesai.</div>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_my_request_list" model="ir.ui.view">
+        <field name="name">pi.creative.request.list.requester</field>
+        <field name="model">pi.creative.request</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Permintaan Layanan" create="0" edit="0" delete="0" decoration-muted="state in ('delivered', 'cancelled')">
+                <field name="name" width="110px"/>
+                <field name="title"/>
+                <field name="progress" width="190px"/>
+                <field name="assignee_id" width="150px"/>
+                <field name="due_date" width="110px"/>
+                <field name="state" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_my_request_kanban" model="ir.ui.view">
+        <field name="name">pi.creative.request.kanban.requester</field>
+        <field name="model">pi.creative.request</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban create="0">
+                <templates>
+                    <t t-name="card">
+                        <field name="title" class="fw-bold"/>
+                        <div class="text-muted small"><field name="name"/> · <field name="progress"/></div>
+                        <div class="d-flex justify-content-between mt-2"><field name="due_date"/><field name="assignee_id" widget="many2one_avatar_user"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_my_request_search" model="ir.ui.view">
+        <field name="name">pi.creative.request.search.requester</field>
+        <field name="model">pi.creative.request</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="product_ids"/>
+                <filter name="open" string="Masih berjalan" domain="[('state', 'not in', ('delivered', 'cancelled'))]"/>
+                <filter name="done" string="Selesai" domain="[('state', '=', 'delivered')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Daftar di dokumen asalnya -->
+    <record id="view_request_origin_list" model="ir.ui.view">
+        <field name="name">pi.creative.request.list.origin</field>
+        <field name="model">pi.creative.request</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list string="Layanan" create="0" edit="0" delete="0" decoration-muted="state in ('delivered', 'cancelled')">
+                <field name="name" width="110px"/>
+                <field name="service_code" width="140px"/>
+                <field name="title" optional="hide"/>
+                <field name="progress" width="190px"/>
+                <field name="assignee_id" width="140px"/>
+                <field name="due_date" width="110px"/>
+                <field name="result_html" string="Hasil"/>
+                <field name="state" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Bagi tim Produk, Kreatif, dan Konten: papan yang sudah ada, ditambah layanan dan hasilnya -->
+    <record id="view_request_form_service" model="ir.ui.view">
+        <field name="name">pi.creative.request.form.service</field>
+        <field name="model">pi.creative.request</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_start']" position="attributes"><attribute name="invisible" add="result_kind != 'asset'" separator=" or "/></xpath>
+            <xpath expr="//header/button[@name='action_submit_review']" position="attributes"><attribute name="invisible" add="result_kind != 'asset'" separator=" or "/></xpath>
+            <xpath expr="//header/button[@name='action_deliver']" position="attributes"><attribute name="invisible" add="result_kind != 'asset'" separator=" or "/></xpath>
+            <xpath expr="//header/button[@name='action_start']" position="before">
+                <field name="result_kind" invisible="1"/>
+                <field name="is_mine" invisible="1"/>
+                <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')" groups="!clickerp_pi_core.group_pi_sales,!clickerp_pi_core.group_pi_creative" confirm="Permintaan ini dibatalkan. Lanjutkan?"/>
+                <button name="action_open_contents" type="object" string="Buka Konten" class="oe_highlight" invisible="result_kind != 'content' or state in ('delivered', 'cancelled')"/>
+                <button name="action_plan_websites" type="object" string="Tetapkan Rencana Tampil" class="oe_highlight" invisible="result_kind != 'publication' or state in ('delivered', 'cancelled')" groups="clickerp_pi_core.group_pi_content"/>
+            </xpath>
+            <xpath expr="//button[@name='action_open_assets']" position="attributes"><attribute name="invisible" add="result_kind != 'asset'" separator=" or "/></xpath>
+            <xpath expr="//field[@name='type']" position="before"><field name="service_code" invisible="not service_code"/></xpath>
+            <xpath expr="//field[@name='type']" position="attributes"><attribute name="invisible">result_kind != 'asset'</attribute></xpath>
+            <xpath expr="//field[@name='requester_id']" position="after">
+                <label for="origin_name" invisible="not origin_name"/>
+                <div class="d-flex flex-wrap align-items-baseline gap-2" invisible="not origin_name"><field name="origin_name" nolabel="1"/><button name="action_open_origin" type="object" string="Buka" class="btn-link p-0"/></div>
+            </xpath>
+            <xpath expr="//group[field[@name='dependency_manual']]/.." position="attributes"><attribute name="invisible">result_kind != 'asset'</attribute></xpath>
+            <xpath expr="//notebook" position="before">
+                <group string="Kebutuhan Pemohon" invisible="not request_note"><field name="request_note" nolabel="1" colspan="2"/></group>
+                <group string="Hasil" invisible="not result_html"><field name="result_html" nolabel="1" colspan="2"/></group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Konten" name="contents" invisible="result_kind != 'content'">
+                    <field name="content_ids" readonly="state in ('delivered', 'cancelled')" options="{'no_create': True}">
+                        <list><field name="name"/><field name="title"/><field name="state" widget="badge"/><field name="owner_id"/><field name="planned_date"/></list>
+                    </field>
+                </page>
+                <page string="Tayang di Website" name="publications" invisible="result_kind != 'publication'">
+                    <group><field name="website_ids" widget="many2many_tags" readonly="1"/></group>
+                    <field name="publication_ids" readonly="1" invisible="not publication_ids"><list><field name="content_id"/><field name="website_id"/><field name="url" widget="url"/><field name="state" widget="badge"/></list></field>
+                    <field name="page_ids" readonly="1" invisible="not page_ids"><list><field name="product_tmpl_id"/><field name="website_id"/><field name="url" widget="url"/><field name="link_state" widget="badge"/></list></field>
+                    <p class="text-muted" invisible="publication_ids or page_ids">Terisi sendiri begitu halaman produknya dicatat tayang.</p>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='assets']" position="attributes"><attribute name="invisible">result_kind != 'asset'</attribute></xpath>
+        </field>
+    </record>
+    <record id="view_request_list_service" model="ir.ui.view">
+        <field name="name">pi.creative.request.list.service</field>
+        <field name="model">pi.creative.request</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_request_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after"><field name="service_code" optional="show"/><field name="requester_id" optional="hide"/></xpath>
+            <xpath expr="//field[@name='type']" position="attributes"><attribute name="optional">hide</attribute></xpath>
+            <xpath expr="//field[@name='commercial_dependency']" position="attributes"><attribute name="optional">hide</attribute></xpath>
+        </field>
+    </record>
+    <record id="view_request_kanban_service" model="ir.ui.view">
+        <field name="name">pi.creative.request.kanban.service</field>
+        <field name="model">pi.creative.request</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_request_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']//field[@name='type']" position="replace"><field name="service_code" t-if="record.service_code.raw_value"/><field name="type" t-else=""/></xpath>
+        </field>
+    </record>
+    <record id="view_request_search_service" model="ir.ui.view">
+        <field name="name">pi.creative.request.search.service</field>
+        <field name="model">pi.creative.request</field>
+        <field name="inherit_id" ref="clickerp_pi_creative.view_pi_creative_request_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='mine']" position="after">
+                <filter name="asked" string="Diminta oleh saya" domain="[('requester_id', '=', uid)]"/>
+                <filter name="unassigned" string="Belum ada pelaksana" domain="[('assignee_id', '=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_type']" position="after"><filter name="group_service" string="Layanan" context="{'group_by': 'service_code'}"/></xpath>
+        </field>
+    </record>
+
+    <record id="action_my_request" model="ir.actions.act_window">
+        <field name="name">Permintaan Saya</field>
+        <field name="res_model">pi.creative.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_my_request_list')}), (0, 0, {'view_mode': 'form'})]"/>
+        <field name="domain">[('requester_id', '=', uid)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada permintaan</p>
+            <p>Foto, brosur, artikel, desain, atau halaman website diminta lewat “Minta Layanan”, di sini atau langsung dari halaman produk dan dokumen lain.</p>
+        </field>
+    </record>
+</odoo>

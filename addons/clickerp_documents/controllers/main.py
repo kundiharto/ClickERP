@@ -37,8 +37,8 @@ class DocumentsController(http.Controller):
             return self._serve(doc)
         if folder:
             env = request.env(su=True)
-            docs = env['clickerp.documents.document'].search([
-                ('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('type', '!=', 'request'), ('follow_source', '=', False)])
+            Document = env['clickerp.documents.document']
+            docs = Document.search(Document._public_folder_domain(folder))
             rows = ''.join('<li><a href="/documents/share/%s/%s">%s</a></li>' % (
                 escape(token), d.id, escape(d.name)) for d in docs)
             body = '<html><head><meta charset="utf-8"><title>%s</title></head><body><h1>%s</h1><ul>%s</ul></body></html>' % (
@@ -51,9 +51,8 @@ class DocumentsController(http.Controller):
         _doc, folder = self._share_target(token)
         if not folder:
             raise NotFound()
-        env = request.env(su=True)
-        doc = env['clickerp.documents.document'].search([
-            ('id', '=', doc_id), ('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('follow_source', '=', False)], limit=1)
+        Document = request.env(su=True)['clickerp.documents.document']
+        doc = Document.search([('id', '=', doc_id), *Document._public_folder_domain(folder)], limit=1)
         if not doc:
             raise NotFound()
         return self._serve(doc)

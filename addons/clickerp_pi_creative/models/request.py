@@ -3,7 +3,7 @@ dan persetujuan kreatif (Workflow Tahap H, Data Architecture §4.15)."""
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 from .approval import MANAGER
 
@@ -119,13 +119,18 @@ class CreativeRequest(models.Model):
                 lines += rec._release_blockers()
             rec.blocker = '\n'.join(lines)
 
+    def _needs_product(self):
+        """Kait: apakah permintaan ini wajib menyebut produk. Layanan seperti spanduk boleh tanpa produk."""
+        self.ensure_one()
+        return True
+
     def _start_blockers(self):
         """Alasan produksi belum boleh dimulai (Workflow Tahap H — syarat mulai)."""
         self.ensure_one()
         out = []
         products = self.product_ids.sudo()
         if not products:
-            return [self.env._('Pilih minimal satu produk.')]
+            return [self.env._('Pilih minimal satu produk.')] if self._needs_product() else []
         dep = self.commercial_dependency
         service = self.env['pi.commercial.service']
         for product in products:
@@ -169,13 +174,13 @@ class CreativeRequest(models.Model):
     # ------------------------------------------------------------------ CRUD & kunci
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
         for vals in vals_list:
-            if not is_internal(self.env):
-                for key in SYSTEM_FIELDS:
-                    vals.pop(key, None)
             if not vals.get('name') or vals.get('name') == 'Baru':
                 vals['name'] = self.env['ir.sequence'].next_by_code('pi.creative.request') or 'Baru'
-        records = super().create(vals_list)
+        records = super(CreativeRequest, model).create(vals_list).with_env(self.env)
         for rec in records:
             if not rec.brief_ids:
                 brief = self.env['pi.creative.brief'].create({'request_id': rec.id})
@@ -286,6 +291,10 @@ class CreativeRequest(models.Model):
             internal(rec.sudo()).write({'state': 'review', 'approval_request_id': request.id, 'submitter_id': self.env.uid})
             internal(assets.sudo()).write({'pi_creative_state': 'in_review'})
             rec.message_post(body=self.env._('Dikirim ke review: %s aset menunggu keputusan Manajer Kreatif.', len(assets)))
+            blank = assets.filtered(lambda a: not a.pi_product_ids)
+            if blank and rec.product_ids:
+                rec.message_post(body=self.env._('Belum ada produk yang dipilih di: %s. Pilih produk yang ditampilkannya sebelum disetujui; '
+                                                 'memilihnya sesudah itu mengembalikan aset ke Draf.', ', '.join(blank.mapped('name'))))
             if rec.brief_id.claims_unverified:
                 rec.message_post(body=self.env._('Perhatian: %s klaim pada brief belum diverifikasi. Ini hanya peringatan; verifikasi klaim tidak diwajibkan.',
                                                  rec.brief_id.claims_unverified))
@@ -399,10 +408,11 @@ class CreativeRequest(models.Model):
 
     def action_open_assets(self):
         self.ensure_one()
+        context = {'default_pi_request_id': self.id, 'default_folder_id': self.env.ref('clickerp_pi_creative.folder_pi_creative').id}
+        if len(self.product_ids) == 1:     # banyak produk: tiap aset belum tentu menampilkan semuanya, jadi pembuatnya yang memilih
+            context['default_pi_product_ids'] = [(6, 0, self.product_ids.ids)]
         return {'type': 'ir.actions.act_window', 'name': self.env._('Aset: %s', self.name), 'res_model': 'clickerp.documents.document',
-                'view_mode': 'kanban,list,form', 'domain': [('pi_request_id', '=', self.id)],
-                'context': {'default_pi_request_id': self.id, 'default_pi_product_ids': [(6, 0, self.product_ids.ids)],
-                            'default_folder_id': self.env.ref('clickerp_pi_creative.folder_pi_creative').id}}
+                'view_mode': 'kanban,list,form', 'domain': [('pi_request_id', '=', self.id)], 'context': context}
 
     def action_open_catalogs(self):
         self.ensure_one()

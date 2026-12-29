@@ -27,7 +27,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kehadiran Digital ▸ Publikasi. Ada satu artikel yang masih Terjadwal dan 94 yang sudah terbit di dua situs simulasi."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial
@@ -63,7 +63,7 @@ Ternyata artikelnya sudah tayang di website, tetapi tidak ada yang mencatatnya. 
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka kontennya dan pastikan **Website Tujuan** terisi, lalu klik **Jadwalkan**.
+1. Buka kontennya, lalu klik **Jadwalkan**. **Website Tujuan** dipilih sebelum artikelnya diajukan, karena ikut disetujui.
 2. Klik **Salin Paket Terbit**. Judul, isi, dan data SEO tersalin sekaligus. Tempel di editor website, pindahkan data SEO ke kolomnya, lalu hapus dari isi halaman.
 3. Tayangkan halamannya, lalu buka alamatnya di jendela penyamaran untuk memastikan pengunjung bisa membacanya.
 4. Klik **Buka Publikasi** dan cocokkan **URL**-nya. Alamatnya sudah diusulkan; betulkan bila berbeda.
@@ -93,6 +93,8 @@ Ternyata artikelnya sudah tayang di website, tetapi tidak ada yang mencatatnya. 
 | Alamatnya bukan bagian dari website | Situs yang dipilih berbeda, atau salah tempel | Periksa **Website** di publikasinya |
 | Status halamannya **Tautan Rusak** | Halamannya pindah atau terhapus | Perbaiki alamatnya. Lihat [Halaman produk rusak atau memuat spesifikasi lama](/help/ITM-L3-02) |
 | Isi di website berbeda dari yang disetujui | Diedit langsung di website | Samakan kembali. ClickERP tidak membaca isi halaman Anda |
+| Website tujuannya perlu ditambah | Website ikut disetujui bersama isinya | Klik **Buat Versi Baru**, tambahkan websitenya, lalu ajukan lagi |
+| Produknya tidak boleh tampil di website itu | Rencananya **Jangan ditampilkan** | Lihat [Pindahkan alamat halaman dan tahan produk yang tidak boleh tampil](/help/ITM-L3-07) |
 | Artikelnya harus diturunkan | Produknya ditarik atau isinya salah | Klik **Minta Ditarik**, turunkan halamannya, lalu klik **Sudah Ditarik** |
 
 ## 7. Checklist Selesai dengan Benar

@@ -42,11 +42,22 @@ def pi_presence_missing(env):
                    'info', 'pi.product.website', [('id', 'in', missing.ids)], len(missing))
 
 
+def _excluded_live(env):
+    """Halaman yang tayang padahal produknya dilarang di website itu: larangannya ditulis sebelum penahannya ada. Yang baru langsung diminta ditarik."""
+    rows = env['pi.product.website'].search([('intent', '=', 'do_not_publish')])
+    pairs = {(row.product_tmpl_id.id, row.website_id.id) for row in rows}
+    live = env['pi.publication'].search([('state', 'in', ('published', 'stale', 'broken')), ('website_id', 'in', rows.website_id.ids),
+                                         ('content_id.product_ids', 'in', rows.product_tmpl_id.ids)]) if rows else env['pi.publication']
+    return live.with_context(active_test=False).filtered(lambda p: any((product, p.website_id.id) in pairs for product in p.content_id.product_ids.ids))
+
+
 @rule('pi_unpublish_pending', ['pi.publication'])
 def pi_unpublish_pending(env):
-    domain = [('state', '=', 'unpublish_requested')]
-    count = env['pi.publication'].search_count(domain)
-    if not count:
+    excluded = _excluded_live(env)
+    found = env['pi.publication'].search([('state', '=', 'unpublish_requested')]) | excluded
+    if not found:
         return None
-    return _result(f'{count} halaman menunggu ditarik dari website', 'Hapus atau sembunyikan halamannya, lalu klik "Sudah Ditarik".',
-                   'warning', 'pi.publication', domain, count)
+    body = 'Hapus atau sembunyikan halamannya, lalu klik "Sudah Ditarik".'
+    if excluded:
+        body += f' {len(excluded)} di antaranya masih tayang padahal produknya tidak boleh tampil di website itu: klik "Minta Ditarik" dulu.'
+    return _result(f'{len(found)} halaman menunggu ditarik dari website', body, 'warning', 'pi.publication', [('id', 'in', found.ids)], len(found))

@@ -92,7 +92,7 @@ class TestPublishPackage(ContentCommon):
         self.assertEqual(content.publication_ids.filtered(lambda p: p.state == 'scheduled').url, 'https://www.contoh-uji.co.id/lama')
 
     def test_address_follows_the_chosen_website_in_the_form(self):
-        content = self.content(self.make_product())
+        content = self.content(self.make_product(), website_ids=[(6, 0, (self.site | self.site2).ids)])
         version = self.approve(content)
         form = Form(self.env['pi.publication'].with_user(self.writer))
         form.content_version_id = version

@@ -28,6 +28,27 @@ Ringkasan audit lengkap ada di `PR_TERAKHIR.md`: wajib saat draft hanya **judul*
 ### 1c. Jembatan Inquiry (`clickerp_pi_creative_inquiry`)
 Modul kecil **auto-install** (terpasang sendiri bila Inquiry dan Studio Kreatif sama-sama ada) supaya kedua modul tetap tidak saling bergantung. Tombol **Permintaan Kreatif** di form Inquiry membuat permintaan dengan: produk terpilih pada baris kebutuhan, judul "Materi untuk <inquiry> — <pelanggan>", prioritas dan tenggat inquiry, jenis materi (hanya bila terbaca dengan keyakinan tinggi dari uraian), brief terisi (Audiens = pelanggan + industri produk, Pesan Utama = uraian tujuan inquiry, Referensi = daftar kebutuhan beserta syarat teknisnya) dan **lampiran inquiry** menjadi Aset Sumber brief (lampiran dijadikan dokumen sekali saja, tidak digandakan). Relasi **banyak-ke-banyak** `inquiry_ids` ↔ `creative_request_ids` (tombol pintar "Materi Kreatif" di inquiry; kolom Inquiry Asal & Pelanggan di permintaan). Semua isian tercatat {nilai, sumber, keyakinan}. Syarat: inquiry sudah punya produk terpilih ("Cocokkan Produk" dulu); bila belum, galat yang menjelaskan langkahnya. Tes: `tests/test_bridge.py` (4 tes).
 
+Bila [ClickPublish](modul/clickpublish.md) terpasang, kedua tombol **Permintaan Kreatif** itu digantikan **Minta Layanan**.
+
+### Yang disetujui tetap yang disetujui
+| Yang diubah pada aset | Sedang ditinjau | Sudah disetujui |
+|---|---|---|
+| Berkas | terkunci | kembali ke Draf |
+| Alamat (aset berupa tautan) | terkunci | kembali ke Draf |
+| Daftar produk | terkunci | kembali ke Draf, karena daftar ini menentukan brosur yang dikirim bersama penawaran |
+| Jenis dan versi penawaran | terkunci | terkunci, unggah versi baru dulu |
+
+- Versi berkas yang pernah disetujui tidak bisa diubah atau dihapus, juga oleh pengelola dokumen. Asetnya tidak bisa dihapus dan tidak ikut terbuang dari sampah; klik *Pensiunkan* bila tidak dipakai lagi.
+- Aset dari permintaan yang sudah selesai kini bisa diajukan sendiri saat diperbarui. Sebelumnya tombolnya tidak ada.
+- Aset yang dibuat dari permintaan **satu produk** langsung mendapat produk itu. Bila permintaannya beberapa produk, pembuatnya yang memilih, karena belum tentu semua produk tampil di tiap berkas.
+- Aset tanpa produk terlihat lewat saringan *Produk belum dipilih* di Pustaka Aset, dan disebut di permintaannya saat dikirim ke review.
+- Penggabungan produk dan pengisian oleh sistem tidak menggugurkan persetujuan.
+
+### Bila dua produk digabungkan
+Yang kini ikut pindah: datasheet dan dokumen lain di Dokumen, permintaan materi, dan produk pilihan katalog. Katalog yang sudah disusun tetapi belum dirilis kembali ke Draf supaya disusun ulang. Sebelum tombol *Gabungkan*, layar menyebut yang ikut berubah: larangan tampil yang pindah, halaman yang akan diminta ditarik, katalog yang harus disusun ulang, dan konten atau aset yang harus ditinjau karena spesifikasinya berbeda. Daftar yang sama tersimpan di jejaknya. Bila spesifikasi keduanya sejalan, tidak ada konten atau aset yang ditandai usang.
+
+Bila kedua produk punya halaman di website yang sama, barisnya disatukan: alamat produk yang dipertahankan tetap dipakai, alamat yang lain masuk Riwayat Alamat, dan larangan tampil dari produk lama ikut berlaku.
+
 ### 1d. Fitur lanjutan (sesi lanjutan)
 | Area | Isi |
 |---|---|

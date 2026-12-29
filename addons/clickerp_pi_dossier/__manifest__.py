@@ -5,7 +5,7 @@
                    'kondisi operasi), spesifikasi per produk yang dapat diverifikasi, relasi produk (aksesori, kompatibel, suku cadang, konsumabel, '
                    'alternatif, pelengkap) tanpa siklus, aplikasi dan FAQ sebagai sumber pengetahuan, dokumen produk berjenis dengan masa berlaku, '
                    'skor kelengkapan dossier, revisi spesifikasi yang menandai penawaran terbuka, dan Product 360° sebagai layanan agregasi baca-saja.',
-    'version': '20.0.0.2.2',
+    'version': '20.0.0.2.3',
     'category': 'Sales/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',

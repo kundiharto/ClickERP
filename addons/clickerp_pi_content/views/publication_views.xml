@@ -25,6 +25,7 @@
                     <button name="action_publish" type="object" string="Catat Terbit" class="oe_highlight" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_recheck" type="object" string="Periksa Sekarang" invisible="not url or state in ('scheduled', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_publish_latest" type="object" string="Terbitkan Versi Terbaru" class="oe_highlight" invisible="state != 'stale'" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_change_url" type="object" string="Ganti Alamat" invisible="not address_locked or not url or state in ('unpublish_requested', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_request_unpublish" type="object" string="Minta Ditarik" invisible="state not in ('published', 'stale', 'broken')" groups="clickerp_pi_core.group_pi_content"
                             confirm="Catat bahwa halaman ini harus ditarik? Tugas dibuat untuk penanggung jawab website."/>
                     <button name="action_confirm_unpublished" type="object" string="Sudah Ditarik" class="oe_highlight" invisible="state != 'unpublish_requested'" groups="clickerp_pi_core.group_pi_content"
@@ -35,11 +36,15 @@
                     <div class="alert alert-warning" role="alert" invisible="not block_reason">
                         <field name="block_reason" readonly="1" nolabel="1"/>
                     </div>
+                    <div class="alert alert-warning" role="alert" invisible="not publish_warning or publish_warning == block_reason">
+                        <strong invisible="state != 'scheduled'">Perhatikan sebelum terbit</strong><field name="publish_warning" readonly="1" nolabel="1"/>
+                    </div>
                     <group>
                         <group string="Publikasi">
                             <field name="content_version_id" readonly="state != 'scheduled'"/>
                             <field name="website_id" readonly="state != 'scheduled'"/>
-                            <field name="url" widget="url" readonly="state == 'unpublished'" placeholder="https://www.contoh.co.id/artikel/..."/>
+                            <field name="address_locked" invisible="1"/>
+                            <field name="url" widget="url" readonly="address_locked" placeholder="https://www.contoh.co.id/artikel/..."/>
                             <field name="is_suggestion" invisible="1"/>
                             <div class="text-muted small" colspan="2" invisible="not is_suggestion">Diusulkan dari alamat website dan slug. Cocokkan dengan alamat halaman yang sebenarnya sebelum klik "Catat Terbit".</div>
                             <field name="suggested_url" widget="CopyClipboardChar" invisible="state != 'scheduled' or url or not suggested_url"/>

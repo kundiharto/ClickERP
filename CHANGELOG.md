@@ -8,6 +8,10 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `22.45 WIB` · **Foto, brosur, artikel, dan halaman website bisa diminta langsung dari Produk, Inquiry, Peluang, atau Proyek Pasar.** Semua karyawan boleh meminta, data produknya ikut terkirim, dan pemohon dikabari saat selesai. [Panduan](docs/modul/clickpublish.md#meminta-layanan)
+- `22.45 WIB` · **Spanduk, video perusahaan, dan materi lain tanpa produk kini bisa diminta dan dikerjakan.** [Panduan](docs/modul/clickpublish.md#meminta-layanan)
+- `22.45 WIB` · **Setiap produk menunjukkan apa yang masih kurang sebelum layak tampil di website, dan siapa yang melengkapinya.** Syaratnya bisa berbeda per kategori. [Panduan](docs/modul/clickpublish.md#melengkapi-produk-supaya-siap-tampil)
+- `22.45 WIB` · **Keadaan tiap produk di tiap website terlihat di satu daftar.** Rencana tampil untuk banyak produk dan banyak website ditetapkan sekaligus. [Panduan](docs/modul/clickpublish.md#merencanakan-produk-di-banyak-website)
 - `21.20 WIB` · **Komisi satu pesanan bisa dibagi menurut siapa yang benar-benar mengerjakannya.** Penemu, penggarap, dan penutupnya dibaca dari riwayat, lalu pembagiannya diusulkan ke orang yang tidak ikut menerimanya. Tanpa persetujuan, komisinya tidak berubah. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan)
 - `21.20 WIB` · **Hubungan antarperusahaan tercatat dan terbaca dari kedua sisi.** Misalnya kontraktor dan pengguna akhirnya, atau prinsipal dan distributornya. Satu pelanggan juga bisa punya beberapa industri dan tautan media sosial. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak)
 - `21.20 WIB` · **Orang di perusahaan pelanggan punya peran, misalnya Pembelian atau Keuangan.** Bila dinyalakan, penawaran, faktur, dan pemberitahuan pengiriman diusulkan ke orang yang tepat. Bawaannya mati. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak)
@@ -51,6 +55,15 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `22.45 WIB` · **Aset yang belum disetujui kini hanya terbaca tim Produk, Kreatif, dan Konten.** Begitu juga lampiran pelanggan yang ikut dalam permintaan. Keduanya juga tidak ikut dalam tautan folder publik. [Panduan](docs/modul/clickpublish.md#aturannya)
+- `22.45 WIB` · **"Jangan ditampilkan di sini" kini benar-benar menahan.** Produk yang dilarang di sebuah website tidak bisa dijadwalkan atau dicatat terbit di sana, dan halaman yang telanjur tayang langsung diminta ditarik. Alasannya bisa ditulis. [Panduan](docs/product-intelligence-content.md)
+- `22.45 WIB` · **Angka teknis yang belum terverifikasi terlihat sebelum terbit.** Tiap website bisa memilih *Peringatkan* atau *Tahan*. Bawaannya hanya memperingatkan. [Panduan](docs/product-intelligence-content.md)
+- `22.45 WIB` · **Persetujuan konten mengikat website, kata kunci, dan versi asetnya.** Mengurangi website tetap boleh langsung. Aset yang diganti menandai kontennya untuk diperiksa lagi. [Panduan](docs/product-intelligence-content.md)
+- `22.45 WIB` · **Alamat halaman yang diganti tidak hilang lagi.** Semuanya tercatat di Riwayat Alamat, siap menjadi daftar pengalihan 301. [Panduan](docs/product-intelligence-content.md)
+- `22.45 WIB` · **Aset yang sudah disetujui terkunci sampai ke tautan, daftar produk, dan versi berkasnya.** [Panduan](docs/product-intelligence-creative.md)
+- `22.45 WIB` · **Penggabungan produk ikut membawa datasheet, permintaan materi, katalog, dan alamat halamannya.** [Panduan](docs/product-intelligence-creative.md)
+- `22.45 WIB` · **Inquiry dari formulir situs kini punya kanal Formulir web**, juga bila nama kanalnya diubah. Permintaan dari obrolan langsung tidak ikut dihitung sebagai formulir. [Panduan](docs/product-intelligence-inti-inquiry.md)
+- `22.45 WIB` · **Tombol di atas formulir tidak lagi menimpa penunjuk halaman.** Yang tidak muat pindah sendiri ke menu Selengkapnya. [Panduan](docs/modul/fondasi.md)
 - `21.20 WIB` · **Catatan internal agen tidak lagi tampil di halaman tiket pelanggan.** Sebelumnya log catatan dan draf balasan AI ikut terlihat oleh pelanggan yang masuk ke portal. [Panduan](docs/modul/penjualan-layanan.md#helpdesk)
 - `21.20 WIB` · **Garansi nomor lot yang dikirim ke beberapa pelanggan tidak lagi tertukar.** Tiap pelanggan memakai tanggal pengirimannya sendiri. [Panduan](docs/modul/penjualan-layanan.md#barang-dan-garansi)
 - `21.20 WIB` · **Product 360° terbuka lagi untuk produk yang pernah diubah.** [Panduan](docs/product-intelligence-dossier.md)

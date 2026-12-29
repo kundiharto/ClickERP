@@ -9,12 +9,13 @@
             <xpath expr="//header" position="inside">
                 <field name="pi_is_asset" invisible="1"/>
                 <field name="pi_request_id" invisible="1"/>
+                <field name="pi_request_state" invisible="1"/>
                 <field name="pi_spec_stale" invisible="1"/>
                 <button name="action_pi_embed_active_versions" type="object" string="Sematkan Versi Aktif" invisible="not pi_is_asset or pi_creative_state in ('in_review', 'approved', 'retired')"
                         groups="clickerp_pi_core.group_pi_creative"/>
                 <button name="action_pi_submit_asset" type="object" string="Ajukan Persetujuan" class="oe_highlight"
-                        invisible="not pi_is_asset or pi_request_id or pi_creative_state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_creative"
-                        confirm="Aset dikirim ke Manajer Kreatif. Selama ditinjau, jenis dan versi penawarannya terkunci."/>
+                        invisible="not pi_is_asset or (pi_request_id and pi_request_state not in ('approved', 'delivered', 'cancelled')) or pi_creative_state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_creative"
+                        confirm="Aset dikirim ke Manajer Kreatif. Selama ditinjau, berkas, tautan, produk, dan versi penawarannya terkunci."/>
                 <button name="action_pi_spec_reviewed" type="object" string="Tandai Sudah Diperiksa" class="oe_highlight" invisible="not pi_spec_stale"
                         groups="clickerp_pi_core.group_pi_creative"
                         confirm="Konfirmasi bahwa isi aset sudah dicocokkan dengan spesifikasi terbaru produk."/>
@@ -40,7 +41,8 @@
                 <page string="Aset Kreatif" name="pi_asset" invisible="not pi_asset_type_id">
                     <group>
                         <group string="Produk &amp; asal">
-                            <field name="pi_product_ids" widget="many2many_tags"/>
+                            <field name="pi_product_ids" widget="many2many_tags" readonly="pi_creative_state == 'in_review'"/>
+                            <div class="text-muted small" colspan="2" invisible="pi_creative_state != 'approved'">Mengubah daftar produk mengembalikan aset ke Draf, karena daftar ini menentukan brosur yang dikirim ke pelanggan.</div>
                             <field name="pi_request_id" readonly="1"/>
                             <field name="pi_version_label"/>
                             <field name="pi_approved_by"/>
@@ -73,7 +75,7 @@
         <field name="name">clickerp.documents.document.kanban.pi.asset</field>
         <field name="model">clickerp.documents.document</field>
         <field name="arch" type="xml">
-            <kanban sample="1" group_create="false">
+            <kanban sample="1" group_create="false" quick_create="false">
                 <field name="is_image"/>
                 <field name="pi_spec_stale"/>
                 <field name="pi_creative_state"/>
@@ -121,6 +123,7 @@
                 <field name="name"/>
                 <field name="pi_product_ids"/>
                 <field name="pi_asset_type_id"/>
+                <filter name="no_product" string="Produk belum dipilih" domain="[('pi_product_ids', '=', False), ('pi_creative_state', '!=', 'retired')]"/>
                 <filter name="approved" string="Disetujui" domain="[('pi_creative_state', '=', 'approved')]"/>
                 <filter name="in_review" string="Sedang ditinjau" domain="[('pi_creative_state', '=', 'in_review')]"/>
                 <filter name="retired" string="Dipensiunkan" domain="[('pi_creative_state', '=', 'retired')]"/>

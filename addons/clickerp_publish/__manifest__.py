@@ -1,0 +1,25 @@
+{
+    'name': 'ClickERP — ClickPublish',
+    'summary': 'Pusat kendali materi, konten, dan website: minta layanan dari dokumen mana pun, kesiapan produk, dan keadaan tiap produk di tiap website',
+    'description': 'Permintaan, aset, konten, persetujuan, dan website tetap milik Studio Kreatif dan Konten. Modul ini menambah jalan masuknya, syarat siap tampil, '
+                   'dan pandangan menyeluruh di atasnya, tanpa salinan data kedua.',
+    'version': '20.0.0.1.0',
+    'category': 'Marketing/Product Intelligence',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_pi_content', 'clickerp_project'],
+    'data': [
+        'security/ir.access.csv',
+        'views/request_views.xml',
+        'views/policy_views.xml',
+        'views/readiness_views.xml',
+        'views/matrix_views.xml',
+        'wizard/wizard_views.xml',
+        'views/menus.xml',
+        'data/cron.xml',
+        'data/guide.xml',
+    ],
+    'assets': {'web.assets_backend': ['clickerp_publish/static/src/**/*']},
+    'installable': True,
+    'application': True,
+}

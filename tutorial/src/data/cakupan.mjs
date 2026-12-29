@@ -32,6 +32,7 @@ export const CLICKERP = {
   clickerp_pi_capability: ['Kemampuan alat ukur', 'aplikasi/dossier'],
   clickerp_pi_creative: ['Studio komunikasi pemasaran', 'aplikasi/studio-kreatif'],
   clickerp_pi_creative_inquiry: ['Jembatan inquiry dan studio', 'aplikasi/studio-kreatif'],
+  clickerp_publish: ['Permintaan layanan, kesiapan produk, dan produk per website', 'aplikasi/studio-kreatif'],
   clickerp_pi_content: ['Konten dan kehadiran digital', 'aplikasi/konten'],
   clickerp_pi_analytics: ['Analitik produk', 'aplikasi/analitik-produk'],
   clickerp_marketing_automation: ['Otomasi pemasaran', 'aplikasi/otomasi-pemasaran'],

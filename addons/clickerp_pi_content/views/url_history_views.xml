@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pi_url_history_list" model="ir.ui.view">
+        <field name="name">pi.url.history.list</field>
+        <field name="model">pi.url.history</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="create_date" width="130px"/>
+                <field name="website_id" width="120px"/>
+                <field name="name" width="170px" optional="hide"/>
+                <field name="old_url" widget="url" width="220px"/>
+                <field name="new_url" widget="url" width="220px"/>
+                <field name="kind" width="130px"/>
+                <field name="user_id" width="120px"/>
+                <field name="reason" width="160px" optional="hide"/>
+                <field name="redirect" width="90px"/>
+                <field name="target_url" widget="url" width="200px" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_pi_url_history_form" model="ir.ui.view">
+        <field name="name">pi.url.history.form</field>
+        <field name="model">pi.url.history</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Alamat">
+                            <field name="name"/>
+                            <field name="website_id"/>
+                            <field name="old_url" widget="url"/>
+                            <field name="new_url" widget="url"/>
+                            <field name="redirect"/>
+                            <field name="target_url" widget="url" invisible="not redirect"/>
+                        </group>
+                        <group string="Jejak">
+                            <field name="kind"/>
+                            <field name="reason"/>
+                            <field name="user_id"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_pi_url_history_search" model="ir.ui.view">
+        <field name="name">pi.url.history.search</field>
+        <field name="model">pi.url.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="old_url" string="Alamat" filter_domain="['|', ('old_url', 'ilike', self), ('new_url', 'ilike', self)]"/>
+                <field name="name"/>
+                <field name="website_id"/>
+                <filter name="redirect" string="Calon pengalihan" domain="[('redirect', '=', True)]"/>
+                <group>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                    <filter name="group_kind" string="Sebab" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_pi_url_history" model="ir.actions.act_window">
+        <field name="name">Riwayat Alamat</field>
+        <field name="res_model">pi.url.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada alamat yang diganti</p>
+            <p>Setiap pergantian alamat halaman tercatat sendiri di sini: alamat lama, alamat baru, siapa, dan sebabnya. Yang bertanda "Calon Pengalihan" perlu dialihkan (301) di websitenya.</p>
+        </field>
+    </record>
+</odoo>

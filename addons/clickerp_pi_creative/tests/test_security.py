@@ -39,8 +39,12 @@ class TestSecurity(CreativeCommon):
 
     def test_users_without_pi_cannot_read_creative_models(self):
         outsider = self.env['res.users'].create({'name': 'Luar', 'login': 'pc_outsider', 'group_ids': [(6, 0, [self.env.ref('base.group_user').id])]})
-        with self.assertRaises(AccessError):
-            self.env['pi.creative.request'].with_user(outsider).search([])
+        request = self.make_request(self.make_product())
+        try:
+            seen = self.env['pi.creative.request'].with_user(outsider).search([])
+        except AccessError:     # tanpa ClickPublish, karyawan lain tidak punya hak baca sama sekali
+            seen = self.env['pi.creative.request']
+        self.assertNotIn(request, seen, 'permintaan orang lain tidak terlihat')
         with self.assertRaises(AccessError):
             self.env['pi.catalog'].with_user(outsider).search([])
 

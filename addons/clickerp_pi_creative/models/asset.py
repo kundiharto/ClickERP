@@ -3,7 +3,7 @@ hak guna (opsional, DK-16) dan penyematan versi penawaran bagi aset ber-harga. V
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 from .approval import MANAGER
 
@@ -16,6 +16,7 @@ SYSTEM_FIELDS = {'pi_creative_state', 'pi_approval_request_id', 'pi_submitter_id
 ASSET_FIELDS = {'pi_asset_type_id', 'pi_product_ids', 'pi_request_id', 'pi_usage_rights', 'pi_usage_until', 'pi_usage_note',
                 'pi_offer_version_ids', 'pi_claims_text', 'pi_claims_checked'}
 LOCKED_WHEN_REVIEWED = {'pi_asset_type_id', 'pi_offer_version_ids'}
+FINISHED_REQUEST = ('approved', 'delivered', 'cancelled')   # permintaannya selesai: asetnya diajukan sendiri bila diperbarui
 
 
 def _pi_value_filled(value):
@@ -40,6 +41,7 @@ class Document(models.Model):
     pi_product_ids = fields.Many2many('product.template', 'pi_asset_product_rel', 'document_id', 'product_tmpl_id', string='Produk Ditampilkan',
                                       help='Satu aset dapat menampilkan banyak produk (mis. brosur seri), dan satu produk punya banyak aset.')
     pi_request_id = fields.Many2one('pi.creative.request', 'Permintaan Kreatif', index=True, ondelete='set null')
+    pi_request_state = fields.Selection(related='pi_request_id.state', string='Status Permintaan')
     pi_creative_state = fields.Selection(ASSET_STATES, 'Status Kreatif', default='draft', readonly=True, copy=False, index=True, tracking=True,
                                          help='Draf → Ditinjau → Disetujui. Aset ber-harga otomatis Dipensiunkan saat versi penawarannya berakhir atau diganti.')
     pi_approval_request_id = fields.Many2one('clickerp.approval.request', 'Permintaan Persetujuan', readonly=True, copy=False, ondelete='set null')
@@ -118,13 +120,30 @@ class Document(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        for vals in vals_list:
-            if not is_internal(self.env):
-                for key in SYSTEM_FIELDS:
-                    vals.pop(key, None)
-                if (ASSET_FIELDS & set(vals)) and any(_pi_value_filled(vals.get(k)) for k in ASSET_FIELDS) and not self._pi_can_create():
-                    raise AccessError(self.env._('Hanya tim Kreatif (Markom) yang dapat membuat aset kreatif.'))
-        return super().create(vals_list)
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
+            if not self._pi_can_create() and any(_pi_value_filled(vals.get(k)) for vals in vals_list for k in ASSET_FIELDS):
+                raise AccessError(self.env._('Hanya tim Kreatif (Markom) yang dapat membuat aset kreatif.'))
+        records = super(Document, model).create(vals_list).with_env(self.env)
+        records.filtered('pi_request_id')._pi_fill_products()
+        return records
+
+    def _pi_fill_products(self):
+        """Produk dari permintaannya, hanya bila pasti: permintaannya satu produk, dan spesifikasinya tidak direvisi sesudah berkasnya dibuat.
+        Daftar ini menentukan brosur yang terkirim ke pelanggan, jadi selebihnya dipilih orang. Mengembalikan yang terisi."""
+        filled = self.browse()
+        for rec in self.sudo().with_context(active_test=False):
+            product = rec.pi_request_id.product_ids
+            if rec.pi_product_ids or len(product) != 1:
+                continue
+            made = rec.version_ids.sorted('id')[-1:].create_date or rec.create_date
+            if (rec.pi_asset_type_id.spec_sensitive or not rec.pi_asset_type_id) and self.env['clickerp.domain.event'].sudo().search_count(
+                    [('code', '=', 'pi.spec.changed'), ('res_model', '=', product._name), ('res_id', '=', product.id), ('occurred_at', '>', made)], limit=1):
+                continue
+            internal(rec).write({'pi_product_ids': [(6, 0, product.ids)]})
+            filled |= rec
+        return filled.with_env(self.env)
 
     def write(self, vals):
         if is_internal(self.env):
@@ -133,28 +152,58 @@ class Document(models.Model):
         if SYSTEM_FIELDS & keys:
             raise AccessError(self.env._('Status kreatif diubah lewat tombol (Ajukan, Pensiunkan, Tandai Sudah Diperiksa), bukan diedit langsung.'))
         assets = self.filtered('pi_is_asset')
-        if (ASSET_FIELDS & keys or ('datas' in keys and assets)) and not (self.env.su or self.env.user.has_group(CREATIVE)):
+        if (ASSET_FIELDS & keys or ({'datas', 'url'} & keys and assets)) and not (self.env.su or self.env.user.has_group(CREATIVE)):
             raise AccessError(self.env._('Hanya tim Kreatif (Markom) yang dapat mengubah aset kreatif. Hubungi Manajer Kreatif.'))
+        moved = assets.filtered(lambda r: 'url' in keys and (vals['url'] or '') != (r.url or ''))     # aset tautan: alamatnya adalah isinya
+        products = {rec: rec.pi_product_ids for rec in assets.filtered(lambda r: r.pi_creative_state in ('in_review', 'approved'))} \
+            if 'pi_product_ids' in keys else {}
         for rec in assets:
             if rec.pi_creative_state in ('in_review', 'approved') and LOCKED_WHEN_REVIEWED & keys:
                 raise UserError(self.env._('Aset "%s" sedang ditinjau atau sudah disetujui sehingga jenis dan versi penawarannya terkunci. '
                                            'Unggah versi baru lebih dulu agar statusnya kembali ke Draf.', rec.name))
-            if 'datas' in keys and rec.pi_creative_state == 'in_review':
-                raise UserError(self.env._('Aset "%s" sedang ditinjau. Tunggu keputusan, atau minta pembatalan review, sebelum mengunggah versi baru.', rec.name))
-            if 'datas' in keys and rec.pi_creative_state == 'retired':
+            if ('datas' in keys or rec in moved) and rec.pi_creative_state == 'in_review':
+                raise UserError(self.env._('Aset "%s" sedang ditinjau. Tunggu keputusan, atau minta pembatalan review, sebelum menggantinya.', rec.name))
+            if ('datas' in keys or rec in moved) and rec.pi_creative_state == 'retired':
                 raise UserError(self.env._('Aset "%s" sudah dipensiunkan (%s). Klik "Buka Kembali sebagai Draf" dulu, baru unggah versi baru.',
                                            rec.name, rec.pi_retired_reason or ''))
-        reset = assets.filtered(lambda r: 'datas' in keys and r.pi_creative_state in ('approved', 'rejected'))
+        reset = assets.filtered(lambda r: ('datas' in keys or r in moved) and r.pi_creative_state in ('approved', 'rejected'))
         res = super().write(vals)
+        fresh = (self - assets).filtered(lambda r: r.pi_is_asset and r.pi_creative_state != 'draft')
+        if fresh:    # dokumen biasa yang baru dijadikan aset selalu mulai dari Draf
+            internal(fresh.sudo()).write({'pi_creative_state': 'draft', 'pi_approved_version_id': False, 'pi_approved_by': False, 'pi_approved_at': False})
+        relisted = assets.browse()
+        for rec, before in products.items():
+            if rec.pi_product_ids == before or (self.env.su and not before):    # sistem boleh melengkapi daftar yang masih kosong
+                continue
+            if rec.pi_creative_state == 'in_review':
+                raise UserError(self.env._('Aset "%s" sedang ditinjau, jadi daftar produknya terkunci. Tunggu keputusannya.', rec.name))
+            relisted |= rec - reset
+        reset |= relisted
         if reset:
             internal(reset.sudo()).write({'pi_creative_state': 'draft', 'pi_approved_version_id': False, 'pi_approved_by': False,
                                           'pi_approved_at': False})
             for rec in reset:
-                rec.message_post(body=self.env._('File diperbarui (versi baru). Status kembali ke Draf dan perlu disetujui ulang.'))
+                rec.message_post(body=self.env._('Daftar produknya diubah. Status kembali ke Draf dan perlu disetujui ulang.') if rec in relisted else
+                                 self.env._('Tautannya diganti. Status kembali ke Draf dan perlu disetujui ulang.') if rec in moved else
+                                 self.env._('File diperbarui (versi baru). Status kembali ke Draf dan perlu disetujui ulang.'))
         stale = assets.filtered(lambda r: 'datas' in keys and r.pi_spec_stale)
         if stale:
             stale._pi_resolve_spec_impacts(self.env._('File diperbarui'))
         return res
+
+    def unlink(self):
+        """Menghapus dokumennya ikut menghapus versi yang disetujui, padahal versi itu buktinya. Pembersihan sampah melewatinya."""
+        proof = self if is_internal(self.env) else self.sudo().filtered(lambda d: any(d.version_ids.mapped('pi_approved')))
+        if is_internal(self.env) or not proof:
+            return super().unlink()
+        if not self.env.su:
+            raise UserError(self.env._('Aset "%s" pernah disetujui, jadi tidak dapat dihapus. Klik "Pensiunkan" supaya tidak dipakai lagi.', proof[0].name))
+        return super(Document, self - proof).unlink()
+
+    def _pi_approved_mark(self):
+        """Penanda berkas atau tautan yang disetujui. Berubah begitu asetnya diganti."""
+        self.ensure_one()
+        return [self.sudo().pi_approved_version_id.id or 0, self.url or '']
 
     # ------------------------------------------------------------------ alur persetujuan aset mandiri
     def _pi_check_asset(self):
@@ -193,13 +242,13 @@ class Document(models.Model):
         approval = self.env['pi.creative.approval']
         for rec in self:
             rec._pi_check_asset()
-            if rec.pi_request_id:
+            if rec.pi_request_id and rec.sudo().pi_request_id.state not in FINISHED_REQUEST:
                 raise UserError(self.env._('Aset ini bagian dari permintaan %s. Kirim ke review lewat permintaannya.', rec.pi_request_id.name))
             if rec.pi_creative_state not in ('draft', 'rejected'):
                 raise UserError(self.env._('Hanya aset berstatus Draf atau Ditolak yang dapat diajukan.'))
             if not rec.datas and not rec.url:
                 raise UserError(self.env._('Unggah file (atau isi tautan) aset lebih dulu.'))
-            if not rec.pi_product_ids:
+            if not rec.pi_product_ids and (not rec.pi_request_id or rec.sudo().pi_request_id._needs_product()):
                 raise UserError(self.env._('Pilih minimal satu produk yang ditampilkan aset ini.'))
             stale = rec._pi_stale_versions()
             if stale:
@@ -237,11 +286,13 @@ class Document(models.Model):
             version = rec.version_ids.sorted('id')[-1:]
             internal(rec).write({'pi_creative_state': 'approved', 'pi_approved_version_id': version.id, 'pi_approved_by': actor.id,
                                  'pi_approved_at': self.env.cr.now(), 'pi_approval_request_id': False})
-            if not rec.pi_request_id:
+            internal(version).write({'pi_approved': True})
+            if request:
                 self.env['pi.decision']._log('creative_approval', rec, 'approved', self.env._('Aset %s disetujui', rec.name), approval=request, user=actor,
                                              evidence={'version': version.id, 'products': rec.pi_product_ids.ids, 'offer_versions': rec.pi_offer_version_ids.ids})
             rec.message_post(body=self.env._('Aset disetujui oleh %s.', actor.name))
-            self.env['clickerp.domain.event']._emit('pi.asset.approved', rec, {'products': rec.pi_product_ids.ids}, key=f'pi.asset.approved:{rec.id}:{version.id}')
+            self.env['clickerp.domain.event']._emit('pi.asset.approved', rec, {'products': rec.pi_product_ids.ids}, 
+                                                    key=f'pi.asset.approved:{rec.id}:{(request or rec.pi_request_id.approval_request_id).id}:{version.id or 0}')
 
     def action_pi_retire(self):
         if not self.env.user.has_group(MANAGER):
@@ -291,3 +342,31 @@ class Document(models.Model):
             rec._pi_resolve_spec_impacts()
             rec.message_post(body=self.env._('%s menandai aset sudah dicocokkan dengan spesifikasi terbaru.', self.env.user.name))
         return True
+
+
+class DocumentVersion(models.Model):
+    _inherit = 'clickerp.documents.version'
+
+    pi_approved = fields.Boolean('Pernah Disetujui', readonly=True, copy=False, help='Bukti persetujuan aset. Versi ini tidak bisa diubah atau dihapus.')
+
+    def _pi_ensure_not_proof(self):
+        proof = self.sudo().filtered('pi_approved') if not is_internal(self.env) else self.browse()
+        if proof:
+            raise UserError(self.env._('Versi berkas "%s" sudah disetujui, jadi tidak dapat diubah atau dihapus. Unggah versi baru di asetnya.', proof[0].name or ''))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if is_internal(self.env):
+            return super().create(vals_list)
+        model, vals_list = sealed(self, vals_list, {'pi_approved'})
+        return super(DocumentVersion, model).create(vals_list).with_env(self.env)
+
+    def write(self, vals):
+        self._pi_ensure_not_proof()
+        if 'pi_approved' in vals and not is_internal(self.env):
+            raise AccessError(self.env._('Tanda persetujuan diisi oleh alur persetujuan, bukan diedit langsung.'))
+        return super().write(vals)
+
+    def unlink(self):
+        self._pi_ensure_not_proof()
+        return super().unlink()

@@ -22,3 +22,7 @@ access_pi_content_url_line_content,pi.content.url.line.content,pi.content.url.li
 access_pi_content_idea_wizard_content,pi.content.idea.wizard.content,pi.content.idea.wizard,clickerp_pi_core.group_pi_content,crud,
 access_pi_content_idea_line_content,pi.content.idea.line.content,pi.content.idea.line,clickerp_pi_core.group_pi_content,crud,
 access_pi_publication_confirm_content,pi.publication.confirm.content,pi.publication.confirm,clickerp_pi_core.group_pi_content,crud,
+access_pi_url_history_content,pi.url.history.content,pi.url.history,clickerp_pi_core.group_pi_content,r,
+access_pi_url_history_governance,pi.url.history.governance,pi.url.history,clickerp_pi_core.group_pi_governance_admin,r,
+access_pi_url_history_company,pi.url.history.company,pi.url.history,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_pi_url_change_wizard_content,pi.url.change.wizard.content,pi.url.change.wizard,clickerp_pi_core.group_pi_content,crud,

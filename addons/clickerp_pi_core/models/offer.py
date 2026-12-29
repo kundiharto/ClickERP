@@ -6,7 +6,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .validity import RENEWABLE
-from .util import internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone
+from .util import internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone, sealed
 
 COST = 'clickerp_pi_core.group_pi_cost'
 PRICING = 'clickerp_pi_core.group_pi_pricing_approver'
@@ -166,10 +166,9 @@ class OfferVersion(models.Model):
     # ------------------------------------------------------------------ CRUD & kunci
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
         if not is_internal(self.env):
-            for vals in vals_list:
-                for field in SYSTEM_FIELDS:
-                    vals.pop(field, None)
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
         for vals in vals_list:
             if not vals.get('version_no'):
                 offer = self.env['pi.offer'].browse(vals.get('offer_id') or self.env.context.get('default_offer_id'))
@@ -177,7 +176,7 @@ class OfferVersion(models.Model):
                 last = self.sudo().search([('offer_id', '=', offer.id)], order='version_no desc', limit=1)
                 batch = [v['version_no'] for v in vals_list if v.get('offer_id') == offer.id and v.get('version_no')]
                 vals['version_no'] = max([last.version_no if last else 0, *batch]) + 1
-        return super(OfferVersion, self.with_context(default_target_model='pi.offer.version')).create(vals_list)
+        return super(OfferVersion, model.with_context(default_target_model='pi.offer.version')).create(vals_list)
 
     def write(self, vals):
         if not is_internal(self.env):

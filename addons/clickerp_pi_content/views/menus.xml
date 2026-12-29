@@ -16,5 +16,6 @@
     <menuitem id="menu_pi_product_website" parent="menu_pi_presence" action="action_pi_product_website" sequence="30"/>
     <menuitem id="menu_pi_content_url" parent="menu_pi_presence" action="action_pi_content_url_wizard" sequence="35" groups="clickerp_pi_core.group_pi_content"/>
     <menuitem id="menu_pi_publication" parent="menu_pi_presence" action="action_pi_publication" sequence="40"/>
+    <menuitem id="menu_pi_url_history" parent="menu_pi_presence" action="action_pi_url_history" sequence="45" groups="clickerp_pi_core.group_pi_content"/>
     <menuitem id="menu_pi_link_check" parent="menu_pi_presence" action="action_pi_link_check" sequence="50"/>
 </odoo>

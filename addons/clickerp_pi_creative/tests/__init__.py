@@ -1,3 +1,4 @@
+from . import test_asset_lock
 from . import test_request
 from . import test_asset
 from . import test_catalog

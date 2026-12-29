@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_publish.Home">
+        <div class="o_action ck-dashboard cp-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page cp-body">
+                <div class="ck-toolbar cp-toolbar">
+                    <div class="cp-title"><h1>ClickPublish</h1><p class="ck-muted">Materi, konten, dan halaman website dalam satu tempat.</p></div>
+                    <div class="ck-toolbar-end">
+                        <button class="ck-btn ck-btn-icon" aria-label="Segarkan" title="Segarkan" t-att-disabled="this.state.loading" t-on-click="() => this.load()"><LucideIcon name="'refresh-cw'" size="18"/></button>
+                        <button class="ck-btn ck-btn-primary" t-on-click="() => this.ask()">Minta Layanan</button>
+                    </div>
+                </div>
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="!this.state.data" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/><i/></div></div>
+                <div t-else="" class="cp-grid">
+                    <section t-foreach="this.cards" t-as="card" t-key="card.code" class="ck-card cp-card">
+                        <h2>
+                            <LucideIcon name="card.icon" size="17"/> <span t-out="card.title"/> <span t-if="card.data.total" class="cp-count" t-out="card.data.total"/>
+                            <button class="ck-btn ck-btn-sm cp-more" t-on-click="() => this.action.doAction(card.more)">Buka semua</button>
+                        </h2>
+                        <p t-if="card.note" class="ck-muted cp-note" t-out="card.note"/>
+                        <p t-if="!card.data.rows.length" class="ck-muted cp-empty" t-out="card.empty"/>
+                        <ul t-else="">
+                            <li t-foreach="card.data.rows" t-as="row" t-key="row.key">
+                                <button class="cp-row" t-on-click="() => this.open(row)">
+                                    <span class="cp-main"><span class="cp-name" t-out="row.title"/><span t-if="row.sub" class="cp-sub" t-out="row.sub"/></span>
+                                    <span t-if="row.chip" t-att-class="'ck-pill ' + (row.late ? 'ck-pill-bad' : 'ck-pill-neutral')" t-out="row.chip"/>
+                                </button>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div></div>
+        </div>
+    </t>
+</templates>

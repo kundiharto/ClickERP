@@ -170,6 +170,8 @@ class ProductTemplate(models.Model):
         changed_block = self.filtered(lambda r: 'pi_blocked' in vals and r.pi_blocked != bool(vals['pi_blocked']))
         bump = self.filtered(lambda r: SPEC_FIELDS & set(vals) and any(
             (r[f].id if r._fields[f].type == 'many2one' else r[f] or False) != (vals[f] or False) for f in SPEC_FIELDS & set(vals)))
+        if is_internal(self.env) and self.env.context.get('pi_skip_revision'):    # melengkapi yang kosong saat produk digabung
+            bump = self.browse()
         res = super().write(vals)
         for rec in bump:
             super(ProductTemplate, rec).write({'pi_spec_revision': rec.pi_spec_revision + 1})

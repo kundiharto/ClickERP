@@ -24,6 +24,7 @@ class MergeWizard(models.TransientModel):
     keep = fields.Selection([('a', 'A'), ('b', 'B')], 'Yang Dipertahankan', required=True, default='a')
     preview = fields.Html(compute='_compute_preview', sanitize=False)
     blocker = fields.Text(compute='_compute_preview')
+    effects = fields.Text('Yang Ikut Berubah', compute='_compute_preview')
 
     def _sides(self):
         self.ensure_one()
@@ -39,6 +40,7 @@ class MergeWizard(models.TransientModel):
             winner, loser = (r.sudo() for r in wizard._winner_loser())
             wizard.blocker = '\n'.join(self.env[f'clickerp.{wizard.kind}.merge'].sudo()._blockers(winner, loser)) or False
             wizard.preview = wizard._render()
+            wizard.effects = '\n'.join(self.env[f'clickerp.{wizard.kind}.merge'].sudo()._effects(winner, loser)) if winner and loser else False
 
     def _render(self):
         a, b = (r.sudo() for r in self._sides())

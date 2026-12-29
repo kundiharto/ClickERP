@@ -9,13 +9,15 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import html2plaintext
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 from .content import CONTENT, SCOPE_OPEN
 from .website import slugify
 
 VERSION_STATES = [('draft', 'Draf'), ('in_review', 'Ditinjau'), ('approved', 'Disetujui'), ('rejected', 'Ditolak'), ('superseded', 'Digantikan')]
-SYSTEM_FIELDS = {'state', 'version_no', 'submitter_id', 'approval_request_id', 'approved_by', 'approved_at', 'spec_snapshot_json', 'content_hash'}
+SYSTEM_FIELDS = {'state', 'version_no', 'submitter_id', 'approval_request_id', 'approved_by', 'approved_at', 'spec_snapshot_json', 'content_hash',
+                 'approved_scope_json'}
+HASH_V2 = 'v2:'
 EDITABLE_FIELDS = {'title', 'body', 'seo_title', 'seo_description', 'seo_slug', 'offer_version_ids', 'content_id'}
 
 
@@ -38,6 +40,9 @@ class ContentVersion(models.Model):
                                          string='Versi Penawaran Dikutip',
                                          help='Wajib bila isi memuat harga atau ketentuan komersial. Begitu versi penawaran berakhir atau diganti, konten ditandai untuk diperbarui.')
     spec_snapshot_json = fields.Text('Revisi Spesifikasi Diperiksa', readonly=True, copy=False)
+    approved_scope_json = fields.Text('Yang Ikut Disetujui', readonly=True, copy=False)     # website tujuan, kata kunci, dan versi berkas aset
+    publish_warning = fields.Text('Perhatikan Sebelum Terbit', compute='_compute_publish_warning')
+    slug_locked = fields.Boolean(compute='_compute_slug_locked')
     submitter_id = fields.Many2one('res.users', 'Diajukan Oleh', readonly=True, copy=False)
     approval_request_id = fields.Many2one('clickerp.approval.request', 'Permintaan Persetujuan', readonly=True, copy=False, ondelete='set null')
     approved_by = fields.Many2one('res.users', 'Disetujui Oleh', readonly=True, copy=False)
@@ -63,6 +68,16 @@ class ContentVersion(models.Model):
                 warnings.append(self.env._('kata kunci utama belum ada di judul'))
             rec.seo_warnings = ', '.join(warnings) or False
 
+    @api.depends('title', 'body', 'seo_title', 'seo_description', 'state', 'content_id.product_ids', 'content_id.website_ids')
+    def _compute_publish_warning(self):
+        for rec in self:
+            rec.publish_warning = rec.state != 'superseded' and self.env['pi.content.sources'].warning(rec, rec.content_id.product_ids, rec.content_id.website_ids)
+
+    @api.depends('content_id.publication_ids.state', 'content_id.publication_ids.url')
+    def _compute_slug_locked(self):
+        for rec in self:
+            rec.slug_locked = bool(rec.content_id._live_slug())
+
     @api.depends('content_id.title', 'version_no')
     def _compute_display_name(self):
         for rec in self:
@@ -70,11 +85,10 @@ class ContentVersion(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        numbers = {}
+        numbers, model = {}, self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
         for vals in vals_list:
-            if not is_internal(self.env):
-                for key in SYSTEM_FIELDS:
-                    vals.pop(key, None)
             content = self.env['pi.content'].browse(vals.get('content_id'))
             if not is_internal(self.env) and (content.state not in SCOPE_OPEN or content.id in numbers
                                               or content.sudo().version_ids.filtered(lambda v: v.state in ('draft', 'in_review', 'rejected'))):
@@ -82,9 +96,12 @@ class ContentVersion(models.Model):
             number = numbers.get(content.id) or max(content.sudo().version_ids.mapped('version_no'), default=0)
             numbers[content.id] = vals['version_no'] = number + 1
             vals.setdefault('title', content.title)
+            live = content._live_slug()     # halaman yang sudah tayang tidak berpindah alamat hanya karena isinya diperbarui
+            if live and not is_internal(self.env):
+                vals['seo_slug'] = live
             if not vals.get('seo_slug'):
                 vals['seo_slug'] = slugify(vals.get('title'))
-        return super().create(vals_list)
+        return super(ContentVersion, model).create(vals_list).with_env(self.env)
 
     def write(self, vals):
         if not is_internal(self.env):
@@ -96,6 +113,12 @@ class ContentVersion(models.Model):
             if EDITABLE_FIELDS & set(vals) and locked:
                 raise UserError(self.env._('Versi "%s" sudah ditinjau/disetujui sehingga tidak dapat diubah. Klik "Buat Versi Baru" di konten.',
                                            locked[0].display_name))
+            if 'seo_slug' in vals:
+                for rec in self:
+                    live = rec.content_id._live_slug()
+                    if live and vals['seo_slug'] not in (live, rec.seo_slug):
+                        raise UserError(self.env._('Halaman ini sudah tayang dengan slug "%s". Untuk memindahkannya, buka Publikasi lalu klik "Ganti Alamat", '
+                                                   'supaya alamat lamanya tersimpan.', live))
         return super().write(vals)
 
     def unlink(self):
@@ -103,13 +126,67 @@ class ContentVersion(models.Model):
             raise UserError(self.env._('Versi yang pernah diajukan tidak dapat dihapus.'))
         return super().unlink()
 
-    def _hash(self):
+    # ------------------------------------------------------------------ apa yang diikat persetujuan
+    def _fingerprint(self, *extra):
         self.ensure_one()
-        payload = [self.title, str(self.body or ''), self.seo_title, self.seo_description, self.seo_slug, sorted(self.sudo().offer_version_ids.ids)]
+        payload = [self.title, str(self.body or ''), self.seo_title, self.seo_description, self.seo_slug, sorted(self.sudo().offer_version_ids.ids), *extra]
         return hashlib.sha256(json.dumps(payload, default=str).encode()).hexdigest()
 
+    def _hash(self):
+        """Sidik isi beserta yang ikut disetujui. Versi yang disetujui sebelum `approved_scope_json` ada tetap memakai cara lama supaya tetap sah."""
+        if self.content_hash and not self.content_hash.startswith(HASH_V2):
+            return self._fingerprint()
+        return HASH_V2 + self._fingerprint(self.approved_scope_json or '')
+
+    def _current_scope(self):
+        content = self.sudo().with_context(active_test=False).content_id
+        return json.dumps({'websites': sorted(content.website_ids.ids), 'keywords': content.keywords or '',
+                           'assets': {str(a.id): a._pi_approved_mark() for a in content.asset_ids if a.pi_creative_state == 'approved'}}, sort_keys=True)
+
+    def _scope(self):
+        return json.loads(self.sudo().approved_scope_json or '{}')
+
+    def _site_problem(self, website):
+        """Kalimat bila website ini di luar yang disetujui, atau sudah dikeluarkan dari tujuannya. Versi lama yang belum mencatatnya dibiarkan."""
+        self.ensure_one()
+        scope, content = self._scope(), self.sudo().content_id
+        if 'websites' not in scope:
+            return False
+        if not scope['websites'] and scope.get('baseline'):
+            return self.env._('Pilih %(w)s di "Website Tujuan" "%(c)s" dulu.', w=website.name, c=content.title)
+        if website.id not in scope['websites']:
+            return self.env._('%(w)s tidak termasuk website yang disetujui untuk "%(c)s". Klik "Buat Versi Baru" di konten untuk menambahkannya.',
+                              w=website.name, c=content.title)
+        if website not in content.website_ids and not scope.get('baseline'):
+            return self.env._('%(w)s sudah dikeluarkan dari "Website Tujuan" "%(c)s". Tambahkan lagi di sana bila memang akan ditayangkan.',
+                              w=website.name, c=content.title)
+        return False
+
+    def _changed_since_approval(self):
+        version = self.sudo()
+        out = []
+        if version._hash() != version.content_hash:
+            out.append(self.env._('Isi versi berbeda dari yang disetujui.'))
+        scope = version._scope()
+        if 'keywords' in scope and version.content_id.state not in ('drafting', 'review') and (version.content_id.keywords or '') != scope['keywords']:
+            out.append(self.env._('Kata kunci berbeda dari yang disetujui.'))
+        return out
+
     # ------------------------------------------------------------------ paket terbit
+    def _held_sites(self):
+        """{website: [alasan]} website tujuan yang belum boleh menayangkan versi ini."""
+        Publication = self.env['pi.publication']
+        sites = {website: Publication._hold_reasons(self, website) for website in self.sudo().content_id.website_ids}
+        return {website: reasons for website, reasons in sites.items() if reasons}
+
     def action_copy_package(self):
+        self.ensure_one()
+        held = self._held_sites() if self.state == 'approved' else {}
+        if held and len(held) == len(self.sudo().content_id.website_ids):
+            self.env['pi.publication']._refuse([reason for reasons in held.values() for reason in reasons])
+        return self._copy_package(self.seo_slug, held)
+
+    def _copy_package(self, slug, held=None):
         """Judul, isi, dan data SEO sekaligus ke papan klip. Hanya isi yang persis disetujui dan sumbernya masih berlaku,
         supaya yang ditempel di website sama dengan yang nanti dicatat terbit."""
         self.ensure_one()
@@ -118,18 +195,18 @@ class ContentVersion(models.Model):
                             if self.state == 'superseded' else
                             self.env._('Versi %s belum disetujui, jadi belum boleh disalin ke website. Tunggu keputusannya di Persetujuan.', self.version_no))
         version = self.sudo()
-        problems = self.env['pi.content.sources'].problems(version)
-        if version._hash() != version.content_hash:
-            problems.insert(0, self.env._('Isi versi berbeda dari yang disetujui.'))
+        problems = version._changed_since_approval() + self.env['pi.content.sources'].problems(version)
         if problems:
             raise UserError(self.env._('Belum bisa disalin karena sumbernya berubah. Klik "Buat Versi Baru" di konten, perbaiki, lalu ajukan lagi.\n%s', '\n'.join(problems)))
-        seo = [(self.env._('Judul SEO'), self.seo_title or self.title or ''), (self.env._('Deskripsi SEO'), self.seo_description or ''), ('Slug', self.seo_slug or '')]
+        seo = [(self.env._('Judul SEO'), self.seo_title or self.title or ''), (self.env._('Deskripsi SEO'), self.seo_description or ''), ('Slug', slug or '')]
         body = str(self.body or '')
         # gambar dari ClickERP tidak bisa dibuka pengunjung website, jadi harus diunggah lagi di sana
         images = sum(not (src or '').startswith(('http://', 'https://')) for src in html.fromstring(f'<div>{body}</div>').xpath('.//img/@src'))
         message = self.env._('Tempel di editor website. Data SEO ada di bagian bawah: pindahkan ke kolomnya, lalu hapus dari isi halaman.')
         if images:
             message += ' ' + self.env._('Isinya memuat %s gambar yang harus Anda unggah sendiri di website.', images)
+        if held:
+            message += ' ' + self.env._('Jangan ditayangkan dulu di %s.', '; '.join(f"{website.name}: {' '.join(reasons)}" for website, reasons in held.items()))
         return {'type': 'ir.actions.client', 'tag': 'clickerp_copy_package', 'params': {
             'html': str(Markup('<h1>%s</h1>%s<hr><p><strong>%s</strong></p><ul>%s</ul>') % (
                 self.title or '', self.body or Markup(''), self.env._('Data SEO: pindahkan ke kolomnya, lalu hapus bagian ini'),
@@ -155,7 +232,7 @@ class ContentVersion(models.Model):
                 raise UserError(self.env._('Isi konten masih kosong. Tulis isinya dulu, lalu klik "Ajukan".'))
             if sources.mentions_price(rec) and not rec.offer_version_ids:
                 raise UserError(self.env._('Isi memuat harga. Pilih "Versi Penawaran Dikutip" (harga yang sudah disetujui) atau hapus harganya.'))
-            internal(rec.sudo()).write({'spec_snapshot_json': sources.snapshot(content)})
+            internal(rec.sudo()).write({'spec_snapshot_json': sources.snapshot(content), 'approved_scope_json': rec._current_scope()})
             problems = sources.problems(rec, check_spec=False)
             if problems:
                 raise UserError(self.env._('Belum dapat diajukan:\n%s', '\n'.join(problems)))
@@ -183,12 +260,15 @@ class ContentVersion(models.Model):
         if problems:
             raise UserError(self.env._('Sumber berubah sejak diajukan; tolak agar penulis memperbaikinya:\n%s', '\n'.join(problems)))
         internal(content.version_ids.filtered(lambda v: v.state == 'approved' and v != rec)).write({'state': 'superseded'})
-        internal(rec).write({'state': 'approved', 'approved_by': actor.id, 'approved_at': self.env.cr.now(), 'content_hash': rec._hash()})
+        internal(rec).write({'state': 'approved', 'approved_by': actor.id, 'approved_at': self.env.cr.now(), 'content_hash': False,
+                             'approved_scope_json': rec._current_scope()})
+        internal(rec).write({'content_hash': rec._hash()})
         content._set_state('approved', update_reason=False)
         self.env['pi.spec.impact'].sudo().search([('res_model', '=', 'pi.content'), ('res_id', '=', content.id), ('state', '=', 'open')]).action_done()
         self.env['pi.decision']._log('content_approval', content, 'approved', self.env._('Konten %s disetujui', rec.display_name),
                                      approval=request, user=actor, evidence={'version': rec.id, 'hash': rec.content_hash,
-                                                                             'spec': rec.spec_snapshot_json, 'offers': rec.offer_version_ids.ids})
+                                                                             'spec': rec.spec_snapshot_json, 'offers': rec.offer_version_ids.ids,
+                                                                             'scope': rec._scope()})
         content.message_post(body=self.env._('Versi %(v)s disetujui oleh %(u)s.', v=rec.version_no, u=actor.name))
         self.env['clickerp.domain.event']._emit('pi.content.approved', content, {'version': rec.id}, key=f'pi.content.approved:{rec.id}')
 

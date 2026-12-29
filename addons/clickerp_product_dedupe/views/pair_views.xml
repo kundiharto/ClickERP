@@ -144,6 +144,7 @@
                         <field name="stock_value" invisible="not stock_value" groups="clickerp_pi_core.group_pi_cost"/>
                         <field name="filled" invisible="not filled"/>
                         <field name="kept" invisible="not kept"/>
+                        <field name="effects" invisible="not effects"/>
                     </group>
                 </sheet>
             </form>

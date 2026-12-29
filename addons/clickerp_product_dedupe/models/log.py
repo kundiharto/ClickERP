@@ -19,6 +19,7 @@ class ClickerpMergeLog(models.Model):
     kept = fields.Text('Tetap di Data Lama', readonly=True)
     stock = fields.Text('Pemindahan Stok', readonly=True)
     stock_value = fields.Text('Nilai Persediaan', readonly=True, groups='clickerp_pi_core.group_pi_cost')
+    effects = fields.Text('Yang Ikut Berubah', readonly=True)
     filled = fields.Text('Isian yang Dilengkapi', readonly=True)
 
     def action_open_winner(self):

@@ -208,6 +208,29 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 
 **Konten & Kehadiran Digital** (`clickerp_pi_content`) menambah grup **PI — Manajer Konten & Web** (implisit memuat PI — Konten). Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP → Manajer Konten. Hanya Manajer Konten (dan Admin Tata Kelola) yang mendaftarkan website; **penulis tidak dapat menyetujui tulisannya sendiri**.
 
+**ClickPublish** (`clickerp_publish`):
+
+- **Permintaan layanan:** setiap karyawan membaca permintaannya sendiri dan membuatnya lewat **Minta Layanan**, tanpa grup Product Intelligence. Papan lengkapnya tetap untuk PI — Pengguna Dasar ke atas. Tidak ada grup baru.
+- **Hasil untuk pemohon:** berkas hanya diserahkan bila asetnya disetujui dan orang itu boleh membaca permintaannya.
+- **Pustaka Aset:** aset yang belum disetujui dan bahan permintaan hanya terbaca PI — Pengguna Dasar, Manajer Dokumen, pemiliknya, dan orang yang diberi izin langsung. Hasil yang diunggah ke permintaan tetap tertutup walau jenis asetnya belum diisi.
+- **Lampiran dokumen asal:** pelaksana mendapat izin baca atas berkas yang dibawa saja, selama ia mengerjakannya.
+- **PI — Konten & Web** boleh mengubah permintaan yang hasilnya konten atau halaman website, misalnya mengganti konten yang ditautkan.
+- **Pengaturan ClickPublish:** diubah PI — Manajer Kreatif dan PI — Manajer Konten & Web. Perubahannya tercatat.
+- **Kesiapan Produk:** dibaca PI — Pengguna Dasar. Tidak ada yang bisa mengubahnya; isinya dihitung.
+- **Rencana tampil:** ditetapkan PI — Konten & Web, sama seperti sebelumnya.
+
+Yang berubah di konten dan aset:
+
+| Model | Siapa | Hak |
+|---|---|---|
+| `pi.url.history` | PI — Konten & Web, PI — Admin Tata Kelola | baca. Dibuat sistem saja; ubah dan hapus ditolak untuk semua orang |
+| `pi.url.change.wizard` | PI — Konten & Web | pakai |
+| `pi.website.unverified_policy` | mengikuti hak ubah Website: PI — Manajer Konten & Web, PI — Admin Tata Kelola | |
+| status, persetujuan, dan verifikasi | ditetapkan sistem saat rekaman dibuat; nilai awal dari layar atau nilai bawaan pengguna diabaikan (konten, versi, publikasi, aset, permintaan, brief, klaim, katalog, spesifikasi, versi penawaran, masa berlaku) | |
+| `clickerp.documents.version` | hak lama tetap; versi yang pernah disetujui tidak bisa diubah atau dihapus siapa pun | |
+
+Asisten AI tidak boleh menulis ke `pi.url.history`, `pi.url.change.wizard`, dan `clickerp.documents.version`.
+
 **Analitik** (`clickerp_pi_analytics`) tidak menambah grup. Dasbor Permintaan untuk Penjualan/Purchasing/Admin Produk; Sourcing dan semua angka margin hanya untuk **PI — Boleh Melihat Harga Beli & Margin**; bidang lain untuk semua pengguna PI. Angka dihitung dengan hak akses pengguna. Anomali kutipan dan margin tersembunyi dari analis tanpa hak biaya.
 
 **Dashboard** (`clickerp_dashboard`) tidak menambah grup. Sudut pandang **Pimpinan SDM** hanya untuk Manajer SDM. Sudut pandang mengikuti hak yang sudah dimiliki: Staf Penjualan dan Manajer Penjualan → Penjualan; Staf Pembelian → Pembelian; Staf Gudang → Gudang; Akuntan → Keuangan; Direktur atau Pemilik → Perusahaan, Penjualan, Keuangan, Pembelian, Gudang; Staf SDM → SDM; Administrator ClickERP → semuanya termasuk Perusahaan. Semua pengguna internal memiliki Ruang Kerja Saya; portal ditolak. Angka dihitung dengan hak akses pengguna.

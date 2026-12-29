@@ -60,8 +60,12 @@ class UrlWizard(models.TransientModel):
                 note = website._url_problem(url)
             elif not product:
                 note = self.env._('Produk belum dikenali. Pilih produknya.')
+            elif website._url_clash(url, product=product):
+                note = self.env._('Alamatnya dipakai halaman "%s".', website._url_clash(url, product=product))
             elif (product.id, website.id) in seen:
                 note = self.env._('Produk dan website ini sudah ada di baris sebelumnya.')
+            elif self.env['pi.product.website']._excluded(product, website):
+                note = self.env._('Rencananya "Jangan ditampilkan di sini".')
             elif Mapping.search([('product_tmpl_id', '=', product.id), ('website_id', '=', website.id), ('url', '!=', False)]):
                 note = self.env._('Sudah punya URL; tidak ditimpa.')
             if product and website:

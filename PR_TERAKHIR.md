@@ -1,3 +1,15 @@
+# PR_TERAKHIR — ClickPublish: permintaan layanan, kesiapan produk, dan penerbitan yang terjaga
+
+- **Modul baru `clickerp_publish`:** memperluas permintaan Studio Kreatif dan membaca konten serta publikasi yang ada. Tidak ada mesin kedua untuk aset, persetujuan, atau konten.
+- **Persetujuan konten** mengikat website, kata kunci, dan versi aset. Versi lama tetap sah lewat patokan saat migrasi.
+- **Larangan tampil** diperiksa di semua jalan penerbitan. Halaman yang telanjur tayang diminta ditarik.
+- **`pi.url.history`** menyimpan alamat lama. Calon pengalihan dihitung saat dibaca, tanpa putaran.
+- **Isian sistem** (status, persetujuan, verifikasi) tidak bisa disusupkan lewat nilai bawaan layar. Alatnya `sealed()` di `clickerp_pi_core`.
+- **Kesiapan produk** ditandai saat datanya berubah dan dihitung cron. Perubahan saat hitungan berjalan tidak hilang.
+- **Kotak tombol formulir** (`clickerp_dashboard`) diukur dari ruang yang ada.
+- **Pengujian:** 3.345 uji di 53 modul lulus. Dipasang di database bersih berisi 119 modul dan di salinan data, tanpa galat dan tanpa mengubah jumlah data. Kesiapan 2.592 produk dihitung dalam satu detik.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_publish -u clickerp_pi_core,clickerp_documents,clickerp_pi_dossier,clickerp_pi_content,clickerp_pi_creative,clickerp_pi_inquiry,clickerp_product_dedupe,clickerp_dashboard,clickerp_theme,clickerp_roles,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Kontribusi penjualan, profil kontak, jaminan tender, titip jual, dan garansi
 
 - **Empat modul baru:** `clickerp_sales_attribution`, `clickerp_contact_profile`, `clickerp_tender_bond`, dan `clickerp_consignment`. Diperbarui: `clickerp_warranty`, `clickerp_helpdesk`, `clickerp_helpdesk_stock`, `clickerp_hcm_commission`, dan `clickerp_pi_dossier`.

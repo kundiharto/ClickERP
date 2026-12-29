@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**907 menu yang membuka layar** dari 176 modul, 829 alamat berbeda: 727 `active`, 19 `partial`, 161 `disabled`.
+**924 menu yang membuka layar** dari 177 modul, 837 alamat berbeda: 744 `active`, 19 `partial`, 161 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -60,6 +60,26 @@ Bekerja di layar modul lain atau di belakang layar.
 | Import Module | `/odoo/action-base_import_module.action_view_base_module_import` | disabled | - | Baru | `odoo/addons/base_import_module/views/base_import_module_view.xml:3` | Hanya tampil dalam mode pengembang. |
 | Perbarui Daftar Aplikasi | `/odoo/action-base.action_view_base_module_update` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_module_update_views.xml:5` | Hanya tampil dalam mode pengembang. |
 | Terapkan Upgrade Jadwal | `/odoo/action-base.action_view_base_module_upgrade` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_module_upgrade_views.xml:5` | Hanya tampil dalam mode pengembang. |
+
+### ClickPublish
+
+| Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
+|---|---|---|---|---|---|---|
+| Beranda | `/odoo/action-clickerp_publish.action_home` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Segarkan, Minta Layanan, Coba lagi, Buka semua | `addons/clickerp_publish/static/src/home/home.js` | - |
+| Permintaan ▸ Minta Layanan | `/odoo/action-clickerp_publish.action_service_request` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Baru | `addons/clickerp_publish/wizard/wizard_views.xml:3` | - |
+| Permintaan ▸ Permintaan Saya | `/odoo/action-clickerp_publish.action_my_request` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Baru, Tarik Permintaan, Buka Konten, Tetapkan Rencana Tampil, Mulai Produksi | `addons/clickerp_publish/views/request_views.xml:41` | - |
+| Permintaan ▸ Permintaan Layanan | `/odoo/action-clickerp_pi_creative.action_pi_creative_request` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Tarik Permintaan, Buka Konten, Tetapkan Rencana Tampil, Mulai Produksi | `addons/clickerp_pi_creative/views/request_views.xml:22` | - |
+| Materi ▸ Pustaka Aset | `/odoo/action-clickerp_pi_creative.action_pi_asset` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Minta Tanda Tangan, Buka Spreadsheet, Sisipkan Data, Tanya AI | `addons/clickerp_pi_creative/views/asset_views.xml:74` | - |
+| Materi ▸ Brosur & Katalog | `/odoo/action-clickerp_pi_creative.action_pi_catalog` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Susun, Buat PDF sebagai Aset, Unduh PDF, Minta Tanda Tangan | `addons/clickerp_pi_creative/views/catalog_views.xml:3` | - |
+| Konten ▸ Konten | `/odoo/action-clickerp_pi_content.action_pi_content` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Rencanakan, Mulai Menulis, Buka Isi, Ajukan | `addons/clickerp_pi_content/views/content_views.xml:18` | - |
+| Konten ▸ Kalender | `/odoo/action-clickerp_pi_content.action_pi_content_calendar` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Rencanakan, Mulai Menulis, Buka Isi, Ajukan, Jadwalkan | `addons/clickerp_pi_content/views/content_views.xml:72` | - |
+| Konten ▸ Publikasi | `/odoo/action-clickerp_pi_content.action_pi_publication` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Salin Paket Terbit, Catat Terbit, Periksa Sekarang, Terbitkan Versi Terbaru | `addons/clickerp_pi_content/views/publication_views.xml:3` | - |
+| Website ▸ Produk × Website | `/odoo/action-clickerp_publish.action_matrix` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Periksa Sekarang, Ganti Alamat | `addons/clickerp_publish/views/matrix_views.xml:3` | - |
+| Website ▸ Tetapkan Rencana Tampil | `/odoo/action-clickerp_publish.action_plan` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_publish/wizard/wizard_views.xml:37` | - |
+| Website ▸ Peta Kehadiran | `/odoo/action-clickerp_pi_content.action_pi_presence_map` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Semua, Tautan rusak (), Usang (), Belum tampil (), Muat ulang | `addons/clickerp_pi_content/static/src/presence/presence.js` | - |
+| Website ▸ Daftar Website | `/odoo/action-clickerp_pi_content.action_pi_website` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Periksa Tautan Sekarang | `addons/clickerp_pi_content/views/website_views.xml:3` | - |
+| Kesiapan Produk | `/odoo/action-clickerp_publish.action_readiness` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Buka Produk, Hitung Ulang | `addons/clickerp_publish/views/readiness_views.xml:3` | - |
+| Pengaturan | `/odoo/action-clickerp_publish.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_publish/views/menus.xml:32` | Aksi server: tujuannya ditentukan saat diklik. |
 
 ### Laporan Penjualan
 
@@ -875,10 +895,11 @@ Bekerja di layar modul lain atau di belakang layar.
 |---|---|---|---|---|---|---|
 | Kehadiran Digital ▸ Peta Kehadiran | `/odoo/action-clickerp_pi_content.action_pi_presence_map` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Semua, Tautan rusak (), Usang (), Belum tampil (), Muat ulang | `addons/clickerp_pi_content/static/src/presence/presence.js` | - |
 | Kehadiran Digital ▸ Website | `/odoo/action-clickerp_pi_content.action_pi_website` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Periksa Tautan Sekarang | `addons/clickerp_pi_content/views/website_views.xml:3` | - |
-| Kehadiran Digital ▸ Halaman Produk per Website | `/odoo/action-clickerp_pi_content.action_pi_product_website` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Periksa Sekarang | `addons/clickerp_pi_content/views/website_views.xml:83` | - |
+| Kehadiran Digital ▸ Halaman Produk per Website | `/odoo/action-clickerp_pi_content.action_pi_product_website` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Periksa Sekarang, Ganti Alamat | `addons/clickerp_pi_content/views/website_views.xml:84` | - |
 | Kehadiran Digital ▸ Tempel Daftar URL | `/odoo/action-clickerp_pi_content.action_pi_content_url_wizard` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_content/wizard/wizard_views.xml:3` | - |
 | Kehadiran Digital ▸ Publikasi | `/odoo/action-clickerp_pi_content.action_pi_publication` | partial | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Salin Paket Terbit, Catat Terbit, Periksa Sekarang, Terbitkan Versi Terbaru | `addons/clickerp_pi_content/views/publication_views.xml:3` | Alamat halaman dicatat, tetapi isinya disalin manual ke website. |
-| Kehadiran Digital ▸ Pemeriksa Tautan | `/odoo/action-clickerp_pi_content.action_pi_link_check` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru | `addons/clickerp_pi_content/views/website_views.xml:158` | - |
+| Kehadiran Digital ▸ Riwayat Alamat | `/odoo/action-clickerp_pi_content.action_pi_url_history` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_content/views/url_history_views.xml:3` | - |
+| Kehadiran Digital ▸ Pemeriksa Tautan | `/odoo/action-clickerp_pi_content.action_pi_link_check` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru | `addons/clickerp_pi_content/views/website_views.xml:162` | - |
 | Analitik ▸ Permintaan | `/odoo/action-clickerp_pi_analytics.action_pi_analytics_demand` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +3 | Muat ulang, Arti angka ini, Buka | `addons/clickerp_pi_analytics/static/src/dashboard/dashboard.js` | - |
 | Analitik ▸ Sourcing | `/odoo/action-clickerp_pi_analytics.action_pi_analytics_sourcing` | active | Manajer Penjualan, Staf Pembelian, Manajer Pembelian & Gudang, +4 | Muat ulang, Arti angka ini, Buka | `addons/clickerp_pi_analytics/static/src/dashboard/dashboard.js` | - |
 | Analitik ▸ Komersial | `/odoo/action-clickerp_pi_analytics.action_pi_analytics_commercial` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Muat ulang, Arti angka ini, Buka | `addons/clickerp_pi_analytics/static/src/dashboard/dashboard.js` | - |
@@ -941,13 +962,13 @@ Bekerja di layar modul lain atau di belakang layar.
 | Sourcing ▸ Analisis Biaya | `/odoo/action-clickerp_pi_sourcing.action_pi_cost` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Ajukan ke Finance, Buka Persetujuan, Pakai di Versi Penawaran, Buat Analisis Baru | `addons/clickerp_pi_sourcing/views/cost_views.xml:93` | - |
 | Sourcing ▸ Profil Pemasok | `/odoo/action-clickerp_pi_sourcing.action_pi_supplier` | active | Staf Pembelian, Manajer Pembelian & Gudang, Akuntan, +2 | Baru, Mulai Tinjauan, Buka Verifikasi, Ajukan Persetujuan, Buka Persetujuan | `addons/clickerp_pi_sourcing/views/supplier_views.xml:65` | - |
 | Sourcing ▸ Pengaturan Sourcing | `/odoo/action-clickerp_pi_sourcing.action_pi_sourcing_settings` | active | Akuntan, Manajer Keuangan, Administrator ClickERP | Baru | `addons/clickerp_pi_sourcing/views/settings_views.xml:3` | - |
-| Kreatif ▸ Papan Permintaan Kreatif | `/odoo/action-clickerp_pi_creative.action_pi_creative_request` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Mulai Produksi, Kirim ke Review, Serahkan Hasil, Izinkan Putaran Tambahan | `addons/clickerp_pi_creative/views/request_views.xml:22` | - |
+| Kreatif ▸ Papan Permintaan Kreatif | `/odoo/action-clickerp_pi_creative.action_pi_creative_request` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Tarik Permintaan, Buka Konten, Tetapkan Rencana Tampil, Mulai Produksi | `addons/clickerp_pi_creative/views/request_views.xml:22` | - |
 | Kreatif ▸ Tempel Permintaan (WA/Email) | `/odoo/action-clickerp_pi_creative.action_pi_creative_paste` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_creative/wizard/wizard_views.xml:3` | - |
-| Kreatif ▸ Pustaka Aset | `/odoo/action-clickerp_pi_creative.action_pi_asset` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Minta Tanda Tangan, Buka Spreadsheet, Sisipkan Data, Tanya AI | `addons/clickerp_pi_creative/views/asset_views.xml:72` | - |
+| Kreatif ▸ Pustaka Aset | `/odoo/action-clickerp_pi_creative.action_pi_asset` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Minta Tanda Tangan, Buka Spreadsheet, Sisipkan Data, Tanya AI | `addons/clickerp_pi_creative/views/asset_views.xml:74` | - |
 | Kreatif ▸ Katalog & Brosur | `/odoo/action-clickerp_pi_creative.action_pi_catalog` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Susun, Buat PDF sebagai Aset, Unduh PDF, Minta Tanda Tangan | `addons/clickerp_pi_creative/views/catalog_views.xml:3` | - |
 | Konten ▸ Kalender Konten | `/odoo/action-clickerp_pi_content.action_pi_content_calendar` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Rencanakan, Mulai Menulis, Buka Isi, Ajukan, Jadwalkan | `addons/clickerp_pi_content/views/content_views.xml:72` | - |
 | Konten ▸ Konten | `/odoo/action-clickerp_pi_content.action_pi_content` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Rencanakan, Mulai Menulis, Buka Isi, Ajukan | `addons/clickerp_pi_content/views/content_views.xml:18` | - |
-| Konten ▸ Ide Konten | `/odoo/action-clickerp_pi_content.action_pi_content_idea_wizard` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_content/wizard/wizard_views.xml:49` | - |
+| Konten ▸ Ide Konten | `/odoo/action-clickerp_pi_content.action_pi_content_idea_wizard` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_content/wizard/wizard_views.xml:73` | - |
 | Konten ▸ Antrean Publikasi | `/odoo/action-clickerp_pi_content.action_pi_publication_queue` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Salin Paket Terbit, Catat Terbit, Periksa Sekarang, Terbitkan Versi Terbaru | `addons/clickerp_pi_content/views/publication_views.xml:3` | - |
 
 ### Mutu
@@ -1067,6 +1088,7 @@ Bekerja di layar modul lain atau di belakang layar.
 | ClickERP ▸ Kebijakan Penggajian | `/odoo/action-clickerp_payroll_policy.action_policy` | active | Administrator ClickERP | Baru, Coba Hitung, Berlakukan, Ubah Mulai Bulan Depan, Hentikan | `addons/clickerp_payroll_policy/views/policy_views.xml:3` | - |
 | ClickERP ▸ Kebijakan SDM | `/odoo/action-clickerp_hcm.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:19` | Aksi server: tujuannya ditentukan saat diklik. |
 | ClickERP ▸ Uang Masuk & Pengembalian | `/odoo/action-clickerp_money_control.action_setup_open` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:20` | Aksi server: tujuannya ditentukan saat diklik. |
+| ClickERP ▸ ClickPublish | `/odoo/action-clickerp_publish.action_policy` | active | Administrator ClickERP | - | `addons/clickerp_roles/views/settings_menu.xml:21` | Aksi server: tujuannya ditentukan saat diklik. |
 | Terjemahan ▸ Bahasa | `/odoo/action-base.res_lang_act_window` | disabled | - | Baru, Aktifkan | `odoo/odoo/addons/base/views/res_lang_views.xml:4` | Hanya tampil dalam mode pengembang. |
 | Terjemahan ▸ Impor / Ekspor ▸ Impor Terjemahan | `/odoo/action-base.action_view_base_import_language` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_import_language_views.xml:5` | Hanya tampil dalam mode pengembang. |
 | Terjemahan ▸ Impor / Ekspor ▸ Ekspor Terjemahan | `/odoo/action-base.action_wizard_lang_export` | disabled | - | Baru | `odoo/odoo/addons/base/wizard/base_export_language_views.xml:4` | Hanya tampil dalam mode pengembang. |
@@ -1241,7 +1263,7 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/clickerp_barcode/rpc/<string:method>` | jsonrpc | user | `addons/clickerp_barcode/controllers/main.py:16` |
 | `/documents/share/<string:token>` | http | public | `addons/clickerp_documents/controllers/main.py:34` |
 | `/documents/share/<string:token>/<int:doc_id>` | http | public | `addons/clickerp_documents/controllers/main.py:50` |
-| `/documents/zip/<int:folder_id>` | http | user | `addons/clickerp_documents/controllers/main.py:62` |
+| `/documents/zip/<int:folder_id>` | http | user | `addons/clickerp_documents/controllers/main.py:61` |
 | `/my/documents` | http | user | `addons/clickerp_documents/controllers/portal.py:22` |
 | `/my/documents/<int:doc_id>/download` | http | user | `addons/clickerp_documents/controllers/portal.py:27` |
 | `/help` | http | user | `addons/clickerp_help/controllers/main.py:33` |
@@ -1275,6 +1297,7 @@ Bukan menu: halaman publik, unduhan, dan titik akhir yang dipanggil layar.
 | `/clickerp_dedupe/candidates` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:9` |
 | `/clickerp_dedupe/place/autocomplete` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:15` |
 | `/clickerp_dedupe/place/details` | jsonrpc | user | `addons/clickerp_partner_dedupe/controllers/main.py:19` |
+| `/clickerp_publish/hasil/<int:request_id>/<int:document_id>` | http | user | `addons/clickerp_publish/controllers/main.py:12` |
 | `/clickerp/laporan-penjualan/<string:page>.<string:file_type>` | http | user | `addons/clickerp_sales_marketing_report/controllers/main.py:12` |
 | `/sign/<string:token>` | http | public | `addons/clickerp_sign/controllers/main.py:35` |
 | `/sign/<string:token>/pdf` | http | public | `addons/clickerp_sign/controllers/main.py:82` |

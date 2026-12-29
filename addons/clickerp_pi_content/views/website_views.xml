@@ -38,6 +38,7 @@
                         <group string="Pengelolaan">
                             <field name="owner_id"/>
                             <field name="check_links"/>
+                            <field name="unverified_policy"/>
                             <field name="health" widget="badge" decoration-danger="health == 'problem'" decoration-success="health == 'ok'"/>
                             <field name="broken_count"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -89,6 +90,7 @@
                 <field name="website_id"/>
                 <field name="url" widget="url"/>
                 <field name="intent"/>
+                <field name="intent_reason" optional="hide" readonly="intent != 'do_not_publish'"/>
                 <field name="link_state" widget="badge" decoration-danger="link_state == 'broken'" decoration-success="link_state == 'ok'"/>
                 <field name="last_checked_at" optional="show"/>
                 <field name="http_status" optional="hide"/>
@@ -103,6 +105,7 @@
             <form>
                 <header>
                     <button name="action_recheck" type="object" string="Periksa Sekarang" class="oe_highlight" invisible="not url" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_change_url" type="object" string="Ganti Alamat" invisible="not url" groups="clickerp_pi_core.group_pi_content"/>
                 </header>
                 <sheet>
                     <field name="broken" invisible="1"/>
@@ -112,6 +115,7 @@
                             <field name="website_id"/>
                             <field name="url" widget="url"/>
                             <field name="intent"/>
+                            <field name="intent_reason" invisible="intent != 'do_not_publish'" placeholder="mis. hak distribusi hanya untuk pemerintah"/>
                         </group>
                         <group string="Pemeriksaan tautan">
                             <field name="link_state" widget="badge" decoration-danger="link_state == 'broken'" decoration-success="link_state == 'ok'"/>

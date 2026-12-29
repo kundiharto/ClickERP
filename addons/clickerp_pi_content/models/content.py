@@ -1,14 +1,18 @@
 """Konten: artikel, halaman produk, materi edukasi/teknis/SEO/media sosial (Workflow Tahap I).
 
 `state` hanya berubah lewat tombol atau sistem. Isi ada di versi (`pi.content.version`); yang sudah disetujui tidak dapat diubah."""
+import json
+
 from markupsafe import Markup, escape
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 from .approval import MANAGER
+from .link_target import LIVE
+from .sources import SCOPE_OPEN
 
 CONTENT = 'clickerp_pi_core.group_pi_content'
 TYPES = [('product', 'Halaman / Info Produk'), ('educational', 'Edukasi'), ('technical', 'Teknis'), ('seo', 'Artikel SEO'), ('social', 'Media Sosial')]
@@ -17,7 +21,6 @@ STATES = [('idea', 'Ide'), ('planned', 'Direncanakan'), ('drafting', 'Ditulis'),
 SYSTEM_FIELDS = {'state', 'name', 'update_reason'}
 # tidak dapat diubah saat isi sedang ditinjau atau sudah disetujui/terbit
 SCOPE_FIELDS = {'product_ids', 'asset_ids'}
-SCOPE_OPEN = ('idea', 'planned', 'drafting')
 
 
 class Content(models.Model):
@@ -35,11 +38,13 @@ class Content(models.Model):
     asset_ids = fields.Many2many('clickerp.documents.document', 'pi_content_asset_rel', 'content_id', 'document_id', string='Aset Dipakai',
                                  domain=[('pi_is_asset', '=', True)], help='Gambar/brosur/video dari Pustaka Aset. Harus disetujui sebelum konten terbit.')
     article_ids = fields.Many2many('clickerp.knowledge.article', 'pi_content_article_rel', 'content_id', 'article_id', string='Sumber Pengetahuan')
-    website_ids = fields.Many2many('pi.website', 'pi_content_website_rel', 'content_id', 'website_id', string='Website Tujuan')
+    website_ids = fields.Many2many('pi.website', 'pi_content_website_rel', 'content_id', 'website_id', string='Website Tujuan',
+                                   help='Ikut disetujui bersama isinya. Sesudah diajukan, website boleh dikurangi; menambahkannya perlu versi baru.')
     owner_id = fields.Many2one('res.users', 'Penulis', default=lambda s: s.env.user, domain=[('share', '=', False)], tracking=True)
     due_date = fields.Date('Tenggat Tulisan')
     planned_date = fields.Date('Rencana Terbit', tracking=True, index=True, help='Tanggal pada Kalender Konten. Saat tiba, sumber diperiksa ulang.')
-    keywords = fields.Char('Kata Kunci')
+    keywords = fields.Char('Kata Kunci', help='Pisahkan dengan koma, yang utama di depan. Ikut disetujui bersama isinya.')
+    publish_warning = fields.Text('Perhatikan Sebelum Terbit', compute='_compute_publish_warning')
     update_reason = fields.Text('Alasan Perlu Diperbarui', readonly=True, copy=False)
     company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company, required=True)
     version_ids = fields.One2many('pi.content.version', 'content_id', 'Versi')
@@ -92,6 +97,17 @@ class Content(models.Model):
                     blocks.append(Markup('<b>%s</b><ul>%s</ul>') % (self.env._('FAQ yang sudah ditinjau'), faqs))
             rec.product_facts = Markup('').join(blocks) if blocks else False
 
+    @api.depends('state', 'product_ids', 'website_ids', 'version_ids.state', 'version_ids.body', 'version_ids.title')
+    def _compute_publish_warning(self):
+        for rec in self:
+            rec.publish_warning = rec.state not in ('unpublished', 'archived') and self.env['pi.content.sources'].warning(
+                rec.current_version_id, rec.product_ids, rec.website_ids)
+
+    def _live_slug(self):
+        """Slug halaman yang sedang tayang; kosong bila belum pernah tayang."""
+        live = self.sudo().publication_ids.filtered(lambda p: p.state in LIVE and p.url).sorted('id')[-1:]
+        return live and live.website_id._slug_of(live.url)
+
     @api.depends('name', 'title')
     def _compute_display_name(self):
         for rec in self:
@@ -100,13 +116,13 @@ class Content(models.Model):
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
         for vals in vals_list:
-            if not is_internal(self.env):
-                for key in SYSTEM_FIELDS:
-                    vals.pop(key, None)
             if vals.get('name', 'Baru') == 'Baru':
                 vals['name'] = self.env['ir.sequence'].sudo().next_by_code('pi.content') or 'Baru'
-        return super().create(vals_list)
+        return super(Content, model).create(vals_list).with_env(self.env)
 
     def write(self, vals):
         if not is_internal(self.env):
@@ -117,7 +133,28 @@ class Content(models.Model):
                 if locked:
                     raise UserError(self.env._('Produk dan aset "%s" terkunci karena isinya sudah ditinjau/disetujui. Klik "Buat Versi Baru" dulu.',
                                                locked[0].title))
+            return self._write_scope(vals)
         return super().write(vals)
+
+    def _write_scope(self, vals):
+        """Website tujuan dan kata kunci ikut disetujui: sesudah diajukan hanya boleh dikurangi atau dikembalikan ke yang sudah disetujui."""
+        locked = self.filtered(lambda c: c.state not in SCOPE_OPEN) if {'website_ids', 'keywords'} & set(vals) else self.browse()
+        before = {c.id: (c.website_ids, c.keywords or '') for c in locked}
+        res = super().write(vals)
+        for rec in locked:
+            websites, keywords = before[rec.id]
+            version = rec.current_version_id if rec.state == 'review' else rec.approved_version_id
+            scope = version._scope()
+            if scope.get('baseline') and not scope['websites'] and rec.website_ids:
+                # disetujui sebelum website ikut disetujui: boleh dipilih satu kali, lalu berlaku seperti yang lain
+                internal(version.sudo()).write({'approved_scope_json': json.dumps({**scope, 'websites': sorted(rec.website_ids.ids)}, sort_keys=True)})
+            added = rec.website_ids.filtered(lambda w: w not in websites and w.id not in version._scope().get('websites', []))
+            if added:
+                raise UserError(self.env._('%(w)s belum ikut disetujui untuk "%(c)s". Klik "Buat Versi Baru" untuk menambahkannya. Mengurangi website boleh langsung.',
+                                           w=', '.join(added.mapped('name')), c=rec.title))
+            if (rec.keywords or '') != keywords:
+                raise UserError(self.env._('Kata kunci "%s" sudah ditinjau atau disetujui. Klik "Buat Versi Baru" untuk menggantinya.', rec.title))
+        return res
 
     def unlink(self):
         if self.filtered(lambda c: c.state not in ('idea', 'planned')):
@@ -207,6 +244,13 @@ class Content(models.Model):
         self.ensure_one()
         if not self.approved_version_id:
             raise UserError(self.env._('Belum ada versi yang disetujui. Paket terbit bisa disalin setelah kontennya disetujui.'))
+        waiting = self.publication_ids.filtered(lambda p: p.state == 'scheduled')
+        held = {pub.website_id: reasons for pub in waiting if (reasons := pub._held())}
+        ready = waiting.filtered(lambda p: p.website_id not in held)
+        if waiting and not ready:
+            waiting._refuse([reason for reasons in held.values() for reason in reasons])
+        if len(ready) == 1:     # satu tujuan: slugnya mengikuti alamat di website itu
+            return ready._package(held)
         return self.approved_version_id.action_copy_package()
 
     def action_submit(self):
@@ -225,8 +269,11 @@ class Content(models.Model):
             version = rec.approved_version_id
             if not version:
                 raise UserError(self.env._('Belum ada versi yang disetujui.'))
+            if not rec.website_ids and version._scope().get('baseline'):
+                raise UserError(self.env._('Pilih "Website Tujuan" "%s" dulu, lalu klik "Jadwalkan".', rec.title))
             if not rec.website_ids:
-                raise UserError(self.env._('Pilih "Website Tujuan" dulu, lalu klik "Jadwalkan".'))
+                raise UserError(self.env._('Konten "%s" disetujui tanpa "Website Tujuan". Klik "Buat Versi Baru", pilih websitenya, lalu ajukan lagi.', rec.title))
+            Publication._refuse([problem for website in rec.website_ids for problem in Publication._site_problems(version, website)])
             problems = self.env['pi.content.sources'].problems(version)
             if problems:
                 rec._mark_update_needed(problems)
@@ -237,9 +284,9 @@ class Content(models.Model):
                     continue
                 if not live.filtered(lambda p: p.content_version_id == version):
                     Publication.create({'content_version_id': version.id, 'website_id': website.id, 'planned_date': rec.planned_date,
-                                        'url': live[:1].url or website._suggest_url(version.seo_slug)})
+                                        'url': live[:1].url or website._free_url(version)})
             if not rec.publication_ids.filtered(lambda p: p.state == 'scheduled'):
-                raise UserError(self.env._('Semua website tujuan sudah memuat versi ini. Tambahkan website lain bila perlu.'))
+                raise UserError(self.env._('Semua website tujuan sudah memuat versi ini. Untuk menayangkannya di website lain atau mengubah isinya, klik "Buat Versi Baru".'))
             rec._set_state('scheduled')
         return True
 
@@ -256,8 +303,16 @@ class Content(models.Model):
         self._ensure_team()
         self._expect(('archived',))
         for rec in self:
-            rec._set_state('drafting' if rec.version_ids else 'idea')
+            rec._set_state(rec._settled_state(), update_reason=False)
         return True
+
+    def _settled_state(self):
+        """Status yang sesuai dengan versi terakhir dan publikasinya."""
+        self.ensure_one()
+        latest, states = self.current_version_id.state, set(self.publication_ids.mapped('state'))
+        if not latest or latest in ('draft', 'rejected', 'in_review'):
+            return {False: 'idea', 'in_review': 'review'}.get(latest or False, 'drafting')
+        return 'scheduled' if 'scheduled' in states else 'published' if states & set(LIVE) else 'unpublished' if states else 'approved'
 
     def action_open_publications(self):
         self.ensure_one()
@@ -271,6 +326,27 @@ class Content(models.Model):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Versi: %s', self.title), 'res_model': 'pi.content.version',
                 'view_mode': 'list,form', 'domain': [('content_id', '=', self.id)]}
+
+    # ------------------------------------------------------------------ produknya digabung
+    @api.model
+    def _merge_snapshots(self, winner, loser, same):
+        """Kontennya sudah pindah ke `winner`. Bila spesifikasinya sejalan, pemeriksaan yang lama ikut berpindah sehingga tidak ada yang usang;
+        bila bertentangan, kontennya ditandai untuk ditinjau."""
+        old, new = str(loser.id), str(winner.id)
+        for content in self.sudo().with_context(active_test=False).search([('product_ids', 'in', winner.id)]):
+            touched = False
+            for version in content.version_ids:
+                seen = json.loads(version.spec_snapshot_json or '{}')
+                if old not in seen:
+                    continue
+                revision, touched = seen.pop(old), True
+                if not same:
+                    seen.pop(new, None)
+                elif revision == loser.pi_spec_revision:
+                    seen.setdefault(new, winner.pi_spec_revision)
+                internal(version).write({'spec_snapshot_json': json.dumps(seen, sort_keys=True)})
+            if touched and not same and content.approved_version_id:
+                content._mark_update_needed(self.env['pi.content.sources'].problems(content.approved_version_id))
 
     # ------------------------------------------------------------------ sumber berubah
     def _refusal(self, problems):
@@ -329,5 +405,7 @@ class Content(models.Model):
                 pub._mark_stale('\n'.join(problems))
         today = fields.Date.context_today(self)
         for pub in self.env['pi.publication'].sudo().search([('state', '=', 'scheduled'), ('planned_date', '<=', today)], limit=limit):
-            if not sources.problems(pub.content_version_id):
+            if pub._held():
+                pub._tell_held()
+            elif not sources.problems(pub.content_version_id):
                 self.env['pi.creative.tasks'].create_for('content.publication.due', pub, owner=pub.content_id.owner_id)

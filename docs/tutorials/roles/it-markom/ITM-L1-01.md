@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kreatif ▸ Papan Permintaan Kreatif. Buka satu permintaan yang sedang direview dan baca brief-nya."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

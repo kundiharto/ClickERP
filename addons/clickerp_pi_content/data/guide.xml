@@ -34,7 +34,8 @@ Klik “Mulai Menulis”, atau isi "Rencana Terbit" lalu klik “Rencanakan”.<
         <field name="domain">[('state', '=', 'drafting')]</field>
         <field name="title">Sedang ditulis — lengkapi isi lalu ajukan</field>
         <field name="body">Fakta produk terkini ada di tab “Fakta Produk”. Bila isi memuat harga, pilih versi penawaran yang dikutip.</field>
-        <field name="steps">Klik “Buka Isi” dan tulis.
+        <field name="steps">Pilih "Website Tujuan" dan isi "Kata Kunci"; keduanya ikut disetujui.
+Klik “Buka Isi” dan tulis.
 Kembali ke konten lalu klik “Ajukan”.</field>
         <field name="highlight_buttons">action_open_version,action_submit</field>
     </record>
@@ -56,11 +57,10 @@ Bila Anda Manajer Konten, buka permintaan persetujuannya dan putuskan.</field>
         <field name="level">action</field>
         <field name="domain">[('state', '=', 'approved')]</field>
         <field name="title">Disetujui — jadwalkan ke website</field>
-        <field name="body">Sumber diperiksa ulang saat dijadwalkan dan saat terbit.</field>
-        <field name="steps">Pilih "Website Tujuan".
-Klik “Jadwalkan”.</field>
+        <field name="body">Persetujuannya berlaku untuk website, kata kunci, dan aset yang diajukan. Website boleh dikurangi; menambahkannya perlu “Buat Versi Baru”.</field>
+        <field name="steps">Klik “Jadwalkan”.</field>
         <field name="highlight_buttons">action_schedule</field>
-        <field name="highlight_fields">website_ids</field>
+        <field name="highlight_fields" eval="False"/>
     </record>
     <record id="guide_content_scheduled" model="clickerp.guide.rule">
         <field name="code">guide_content_scheduled</field>
@@ -213,10 +213,10 @@ Klik “Catat Terbit”.</field>
         <field name="domain">[('state', '=', 'broken')]</field>
         <field name="title">Tautan tidak dapat dibuka</field>
         <field name="body">Lihat “Hasil Pemeriksaan” untuk penyebabnya.</field>
-        <field name="steps">Perbaiki halaman di website atau perbaiki "URL".
+        <field name="steps">Perbaiki halamannya di website. Bila alamatnya berubah atau salah catat, klik “Ganti Alamat”.
 Klik “Periksa Sekarang”.</field>
-        <field name="highlight_buttons">action_recheck</field>
-        <field name="highlight_fields">url</field>
+        <field name="highlight_buttons">action_recheck,action_change_url</field>
+        <field name="highlight_fields" eval="False"/>
     </record>
     <record id="guide_publication_unpublish_requested" model="clickerp.guide.rule">
         <field name="code">guide_publication_unpublish_requested</field>
@@ -225,7 +225,7 @@ Klik “Periksa Sekarang”.</field>
         <field name="level">warning</field>
         <field name="domain">[('state', '=', 'unpublish_requested')]</field>
         <field name="title">Halaman harus ditarik dari website</field>
-        <field name="body">Misalnya karena harga yang dikutip sudah berakhir.</field>
+        <field name="body">Misalnya karena harga yang dikutip berakhir, atau produknya tidak lagi boleh tampil di website itu.</field>
         <field name="steps">Hapus atau sembunyikan halaman di website.
 Klik “Sudah Ditarik”.</field>
         <field name="highlight_buttons">action_confirm_unpublished</field>

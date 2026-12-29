@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_sales]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Contoh pesan di bagian 3. Tidak perlu mencari data apa pun."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

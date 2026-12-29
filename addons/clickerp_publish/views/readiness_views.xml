@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_readiness_list" model="ir.ui.view">
+        <field name="name">clickerp.product.readiness.list</field>
+        <field name="model">clickerp.product.readiness</field>
+        <field name="arch" type="xml">
+            <list string="Kesiapan Produk" create="0" edit="0" delete="0" decoration-success="ready">
+                <field name="product_tmpl_id"/>
+                <field name="default_code" string="Kode" width="120px" optional="hide"/>
+                <field name="categ_id" width="180px" optional="hide"/>
+                <field name="ready" width="90px"/>
+                <field name="missing" string="Yang Kurang" width="420px"/>
+                <field name="score" string="Dossier (%)" width="110px" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="checked_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_readiness_form" model="ir.ui.view">
+        <field name="name">clickerp.product.readiness.form</field>
+        <field name="model">clickerp.product.readiness</field>
+        <field name="arch" type="xml">
+            <form string="Kesiapan Produk" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_product" type="object" string="Buka Produk"/>
+                    <button name="action_recompute" type="object" string="Hitung Ulang"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Siap Tampil" invisible="not ready"/>
+                    <div class="oe_title"><h1><field name="product_tmpl_id" options="{'no_open': True}"/></h1><h4 class="text-muted"><field name="default_code"/></h4></div>
+                    <group>
+                        <group><field name="categ_id" options="{'no_open': True}"/><field name="score" widget="progressbar"/></group>
+                        <group><field name="missing_count"/><field name="checked_at"/><field name="dirty" invisible="1"/></group>
+                    </group>
+                    <p class="text-muted" invisible="not dirty">Datanya baru berubah dan sedang menunggu dihitung ulang.</p>
+                    <div class="alert alert-success" role="status" invisible="not ready">Semua syaratnya terpenuhi. Produk ini siap ditampilkan di website.</div>
+                    <div invisible="ready">
+                        <separator string="Yang harus dilengkapi"/>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_status">
+                            <div class="flex-grow-1"><b>Status produk</b> <span class="text-muted"><field name="status_note" nolabel="1" class="oe_inline"/> · oleh Admin Produk</span></div>
+                            <button name="action_open_product" type="object" string="Buka Produk" class="btn-secondary btn-sm"/><button name="action_ask" type="object" string="Minta Admin Produk" class="btn-primary btn-sm" context="{'lack': 'status'}"/>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_photo">
+                            <div class="flex-grow-1"><b>Foto</b> <span class="text-muted">Belum ada foto utama maupun foto yang disetujui · oleh Kreatif (Markom)</span></div>
+                            <button name="action_request_photo" type="object" string="Minta Foto" class="btn-primary btn-sm"/>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_spec">
+                            <div class="flex-grow-1"><b>Isi angka teknis</b> <span class="text-muted"><field name="spec_note" nolabel="1" class="oe_inline"/> · oleh Purchasing</span></div>
+                            <button name="action_open_specs" type="object" string="Buka Spesifikasi" class="btn-secondary btn-sm"/><button name="action_ask" type="object" string="Minta Purchasing Mengisi" class="btn-primary btn-sm" context="{'lack': 'spec'}"/>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_verify">
+                            <div class="flex-grow-1"><b>Verifikasi angka</b> <span class="text-muted"><field name="verify_note" nolabel="1" class="oe_inline"/> · oleh Verifikator Teknis</span></div>
+                            <button name="action_open_specs" type="object" string="Buka Spesifikasi" class="btn-secondary btn-sm"/><button name="action_ask" type="object" string="Minta Verifikasi" class="btn-primary btn-sm" context="{'lack': 'verify'}"/>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_description">
+                            <div class="flex-grow-1"><b>Deskripsi penjualan</b> <span class="text-muted">Masih kosong di data produk · oleh Admin Produk</span></div>
+                            <button name="action_open_product" type="object" string="Buka Produk" class="btn-secondary btn-sm"/><button name="action_ask" type="object" string="Minta Deskripsi" class="btn-primary btn-sm" context="{'lack': 'description'}"/>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom" invisible="not lack_datasheet">
+                            <div class="flex-grow-1"><b>Datasheet</b> <span class="text-muted">Belum ada yang tertaut dan masih berlaku · oleh Purchasing</span></div>
+                            <button name="action_open_documents" type="object" string="Buka Dokumen" class="btn-secondary btn-sm"/><button name="action_ask" type="object" string="Minta Datasheet" class="btn-primary btn-sm" context="{'lack': 'datasheet'}"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_readiness_search" model="ir.ui.view">
+        <field name="name">clickerp.product.readiness.search</field>
+        <field name="model">clickerp.product.readiness</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="default_code" string="Kode"/>
+                <field name="categ_id" operator="child_of"/>
+                <filter name="ready" string="Siap tampil" domain="[('ready', '=', True)]"/>
+                <filter name="almost" string="Hampir siap" domain="[('missing_count', 'in', (1, 2)), ('lack_status', '=', False)]"/>
+                <separator/>
+                <filter name="lack_photo" string="Kurang foto" domain="[('lack_photo', '=', True)]"/>
+                <filter name="lack_spec" string="Kurang angka teknis" domain="[('lack_spec', '=', True)]"/>
+                <filter name="lack_verify" string="Menunggu verifikasi" domain="[('lack_verify', '=', True)]"/>
+                <filter name="lack_description" string="Kurang deskripsi" domain="[('lack_description', '=', True)]"/>
+                <filter name="lack_datasheet" string="Kurang datasheet" domain="[('lack_datasheet', '=', True)]"/>
+                <filter name="lack_status" string="Statusnya belum boleh" domain="[('lack_status', '=', True)]"/>
+                <group><filter name="group_categ" string="Kategori" context="{'group_by': 'categ_id'}"/><filter name="group_missing" string="Jumlah yang kurang" context="{'group_by': 'missing_count'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_readiness" model="ir.actions.act_window">
+        <field name="name">Kesiapan Produk</field>
+        <field name="res_model">clickerp.product.readiness</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada produk yang dihitung</p>
+            <p>Daftar ini terisi sendiri beberapa menit setelah modulnya dipasang atau setelah produk baru dibuat.</p>
+        </field>
+    </record>
+
+    <record id="view_product_form_readiness" model="ir.ui.view">
+        <field name="name">product.template.form.readiness</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_pi_core.view_pi_product_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_pi_open_readiness" type="object" class="oe_stat_button" icon="fact_check" invisible="not id or web_state == 'off'" groups="clickerp_pi_core.group_pi_user">
+                    <field name="web_state" invisible="1"/>
+                    <div class="o_stat_info" invisible="web_state != 'pending'"><span class="o_stat_value">Belum dihitung</span><span class="o_stat_text">Kesiapan web</span></div>
+                    <div class="o_stat_info" invisible="web_state != 'lacking'"><span class="o_stat_value"><field name="web_missing_count" nolabel="1"/></span><span class="o_stat_text">Syarat web kurang</span></div>
+                    <div class="o_stat_info" invisible="web_state != 'ready'"><span class="o_stat_text">Siap tampil di web</span></div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_search_readiness" model="ir.ui.view">
+        <field name="name">product.template.search.readiness</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="web_ready" string="Siap tampil di website" domain="[('web_publishable', '=', True)]" groups="clickerp_pi_core.group_pi_user"/>
+                <filter name="web_not_ready" string="Belum siap tampil" domain="[('web_publishable', '=', False)]" groups="clickerp_pi_core.group_pi_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

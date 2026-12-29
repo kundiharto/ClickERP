@@ -8,6 +8,11 @@ class ProductTemplate(models.Model):
     pi_website_count = fields.Integer('Halaman Website', compute='_compute_pi_content_counts')
     pi_content_count = fields.Integer('Konten', compute='_compute_pi_content_counts')
 
+    def unlink(self):
+        """Baris website-nya dihapus lewat sini, bukan oleh database, supaya alamatnya sempat masuk Riwayat Alamat."""
+        self.env['pi.product.website'].sudo().search([('product_tmpl_id', 'in', self.ids)]).unlink()
+        return super().unlink()
+
     def _compute_pi_content_counts(self):
         Mapping = self.env['pi.product.website']
         Content = self.env['pi.content']

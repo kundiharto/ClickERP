@@ -9,6 +9,9 @@
                 <div class="alert alert-warning" role="alert" invisible="not blocker"><field name="blocker" nolabel="1"/></div>
                 <group><field name="keep" widget="radio" options="{'horizontal': true}"/></group>
                 <field name="preview" nolabel="1"/>
+                <div class="alert alert-warning mt-3 mb-0" role="alert" invisible="not effects or blocker">
+                    <strong>Yang ikut berubah</strong><field name="effects" nolabel="1"/>
+                </div>
                 <div class="text-muted mt-3" invisible="kind != 'product'">
                     Yang tidak dipertahankan <b>diarsipkan, bukan dihapus</b>. Draf, harga pemasok, dokumen, dan sisa stoknya pindah dengan nilai persediaan yang sama.
                     Transaksi yang sudah selesai tetap memakai nama lamanya.

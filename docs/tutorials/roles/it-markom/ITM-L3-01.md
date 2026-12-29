@@ -23,7 +23,7 @@ required_permissions: [clickerp_product_dedupe.group_product_dedupe_manager]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Buat satu produk salinan dengan nama yang hampir sama, beri stok sedikit, lalu cari di Produk Ganda."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
@@ -64,7 +64,7 @@ Pembelian lalu memesan lagi. Barang yang sama kini tersimpan di dua tempat denga
 > **Estafet ke Gudang dan Pembelian:** minta Gudang melihat fisiknya dan Pembelian memastikan kode pemasoknya. Tunggu jawaban keduanya.
 
 3. Klik **Bandingkan & Gabung**. Pilih **Yang Dipertahankan**, biasanya yang riwayatnya lebih panjang.
-4. Baca perbandingannya. Yang satu dipertahankan, yang lain diarsipkan.
+4. Baca perbandingannya dan **Yang ikut berubah**, misalnya halaman yang akan diminta ditarik. Yang satu dipertahankan, yang lain diarsipkan.
 5. Klik **Gabungkan** di jendela itu.
 6. Buka **Jejak Penggabungan**. Periksa apa saja yang dipindahkan dan apa yang tetap tertinggal di produk lama.
 

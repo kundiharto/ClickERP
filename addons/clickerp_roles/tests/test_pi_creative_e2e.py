@@ -61,6 +61,10 @@ class TestPiCreativeEndToEnd(TransactionCase):
         asset.with_user(self.sales).action_pi_spec_reviewed()
         self.assertFalse(asset.pi_spec_stale)
 
-    def test_outsider_without_pi_cannot_open_studio(self):
-        with self.assertRaises(AccessError):
-            self.env['pi.creative.request'].with_user(self.outsider).search([])
+    def test_outsider_without_pi_sees_no_request_of_others(self):
+        """Semua karyawan boleh meminta layanan, jadi permintaan terbaca, tetapi hanya miliknya sendiri."""
+        self.env['pi.creative.request'].with_user(self.sales).create({'title': 'Milik sales'})
+        self.assertFalse(self.env['pi.creative.request'].with_user(self.outsider).search([]))
+        for model in ('pi.creative.brief', 'pi.catalog'):
+            with self.assertRaises(AccessError):
+                self.env[model].with_user(self.outsider).search([])

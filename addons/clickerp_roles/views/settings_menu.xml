@@ -18,4 +18,5 @@
     <menuitem id="menu_clickerp_settings_payroll" name="Kebijakan Penggajian" parent="menu_clickerp_settings" action="clickerp_payroll_policy.action_policy" sequence="87" groups="clickerp_payroll.group_payroll_manager"/>
     <menuitem id="menu_clickerp_settings_hcm" name="Kebijakan SDM" parent="menu_clickerp_settings" action="clickerp_hcm.action_policy" sequence="88" groups="hr.group_hr_manager"/>
     <menuitem id="menu_clickerp_settings_money" name="Uang Masuk &amp; Pengembalian" parent="menu_clickerp_settings" action="clickerp_money_control.action_setup_open" sequence="89" groups="account.group_account_manager"/>
+    <menuitem id="menu_clickerp_settings_publish" name="ClickPublish" parent="menu_clickerp_settings" action="clickerp_publish.action_policy" sequence="90" groups="clickerp_pi_creative.group_pi_creative_manager,clickerp_pi_content.group_pi_content_manager"/>
 </odoo>

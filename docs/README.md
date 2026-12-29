@@ -159,6 +159,7 @@
 | `clickerp_pi_measure` | [Master Pengukuran & Satuan Teknis](product-intelligence-capability.md) |
 | `clickerp_pi_creative` | [Studio Komunikasi Pemasaran](product-intelligence-creative.md) |
 | `clickerp_pi_creative_inquiry` | [Jembatan Inquiry–Studio](product-intelligence-creative.md) |
+| `clickerp_publish` | [ClickPublish](modul/clickpublish.md) |
 | `clickerp_pi_content` | [Konten & Kehadiran Digital](product-intelligence-content.md) |
 | `clickerp_pi_analytics` | [Analitik](product-intelligence-analytics.md) |
 

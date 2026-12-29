@@ -23,7 +23,7 @@
         <field name="name">pi.creative.request.kanban</field>
         <field name="model">pi.creative.request</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state" records_draggable="false" group_create="false" sample="1">
+            <kanban default_group_by="state" records_draggable="false" group_create="false" quick_create="false" sample="1">
                 <field name="blocker"/>
                 <field name="escalated"/>
                 <field name="priority"/>

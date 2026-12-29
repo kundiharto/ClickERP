@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_service_request" model="ir.ui.view">
+        <field name="name">clickerp.service.request.form</field>
+        <field name="model">clickerp.service.request</field>
+        <field name="arch" type="xml">
+            <form string="Minta Layanan">
+                <field name="source_model" invisible="1"/><field name="source_id" invisible="1"/><field name="available_ids" invisible="1"/><field name="pick_products" invisible="1"/><field name="needs_product" invisible="1"/><field name="ask" invisible="1"/>
+                <group>
+                    <field name="source_name" invisible="not source_name"/>
+                    <field name="service_id" widget="radio" required="1" options="{'horizontal': true}"/>
+                    <field name="product_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not pick_products" required="needs_product" placeholder="Pilih produknya bila ada"/>
+                    <field name="need" required="1" placeholder="Apa yang dibutuhkan, dan dipakai untuk apa"/>
+                    <div class="text-muted small" colspan="2" invisible="not ask"><field name="ask" nolabel="1" readonly="1"/></div>
+                    <field name="due_date"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not same">
+                    <b>Layanan ini sudah diminta dan masih berjalan:</b>
+                    <field name="same" nolabel="1"/>
+                </div>
+                <div class="text-muted small" invisible="not carried"><b>Ikut terkirim, tidak perlu ditulis lagi:</b><field name="carried" nolabel="1"/></div>
+                <footer>
+                    <button name="action_send" type="object" string="Kirim" class="btn-primary" invisible="same" data-hotkey="q"/>
+                    <button name="action_send_anyway" type="object" string="Tetap Kirim" class="btn-secondary" invisible="not same"/>
+                    <button string="Tutup" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_service_request" model="ir.actions.act_window">
+        <field name="name">Minta Layanan</field>
+        <field name="res_model">clickerp.service.request</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_publish_plan" model="ir.ui.view">
+        <field name="name">clickerp.publish.plan.form</field>
+        <field name="model">clickerp.publish.plan</field>
+        <field name="arch" type="xml">
+            <form string="Tetapkan Rencana Tampil">
+                <group>
+                    <field name="request_id" invisible="1"/><field name="company_ids" invisible="1"/>
+                    <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="website_ids" widget="many2many_checkboxes"/>
+                    <field name="intent" widget="radio"/>
+                    <field name="reason" invisible="intent == 'publish'"/>
+                </group>
+                <p class="text-muted" invisible="not summary"><field name="summary" nolabel="1"/></p>
+                <footer>
+                    <button name="action_apply" type="object" string="Tetapkan" class="btn-primary" data-hotkey="q"/>
+                    <button string="Tutup" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_plan" model="ir.actions.act_window">
+        <field name="name">Tetapkan Rencana Tampil</field>
+        <field name="res_model">clickerp.publish.plan</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>
+    </record>
+    <record id="action_plan_readiness" model="ir.actions.act_window">
+        <field name="name">Tetapkan Rencana Tampil</field>
+        <field name="res_model">clickerp.publish.plan</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_clickerp_product_readiness"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>
+    </record>
+    <record id="action_plan_matrix" model="ir.actions.act_window">
+        <field name="name">Tetapkan Rencana Tampil</field>
+        <field name="res_model">clickerp.publish.plan</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="clickerp_pi_content.model_pi_product_website"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>
+    </record>
+</odoo>

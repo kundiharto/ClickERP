@@ -8,7 +8,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import format_date
 
-from .util import (internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone, utc_to_local)
+from .util import (internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone, utc_to_local, sealed)
 
 _logger = logging.getLogger(__name__)
 
@@ -39,6 +39,7 @@ def status_at(valid_from, valid_until, at, reminder_days=30):
     if valid_until - at <= timedelta(days=reminder_days):
         return 'expiring'
     return 'valid'
+PROTECTED = {'status', 'reminded', 'expired_notified', 'is_current', 'superseded_by_id', 'revoked_at', 'revoke_reason'}
 
 
 class Validity(models.Model):
@@ -162,24 +163,24 @@ class Validity(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, PROTECTED)
         for vals in vals_list:
             company = self.env['res.company'].browse(vals.get('company_id') or self.env.company.id)
             self._convert_date_vals(vals, company)
             if not is_internal(self.env):
-                for protected in ('status', 'reminded', 'expired_notified', 'is_current', 'superseded_by_id', 'revoked_at', 'revoke_reason'):
-                    vals.pop(protected, None)
                 if self._locked_target(vals.get('target_model') or self.env.context.get('default_target_model'),
                                        vals.get('target_id') or self.env.context.get('default_target_id'), vals.get('kind')):
                     raise UserError(self.env._('Versi penawaran ini sudah diajukan; masa berlakunya terkunci. Buat versi baru.'))
-        records = super().create(vals_list)
+        records = super(Validity, model).create(vals_list).with_env(self.env)
         records._sync_status()
         return records
 
     def write(self, vals):
         self._check_unlocked()
         if not is_internal(self.env):
-            protected = {'status', 'reminded', 'expired_notified', 'is_current', 'superseded_by_id', 'revoked_at', 'revoke_reason'}
-            if protected & set(vals):
+            if PROTECTED & set(vals):
                 raise AccessError(self.env._('Kolom sistem pada masa berlaku hanya diubah lewat tombol "Cabut" atau "Perbarui".'))
         if len(self) == 1:
             vals = self._convert_date_vals(dict(vals), self.company_id)

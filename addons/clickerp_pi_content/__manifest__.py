@@ -5,7 +5,7 @@
                    'pengetahuan produk, kalender dan antrean publikasi, registri website, pemetaan produk×website, pencatatan URL secara manual, pemeriksa '
                    'tautan terjadwal yang aman dari SSRF (hanya domain terdaftar, alamat privat ditolak), penandaan konten "Perlu Diperbarui" saat '
                    'spesifikasi, penawaran, atau aset sumber berubah, Product 360° tab Digital, dan Peta Kehadiran Digital.',
-    'version': '20.0.0.4.0',
+    'version': '20.0.0.5.0',
     'category': 'Marketing/Product Intelligence',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -18,6 +18,7 @@
         'views/content_views.xml',
         'views/publication_views.xml',
         'views/product_views.xml',
+        'views/url_history_views.xml',
         'wizard/wizard_views.xml',
         'views/menus.xml',
         'data/guide.xml',

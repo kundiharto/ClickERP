@@ -2,12 +2,13 @@
 import ipaddress
 import re
 import unicodedata
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 CMS_TYPES = [('manual', 'Manual / lainnya'), ('wordpress', 'WordPress'), ('odoo_website', 'Website ClickERP'), ('other', 'Platform lain')]
+LIVE = ('published', 'stale', 'broken', 'unpublish_requested')     # keadaan publikasi yang halamannya masih bisa dibuka orang
 BLOCKED_SUFFIXES = ('.local', '.localhost', '.internal', '.lan', '.home', '.intranet', '.arpa')
 
 
@@ -65,6 +66,15 @@ def host_is_public_name(host):
     return not host.rsplit('.', 1)[-1].isdigit() and not host.rsplit('.', 1)[-1].startswith('0x')
 
 
+def url_key(url):
+    """Pembanding alamat: skema, `www.`, garis miring penutup, dan huruf besar pada domain tidak membedakan halaman."""
+    parsed = split_url(url)
+    if not parsed:
+        return (url or '').strip()
+    parts = parsed[3]
+    return host_key(parsed[1]) + (unquote(parts.path).rstrip('/') or '/') + (f'?{parts.query}' if parts.query else '')
+
+
 class Website(models.Model):
     _name = 'pi.website'
     _description = 'Website Terdaftar'
@@ -82,6 +92,9 @@ class Website(models.Model):
     owner_id = fields.Many2one('res.users', 'Penanggung Jawab', default=lambda s: s.env.user, domain=[('share', '=', False)],
                                help='Menerima tugas saat tautan rusak.')
     check_links = fields.Boolean('Periksa Tautan', default=True, help='Matikan bila website sedang dibangun ulang supaya tidak memunculkan peringatan palsu.')
+    unverified_policy = fields.Selection([('warn', 'Peringatkan'), ('block', 'Tahan')], 'Angka Belum Terverifikasi', default='warn', required=True,
+                                         help='Yang terjadi bila isinya memuat angka teknis yang belum diverifikasi. Peringatkan: tetap bisa terbit, angkanya disebutkan. '
+                                              'Tahan: tidak bisa disalin atau dicatat terbit di website ini sampai angkanya diverifikasi. Halaman yang sudah tayang tidak berubah.')
     active = fields.Boolean(default=True)
     note = fields.Text('Kebijakan Publikasi & Catatan')
     company_id = fields.Many2one('res.company', 'Perusahaan', default=lambda s: s.env.company, required=True)
@@ -146,6 +159,46 @@ class Website(models.Model):
         parts = [p.strip('/ ') for p in (parsed[3].path, quote(self.article_path or '', safe="/-._~"), slug)]
         url = '%s://%s/%s' % (parsed[0], parsed[3].netloc, '/'.join(filter(None, parts)))
         return False if self._url_problem(url) else url
+
+    def _free_url(self, version):
+        """Usulan alamat untuk versi ini, kosong bila sudah dipakai halaman lain supaya penulisnya memilih sendiri."""
+        url = self._suggest_url(version.seo_slug)
+        return False if self._url_clash(url, content=version.content_id) else url
+
+    def _url_clash(self, url, content=None, product=None):
+        """Nama halaman LAIN yang sedang memakai alamat ini, atau False. Beberapa produk boleh berbagi satu halaman, jadi antarbaris
+        produk tidak dianggap bentrok; yang bentrok adalah konten lain, atau produk yang tidak dibahas konten di alamat itu."""
+        self.ensure_one()
+        if not url:
+            return False
+        key = url_key(url)
+        pages = self.env['pi.publication'].sudo().with_context(active_test=False).search([('website_id', '=', self.id), ('state', 'in', LIVE), ('url', '!=', False)])
+        for page in pages.filtered(lambda p: url_key(p.url) == key):
+            if (content and page.content_id != content) or (product and product not in page.content_id.product_ids):
+                return page.display_name
+        if content:
+            rows = self.env['pi.product.website'].sudo().search([('website_id', '=', self.id), ('url', '!=', False)])
+            own = content.sudo().with_context(active_test=False).product_ids
+            for row in rows.filtered(lambda r: url_key(r.url) == key and r.product_tmpl_id not in own):
+                return row.display_name
+        return False
+
+    def _refuse_clash(self, url, **owner):
+        name = self._url_clash(url, **owner)
+        if name:
+            raise UserError(self.env._('Alamat %(u)s sedang dipakai halaman "%(n)s". Pakai alamat lain, atau pindahkan halaman itu dulu.', u=url, n=name))
+
+    def _slug_of(self, url):
+        """Kebalikan `_suggest_url`: bagian alamat sesudah folder artikel, atau bagian terakhirnya. Kosong bila alamatnya tanpa nama halaman."""
+        self.ensure_one()
+        parsed, base = split_url(url), split_url(self.base_url)
+        if not parsed or not base:
+            return False
+        path = unquote(parsed[3].path).strip('/')
+        for folder in ('/'.join(filter(None, (base[3].path.strip('/'), (self.article_path or '').strip('/ ')))), base[3].path.strip('/')):
+            if folder and path.startswith(folder + '/'):
+                return path[len(folder) + 1:]
+        return path.rsplit('/', 1)[-1] or False
 
     @api.model
     def _match_url(self, url):

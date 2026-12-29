@@ -4,7 +4,7 @@ import re
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 PRICE_RE = re.compile(r'\b(harga|diskon|promo|potongan|cicilan|termurah|rp\.?|idr|bonus|cashback)\b', re.I)
 TERMS_RE = re.compile(r'\b(garansi|warranty|ketentuan|syarat|retur|pembayaran|masa berlaku penawaran)\b', re.I)
@@ -70,10 +70,9 @@ class CreativeBrief(models.Model):
     # ------------------------------------------------------------------ kunci
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
         if not is_internal(self.env):
-            for vals in vals_list:
-                vals.pop('state', None)
-                vals.pop('revision', None)
+            model, vals_list = sealed(self, vals_list, {'state', 'revision', 'detected_dependency'})
         for vals in vals_list:
             request = self.env['pi.creative.request'].browse(vals.get('request_id'))
             if request.state in ('approved', 'delivered', 'cancelled'):
@@ -81,7 +80,7 @@ class CreativeBrief(models.Model):
                                            request.name, dict(request._fields['state'].selection)[request.state].lower()))
             last = self.sudo().search([('request_id', '=', request.id)], order='revision desc', limit=1)
             vals['revision'] = (last.revision + 1) if last else 1
-        return super().create(vals_list)
+        return super(CreativeBrief, model).create(vals_list).with_env(self.env)
 
     def write(self, vals):
         if not is_internal(self.env):
@@ -152,7 +151,7 @@ class CreativeBrief(models.Model):
                 raise UserError(self.env._('Hanya brief berstatus Draf yang dapat ditandai siap.'))
             if not (rec.audience or '').strip() or not (rec.key_message or '').strip():
                 raise UserError(self.env._('Isi "Audiens" dan "Pesan Utama" lebih dulu, lalu klik "Brief Siap".'))
-            if not rec.request_id.product_ids:
+            if not rec.request_id.product_ids and rec.request_id._needs_product():
                 raise UserError(self.env._('Pilih minimal satu produk pada permintaan "%s" sebelum brief ditandai siap.', rec.request_id.name))
             old = rec.request_id.brief_ids.filtered(lambda b: b.state == 'ready' and b != rec)
             internal(old.sudo()).write({'state': 'superseded'})
@@ -198,12 +197,11 @@ class CreativeClaim(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
         if not is_internal(self.env):
-            for vals in vals_list:
-                for key in ('verified', 'verified_by', 'verified_at'):
-                    vals.pop(key, None)
+            model, vals_list = sealed(self, vals_list, {'verified', 'verified_by', 'verified_at'})
             self._check_editable(self.env['pi.creative.brief'].browse([v['brief_id'] for v in vals_list if v.get('brief_id')]))
-        return super().create(vals_list)
+        return super(CreativeClaim, model).create(vals_list).with_env(self.env)
 
     def write(self, vals):
         if not is_internal(self.env):

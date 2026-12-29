@@ -26,7 +26,7 @@ Halaman lain masih hidup, tetapi ketelitiannya memakai angka lama. Pelanggan mem
 
 1. Buka **Halaman Produk per Website** dan saring **Tautan rusak**. Untuk artikel, lihat **Publikasi** yang berstatus rusak. Pembuatnya juga mendapat tugas perbaikan.
 2. Baca **Status HTTP** dan **Hasil Pemeriksaan**. Buka alamatnya di peramban untuk memastikan.
-3. Perbaiki halamannya di website, atau ganti **URL** di sini bila alamatnya pindah. Lalu klik **Periksa Sekarang**.
+3. Perbaiki halamannya di website, atau catat alamat barunya bila halamannya pindah: di **Halaman Produk per Website** langsung di daftarnya, di **Publikasi** lewat **Ganti Alamat**. Lalu klik **Periksa Sekarang**.
 
 **Bila spesifikasinya berubah**
 

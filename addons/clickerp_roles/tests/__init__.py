@@ -60,3 +60,4 @@ from . import test_auditor
 from . import test_cash_sources
 from . import test_severance
 from . import test_rental
+from . import test_service_links

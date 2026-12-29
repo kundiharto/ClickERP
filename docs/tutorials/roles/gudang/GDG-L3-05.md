@@ -23,7 +23,7 @@ required_permissions: [stock.group_stock_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Daftar Pembuangan bulan ini."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-29"
 friction_level: smooth
 current_step_count: 6
 automation_potential: none

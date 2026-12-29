@@ -15,6 +15,7 @@ export const GROUPS = [
         "clickerp_subscriptions.menu_root": ["repeat"],
         "contacts.menu_contacts": ["contact"],
         "clickerp_pi_core.menu_pi_root": ["lightbulb"],
+        "clickerp_publish.menu_root": ["globe"],
         "clickerp_marketing_automation.menu_ma_root": ["megaphone"],
         "mass_mailing.mass_mailing_menu_root": ["mail"],
         "mass_mailing_sms.mass_mailing_sms_menu_root": ["smartphone"],

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.publish.policy.form</field>
+        <field name="model">clickerp.publish.policy</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan ClickPublish" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1></div>
+                    <notebook>
+                        <page string="Layanan" name="services">
+                            <p class="text-muted">Baris merah: orangnya nonaktif atau tidak lagi berperan mengerjakannya, jadi manajernya yang dikabari.</p>
+                            <group><field name="group_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Semua karyawan"/></group>
+                            <field name="service_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0" decoration-danger="unfit">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code" width="180px"/>
+                                    <field name="result" width="130px" optional="show"/>
+                                    <field name="enabled" widget="boolean_toggle" width="70px"/>
+                                    <field name="company_id" column_invisible="1"/><field name="worker_group_id" column_invisible="1"/><field name="unfit" column_invisible="1"/>
+                                    <field name="user_id" options="{'no_create': True}" placeholder="Ditunjuk manajer"/>
+                                    <field name="days" width="110px"/>
+                                    <field name="group_ids" widget="many2many_tags" options="{'no_create': True}" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Kesiapan Produk" name="readiness">
+                            <group>
+                                <group string="Penghitungan"><field name="track_readiness"/></group>
+                                <group string="Yang Wajib Ada" invisible="not track_readiness"><field name="need_photo"/><field name="need_spec"/><field name="need_description"/><field name="need_datasheet"/></group>
+                            </group>
+                            <p class="text-muted">Status produk selalu diperiksa: hanya yang Disetujui atau Aktif, dan tidak diblokir, yang bisa siap tampil.</p>
+                            <separator string="Kategori dengan syarat sendiri" invisible="not track_readiness"/>
+                            <field name="rule_ids" nolabel="1" invisible="not track_readiness">
+                                <list editable="bottom"><field name="categ_id" options="{'no_create': True}"/><field name="need_photo"/><field name="need_spec"/><field name="need_description"/><field name="need_datasheet"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.server">
+        <field name="name">Pengaturan ClickPublish</field>
+        <field name="model_id" ref="model_clickerp_publish_policy"/>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_creative.group_pi_creative_manager'), ref('clickerp_pi_content.group_pi_content_manager')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+    </record>
+</odoo>

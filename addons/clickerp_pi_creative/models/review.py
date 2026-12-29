@@ -4,7 +4,7 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 CREATIVE = 'clickerp_pi_core.group_pi_creative'
 
@@ -39,18 +39,17 @@ class AssetComment(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, {'state', 'resolved_by', 'author_id'})
         for vals in vals_list:
-            if not is_internal(self.env):
-                vals.pop('state', None)
-                vals.pop('resolved_by', None)
-                vals.pop('author_id', None)
             doc = self.env['clickerp.documents.document'].browse(vals.get('document_id'))
             if doc and not vals.get('version_id'):
                 vals['version_id'] = doc.sudo().version_ids.sorted('id')[-1:].id or False
             for key in ('pos_x', 'pos_y'):
                 if vals.get(key) is not None:
                     vals[key] = min(max(vals[key], 0.0), 100.0)
-        recs = super().create(vals_list)
+        recs = super(AssetComment, model).create(vals_list).with_env(self.env)
         for rec in recs:
             rec.document_id.message_post(body=self.env._('Komentar review pada versi %(v)s: %(b)s', v=rec.version_no, b=rec.body[:200]))
         return recs

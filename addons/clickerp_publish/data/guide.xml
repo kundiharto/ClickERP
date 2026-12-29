@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Konten dan halaman website: statusnya mengikuti hasilnya -->
+    <record id="guide_content_wait" model="clickerp.guide.rule">
+        <field name="code">guide_publish_content_wait</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'brief_ready'), ('result_kind', '=', 'content')]</field>
+        <field name="level">action</field>
+        <field name="title">Kontennya belum mulai ditulis</field>
+        <field name="body">Permintaan ini tidak punya persetujuan sendiri. Statusnya mengikuti kontennya.</field>
+        <field name="steps">Klik “Buka Konten”, lalu mulai menulis di sana.</field>
+        <field name="highlight_buttons">action_open_contents</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>
+    </record>
+    <record id="guide_content_run" model="clickerp.guide.rule">
+        <field name="code">guide_publish_content_run</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('in_production', 'review', 'approved')), ('result_kind', '=', 'content')]</field>
+        <field name="level">info</field>
+        <field name="title">Mengikuti kontennya</field>
+        <field name="body">Selesai sendiri begitu versi kontennya tayang. Pemohon langsung dikabari.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
+    </record>
+    <record id="guide_web_wait" model="clickerp.guide.rule">
+        <field name="code">guide_publish_web_wait</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'brief_ready'), ('result_kind', '=', 'publication')]</field>
+        <field name="level">action</field>
+        <field name="title">Website tujuannya belum ditetapkan</field>
+        <field name="body">Bila dibiarkan kosong, permintaan selesai setelah semua produknya tayang di salah satu website.</field>
+        <field name="steps">Klik “Tetapkan Rencana Tampil”, lalu pilih websitenya.
+Tayangkan halamannya dan catat alamatnya di Produk × Website, atau terbitkan kontennya.</field>
+        <field name="highlight_buttons">action_plan_websites</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
+        <field name="actor_group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>
+    </record>
+    <record id="guide_web_run" model="clickerp.guide.rule">
+        <field name="code">guide_publish_web_run</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'in_production'), ('result_kind', '=', 'publication')]</field>
+        <field name="level">info</field>
+        <field name="title">Menunggu semua produknya tayang</field>
+        <field name="body">Selesai sendiri begitu halaman setiap produk dicatat tayang di website tujuannya.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
+    </record>
+    <record id="guide_follow_done" model="clickerp.guide.rule">
+        <field name="code">guide_publish_follow_done</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'delivered'), ('result_kind', '!=', 'asset')]</field>
+        <field name="level">success</field>
+        <field name="title">Hasilnya sudah tayang</field>
+        <field name="body">Pemohon sudah dikabari.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
+    </record>
+
+    <!-- Pemohon -->
+    <record id="guide_mine_wait" model="clickerp.guide.rule">
+        <field name="code">guide_publish_mine_wait</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('new', 'brief_ready')), ('requester_id', '=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Permintaan Anda sudah diterima</field>
+        <field name="body">Anda dikabari saat hasilnya selesai. Ada yang perlu ditambahkan? Tulis pesan di bawah.</field>
+    </record>
+    <record id="guide_mine_run" model="clickerp.guide.rule">
+        <field name="code">guide_publish_mine_run</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', 'in', ('in_production', 'review', 'revision', 'approved')), ('requester_id', '=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Permintaan Anda sedang dikerjakan</field>
+        <field name="body">Hasilnya muncul di halaman ini setelah disetujui atau tayang.</field>
+    </record>
+    <record id="guide_mine_done" model="clickerp.guide.rule">
+        <field name="code">guide_publish_mine_done</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'delivered'), ('requester_id', '=', uid)]</field>
+        <field name="level">success</field>
+        <field name="title">Permintaan Anda sudah selesai</field>
+        <field name="body">Hasilnya ada di bagian Hasil.</field>
+    </record>
+    <record id="guide_mine_cancelled" model="clickerp.guide.rule">
+        <field name="code">guide_publish_mine_cancelled</field><field name="model_id" ref="clickerp_pi_creative.model_pi_creative_request"/><field name="scope">record</field>
+        <field name="domain">[('state', '=', 'cancelled'), ('requester_id', '=', uid)]</field>
+        <field name="level">info</field>
+        <field name="title">Permintaan Anda dibatalkan</field>
+        <field name="body">Alasannya biasanya tertulis di pesan. Masih perlu? Minta lagi dari dokumen asalnya.</field>
+    </record>
+
+    <!-- Kesiapan produk -->
+    <record id="guide_ready" model="clickerp.guide.rule">
+        <field name="code">guide_publish_ready</field><field name="model_id" ref="model_clickerp_product_readiness"/><field name="scope">record</field>
+        <field name="domain">[('ready', '=', True)]</field>
+        <field name="level">success</field>
+        <field name="title">Produk ini siap tampil</field>
+        <field name="body">Tetapkan website mana yang menampilkannya.</field>
+    </record>
+    <record id="guide_lacking" model="clickerp.guide.rule">
+        <field name="code">guide_publish_lacking</field><field name="model_id" ref="model_clickerp_product_readiness"/><field name="scope">record</field>
+        <field name="domain">[('ready', '=', False)]</field>
+        <field name="level">info</field>
+        <field name="title">Masih ada syarat yang kurang</field>
+        <field name="body">Tiap baris menyebut siapa yang melengkapinya. Hasilnya dihitung lagi sendiri setelah datanya berubah.</field>
+    </record>
+</odoo>

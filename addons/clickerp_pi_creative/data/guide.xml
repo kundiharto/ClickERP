@@ -241,7 +241,7 @@ Unggah versi baru bila perlu, atau klik “Tandai Sudah Diperiksa”.</field>
         <field name="model_id" search="[('model', '=', 'clickerp.documents.document')]"/>
         <field name="scope">record</field>
         <field name="level">action</field>
-        <field name="domain">[('pi_is_asset', '=', True), ('pi_creative_state', 'in', ('draft', 'rejected')), ('pi_request_id', '=', False), ('pi_spec_stale', '=', False)]</field>
+        <field name="domain">[('pi_is_asset', '=', True), ('pi_creative_state', 'in', ('draft', 'rejected')), '|', ('pi_request_id', '=', False), ('pi_request_id.state', 'in', ('approved', 'delivered', 'cancelled')), ('pi_spec_stale', '=', False)]</field>
         <field name="title">Aset kreatif masih draf</field>
         <field name="body">Aset harus disetujui Manajer Kreatif sebelum dipakai. Aset yang memuat harga harus menyematkan versi penawaran aktif.</field>
         <field name="steps">Pilih produk yang ditampilkan.

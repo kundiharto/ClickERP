@@ -6,7 +6,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import format_date
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, pi_timezone, utc_to_local
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed, pi_timezone, utc_to_local
 
 from .approval import MANAGER
 
@@ -73,15 +73,15 @@ class Catalog(models.Model):
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
+        if not is_internal(self.env):
+            model, vals_list = sealed(self, vals_list, SYSTEM_FIELDS)
         for vals in vals_list:
-            if not is_internal(self.env):
-                for key in SYSTEM_FIELDS:
-                    vals.pop(key, None)
             if not vals.get('name') or vals.get('name') == 'Baru':
                 vals['name'] = self.env['ir.sequence'].next_by_code('pi.catalog') or 'Baru'
             if vals.get('kind') == 'price_list':
                 vals['with_prices'] = True
-        return super().create(vals_list)
+        return super(Catalog, model).create(vals_list).with_env(self.env)
 
     def write(self, vals):
         if not is_internal(self.env):

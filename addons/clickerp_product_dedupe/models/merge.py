@@ -60,6 +60,7 @@ MOVE = [
 # Bidang daftar produk pada dokumen dan aturan: produk lama diganti dengan yang dipertahankan.
 MOVE_LISTS = [
     ('clickerp.documents.document', 'pi_product_ids'), ('clickerp.knowledge.article', 'pi_product_ids'), ('pi.content', 'product_ids'),
+    ('pi.creative.request', 'product_ids'), ('pi.catalog', 'product_ids'),
     ('product.template', 'optional_product_ids'), ('clickerp.quality.point', 'product_ids'), ('marketing.campaign', 'event_product_ids'),
     ('loyalty.rule', 'product_ids'), ('loyalty.reward', 'discount_product_ids'),
 ]
@@ -67,6 +68,8 @@ OWN_LISTS = ['product_tag_ids', 'optional_product_ids', 'route_ids', 'uom_ids', 
 # Isian kosong pada produk yang dipertahankan dilengkapi dari produk lama.
 FILL = ['default_code', 'barcode', 'pi_part_number', 'pi_brand', 'pi_model', 'pi_manufacturer_id', 'description_sale', 'description_purchase',
         'description', 'weight', 'volume', 'image_1920']
+# Isi spesifikasi yang dibandingkan. Sejalan berarti tidak ada atribut yang nilainya bertentangan.
+SPEC_VALUES = ['value_number', 'value_min', 'value_max', 'value_text', 'value_enum', 'value_bool', 'accuracy', 'resolution', 'operating_condition']
 HISTORY = [('sale.order.line', 'product_id'), ('purchase.order.line', 'product_id'), ('account.move.line', 'product_id'), ('stock.move', 'product_id')]
 
 
@@ -84,7 +87,7 @@ class MergeBase(models.AbstractModel):
         Yang ditolak aturan atau sudah ada padanannya dibiarkan di data lama, tidak pernah dihapus."""
         if model not in self.env or fname not in self.env[model]._fields:
             return
-        Model = self.env[model].sudo().with_context(active_test=False, tracking_disable=True, mail_notrack=True, pi_no_dedupe=True)
+        Model = self.env[model].sudo().with_context(active_test=False, tracking_disable=True, mail_notrack=True, pi_no_dedupe=True, pi_skip_revision=True)
         label = self.env['ir.model']._get(model).name
         for record in Model.search([(fname, '=', old.id), *domain]):
             name = record.display_name or label
@@ -119,6 +122,11 @@ class MergeBase(models.AbstractModel):
                 kept[label].append(record.display_name)
 
     @api.model
+    def _effects(self, winner, loser):
+        """Akibat di luar data yang dipindahkan, untuk dibaca sebelum menggabungkan dan disimpan di jejaknya."""
+        return []
+
+    @api.model
     def _summary(self, groups):
         lines = []
         for label, names in groups.items():
@@ -142,7 +150,7 @@ class MergeBase(models.AbstractModel):
     def _post(self, winner, loser, log):
         parts = [self.env._('"%s" digabung ke data ini oleh %s.', loser.name, self.env.user.name)]
         for title, text in ((self.env._('Dipindahkan'), log.moved), (self.env._('Stok'), log.stock), (self.env._('Dilengkapi'), log.filled),
-                            (self.env._('Tetap di data lama'), log.kept)):
+                            (self.env._('Tetap di data lama'), log.kept), (self.env._('Yang ikut berubah'), log.effects)):
             if text:
                 parts.append(f'{title}:\n{text}')
         body = Markup('<br/><br/>').join(Markup('<br/>').join(part.split('\n')) for part in parts)
@@ -253,9 +261,47 @@ class ProductMerge(models.AbstractModel):
             out.append(env._('"%s" dinilai per nomor seri atau lot dan masih punya stok. Habiskan stoknya dulu.', loser.name))
         return out
 
+    # ------------------------------------------------------------------ akibat
+    @api.model
+    def _spec_conflicts(self, winner, loser):
+        """Nama atribut yang nilainya bertentangan. Atribut yang hanya dimiliki satu produk bukan pertentangan."""
+        if 'pi.product.spec' not in self.env:
+            return []
+        mine, theirs = ({spec.attribute_id: tuple(spec[f] or False for f in SPEC_VALUES) for spec in self.env['pi.product.spec'].sudo().search(
+            [('product_tmpl_id', '=', product.id), ('filled', '=', True)])} for product in (winner, loser))
+        return [attribute.name for attribute, value in theirs.items() if attribute in mine and mine[attribute] != value]
+
+    def _compiled_catalogs(self, loser):
+        return self.env['pi.catalog'].sudo().search([('state', '=', 'compiled'), ('line_ids.product_tmpl_id', '=', loser.id)]) if 'pi.catalog' in self.env else []
+
+    def _spec_assets(self, loser):
+        """Brosur dan materi lain yang memuat angka teknis produk ini."""
+        Document = self.env.get('clickerp.documents.document')
+        if Document is None or 'pi_spec_stale' not in Document._fields:
+            return []
+        return Document.sudo().search([('pi_product_ids', 'in', loser.id), ('pi_asset_type_id.spec_sensitive', '=', True), ('pi_creative_state', '!=', 'retired')])
+
+    @api.model
+    def _effects(self, winner, loser):
+        env, out = self.env, []
+        Page = env.get('pi.product.website')
+        if Page is not None and hasattr(Page, '_merge_effects'):
+            out += Page._merge_effects(winner, loser)
+        if catalogs := self._compiled_catalogs(loser):
+            out.append(env._('Katalog ini kembali ke Draf dan harus disusun ulang: %s.', ', '.join(catalogs.mapped('display_name'))))
+        if conflicts := self._spec_conflicts(winner, loser):
+            out.append(env._('Spesifikasinya berbeda pada %(a)s. Yang berlaku nilai dari "%(p)s".', a=', '.join(conflicts), p=winner.name))
+            contents = env['pi.content'].sudo().search([('product_ids', 'in', loser.id), ('state', '!=', 'archived')]) if 'pi.content' in env else []
+            if contents:
+                out.append(env._('Konten yang harus ditinjau ulang: %s.', ', '.join(f'"{title}"' for title in contents.mapped('title'))))
+            if assets := self._spec_assets(loser):
+                out.append(env._('Aset yang harus diperiksa sebelum dipakai lagi: %s.', ', '.join(assets.mapped('name'))))
+        return out
+
     # ------------------------------------------------------------------ pelaksanaan
     def _merge(self, winner, loser):
         moved, kept, filled = defaultdict(list), defaultdict(list), []
+        effects, same, outdated = self._effects(winner, loser), not self._spec_conflicts(winner, loser), self._spec_assets(loser)
         old, new = self._variant(loser), self._variant(winner)
         stock, value_note = self._transfer_stock(winner, loser)
         self._move_drafts(old, new, moved)
@@ -267,6 +313,13 @@ class ProductMerge(models.AbstractModel):
             is_variant = model in self.env and fname in self.env[model]._fields and self.env[model]._fields[fname].comodel_name == 'product.product'
             self._move_list(model, fname, old if is_variant else loser, new if is_variant else winner, moved, kept)
         self._move_documents(loser, winner, old, new, moved)
+        self._move_files(loser, winner, old, new, moved, kept)
+        self._reset_catalogs(winner, loser)
+        self._fold_pages(loser, winner, moved, kept)
+        if outdated and not same:
+            internal(outdated).write({'pi_spec_stale': True, 'pi_spec_stale_revision': winner.pi_spec_revision})
+        if 'pi.content' in self.env and hasattr(self.env['pi.content'], '_merge_snapshots'):
+            self.env['pi.content']._merge_snapshots(winner, loser, same)
         for fname in OWN_LISTS:
             if fname not in winner._fields:
                 continue
@@ -285,7 +338,7 @@ class ProductMerge(models.AbstractModel):
             values['barcode'] = False
         internal(loser).with_context(pi_no_dedupe=True).write(values)
         if take:
-            winner.with_context(pi_no_dedupe=True).write({f: v.id if isinstance(v, models.BaseModel) else v for f, v in take.items()})
+            internal(winner).with_context(pi_no_dedupe=True, pi_skip_revision=True).write({f: v.id if isinstance(v, models.BaseModel) else v for f, v in take.items()})
             filled = [winner._fields[f]._description_string(self.env) for f in take]
         for company, cost in costs.items():
             winner.with_company(company).standard_price = cost
@@ -300,7 +353,10 @@ class ProductMerge(models.AbstractModel):
         log = self.env['clickerp.merge.log'].create({
             'kind': 'product', 'winner_name': winner.name, 'winner_ref': winner.id, 'loser_name': loser.name, 'loser_ref': loser.id,
             'user_id': self.env.user.id, 'moved': self._summary(moved), 'stock': '\n'.join(stock) or False, 'stock_value': '\n'.join(value_note) or False,
-            'kept': '\n'.join(filter(None, [self._summary(kept), *note, *history])) or False, 'filled': ', '.join(filled) or False})
+            'kept': '\n'.join(filter(None, [self._summary(kept), *note, *history])) or False, 'filled': ', '.join(filled) or False,
+            'effects': '\n'.join(effects) or False})
+        if hasattr(winner, '_pi_dossier_refresh'):
+            winner._pi_dossier_refresh()
         self._post(winner, loser, log)
         winner._pi_refresh_eligibility()
         return log
@@ -348,6 +404,37 @@ class ProductMerge(models.AbstractModel):
             if documents:
                 documents.write({'res_id': target.id})
                 moved[self.env._('Dokumen produk')] += documents.mapped('name')
+
+    def _move_files(self, loser, winner, old, new, moved, kept):
+        """Datasheet, manual, dan sertifikat di Dokumen tertaut lewat model dan nomor, bukan lewat bidang produk."""
+        for source, target in ((loser, winner), (old, new)):
+            self._move_field('clickerp.documents.document', 'res_id', [('res_model', '=', source._name)], source, target, moved, kept)
+
+    def _reset_catalogs(self, winner, loser):
+        """Katalog yang sudah disusun tetapi belum dirilis masih memuat produk lama di isinya, jadi harus disusun ulang."""
+        for catalog in self._compiled_catalogs(loser):
+            internal(catalog).write({'state': 'draft'})
+            catalog.message_post(body=self.env._('"%(a)s" digabung ke "%(b)s". Klik "Susun" lagi sebelum dirilis.', a=loser.name, b=winner.name))
+
+    def _fold_pages(self, loser, winner, moved, kept):
+        """Halaman website yang bentrok disatukan. Alamat yang tidak dipakai lagi masuk Riwayat Alamat, bukan hilang."""
+        Page = self.env.get('pi.product.website')
+        if Page is None or not hasattr(Page, '_fold_into'):
+            return
+        Page, label = Page.sudo(), self.env['ir.model']._get(Page._name).name
+        for page in Page.search([('product_tmpl_id', '=', loser.id)]):
+            keeper = Page.search([('product_tmpl_id', '=', winner.id), ('website_id', '=', page.website_id.id)], limit=1)
+            if not keeper:
+                continue
+            name, lost = page.display_name, page._fold_into(keeper)
+            if name in kept[label]:
+                kept[label].remove(name)
+            moved[label].append(f'{name} → {keeper.display_name}')
+            if lost:
+                kept[self.env._('Alamat lama di Riwayat Alamat')].append(lost)
+        if not kept[label]:
+            del kept[label]
+        Page.search([('product_tmpl_id', '=', winner.id)])._apply_exclusion()
 
     # ------------------------------------------------------------------ stok
     def _stock_value(self, products, company):

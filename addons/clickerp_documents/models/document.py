@@ -239,6 +239,11 @@ class Document(models.Model):
                     rec.message_post(body=self.env._('File diunggah untuk permintaan ini.'))
         return res
 
+    @api.model
+    def _public_folder_domain(self, folder):
+        """Isi folder yang ikut terbuka lewat tautan publik foldernya. Modul lain boleh mempersempitnya."""
+        return [('folder_id', '=', folder.id), ('access_internal', '!=', 'none'), ('type', '!=', 'request'), ('follow_source', '=', False)]
+
     # ------------------------------------------------------------------ versi
     def _add_version(self):
         self.ensure_one()

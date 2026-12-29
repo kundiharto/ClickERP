@@ -24,6 +24,10 @@
             <field name="code">content.publication.due</field><field name="name">Terbitkan di website: {name}</field><field name="description">Jadwal terbit {name} sudah tiba. Tayangkan halamannya, isi URL, lalu klik Catat Terbit.</field>
             <field name="project_id" ref="project_content"/><field name="assignee_mode">owner</field><field name="deadline_days">1</field><field name="priority">1</field>
         </record>
+        <record id="tpl_content_held" model="pi.creative.task.template">
+            <field name="code">content.publication.held</field><field name="name">Jadwal terbit tertahan: {name}</field><field name="description">Jadwal terbit {name} sudah tiba tetapi belum boleh tayang. Buka publikasinya, baca alasannya, lalu bereskan atau ubah jadwalnya.</field>
+            <field name="project_id" ref="project_content"/><field name="assignee_mode">owner</field><field name="deadline_days">1</field><field name="priority">1</field>
+        </record>
         <record id="tpl_content_broken" model="pi.creative.task.template">
             <field name="code">content.link.broken</field><field name="name">Perbaiki tautan rusak: {name}</field><field name="description">Halaman {name} tidak dapat dibuka. Perbaiki halaman atau URL-nya, lalu klik Periksa Sekarang.</field>
             <field name="project_id" ref="project_content"/><field name="assignee_mode">owner</field><field name="deadline_days">2</field><field name="priority">1</field>

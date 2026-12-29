@@ -2,7 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 TECHNICAL = 'clickerp_pi_core.group_pi_technical'
 VALUE_FIELDS = {'value_number', 'value_min', 'value_max', 'value_text', 'value_enum', 'value_bool', 'accuracy', 'resolution',
@@ -174,11 +174,10 @@ class ProductSpec(models.Model):
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
     def create(self, vals_list):
+        model = self
         if not is_internal(self.env):
-            for vals in vals_list:
-                for protected in ('verified', 'verified_by', 'verified_at'):
-                    vals.pop(protected, None)
-        records = super().create(vals_list)
+            model, vals_list = sealed(self, vals_list, {'verified', 'verified_by', 'verified_at'})
+        records = super(ProductSpec, model).create(vals_list).with_env(self.env)
         # baris kosong (disiapkan untuk diisi) belum mengubah spesifikasi produk
         records.filtered('filled')._after_change(self.env._('Spesifikasi ditambahkan'))
         return records
@@ -201,6 +200,8 @@ class ProductSpec(models.Model):
         return res
 
     def _after_change(self, reason):
+        if is_internal(self.env) and self.env.context.get('pi_skip_revision'):
+            return
         for product in self.product_tmpl_id:
             names = ', '.join(self.filtered(lambda r, p=product: r.product_tmpl_id == p).attribute_id.mapped('name'))
             product._pi_spec_changed('%s: %s' % (reason, names))

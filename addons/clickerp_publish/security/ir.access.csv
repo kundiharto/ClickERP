@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+access_request_requester,service.request.requester,pi.creative.request,base.group_user,r,"[('requester_id', '=', user.id)]"
+access_request_content,service.request.content,pi.creative.request,clickerp_pi_core.group_pi_content,ru,"[('result_kind', '!=', 'asset')]"
+limit_draft_asset,Aset yang belum disetujui dan bahan permintaan hanya untuk tim Produk,clickerp.documents.document,,rud,"[] if user.has_group('clickerp_pi_core.group_pi_user') or user.has_group('clickerp_documents.group_documents_manager') else ['|', ('viewer_ids', '=', user.id), '&', ('service_source', '=', False), '|', ('pi_creative_state', '=', 'approved'), '&', ('pi_is_asset', '=', False), ('pi_request_id', '=', False)]"
+access_policy_creative,publish.policy.creative,clickerp.publish.policy,clickerp_pi_creative.group_pi_creative_manager,ru,
+access_policy_content,publish.policy.content,clickerp.publish.policy,clickerp_pi_content.group_pi_content_manager,ru,
+access_policy_company,publish.policy.company,clickerp.publish.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_service_user,publish.service.user,clickerp.publish.service,base.group_user,r,
+access_service_creative,publish.service.creative,clickerp.publish.service,clickerp_pi_creative.group_pi_creative_manager,ru,
+access_service_content,publish.service.content,clickerp.publish.service,clickerp_pi_content.group_pi_content_manager,ru,
+access_service_company,publish.service.company,clickerp.publish.service,,crud,"[('company_id', 'in', company_ids)]"
+access_readiness_rule_creative,publish.readiness.rule.creative,clickerp.publish.readiness.rule,clickerp_pi_creative.group_pi_creative_manager,crud,
+access_readiness_rule_content,publish.readiness.rule.content,clickerp.publish.readiness.rule,clickerp_pi_content.group_pi_content_manager,crud,
+access_readiness_rule_company,publish.readiness.rule.company,clickerp.publish.readiness.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_readiness_user,product.readiness.user,clickerp.product.readiness,clickerp_pi_core.group_pi_user,r,
+access_readiness_company,product.readiness.company,clickerp.product.readiness,,crud,"[('company_id', 'in', company_ids)]"
+access_readiness_mark_company,product.readiness.mark.company,clickerp.product.readiness.mark,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_service_wizard,service.request.wizard,clickerp.service.request,base.group_user,cru,"[('create_uid', '=', user.id)]"
+access_plan_wizard,publish.plan.wizard,clickerp.publish.plan,clickerp_pi_core.group_pi_content,cru,"[('create_uid', '=', user.id)]"

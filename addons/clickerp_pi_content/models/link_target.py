@@ -2,12 +2,15 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
-from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
+
+from .website import LIVE  # noqa: F401  (dipakai bersama modul konten)
 
 CONTENT = 'clickerp_pi_core.group_pi_content'
 CHECK_FIELDS = {'http_status', 'last_checked_at', 'last_error', 'fail_count'}
 HARD_FAILS_NEEDED = 1
 SOFT_FAILS_NEEDED = 2
+UNCHECKED = {'fail_count': 0, 'last_checked_at': False, 'http_status': 0, 'last_error': False}   # alamat baru belum pernah diperiksa
 
 
 class LinkTarget(models.AbstractModel):
@@ -46,6 +49,21 @@ class LinkTarget(models.AbstractModel):
             'http_status': result['status'], 'result': result['kind'], 'error': result['error'] or False,
             'duration_ms': result['duration_ms'], 'company_id': self.company_id.id or self.env.company.id})
 
+    def action_change_url(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Ganti Alamat'), 'res_model': 'pi.url.change.wizard', 'view_mode': 'form', 'target': 'new',
+                'context': {'default_publication_id' if self._name == 'pi.publication' else 'default_mapping_id': self.id}}
+
+    def _change_url(self, new_url, kind, reason=False):
+        """Pindahkan alamatnya dengan sengaja (tombol "Ganti Alamat"); alamat lamanya tercatat."""
+        self.ensure_one()
+        self.check_access('write')
+        if self._name == 'pi.product.website':
+            self.website_id._refuse_clash(new_url, product=self.product_tmpl_id)
+        old_url = self.url
+        internal(self.sudo()).write({'url': new_url, **UNCHECKED, **({'broken': False} if 'broken' in self._fields else {})})
+        self.env['pi.url.history']._record(self, old_url, new_url, kind, reason)
+
     def action_recheck(self):
         self.check_access('read')
         if not (self.env.su or self.env.user.has_group(CONTENT)):
@@ -66,6 +84,7 @@ class ProductWebsite(models.Model):
     website_id = fields.Many2one('pi.website', 'Website', required=True, ondelete='restrict', index=True)
     intent = fields.Selection([('publish', 'Harus tampil di website ini'), ('do_not_publish', 'Jangan ditampilkan di sini')], 'Rencana',
                               default='publish', required=True, help='"Harus tampil" menjadikan website ini target: bila belum ada URL atau publikasi, sistem mengingatkan.')
+    intent_reason = fields.Char('Alasan', help='Mengapa produk ini tidak boleh tampil di website ini. Ikut disebut saat publikasinya ditahan.')
     slug = fields.Char('Slug', help='Bagian akhir alamat yang direncanakan.')
     link_state = fields.Selection([('none', 'Belum ada URL'), ('unchecked', 'Belum diperiksa'), ('ok', 'Tautan sehat'), ('broken', 'Tautan rusak')],
                                   'Status Tautan', compute='_compute_link_state', store=True, index=True)
@@ -87,20 +106,98 @@ class ProductWebsite(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not is_internal(self.env):
-            vals_list = [{k: v for k, v in vals.items() if k not in CHECK_FIELDS | {'broken'}} for vals in vals_list]
-        return super().create(vals_list)
+        if is_internal(self.env):
+            return super().create(vals_list)
+        model, vals_list = sealed(self, vals_list, CHECK_FIELDS | {'broken', 'link_state'})
+        records = super(ProductWebsite, model).create(vals_list).with_env(self.env)
+        for rec in records:
+            rec.website_id._refuse_clash(rec.url, product=rec.product_tmpl_id)
+        records._apply_exclusion()
+        return records
 
     def write(self, vals):
         if not is_internal(self.env):
             if (CHECK_FIELDS | {'broken'}) & set(vals):
                 raise AccessError(self.env._('Status tautan diisi oleh pemeriksa tautan, bukan diedit langsung.'))
+            before = [(rec, rec.url, rec.website_id, rec.product_tmpl_id, rec.intent == 'do_not_publish') for rec in self]
+            res = super().write(vals)
             if 'url' in vals or 'website_id' in vals:
-                vals = dict(vals)
-                res = super().write(vals)
-                internal(self).write({'broken': False, 'fail_count': 0, 'http_status': 0, 'last_checked_at': False, 'last_error': False})
-                return res
+                internal(self).write({'broken': False, **UNCHECKED})
+                for rec, url, website, _product, _excluded in before:
+                    if url != rec.url:
+                        rec.website_id._refuse_clash(rec.url, product=rec.product_tmpl_id)
+                    self.env['pi.url.history']._record(rec, url, rec.url, 'edited', website=website)
+            if {'intent', 'intent_reason', 'product_tmpl_id', 'website_id'} & set(vals):
+                self._release_exclusion(before)
+                self._apply_exclusion()
+            return res
         return super().write(vals)
+
+    def unlink(self):
+        before = [(rec, rec.url, rec.website_id, rec.product_tmpl_id, rec.intent == 'do_not_publish') for rec in self]
+        for rec, url, website, _product, _excluded in before:
+            self.env['pi.url.history']._record(rec, url, False, 'removed', website=website)
+        res = super().unlink()
+        self._release_exclusion(before)
+        return res
+
+    # ------------------------------------------------------------------ rencana "Jangan ditampilkan di sini"
+    def _exclusion(self):
+        """Kalimat larangannya, atau False."""
+        self.ensure_one()
+        if self.intent != 'do_not_publish':
+            return False
+        reason = f' ({self.intent_reason})' if self.intent_reason else ''
+        return self.env._('Produk "%(p)s" tidak boleh ditampilkan di %(w)s%(r)s. Bila sekarang boleh, ubah "Rencana" di Halaman Produk per Website.',
+                          p=self.product_tmpl_id.name, w=self.website_id.name, r=reason)
+
+    @api.model
+    def _excluded(self, products, websites):
+        """Larangan tampil untuk produk dan website ini, satu kalimat per pasangan."""
+        rows = self.sudo().search([('product_tmpl_id', 'in', products.ids), ('website_id', 'in', websites.ids), ('intent', '=', 'do_not_publish')])
+        return [row._exclusion() for row in rows]
+
+    def _apply_exclusion(self):
+        """Halaman yang tayang diminta ditarik, dan yang terjadwal diberi tahu sebabnya."""
+        Publication = self.env['pi.publication'].sudo()
+        for rec in self.sudo().filtered(lambda r: r.intent == 'do_not_publish'):
+            found = Publication.search([('website_id', '=', rec.website_id.id), ('content_id.product_ids', 'in', rec.product_tmpl_id.id)])
+            found.filtered(lambda p: p.state in ('published', 'stale', 'broken'))._request_unpublish(rec._exclusion(), excluded=True)
+            waiting = found.filtered(lambda p: p.state == 'scheduled')
+            internal(waiting).write({'block_reason': rec._exclusion(), 'excluded': True})
+
+    def _release_exclusion(self, before):
+        for _rec, _url, website, product, excluded in before:
+            if excluded:
+                self.env['pi.publication'].sudo().search([
+                    ('website_id', '=', website.id), ('content_id.product_ids', 'in', product.id), ('excluded', '=', True)])._release_exclusion()
+
+    @api.model
+    def _merge_effects(self, winner, loser):
+        """Akibat menggabungkan `loser` ke `winner` bagi halaman website: larangan yang ikut pindah dan halaman yang akan diminta ditarik."""
+        rows = self.sudo().search([('product_tmpl_id', 'in', (winner | loser).ids), ('intent', '=', 'do_not_publish')])
+        own = rows.filtered(lambda r: r.product_tmpl_id == winner).website_id
+        out = [self.env._('Larangan tampil di %(w)s%(r)s ikut berlaku untuk "%(p)s".', w=row.website_id.name, p=winner.name,
+                          r=f' ({row.intent_reason})' if row.intent_reason else '') for row in rows if row.website_id not in own]
+        live = self.env['pi.publication'].sudo().search([
+            ('website_id', 'in', rows.website_id.ids), ('content_id.product_ids', 'in', (winner | loser).ids), ('state', 'in', ('published', 'stale', 'broken'))])
+        if live:
+            out.append(self.env._('Halaman tayang ini akan diminta ditarik: %s.', ', '.join(live.mapped('display_name'))))
+        return out
+
+    def _fold_into(self, keeper):
+        """Produk digabung dan keduanya sudah punya baris di website ini: satukan ke `keeper`. Baris ini dikosongkan, tidak dihapus.
+        Mengembalikan alamat yang tidak dipakai lagi (kini di Riwayat Alamat), atau False."""
+        self.ensure_one()
+        lost = self.url if keeper.url and keeper.url != self.url else False
+        values = {f: self[f] for f in ('url', 'slug', 'note') if self[f] and not keeper[f]}
+        if self.intent == 'do_not_publish' and keeper.intent != 'do_not_publish':   # larangan yang ditulis orang mengalahkan rencana bawaan
+            values.update(intent='do_not_publish', intent_reason=self.intent_reason)
+        self.env['pi.url.history']._record(keeper, lost, keeper.url, 'merged', self.env._('Milik "%s" sebelum digabung', self.product_tmpl_id.name))
+        internal(self).write({'url': False, 'broken': False, **UNCHECKED, 'intent': 'do_not_publish',
+                              'intent_reason': self.env._('Digabung ke "%s"', keeper.product_tmpl_id.name)})
+        internal(keeper).write(values)
+        return lost
 
     def _apply_check(self, result):
         super()._apply_check(result)

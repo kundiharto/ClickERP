@@ -6,8 +6,7 @@ from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 
-@tagged('post_install', '-at_install')
-class TestProductMerge(TransactionCase):
+class MergeCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
@@ -63,6 +62,10 @@ class TestProductMerge(TransactionCase):
         variants = self.env['product.product'].with_context(active_test=False).browse([p.with_context(active_test=False).product_variant_ids.id for p in products])
         variants.invalidate_recordset()
         return sum(variants.mapped('total_value'))
+
+
+@tagged('post_install', '-at_install')
+class TestProductMerge(MergeCommon):
 
     def test_drafts_move_and_history_stays(self):
         draft, sent = self.order(self.b), self.order(self.b)

@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 118" src="https://img.shields.io/badge/Modul-118-6552c8?style=flat-square">
+<img alt="Modul: 119" src="https://img.shields.io/badge/Modul-119-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,8 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 22.45 WIB | **Minta foto, brosur, atau halaman website dari dokumen mana pun.** Data produknya ikut terkirim, dan pemohon dikabari saat selesai. Kesiapan produk dan keadaannya di tiap website terlihat di ClickPublish. [Panduan](docs/modul/clickpublish.md) |
+| 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
 | 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
 | 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
 | 29 Desember 2026, 21.20 WIB | **Riwayat klaim dan biaya garansi.** Kerusakan berulang ditandai, ketentuannya jelas, dan pelanggan bisa melihat alatnya sendiri di portal. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
@@ -30,8 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 12.13 WIB | **Terlihat siapa yang masih sanggup menerima prospek.** Beban, ketersediaan, dan indeks performa tiap sales dihitung dari dokumen yang ada. Sales hanya melihat miliknya. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
 | 29 Desember 2026, 11.19 WIB | **Proyek tender tercatat sejak ditemukan.** Permintaan dari pemenangnya dicocokkan dengan proyek yang terdaftar, penerimanya tetap melayani, dan penemunya tidak hilang. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar) |
 | 29 Desember 2026, 11.19 WIB | **Kartu Garansi, kirim langsung, dan unit demo.** Garansi terdaftar sendiri dan diingatkan sebelum habis, pemasok bisa mengirim langsung ke pelanggan, dan unit yang dipinjam tidak lagi terhitung siap jual. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
-| 29 Desember 2026, 08.41 WIB | **Pelanggan punya PJ yang jelas dan terlindungi.** 14 hari setelah ditawari, 12 bulan setelah membeli. Mengganti PJ perlu persetujuan, dan komisi lama tetap milik penjualnya. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan) |
-| 29 Desember 2026, 07.43 WIB | **Kontak, penawaran, dan PO siap untuk pemakaian harian.** Beberapa nomor dan email per kontak, harga terakhir di baris penawaran, kode pelanggan otomatis, surat PO berformat perusahaan, dan garansi yang tidak terulang setelah servis. [Panduan](CHANGELOG.md) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-118 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+119 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
@@ -304,6 +304,7 @@ flowchart LR
 | **Master Pengukuran**<br><sub><code>clickerp_pi_measure</code></sub> | Merek, satuan teknis, parameter, kategori, industri, dan standar siap pakai | [Baca](docs/product-intelligence-capability.md) |
 | **Studio Komunikasi Pemasaran**<br><sub><code>clickerp_pi_creative</code></sub> | Brief kreatif, aset berversi, katalog PDF | [Baca](docs/product-intelligence-creative.md) |
 | **Jembatan Inquiry–Studio**<br><sub><code>clickerp_pi_creative_inquiry</code></sub> | Permintaan kreatif langsung dari Inquiry | [Baca](docs/product-intelligence-creative.md) |
+| **ClickPublish**<br><sub><code>clickerp_publish</code></sub> | Minta foto, brosur, artikel, atau halaman website dari dokumen mana pun, beserta kesiapan produk dan keadaannya di tiap website | [Baca](docs/modul/clickpublish.md) |
 | **Konten & Kehadiran Digital**<br><sub><code>clickerp_pi_content</code></sub> | Kalender konten, publikasi, pemeriksa tautan | [Baca](docs/product-intelligence-content.md) |
 | **Analitik**<br><sub><code>clickerp_pi_analytics</code></sub> | Metrik berdefinisi, prakiraan permintaan, anomali harga | [Baca](docs/product-intelligence-analytics.md) |
 
