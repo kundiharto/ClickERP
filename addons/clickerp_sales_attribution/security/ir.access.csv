@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+access_policy_manager,contribution.policy.manager,clickerp.contribution.policy,sales_team.group_sale_manager,ru,
+access_policy_company,contribution.policy.company,clickerp.contribution.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_kind_manager,contribution.kind.manager,clickerp.contribution.kind,sales_team.group_sale_manager,crud,
+access_kind_sales,contribution.kind.sales,clickerp.contribution.kind,sales_team.group_sale_salesman,r,
+access_kind_approver,contribution.kind.approver,clickerp.contribution.kind,group_approver,r,
+access_kind_company,contribution.kind.company,clickerp.contribution.kind,,crud,"[('company_id', 'in', company_ids)]"
+access_attribution_sales,attribution.sales,clickerp.attribution,sales_team.group_sale_salesman,r,"[('people_ids', 'in', user.ids)]"
+access_attribution_approver,attribution.approver,clickerp.attribution,group_approver,ru,
+access_attribution_payroll,attribution.payroll,clickerp.attribution,clickerp_payroll.group_payroll_user,r,
+access_attribution_company,attribution.company,clickerp.attribution,,crud,"[('company_id', 'in', company_ids)]"
+access_share_sales,attribution.share.sales,clickerp.attribution.share,sales_team.group_sale_salesman,r,"[('attribution_id.people_ids', 'in', user.ids)]"
+access_share_approver,attribution.share.approver,clickerp.attribution.share,group_approver,crud,
+access_share_payroll,attribution.share.payroll,clickerp.attribution.share,clickerp_payroll.group_payroll_user,r,
+access_share_company,attribution.share.company,clickerp.attribution.share,,crud,"[('company_id', 'in', company_ids)]"
+access_contribution_sales,contribution.sales,clickerp.contribution,sales_team.group_sale_salesman,cr,"['|', ('user_id', '=', user.id), ('attribution_id.people_ids', 'in', user.ids)]"
+access_contribution_approver,contribution.approver,clickerp.contribution,group_approver,cr,
+access_contribution_payroll,contribution.payroll,clickerp.contribution,clickerp_payroll.group_payroll_user,r,
+access_contribution_company,contribution.company,clickerp.contribution,,crud,"[('company_id', 'in', company_ids)]"

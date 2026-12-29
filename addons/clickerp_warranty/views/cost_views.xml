@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_expense_form" model="ir.ui.view">
+        <field name="name">clickerp.warranty.expense.form</field>
+        <field name="model">clickerp.warranty.expense</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0" string="Ongkos Klaim">
+                <sheet>
+                    <widget name="web_ribbon" title="Tidak Dihitung" bg_color="text-bg-secondary" invisible="active"/>
+                    <group><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="note"/><field name="amount"/><field name="date"/><field name="active" widget="boolean_toggle"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_expense_quick" model="ir.ui.view">
+        <field name="name">clickerp.warranty.expense.form.quick</field>
+        <field name="model">clickerp.warranty.expense</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form string="Ongkos Klaim">
+                <p class="text-muted">Untuk ongkos yang tidak lewat stok, misalnya ongkos kirim atau bengkel luar. Hanya catatan laporan, tidak membuat jurnal.</p>
+                <group><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="note" placeholder="Misalnya: ongkos kirim unit pengganti"/><field name="amount"/><field name="date"/></group>
+            </form>
+        </field>
+    </record>
+    <record id="view_cost_form" model="ir.ui.view">
+        <field name="name">clickerp.warranty.cost.form</field>
+        <field name="model">clickerp.warranty.cost</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0" string="Biaya Garansi">
+                <header>
+                    <button name="action_add_expense" type="object" string="Catat Ongkos" invisible="not can_add_expense"/>
+                    <button name="action_open_source" type="object" string="Buka Dokumennya" invisible="kind != 'claim'"/>
+                    <field name="cost_status" widget="badge" decoration-success="cost_status == 'known'" decoration-warning="cost_status in ('partial', 'unknown')" decoration-info="cost_status == 'open'"/>
+                </header>
+                <sheet>
+                    <field name="kind" invisible="1"/><field name="currency_id" invisible="1"/><field name="can_add_expense" invisible="1"/>
+                    <div class="alert alert-warning" role="status" invisible="not cost_note">Belum diketahui: <field name="cost_note" class="oe_inline"/>. Angka di bawah belum lengkap.</div>
+                    <div class="oe_title"><h1><field name="reference"/></h1></div>
+                    <group>
+                        <group string="Barang"><field name="product_id"/><field name="serial"/><field name="brand"/><field name="partner_id"/><field name="vendor_id"/><field name="date"/></group>
+                        <group string="Biaya" invisible="kind != 'claim'">
+                            <field name="parts_cost" invisible="not parts_cost"/><field name="service_cost" invisible="not service_cost"/><field name="replacement_cost" invisible="not replacement_cost"/><field name="other_cost" invisible="not other_cost"/>
+                            <field name="total_cost" invisible="cost_status in ('unknown', 'open') and not total_cost"/><field name="vendor_refund" invisible="not vendor_refund"/><field name="net_cost" invisible="cost_status in ('unknown', 'open') and not net_cost"/>
+                        </group>
+                        <group string="Cadangan" invisible="kind != 'sold'"><field name="sold_qty"/><field name="provision" invisible="not provision"/></group>
+                    </group>
+                    <field name="expense_ids" nolabel="1" invisible="not expense_ids"><list no_open="1"><field name="currency_id" column_invisible="1"/><field name="date"/><field name="note"/><field name="amount"/><button name="action_open" type="object" string="Buka" class="btn-link"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_cost_list" model="ir.ui.view">
+        <field name="name">clickerp.warranty.cost.list</field>
+        <field name="model">clickerp.warranty.cost</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="kind" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                <field name="date" width="95px"/><field name="reference" width="140px"/><field name="product_id"/><field name="serial" optional="hide"/><field name="partner_id" optional="show" width="150px"/>
+                <field name="brand" optional="hide"/><field name="vendor_id" optional="hide"/>
+                <field name="parts_cost" optional="hide" sum="Suku Cadang"/><field name="service_cost" optional="hide" sum="Jasa"/><field name="replacement_cost" optional="hide" sum="Unit Pengganti"/><field name="other_cost" optional="hide" sum="Ongkos Lain"/>
+                <field name="total_cost" sum="Biaya" invisible="cost_status in ('unknown', 'open') and not total_cost" width="115px"/>
+                <field name="vendor_refund" optional="show" sum="Penggantian" invisible="not vendor_refund" width="165px"/>
+                <field name="net_cost" sum="Bersih" invisible="cost_status in ('unknown', 'open') and not net_cost" width="115px"/>
+                <field name="cost_status" width="170px" widget="badge" decoration-success="cost_status == 'known'" decoration-warning="cost_status in ('partial', 'unknown')" decoration-info="cost_status == 'open'"/>
+                <field name="cost_note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_cost_pivot" model="ir.ui.view">
+        <field name="name">clickerp.warranty.cost.pivot</field>
+        <field name="model">clickerp.warranty.cost</field>
+        <field name="arch" type="xml">
+            <pivot><field name="product_id" type="row"/><field name="claim_count" type="measure"/><field name="total_cost" type="measure"/><field name="vendor_refund" type="measure"/><field name="net_cost" type="measure"/><field name="provision" type="measure"/><field name="unknown_count" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_cost_graph" model="ir.ui.view">
+        <field name="name">clickerp.warranty.cost.graph</field>
+        <field name="model">clickerp.warranty.cost</field>
+        <field name="arch" type="xml">
+            <graph type="bar"><field name="product_id"/><field name="net_cost" type="measure"/></graph>
+        </field>
+    </record>
+    <record id="view_cost_search" model="ir.ui.view">
+        <field name="name">clickerp.warranty.cost.search</field>
+        <field name="model">clickerp.warranty.cost</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/><field name="brand"/><field name="vendor_id"/><field name="partner_id" operator="child_of"/><field name="serial"/><field name="reference"/>
+                <filter name="claims" string="Klaim" domain="[('kind', '=', 'claim')]"/>
+                <filter name="incomplete" string="Biaya Belum Lengkap" domain="[('cost_status', 'in', ['unknown', 'partial'])]"/>
+                <filter name="refund_waiting" string="Menunggu Penggantian Pemasok" domain="[('refund_waiting', '=', True)]"/>
+                <separator/>
+                <filter name="date" string="Tanggal" date="date"/>
+                <group>
+                    <filter name="g_product" string="Produk" context="{'group_by': 'product_id'}"/><filter name="g_brand" string="Merek" context="{'group_by': 'brand'}"/><filter name="g_vendor" string="Pemasok" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="g_categ" string="Kategori" context="{'group_by': 'categ_id'}"/><filter name="g_partner" string="Pelanggan" context="{'group_by': 'partner_id'}"/><filter name="g_month" string="Bulan" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_cost" model="ir.actions.act_window">
+        <field name="name">Biaya Garansi</field>
+        <field name="res_model">clickerp.warranty.cost</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada klaim garansi</p><p>Biayanya terisi sendiri dari suku cadang, jasa, dan unit pengganti yang sudah tercatat, lalu dibandingkan dengan cadangan garansi di harga.</p></field>
+    </record>
+    <menuitem id="menu_cost_helpdesk" name="Biaya Garansi" parent="clickerp_helpdesk.menu_reporting" action="action_cost" sequence="50" groups="clickerp_pi_core.group_pi_cost"/>
+    <!-- Laporan Pembelian bawaannya hanya untuk manajer; Staf Pembelian memegang hak biaya dan mencatat ongkosnya. -->
+    <record id="purchase.purchase_report_main" model="ir.ui.menu"><field name="group_ids" eval="[(4, ref('clickerp_pi_core.group_pi_cost'))]"/></record>
+    <menuitem id="menu_cost_purchase" name="Biaya Garansi" parent="purchase.purchase_report_main" action="action_cost" sequence="110" groups="clickerp_pi_core.group_pi_cost"/>
+    <menuitem id="menu_cost_sale" name="Biaya Garansi" parent="sale.menu_sale_report" action="action_cost" sequence="80" groups="clickerp_pi_core.group_pi_cost"/>
+</odoo>

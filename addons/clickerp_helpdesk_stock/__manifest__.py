@@ -2,7 +2,7 @@
     'name': 'ClickERP — Tiket: Barang dan Garansi',
     'summary': 'Tiket menyimpan barang, nomor seri, pesanan, dan sisa garansi dari riwayat pengiriman pelanggan',
     'description': 'Agen Layanan melihat ringkasan pengiriman tanpa harga. Garansi dihitung dari tanggal kirim dan masa garansi di baris pesanan.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Services/Helpdesk',
     'author': 'ClickERP',
     'license': 'LGPL-3',

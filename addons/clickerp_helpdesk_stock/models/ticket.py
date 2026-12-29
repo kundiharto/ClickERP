@@ -14,6 +14,7 @@ class HelpdeskTicket(models.Model):
     product_id = fields.Many2one('product.product', 'Produk', compute='_compute_asset', store=True, readonly=False, tracking=True, index='btree_not_null')
     serial = fields.Char('Nomor Seri', tracking=True, copy=False, index='btree_not_null',
                          help='Ketik atau pindai. Pelanggan, produk, pesanan, dan tanggal kirimnya terisi dari riwayat pengiriman.')
+    customer_serial = fields.Char('Nomor Seri dari Pelanggan', readonly=True, copy=False, help='Persis seperti yang diketik pelanggan di formulir web. Hanya nomor ini yang ditampilkan kembali kepadanya bila alatnya belum dikenali.')
     delivery_line_id = fields.Many2one('stock.move.line', 'Pengiriman Asal', readonly=True, copy=False, ondelete='set null', index='btree_not_null',
                                        groups='clickerp_helpdesk.group_helpdesk_user')
     order_name = fields.Char('Pesanan', compute='_compute_asset', store=True, copy=False)
@@ -130,6 +131,7 @@ class HelpdeskTicket(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [{**vals, 'serial': vals.get('serial') or vals['customer_serial']} if vals.get('customer_serial') else vals for vals in vals_list]
         tickets = super().create(vals_list)
         for ticket, vals in zip(tickets, vals_list):
             if ticket.sudo().delivery_line_id:

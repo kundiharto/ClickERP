@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_claim_list" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.list.claim</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="closed">
+                <field name="closed" column_invisible="1"/>
+                <field name="create_date" string="Tanggal" widget="date" width="95px"/><field name="code" width="95px"/><field name="name"/>
+                <field name="partner_id" width="150px"/><field name="product_id" width="160px"/><field name="serial" width="115px"/>
+                <field name="claim_result" width="130px" widget="badge" decoration-success="claim_result == 'accepted'" decoration-warning="claim_result in ('pending', 'review')" decoration-danger="claim_result == 'rejected'"/>
+                <field name="claim_reject_id" optional="show" width="130px"/>
+                <field name="repair_summary" optional="hide"/><field name="stage_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_claim_pivot" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.pivot.claim</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <pivot display_quantity="1"><field name="product_id" type="row"/><field name="claim_result" type="col"/></pivot>
+        </field>
+    </record>
+    <record id="view_ticket_search_claim" model="ir.ui.view">
+        <field name="name">clickerp.helpdesk.ticket.search.claim</field>
+        <field name="model">clickerp.helpdesk.ticket</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_stock.view_ticket_search_asset"/>
+        <field name="arch" type="xml">
+            <filter name="out_of_warranty" position="after">
+                <filter name="claims" string="Klaim Garansi" domain="[('claim_result', '!=', False)]"/>
+                <filter name="claims_review" string="Klaim Perlu Diputuskan" domain="[('claim_result', 'in', ['review', 'pending'])]"/>
+                <filter name="claims_rejected" string="Klaim Ditolak" domain="[('claim_result', '=', 'rejected')]"/>
+            </filter>
+            <filter name="g_product" position="after">
+                <filter name="g_claim" string="Hasil Klaim" context="{'group_by': 'claim_result'}"/>
+                <filter name="g_reject" string="Alasan Penolakan" context="{'group_by': 'claim_reject_id'}"/>
+            </filter>
+        </field>
+    </record>
+    <record id="action_claims" model="ir.actions.act_window">
+        <field name="name">Riwayat Klaim Garansi</field>
+        <field name="res_model">clickerp.helpdesk.ticket</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_claim_list')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_claim_pivot')}), (0, 0, {'view_mode': 'form', 'view_id': ref('clickerp_helpdesk.view_ticket_form')})]"/>
+        <field name="search_view_id" ref="clickerp_helpdesk.view_ticket_search"/>
+        <field name="domain">[('claim_result', '!=', False)]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada klaim garansi</p><p>Tiket masuk ke sini sendiri begitu perbaikannya ditanggung garansi, ditolak, atau unitnya diganti.</p></field>
+    </record>
+    <menuitem id="menu_claims" name="Riwayat Klaim Garansi" parent="clickerp_helpdesk.menu_reporting" action="action_claims" sequence="40"/>
+</odoo>

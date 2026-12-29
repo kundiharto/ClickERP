@@ -1,0 +1,36 @@
+id,name,model_id,group_id/id,operation,domain
+access_vendor_buyer,consign.vendor.buyer,clickerp.consign.vendor,purchase.group_purchase_user,crud,
+access_vendor_finance,consign.vendor.finance,clickerp.consign.vendor,account.group_account_invoice,r,
+access_vendor_reader,consign.vendor.reader,clickerp.consign.vendor,account.group_account_readonly,r,
+access_vendor_company,consign.vendor.company,clickerp.consign.vendor,,crud,"[('company_id', 'in', company_ids)]"
+access_vendor_line_buyer,consign.vendor.line.buyer,clickerp.consign.vendor.line,purchase.group_purchase_user,crud,
+access_vendor_line_finance,consign.vendor.line.finance,clickerp.consign.vendor.line,account.group_account_invoice,r,
+access_vendor_line_reader,consign.vendor.line.reader,clickerp.consign.vendor.line,account.group_account_readonly,r,
+access_vendor_line_company,consign.vendor.line.company,clickerp.consign.vendor.line,,crud,"[('vendor_id.company_id', 'in', company_ids)]"
+access_sold_buyer,consign.sold.buyer,clickerp.consign.sold,purchase.group_purchase_user,r,
+access_sold_finance,consign.sold.finance,clickerp.consign.sold,account.group_account_invoice,r,
+access_sold_reader,consign.sold.reader,clickerp.consign.sold,account.group_account_readonly,r,
+access_sold_company,consign.sold.company,clickerp.consign.sold,,crud,"[('company_id', 'in', company_ids)]"
+access_settlement_buyer,consign.settlement.buyer,clickerp.consign.settlement,purchase.group_purchase_user,r,
+access_settlement_finance,consign.settlement.finance,clickerp.consign.settlement,account.group_account_invoice,r,
+access_settlement_reader,consign.settlement.reader,clickerp.consign.settlement,account.group_account_readonly,r,
+access_settlement_company,consign.settlement.company,clickerp.consign.settlement,,crud,"[('company_id', 'in', company_ids)]"
+access_settlement_line_buyer,consign.settlement.line.buyer,clickerp.consign.settlement.line,purchase.group_purchase_user,r,
+access_settlement_line_finance,consign.settlement.line.finance,clickerp.consign.settlement.line,account.group_account_invoice,r,
+access_settlement_line_reader,consign.settlement.line.reader,clickerp.consign.settlement.line,account.group_account_readonly,r,
+access_settlement_line_company,consign.settlement.line.company,clickerp.consign.settlement.line,,crud,"[('settlement_id.company_id', 'in', company_ids)]"
+access_point_sales,consign.point.sales,clickerp.consign.point,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_point_manager,consign.point.manager,clickerp.consign.point,sales_team.group_sale_manager,crud,
+access_point_stock,consign.point.stock,clickerp.consign.point,stock.group_stock_user,r,
+access_point_company,consign.point.company,clickerp.consign.point,,crud,"[('company_id', 'in', company_ids)]"
+access_note_sales,consign.note.sales,clickerp.consign.note,sales_team.group_sale_salesman,crud,"[('point_id.user_id', '=', user.id)]"
+access_note_manager,consign.note.manager,clickerp.consign.note,sales_team.group_sale_manager,crud,
+access_note_stock,consign.note.stock,clickerp.consign.note,stock.group_stock_user,r,
+access_note_company,consign.note.company,clickerp.consign.note,,crud,"[('company_id', 'in', company_ids)]"
+access_note_line_sales,consign.note.line.sales,clickerp.consign.note.line,sales_team.group_sale_salesman,crud,"[('note_id', 'access', 'write')]"
+access_note_line_stock,consign.note.line.stock,clickerp.consign.note.line,stock.group_stock_user,r,
+access_note_line_company,consign.note.line.company,clickerp.consign.note.line,,crud,"[('note_id.company_id', 'in', company_ids)]"
+access_stock_sales,consign.stock.sales,clickerp.consign.stock,sales_team.group_sale_salesman,r,"[('user_id', '=', user.id)]"
+access_stock_manager,consign.stock.manager,clickerp.consign.stock,sales_team.group_sale_manager,r,
+access_stock_stock,consign.stock.stock,clickerp.consign.stock,stock.group_stock_user,r,
+access_stock_company,consign.stock.company,clickerp.consign.stock,,crud,"[('company_id', 'in', company_ids)]"

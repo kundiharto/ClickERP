@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="type_contractor" model="clickerp.relation.type"><field name="name">Kontraktor untuk</field><field name="reverse_name">Pengguna akhir dari</field><field name="sequence">10</field></record>
+    <record id="type_group" model="clickerp.relation.type"><field name="name">Satu grup usaha dengan</field><field name="is_symmetric" eval="True"/><field name="sequence">20</field></record>
+    <record id="type_principal" model="clickerp.relation.type"><field name="name">Prinsipal dari</field><field name="reverse_name">Distributor dari</field><field name="sequence">30</field></record>
+    <record id="type_consultant" model="clickerp.relation.type"><field name="name">Konsultan untuk</field><field name="reverse_name">Memakai konsultan</field><field name="sequence">40</field></record>
+
+    <record id="role_decision" model="clickerp.contact.role"><field name="name">Pengambil Keputusan</field><field name="note">Menyetujui pembelian atau pemilihan pemasok.</field><field name="sequence">10</field><field name="color">1</field></record>
+    <record id="role_buyer" model="clickerp.contact.role"><field name="name">Pembelian</field><field name="note">Meminta harga dan menerbitkan PO.</field><field name="sequence">20</field><field name="color">4</field></record>
+    <record id="role_technical" model="clickerp.contact.role"><field name="name">Teknis / Pengguna</field><field name="note">Menentukan spesifikasi atau memakai barangnya.</field><field name="sequence">30</field><field name="color">3</field></record>
+    <record id="role_finance" model="clickerp.contact.role"><field name="name">Keuangan / Penagihan</field><field name="note">Menerima faktur dan mengurus pembayaran.</field><field name="sequence">40</field><field name="color">10</field></record>
+    <record id="role_receiver" model="clickerp.contact.role"><field name="name">Penerima Barang</field><field name="note">Menerima kiriman di lokasi.</field><field name="sequence">50</field><field name="color">2</field></record>
+</odoo>

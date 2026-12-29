@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_extend_form" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.extend.form</field><field name="model">clickerp.tender.bond.extend</field>
+        <field name="arch" type="xml">
+            <form string="Perpanjang Jaminan">
+                <group>
+                    <field name="bond_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                    <group><field name="date_old"/><field name="date_new"/><field name="claim_until" placeholder="Sama dengan masa berlakunya"/><field name="number" placeholder="Bila berganti"/></group>
+                    <group><field name="fee"/><field name="deposit"/><field name="note"/><field name="file_ids" widget="many2many_binary"/></group>
+                </group>
+                <footer><button name="action_confirm" type="object" string="Perpanjang" class="btn-primary"/><button string="Batal" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+</odoo>

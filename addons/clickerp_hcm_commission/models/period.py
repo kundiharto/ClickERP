@@ -153,6 +153,9 @@ class HcmCommissionPeriod(models.Model):
             for employee, percent in people:
                 plan = plans._pick(employee, inv.paid_date, is_new)
                 if not plan:
+                    if inv.id in splits:        # bagiannya tidak dibayar ke siapa pun, jadi harus terlihat
+                        reason = 'mismatch' if plans.filtered(lambda p, e=employee: p._names(e)) else 'no_plan'
+                        gaps[employee.sudo().user_id.id or False, employee.id, reason].append(inv.id)
                     continue
                 matched = True
                 share, proven = facts.cash_share(inv)
@@ -168,9 +171,9 @@ class HcmCommissionPeriod(models.Model):
                 found[inv.id, employee.id, 'earned'] = {'date': inv.paid_date, 'plan_id': plan.id, 'base': base, 'share': float(percent), 'cost_status': status, 'note': note,
                                                         'snapshot': {'plan': plan._snapshot(), 'invoice': {'number': inv.name, 'net': str(inv.net), 'total': str(inv.total), 'cash_share': str(share), 'paid': str(inv.paid_date),
                                                                                                           'value': None if value is None else str(value), 'new_customer': is_new}}}
-            if not matched:
+            if not matched and inv.id not in splits:
                 for employee, _percent in people or [(self.env['hr.employee'], 0)]:
-                    user = employee.sudo().user_id.id if inv.id in splits else inv.user_id
+                    user = inv.user_id
                     if not user or user not in exempt:
                         reason = ('no_seller' if not user else 'no_employee') if not employee else 'mismatch' if plans.filtered(lambda p, e=employee: p._names(e)) else 'no_plan'
                         gaps[user or False, employee.id, reason].append(inv.id)
@@ -181,7 +184,9 @@ class HcmCommissionPeriod(models.Model):
         for (invoice, employee, kind), vals in found.items():
             entry = mine.get((invoice, employee, kind))
             if entry and entry.cost_status == 'confirmed' and vals['cost_status'] in HELD:
-                vals.update(cost_status='confirmed', base=entry.confirmed_base)
+                # Yang dipastikan Keuangan adalah dasar menurut bagiannya saat itu. Pembagian yang berubah ikut menyesuaikannya.
+                base = self.currency_id.round(entry.confirmed_base * vals['share'] / entry.share) if entry.share else entry.confirmed_base
+                vals.update(cost_status='confirmed', base=base, confirmed_base=base)
             if entry:
                 entry.write(vals)
             else:

@@ -13,6 +13,10 @@ from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
 
 PRIORITIES = [('0', 'Rendah'), ('1', 'Penting'), ('2', 'Tinggi'), ('3', 'Mendesak')]
 URGENT = re.compile(r'\b(?:urgent|mendesak|darurat|emergency)\b', re.I)
+# Yang boleh dibaca pelanggan portal dari tiketnya, lewat pintu mana pun. Selain ini (hasil pencarian nomor seri, garansi, langkah klaim) bisa memuat
+# data orang lain atau catatan internal; yang perlu ditampilkan disusun di halaman portalnya. `access_token` milik tiketnya sendiri, dipakai tombol di email dan balasannya.
+CUSTOMER_FIELDS = {'id', 'display_name', 'create_date', 'write_date', 'code', 'name', 'description', 'active', 'team_id', 'stage_id', 'partner_id', 'partner_email', 'priority', 'ticket_type_id', 'company_id',
+                   'closed', 'close_date', 'can_customer_close', 'rating_score', 'rating_comment', 'rating_date', 'access_url', 'access_token', 'access_warning', 'message_ids', 'message_is_follower', 'message_partner_ids'}
 RATINGS = [('5', 'Puas'), ('3', 'Biasa Saja'), ('1', 'Tidak Puas')]
 
 
@@ -128,6 +132,10 @@ class HelpdeskTicket(models.Model):
     def _compute_rating_value(self):
         for rec in self:
             rec.rating_value = int(rec.rating_score) if rec.rating_score else 0
+
+    @api.model
+    def _has_field_access(self, field, operation):
+        return super()._has_field_access(field, operation) and (self.env.su or not self.env.user.share or field.name in CUSTOMER_FIELDS)
 
     # ------------------------------------------------------------------ CRUD
     @api.model_create_multi
@@ -314,18 +322,20 @@ class HelpdeskTicket(models.Model):
 
     # ------------------------------------------------------------------ formulir publik
     @api.model
-    def _clickerp_public_ticket(self, team, partner, email, subject, description):
-        """Tiket dari formulir publik. Kiriman ulang (email + subjek sama, masih terbuka, 7 hari terakhir) masuk ke tiket yang ada."""
+    def _clickerp_public_ticket(self, team, partner, email, subject, description, same=None, **extra):
+        """Tiket dari formulir publik. Kiriman ulang (email + subjek sama, masih terbuka, 7 hari terakhir) masuk ke tiket yang ada.
+        `same`: isian yang membedakan keluhannya, seperti nomor seri; alat yang berbeda berarti tiket yang berbeda. `extra`: isian tambahan biasa."""
+        same = same or {}
         subject = (subject or '').strip()
         body = '<p>%s</p>' % str(html_escape(description or '')).replace('\n', '<br/>')
         recent = self.sudo().search([
             ('team_id', '=', team.id), ('partner_email', '=ilike', escape_psql(email)), ('name', '=ilike', escape_psql(subject)),
             '|', ('stage_id', '=', False), ('stage_id.fold', '=', False),
-            ('create_date', '>=', fields.Datetime.now() - timedelta(days=7))], limit=1)
+            ('create_date', '>=', fields.Datetime.now() - timedelta(days=7)), *((name, '=', value) for name, value in same.items())], limit=1)
         if recent:
             recent.message_post(body=Markup('<p>%s</p>%s') % (self.env._('Pelanggan mengirim ulang formulir:'), Markup(body)))
             return recent
-        return self.sudo().create({'name': subject, 'description': body, 'team_id': team.id, 'partner_id': partner.id, 'partner_email': email})
+        return self.sudo().create({'name': subject, 'description': body, 'team_id': team.id, 'partner_id': partner.id, 'partner_email': email, **extra, **same})
 
     # ------------------------------------------------------------------ aksi
     def action_close(self):

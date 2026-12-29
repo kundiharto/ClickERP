@@ -5,7 +5,27 @@
         <field name="model">clickerp.helpdesk.ticket</field>
         <field name="inherit_id" ref="clickerp_helpdesk_stock.view_ticket_form_asset"/>
         <field name="arch" type="xml">
-            <field name="warranty_note" position="after"><field name="unit_id" invisible="not unit_id" options="{'no_create': True}"/></field>
+            <field name="warranty_note" position="after">
+                <field name="unit_id" invisible="not unit_id" options="{'no_create': True}"/>
+                <field name="claim_result" invisible="not claim_result" widget="badge" decoration-success="claim_result == 'accepted'" decoration-warning="claim_result in ('pending', 'review')" decoration-danger="claim_result == 'rejected'"/>
+                <field name="claim_reject_id" invisible="not claim_reject_id" options="{'no_open': True}"/>
+            </field>
+            <xpath expr="//field[@name='asset_warning']/.." position="after">
+                <field name="repeat_failure" invisible="1"/>
+                <div class="alert alert-info d-flex flex-wrap gap-2 align-items-baseline" role="status" invisible="not history_note or repeat_failure">
+                    <field name="history_note" nolabel="1"/><button name="action_open_history" type="object" string="Lihat Riwayat" class="btn-link p-0" invisible="not id"/>
+                </div>
+                <div class="alert alert-danger d-flex flex-wrap gap-2 align-items-baseline" role="alert" invisible="not repeat_failure">
+                    <field name="history_note" nolabel="1"/><button name="action_open_history" type="object" string="Lihat Riwayat" class="btn-link p-0" invisible="not id"/>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='action_convert_to_lead']" position="before">
+                <field name="can_add_expense" invisible="1"/>
+                <button name="action_add_warranty_expense" type="object" string="Catat Ongkos Garansi" invisible="not can_add_expense or not product_id" groups="clickerp_pi_core.group_pi_cost"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='description']" position="after">
+                <page string="Ketentuan Garansi" name="warranty_terms" invisible="not warranty_terms"><field name="warranty_terms" nolabel="1"/></page>
+            </xpath>
         </field>
     </record>
     <record id="view_request_form" model="ir.ui.view">
@@ -18,6 +38,18 @@
             </xpath>
         </field>
     </record>
+    <record id="view_repair_warranty_form" model="ir.ui.view">
+        <field name="name">clickerp.repair.warranty.form.reason</field>
+        <field name="model">clickerp.repair.warranty</field>
+        <field name="inherit_id" ref="clickerp_helpdesk_repair.view_repair_warranty_form"/>
+        <field name="arch" type="xml">
+            <field name="reason" position="before"><field name="reject_id" invisible="covered" required="not covered" options="{'no_create': True, 'no_open': True}" placeholder="Pilih alasannya"/></field>
+            <field name="reason" position="attributes"><attribute name="required">covered</attribute><attribute name="string">Penjelasan</attribute></field>
+            <xpath expr="//form/group" position="after">
+                <div class="text-muted" invisible="not warranty_terms or covered"><b>Ketentuan garansi barang ini</b><field name="warranty_terms" nolabel="1" readonly="1"/></div>
+            </xpath>
+        </field>
+    </record>
     <record id="view_repair_form" model="ir.ui.view">
         <field name="name">repair.order.form.warranty.pending</field>
         <field name="model">repair.order</field>
@@ -26,6 +58,7 @@
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-warning" role="alert" invisible="not warranty_pending">Garansinya masih diputuskan Manajer Layanan. <field name="warranty_pending" invisible="1"/>Jangan menagih atau menjanjikan gratis dulu.</div>
             </xpath>
+            <field name="warranty_basis" position="after"><field name="warranty_reject_id" invisible="not warranty_reject_id" options="{'no_open': True}"/></field>
         </field>
     </record>
     <record id="view_alert_form" model="ir.ui.view">
@@ -40,11 +73,28 @@
             </xpath>
         </field>
     </record>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.warranty.claims</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_warranty_claims" type="object" class="oe_stat_button" icon="verified" invisible="not warranty_claim_count" groups="clickerp_helpdesk.group_helpdesk_user">
+                    <field name="warranty_claim_count" widget="statinfo" string="Klaim Garansi"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
     <record id="view_product_form" model="ir.ui.view">
         <field name="name">product.template.form.warranty.extension</field>
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_form_view"/>
         <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_warranty_claims" type="object" class="oe_stat_button" icon="verified" invisible="not warranty_claim_count" groups="clickerp_helpdesk.group_helpdesk_user">
+                    <field name="warranty_claim_count" widget="statinfo" string="Klaim Garansi"/>
+                </button>
+            </xpath>
             <xpath expr="//page[@name='sales']" position="inside">
                 <group string="Perpanjangan Garansi" invisible="type != 'service'"><group><field name="warranty_extension_months"/></group></group>
             </xpath>

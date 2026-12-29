@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 114" src="https://img.shields.io/badge/Modul-114-6552c8?style=flat-square">
+<img alt="Modul: 118" src="https://img.shields.io/badge/Modul-118-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,16 +22,16 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
+| 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
+| 29 Desember 2026, 21.20 WIB | **Riwayat klaim dan biaya garansi.** Kerusakan berulang ditandai, ketentuannya jelas, dan pelanggan bisa melihat alatnya sendiri di portal. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
+| 29 Desember 2026, 21.20 WIB | **Profil kontak lebih lengkap.** Hubungan antarperusahaan, peran tiap orang, dan beberapa industri. Dokumennya bisa dikirim ke orang yang tepat. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak) |
 | 29 Desember 2026, 14.05 WIB | **Usulan sales untuk setiap Inquiry baru.** Sistem mencatat siapa yang paling tepat dan apa sebabnya, tanpa menugaskan siapa pun. Aturannya bisa dicoba dulu di simulasi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek) |
 | 29 Desember 2026, 12.13 WIB | **Terlihat siapa yang masih sanggup menerima prospek.** Beban, ketersediaan, dan indeks performa tiap sales dihitung dari dokumen yang ada. Sales hanya melihat miliknya. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
 | 29 Desember 2026, 11.19 WIB | **Proyek tender tercatat sejak ditemukan.** Permintaan dari pemenangnya dicocokkan dengan proyek yang terdaftar, penerimanya tetap melayani, dan penemunya tidak hilang. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar) |
 | 29 Desember 2026, 11.19 WIB | **Kartu Garansi, kirim langsung, dan unit demo.** Garansi terdaftar sendiri dan diingatkan sebelum habis, pemasok bisa mengirim langsung ke pelanggan, dan unit yang dipinjam tidak lagi terhitung siap jual. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
 | 29 Desember 2026, 08.41 WIB | **Pelanggan punya PJ yang jelas dan terlindungi.** 14 hari setelah ditawari, 12 bulan setelah membeli. Mengganti PJ perlu persetujuan, dan komisi lama tetap milik penjualnya. [Panduan](docs/modul/penjualan-layanan.md#perlindungan-pelanggan) |
 | 29 Desember 2026, 07.43 WIB | **Kontak, penawaran, dan PO siap untuk pemakaian harian.** Beberapa nomor dan email per kontak, harga terakhir di baris penawaran, kode pelanggan otomatis, surat PO berformat perusahaan, dan garansi yang tidak terulang setelah servis. [Panduan](CHANGELOG.md) |
-| 29 Desember 2026, 07.43 WIB | **Pengajuan diskon dan termin bisa disetujui dengan angka lain.** Penyetuju menetapkan harga, jumlah minimal, termin, atau DP-nya, dan angka itu yang mengikat. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan) |
-| 29 Desember 2026, 07.43 WIB | **DP dulu, lunas saat barang siap.** Tiap tahap ditagih saat kejadiannya tercapai, pelanggan dikabari, dan pengiriman bisa ditahan sampai lunas. Ready hanya menghitung lokasi siap jual. [Panduan](docs/modul/penjualan-layanan.md#termin-bertahap) |
-| 29 Desember 2026, 05.58 WIB | **Alat sewa punya jadwal sendiri.** Pilih alat dan tanggalnya di penawaran. Bentrok ditolak, tanggal kembali diingatkan, dan deposit tercatat sebagai titipan. [Panduan](docs/modul/penjualan-layanan.md#sewa-alat) |
-| 29 Desember 2026, 01.17 WIB | **Perubahan data penting tercatat.** Siapa mengubah rekening, harga, hak akses, atau pengaturan, dan berapa nilai sebelumnya. Catatannya disegel dan disalin ke luar database. [Panduan](docs/modul/fondasi.md#log-perubahan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-114 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+118 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
@@ -139,7 +139,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 29 modul</summary>
+<summary><b>🤝&nbsp; Penjualan, pemasaran, dan layanan</b> · 33 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -153,11 +153,14 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Kirim Langsung**<br><sub><code>clickerp_dropship</code></sub> | Pemasok mengirim langsung ke pelanggan, lengkap dengan resi, bukti terima, dan nomor serinya | [Baca](docs/modul/penjualan-layanan.md#kirim-langsung) |
 | **Sewa Alat**<br><sub><code>clickerp_rental</code></sub> | Jadwal sewa per unit alat, serah terima dengan foto, pengingat kembali, dan deposit sebagai titipan | [Baca](docs/modul/penjualan-layanan.md#sewa-alat) |
 | **Pinjaman Demo**<br><sub><code>clickerp_demo_loan</code></sub> | Unit contoh yang dipinjam pelanggan tetap tercatat, diingatkan kembalinya, dan bisa langsung dijual | [Baca](docs/modul/penjualan-layanan.md#pinjaman-demo) |
+| **Titip Jual**<br><sub><code>clickerp_consignment</code></sub> | Barang titipan pemasok dibayar setelah laku, dan barang di toko tercatat sampai terjual | [Baca](docs/modul/penjualan-layanan.md#titip-jual) |
 | **Cocokkan PO**<br><sub><code>clickerp_po_match</code></sub> | PO pelanggan dibandingkan dengan penawaran per baris, dan selisihnya diputuskan sebelum pesanan dikonfirmasi | [Baca](docs/modul/penjualan-layanan.md#cocokkan-po-pelanggan) |
 | **Laporan Penjualan**<br><sub><code>clickerp_sales_marketing_report</code></sub> | Target, scorecard, funnel, laba, piutang, dan risiko pelanggan dari dokumen yang ada, dengan laporan bulanan yang bisa dikunci | [Baca](docs/modul/penjualan-layanan.md#laporan-penjualan) |
 | **Performa dan Beban Sales**<br><sub><code>clickerp_sales_allocation</code></sub> | Indeks performa dan beban tiap sales, serta usulan pembagian prospek baru beserta sebabnya, dalam mode bayangan | [Baca](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
+| **Kontribusi Penjualan**<br><sub><code>clickerp_sales_attribution</code></sub> | Siapa menemukan, menggarap, dan menutup tiap pesanan, beserta pembagian komisi yang disetujui | [Baca](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
 | **Langganan**<br><sub><code>clickerp_subscriptions</code></sub> | Penagihan berulang, perpanjangan, MRR dan churn | [Baca](docs/modul/penjualan-layanan.md#langganan) |
 | **Otomasi Pemasaran**<br><sub><code>clickerp_marketing_automation</code></sub> | Kampanye bercabang lewat email, SMS, dan WhatsApp | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
+| **Profil Kontak**<br><sub><code>clickerp_contact_profile</code></sub> | Hubungan antarperusahaan, beberapa industri, peran orang di perusahaan pelanggan, dan tautan media sosial | [Baca](docs/modul/penjualan-layanan.md#profil-kontak) |
 | **Anti-Duplikat Kontak**<br><sub><code>clickerp_partner_dedupe</code></sub> | Pencegahan empat lapis dan penggabungan aman, serta beberapa nomor dan email untuk satu kontak | [Baca](docs/partner-dedupe-and-places.md) |
 | **Anti-Duplikat Produk**<br><sub><code>clickerp_product_dedupe</code></sub> | Menemukan produk dan kategori yang ganda, lalu menggabungkannya tanpa mengubah pembukuan dan nilai stok | [Baca](docs/duplikat-produk.md) |
 | **WhatsApp**<br><sub><code>clickerp_wa_hub</code></sub> | Kirim penawaran dan faktur dari dokumennya lewat OmniCRM, dengan izin per nomor | [Baca](docs/modul/penjualan-layanan.md#whatsapp) |
@@ -165,6 +168,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Kampanye WhatsApp**<br><sub><code>clickerp_wa_marketing</code></sub> | Langkah WhatsApp di kampanye, dengan persetujuan promosi dan batas harian | [Baca](docs/modul/penjualan-layanan.md#otomasi-pemasaran) |
 | **Perlindungan Pelanggan**<br><sub><code>clickerp_customer_protection</code></sub> | Pelanggan tetap dipegang PJ-nya setelah ditawari atau membeli, dan pergantian PJ perlu persetujuan | [Baca](docs/modul/penjualan-layanan.md#perlindungan-pelanggan) |
 | **Proyek Pasar**<br><sub><code>clickerp_market_project</code></sub> | Tender dan proyek dicatat sebelum pembelinya diketahui, lalu permintaan yang masuk dicocokkan dengannya | [Baca](docs/modul/penjualan-layanan.md#proyek-pasar) |
+| **Jaminan Tender**<br><sub><code>clickerp_tender_bond</code></sub> | Jaminan penawaran sampai pemeliharaan diingatkan sebelum habis, dan uangnya terlihat sampai kembali | [Baca](docs/modul/penjualan-layanan.md#jaminan-tender) |
 | **Riwayat Penanggung Jawab**<br><sub><code>clickerp_ownership</code></sub> | Siapa yang memegang pelanggan, sejak kapan, dan mengapa berganti | [Baca](docs/modul/penjualan-layanan.md#riwayat-pj) |
 | **Helpdesk**<br><sub><code>clickerp_helpdesk</code></sub> | Tiket, SLA, penugasan otomatis, dan portal | [Baca](docs/modul/penjualan-layanan.md#helpdesk) |
 | **Barang dan Garansi di Tiket**<br><sub><code>clickerp_helpdesk_stock</code></sub> | Barang, nomor seri, pesanan asal, dan sisa garansi terlihat di tiket | [Baca](docs/modul/penjualan-layanan.md#barang-dan-garansi) |

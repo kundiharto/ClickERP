@@ -68,6 +68,10 @@
 | `clickerp_demo_loan` | [Pinjaman Demo](modul/penjualan-layanan.md#pinjaman-demo) |
 | `clickerp_market_project` | [Proyek Pasar](modul/penjualan-layanan.md#proyek-pasar) |
 | `clickerp_sales_allocation` | [Performa dan Beban Sales](modul/penjualan-layanan.md#performa-dan-beban-sales) |
+| `clickerp_sales_attribution` | [Kontribusi Penjualan](modul/penjualan-layanan.md#kontribusi-penjualan) |
+| `clickerp_tender_bond` | [Jaminan Tender](modul/penjualan-layanan.md#jaminan-tender) |
+| `clickerp_consignment` | [Titip Jual](modul/penjualan-layanan.md#titip-jual) |
+| `clickerp_contact_profile` | [Profil Kontak](modul/penjualan-layanan.md#profil-kontak) |
 | `clickerp_ownership` | [Riwayat PJ](modul/penjualan-layanan.md#riwayat-pj) |
 | `clickerp_partner_dedupe` | [Anti-Duplikat Kontak](partner-dedupe-and-places.md) |
 | `clickerp_product_dedupe` | [Anti-Duplikat Produk](duplikat-produk.md) |

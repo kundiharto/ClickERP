@@ -126,6 +126,33 @@ Product Intelligence menambah grup **PI — …** (Penjualan, Purchasing, Verifi
 
 **Performa dan Beban Sales** (`clickerp_sales_allocation`) mengikuti hak Laporan Penjualan: sales melihat miliknya, ketua tim dan atasan melihat orang yang dipimpinnya, dan hak Seluruh Perusahaan melihat semuanya. Aturan dan kapasitas diatur Manajer Penjualan, bukan untuk dirinya sendiri. Usulan, perbandingan, dan simulasi pembagian prospek hanya terlihat oleh Manajer Penjualan. Dalam mode Dibantu, ketua tim juga melihat usulan untuk anggotanya di Inquiry dan bisa menyerahkannya.
 
+**Kontribusi Penjualan** (`clickerp_sales_attribution`) menambah grup **Penyetuju Kontribusi Penjualan**. Manajer Penjualan dan pengelola gaji otomatis termasuk. Yang ikut dalam pesanannya tidak bisa memutuskan. Sales hanya melihat pesanan yang ikut ia kerjakan, dan aturannya diubah Manajer Penjualan.
+
+**Profil Kontak** (`clickerp_contact_profile`) tidak menambah grup. Hubungan, peran, industri tambahan, dan tautan mengikuti hak atas kontaknya: yang boleh mengubah salah satu dari dua kontak boleh mengubah hubungannya, dan hubungan dengan kontak milik perusahaan lain tidak terlihat. Jenis hubungan, daftar peran, dan Penerima Dokumen diatur Manajer Penjualan. Pihak Proyek Pasar di tab Profil hanya tampil bagi Penjualan, menurut hak pembacanya atas proyek itu. AI tidak boleh menulis di semua model modul ini.
+
+**Garansi** (`clickerp_warranty`):
+
+- **Biaya Garansi** dan ongkos klaimnya: dibaca pemegang hak harga pokok (Manajer Penjualan, Direktur, Staf Pembelian, Penyetuju Harga, dan Penyetuju Diskon). Yang mencatat dan mengubah ongkosnya hanya Manajer Penjualan, Staf Pembelian, dan Manajer Layanan yang juga memegang hak itu; Direktur hanya membaca. Ongkos tidak bisa dihapus, dan perubahannya tercatat. Manajer Layanan dan Gudang tidak melihat biaya, kecuali diberi haknya.
+- Menu **Pembelian ▸ Pelaporan** kini terbuka bagi pemegang hak harga pokok, tetapi yang tampil hanya Biaya Garansi. Laporan pembelian lainnya tetap untuk manajer.
+- **Ketentuan garansi khusus:** diubah Manajer Layanan dan Manajer Penjualan.
+- **Alasan Penolakan Garansi:** dibaca semua karyawan, diubah Manajer Layanan. Yang tidak dipakai dinonaktifkan, bukan dihapus.
+- **Akun portal** hanya membaca isian tiket yang memang untuk pelanggan: nomor, subjek, deskripsi, tahap, dan penilaiannya. Isian lain ditolak server dari pintu mana pun.
+
+**Jaminan Tender** (`clickerp_tender_bond`) dan **Titip Jual** (`clickerp_consignment`):
+
+| Siapa | Jaminan Tender | Titipan pemasok | Titipan ke pelanggan |
+|---|---|---|---|
+| Sales | Membuat dan mengubah yang menjadi tanggung jawabnya | Tidak melihat | Membuat dan mengubah miliknya |
+| Manajer Penjualan | Semua, termasuk aturan dan jenisnya. Tidak melihat pilihan akun | Tidak melihat | Semua |
+| Keuangan | Semua, termasuk jurnalnya | Melihat | Tidak melihat |
+| Manajer Keuangan | Semua, termasuk akun dan aturannya | Melihat | Tidak melihat |
+| Pembelian | Tidak melihat | Mengelola, menagihkan, dan membatalkan | Tidak melihat |
+| Gudang | Tidak melihat | Menerima barangnya, tanpa harga | Melihat dan memvalidasi transfernya, tanpa harga dan komisi |
+| Peran yang hanya membaca pembukuan | Melihat | Melihat | Tidak melihat |
+| Auditor | Tidak melihat catatannya. Jurnalnya tetap terbaca | Tidak melihat catatannya. Tagihannya tetap terbaca | Tidak melihat |
+
+Titip jual dinyalakan oleh Administrator.
+
 **Riwayat PJ** (`clickerp_ownership`) tidak menambah grup. Koreksi pencatat pertama dan sumber lead hanya untuk **Manajer Penjualan**, dengan alasan wajib.
 
 **Kinerja Kerja** (`clickerp_performance`): setiap karyawan hanya melihat datanya sendiri. Atasan otomatis melihat bawahan langsung dan tidak langsung serta mengatur kapasitas timnya, dan kehilangan hak itu saat tidak lagi menjadi atasan; jangan mengisi grupnya manual. Staf SDM mengelola kapasitas dan kalender. Manajer SDM melihat seluruh perusahaan, menyetujui target, memutuskan koreksi, dan mengelola penilaian. Kebijakan dan penguncian periode ada pada Direktur atau Pemilik dan Administrator ClickERP. **Tidak ada yang bisa memutuskan koreksi untuk dirinya sendiri.** Tabel izinnya ada di [work-performance.md](work-performance.md#9-izin).

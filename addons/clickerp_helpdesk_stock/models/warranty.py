@@ -114,7 +114,13 @@ class StockMoveLine(models.Model):
                        lambda l: partner and l._delivery_customer() == partner.commercial_partner_id):
             if len(lines.lot_id) > 1:
                 lines = lines.filtered(narrow) or lines
-        return lines[:1] if len(lines.lot_id) == 1 else self.browse()
+        if len(lines.lot_id) != 1:
+            return self.browse()
+        if lines.lot_id.product_id.tracking != 'serial':        # satu lot bisa terkirim ke banyak pelanggan; yang terakhir belum tentu pelanggan ini
+            mine = lines.filtered(lambda l: partner and l._delivery_customer() == partner.commercial_partner_id)
+            if mine or len({l._delivery_customer() for l in lines}) > 1 and not partner:
+                return mine[:1]
+        return lines[:1]
 
 
 def warranty_end(delivered_on, months):

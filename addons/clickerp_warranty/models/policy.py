@@ -26,8 +26,21 @@ class WarrantyPolicy(models.Model):
                                    help='Siapa yang boleh menandai perbaikan barang pelanggan sebagai garansi bila tidak ada tiketnya.')
     replace_rule = fields.Selection([('rest', 'Sisa garansi unit lama'), ('new', 'Garansi baru')], 'Garansi Unit Pengganti', default='rest', required=True, tracking=True)
 
+    covered_text = fields.Text('Yang Ditanggung', tracking=True, help='Satu hal per baris. Berlaku untuk semua barang yang tidak punya ketentuan sendiri.')
+    excluded_text = fields.Text('Yang Tidak Ditanggung', tracking=True, help='Satu hal per baris, misalnya: kerusakan karena salah pakai.')
+    term_ids = fields.One2many('clickerp.warranty.term', 'policy_id', 'Ketentuan Khusus')
+    quote_terms = fields.Selection([('none', 'Tidak dicetak'), ('short', 'Ringkas'), ('full', 'Lengkap')], 'Ketentuan di Penawaran', default='none', required=True, tracking=True,
+                                   help='Ringkas hanya mencetak yang tidak ditanggung, dalam satu kalimat. Lengkap mencetak semuanya. Hanya untuk barang yang bergaransi, dan tidak berubah lagi setelah penawarannya dikirim.')
+    repeat_count = fields.Integer('Kerusakan Berulang Sejak (klaim)', default=2, required=True, tracking=True, help='Alat ditandai bila klaimnya sebanyak ini dalam masa di bawahnya. 0 berarti tidak ditandai.')
+    repeat_months = fields.Integer('Dalam (bulan)', default=12, required=True, tracking=True)
+    portal = fields.Boolean('Garansi Tampil di Portal Pelanggan', tracking=True,
+                            help='Pelanggan melihat alat, sisa garansi, dan kemajuan perbaikannya sendiri, serta bisa mengajukan keluhan dari sana. '
+                                 'Periksa dulu isi Kartu Garansi sebelum dinyalakan, karena tanggalnya akan dibaca pelanggan.')
+
     _company_unique = models.Constraint('unique(company_id)', 'Aturan garansi perusahaan ini sudah ada.')
     _ranges = models.Constraint('CHECK(history_months BETWEEN 1 AND 240 AND ahead_days BETWEEN 1 AND 365 AND extension_months BETWEEN 1 AND 120 AND remind_min >= 0)', 'Periksa lagi angkanya.')
+
+    _repeat = models.Constraint('CHECK((repeat_count = 0 OR repeat_count BETWEEN 2 AND 50) AND repeat_months BETWEEN 1 AND 120)', 'Kerusakan berulang dihitung mulai 2 klaim, dalam 1 sampai 120 bulan. Isi 0 bila tidak ingin ditandai.')
 
     def _compute_display_name(self):
         for rec in self:

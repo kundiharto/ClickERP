@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_bond_draft" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_draft</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'draft')]</field><field name="level">action</field>
+        <field name="title">Jaminan masih disiapkan</field>
+        <field name="body">Pengingat masa berlakunya mulai berjalan setelah jaminannya dinyatakan berlaku.</field>
+        <field name="steps">Isi nilai, nomor, penerbit, dan masa berlakunya. Lampirkan pindaiannya bila ada.
+Klik “Nyatakan Berlaku”.</field>
+        <field name="highlight_buttons">action_activate</field>
+    </record>
+    <record id="guide_bond_running" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_running</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">20</field>
+        <field name="domain">[('state', 'in', ('active', 'extended'))]</field><field name="level">info</field>
+        <field name="title">Jaminannya sedang berlaku</field>
+        <field name="body">Penanggung jawab dan Keuangan diingatkan sebelum masa berlakunya habis, dan saat jaminannya boleh ditarik.</field>
+        <field name="steps">Pekerjaannya mundur? Klik “Perpanjang” sebelum tanggalnya lewat.</field>
+    </record>
+    <record id="guide_bond_release" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_release</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">5</field>
+        <field name="domain">[('state', '=', 'release')]</field><field name="level">action</field>
+        <field name="title">Jaminannya sudah boleh ditarik</field>
+        <field name="body">Pengingatnya diulang selama jaminannya belum kembali.</field>
+        <field name="steps">Minta kembali jaminan aslinya ke pemilik pekerjaan.
+Setelah diterima, klik “Sudah Dikembalikan”.</field>
+        <field name="highlight_buttons">action_returned</field>
+    </record>
+    <record id="guide_bond_expired" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_expired</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">6</field>
+        <field name="domain">[('state', '=', 'expired')]</field><field name="level">warning</field>
+        <field name="title">Masa berlakunya sudah habis</field>
+        <field name="body">Pemilik pekerjaan masih bisa mencairkannya sampai batas klaimnya.</field>
+        <field name="steps">Masih diperlukan? Klik “Perpanjang”.
+Tidak diperlukan lagi? Minta kembali jaminannya, lalu klik “Sudah Dikembalikan”.</field>
+    </record>
+    <record id="guide_bond_money" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_money</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">4</field>
+        <field name="domain">[('state', 'in', ('returned', 'claimed')), '|', ('held', '&gt;', 0), ('to_book', '=', True)]</field><field name="level">warning</field>
+        <field name="title">Jaminannya selesai, uangnya belum</field>
+        <field name="body">Uang yang belum kembali tetap tampil di Uang Jaminan Belum Kembali. Biaya yang belum dibukukan masih bisa disiapkan jurnalnya.</field>
+        <field name="steps">Siapkan jurnal setorannya bila tombolnya masih ada.
+Pastikan uangnya sudah masuk ke rekening atau kas, lalu catat pengembaliannya.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_invoice')])]"/>
+    </record>
+    <record id="guide_bond_done" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_done</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">30</field>
+        <field name="domain">[('state', '=', 'returned'), ('held', '=', 0), ('to_book', '=', False)]</field><field name="level">success</field>
+        <field name="title">Jaminannya sudah kembali</field>
+        <field name="body">Tidak ada lagi yang perlu dikerjakan.</field>
+    </record>
+    <record id="guide_bond_claimed" model="clickerp.guide.rule">
+        <field name="code">guide_tender_bond_claimed</field><field name="model_id" ref="model_clickerp_tender_bond"/><field name="scope">record</field><field name="sequence">30</field>
+        <field name="domain">[('state', '=', 'claimed')]</field><field name="level">warning</field>
+        <field name="title">Jaminannya dicairkan pemilik pekerjaan</field>
+        <field name="body">Uang yang ditahan tidak kembali dan dicatat sebagai kerugian. Tagihan penerbit di atas setoran itu dicatat Keuangan sendiri.</field>
+    </record>
+</odoo>

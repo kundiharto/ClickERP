@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Jaminan Tender',
+    'summary': 'Jaminan penawaran, pelaksanaan, uang muka, dan pemeliharaan diingatkan sebelum habis, dan uangnya tidak lupa diminta kembali',
+    'description': 'Biaya dan setoran jaminannya disiapkan sebagai draf jurnal biasa untuk diperiksa Keuangan.',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/CRM',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_market_project', 'clickerp_cash_forecast', 'sale_stock', 'account', 'clickerp_guide'],
+    'data': [
+        'security/ir.access.csv',
+        'data/bond_data.xml',
+        'wizard/extend_views.xml',
+        'views/bond_views.xml',
+        'views/link_views.xml',
+        'views/rule_views.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

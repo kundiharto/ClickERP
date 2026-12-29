@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_print" model="ir.actions.report">
+        <field name="name">Laporan Barang Laku</field><field name="model">clickerp.consign.settlement</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">clickerp_consignment.report_settlement</field><field name="binding_model_id" ref="model_clickerp_consign_settlement"/>
+        <field name="print_report_name">'Barang Laku %s' % (object.name or '').replace('/', '-')</field>
+    </record>
+    <template id="report_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Laporan Barang Titipan yang Laku</h2>
+                        <p>Nomor <b t-out="o.name"/><br/>Pemasok <b t-out="o.partner_id.display_name"/><br/>Masa <span t-field="o.date_from"/> sampai <span t-field="o.date_to"/></p>
+                        <table class="table table-sm">
+                            <thead><tr><th>Barang</th><th class="text-end">Laku</th><th class="text-end">Diretur</th><th class="text-end">Ditagihkan</th><th>Satuan</th><th class="text-end">Harga Titip</th><th class="text-end">Nilai</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o._by_product()" t-as="row">
+                                    <td t-out="row[0].display_name"/><td class="text-end" t-out="'%g' % row[1]"/><td class="text-end" t-out="'%g' % row[2]"/><td class="text-end" t-out="'%g' % row[3]"/><td t-out="row[0].uom_id.name"/>
+                                    <td class="text-end" t-out="o.currency_id.format(row[4])"/><td class="text-end" t-out="o.currency_id.format(row[5])"/>
+                                </tr>
+                            </tbody>
+                            <tfoot><tr><th colspan="6">Jumlah, belum termasuk pajak</th><th class="text-end" t-out="o.currency_id.format(o.amount)"/></tr></tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Kontribusi penjualan, profil kontak, jaminan tender, titip jual, dan garansi
+
+- **Empat modul baru:** `clickerp_sales_attribution`, `clickerp_contact_profile`, `clickerp_tender_bond`, dan `clickerp_consignment`. Diperbarui: `clickerp_warranty`, `clickerp_helpdesk`, `clickerp_helpdesk_stock`, `clickerp_hcm_commission`, dan `clickerp_pi_dossier`.
+- **Kontribusi** membaca riwayat yang sudah ada dan mengisi pembagian komisi yang sudah ada. Yang memutuskan tidak ikut menerima bagian, dan komisi yang terkunci tidak disentuh.
+- **Titip jual** memakai pemilik stok dan lokasi bawaan, tanpa mutasi kedua. Tiap pengiriman ditagihkan satu kali, dijaga kunci dan batas unik. Pokok yang terlanjur dibukukan dikoreksi saat barang pemasok keluar.
+- **Jaminan** menyiapkan draf jurnal biasa. Jurnal yang dibalik dianggap belum pernah dibukukan.
+- **Biaya garansi** dibaca dari stok dan pembukuan. Tidak ada jurnal baru.
+- **Privasi:** catatan internal, data garansi, dan pencarian nomor seri tidak bisa dibaca akun portal.
+- **Bawaannya mati:** titip jual, portal alat pelanggan, penerima dokumen menurut peran, dan ketentuan garansi di penawaran.
+- **Pengujian:** 3.920 uji di sekitar 60 modul dijalankan. Satu gagal, yaitu tombol Klaim Garansi di layar varian; sudah diperbaiki dan lulus saat diulang. Dipasang di database bersih berisi 118 modul dan di salinan data, tanpa galat dan tanpa mengubah jumlah data.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_sales_attribution,clickerp_contact_profile,clickerp_tender_bond,clickerp_consignment -u clickerp_hcm_commission,clickerp_helpdesk,clickerp_helpdesk_stock,clickerp_warranty,clickerp_pi_dossier,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Pembagian prospek, mode bayangan
 
 - **`clickerp_sales_allocation` 20.0.0.2.0:** pekerjaan terjadwal menghitung usulan sekitar satu menit setelah Inquiry masuk. Pembuatan Inquiry tidak menunggu dan tidak bisa gagal karenanya.

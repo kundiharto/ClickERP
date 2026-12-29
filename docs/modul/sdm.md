@@ -355,7 +355,7 @@ Cara menggajian tidak berubah sampai **Gaji Diperiksa Orang Lain Sebelum Dikunci
 | Bertingkat | Tiap bagian memakai tarif tingkatnya, atau seluruhnya memakai tarif yang tercapai |
 | Penyetuju | Peran atau orang tertentu di Kebijakan SDM |
 
-- **Dikerjakan beberapa orang?** Isi **Pembagian Komisi** pada fakturnya. Tanpa itu, komisinya penuh untuk penjual di faktur.
+- **Dikerjakan beberapa orang?** Pembagiannya diusulkan dari [Kontribusi Penjualan](penjualan-layanan.md#kontribusi-penjualan) dan berlaku setelah disetujui. Bisa juga diisi sendiri di **Pembagian Komisi**, oleh orang yang tidak ikut menerimanya. Tanpa pembagian, komisinya penuh untuk penjual di faktur.
 - **Barang diretur setelah komisinya dibayar?** Komisinya ditarik kembali di bulan berikutnya, sebanding nilainya. Bila hasilnya minus, sisanya dibawa ke bulan depan dan tidak memotong gaji pokok.
 - **Modal barang belum pasti?** Komisinya ditahan sampai Manajer Keuangan memastikannya, bukan dihitung nol.
 - **Penjualnya keluar sebelum fakturnya lunas?** Penagihannya pindah ke penerus, sedangkan omzet dan komisinya tetap milik penjual asal. Ubah di Aturan SDM ▸ Komisi bila perusahaan memberikannya kepada penerus.

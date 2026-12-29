@@ -329,13 +329,13 @@ class Product360(models.AbstractModel):
                                                    order='id desc', limit=60)
         for d in decisions:
             events.append((d.decided_at, self.env._('Keputusan'), d.summary, d.decided_by.name or ''))
-        messages = self.env['mail.message'].sudo().search([('model', '=', 'product.template'), ('res_id', '=', template.id), ('message_type', 'in', ('comment', 'notification'))],
+        messages = self.env['mail.message'].sudo().search([('model', '=', 'product.template'), ('res_id', '=', template.id), ('message_type', 'in', ('comment', 'notification', 'tracking'))],
                                                           order='id desc', limit=40)
         import re
         for m in messages:
             text = re.sub(r'<[^>]+>', ' ', m.body or '').strip()
-            if text or m.tracking_value_ids:
-                events.append((m.date, self.env._('Catatan'), text[:200] or self.env._('Perubahan data'), m.author_id.name or ''))
+            if text:        # perubahan isian kini tertulis di badan pesannya
+                events.append((m.date, self.env._('Catatan'), text[:200], m.author_id.name or ''))
         domain_events = self.env['clickerp.domain.event'].sudo().search([('res_model', '=', 'product.template'), ('res_id', '=', template.id)], order='id desc', limit=30)
         for e in domain_events:
             events.append((e.occurred_at, self.env._('Peristiwa'), e.code, ''))

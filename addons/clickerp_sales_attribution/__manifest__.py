@@ -1,0 +1,20 @@
+{
+    'name': 'ClickERP — Kontribusi Penjualan',
+    'summary': 'Mencatat siapa saja yang ikut menghasilkan sebuah pesanan, lalu mengusulkan pembagian komisinya',
+    'description': 'Kontribusi dibaca dari peluang, Inquiry, penawaran, dan pesanan yang ada, beserta buktinya. Tanpa persetujuan, komisi tetap untuk penjualnya seperti biasa.',
+    'version': '20.0.0.1.0',
+    'category': 'Sales/CRM',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['clickerp_hcm_commission', 'clickerp_market_project', 'clickerp_quotation', 'clickerp_pi_sourcing', 'clickerp_demo_loan'],
+    'data': [
+        'security/attribution_security.xml',
+        'security/ir.access.csv',
+        'data/attribution_data.xml',
+        'views/attribution_views.xml',
+        'views/policy_views.xml',
+        'views/link_views.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

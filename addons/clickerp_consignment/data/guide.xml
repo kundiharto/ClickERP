@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_note_move" model="clickerp.guide.rule">
+        <field name="code">guide_consign_note_move</field><field name="model_id" ref="model_clickerp_consign_note"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'draft'), ('kind', '!=', 'sold')]</field><field name="level">action</field>
+        <field name="title">Transfernya belum disiapkan</field>
+        <field name="body">Barangnya tercatat berpindah setelah Gudang memvalidasi transfernya. Barangnya tetap milik perusahaan.</field>
+        <field name="steps">Isi barang dan jumlahnya.
+Klik “Siapkan Transfer”.</field>
+        <field name="highlight_buttons">action_prepare</field>
+    </record>
+    <record id="guide_note_sold" model="clickerp.guide.rule">
+        <field name="code">guide_consign_note_sold</field><field name="model_id" ref="model_clickerp_consign_note"/><field name="scope">record</field><field name="sequence">11</field>
+        <field name="domain">[('state', '=', 'draft'), ('kind', '=', 'sold')]</field><field name="level">action</field>
+        <field name="title">Hitungan stoknya belum dicatat</field>
+        <field name="body">Isi salah satu: jumlah yang laku, atau sisa yang dihitung di sana. Yang satu lagi terisi sendiri.</field>
+        <field name="steps">Isi yang laku atau sisanya untuk tiap barang.
+Klik “Buat Pesanan”. Bila tidak ada yang laku, tombolnya hanya menyimpan hitungannya.</field>
+        <field name="highlight_buttons">action_sell</field>
+    </record>
+    <record id="guide_note_ready" model="clickerp.guide.rule">
+        <field name="code">guide_consign_note_ready</field><field name="model_id" ref="model_clickerp_consign_note"/><field name="scope">record</field><field name="sequence">20</field>
+        <field name="domain">[('state', '=', 'ready')]</field><field name="level">info</field>
+        <field name="title">Menunggu Gudang memvalidasi transfernya</field>
+        <field name="body">Setelah divalidasi, catatan ini selesai sendiri dan salesnya dikabari.</field>
+    </record>
+    <record id="guide_note_held" model="clickerp.guide.rule">
+        <field name="code">guide_consign_note_held</field><field name="model_id" ref="model_clickerp_consign_note"/><field name="scope">record</field><field name="sequence">5</field>
+        <field name="domain">[('state', '=', 'done'), ('order_id.state', 'in', ('draft', 'sent'))]</field><field name="level">warning</field>
+        <field name="title">Pesanannya belum terkonfirmasi</field>
+        <field name="body">Barangnya sudah laku, tetapi belum keluar dari catatan stok sampai pesanannya dikonfirmasi.</field>
+        <field name="steps">Buka pesanannya, selesaikan yang menahannya, lalu konfirmasi.</field>
+    </record>
+</odoo>

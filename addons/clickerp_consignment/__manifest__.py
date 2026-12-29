@@ -1,0 +1,22 @@
+{
+    'name': 'ClickERP — Titip Jual',
+    'summary': 'Barang titipan pemasok ditagihkan setelah laku, dan barang yang dititipkan ke toko tetap tercatat sampai terjual',
+    'description': 'Dua arah yang dinyalakan sendiri-sendiri. Memakai pemilik stok, lokasi, pesanan, dan tagihan biasa; nilai persediaannya tidak dihitung sendiri.',
+    'version': '20.0.0.1.0',
+    'category': 'Supply Chain/Inventory',
+    'author': 'ClickERP',
+    'license': 'LGPL-3',
+    'depends': ['sale_stock', 'purchase_stock', 'stock_account', 'clickerp_quotation', 'clickerp_order_confirm', 'clickerp_guide'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'data/consign_data.xml',
+        'report/settlement.xml',
+        'views/vendor_views.xml',
+        'views/point_views.xml',
+        'views/link_views.xml',
+        'views/settings_views.xml',
+        'data/guide.xml',
+    ],
+    'installable': True,
+}

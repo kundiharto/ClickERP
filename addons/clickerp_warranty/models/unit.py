@@ -1,4 +1,5 @@
 """Garansi di kartu Alat Pelanggan. Mulainya memakai hitungan yang sama dengan tiket, jadi keduanya tidak pernah berbeda."""
+from collections import defaultdict
 from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
@@ -7,8 +8,10 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
 from odoo.tools import format_date
+from odoo.tools.sql import escape_like_value
 
 from .policy import MANAGER
+from .ticket import COUNTED, DIGIT
 
 STATES = [('valid', 'Masih Garansi'), ('soon', 'Segera Habis'), ('expired', 'Garansi Habis'), ('none', 'Tanpa Garansi')]
 TYPED = {'warranty_start', 'warranty_months'}
@@ -30,6 +33,12 @@ class CustomerUnit(models.Model):
     sold_price = fields.Float('Harga Satuan', readonly=True, digits='Product Price', groups='sales_team.group_sale_salesman')
     replaces_id = fields.Many2one('clickerp.customer.unit', 'Menggantikan', readonly=True, ondelete='set null', index='btree_not_null')
     replaced_by_ids = fields.One2many('clickerp.customer.unit', 'replaces_id', 'Digantikan Oleh')
+    warranty_terms = fields.Text('Ketentuan Garansi', compute='_compute_warranty_terms')
+    ticket_count = fields.Integer('Tiket', compute='_compute_history_count')
+    claim_count = fields.Integer('Klaim Garansi', compute='_compute_history_count')
+    repair_count = fields.Integer('Perbaikan', compute='_compute_history_count')
+    repeat_failure = fields.Boolean('Kerusakan Berulang', compute='_compute_repeat', search='_search_repeat_failure', compute_sudo=True)
+    repeat_note = fields.Char(compute='_compute_repeat', compute_sudo=True)
 
     # ------------------------------------------------------------------ hitung
     @api.depends('warranty_start', 'warranty_months', 'extension_ids.state', 'extension_ids.given_on', 'extension_ids.months')
@@ -55,10 +64,11 @@ class CustomerUnit(models.Model):
 
     @api.depends('warranty_end')
     def _compute_warranty_state(self):
-        for rec in self:
-            today, ahead = (rec.company_id or self.env.company)._clickerp_local_day(), self.env['clickerp.warranty.policy']._for(rec.company_id or self.env.company).ahead_days
-            end = rec.warranty_end
-            rec.warranty_state = 'none' if not end else 'expired' if end < today else 'soon' if end <= today + timedelta(days=ahead) else 'valid'
+        for company, units in self.grouped(lambda u: u.company_id or self.env.company).items():
+            today, ahead = company._clickerp_local_day(), self.env['clickerp.warranty.policy']._for(company).ahead_days
+            for rec in units:
+                end = rec.warranty_end
+                rec.warranty_state = 'none' if not end else 'expired' if end < today else 'soon' if end <= today + timedelta(days=ahead) else 'valid'
 
     def _search_warranty_state(self, operator, value):
         if operator not in ('in', 'not in'):
@@ -68,6 +78,130 @@ class CustomerUnit(models.Model):
         parts = {'none': [('warranty_end', '=', False)], 'expired': [('warranty_end', '<', today)], 'soon': [('warranty_end', '>=', today), ('warranty_end', '<=', until)], 'valid': [('warranty_end', '>', until)]}
         found = Domain.OR(Domain(parts[key]) for key in value if key in parts)
         return found if operator == 'in' else ~found
+
+    @api.depends('product_id')
+    def _compute_warranty_terms(self):
+        for rec in self:
+            rec.warranty_terms = self.env['clickerp.warranty.policy']._for(rec.company_id or self.env.company)._terms_text(rec.product_id) if rec.product_id else False
+
+    # ------------------------------------------------------------------ riwayat
+    def _one_tool(self):
+        """Kartu ini memuat tepat satu alat. Pada sepuluh barang tanpa nomor, dua yang rusak belum tentu barang yang sama."""
+        self.ensure_one()
+        return bool(self.serial) or self.qty <= 1
+
+    def _numbered(self):
+        """Nomornya memang mengenali satu alat, bukan isian seperti "-" atau "tidak tahu"."""
+        self.ensure_one()
+        return bool(self.serial) and (self.product_id.tracking == 'serial' or bool(DIGIT.search(self.serial)))
+
+    def _same_tool(self):
+        """Semua kartu untuk alat yang sama: yang dikirim lagi setelah diservis, dan unit lama yang digantikannya."""
+        Unit = self.sudo().with_context(active_test=False)
+        found, todo = Unit, Unit.browse(self.ids)
+        while todo:
+            found |= todo
+            serial = [Domain([('company_id', '=', u.company_id.id), ('product_id', '=', u.product_id.id), ('serial', '=ilike', escape_like_value(u.serial))]) for u in todo if u._numbered()]
+            todo = (todo.replaces_id.filtered(lambda u: u._one_tool()) | (Unit.search(Domain.OR(serial)) if serial else Unit)) - found
+        return found
+
+    def _ticket_domain(self):
+        return [('unit_id', 'in', self._same_tool().ids)]
+
+    def _repair_domain(self):
+        """Lot tanpa nomor per unit bisa terkirim ke banyak pelanggan, jadi hanya perbaikan pelanggan ini yang ikut."""
+        units = self._same_tool()
+        tickets = self.env['clickerp.helpdesk.ticket'].sudo().with_context(active_test=False).search([('unit_id', 'in', units.ids)])
+        single = units.lot_id.filtered(lambda lot: lot.product_id.tracking == 'serial')
+        return ['|', '|', ('ticket_id', 'in', tickets.ids), ('lot_id', 'in', single.ids), '&', ('lot_id', 'in', (units.lot_id - single).ids), ('partner_id', 'child_of', self.sudo().partner_id.ids)]
+
+    @api.depends_context('uid')
+    def _compute_history_count(self):
+        """Dibaca dengan hak pemakainya, dan hanya di formulir kartu."""
+        Ticket, Repair = self.env['clickerp.helpdesk.ticket'], self.env['repair.order']
+        for rec in self:
+            tickets = Ticket.search_count(rec._ticket_domain()) if rec._origin and Ticket.has_access('read') else 0
+            rec.ticket_count = tickets
+            rec.claim_count = Ticket.search_count([*rec._ticket_domain(), ('claim_result', '!=', False)]) if tickets else 0
+            rec.repair_count = Repair.search_count(rec._repair_domain()) if rec._origin and Repair.has_access('read') else 0
+
+    def action_unit_tickets(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Tiket %s', self.display_name), 'res_model': 'clickerp.helpdesk.ticket', 'domain': self._ticket_domain(), 'views': [(False, 'list'), (False, 'form')], 'context': {'create': False}}
+
+    def action_unit_claims(self):
+        self.ensure_one()
+        return {**self.env['ir.actions.act_window']._for_xml_id('clickerp_warranty.action_claims'), 'domain': [*self._ticket_domain(), ('claim_result', '!=', False)], 'context': {}}
+
+    def action_unit_repairs(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Perbaikan %s', self.display_name), 'res_model': 'repair.order', 'domain': self._repair_domain(), 'views': [(False, 'list'), (False, 'form')], 'context': {'create': False}}
+
+    @api.model
+    def _claims_by_unit(self, company, at=None):
+        """{id kartu: klaimnya dalam masa yang diatur sampai `at`}, hanya untuk alat yang punya klaim. Satu-satunya hitungan kerusakan berulang,
+        dipakai kartu maupun tiket. Dimulai dari klaimnya, yang jauh lebih sedikit daripada kartunya."""
+        policy, Unit, found = self.env['clickerp.warranty.policy']._for(company), self.sudo().with_context(active_test=False), defaultdict(set)
+        at = at or fields.Datetime.now()
+        period = [('create_date', '>=', at - relativedelta(months=policy.repeat_months)), ('create_date', '<=', at)]
+        for ticket in self.env['clickerp.helpdesk.ticket'].sudo().search([('claim_result', 'in', COUNTED), ('unit_id.company_id', '=', company.id), *period]):
+            if ticket.unit_id._one_tool():
+                found[ticket.unit_id].add((ticket._name, ticket.id))
+        loose = self.env['repair.order'].sudo().search([('ticket_id', '=', False), ('under_warranty', '=', True), ('state', '!=', 'cancel'), ('partner_id', '!=', False), ('lot_id', '!=', False), ('company_id', '=', company.id), *period])
+        cards = Unit.search([('lot_id', 'in', loose.lot_id.ids), ('company_id', '=', company.id)]).grouped('lot_id')
+        for repair in loose.filtered(lambda r: r.partner_id.commercial_partner_id != company.partner_id):
+            units = cards.get(repair.lot_id, Unit)
+            if repair.lot_id.product_id.tracking != 'serial':       # satu lot, banyak barang: hanya bila pelanggannya punya tepat satu
+                units = units.filtered(lambda u: u.active and u.partner_id == repair.partner_id.commercial_partner_id)
+                units = units if len(units) == 1 and units._one_tool() else Unit
+            for unit in units:
+                found[unit].add((repair._name, repair.id))
+        by_serial, numbered = defaultdict(set), Unit.union(*found).filtered(lambda u: u._numbered())
+        for unit in numbered:
+            by_serial[unit.product_id.id, unit.serial.lower()] |= found[unit]
+        numbers = [name for u in numbered for name in {u.serial, u.serial.lower(), u.serial.upper()}]
+        for twin in Unit.search([('company_id', '=', company.id), ('product_id', 'in', numbered.product_id.ids), ('serial', 'in', numbers)]):
+            found[twin] |= by_serial.get((twin.product_id.id, twin.serial.lower()), set())
+        old = Unit.union(*found)
+        while old:      # unit pengganti melanjutkan hitungan unit lamanya
+            new = Unit.search([('replaces_id', 'in', old.filtered(lambda u: u._one_tool()).ids)])
+            for unit in new:
+                found[unit] |= found[unit.replaces_id]
+            old = new
+        return {unit.id: claims for unit, claims in found.items() if claims}
+
+    def _compute_repeat(self):
+        for company, units in self.grouped(lambda u: u.company_id or self.env.company).items():
+            policy = self.env['clickerp.warranty.policy']._for(company)
+            counts = self._claims_by_unit(company) if policy.repeat_count and units._origin else {}
+            for unit in units:
+                count = len(counts.get(unit._origin.id, ()))
+                unit.repeat_failure = bool(policy.repeat_count) and count >= policy.repeat_count
+                unit.repeat_note = self.env._('Kerusakan berulang: %(n)s klaim garansi dalam %(m)s bulan terakhir.', n=count, m=policy.repeat_months) if unit.repeat_failure else False
+
+    def _search_repeat_failure(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        found = []
+        for company in self.env.companies:
+            least = self.env['clickerp.warranty.policy']._for(company).repeat_count
+            found += [unit for unit, count in self._claims_by_unit(company).items() if len(count) >= least] if least else []
+        wanted = set(value)
+        return Domain.TRUE if wanted >= {True, False} else Domain('id', 'in' if True in wanted else 'not in', found)
+
+    # ------------------------------------------------------------------ portal
+    @api.model
+    def _portal_units(self, user, search='', offset=0, limit=None, unit_id=None):
+        """Alat milik perusahaan pelanggan yang masuk, hanya di perusahaan yang membuka garansinya di portal."""
+        companies = self.env['clickerp.warranty.policy'].sudo().search([('portal', '=', True)]).company_id
+        owner = user.sudo().partner_id.commercial_partner_id
+        if not companies or not owner:
+            return self.sudo().browse()
+        domain = [('company_id', 'in', companies.ids), ('partner_id.commercial_partner_id', '=', owner.id), ('active', '=', True), *([('id', '=', unit_id)] if unit_id else [])]
+        word = escape_like_value((search or '').strip())
+        if word:
+            domain += ['|', ('serial', 'ilike', word), ('product_id.name', 'ilike', word)]
+        return self.sudo().search(domain, order='delivered_on desc, id desc', offset=offset, limit=limit)
 
     # ------------------------------------------------------------------ hak
     def write(self, vals):

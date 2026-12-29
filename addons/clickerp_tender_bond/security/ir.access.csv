@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_bond_sales,tender.bond.sales,clickerp.tender.bond,sales_team.group_sale_salesman,crud,"[('user_id', '=', user.id)]"
+access_bond_manager,tender.bond.manager,clickerp.tender.bond,sales_team.group_sale_manager,crud,
+access_bond_finance,tender.bond.finance,clickerp.tender.bond,account.group_account_invoice,crud,
+access_bond_reader,tender.bond.reader,clickerp.tender.bond,account.group_account_readonly,r,
+access_bond_company,tender.bond.company,clickerp.tender.bond,,crud,"[('company_id', 'in', company_ids)]"
+access_extension_read,tender.bond.extension.read,clickerp.tender.bond.extension,base.group_user,r,"[('bond_id', 'access', 'read')]"
+access_extension_company,tender.bond.extension.company,clickerp.tender.bond.extension,,crud,"[('bond_id.company_id', 'in', company_ids)]"
+access_type_sales,tender.bond.type.sales,clickerp.tender.bond.type,sales_team.group_sale_salesman,r,
+access_type_finance,tender.bond.type.finance,clickerp.tender.bond.type,account.group_account_invoice,r,
+access_type_reader,tender.bond.type.reader,clickerp.tender.bond.type,account.group_account_readonly,r,
+access_type_manager,tender.bond.type.manager,clickerp.tender.bond.type,sales_team.group_sale_manager,crud,
+access_type_books,tender.bond.type.books,clickerp.tender.bond.type,account.group_account_manager,crud,
+access_rule_manager,tender.bond.rule.manager,clickerp.tender.bond.rule,sales_team.group_sale_manager,ru,
+access_rule_books,tender.bond.rule.books,clickerp.tender.bond.rule,account.group_account_manager,ru,
+access_rule_company,tender.bond.rule.company,clickerp.tender.bond.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_extend_sales,tender.bond.extend.sales,clickerp.tender.bond.extend,sales_team.group_sale_salesman,cru,"[('create_uid', '=', user.id)]"
+access_extend_finance,tender.bond.extend.finance,clickerp.tender.bond.extend,account.group_account_invoice,cru,"[('create_uid', '=', user.id)]"

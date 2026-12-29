@@ -8,6 +8,8 @@ class RepairOrder(models.Model):
     _inherit = 'repair.order'
 
     warranty_pending = fields.Boolean('Garansi Menunggu Keputusan', readonly=True, copy=False)
+    warranty_decided = fields.Boolean('Garansi Diputuskan Orang', readonly=True, copy=False)       # berbayar karena keputusan, bukan karena garansinya belum diketahui
+    warranty_reject_id = fields.Many2one('clickerp.warranty.reason', 'Alasan Penolakan', readonly=True, copy=False, ondelete='restrict', index='btree_not_null')
 
     def _check_free_repair(self):
         """Perbaikan barang pelanggan tanpa tiket tidak punya dasar garansi, jadi manajer yang menentukannya."""

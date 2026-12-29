@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dipasang sendiri ke pemakainya saat titip jual dinyalakan. Bukan hak akses. -->
+    <record id="group_consign_in" model="res.groups"><field name="name">Titipan Pemasok Dipakai</field></record>
+    <record id="group_consign_in_buyer" model="res.groups"><field name="name">Titipan Pemasok Dipakai (Pembelian)</field></record>
+    <record id="group_consign_out_sales" model="res.groups"><field name="name">Titipan ke Pelanggan Dipakai (Penjualan)</field></record>
+    <record id="group_consign_out_stock" model="res.groups"><field name="name">Titipan ke Pelanggan Dipakai (Gudang)</field></record>
+</odoo>

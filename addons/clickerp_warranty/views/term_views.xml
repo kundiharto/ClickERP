@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reason_list" model="ir.ui.view">
+        <field name="name">clickerp.warranty.reason.list</field>
+        <field name="model">clickerp.warranty.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="view_reason_search" model="ir.ui.view">
+        <field name="name">clickerp.warranty.reason.search</field>
+        <field name="model">clickerp.warranty.reason</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><filter name="inactive" string="Tidak Dipakai" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_reason" model="ir.actions.act_window">
+        <field name="name">Alasan Penolakan Garansi</field>
+        <field name="res_model">clickerp.warranty.reason</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alasan penolakan</p><p>Daftar ini dipilih Manajer Layanan saat garansi sebuah perbaikan ditolak.</p></field>
+    </record>
+    <menuitem id="menu_reason" name="Alasan Penolakan Garansi" parent="clickerp_helpdesk.menu_config" action="action_reason" sequence="72" groups="clickerp_helpdesk.group_helpdesk_manager"/>
+</odoo>

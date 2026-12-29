@@ -8,3 +8,15 @@ access_warranty_extension_quality,warranty.extension.quality,clickerp.warranty.e
 access_warranty_extension_company,warranty.extension.company,clickerp.warranty.extension,,crud,"[('company_id', 'in', company_ids)]"
 access_warranty_grant_service,warranty.grant.service,clickerp.warranty.grant,clickerp_helpdesk.group_helpdesk_manager,cru,"[('create_uid', '=', user.id)]"
 access_warranty_grant_sales,warranty.grant.sales,clickerp.warranty.grant,sales_team.group_sale_manager,cru,"[('create_uid', '=', user.id)]"
+access_warranty_term_service,warranty.term.service,clickerp.warranty.term,clickerp_helpdesk.group_helpdesk_manager,crud,
+access_warranty_term_sales,warranty.term.sales,clickerp.warranty.term,sales_team.group_sale_manager,crud,
+access_warranty_term_company,warranty.term.company,clickerp.warranty.term,,crud,"[('company_id', 'in', company_ids)]"
+access_warranty_reason_user,warranty.reason.user,clickerp.warranty.reason,base.group_user,r,
+access_warranty_reason_service,warranty.reason.service,clickerp.warranty.reason,clickerp_helpdesk.group_helpdesk_manager,cru,
+access_warranty_cost_viewer,warranty.cost.viewer,clickerp.warranty.cost,clickerp_pi_core.group_pi_cost,r,
+access_warranty_cost_company,warranty.cost.company,clickerp.warranty.cost,,crud,"[('company_id', 'in', company_ids)]"
+access_warranty_expense_viewer,warranty.expense.viewer,clickerp.warranty.expense,clickerp_pi_core.group_pi_cost,r,
+access_warranty_expense_sales,warranty.expense.sales,clickerp.warranty.expense,sales_team.group_sale_manager,cu,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"
+access_warranty_expense_purchase,warranty.expense.purchase,clickerp.warranty.expense,purchase.group_purchase_user,cu,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"
+access_warranty_expense_service,warranty.expense.service,clickerp.warranty.expense,clickerp_helpdesk.group_helpdesk_manager,cu,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"
+access_warranty_expense_company,warranty.expense.company,clickerp.warranty.expense,,crud,"[('company_id', 'in', company_ids)]"

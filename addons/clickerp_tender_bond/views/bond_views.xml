@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bond_form" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.form</field><field name="model">clickerp.tender.bond</field>
+        <field name="arch" type="xml">
+            <form string="Jaminan Tender">
+                <header>
+                    <button name="action_activate" type="object" string="Nyatakan Berlaku" class="btn-primary" invisible="state != 'draft' or not may_edit"/>
+                    <button name="action_returned" type="object" string="Sudah Dikembalikan" class="btn-primary" invisible="state not in ('release', 'expired') or not may_edit" confirm="Jaminan aslinya sudah Anda terima kembali?" confirm-label="Ya, Sudah" cancel-label="Belum"/>
+                    <button name="action_extend" type="object" string="Perpanjang" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired', 'release') or not may_edit"/>
+                    <button name="action_release" type="object" string="Boleh Ditarik" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired') or not may_edit"/>
+                    <button name="action_book_out" type="object" string="Siapkan Jurnal Setoran" class="btn-secondary" invisible="not to_book" groups="account.group_account_invoice"/>
+                    <button name="action_book_back" type="object" string="Siapkan Jurnal Uang Kembali" class="btn-secondary" invisible="money_state != 'held' or state not in ('release', 'returned', 'expired')" groups="account.group_account_invoice"/>
+                    <button name="action_money_back" type="object" string="Uang Sudah Kembali" class="btn-secondary" invisible="money_state != 'plan' or state not in ('release', 'returned', 'expired')" groups="account.group_account_invoice" confirm="Tandai uangnya sudah kembali tanpa membuat jurnal?" confirm-label="Ya, Sudah Kembali" cancel-label="Belum"/>
+                    <button name="action_book_claim" type="object" string="Siapkan Jurnal Kerugian" class="btn-secondary" invisible="money_state != 'held' or state != 'claimed'" groups="account.group_account_invoice"/>
+                    <button name="action_claimed" type="object" string="Dicairkan" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired', 'release') or not may_edit" confirm="Pemilik pekerjaan benar-benar mencairkan jaminan ini?" confirm-label="Ya, Dicairkan" cancel-label="Tidak"/>
+                    <button name="action_undo" type="object" string="Kembalikan Status" class="btn-secondary" invisible="state not in ('release', 'returned', 'claimed') or not may_fix"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,release,returned"/>
+                </header>
+                <sheet>
+                    <field name="may_edit" invisible="1"/><field name="may_fix" invisible="1"/><field name="to_book" invisible="1"/><field name="company_currency_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_moves" type="object" class="oe_stat_button" icon="receipt_long" invisible="not move_count" groups="account.group_account_invoice,account.group_account_readonly"><field name="move_count" widget="statinfo" string="Jurnal"/></button>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'release'"><field name="release_reason" class="oe_inline"/>. Boleh ditarik sejak <field name="release_on" class="oe_inline"/>.</div>
+                    <div class="oe_title"><h1><field name="kind_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/></h1><field name="name" class="text-muted" invisible="name == '/'"/></div>
+                    <group>
+                        <group string="Jaminannya">
+                            <field name="partner_id" options="{'no_quick_create': True}" readonly="state != 'draft' and not may_fix"/>
+                            <field name="form" readonly="state != 'draft' and not may_fix"/>
+                            <field name="issuer_id" options="{'no_quick_create': True}" invisible="form == 'cash'" placeholder="Bank atau perusahaan asuransi"/>
+                            <field name="number"/>
+                            <field name="date_issue" readonly="state != 'draft' and not may_fix"/>
+                            <field name="date_end" readonly="state != 'draft' and not may_fix"/>
+                            <field name="days_left" invisible="state not in ('draft', 'active', 'extended') or not date_end"/>
+                            <field name="claim_until" readonly="state != 'draft' and not may_fix" placeholder="Sama dengan masa berlakunya"/>
+                        </group>
+                        <group string="Pekerjaannya">
+                            <field name="project_id" options="{'no_create': True}"/>
+                            <field name="lead_id" options="{'no_create': True}" groups="sales_team.group_sale_salesman"/>
+                            <field name="order_id" options="{'no_create': True}"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="returned_on" invisible="not returned_on"/>
+                        </group>
+                        <group string="Nilainya">
+                            <field name="currency_id" groups="base.group_multi_currency" readonly="state != 'draft'"/><field name="currency_id" invisible="1" groups="!base.group_multi_currency"/>
+                            <field name="base_amount" invisible="not base_amount"/>
+                            <field name="percent" invisible="state != 'draft' or not base_amount"/>
+                            <field name="amount" readonly="state != 'draft' and not may_fix"/>
+                        </group>
+                        <group string="Uangnya">
+                            <field name="fee" readonly="state != 'draft' and not may_fix"/>
+                            <field name="deposit" readonly="form == 'cash' and state == 'draft' or state != 'draft' and not may_fix"/>
+                            <field name="fee_total" invisible="not extension_ids"/>
+                            <field name="deposit_total" invisible="not extension_ids"/>
+                            <field name="held" invisible="not held" class="fw-bold"/>
+                            <field name="money_state" invisible="not money_state" widget="badge" decoration-warning="money_state in ('plan', 'part', 'held')" decoration-success="money_state == 'back'" decoration-danger="money_state == 'lost'"/>
+                            <field name="money_back_on" invisible="not money_back_on"/>
+                        </group>
+                    </group>
+                    <group><field name="file_ids" widget="many2many_binary"/><field name="note" placeholder="Misalnya: aslinya disimpan di brankas Keuangan"/></group>
+                    <field name="extension_ids" nolabel="1" invisible="not extension_ids">
+                        <list string="Riwayat Perpanjangan"><field name="currency_id" column_invisible="1"/><field name="create_date" string="Dicatat" options="{'show_time': false}" width="105px"/><field name="date_old" width="130px"/><field name="date_new" width="135px"/><field name="claim_until" optional="hide"/><field name="number_old" optional="hide"/><field name="number"/><field name="fee"/><field name="deposit"/><field name="note" optional="show"/><field name="create_uid" string="Oleh" optional="hide"/></list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_bond_list" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.list</field><field name="model">clickerp.tender.bond</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired' or state in ('active', 'extended') and days_left &lt; 8" decoration-muted="state in ('returned', 'claimed') and not held">
+                <field name="currency_id" column_invisible="1"/><field name="company_currency_id" column_invisible="1"/>
+                <field name="name" optional="hide" width="120px"/><field name="kind_id" width="165px"/><field name="partner_id"/><field name="number" optional="hide" width="130px"/><field name="issuer_id" optional="hide"/><field name="project_id" optional="hide"/><field name="amount" width="145px"/>
+                <field name="date_end" width="135px"/><field name="days_left" optional="show" width="105px" invisible="state not in ('draft', 'active', 'extended') or not date_end"/><field name="user_id" widget="many2one_avatar_user" width="165px"/><field name="held" sum="Belum Kembali" optional="hide" width="140px"/>
+                <field name="state" width="130px" widget="badge" decoration-info="state in ('active', 'extended')" decoration-warning="state == 'release'" decoration-danger="state in ('expired', 'claimed')" decoration-success="state == 'returned'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_bond_money_list" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.money.list</field><field name="model">clickerp.tender.bond</field><field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="release_on, date_end">
+                <field name="company_currency_id" column_invisible="1"/>
+                <field name="partner_id"/><field name="kind_id" width="165px"/><field name="issuer_id" optional="hide"/><field name="user_id" widget="many2one_avatar_user" width="165px"/><field name="date_end" width="135px"/><field name="release_on" width="175px" optional="hide"/>
+                <field name="held" sum="Jumlah" width="140px"/><field name="money_state" widget="badge" width="160px" decoration-warning="money_state in ('plan', 'part')" decoration-info="money_state == 'held'"/>
+                <field name="state" width="135px" widget="badge" decoration-warning="state == 'release'" decoration-danger="state == 'expired'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_bond_search" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.search</field><field name="model">clickerp.tender.bond</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/><field name="number" string="Nomor" filter_domain="['|', ('number', 'ilike', self), ('name', 'ilike', self)]"/><field name="issuer_id"/><field name="project_id"/><field name="order_id"/><field name="user_id"/>
+                <filter name="open" string="Belum Selesai" domain="['|', ('state', 'not in', ('returned', 'claimed')), ('held', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="soon" string="Habis dalam 30 Hari" domain="[('state', 'in', ('active', 'extended')), ('date_end', '&lt;=', 'today +30d')]"/>
+                <filter name="release" string="Boleh Ditarik" domain="[('state', '=', 'release')]"/>
+                <filter name="held" string="Uang Belum Kembali" domain="[('held', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="mine" string="Tanggung Jawab Saya" domain="[('user_id', '=', uid)]"/>
+                <group><filter name="by_partner" string="Pemilik Pekerjaan" context="{'group_by': 'partner_id'}"/><filter name="by_issuer" string="Penerbit" context="{'group_by': 'issuer_id'}"/><filter name="by_kind" string="Jenis" context="{'group_by': 'kind_id'}"/><filter name="by_user" string="Penanggung Jawab" context="{'group_by': 'user_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_bond" model="ir.actions.act_window">
+        <field name="name">Jaminan Tender</field><field name="res_model">clickerp.tender.bond</field><field name="view_mode">list,form</field><field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada jaminan yang tercatat</p><p>Catat jaminan dari proyek atau pesanannya supaya isiannya terbawa. Masa berlakunya diingatkan sendiri.</p></field>
+    </record>
+    <record id="action_bond_money" model="ir.actions.act_window">
+        <field name="name">Uang Jaminan Belum Kembali</field><field name="res_model">clickerp.tender.bond</field><field name="view_mode">list,form</field><field name="domain">[('held', '&gt;', 0)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_bond_money_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_bond_form')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada uang jaminan yang masih di luar</p><p>Setoran jaminan dan jaminan tunai tampil di sini sampai uangnya kembali.</p></field>
+    </record>
+    <record id="view_type_list" model="ir.ui.view">
+        <field name="name">clickerp.tender.bond.type.list</field><field name="model">clickerp.tender.bond.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="percent"/><field name="release_on"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_type" model="ir.actions.act_window">
+        <field name="name">Jenis Jaminan</field><field name="res_model">clickerp.tender.bond.type</field><field name="view_mode">list</field><field name="context">{'active_test': False}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada jenis jaminan</p><p>Jenis menentukan persentase biasanya dan kapan jaminannya boleh ditarik.</p></field>
+    </record>
+    <menuitem id="menu_bond" name="Jaminan Tender" parent="clickerp_market_project.menu_market" action="action_bond" sequence="40" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_bond_books" name="Jaminan Tender" parent="account.account_transactions_menu" action="action_bond" sequence="64" groups="account.group_account_readonly"/>
+    <menuitem id="menu_bond_money" name="Uang Jaminan Belum Kembali" parent="account.account_transactions_menu" action="action_bond_money" sequence="65" groups="account.group_account_readonly"/>
+    <menuitem id="menu_type" name="Jenis Jaminan" parent="crm.crm_menu_config" action="action_type" sequence="62" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_type_books" name="Jenis Jaminan" parent="account.menu_finance_configuration" action="action_type" sequence="62" groups="account.group_account_manager"/>
+</odoo>

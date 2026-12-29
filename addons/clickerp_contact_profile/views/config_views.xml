@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_type_list" model="ir.ui.view">
+        <field name="name">clickerp.relation.type.list</field><field name="model">clickerp.relation.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="Misalnya Kontraktor untuk"/>
+                <field name="reverse_name" invisible="is_symmetric" required="not is_symmetric" placeholder="Misalnya Pengguna akhir dari"/>
+                <field name="is_symmetric"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_type_search" model="ir.ui.view">
+        <field name="name">clickerp.relation.type.search</field><field name="model">clickerp.relation.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('reverse_name', 'ilike', self)]"/>
+                <filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_type" model="ir.actions.act_window">
+        <field name="name">Jenis Hubungan</field><field name="res_model">clickerp.relation.type</field><field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada jenis hubungan</p>
+            <p>Tulis sebutannya dari kedua sisi, misalnya “Kontraktor untuk” dan “Pengguna akhir dari”. Jenis ini lalu bisa dipilih di tab Profil setiap kontak.</p>
+        </field>
+    </record>
+
+    <record id="view_role_list" model="ir.ui.view">
+        <field name="name">clickerp.contact.role.list</field><field name="model">clickerp.contact.role</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" placeholder="Misalnya Pembelian"/>
+                <field name="note" placeholder="Misalnya meminta harga dan menerbitkan PO"/>
+                <field name="color" widget="color_picker" width="90px"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_role_search" model="ir.ui.view">
+        <field name="name">clickerp.contact.role.search</field><field name="model">clickerp.contact.role</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><filter name="inactive" string="Diarsipkan" domain="[('active', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_role" model="ir.actions.act_window">
+        <field name="name">Peran Kontak</field><field name="res_model">clickerp.contact.role</field><field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada peran kontak</p>
+            <p>Peran menjelaskan tugas seseorang di perusahaan pelanggan, misalnya Pembelian atau Keuangan. Isi satu peran, lalu pilih di kartu orangnya.</p>
+        </field>
+    </record>
+
+    <record id="view_recipient_form" model="ir.ui.view">
+        <field name="name">clickerp.contact.recipient.form</field><field name="model">clickerp.contact.recipient</field>
+        <field name="arch" type="xml">
+            <form string="Penerima Dokumen" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1></div>
+                    <group>
+                        <field name="by_role" widget="boolean_toggle"/>
+                    </group>
+                    <p class="text-muted">Yang berubah hanya usulan penerima email dan WhatsApp, dan masih bisa diganti sebelum dikirim. Pemberitahuan pengiriman dikirim sendiri, jadi langsung memakai aturan ini.
+                        Alamat faktur dan alamat kirim di dokumennya tidak berubah.</p>
+                    <group string="Didahulukan untuk" invisible="not by_role">
+                        <field name="quotation_role_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}"/>
+                        <field name="invoice_role_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}"/>
+                        <field name="delivery_role_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_recipient" model="ir.actions.server">
+        <field name="name">Penerima Dokumen</field><field name="model_id" ref="model_clickerp_contact_recipient"/><field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/><field name="state">code</field><field name="code">action = model._open()</field>
+    </record>
+
+    <menuitem id="menu_profile" name="Pengaturan Profil" parent="contacts.menu_contacts" sequence="80" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_type" name="Jenis Hubungan" parent="menu_profile" action="action_type" sequence="10" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_role" name="Peran Kontak" parent="menu_profile" action="action_role" sequence="20" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_recipient" name="Penerima Dokumen" parent="menu_profile" action="action_recipient" sequence="30" groups="sales_team.group_sale_manager"/>
+</odoo>

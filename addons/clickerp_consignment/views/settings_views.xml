@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.clickerp.consign</field><field name="model">res.config.settings</field><field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='production_lot_info']" position="after">
+                <block title="Titip Jual" name="consign_setting_container">
+                    <setting id="consign_in" company_dependent="1" help="Barang titipan pemasok ditandai pemiliknya, tidak masuk nilai persediaan, dan ditagihkan setelah laku.">
+                        <field name="consign_in"/>
+                        <div class="content-group mt-2" invisible="not consign_in">
+                            <div class="row"><label for="consign_in_document" class="col-lg-5 o_light_label"/><field name="consign_in_document" widget="radio"/></div>
+                            <div class="row mt-2"><label for="consign_in_account_id" class="col-lg-5 o_light_label"/><field name="consign_in_account_id" options="{'no_create': True}" placeholder="Akun biaya produknya"/></div>
+                            <div class="text-muted">Pokok penjualannya tercatat saat tagihan pemasoknya dikonfirmasi, bukan saat barangnya terkirim.</div>
+                        </div>
+                    </setting>
+                    <setting id="consign_out" company_dependent="1" help="Barang yang dititipkan ke pelanggan atau toko tetap milik dan nilai perusahaan, tetapi tidak terhitung siap jual.">
+                        <field name="consign_out"/>
+                        <div class="content-group mt-2" invisible="not consign_out">
+                            <div class="row"><label for="consign_out_days" class="col-lg-5 o_light_label"/><field name="consign_out_days"/></div>
+                            <div class="row mt-2"><label for="consign_out_old" class="col-lg-5 o_light_label"/><field name="consign_out_old"/></div>
+                            <div class="row mt-2"><label for="consign_out_auto" class="col-lg-5 o_light_label"/><field name="consign_out_auto"/></div>
+                            <div class="text-muted">Bila tidak dicentang, Gudang memvalidasi pengeluaran barang yang laku.</div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

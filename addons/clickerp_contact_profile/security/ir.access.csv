@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_type_user,relation.type.user,clickerp.relation.type,base.group_user,r,
+access_type_manager,relation.type.manager,clickerp.relation.type,sales_team.group_sale_manager,crud,
+access_label_user,relation.label.user,clickerp.relation.label,base.group_user,r,
+access_role_user,contact.role.user,clickerp.contact.role,base.group_user,r,
+access_role_manager,contact.role.manager,clickerp.contact.role,sales_team.group_sale_manager,crud,
+access_recipient_manager,contact.recipient.manager,clickerp.contact.recipient,sales_team.group_sale_manager,ru,
+access_recipient_company,contact.recipient.company,clickerp.contact.recipient,,crud,"[('company_id', 'in', company_ids)]"
+access_relation_read,partner.relation.read,clickerp.partner.relation,base.group_user,r,
+access_relation_edit,partner.relation.edit,clickerp.partner.relation,base.group_user,cud,"['|', ('partner_id', 'access', 'write'), ('other_id', 'access', 'write')]"
+access_relation_both,partner.relation.both,clickerp.partner.relation,,crud,"[('partner_id', 'access', 'read'), ('other_id', 'access', 'read')]"
+access_side_read,partner.relation.side.read,clickerp.partner.relation.side,base.group_user,r,
+access_side_edit,partner.relation.side.edit,clickerp.partner.relation.side,base.group_user,cud,"['|', ('partner_id', 'access', 'write'), ('other_id', 'access', 'write')]"
+access_side_both,partner.relation.side.both,clickerp.partner.relation.side,,crud,"[('partner_id', 'access', 'read'), ('other_id', 'access', 'read')]"
+access_social_read,partner.social.read,clickerp.partner.social,base.group_user,r,
+access_social_edit,partner.social.edit,clickerp.partner.social,base.group_user,cud,"[('partner_id', 'access', 'write')]"
+access_social_contact,partner.social.contact,clickerp.partner.social,,crud,"[('partner_id', 'access', 'read')]"

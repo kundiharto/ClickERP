@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_policy_form" model="ir.ui.view">
+        <field name="name">clickerp.contribution.policy.form</field><field name="model">clickerp.contribution.policy</field>
+        <field name="arch" type="xml">
+            <form string="Aturan Kontribusi Penjualan" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="company_id" options="{'no_open': True}"/></h1><div class="text-muted">Versi <field name="version" class="oe_inline"/>. Catatan yang sudah ada tidak ikut berubah.</div></div>
+                    <group>
+                        <group string="Cara Kerja"><field name="mode" widget="radio"/><field name="since" invisible="mode == 'off'"/><field name="who" widget="radio"/></group>
+                        <group string="Pembagian"><field name="min_other" invisible="mode != 'propose'"/><field name="least"/><field name="remainder" widget="radio"/><field name="self_split" widget="radio"/></group>
+                    </group>
+                    <separator string="Bobot, jumlahnya harus 100%"/>
+                    <field name="kind_ids" nolabel="1"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="source" width="300px"/><field name="weight" sum="Jumlah" width="110px"/><field name="active" string="Dipakai" widget="boolean_toggle" width="80px"/></list></field>
+                    <p class="text-muted">Bobot 0% berarti dicatat sebagai pengakuan saja, tanpa bagian komisi. Bawaannya, penemu Proyek Pasar diakui dengan cara ini.</p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_policy" model="ir.actions.server">
+        <field name="name">Aturan Kontribusi Penjualan</field><field name="model_id" ref="model_clickerp_contribution_policy"/><field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/><field name="state">code</field><field name="code">action = model._open()</field>
+    </record>
+    <menuitem id="menu_policy" name="Kontribusi Penjualan" parent="crm.crm_menu_config" action="action_policy" sequence="64" groups="sales_team.group_sale_manager"/>
+</odoo>

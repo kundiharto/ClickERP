@@ -16,17 +16,21 @@ Mengelola hubungan pelanggan setelah kontak pertama: langganan, kampanye, tiket,
 | [Pasokan Pesanan](#pasokan-pesanan) | Status tiap barang di pesanan, dan PO yang dibuat langsung dari kebutuhannya. |
 | [Kirim Langsung](#kirim-langsung) | Pemasok mengirim langsung ke pelanggan, tanpa lewat gudang. |
 | [Pinjaman Demo](#pinjaman-demo) | Unit contoh yang dipinjam pelanggan, dan kapan kembalinya. |
-| [Kartu Garansi](#kartu-garansi) | Garansi tiap barang, perpanjangannya, dan unit penggantinya. |
+| [Kartu Garansi](#kartu-garansi) | Garansi tiap barang, perpanjangannya, riwayat klaim, dan biayanya. |
 | [Cocokkan PO](#cocokkan-po-pelanggan) | PO pelanggan dibandingkan dengan penawaran sebelum pesanan dikonfirmasi. |
 | [Laporan Penjualan](#laporan-penjualan) | Target, hasil per sales, dan laporan bulanan dari dokumen yang sudah ada. |
 | [Performa dan Beban Sales](#performa-dan-beban-sales) | Indeks tiap sales, bebannya sekarang, dan apakah ia masih sanggup menerima prospek. |
+| [Kontribusi Penjualan](#kontribusi-penjualan) | Siapa saja yang ikut menghasilkan sebuah pesanan, dan usulan pembagian komisinya. |
 | [Pembagian Prospek](#pembagian-prospek) | Usulan sales untuk tiap Inquiry baru beserta sebabnya, dalam mode bayangan. |
 | [Langganan](#langganan) | Penjualan berulang dengan penagihan otomatis. |
 | [Otomasi pemasaran](#otomasi-pemasaran) | Kampanye bercabang yang berjalan sendiri menurut perilaku pelanggan. |
 | [WhatsApp](#whatsapp) | Kirim penawaran dan faktur dari dokumennya, dengan status kembali ke sana. |
 | [Riwayat PJ](#riwayat-pj) | Siapa penanggung jawab pelanggan, sejak kapan, dan mengapa berganti. |
+| [Profil Kontak](#profil-kontak) | Hubungan antarperusahaan, peran orangnya, beberapa industri, dan media sosial. |
 | [Perlindungan Pelanggan](#perlindungan-pelanggan) | Pelanggan terlindungi setelah ditawari atau membeli, dan pergantian PJ-nya disetujui. |
 | [Proyek Pasar](#proyek-pasar) | Tender dan proyek yang ditemukan sales sebelum pembelinya diketahui. |
+| [Jaminan Tender](#jaminan-tender) | Jaminan diingatkan sebelum habis, dan uangnya terlihat sampai kembali. |
+| [Titip Jual](#titip-jual) | Barang titipan pemasok, dan barang yang dititipkan ke toko. |
 | [Helpdesk](#helpdesk) | Tiket dukungan dengan target layanan (SLA), barang, dan garansinya. |
 | [Kalibrasi alat pelanggan](#kalibrasi-alat-pelanggan) | Alat yang pernah dikirim diingatkan, ditawarkan, dan dicatat hasil kalibrasinya. |
 | [Layanan lapangan](#layanan-lapangan) | Pekerjaan di lokasi pelanggan, dari jadwal sampai tagihan. |
@@ -724,6 +728,49 @@ Manajer Penjualan memutuskan untuk semua orang, dan ketua tim untuk anggotanya. 
 - Belum menugaskan otomatis. Dalam mode Dibantu pun, penanggung jawab baru berganti setelah seseorang menyetujuinya.
 - Simulasi memakai indeks, kapasitas, dan aturan perlindungan hari ini, dan memperkirakan beban dari jumlah peluang yang terbuka saat itu. Menang atau kalahnya tidak diperkirakan.
 
+## Kontribusi Penjualan
+
+`clickerp_sales_attribution` — Siapa saja yang ikut menghasilkan sebuah pesanan, beserta buktinya, dan usulan pembagian komisinya.
+
+**Letak:** Laporan Penjualan ▸ Kontribusi · tombol **Kontribusi** di pesanan · aturannya di CRM ▸ Konfigurasi ▸ Kontribusi Penjualan
+
+Pencatatannya berjalan sendiri setelah pesanan dikonfirmasi. **Tanpa persetujuan, komisi tetap untuk penjualnya seperti biasa.**
+
+| Kontribusi | Bobot | Dibaca dari |
+|---|---|---|
+| Menemukan prospek | 10% | Pencatat pertama peluangnya |
+| Menggali kebutuhan | 10% | PIC Inquiry-nya |
+| Konsultasi teknis | 10% | Dicatat orang, lalu diperiksa orang lain |
+| Demo produk | 5% | Yang meminjamkan unit demo |
+| Mengembangkan peluang | 15% | Pemegang peluangnya, menurut lamanya memegang |
+| Penawaran dan negosiasi | 20% | Pengirim penawarannya |
+| Menutup penjualan | 25% | Penjual di pesanannya |
+| Hubungan pelanggan | 5% | PJ pelanggannya saat itu |
+| Menemukan proyek | 0% | Penemu Proyek Pasar. Diakui saja, tanpa bagian komisi |
+
+**Cara memakai**
+
+1. Buka **Per Pesanan**. Yang tampil lebih dulu adalah pesanan yang dikerjakan beberapa orang.
+2. Penyetuju membuka yang **Menunggu Persetujuan**, membaca buktinya, lalu mengubah persennya bila perlu.
+3. Klik **Setujui**. Komisi faktur pesanan itu, juga faktur berikutnya, dibagi menurut persen tersebut.
+4. Ada bantuan yang belum tertulis, misalnya kunjungan teknis? Klik **Catat Kontribusi** dan tulis buktinya.
+
+**Aturannya**
+
+- **Mengalihkan peluang atau pelanggan tidak menghapus kontribusi orang sebelumnya.**
+- Bobot yang tidak ada buktinya menjadi milik penjualnya. Bisa diubah menjadi disebar ke yang ikut.
+- Pembagian diusulkan bila bagian orang lain paling sedikit 10%. Di bawah itu cukup dicatat.
+- Yang ikut menerima bagian tidak bisa menyetujuinya. Hal yang sama kini berlaku untuk **Pembagian Komisi** yang diisi tangan.
+- Admin yang hanya mencatat peluang atau mengirimkan penawaran tidak dihitung ikut menjual. Ini bisa diubah.
+- Mengubah pembagian yang sudah disetujui melewati persetujuan lagi. Yang lama berlaku sampai ada keputusan baru.
+- Komisi yang sudah diperiksa atau terkunci, dan pembagian yang diisi tangan, tidak disentuh.
+- Sales hanya melihat pesanan yang ikut ia kerjakan.
+
+**Batasan saat ini**
+
+- Komisi per karyawan dihitung sesudahnya di [Komisi Penjualan](sdm.md#komisi-penjualan). Orang tanpa data karyawan tidak bisa menerima bagian.
+- Kontribusi menghitung peran yang berbukti, bukan banyaknya aktivitas.
+
 ## Langganan
 
 `clickerp_subscriptions` — Penjualan berulang dengan penagihan otomatis.
@@ -903,6 +950,52 @@ Bawaannya mati. Administrator menyalakannya di **Pengaturan ▸ CRM ▸ Ambil In
 - Lebih dari 30 hari, atau diperpanjang melewatinya, hanya oleh Manajer Penjualan. Lama bawaan, batas, dan pengingatnya bisa diubah.
 - Lokasi asal unit demo bisa dipilih. Bila kosong, diambil dari stok gudang utama.
 
+## Profil Kontak
+
+`clickerp_contact_profile` — Hubungan antarperusahaan, beberapa industri, peran orang di perusahaan pelanggan, dan tautan media sosialnya.
+
+**Letak:** Kontak ▸ buka kontaknya ▸ tab **Profil** · Kontak ▸ Pengaturan Profil
+
+**Cara memakai**
+
+1. **Hubungan:** di tab **Profil**, pilih sebutannya, misalnya "Kontraktor untuk", lalu kontak satunya. Di kontak satunya langsung terbaca "Pengguna akhir dari". Isi **Sejak** dan **Sampai** bila tahu.
+2. **Industri lain:** di tab Penjualan & Pembelian, isi **Industri Tambahan** di bawah industri utamanya.
+3. **Peran:** buka kartu orangnya di tab Kontak, lalu pilih perannya, misalnya Pembelian atau Keuangan / Penagihan. Satu orang boleh punya beberapa peran.
+4. **Media sosial:** di tab **Profil**, tempel tautannya. Medianya terisi sendiri. Bila hanya tahu namanya, pilih medianya dulu, lalu tulis @nama. Tautannya tampil di bawah Situs Web dan terbuka dengan satu klik.
+5. **Mencari:** di daftar Kontak, ketik di pencarian lalu pilih **Punya Hubungan**, **Peran Kontak**, atau **Industri**. Daftarnya juga bisa dikelompokkan menurut industri dan peran.
+
+**Mengirim dokumen ke orang yang tepat**
+
+Bawaannya mati. Manajer Penjualan menyalakannya di Kontak ▸ Pengaturan Profil ▸ **Penerima Dokumen**, per perusahaan:
+
+| Dokumen | Peran yang didahulukan (bawaan) | Berlaku di |
+|---|---|---|
+| Penawaran | Pembelian | Email dan WhatsApp |
+| Faktur pelanggan | Keuangan / Penagihan | Email dan WhatsApp |
+| Pemberitahuan pengiriman | Penerima Barang | Email |
+
+- Orangnya menggantikan alamat umum perusahaan. Orang lain yang memang tertulis di dokumennya tetap ikut dikirimi email.
+- Bila yang tertulis di dokumen sudah punya peran itu, hanya dia yang diusulkan. Sesudahnya dicari orang di alamat atau cabang itu, baru seluruh perusahaannya.
+- Yang tidak punya email atau nomor dilewati. Bila tidak ada yang cocok, penerimanya seperti biasa.
+- Usulan penawaran dan faktur masih bisa diganti sebelum dikirim. Pemberitahuan pengiriman dikirim sendiri, jadi langsung memakai aturan ini.
+
+**Aturannya**
+
+- Hubungan yang sama tidak tercatat dua kali untuk masa yang sama, juga bila ditulis dari kontak satunya. Yang sudah berakhir boleh dicatat lagi.
+- Hubungan hanya informasi. Penanggung jawab, perlindungan pelanggan, piutang, dan perusahaan induknya tidak berubah.
+- Laporan penjualan tetap memakai industri utama. Industri tambahan hanya dipakai di daftar Kontak, dan diikuti semua orang di perusahaan itu.
+- Saat kontak digabung, hubungan, industri, peran, dan tautannya ikut pindah. Hubungan yang menjadi dobel disatukan beserta masa berlaku dan catatannya.
+- Hanya tautan web (http atau https) yang diterima.
+- Sales mengisi semuanya di kontak yang boleh ia ubah. Jenis hubungan, daftar peran, dan penerima dokumen diatur Manajer Penjualan.
+- Pihak di Proyek Pasar tampil di tab Profil sebagai bacaan, menurut hak pembacanya. Isinya tetap diubah di proyeknya.
+
+**Batasan saat ini**
+
+- Mengirim beberapa penawaran sekaligus dari daftar masih memakai penerima biasa.
+- Konfirmasi pesanan, surat tagihan jatuh tempo, dan SMS pengiriman belum mengikuti peran.
+- Arah jenis hubungan ("Sama di Kedua Sisi") terkunci setelah jenisnya dipakai. Buat jenis baru bila perlu.
+- Tautan media sosial dirapikan bentuknya, tetapi tidak diperiksa apakah halamannya benar ada.
+
 ## Perlindungan Pelanggan
 
 `clickerp_customer_protection` — Pelanggan tetap dipegang PJ-nya selama masa tertentu, dan mengganti PJ perlu keputusan orang yang tidak berkepentingan.
@@ -1004,6 +1097,112 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 | Ditinjau Lagi Setelah | Jumlah hari tiap tahap | 30, 30, dan 45 hari |
 | Menjadi Tidur Setelah | Jumlah hari | 90 hari |
 
+## Jaminan Tender
+
+`clickerp_tender_bond` — Jaminan penawaran, pelaksanaan, uang muka, dan pemeliharaan diingatkan sebelum habis, dan uangnya terlihat sampai kembali.
+
+**Letak:** CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender · Akuntansi ▸ Transaksi ▸ Jaminan Tender dan Uang Jaminan Belum Kembali · aturannya di CRM ▸ Konfigurasi atau Akuntansi ▸ Konfigurasi ▸ Jaminan Tender
+
+**Cara memakai**
+
+1. Buka proyek pasar, peluang, atau pesanannya, lalu klik **Jaminan**. Pemilik pekerjaan dan nilai pekerjaannya terisi sendiri.
+2. Pilih jenis dan bentuknya, lalu isi nilai, penerbit, nomor, dan masa berlakunya. Nilainya bisa dihitung dari persentase. Lampirkan pindaiannya bila ada.
+3. Klik **Nyatakan Berlaku**. Penanggung jawab dan Keuangan diingatkan 30 hari dan 7 hari sebelum masa berlakunya habis.
+4. Bila pekerjaannya mundur, klik **Perpanjang**. Tanggal, nomor, dan biaya lamanya tetap tersimpan di riwayat.
+5. Setelah jaminannya boleh ditarik, minta aslinya kembali, lalu klik **Sudah Dikembalikan**.
+
+**Uangnya**
+
+- Isi **Biaya Provisi** dan **Uang yang Ditahan**. Untuk jaminan tunai, seluruh nilainya dianggap ditahan.
+- Keuangan mengklik **Siapkan Jurnal Setoran**. Yang dibuat adalah draf jurnal biasa untuk diperiksa. Setelah uangnya kembali, klik **Siapkan Jurnal Uang Kembali**.
+- **Uang Jaminan Belum Kembali** menampilkan semua uang yang masih di luar beserta jumlahnya, juga yang belum dibukukan dan tambahan setoran saat diperpanjang.
+- Tambahan setoran dibukukan dulu sebelum jurnal uang kembali disiapkan, supaya yang kembali dicatat seluruhnya.
+- Biaya dan setoran yang belum dibukukan masih bisa disiapkan jurnalnya setelah jaminannya dikembalikan atau dicairkan. Keuangan diingatkan sampai selesai.
+- Jurnal yang dibalik dianggap belum pernah dibukukan.
+- **Uang Sudah Kembali** dipakai bila uangnya tidak dibukukan lewat sini. Draf jurnal setorannya ikut dibatalkan.
+- Draf setoran ikut dihitung di Prakiraan Arus Kas. Uang yang ditunggu kembali hanya disebut, karena tanggalnya belum pasti.
+
+**Aturannya**
+
+- Jaminan penawaran ditandai boleh ditarik setelah tendernya diputuskan. Jaminan pelaksanaan dan uang muka ditandai setelah semua barang terkirim atau proyeknya selesai. Jaminan pemeliharaan ditandai sendiri.
+- Bila proyek atau pesanannya batal, atau peluangnya tidak didapat, jaminannya selalu ditandai boleh ditarik.
+- Bila tandanya keliru, Manajer Penjualan atau Keuangan mengklik **Kembalikan Status**. Statusnya mundur satu langkah, dan sebab yang sudah dibantah tidak menandainya lagi.
+- Pengingat yang sudah ditutup muncul lagi setiap 14 hari selama jaminan atau uangnya belum kembali.
+- Setelah berlaku, nilai dan tanggalnya hanya dibetulkan Keuangan atau Manajer Penjualan.
+- Sales hanya melihat jaminan yang menjadi tanggung jawabnya.
+
+**Yang perlu diatur sekali**
+
+- Jurnal, akun uang jaminan, akun biaya provisi, akun pembayaran, dan akun jaminan yang dicairkan, oleh Manajer Keuangan. Sebelum terisi, tombol jurnalnya menyebutkan apa yang kurang.
+- **Jenis Jaminan**: persentase biasanya dan kapan boleh ditarik. Bawaannya 5% untuk pelaksanaan dan pemeliharaan.
+
+**Batasan saat ini**
+
+- **Baru diuji dengan data contoh.**
+- Proyek, peluang, dan pesanannya diperiksa sekali sehari.
+- Bila jaminan bank dicairkan, yang disiapkan hanya kerugian sebesar uang yang ditahan. Tagihan bank di atas itu dicatat Keuangan sendiri.
+- Untuk jaminan bermata uang asing, uang yang kembali dicatat senilai saat disetor. Selisih kursnya dicatat Keuangan sendiri.
+- Berkasnya tidak disalin ke Dokumen, karena folder di sana bisa dibaca lebih banyak orang.
+
+## Titip Jual
+
+`clickerp_consignment` — Barang titipan pemasok ditagihkan setelah laku, dan barang yang dititipkan ke toko tetap tercatat sampai terjual.
+
+**Letak:** Pembelian ▸ Order ▸ Titipan Pemasok · Penjualan ▸ Order ▸ Titipan ke Pelanggan · Inventaris ▸ Operasi ▸ Transfer ▸ Titipan ke Pelanggan
+
+Kedua arahnya mati sejak awal dan dinyalakan sendiri-sendiri di **Pengaturan ▸ Inventaris ▸ Titip Jual**. Menunya baru tampil setelah dinyalakan.
+
+**Pemasok menitip ke kita**
+
+1. Pembelian mendaftarkan pemasoknya di **Pemasok Penitip**, lalu mengisi harga titip tiap barang.
+2. Barangnya diterima lewat penerimaan biasa tanpa PO. **Barang Titipan** tercentang sendiri begitu pemasoknya dipilih. Barangnya boleh dijual, tetapi tidak masuk nilai persediaan.
+3. Setelah terkirim ke pelanggan, barangnya terkumpul di **Barang Laku**. Retur pelanggan mengurangi jumlahnya.
+4. Klik **Tagihkan yang Laku**. Draf tagihannya dibuat senilai harga titip, dan laporannya bisa dicetak untuk pemasok.
+
+**Kita menitip ke pelanggan atau toko**
+
+1. Sales mendaftarkan tokonya di **Penerima Titipan**, beserta komisinya bila ada.
+2. Klik **Kirim Barang**, isi barangnya, lalu klik **Siapkan Transfer**. Gudang memvalidasinya.
+3. Saat toko melapor, klik **Catat yang Laku**. Isi jumlah yang laku, atau sisa yang dihitung di sana.
+4. Klik **Buat Pesanan**. Pesanan dan pengeluarannya langsung dari stok di toko itu, dengan harga pelanggan dikurangi komisinya.
+5. Sisa barangnya bisa diambil lagi dengan **Tarik Kembali**.
+
+**Aturannya**
+
+- Tiap pengiriman dan retur ditagihkan tepat satu kali. Bila tagihannya dibatalkan, barangnya bisa ditagihkan lagi.
+- Bila returnya lebih besar dari yang laku, yang dibuat adalah nota kredit.
+- Tagihan yang dibalik penuh dengan nota kredit juga membuat barangnya bisa ditagihkan lagi. Salinan tagihannya tidak bisa dikonfirmasi.
+- Bila isi draf tagihan atau PO-nya diubah, selisihnya ditunjukkan dan tidak ditagihkan lagi.
+- PO barang laku berdiri sendiri. Tidak bisa digabung atau ditambahi barang lain.
+- Barang dari PO tidak bisa ditandai titipan, dan pemiliknya tidak bisa pemasok penitip.
+- Titip jual tidak bisa dimatikan selama masih ada barang titipan, barang laku yang belum ditagihkan, atau catatan yang belum selesai.
+- Barang yang kita titipkan tetap milik dan nilai perusahaan, tetapi tidak terhitung siap jual untuk pelanggan lain.
+- Pesanan dari barang yang dilaporkan laku tidak perlu Konfirmasi Order, karena tokonya sendiri yang melapor. Bila jumlahnya dinaikkan atau ditambah barang lain, konfirmasinya diminta lagi.
+- Komisinya tetap sama walau jumlah di pesanan diubah.
+- Batas harga, batas kredit, dan persetujuan lain tetap berlaku. Bila ada yang menahan, pesanannya tetap draf dan sebabnya tertulis di catatan titipannya. Bila komisinya sering tertahan batas harga, pakai daftar harga khusus untuk penerimanya.
+- Nomor seri atau lot yang dilaporkan laku disisihkan untuk pengeluarannya. Gudang masih bisa menggantinya saat memvalidasi.
+- Barang yang diretur dari penjualan titipan kembali menjadi titipan di toko itu. Bila barangnya dibawa ke gudang, ganti tujuannya di dokumen returnya.
+- Tanggal hitungan paling lambat hari ini.
+- Sales diingatkan menghitung stok tiap 30 hari sejak kiriman pertama atau hitungan terakhir. Barang yang sudah lebih dari 90 hari di toko ditandai. Keduanya bisa diubah.
+- Gudang tidak melihat harga dan komisi. Sales hanya melihat penerima titipannya sendiri.
+
+**Yang perlu diputuskan sekali**
+
+- **Barang Laku Dibuatkan**: draf tagihan (bawaan) atau draf order pembelian. Order pembeliannya tidak membuat penerimaan baru.
+- **Akun Pokok Barang Titipan**: kosong berarti akun biaya produknya.
+- **Pengeluaran Barang Laku Divalidasi Sendiri**: mati, jadi Gudang yang memvalidasi.
+
+**Batasan saat ini**
+
+- **Baru diuji dengan data contoh.**
+- Pokok penjualan barang titipan pemasok tercatat saat tagihannya dikonfirmasi, bukan saat barangnya terkirim. Tagihkan sebelum tutup bulan supaya bulannya sama.
+- Faktur pelanggan yang terbit sebelum barangnya terkirim memakai harga pokok produk dulu, lalu dikoreksi sendiri saat barang milik pemasok keluar. Bila periodenya sudah ditutup, koreksinya bertanggal hari pengirimannya.
+- Margin di pesanan masih memakai harga pokok produk, bukan harga titip.
+- Bila barang yang sama ada yang milik sendiri dan ada yang titipan, yang datang lebih dulu dikirim lebih dulu.
+- Barang titipan pemasok yang hilang, rusak, atau dipakai produksi tidak ikut ditagihkan.
+- Harga titip yang diubah berlaku untuk semua yang belum ditagihkan.
+- Pendapatannya dicatat penuh. Bila perusahaan hanya bertindak sebagai perantara, bicarakan pencatatannya dengan akuntan.
+
 ## Helpdesk
 
 `clickerp_helpdesk` — Tiket dukungan dengan target layanan (SLA).
@@ -1022,6 +1221,7 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 - Rating pelanggan dan penggabungan tiket
 - Lamanya penyelesaian tercatat juga untuk tiket yang melewati target
 - Klasifikasi tiket dan draf balasan dengan bantuan AI
+- Pelanggan di portal hanya membaca percakapannya. Log catatan agen dan draf balasan AI tidak tampil di sana.
 
 **Hasil target waktu**
 
@@ -1044,6 +1244,10 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 - **Garansi Mulai** tampil bila berbeda dari tanggal kirimnya, dan boleh dikoreksi. Perubahannya tercatat di tiket.
 - Agen Layanan melihat ringkasan pengiriman tanpa harga. Pesanannya hanya bisa dibuka oleh yang berhak.
 - Barang yang harus kembali diteruskan lewat **Buka Kasus Retur**; lihat [Retur dan klaim pemasok](manufaktur-mutu.md#retur-dan-klaim-pemasok).
+- Begitu nomor serinya diisi, tiket memberi tahu bila alat itu pernah dikeluhkan: kapan, tiket mana, dan hasilnya. Klik **Lihat Riwayat** untuk membukanya. Tiket tim tertutup tidak ikut disebut.
+- Ketentuan garansi barangnya terbaca di tab **Ketentuan Garansi**. Aturannya di [Kartu Garansi](#kartu-garansi).
+- Nomor lot yang terkirim ke beberapa pelanggan memakai pengiriman pelanggan di tiketnya. Bila pelanggannya belum diisi, sistem tidak menebak.
+- Formulir web punya kolom **Nomor Seri Alat** yang boleh dikosongkan. Bila nomornya milik pelanggan lain, hanya agen yang diberi tahu; pengirimnya mendapat jawaban yang sama seperti biasa.
 
 ### Perbaikan dari tiket
 
@@ -1055,7 +1259,8 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 4. Gudang mengerjakannya seperti biasa di **Perbaikan ▸ Order**. Saat selesai, agen mendapat aktivitas untuk mengabari pelanggan.
 
 - Perbaikan menjadi **ditanggung garansi** hanya bila tiketnya **Masih Garansi**. Selain itu dibuat berbayar, dan agen diingatkan memberi tahu pelanggan lebih dulu.
-- Garansinya tidak bisa diganti di order perbaikan. Hanya Manajer Layanan yang mengubahnya, lewat **Ubah Garansi Perbaikan** di tiket, dan alasannya wajib ditulis.
+- Garansinya tidak bisa diganti di order perbaikan. Hanya Manajer Layanan yang mengubahnya, lewat **Ubah Garansi Perbaikan** di tiket. Untuk menolak, pilih alasannya dari daftar; penjelasannya boleh ditambahkan. Untuk mengembalikannya menjadi garansi, tulis alasannya. Mengganti alasannya pun tercatat di tiket dan di order perbaikannya.
+- Bila garansinya baru diketahui setelah perbaikan berbayarnya dibuat, tiketnya bertanda **Perlu Diputuskan**. Itu belum berarti ditolak; Manajer Layanan yang menentukan.
 - Selama perbaikannya belum selesai, tiket yang sama tidak membuat order kedua untuk barang itu.
 - Order perbaikan yang dibuat langsung oleh Gudang, tanpa tiket, tetap diisi seperti biasa.
 - Pelanggan yang belum punya sales diteruskan ke Admin Penjualan. Selama penawarannya belum disetujui, suku cadang yang ditambah Gudang ikut masuk. Setelah disetujui, pesanannya dibiarkan dan sales mendapat aktivitas berisi selisihnya.
@@ -1083,6 +1288,35 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 
 **Mengirim unit pengganti.** Di Klaim, klik **Kirim Pengganti**. Gudang menerima tugas kirimnya, dan unit baru mewarisi sisa garansi unit lama. Jumlahnya tidak bisa melebihi yang dulu dikirim.
 
+**Ketentuan garansi.** Tulis yang ditanggung dan yang tidak di Aturan Garansi, satu hal per baris.
+
+- Kategori atau merek tertentu boleh berbeda. Tambahkan barisnya di tabel yang sama. Yang dipakai adalah yang paling khusus: merek lebih dulu, lalu kategori terdalam. Bagian yang dikosongkan mengikuti ketentuan umum.
+- Kolom **Produk** menunjukkan berapa produk yang cocok. Angka 0 biasanya berarti mereknya salah ketik.
+- Ketentuan untuk satu produk ditulis di versi penawarannya, bagian **Ketentuan Garansi**, dan mengalahkan yang lain.
+- Aksesori yang masa garansinya berbeda cukup diisi di produknya atau di baris penawarannya. Tiap barang punya kartu sendiri.
+- Ketentuannya bisa ikut tercetak di penawaran, ringkas atau lengkap. Bawaannya tidak dicetak. Setelah penawarannya dikirim, ketentuannya tidak berubah lagi walau Aturan Garansi diganti; revisinya memakai yang terbaru.
+
+**Riwayat klaim.** Kartu alat menampilkan jumlah tiket, perbaikan, dan klaimnya. Riwayat alat yang kembali dari servis dan unit penggantinya disambung.
+
+- Alat dengan dua klaim dalam 12 bulan ditandai **Kerusakan Berulang**, di kartunya dan di tiket barunya. Klaim yang ditolak tidak dihitung. Angkanya sama di kedua tempat.
+- Penandanya hanya untuk satu alat yang jelas. Sepuluh barang tanpa nomor seri di satu kartu tidak ditandai, karena yang rusak belum tentu barang yang sama. Alat tanpa kartu juga tidak ditandai.
+- Nomor seri yang belum punya kartu hanya disambungkan dengan keluhan lama pelanggan yang sama.
+- Semua klaim ada di Helpdesk ▸ Pelaporan ▸ **Riwayat Klaim Garansi**, bisa dikelompokkan menurut pelanggan, produk, hasil, dan alasan penolakannya. Formulir pelanggan dan produk juga punya tombolnya.
+
+**Biaya garansi.** Helpdesk ▸ Pelaporan ▸ **Biaya Garansi**, Penjualan ▸ Pelaporan ▸ **Biaya Garansi**, atau Pembelian ▸ Pelaporan ▸ **Biaya Garansi**. Hanya untuk yang berhak melihat harga pokok.
+
+- Isinya suku cadang, jasa, dan unit pengganti tiap klaim, dikurangi penggantian dari pemasok: nota kredit yang sudah diposting, atau barang pengganti yang sudah diterima lewat retur ke pemasoknya. Bila dokumennya memuat barang lain juga, yang dihitung hanya sebanyak **Jumlah Bermasalah** di kasusnya. Angkanya dibaca dari stok dan pembukuan yang sudah ada; tidak ada jurnal baru.
+- Biaya yang tidak tercatat ditulis **Belum diketahui**, bukan nol. Kolom **Klaim Belum Lengkap** menunjukkan berapa klaim yang angkanya masih kurang.
+- Ongkos yang tidak lewat stok, seperti ongkos kirim atau bengkel luar, dicatat dengan **Catat Ongkos** di baris klaimnya, atau **Catat Ongkos Garansi** di tiketnya. Klaim yang seluruhnya dikerjakan bengkel luar muncul di laporan setelah ongkosnya dicatat, dan ongkos tetap dihitung walau garansinya kemudian ditolak. Isi 0 bila klaimnya memang tidak berbiaya. Salah catat? Matikan **Dihitung**; perubahannya tersimpan di riwayat ongkosnya.
+- **Penggantian Belum Tercatat** berarti pemasok sudah setuju tetapi nota kredit atau barangnya belum masuk. Tandanya hilang setelah salah satunya tercatat, atau setelah kasusnya dipindahkan ke tahap selesai.
+- Dibandingkan dengan **Cadangan Garansi** di Lembar Biaya, memakai lembar yang berlaku saat barangnya dikirim. Produk tanpa lembar biaya kolom cadangannya kosong.
+
+**Alat Saya di portal.** Pelanggan melihat alatnya, tanggal beli, sisa garansi, dan kalibrasi berikutnya, lalu mengajukan keluhan langsung dari alat itu. Di tiketnya tampil barang, garansi, dan kemajuan perbaikannya.
+
+- **Bawaannya mati**, karena tanggal di Kartu Garansi akan dibaca pelanggan. Periksa dulu isinya, lalu nyalakan **Garansi Tampil di Portal Pelanggan** di Aturan Garansi, untuk tiap perusahaan.
+- Pelanggan hanya melihat alat perusahaannya sendiri. Biaya, catatan internal, dan alasan penolakan tidak pernah tampil; yang ditolak ditulis "Keputusannya disampaikan oleh tim kami". Nomor seri yang diketik agen dan bukan milik pelanggan itu juga tidak tampil.
+- Tombol **Ajukan Keluhan** tampil bila ada tim Helpdesk yang formulir webnya menyala dan terlihat di portal.
+
 **Yang dijaga**
 
 - Masa garansi di pesanan yang barangnya sudah dikirim hanya diubah Manajer Penjualan atau Manajer Layanan.
@@ -1096,6 +1330,19 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 | Garansi Perbaikan Tanpa Tiket | Hanya manajer, atau siapa pun yang membuat perbaikan | Hanya manajer |
 | Garansi Unit Pengganti | Sisa garansi unit lama, atau garansi baru | Sisa garansi |
 | Pengingat | Mati atau menyala, jumlah hari, dan harga barang paling rendah | 30 hari, semua harga |
+| Ketentuan di Penawaran | Tidak dicetak, ringkas (hanya yang tidak ditanggung), atau lengkap | Tidak dicetak |
+| Kerusakan Berulang | Jumlah klaim dan masanya; 0 berarti tidak ditandai | 2 klaim dalam 12 bulan |
+| Garansi Tampil di Portal Pelanggan | Mati atau menyala | Mati |
+| Alasan Penolakan Garansi | Daftar bebas di Helpdesk ▸ Konfigurasi | Salah pakai, segel rusak, aksesori atau barang habis pakai, masa garansi lewat, kerusakan fisik |
+
+**Batasan saat ini**
+
+- Biaya jasa dihitung dari harga pokok jasanya sekarang, bukan saat dikerjakan.
+- Biaya kunjungan teknisi di Layanan Lapangan belum ikut. Catat sebagai ongkos.
+- Unit yang ditukar lewat retur biasa, bukan lewat **Kirim Pengganti**, tidak terhitung sebagai unit pengganti.
+- Unit rusak yang kembali dan masuk lagi ke stok tidak mengurangi biaya klaimnya, walau masih bernilai.
+- Barang terjual dihitung dari Kartu Garansi yang masih aktif. Kartu yang dihentikan dengan **Tunda atau Hentikan** dan barang yang diretur tidak ikut, jadi cadangannya bisa lebih kecil daripada yang sebenarnya.
+- Penawaran yang sudah dikirim sebelum pengaturan ketentuannya dinyalakan tetap tercetak tanpa ketentuan.
 
 ## Kalibrasi alat pelanggan
 

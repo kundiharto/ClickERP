@@ -7,6 +7,13 @@
   "clickerp_l10n_id_tax": {"why": "Tarif dan kode objek pajak belum divalidasi konsultan. Tidak ada pengiriman langsung ke Coretax; nomor faktur dan bukti potong diisi manual.", "evidence": ["docs/pajak-indonesia.md", "docs/KESENJANGAN.md"]}
  },
  "menus": {
+  "clickerp_consignment.menu_note_stock": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_vendor": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_sold": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_settlement": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_point": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_stock": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
+  "clickerp_consignment.menu_note": {"status": "partial", "note": "Menunya tampil setelah arahnya dinyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.", "evidence": ["addons/clickerp_consignment/views/settings_views.xml"]},
   "clickerp_quality.menu_quality_check": {"status": "partial", "note": "Pemeriksaan dibuat per produk, bukan per nomor seri.", "evidence": ["addons/clickerp_quality/models/integration.py:59", "addons/clickerp_quality/models/integration.py:46"]},
   "clickerp_payment_batch.menu_batch_payment_outbound": {"status": "partial", "note": "Berkas tersedia dalam ISO 20022 dan CSV umum; templat khusus tiap bank lokal belum ada.", "evidence": ["addons/clickerp_payment_batch/models/batch_payment.py:86"]},
   "clickerp_account_closing.menu_closing": {"status": "partial", "note": "Hanya untuk tahun buku. Tutup bulan dan layar tanggal kunci belum ada.", "evidence": ["addons/clickerp_account_closing/models/closing.py:147"]},

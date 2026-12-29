@@ -18,6 +18,14 @@
             <xpath expr="//header/field[@name='step']" position="before">
                 <button name="action_offer_extension" type="object" string="Tawarkan Perpanjangan" invisible="not id or not active or extension_open or warranty_state == 'none'" groups="sales_team.group_sale_salesman"/>
             </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_unit_tickets" type="object" class="oe_stat_button" icon="confirmation_number" invisible="not ticket_count" groups="clickerp_helpdesk.group_helpdesk_user"><field name="ticket_count" widget="statinfo" string="Tiket"/></button>
+                <button name="action_unit_repairs" type="object" class="oe_stat_button" icon="construction" invisible="not repair_count" groups="stock.group_stock_user"><field name="repair_count" widget="statinfo" string="Perbaikan"/></button>
+                <button name="action_unit_claims" type="object" class="oe_stat_button" icon="verified" invisible="not claim_count" groups="clickerp_helpdesk.group_helpdesk_user"><field name="claim_count" widget="statinfo" string="Klaim"/></button>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <div class="alert alert-danger" role="alert" invisible="not repeat_note"><field name="repeat_note" nolabel="1"/></div>
+            </xpath>
             <xpath expr="//group[@name='due']" position="before">
                 <group string="Garansi" name="warranty">
                     <field name="extension_open" invisible="1"/><field name="extension_skip" invisible="1"/>
@@ -32,6 +40,7 @@
                 </group>
             </xpath>
             <xpath expr="//notebook" position="inside">
+                <page string="Ketentuan Garansi" name="warranty_terms" invisible="not warranty_terms"><field name="warranty_terms" nolabel="1"/></page>
                 <page string="Perpanjangan Garansi" name="extensions" invisible="not extension_ids">
                     <field name="extension_ids" nolabel="1" readonly="1">
                         <list no_open="1"><field name="given_on"/><field name="months"/><field name="order_name"/><field name="granted_by"/><field name="reason"/><field name="state" widget="badge"/></list>
@@ -55,6 +64,7 @@
                 <field name="delivered_on" optional="hide"/><field name="warranty_start" optional="show"/><field name="warranty_months" optional="hide"/><field name="warranty_end"/>
                 <field name="warranty_state" widget="badge" decoration-success="warranty_state == 'valid'" decoration-warning="warranty_state == 'soon'" decoration-danger="warranty_state == 'expired'"/>
                 <field name="extension_open" optional="hide"/>
+                <field name="repeat_failure" optional="hide"/>
                 <field name="user_id" widget="many2one_avatar_user" optional="show"/>
                 <field name="order_name" optional="hide"/><field name="warranty_source" optional="hide"/>
             </list>
@@ -69,6 +79,7 @@
                 <filter name="warranty_soon" string="Garansi Segera Habis" domain="[('warranty_state', 'in', ['soon'])]"/>
                 <filter name="warranty_valid" string="Masih Garansi" domain="[('warranty_state', 'in', ['soon', 'valid'])]"/>
                 <filter name="warranty_expired" string="Garansi Habis" domain="[('warranty_state', 'in', ['expired'])]"/>
+                <filter name="repeat_failure" string="Kerusakan Berulang" domain="[('repeat_failure', '=', True)]"/>
                 <filter name="extended" string="Pernah Diperpanjang" domain="[('extension_ids.state', '=', 'active')]"/>
                 <separator/>
             </xpath>

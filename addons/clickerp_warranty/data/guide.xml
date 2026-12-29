@@ -32,6 +32,29 @@ Pelanggannya tidak berminat? Klik “Tidak Diperpanjang”.</field>
         <field name="body">Garansinya bertambah sendiri setelah pesanannya dikonfirmasi.</field>
         <field name="steps">Lanjutkan dari penawarannya. Tidak ada yang perlu diisi di sini.</field>
     </record>
+    <record id="guide_ticket_repeat" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_repeat_failure</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field><field name="sequence">8</field>
+        <field name="domain">[('closed', '=', False), ('repeat_failure', '=', True)]</field>
+        <field name="level">warning</field>
+        <field name="title">Alat ini sudah berulang kali rusak</field>
+        <field name="body">Perbaikan yang sama mungkin tidak cukup. Pertimbangkan mengganti unitnya atau mengklaim pemasoknya.</field>
+        <field name="steps">Baca riwayatnya di atas nomor seri.
+Perlu diganti? Klik “Buka Kasus Retur”, lalu kirim penggantinya dari sana.</field>
+    </record>
+    <record id="guide_ticket_claim_review" model="clickerp.guide.rule">
+        <field name="code">guide_ticket_claim_review</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.helpdesk.ticket')]"/>
+        <field name="scope">record</field><field name="sequence">7</field>
+        <field name="domain">[('claim_result', '=', 'review')]</field>
+        <field name="level">warning</field>
+        <field name="title">Garansinya ternyata berlaku, tetapi perbaikannya tercatat berbayar</field>
+        <field name="body">Garansinya baru diketahui setelah perbaikannya dibuat, jadi belum ada yang memutuskan.</field>
+        <field name="steps">Perbaikannya masih berjalan? Klik “Ubah Garansi Perbaikan”, lalu pilih ditanggung atau ditolak.
+Sudah selesai dan terlanjur ditagih? Minta Keuangan membuat nota kredit, lalu tutup tiketnya.</field>
+        <field name="highlight_buttons">action_change_repair_warranty</field>
+    </record>
     <!-- Barang yang terdaftar hanya karena garansinya tidak perlu diminta jadwal kalibrasi. -->
     <record id="clickerp_customer_calibration.guide_unit_none" model="clickerp.guide.rule"><field name="domain">[('step', '=', 'none'), ('warranty_end', '=', False)]</field></record>
 </odoo>

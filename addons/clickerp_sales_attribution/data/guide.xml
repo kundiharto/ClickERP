@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="guide_attribution_decide" model="clickerp.guide.rule">
+        <field name="code">guide_attribution_decide</field><field name="model_id" ref="model_clickerp_attribution"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]</field><field name="level">warning</field>
+        <field name="title">Menunggu keputusan Anda</field>
+        <field name="body">Setelah disetujui, komisi faktur pesanan ini dibagi menurut persennya. Bila ditolak, semuanya tetap untuk penjualnya.</field>
+        <field name="steps">Baca buktinya di “Siapa Mengerjakan Apa”.
+Persennya kurang tepat? Ubah langsung di “Pembagian” sampai jumlahnya 100%.
+Klik “Setujui”, atau tulis alasannya lalu klik “Tolak”.</field>
+        <field name="highlight_buttons">action_approve,action_reject</field>
+    </record>
+    <record id="guide_attribution_waiting" model="clickerp.guide.rule">
+        <field name="code">guide_attribution_waiting</field><field name="model_id" ref="model_clickerp_attribution"/><field name="scope">record</field><field name="sequence">20</field>
+        <field name="domain">['&amp;', ('state', '=', 'pending'), '!', ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]</field><field name="level">info</field>
+        <field name="title">Pembagiannya sedang ditinjau</field><field name="body">Sampai ada keputusan, komisinya tetap untuk penjualnya.</field>
+    </record>
+    <record id="guide_attribution_recorded" model="clickerp.guide.rule">
+        <field name="code">guide_attribution_recorded</field><field name="model_id" ref="model_clickerp_attribution"/><field name="scope">record</field><field name="sequence">30</field>
+        <field name="domain">[('state', '=', 'recorded')]</field><field name="level">info</field>
+        <field name="title">Kontribusinya sudah tercatat</field><field name="body">Ada yang ikut membantu tetapi belum tertulis, misalnya kunjungan teknis? Klik “Catat Kontribusi” dan tulis buktinya.</field>
+    </record>
+    <record id="guide_attribution_approved" model="clickerp.guide.rule">
+        <field name="code">guide_attribution_approved</field><field name="model_id" ref="model_clickerp_attribution"/><field name="scope">record</field><field name="sequence">40</field>
+        <field name="domain">[('state', '=', 'approved')]</field><field name="level">success</field>
+        <field name="title">Pembagiannya berlaku</field><field name="body">Faktur berikutnya untuk pesanan ini memakai pembagian yang sama.</field>
+    </record>
+    <record id="guide_attribution_closed" model="clickerp.guide.rule">
+        <field name="code">guide_attribution_closed</field><field name="model_id" ref="model_clickerp_attribution"/><field name="scope">record</field><field name="sequence">50</field>
+        <field name="domain">[('state', 'in', ('rejected', 'cancelled'))]</field><field name="level">info</field>
+        <field name="title">Tidak ada pembagian baru</field><field name="body">Kontribusinya tetap tersimpan sebagai riwayat. Faktur yang sudah terbagi tidak berubah.</field>
+    </record>
+    <record id="guide_contribution_asked" model="clickerp.guide.rule">
+        <field name="code">guide_contribution_asked</field><field name="model_id" ref="model_clickerp_contribution"/><field name="scope">record</field><field name="sequence">10</field>
+        <field name="domain">[('state', '=', 'asked')]</field><field name="level">info</field>
+        <field name="title">Belum dihitung</field><field name="body">Kontribusi yang dicatat orang diperiksa dulu di catatan pesanannya.</field>
+    </record>
+</odoo>

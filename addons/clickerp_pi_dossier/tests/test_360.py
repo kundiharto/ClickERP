@@ -34,6 +34,12 @@ class Test360(DossierCommon):
             data = self.svc().get_tab(product.id, tab['id'])
             self.assertTrue(data['sections'], tab['id'])
 
+    def test_timeline_opens_with_an_empty_message(self):
+        product, _version = self.ready('Produk Pesan Kosong')
+        self.env['mail.message'].sudo().create({'model': 'product.template', 'res_id': product.id, 'message_type': 'comment', 'body': False})
+        product.message_post(body='Sudah dicek')
+        self.assertIn('Sudah dicek', str(self.env['pi.product.360'].sudo()._tab_timeline(product)))
+
     def test_360_reads_sources_and_stores_nothing_duplicate(self):
         product = self.make_air_product('Sumber Tunggal')
         spec = self.spec(product, self.attr_ip, value_enum='IP65')

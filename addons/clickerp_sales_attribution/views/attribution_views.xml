@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attribution_list" model="ir.ui.view">
+        <field name="name">clickerp.attribution.list</field><field name="model">clickerp.attribution</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" decoration-muted="state == 'cancelled'">
+                <field name="date" width="110px"/><field name="order_id" width="120px"/><field name="partner_id"/><field name="seller_id" width="170px"/><field name="currency_id" column_invisible="1"/><field name="amount" width="140px" sum="Jumlah"/>
+                <field name="others" width="120px"/><field name="state" widget="badge" width="190px" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-info="state == 'recorded'" decoration-muted="state in ('rejected', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_attribution_form" model="ir.ui.view">
+        <field name="name">clickerp.attribution.form</field><field name="model">clickerp.attribution</field>
+        <field name="arch" type="xml">
+            <form string="Kontribusi" create="0" delete="0">
+                <header>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <field name="agreed" invisible="1"/><button name="action_propose" type="object" string="Ajukan Pembagian" invisible="state not in ('recorded', 'rejected') or (not others and not agreed)" groups="clickerp_sales_attribution.group_approver"/>
+                    <button name="action_review_again" type="object" string="Tinjau Ulang" invisible="state != 'approved'" groups="sales_team.group_sale_manager" confirm="Pembagian yang berlaku tetap dipakai sampai ada keputusan baru."/>
+                    <button name="action_refresh" type="object" string="Baca Ulang Dokumennya" invisible="state not in ('recorded', 'rejected')" groups="clickerp_sales_attribution.group_approver"/>
+                    <button name="action_add" type="object" string="Catat Kontribusi" invisible="state not in ('recorded', 'pending', 'rejected')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="recorded,pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_decide" invisible="1"/><field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="order_id"/></h1></div>
+                    <div class="alert alert-info" role="status" invisible="not hold_reason"><field name="hold_reason" nolabel="1"/></div>
+                    <group>
+                        <group><field name="partner_id"/><field name="lead_id" invisible="not lead_id"/><field name="seller_id"/></group>
+                        <group><field name="date"/><field name="amount"/><field name="others"/><field name="policy_version"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Pembagian" name="shares">
+                            <field name="share_ids" nolabel="1" readonly="not can_decide"><list editable="bottom"><field name="user_id" options="{'no_create': True, 'no_open': True}" width="220px"/><field name="percent" sum="Jumlah" width="120px"/><field name="why"/></list></field>
+                            <field name="total" invisible="1"/>
+                            <div class="text-danger" invisible="total == 100">Jumlahnya harus 100%. Sekarang <field name="total" class="oe_inline" readonly="1"/>%.</div>
+                            <group><field name="decision_note" readonly="not can_decide" invisible="state == 'recorded' and not decision_note" placeholder="Wajib diisi bila ditolak"/></group>
+                            <p class="text-muted">Bagian ini menentukan pembagian komisi faktur pesanannya, dan hanya berlaku setelah disetujui. Tanpa persetujuan, komisinya tetap untuk penjualnya.</p>
+                        </page>
+                        <page string="Siapa Mengerjakan Apa" name="contributions">
+                            <field name="contribution_ids" nolabel="1" readonly="1"><list decoration-muted="state == 'refused'" decoration-warning="state == 'asked'">
+                                <field name="can_decide" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                                <field name="kind_name" width="190px"/><field name="user_id" width="170px"/><field name="weight" width="90px"/><field name="part" width="90px" optional="hide"/><field name="amount" width="150px" optional="hide"/><field name="evidence"/>
+                                <field name="happened_at" width="130px" optional="hide"/><field name="claimed_by" width="150px" optional="hide"/><field name="state" widget="badge" width="150px" optional="show" decoration-warning="state == 'asked'" decoration-info="state == 'recorded'"/>
+                                <button name="action_accept" type="object" string="Akui" invisible="not can_decide"/><button name="action_refuse" type="object" string="Tidak" invisible="not can_decide"/>
+                            </list></field>
+                        </page>
+                        <page string="Pembagian Komisi" name="splits" invisible="not agreed" groups="sales_team.group_sale_manager,clickerp_payroll.group_payroll_user">
+                            <field name="split_ids" nolabel="1" readonly="1"><list><field name="invoice_id"/><field name="is_locked"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_attribution_search" model="ir.ui.view">
+        <field name="name">clickerp.attribution.search</field><field name="model">clickerp.attribution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/><field name="partner_id"/><field name="people_ids"/>
+                <filter name="pending" string="Menunggu Persetujuan" domain="[('state', '=', 'pending')]"/><filter name="shared" string="Dikerjakan Beberapa Orang" domain="[('others', '>', 0)]"/><filter name="held" string="Ada Keterangan" domain="[('hold_reason', '!=', False)]"/>
+                <separator/><filter name="date" date="date"/>
+                <group><filter name="by_seller" string="Penjual" context="{'group_by': 'seller_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_attribution" model="ir.actions.act_window">
+        <field name="name">Kontribusi per Pesanan</field><field name="res_model">clickerp.attribution</field><field name="view_mode">list,form</field><field name="domain">[('company_id', 'in', allowed_company_ids)]</field><field name="context">{'search_default_shared': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada pesanan yang dikerjakan beberapa orang</p><p>Setiap pesanan yang dikonfirmasi dicatat sendiri: siapa menemukan prospeknya, menawarkan, dan menutupnya.</p></field>
+    </record>
+
+    <record id="view_contribution_claim" model="ir.ui.view">
+        <field name="name">clickerp.contribution.claim</field><field name="model">clickerp.contribution</field><field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form string="Catat Kontribusi">
+                <field name="attribution_id" invisible="1"/><field name="company_id" invisible="1"/>
+                <group>
+                    <field name="user_id" options="{'no_create': True}" groups="sales_team.group_sale_manager"/>
+                    <field name="kind_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="evidence" placeholder="Contoh: kunjungan teknis 12 Januari, berita acara terlampir di peluangnya"/>
+                </group>
+                <p class="text-muted">Diperiksa orang lain sebelum dihitung.</p>
+                <footer><button string="Kirim" class="btn-primary" special="save"/><button string="Batal" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_contribution_list" model="ir.ui.view">
+        <field name="name">clickerp.contribution.list</field><field name="model">clickerp.contribution</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"><field name="currency_id" column_invisible="1"/><field name="happened_at" width="130px"/><field name="user_id" width="170px"/><field name="kind_name" width="190px"/><field name="attribution_id" width="120px"/><field name="project_id" optional="hide" width="150px"/><field name="amount" sum="Jumlah" width="140px"/><field name="evidence"/><field name="state" widget="badge" width="150px" optional="show"/></list>
+        </field>
+    </record>
+    <record id="view_contribution_form" model="ir.ui.view">
+        <field name="name">clickerp.contribution.form</field><field name="model">clickerp.contribution</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0"><sheet>
+                <field name="currency_id" invisible="1"/>
+                <group><group><field name="kind_name"/><field name="user_id"/><field name="evidence"/><field name="happened_at"/></group><group><field name="attribution_id" invisible="not attribution_id"/><field name="project_id" invisible="not project_id"/><field name="weight"/><field name="amount"/><field name="state"/><field name="claimed_by" invisible="not claimed_by"/><field name="decided_by" invisible="not decided_by"/></group></group>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="view_contribution_pivot" model="ir.ui.view">
+        <field name="name">clickerp.contribution.pivot</field><field name="model">clickerp.contribution</field>
+        <field name="arch" type="xml">
+            <pivot string="Kontribusi per Orang"><field name="user_id" type="row"/><field name="kind_name" type="col"/><field name="amount" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_contribution_search" model="ir.ui.view">
+        <field name="name">clickerp.contribution.search</field><field name="model">clickerp.contribution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/><field name="kind_name"/><filter name="mine" string="Milik Saya" domain="[('user_id', '=', uid)]"/><filter name="asked" string="Menunggu Diperiksa" domain="[('state', '=', 'asked')]"/><separator/><filter name="counted" string="Tercatat" domain="[('state', '=', 'recorded')]"/>
+                <separator/><filter name="happened_at" date="happened_at"/><group><filter name="by_user" string="Orang" context="{'group_by': 'user_id'}"/><filter name="by_kind" string="Kontribusi" context="{'group_by': 'kind_name'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_contribution" model="ir.actions.act_window">
+        <field name="name">Kontribusi per Orang</field><field name="res_model">clickerp.contribution</field><field name="view_mode">pivot,list,form</field><field name="domain">[('company_id', 'in', allowed_company_ids)]</field><field name="context">{'search_default_counted': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada kontribusi yang tercatat</p><p>Terisi sendiri setelah ada pesanan yang dikonfirmasi.</p></field>
+    </record>
+    <menuitem id="menu_contribution_root" name="Kontribusi" parent="clickerp_sales_marketing_report.menu_root" sequence="37" groups="sales_team.group_sale_salesman,group_approver"/>
+    <menuitem id="menu_contribution" name="Per Orang" parent="menu_contribution_root" action="action_contribution" sequence="10"/>
+    <menuitem id="menu_attribution" name="Per Pesanan" parent="menu_contribution_root" action="action_attribution" sequence="20"/>
+</odoo>

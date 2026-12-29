@@ -8,6 +8,15 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `21.20 WIB` · **Komisi satu pesanan bisa dibagi menurut siapa yang benar-benar mengerjakannya.** Penemu, penggarap, dan penutupnya dibaca dari riwayat, lalu pembagiannya diusulkan ke orang yang tidak ikut menerimanya. Tanpa persetujuan, komisinya tidak berubah. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan)
+- `21.20 WIB` · **Hubungan antarperusahaan tercatat dan terbaca dari kedua sisi.** Misalnya kontraktor dan pengguna akhirnya, atau prinsipal dan distributornya. Satu pelanggan juga bisa punya beberapa industri dan tautan media sosial. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak)
+- `21.20 WIB` · **Orang di perusahaan pelanggan punya peran, misalnya Pembelian atau Keuangan.** Bila dinyalakan, penawaran, faktur, dan pemberitahuan pengiriman diusulkan ke orang yang tepat. Bawaannya mati. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak)
+- `21.20 WIB` · **Jaminan tender diingatkan sebelum habis, dan uangnya tidak lupa diminta kembali.** Biaya dan setorannya disiapkan sebagai draf jurnal, dan semua uang yang masih di luar tampil dalam satu daftar. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender)
+- `21.20 WIB` · **Titip jual dua arah.** Barang titipan pemasok baru ditagihkan setelah laku dan tidak masuk nilai persediaan. Barang yang dititipkan ke toko tetap tercatat, dan laporan lakunya langsung menjadi pesanan. Bawaannya mati. [Panduan](docs/modul/penjualan-layanan.md#titip-jual)
+- `21.20 WIB` · **Tiket memberi tahu bila alat yang sama pernah dikeluhkan, kapan, dan hasilnya.** Alat dengan dua klaim dalam 12 bulan ditandai kerusakan berulang, dan semua klaim terkumpul di Riwayat Klaim Garansi. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+- `21.20 WIB` · **Ketentuan garansi terbaca di tiket dan kartu garansi, dan bisa dicetak di penawaran.** Penolakan memakai daftar alasan yang bisa Anda ubah. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+- `21.20 WIB` · **Biaya garansi tiap produk, merek, dan pemasok terlihat di satu laporan.** Disandingkan dengan cadangannya. Biaya yang belum tercatat ditulis belum diketahui, bukan nol. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+- `21.20 WIB` · **Pelanggan bisa melihat alat, sisa garansi, dan kemajuan perbaikannya di portal.** Keluhannya diajukan langsung dari alat itu. Bawaannya mati; nyalakan setelah isi Kartu Garansi diperiksa. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
 - `20.55 WIB` · **Pembagian prospek punya mode Dibantu.** Usulannya tampil di Inquiry, dan atasan menyerahkannya dengan satu klik. Bawaannya tetap Bayangan sampai Anda menyalakannya. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `20.55 WIB` · **Beberapa susunan aturan pembagian bisa dibandingkan sekaligus** di Simulasi Pembagian, dan yang paling merata ditandai. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `14.05 WIB` · **Setiap Inquiry baru punya usulan sales, lengkap dengan sebabnya.** Dihitung dari beban, ketersediaan, dan indeksnya, lalu dibagi bergiliran. Masih mode bayangan: hanya dicatat, dan tidak ada penanggung jawab yang berubah. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
@@ -42,6 +51,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `21.20 WIB` · **Catatan internal agen tidak lagi tampil di halaman tiket pelanggan.** Sebelumnya log catatan dan draf balasan AI ikut terlihat oleh pelanggan yang masuk ke portal. [Panduan](docs/modul/penjualan-layanan.md#helpdesk)
+- `21.20 WIB` · **Garansi nomor lot yang dikirim ke beberapa pelanggan tidak lagi tertukar.** Tiap pelanggan memakai tanggal pengirimannya sendiri. [Panduan](docs/modul/penjualan-layanan.md#barang-dan-garansi)
+- `21.20 WIB` · **Product 360° terbuka lagi untuk produk yang pernah diubah.** [Panduan](docs/product-intelligence-dossier.md)
 - `20.55 WIB` · **Server hidup lagi sendiri setelah mati mendadak,** dan aplikasinya menunggu databasenya siap. Ada alat pemeriksa untuk server Linux. [Panduan](docs/INSTALASI.md#menyala-sendiri)
 - `18.47 WIB` · **Usulan pembagian yang keliru langsung bisa dijadikan aturan khusus** lewat tombol **Buat Aturan Khusus**, dengan kebutuhan dan salesnya sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek)
 - `17.27 WIB` · **Panduan pembagian prospek kini bergambar.** 183 dari 184 kasus di Pusat Panduan menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)

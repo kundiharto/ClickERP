@@ -2,6 +2,7 @@ from html import escape
 
 from odoo import http
 from werkzeug.exceptions import NotFound
+from odoo.tools import is_html_empty
 from odoo.http import request
 
 from odoo.addons.clickerp_brand.lib.preview_bot import is_preview_bot
@@ -32,6 +33,14 @@ class HelpdeskController(http.Controller):
         team = request.env['clickerp.helpdesk.team'].sudo().browse(team_id).exists()
         return team if team and team.active and team.use_website_form and team.visibility == 'portal' else None
 
+    def _form_fields(self, team):
+        """Isian tambahan formulir publik (HTML). Diisi modul yang mengenal barangnya."""
+        return ''
+
+    def _form_extra(self, team, values):
+        """Isi tiket dari isian tambahan itu, sekaligus pembeda antara satu keluhan dan keluhan lain."""
+        return {}
+
     @http.route('/helpdesk/<int:team_id>', type='http', auth='public', methods=['GET'])
     def form(self, team_id, **kw):
         team = self._team(team_id)
@@ -40,10 +49,10 @@ class HelpdeskController(http.Controller):
         body = ('<h1>%s</h1><p class="muted">%s</p><form method="post" action="/helpdesk/%s/submit">%s'
                 '<label>Nama</label><input name="customer_name" required maxlength="120"/>'
                 '<label>Email</label><input name="email" type="email" required maxlength="200"/>'
-                '<label>Subjek</label><input name="subject" required maxlength="200"/>'
+                '<label>Subjek</label><input name="subject" required maxlength="200"/>%s'
                 '<label>Deskripsi</label><textarea name="description" rows="6" required maxlength="5000"></textarea>'
                 '<div class="hp"><label>Jangan diisi</label><input name="website" tabindex="-1" autocomplete="off"/></div>'
-                '<button type="submit">Kirim</button></form>') % (escape(team.name), escape(team.description or ''), team.id, csrf())
+                '<button type="submit">Kirim</button></form>') % (escape(team.name), escape(team.description or ''), team.id, csrf(), self._form_fields(team))
         return render(team.name, body)
 
     @http.route('/helpdesk/<int:team_id>/submit', type='http', auth='public', methods=['POST'])
@@ -58,7 +67,7 @@ class HelpdeskController(http.Controller):
             return render('Data kurang', '<h1>Lengkapi data</h1><p><a href="/helpdesk/%s">Kembali</a></p>' % team.id)
         team._lock_public_form()
         partner = request.env['res.partner']._clickerp_find_or_create(email, customer_name)
-        ticket = request.env['clickerp.helpdesk.ticket'].sudo()._clickerp_public_ticket(team, partner, email, subject, (description or '')[:5000])
+        ticket = request.env['clickerp.helpdesk.ticket'].sudo()._clickerp_public_ticket(team, partner, email, subject, (description or '')[:5000], same=self._form_extra(team, kw))
         return render('Terima kasih', '<h1>Terima kasih</h1><p>Tiket Anda <b>%s</b> sudah kami terima.</p>' % escape(ticket.code))
 
     # ------------------------------------------------------------------ rating
@@ -87,36 +96,49 @@ class HelpdeskController(http.Controller):
         return render('Terima kasih', '<h1>Terima kasih atas penilaian Anda</h1>')
 
     # ------------------------------------------------------------------ portal pelanggan
-    def _my_tickets(self):
+    def _my_tickets(self, ticket_id=None):
         partner = request.env.user.partner_id.commercial_partner_id
         return request.env['clickerp.helpdesk.ticket'].sudo().search(
-            [('partner_id', 'child_of', partner.id)], order='id desc', limit=200)
+            [('partner_id', 'child_of', partner.id), *([('id', '=', ticket_id)] if ticket_id else [])], order='id desc', limit=200)
+
+    def _portal_links(self):
+        """[(alamat, nama)] halaman pelanggan yang saling terhubung."""
+        return [('/my/tickets', 'Tiket Saya')]
+
+    def _portal_nav(self, current=''):
+        links = self._portal_links()
+        return '<p>%s</p>' % ' · '.join('<b>%s</b>' % escape(name) if url == current else '<a href="%s">%s</a>' % (url, escape(name)) for url, name in links) if len(links) > 1 else ''
+
+    def _ticket_info(self, ticket):
+        """Keterangan tambahan di halaman tiket pelanggan (HTML)."""
+        return ''
 
     @http.route('/my/tickets', type='http', auth='user', methods=['GET'])
     def my_tickets(self, **kw):
         rows = ''.join('<div class="card"><a href="/my/tickets/%s"><b>%s</b> %s</a><br/><span class="muted">%s</span></div>' % (
             t.id, escape(t.code or ''), escape(t.name), escape(t.stage_id.name or '')) for t in self._my_tickets())
-        return render('Tiket Saya', '<h1>Tiket Saya</h1>%s' % (rows or '<p class="muted">Belum ada tiket.</p>'))
+        return render('Tiket Saya', '%s<h1>Tiket Saya</h1>%s' % (self._portal_nav('/my/tickets'), rows or '<p class="muted">Belum ada tiket.</p>'))
 
     @http.route('/my/tickets/<int:ticket_id>', type='http', auth='user', methods=['GET'])
     def my_ticket(self, ticket_id, **kw):
-        ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
+        ticket = self._my_tickets(ticket_id)
         if not ticket:
             raise NotFound()
+        # Catatan internal juga bertipe komentar; yang tampil hanya percakapan dengan pelanggan
         messages = ''.join('<div class="card"><b>%s</b> <span class="muted">%s</span><div>%s</div></div>' % (
             escape(m.author_id.name or ''), m.date, m.body or '') for m in ticket.message_ids.filtered(
-                lambda m: m.message_type == 'comment').sorted('id'))
+                lambda m: m.message_type == 'comment' and not m.is_internal and m.subtype_id and not m.subtype_id.internal).sorted('id'))
         close = ''
         if ticket.team_id.allow_customer_close and not ticket.closed:
             close = '<form method="post" action="/my/tickets/%s/close">%s<button type="submit">Tutup tiket</button></form>' % (ticket.id, csrf())
         reply = '<form method="post" action="/my/tickets/%s/reply">%s<label>Balasan</label><textarea name="message" rows="4" required></textarea><button type="submit">Kirim</button></form>' % (ticket.id, csrf())
-        body = '<h1>%s %s</h1><p class="muted">Tahap: %s</p><div class="card">%s</div>%s%s%s' % (
-            escape(ticket.code or ''), escape(ticket.name), escape(ticket.stage_id.name or ''), ticket.description or '', messages, reply, close)
+        body = '%s<h1>%s %s</h1><p class="muted">Tahap: %s</p>%s%s%s%s%s' % (
+            self._portal_nav(), escape(ticket.code or ''), escape(ticket.name), escape(ticket.stage_id.name or ''), self._ticket_info(ticket), '' if is_html_empty(ticket.description) else '<div class="card">%s</div>' % ticket.description, messages, reply, close)
         return render(ticket.name, body)
 
     @http.route('/my/tickets/<int:ticket_id>/reply', type='http', auth='user', methods=['POST'])
     def my_reply(self, ticket_id, message='', **kw):
-        ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
+        ticket = self._my_tickets(ticket_id)
         if not ticket or not message.strip():
             raise NotFound()
         ticket.with_context(mail_post_autofollow=True).message_post(
@@ -126,7 +148,7 @@ class HelpdeskController(http.Controller):
 
     @http.route('/my/tickets/<int:ticket_id>/close', type='http', auth='user', methods=['POST'])
     def my_close(self, ticket_id, **kw):
-        ticket = self._my_tickets().filtered(lambda t: t.id == ticket_id)
+        ticket = self._my_tickets(ticket_id)
         if not ticket:
             raise NotFound()
         ticket.action_customer_close()

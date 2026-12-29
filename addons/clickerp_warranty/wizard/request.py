@@ -39,13 +39,23 @@ class RepairRequest(models.TransientModel):
 class RepairWarranty(models.TransientModel):
     _inherit = 'clickerp.repair.warranty'
 
+    reject_id = fields.Many2one('clickerp.warranty.reason', 'Alasan Penolakan', ondelete='cascade')
+    warranty_terms = fields.Text(related='ticket_id.warranty_terms')
+
     def action_confirm(self):
         repair, kept = self._repair(), self._repair().under_warranty == self.covered
-        res = super().action_confirm()
-        if repair.warranty_pending:
-            if kept:
-                repair.write({'warranty_basis': self.env._('Diputuskan %(user)s: %(reason)s', user=self.env.user.name, reason=self.reason)})
-            repair.warranty_pending = False
+        reject = self.reject_id if not self.covered else self.reject_id.browse()
+        if reject:      # alasannya sudah dipilih, jadi penjelasannya boleh kosong
+            self.reason = '. '.join(filter(None, [reject.name, (self.reason or '').strip()]))
+        res, waiting = super().action_confirm(), repair.warranty_pending
+        repair.write({'warranty_reject_id': reject.id, 'warranty_decided': True, 'warranty_pending': False,
+                      **({'warranty_basis': self.env._('Diputuskan %(user)s: %(reason)s', user=self.env.user.name, reason=self.reason)} if kept else {})})
+        if kept:        # statusnya tetap, tetapi keputusan atau alasannya baru: jejaknya sama lengkapnya dengan saat statusnya berubah
+            note = self.env._('Keputusan garansi perbaikan %(name)s: %(state)s. Alasan: %(reason)s', name=repair.name, reason=self.reason,
+                              state=self.env._('ditanggung garansi') if self.covered else self.env._('berbayar'))
+            for record in (repair, self.sudo().ticket_id):
+                record.message_post(body=note, subtype_xmlid='mail.mt_note', author_id=self.env.user.partner_id.id)
+        if waiting:
             title = self.env._('Putuskan garansi perbaikan %s', repair.name)
             self.sudo().ticket_id.activity_ids.filtered(lambda a: a.summary == title).action_feedback(feedback=self.reason)
         return res
