@@ -28,6 +28,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `08.20 WIB` · **Hampir semua kasus di Pusat Panduan kini bergambar.** 56 kasus SDM, IT, Manajemen, dan lintas peran menyusul, jadi 177 dari 178 kasus menampilkan layarnya. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `07.43 WIB` · **Semua menu yang tampil kini bisa dibuka oleh perannya.** Dulu Manajer Penjualan ditolak di Kendali Penjualan, Manajer Keuangan di Kendali Keuangan, dan Direktur di daftar penerimaan barang.
 - `07.25 WIB` · **Panduan Finance, Gudang, Mutu, dan Produksi kini bergambar semua.** 20 kasus lagi menampilkan layarnya, misalnya tagihan ganda, rekening dolar, barang datang berlebih, dan alat standar yang lewat jadwal. [Panduan](docs/modul/fondasi.md#pusat-panduan)
 - `06.47 WIB` · **Panduan Sales, Admin, dan Layanan kini bergambar semua.** 17 kasus lagi menampilkan layarnya, misalnya penawaran yang perlu persetujuan, PO ganda, dan barang impor yang mundur. [Panduan](docs/modul/fondasi.md#pusat-panduan)

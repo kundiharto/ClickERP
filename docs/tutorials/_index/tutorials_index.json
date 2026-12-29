@@ -8617,7 +8617,12 @@
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/akun-baru-peran.webp",
+     "alt": "Akun Laras Anindya dengan peran Staf Penjualan & Pemasaran tercentang"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pengguna & Peran",
@@ -9111,7 +9116,12 @@
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/akun-tanpa-peran.webp",
+     "alt": "Akun hasil impor dengan pita kuning Belum ada peran"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka User",
@@ -9171,7 +9181,12 @@
     "AI ▸ Aplikasi Tersambung",
     "AI ▸ Aplikasi Terdaftar"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/sambungan-ai.webp",
+     "alt": "Pengaturan Sambungan aplikasi AI yang masih mati, dengan alamat dan batas pemakaiannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pengaturan Sambungan",
@@ -9251,7 +9266,12 @@
     "Dokumen ▸ Konfigurasi ▸ Folder",
     "Dokumen ▸ Minta File"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/sentralisasi-berkas.webp",
+     "alt": "Daftar Sentralisasi File: jenis dokumen dan folder tujuannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Sentralisasi File",
@@ -9337,7 +9357,12 @@
     "Kontak ▸ Kontak",
     "WhatsApp ▸ Permintaan STOP"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/berhenti-promosi.webp",
+     "alt": "Kontak pelanggan dengan Catat Permintaan Berhenti di bawah nomor teleponnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -9493,7 +9518,12 @@
     "Website ▸ Situs ▸ Beranda",
     "Website ▸ Situs ▸ Konten ▸ Halaman"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/website/02-ubah.webp",
+     "alt": "Halaman situs dalam mode Edit dengan panel blok di sampingnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Situs",
@@ -9563,7 +9593,12 @@
     "Kontak ▸ Kontak",
     "Penjualan ▸ Produk ▸ Produk"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/impor-kontak.webp",
+     "alt": "Layar Impor kontak dengan tombol Unggah dan contoh berkasnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kontak",
@@ -9631,7 +9666,12 @@
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Produk",
     "Penjualan ▸ Produk ▸ Produk Ganda ▸ Jejak Penggabungan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/produk-ganda.webp",
+     "alt": "Daftar Produk yang Ganda dengan tombol Bandingkan & Gabung"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Produk Ganda",
@@ -9701,7 +9741,12 @@
     "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi",
     "Produk Intelijen ▸ Produk ▸ Dampak Perubahan Spesifikasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/halaman-produk-rusak.webp",
+     "alt": "Halaman Produk per Website dengan satu tautan berstatus rusak"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Halaman Produk per Website",
@@ -9789,7 +9834,12 @@
     "AI ▸ Aplikasi Tersambung",
     "Studio ▸ Otomasi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/cabut-akses.webp",
+     "alt": "Daftar User beserta peran dan statusnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar pengguna",
@@ -9858,7 +9908,12 @@
     "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
     "Kontak ▸ Kebersihan Duplikat ▸ Jejak Penggabungan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kontak-ganda.webp",
+     "alt": "Kandidat Duplikat dengan telepon dan email yang sama, serta tombol Bandingkan & Gabung"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kandidat Duplikat",
@@ -9930,7 +9985,12 @@
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/keamanan-akun.webp",
+     "alt": "Tab Keamanan di akun karyawan dengan tombol Ubah sandi dan undangan kode dari ponsel"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka User",
@@ -10076,7 +10136,12 @@
     "WhatsApp ▸ Persetujuan Promosi",
     "WhatsApp ▸ Kendali Kirim Otomatis"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kampanye-templat.webp",
+     "alt": "Jendela Muat Templat untuk kampanye baru"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kampanye",
@@ -10154,7 +10219,12 @@
     "AI ▸ Paket Tindakan",
     "AI ▸ Kebijakan Agen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/log-audit-ai.webp",
+     "alt": "Log Audit asisten AI: satu usulan disetujui, satu ditolak, dan satu permintaan di luar hak"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Log Audit",
@@ -10625,7 +10695,12 @@
     "Email Marketing ▸ Konfigurasi ▸ Pelacak Link",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pengunjung-situs.webp",
+     "alt": "Daftar pengunjung situs beserta halaman terakhir yang dibuka"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pengunjung",
@@ -10703,7 +10778,12 @@
    "menu_paths": [
     "Pengaturan ▸ Pencadangan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pencadangan.webp",
+     "alt": "Halaman Pencadangan yang berjalan baik, dengan waktu cadangan dan uji pemulihan terakhir"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pencadangan",
@@ -10997,7 +11077,12 @@
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Masuk Kerja"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/masuk-kerja.webp",
+     "alt": "Daftar masuk kerja Laras Anindya dengan langkah yang belum selesai dan tombol Kerjakan di tiap barisnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar masuk kerja",
@@ -11057,7 +11142,12 @@
     "Absensi ▸ Koreksi Absensi",
     "Absensi ▸ Manajemen ▸ Masalah Absensi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/koreksi-absen.webp",
+     "alt": "Formulir koreksi absen dengan jam masuk, jam keluar, dan alasannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -11131,7 +11221,12 @@
    "menu_paths": [
     "Kepegawaian Saya"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kepegawaian-saya.webp",
+     "alt": "Kepegawaian Saya milik Dimas dengan kartu Absensi, Cuti, Lembur, Slip Gaji, dan Kasbon"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -11192,7 +11287,12 @@
     "Payroll ▸ Laporan ▸ Slip Gaji ▸ Slip Gaji",
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/rekap-setoran.webp",
+     "alt": "Rekap Setoran bulan November: BPJS Kesehatan, BPJS Ketenagakerjaan, dan PPh 21 beserta tenggatnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rekap Setoran",
@@ -11272,7 +11372,12 @@
     "Payroll ▸ Slip Gaji ▸ Pay Run",
     "Payroll ▸ Konfigurasi ▸ Aturan THR"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/siapkan-thr.webp",
+     "alt": "Jendela Siapkan THR dengan tanggal hari raya dan usulan jumlah tiap karyawan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Siapkan THR",
@@ -11354,7 +11459,12 @@
     "Payroll ▸ Kehadiran ▸ Pengajuan Lembur",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/lembur-disetujui.webp",
+     "alt": "Pengajuan lembur Agus tiga jam yang menunggu keputusan atasan, tombol Setujui ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka lembur saya",
@@ -11422,7 +11532,12 @@
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Kasbon"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kasbon.webp",
+     "alt": "Kasbon Rp 3.000.000 yang dicicil tiga bulan, menunggu persetujuan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka kasbon",
@@ -11749,7 +11864,12 @@
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kirim-slip.webp",
+     "alt": "Pay run November yang sudah divalidasi dengan tombol Kirim Slip lewat Email ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kepegawaian Saya",
@@ -11817,7 +11937,12 @@
     "Absensi ▸ Manajemen ▸ Impor Mesin Absen",
     "Absensi ▸ Manajemen ▸ Masalah Absensi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/impor-mesin-absen.webp",
+     "alt": "Hasil pemeriksaan berkas mesin absen: dua baris siap dimasukkan dan satu kode tidak dikenal"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka impor mesin absen",
@@ -11874,7 +11999,12 @@
     "Kepegawaian Saya",
     "Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/ganti-rekening.webp",
+     "alt": "Perubahan rekening yang menunggu pemeriksaan, nomornya tersamar dengan ikon mata di sampingnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka perubahan rekening",
@@ -11940,7 +12070,12 @@
    "menu_paths": [
     "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/dokumen-segera-habis.webp",
+     "alt": "Daftar dokumen karyawan dengan dua dokumen berstatus Segera Habis"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka dokumen karyawan",
@@ -11999,7 +12134,12 @@
     "Appraisal ▸ Konfigurasi ▸ Templat Appraisal",
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/nilai-berbobot.webp",
+     "alt": "Penilaian Dimas dengan tab Nilai Berbobot dan bobot tiap indikatornya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka penilaian",
@@ -12065,7 +12205,12 @@
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan",
     "Kinerja ▸ Tim ▸ Radar Beban"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/peta-keahlian.webp",
+     "alt": "Peta Keahlian: Pemasangan AC hanya dikuasai satu orang, dengan tombol Latih"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka peta keahlian",
@@ -12222,7 +12367,12 @@
     "Karyawan ▸ Manajemen",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kontrak-hampir-habis.webp",
+     "alt": "Data karyawan kontrak yang berakhir 22 Januari 2027, dengan tombol tambah di kanan atas"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Karyawan",
@@ -12292,7 +12442,12 @@
     "Cuti ▸ Manajemen ▸ Cuti",
     "Karyawan ▸ Manajemen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/cuti-melahirkan.webp",
+     "alt": "Pengajuan Cuti Hamil Ibu untuk rentang tiga bulan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka daftar cuti",
@@ -12513,7 +12668,12 @@
     "Absensi ▸ Konfigurasi ▸ Pengaturan",
     "Karyawan ▸ Manajemen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pengaturan-kios.webp",
+     "alt": "Bagian Mode Kios di Pengaturan Absensi, dengan cara mengenali karyawan dan alamat kiosnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Pengaturan Absensi",
@@ -12593,7 +12753,12 @@
     "Payroll ▸ Slip Gaji ▸ Slip Gaji",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/dasbor-gaji.webp",
+     "alt": "Dashboard Payroll dengan kartu Slip Gaji Perlu Dikoreksi"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Dashboard Payroll",
@@ -12667,7 +12832,12 @@
     "Payroll ▸ Slip Gaji ▸ Mulai Pay Run",
     "Payroll ▸ Dashboard"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/proses-keluar.webp",
+     "alt": "Proses keluar Yoga Saputra: alasan, hari terakhir, dan penerima serah terimanya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Karyawan",
@@ -12736,7 +12906,12 @@
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/hak-akhir.webp",
+     "alt": "Hak Akhir Teguh Santika dengan alasan berhenti, uang pesangon, dan pasalnya, tombol Ajukan ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Hak Akhir",
@@ -12816,7 +12991,12 @@
     "Karyawan ▸ Masuk dan Keluar ▸ Keluar Kerja",
     "Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/serah-terima-keluar.webp",
+     "alt": "Langkah Serah Terima dengan daftar pekerjaan yang ditinggalkan dan pilihan mengalihkannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka rencana keluar",
@@ -12884,7 +13064,12 @@
     "Payroll ▸ Slip Gaji ▸ Kejanggalan",
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Pemeriksaan Tarif"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/gaji-tertahan.webp",
+     "alt": "Daftar kejanggalan pay run Desember: yang ditemukan dan yang harus dilakukan pada tiap karyawan"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka pay run",
@@ -12963,7 +13148,12 @@
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
     "Kepegawaian Saya"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/komisi-bulanan.webp",
+     "alt": "Komisi Desember 2026 untuk Dimas, dengan tombol Kirim untuk Diperiksa"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka komisi bulanan",
@@ -13032,7 +13222,12 @@
     "Karyawan ▸ Berkas dan Aset ▸ Penghargaan dan Peringatan",
     "Karyawan ▸ Manajemen"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/surat-peringatan.webp",
+     "alt": "Surat Peringatan 1 untuk Bayu dengan tanggal, masa berlaku, dan penjelasannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Penghargaan dan Peringatan",
@@ -13174,7 +13369,12 @@
    "menu_paths": [
     "Payroll ▸ Laporan ▸ Log ▸ Jejak Audit"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/jejak-audit-gaji.webp",
+     "alt": "Jejak Audit yang menampilkan siapa mengubah gaji, nilai lama, dan nilai barunya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Jejak Audit",
@@ -13232,7 +13432,12 @@
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/panduan-pengaturan-sdm.webp",
+     "alt": "Panduan Pengaturan SDM yang menanyakan satu topik di tiap langkah"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kebijakan SDM",
@@ -13382,7 +13587,12 @@
    "menu_paths": [
     "Karyawan ▸ Wawasan ▸ Survei Karyawan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/survei-karyawan.webp",
+     "alt": "Survei Kabar tim Desember yang masih draf, dengan tombol Buka Survei ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Survei Karyawan",
@@ -13517,7 +13727,12 @@
     "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pengganti-penyetuju.webp",
+     "alt": "Penggantian terjadwal: Maya menggantikan Ratna selama dinas luar kota"
+    }
+   ],
    "deep_links": [
     {
      "label": "Tunjuk Pengganti Penyetuju",
@@ -13665,7 +13880,12 @@
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kendali-penjualan.webp",
+     "alt": "Kendali Penjualan dengan termin standar 30 hari dan DP standar 30 persen"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Kendali Penjualan",
@@ -13741,7 +13961,12 @@
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/pelanggan-menunggak.webp",
+     "alt": "Penawaran yang tertahan karena pelanggannya punya tagihan lewat jatuh tempo lebih dari 14 hari"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Rekomendasi",
@@ -13823,7 +14048,12 @@
     "Laporan Penjualan ▸ Scorecard Sales",
     "Laporan Penjualan ▸ Laporan Terkunci"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/target-penjualan.webp",
+     "alt": "Target Dimas bulan Desember dengan lima metrik dan bobot berjumlah 100"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Target",
@@ -13910,7 +14140,12 @@
     "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/gerbang-persetujuan.webp",
+     "alt": "Daftar Gerbang Persetujuan dengan nominal minimum dan sakelar aktif tiap transaksi"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Gerbang Persetujuan",
@@ -13988,7 +14223,12 @@
     "Kinerja ▸ Tim ▸ Beban Kerja",
     "Kinerja ▸ Pekerjaan ▸ Penjelajah SLA"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/peta-hambatan.webp",
+     "alt": "Peta Hambatan bulan Desember dengan kelompok orang dan penyebab terlambatnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Peta Hambatan",
@@ -14075,7 +14315,12 @@
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
     "Kinerja ▸ Pekerjaan ▸ Riwayat Hasil"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kunci-periode-kinerja.webp",
+     "alt": "Periode kinerja Desember 2026 dengan tombol Kunci Periode"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Periode",
@@ -14152,7 +14397,12 @@
     "Insights ▸ Rekomendasi",
     "Insights ▸ Konfigurasi ▸ Bidang dan Pemilik Proses"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/aturan-peringatan.webp",
+     "alt": "Daftar Aturan Rekomendasi beserta hasil penilaian terakhirnya"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Aturan",
@@ -14231,7 +14481,12 @@
     "Payroll ▸ Komisi ▸ Komisi Bulanan",
     "Payroll ▸ Komisi ▸ Pembagian Komisi"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/skema-komisi.webp",
+     "alt": "Skema komisi 2026: dihitung dari uang yang diterima, 1 persen lalu 1,5 persen di atas Rp 50 juta"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Komisi Bulanan",
@@ -14312,7 +14567,12 @@
     "CRM ▸ Penjualan ▸ Pipeline Saya",
     "Produk Intelijen ▸ Inquiry ▸ Semua Inquiry"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/laporan-tim.webp",
+     "alt": "Laporan Tim bulan Desember dengan penjualan, kas diterima, margin, dan win rate"
+    }
+   ],
    "deep_links": [
     {
      "label": "Buka Laporan Tim",
@@ -14652,7 +14912,12 @@
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/siap-dan-indent.webp",
+     "alt": "Baris penawaran dengan Stock Status: sebagian Ready dan sisanya Indent"
+    }
+   ],
    "deep_links": [
     {
      "label": "Sales: Penawaran",
@@ -14947,7 +15212,12 @@
     "Insights ▸ Rekomendasi",
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/po-mundur.webp",
+     "alt": "Order pembelian P00004 dengan Perkiraan Kedatangan yang sudah diubah ke 19 Januari"
+    }
+   ],
    "deep_links": [
     {
      "label": "Pembelian: Order Pembelian",
@@ -15378,7 +15648,12 @@
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran",
     "Payroll ▸ Slip Gaji ▸ Pay Run"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/serah-terima-keluar.webp",
+     "alt": "Pekerjaan yang ditinggalkan sales yang keluar, dengan pilihan mengalihkannya"
+    }
+   ],
    "deep_links": [
     {
      "label": "HR: Karyawan",
@@ -15687,7 +15962,12 @@
     "Mutu ▸ Kontrol ▸ Hasil Kalibrasi",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
    ],
-   "images": [],
+   "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/kalibrasi-ulang-pelanggan.webp",
+     "alt": "Alat pelanggan yang waktunya ditawarkan kalibrasi ulang, dengan tombol Buat Penawaran Kalibrasi ditandai"
+    }
+   ],
    "deep_links": [
     {
      "label": "Sales: Alat Pelanggan",

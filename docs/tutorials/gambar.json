@@ -763,6 +763,12 @@
    "alt": "Brief brosur dengan audiens pengelola klinik dan toko serta pesan utamanya"
   }
  ],
+ "ITM-L1-02": [
+  {
+   "nama": "panduan/akun-baru-peran",
+   "alt": "Akun Laras Anindya dengan peran Staf Penjualan & Pemasaran tercentang"
+  }
+ ],
  "ITM-L1-03": [
   {
    "nama": "diskusi-dan-kalender/04-rapat",
@@ -817,6 +823,30 @@
    "alt": "Publikasi di Toko Sejuk dengan URL artikel dan tombol Catat Terbit"
   }
  ],
+ "ITM-L2-03": [
+  {
+   "nama": "panduan/akun-tanpa-peran",
+   "alt": "Akun hasil impor dengan pita kuning Belum ada peran"
+  }
+ ],
+ "ITM-L2-04": [
+  {
+   "nama": "panduan/sambungan-ai",
+   "alt": "Pengaturan Sambungan aplikasi AI yang masih mati, dengan alamat dan batas pemakaiannya"
+  }
+ ],
+ "ITM-L2-05": [
+  {
+   "nama": "panduan/sentralisasi-berkas",
+   "alt": "Daftar Sentralisasi File: jenis dokumen dan folder tujuannya"
+  }
+ ],
+ "ITM-L2-06": [
+  {
+   "nama": "panduan/berhenti-promosi",
+   "alt": "Kontak pelanggan dengan Catat Permintaan Berhenti di bawah nomor teleponnya"
+  }
+ ],
  "ITM-L2-07": [
   {
    "nama": "email-dan-sms/01-milis",
@@ -825,6 +855,72 @@
   {
    "nama": "email-dan-sms/02-email",
    "alt": "Email pengingat cek AC untuk milis Pelanggan Bandung Raya dengan tombol Tes dan Jadwal"
+  }
+ ],
+ "ITM-L2-08": [
+  {
+   "nama": "website/02-ubah",
+   "alt": "Halaman situs dalam mode Edit dengan panel blok di sampingnya"
+  }
+ ],
+ "ITM-L2-09": [
+  {
+   "nama": "panduan/impor-kontak",
+   "alt": "Layar Impor kontak dengan tombol Unggah dan contoh berkasnya"
+  }
+ ],
+ "ITM-L3-01": [
+  {
+   "nama": "panduan/produk-ganda",
+   "alt": "Daftar Produk yang Ganda dengan tombol Bandingkan & Gabung"
+  }
+ ],
+ "ITM-L3-02": [
+  {
+   "nama": "panduan/halaman-produk-rusak",
+   "alt": "Halaman Produk per Website dengan satu tautan berstatus rusak"
+  }
+ ],
+ "ITM-L3-03": [
+  {
+   "nama": "panduan/cabut-akses",
+   "alt": "Daftar User beserta peran dan statusnya"
+  }
+ ],
+ "ITM-L3-04": [
+  {
+   "nama": "panduan/kontak-ganda",
+   "alt": "Kandidat Duplikat dengan telepon dan email yang sama, serta tombol Bandingkan & Gabung"
+  }
+ ],
+ "ITM-L3-05": [
+  {
+   "nama": "panduan/keamanan-akun",
+   "alt": "Tab Keamanan di akun karyawan dengan tombol Ubah sandi dan undangan kode dari ponsel"
+  }
+ ],
+ "ITM-L4-01": [
+  {
+   "nama": "panduan/kampanye-templat",
+   "alt": "Jendela Muat Templat untuk kampanye baru"
+  }
+ ],
+ "ITM-L4-02": [
+  {
+   "nama": "panduan/log-audit-ai",
+   "alt": "Log Audit asisten AI: satu usulan disetujui, satu ditolak, dan satu permintaan di luar hak"
+  }
+ ],
+ "ITM-L4-03": [
+  {
+   "nama": "panduan/pengunjung-situs",
+   "alt": "Daftar pengunjung situs beserta halaman terakhir yang dibuka"
+  }
+ ],
+ "ITM-L4-04": [
+  {
+   "nama": "panduan/pencadangan",
+   "alt": "Halaman Pencadangan yang berjalan baik, dengan waktu cadangan dan uji pemulihan terakhir"
   }
  ],
  "HRG-L1-01": [
@@ -861,6 +957,48 @@
    "alt": "Jendela Terbitkan dan Kirim Jadwal untuk 4 sampai 10 Januari 2027 dengan dua shift"
   }
  ],
+ "HRG-L1-04": [
+  {
+   "nama": "panduan/masuk-kerja",
+   "alt": "Daftar masuk kerja Laras Anindya dengan langkah yang belum selesai dan tombol Kerjakan di tiap barisnya"
+  }
+ ],
+ "HRG-L1-05": [
+  {
+   "nama": "panduan/koreksi-absen",
+   "alt": "Formulir koreksi absen dengan jam masuk, jam keluar, dan alasannya"
+  }
+ ],
+ "HRG-L1-06": [
+  {
+   "nama": "panduan/kepegawaian-saya",
+   "alt": "Kepegawaian Saya milik Dimas dengan kartu Absensi, Cuti, Lembur, Slip Gaji, dan Kasbon"
+  }
+ ],
+ "HRG-L1-07": [
+  {
+   "nama": "panduan/rekap-setoran",
+   "alt": "Rekap Setoran bulan November: BPJS Kesehatan, BPJS Ketenagakerjaan, dan PPh 21 beserta tenggatnya"
+  }
+ ],
+ "HRG-L2-01": [
+  {
+   "nama": "panduan/siapkan-thr",
+   "alt": "Jendela Siapkan THR dengan tanggal hari raya dan usulan jumlah tiap karyawan"
+  }
+ ],
+ "HRG-L2-02": [
+  {
+   "nama": "panduan/lembur-disetujui",
+   "alt": "Pengajuan lembur Agus tiga jam yang menunggu keputusan atasan, tombol Setujui ditandai"
+  }
+ ],
+ "HRG-L2-03": [
+  {
+   "nama": "panduan/kasbon",
+   "alt": "Kasbon Rp 3.000.000 yang dicicil tiga bulan, menunggu persetujuan"
+  }
+ ],
  "HRG-L2-04": [
   {
    "nama": "karyawan/03-versi",
@@ -891,6 +1029,42 @@
    "alt": "Penilaian Fajar berstatus Selesai dengan Rating Akhir Melebihi ekspektasi yang ditandai"
   }
  ],
+ "HRG-L2-07": [
+  {
+   "nama": "panduan/kirim-slip",
+   "alt": "Pay run November yang sudah divalidasi dengan tombol Kirim Slip lewat Email ditandai"
+  }
+ ],
+ "HRG-L2-08": [
+  {
+   "nama": "panduan/impor-mesin-absen",
+   "alt": "Hasil pemeriksaan berkas mesin absen: dua baris siap dimasukkan dan satu kode tidak dikenal"
+  }
+ ],
+ "HRG-L2-09": [
+  {
+   "nama": "panduan/ganti-rekening",
+   "alt": "Perubahan rekening yang menunggu pemeriksaan, nomornya tersamar dengan ikon mata di sampingnya"
+  }
+ ],
+ "HRG-L2-10": [
+  {
+   "nama": "panduan/dokumen-segera-habis",
+   "alt": "Daftar dokumen karyawan dengan dua dokumen berstatus Segera Habis"
+  }
+ ],
+ "HRG-L2-11": [
+  {
+   "nama": "panduan/nilai-berbobot",
+   "alt": "Penilaian Dimas dengan tab Nilai Berbobot dan bobot tiap indikatornya"
+  }
+ ],
+ "HRG-L2-12": [
+  {
+   "nama": "panduan/peta-keahlian",
+   "alt": "Peta Keahlian: Pemasangan AC hanya dikuasai satu orang, dengan tombol Latih"
+  }
+ ],
  "HRG-L2-13": [
   {
    "nama": "perekrutan/03-papan",
@@ -899,6 +1073,18 @@
   {
    "nama": "perekrutan/02-pelamar",
    "alt": "Lamaran Sari Melati pada tahap Wawancara Pertama dengan evaluasi tiga bintang dan tombol Tolak yang ditandai"
+  }
+ ],
+ "HRG-L2-14": [
+  {
+   "nama": "panduan/kontrak-hampir-habis",
+   "alt": "Data karyawan kontrak yang berakhir 22 Januari 2027, dengan tombol tambah di kanan atas"
+  }
+ ],
+ "HRG-L2-15": [
+  {
+   "nama": "panduan/cuti-melahirkan",
+   "alt": "Pengajuan Cuti Hamil Ibu untuk rentang tiga bulan"
   }
  ],
  "HRG-L2-16": [
@@ -913,6 +1099,54 @@
    "alt": "Lowongan Teknisi AC dengan nama jabatan, departemen, pewawancara, dan tombol Lamaran yang ditandai"
   }
  ],
+ "HRG-L2-18": [
+  {
+   "nama": "panduan/pengaturan-kios",
+   "alt": "Bagian Mode Kios di Pengaturan Absensi, dengan cara mengenali karyawan dan alamat kiosnya"
+  }
+ ],
+ "HRG-L3-01": [
+  {
+   "nama": "panduan/dasbor-gaji",
+   "alt": "Dashboard Payroll dengan kartu Slip Gaji Perlu Dikoreksi"
+  }
+ ],
+ "HRG-L3-02": [
+  {
+   "nama": "panduan/proses-keluar",
+   "alt": "Proses keluar Yoga Saputra: alasan, hari terakhir, dan penerima serah terimanya"
+  }
+ ],
+ "HRG-L3-03": [
+  {
+   "nama": "panduan/hak-akhir",
+   "alt": "Hak Akhir Teguh Santika dengan alasan berhenti, uang pesangon, dan pasalnya, tombol Ajukan ditandai"
+  }
+ ],
+ "HRG-L3-04": [
+  {
+   "nama": "panduan/serah-terima-keluar",
+   "alt": "Langkah Serah Terima dengan daftar pekerjaan yang ditinggalkan dan pilihan mengalihkannya"
+  }
+ ],
+ "HRG-L3-05": [
+  {
+   "nama": "panduan/gaji-tertahan",
+   "alt": "Daftar kejanggalan pay run Desember: yang ditemukan dan yang harus dilakukan pada tiap karyawan"
+  }
+ ],
+ "HRG-L3-06": [
+  {
+   "nama": "panduan/komisi-bulanan",
+   "alt": "Komisi Desember 2026 untuk Dimas, dengan tombol Kirim untuk Diperiksa"
+  }
+ ],
+ "HRG-L3-07": [
+  {
+   "nama": "panduan/surat-peringatan",
+   "alt": "Surat Peringatan 1 untuk Bayu dengan tanggal, masa berlaku, dan penjelasannya"
+  }
+ ],
  "HRG-L3-08": [
   {
    "nama": "kinerja-kerja/13-pendampingan",
@@ -923,16 +1157,40 @@
    "alt": "Rencana perbaikan dengan ukuran Kecepatan, target 85, dan tenggat 29 Januari 2027"
   }
  ],
+ "HRG-L4-01": [
+  {
+   "nama": "panduan/jejak-audit-gaji",
+   "alt": "Jejak Audit yang menampilkan siapa mengubah gaji, nilai lama, dan nilai barunya"
+  }
+ ],
+ "HRG-L4-02": [
+  {
+   "nama": "panduan/panduan-pengaturan-sdm",
+   "alt": "Panduan Pengaturan SDM yang menanyakan satu topik di tiap langkah"
+  }
+ ],
  "HRG-L4-03": [
   {
    "nama": "absensi-dan-cuti/03-jatah",
    "alt": "Jendela Alokasi Kelompok Baru dengan periode, tipe waktu, jumlah 12 hari, dan tombol Alokasikan Cuti yang ditandai"
   }
  ],
+ "HRG-L4-04": [
+  {
+   "nama": "panduan/survei-karyawan",
+   "alt": "Survei Kabar tim Desember yang masih draf, dengan tombol Buka Survei ditandai"
+  }
+ ],
  "MGT-L1-01": [
   {
    "nama": "persetujuan/04-putuskan",
    "alt": "Permintaan pompa vakum yang menunggu keputusan dengan tombol Setujui dan Tolak"
+  }
+ ],
+ "MGT-L2-01": [
+  {
+   "nama": "panduan/pengganti-penyetuju",
+   "alt": "Penggantian terjadwal: Maya menggantikan Ratna selama dinas luar kota"
   }
  ],
  "MGT-L3-01": [
@@ -947,6 +1205,60 @@
   {
    "nama": "kinerja-kerja/04-putusan",
    "alt": "Pengajuan Fajar dengan tombol Setujui dan Catatan Keputusan yang ditandai"
+  }
+ ],
+ "MGT-L4-01": [
+  {
+   "nama": "panduan/kendali-penjualan",
+   "alt": "Kendali Penjualan dengan termin standar 30 hari dan DP standar 30 persen"
+  }
+ ],
+ "MGT-L4-02": [
+  {
+   "nama": "panduan/pelanggan-menunggak",
+   "alt": "Penawaran yang tertahan karena pelanggannya punya tagihan lewat jatuh tempo lebih dari 14 hari"
+  }
+ ],
+ "MGT-L4-03": [
+  {
+   "nama": "panduan/target-penjualan",
+   "alt": "Target Dimas bulan Desember dengan lima metrik dan bobot berjumlah 100"
+  }
+ ],
+ "MGT-L4-04": [
+  {
+   "nama": "panduan/gerbang-persetujuan",
+   "alt": "Daftar Gerbang Persetujuan dengan nominal minimum dan sakelar aktif tiap transaksi"
+  }
+ ],
+ "MGT-L4-05": [
+  {
+   "nama": "panduan/peta-hambatan",
+   "alt": "Peta Hambatan bulan Desember dengan kelompok orang dan penyebab terlambatnya"
+  }
+ ],
+ "MGT-L4-06": [
+  {
+   "nama": "panduan/kunci-periode-kinerja",
+   "alt": "Periode kinerja Desember 2026 dengan tombol Kunci Periode"
+  }
+ ],
+ "MGT-L4-07": [
+  {
+   "nama": "panduan/aturan-peringatan",
+   "alt": "Daftar Aturan Rekomendasi beserta hasil penilaian terakhirnya"
+  }
+ ],
+ "MGT-L4-08": [
+  {
+   "nama": "panduan/skema-komisi",
+   "alt": "Skema komisi 2026: dihitung dari uang yang diterima, 1 persen lalu 1,5 persen di atas Rp 50 juta"
+  }
+ ],
+ "MGT-L4-09": [
+  {
+   "nama": "panduan/laporan-tim",
+   "alt": "Laporan Tim bulan Desember dengan penjualan, kas diterima, margin, dan win rate"
   }
  ],
  "MGT-L4-10": [
@@ -969,6 +1281,12 @@
    "alt": "Slip gaji Wulan Handayani dengan tab Perhitungan Gaji terbuka"
   }
  ],
+ "E2E-L3-01": [
+  {
+   "nama": "panduan/siap-dan-indent",
+   "alt": "Baris penawaran dengan Stock Status: sebagian Ready dan sisanya Indent"
+  }
+ ],
  "E2E-L3-02": [
   {
    "nama": "inquiry/03-discovery",
@@ -981,6 +1299,12 @@
   {
    "nama": "inquiry/04-inquiry",
    "alt": "Inquiry INQ-0002 berstatus Mencari Sumber dengan tombol Penawaran Cepat"
+  }
+ ],
+ "E2E-L3-03": [
+  {
+   "nama": "panduan/po-mundur",
+   "alt": "Order pembelian P00004 dengan Perkiraan Kedatangan yang sudah diubah ke 19 Januari"
   }
  ],
  "E2E-L3-04": [
@@ -1003,6 +1327,12 @@
    "alt": "Analitik Permintaan dengan kartu angka dan saran untuk meminta Discovery Pengering Udara Ruangan"
   }
  ],
+ "E2E-L3-06": [
+  {
+   "nama": "panduan/serah-terima-keluar",
+   "alt": "Pekerjaan yang ditinggalkan sales yang keluar, dengan pilihan mengalihkannya"
+  }
+ ],
  "E2E-L4-01": [
   {
    "nama": "inventaris/02-hitung",
@@ -1015,6 +1345,12 @@
   {
    "nama": "laporan/02-neraca",
    "alt": "Laporan Neraca dengan baris Aset Lancar Lainnya dan Utang Usaha yang ditandai"
+  }
+ ],
+ "E2E-L4-02": [
+  {
+   "nama": "panduan/kalibrasi-ulang-pelanggan",
+   "alt": "Alat pelanggan yang waktunya ditawarkan kalibrasi ulang, dengan tombol Buat Penawaran Kalibrasi ditandai"
   }
  ]
 }
