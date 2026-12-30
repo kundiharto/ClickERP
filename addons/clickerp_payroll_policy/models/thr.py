@@ -9,6 +9,8 @@ from odoo import api, fields, models
 from odoo.tools import format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_note
+
 THR_CODE = 'THR'
 SAME_YEAR = 330     # hari. Setahun hijriah 354 hari, jadi THR yang jaraknya lebih dekat dari ini adalah THR untuk tahun yang sama
 UNKNOWN_AFTER = 300     # hari sejak hari raya terakhir yang tercatat; sesudah ini tanggal berikutnya perlu diisi
@@ -223,8 +225,8 @@ class HrThrPolicy(models.Model):
                     policy.with_context(mail_activity_quick_update=True).activity_schedule(      # cukup di layar, tanpa email
                         'mail.mail_activity_data_todo', date_deadline=policy.deadline, user_id=user.id,
                         summary=self.env._('Siapkan THR %(name)s %(date)s', name=policy.holiday_name, date=format_date(self.env, policy.next_holiday)),
-                        note=self.env._('%(count)s karyawan belum disiapkan THR-nya. Batas pembayarannya %(date)s. Buka Payroll ▸ Slip Gaji ▸ Siapkan THR.',
-                                        count=len(waiting), date=format_date(self.env, policy.deadline)))
+                        note=guide_note(self.env, self.env._('%(count)s karyawan belum disiapkan THR-nya. Batas pembayarannya %(date)s.', count=len(waiting), date=format_date(self.env, policy.deadline)),
+                                        'clickerp_payroll_policy.action_thr_wizard', self.env._('Siapkan THR'), user))
             elif not waiting:
                 policy._close_reminder()
 

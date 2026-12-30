@@ -15,6 +15,7 @@ from odoo.exceptions import AccessError, LockError, UserError
 from odoo.fields import Domain
 from odoo.tools import html2plaintext
 
+from odoo.addons.clickerp_guide.navigation import guide_note
 from odoo.addons.clickerp_pi_core.models.util import pi_timezone
 
 from ..lib import queue, scoring
@@ -165,7 +166,7 @@ class AllocationDecision(models.Model):
         open_ones, waiting = policy.activity_ids.filtered(lambda a: a.activity_type_id == kind), self.sudo().search_count([('company_id', '=', company.id), ('pending', '=', True)], limit=1)
         if waiting and not open_ones and policy._person():
             policy.with_context(mail_activity_quick_update=True).activity_schedule('clickerp_sales_allocation.activity_pending', date_deadline=company._clickerp_local_day(), user_id=policy._person().id,
-                                                                                     summary=self.env._('Ada prospek yang menunggu diserahkan'), note=self.env._('Buka CRM ▸ Laporan ▸ Usulan Pembagian, lalu saring “Menunggu Keputusan”.'))
+                                                                                     summary=self.env._('Ada prospek yang menunggu diserahkan'), note=guide_note(self.env, self.env._('Saring “Menunggu Keputusan” di CRM ▸ Laporan ▸ Usulan Pembagian.'), 'clickerp_sales_allocation.action_decision', self.env._('Buka Usulan Pembagian'), policy._person()))
         elif not waiting:
             open_ones.unlink()
 
@@ -425,7 +426,7 @@ class AllocationDecision(models.Model):
         person = policy._person()
         if person:
             policy.activity_schedule('clickerp_sales_allocation.activity_review', date_deadline=company._clickerp_local_day(), user_id=person.id, summary=self.env._('Tinjau hasil pembagian bayangan'),
-                                     note=self.env._('Bandingkan usulan sistem dengan pembagian yang sebenarnya di CRM ▸ Laporan ▸ Perbandingan Pembagian.'))
+                                     note=guide_note(self.env, self.env._('Bandingkan usulan sistem dengan pembagian yang sebenarnya di CRM ▸ Laporan ▸ Perbandingan Pembagian.'), 'clickerp_sales_allocation.action_compare', self.env._('Buka Perbandingan Pembagian'), person))
             policy.review_on = False
 
 

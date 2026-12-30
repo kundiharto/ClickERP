@@ -5,6 +5,7 @@ from collections import Counter
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_note
 from odoo.addons.clickerp_wa_hub.lib.guard import internal, is_internal, sha256_hex
 from odoo.addons.clickerp_wa_hub.models.inbox import MANAGER
 
@@ -170,7 +171,8 @@ class MarketingCampaign(models.Model):
             raise UserError(self.env._('Belum bisa dikirim sungguhan:\n%s', '\n'.join(f'• {p}' for p in problems)))
         if self.wa_has_promo and not self._wa_is_approved():
             self._wa_set({'wa_state': 'waiting'})
-            self._wa_notify_approvers(self.env._('%s meminta persetujuan promosi WhatsApp. Baca isinya, lalu klik “Setujui Promosi” di WhatsApp ▸ Persetujuan Promosi.', self.user_id.name))
+            self._wa_notify_approvers(guide_note(self.env, self.env._('%s meminta persetujuan promosi WhatsApp. Baca isinya, lalu klik “Setujui Promosi”.', self.user_id.name),
+                                                  'clickerp_wa_marketing.action_wa_approval', self.env._('Buka Persetujuan Promosi'), self._wa_approvers()[:1]))
         else:
             self._wa_live()
         return True

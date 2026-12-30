@@ -78,7 +78,7 @@ class PublishPlan(models.TransientModel):
             order.sudo().write({'website_ids': [(6, 0, after.ids)]})
             left = (before - after).filtered(lambda w: self.intent == 'publish' and Page.search_count([('website_id', '=', w.id), ('product_tmpl_id', 'in', self.product_ids.ids), ('intent', '=', 'publish')], limit=1))
             if left:
-                notes.append(self.env._('Rencana di %s masih tercatat Harus tampil; ubah di Produk × Website bila keliru.', ', '.join(left.mapped('name'))))
+                notes.append(self.env._('Rencana di %s masih tercatat Harus tampil; ubah di ClickPublish ▸ Website ▸ Produk × Website bila keliru.', ', '.join(left.mapped('name'))))
         up = (known | created).filtered(lambda r: r.publication_state == 'forbidden')
         if up:
             notes.append(self.env._('%s halaman masih tayang dan harus ditarik. Lihat saringan “Dilarang, masih tayang”.', len(up)))

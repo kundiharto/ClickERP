@@ -116,7 +116,7 @@ class CostAnalysis(models.Model):
         for rec in self:
             warning = False
             if rec.quotation_line_id and rec.fx_mode == 'odoo' and not rec._has_rate(rec.fx_date):
-                warning = self.env._('Tabel kurs ClickERP belum punya kurs %s sampai %s. Isi kurs di Akuntansi atau pilih kurs Manual.',
+                warning = self.env._('Tabel kurs ClickERP belum punya kurs %s sampai %s. Isi kurs di Keuangan & Akuntansi ▸ Konfigurasi ▸ Mata Uang, atau pilih kurs Manual.',
                                      rec.quote_currency_id.name, rec.fx_date)
             rec.fx_warning = warning
 
@@ -329,7 +329,7 @@ class CostAnalysis(models.Model):
         return self.landed_total
 
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada anggota Finance selain Anda. Minta Administrator menambahkan pengguna ke peran "PI — Finance (Biaya & Margin)".')
+        return self.env._('Belum ada anggota Finance selain Anda. Tambahkan pengguna ke peran "PI — Finance (Biaya & Margin)" di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.')
 
     def _on_approved(self, request, actor):
         for old in self.search([('quotation_line_id', '=', self.quotation_line_id.id), ('state', '=', 'approved'), ('id', '!=', self.id)]):

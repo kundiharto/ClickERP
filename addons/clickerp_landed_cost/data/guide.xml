@@ -9,7 +9,7 @@
             <field name="level">warning</field>
             <field name="sequence">5</field>
             <field name="title">Biaya impor ke nilai stok belum aktif</field>
-            <field name="body">Isian boleh disimpan, tetapi belum bisa dibukukan. Bagian keuangan perlu menyetujui metode penilaian stoknya, lalu Administrator mengaktifkannya di Pengaturan Stok.</field>
+            <field name="body">Isian boleh disimpan, tetapi belum bisa dibukukan. Bagian keuangan perlu menyetujui metode penilaian stoknya, lalu Administrator mengaktifkannya di Pengaturan ▸ Inventaris.</field>
         </record>
         <record id="guide_landed_source" model="clickerp.guide.rule">
             <field name="code">guide_landed_source</field>

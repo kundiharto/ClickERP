@@ -382,7 +382,7 @@ class SalesReportEngine(models.AbstractModel):
             if ready:
                 res.rate(key, D(len(rows)), D(len(main)), empty='Belum ada SO dengan produk utama.', docs=('sale.order', rows))
             else:
-                res.put(key, None, state=NOT_SUPPORTED, note='Pilih kategorinya di Pengaturan Laporan.')
+                res.put(key, None, state=NOT_SUPPORTED, note='Pilih kategorinya di Laporan Penjualan ▸ Konfigurasi ▸ Pengaturan Laporan.')
 
     # ------------------------------------------------------------------ kepuasan pelanggan
     def _csat(self, res, facts, period, scope):

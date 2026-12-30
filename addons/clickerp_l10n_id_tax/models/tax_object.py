@@ -22,7 +22,7 @@ class TaxObject(models.Model):
     note = fields.Text('Catatan')
     active = fields.Boolean('Aktif', default=True)
     payable_account_id = fields.Many2one('account.account', 'Akun Utang Pajak', company_dependent=True,
-                                         help='Akun utang pajak khusus objek ini (per perusahaan). Kosong = akun bawaan di Konfigurasi.')
+                                         help='Akun utang pajak khusus objek ini (per perusahaan). Kosong = akun bawaan di Pajak Indonesia ▸ Konfigurasi.')
 
     def _rate_for(self, has_npwp):
         self.ensure_one()

@@ -32,8 +32,8 @@ class SaleOrder(models.Model):
         partner, detail = notification.res_partner_id, (notification.failure_reason or '').strip()
         who = notification.mail_email_address or partner.name
         address = _('Alamat email di kontaknya kosong atau tidak sah saat dikirim.')
-        check = _('Periksa alamatnya di Kontak, lalu klik Kirim Ulang.')
-        admin = _('Minta administrator memeriksa server email, lalu klik Kirim Ulang.')
+        check = _('Periksa alamatnya di kontak pelanggan, lalu klik Kirim Ulang.')
+        admin = _('Administrator memeriksanya di Pengaturan ▸ Teknis ▸ Email ▸ Server - Surat Keluar, lalu klik Kirim Ulang.')
         known = {
             'mail_email_missing': (address, check),
             'mail_email_invalid': (address, check),   # inti juga memakai ini untuk alamat yang kosong

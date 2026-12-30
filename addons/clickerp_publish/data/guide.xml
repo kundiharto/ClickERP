@@ -27,7 +27,7 @@
         <field name="title">Website tujuannya belum ditetapkan</field>
         <field name="body">Bila dibiarkan kosong, permintaan selesai setelah semua produknya tayang di salah satu website.</field>
         <field name="steps">Klik “Tetapkan Rencana Tampil”, lalu pilih websitenya.
-Tayangkan halamannya dan catat alamatnya di Produk × Website, atau terbitkan kontennya.</field>
+Tayangkan halamannya dan catat alamatnya di ClickPublish ▸ Website ▸ Produk × Website, atau terbitkan kontennya.</field>
         <field name="highlight_buttons">action_plan_websites</field>
         <field name="group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_user')])]"/>
         <field name="actor_group_ids" eval="[(6, 0, [ref('clickerp_pi_core.group_pi_content')])]"/>

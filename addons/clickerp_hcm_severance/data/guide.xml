@@ -82,6 +82,6 @@ Setelah diperiksa konsultan, isi “Sudah Diperiksa Oleh”.</field>
         <field name="level">info</field>
         <field name="title">Aturannya berubah?</field>
         <field name="body">Jangan mengubah yang sudah dipakai. Hitungan lama tetap memakai aturan pada tanggalnya.</field>
-        <field name="steps">Klik roda gigi ▸ Duplikat, isi tanggal mulai berlakunya, lalu ubah angkanya.</field>
+        <field name="steps">Klik roda gigi, lalu “Duplikat”. Isi tanggal mulai berlakunya, lalu ubah angkanya.</field>
     </record>
 </odoo>

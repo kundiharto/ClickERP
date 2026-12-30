@@ -18,4 +18,4 @@ class ResConfigSettings(models.TransientModel):
                 continue
             missing = self.env['hr.employee'].sudo().search_count([('company_id', '=', settings.company_id.id), ('pin', 'in', (False, ''))])
             if missing:
-                settings.hcm_kiosk_warning = self.env._('%s karyawan belum punya PIN, jadi tidak bisa absen dengan memilih namanya. Isi di data karyawan, tab Pengaturan.', missing)
+                settings.hcm_kiosk_warning = self.env._('%s karyawan belum punya PIN, jadi tidak bisa absen dengan memilih namanya. Isi di Karyawan ▸ Manajemen, tab Pengaturan.', missing)

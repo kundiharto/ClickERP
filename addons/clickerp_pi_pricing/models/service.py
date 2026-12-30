@@ -317,7 +317,7 @@ class PricingService(models.AbstractModel):
         out['approved_price'] = out['floor_price'] = self._approved_price(ctx)
         profile = out['profile'] = self.env['pi.pricing.profile']._resolve(ctx['product'], ctx['company'])
         if not profile:
-            return dict(out, status='config_error', message=self.env._('Belum ada profil harga global. Minta Finance membuatnya di Komersial ▸ Profil Harga.'))
+            return dict(out, status='config_error', message=self.env._('Belum ada profil harga global. Buat di Produk Intelijen ▸ Komersial ▸ Profil Harga.'))
         cost, no_rate = self._active_cost(ctx, profile)
         if not cost:
             message = self.env._('Biaya produk ini belum ada. Klik "Minta Sourcing".')

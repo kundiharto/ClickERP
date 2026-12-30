@@ -168,5 +168,5 @@ class HcmPayrollFinding(models.Model):
             mapped = mapped or bool(rule.account_debit_id or rule.account_credit_id)
             gap += line.total * (bool(rule.account_debit_id) - bool(rule.account_credit_id))
         if mapped and not slip.currency_id.is_zero(gap):
-            add('accounts', 'warn', _('Jurnal gajinya belum seimbang %s.', money(abs(gap))), _('Selisihnya dicatat ke akun bawaan jurnal gaji.'), _('Lengkapi akun debit dan kredit di Aturan Gaji.'), _('Struktur gaji'), slip.struct_id)
+            add('accounts', 'warn', _('Jurnal gajinya belum seimbang %s.', money(abs(gap))), _('Selisihnya dicatat ke akun bawaan jurnal gaji.'), _('Lengkapi akun debit dan kredit di Payroll ▸ Konfigurasi ▸ Gaji ▸ Aturan.'), _('Struktur gaji'), slip.struct_id)
         return out

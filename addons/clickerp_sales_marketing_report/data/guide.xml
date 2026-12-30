@@ -22,7 +22,7 @@ Pastikan jumlah bobotnya 100%.</field>
         <field name="domain">[('has_empty', '=', False), ('is_active', '=', True)]</field>
         <field name="level">info</field>
         <field name="title">Target ini sedang dipakai</field>
-        <field name="body">Hasilnya dihitung otomatis dari penawaran, pesanan, faktur, dan pembayaran. Lihat di Laporan Tim atau Scorecard Sales.</field>
+        <field name="body">Hasilnya dihitung otomatis dari penawaran, pesanan, faktur, dan pembayaran. Lihat di Laporan Penjualan ▸ Laporan Tim atau Laporan Penjualan ▸ Scorecard Sales.</field>
     </record>
     <record id="guide_sales_report_open" model="clickerp.guide.rule">
         <field name="code">guide_sales_report_open</field>

@@ -13,6 +13,8 @@ from odoo.fields import Domain
 from odoo.tools import SQL
 from odoo.tools.misc import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_note
+
 AUDITOR = 'clickerp_roles.role_auditor'
 DAYS, NOTICE = ('clickerp_roles.auditor_access_days', 90), ('clickerp_roles.access_notice_days', 7)
 
@@ -294,16 +296,17 @@ class ResUsers(models.Model):
                 ended |= user
         if ended:
             self._tell_administrators(self.env._('Akses berakhir: %s', ', '.join(ended.mapped('name'))),
-                                      self.env._('Akunnya sudah dinonaktifkan sesuai tanggal Akses Berakhir. Masih diperlukan? Aktifkan lagi di Pengaturan ▸ Pengguna dan perbarui tanggalnya.'))
+                                      self.env._('Akunnya sudah dinonaktifkan sesuai tanggal Akses Berakhir. Masih diperlukan? Aktifkan lagi di Pengaturan ▸ ClickERP ▸ Pengguna & Peran dan perbarui tanggalnya.'))
         days = self._access_setting(NOTICE)
         soon = (users - ended).filtered(lambda u: days and u.access_noticed_for != u.access_until and u.access_until <= u._access_today() + timedelta(days=days))
         for user in soon:
             user.access_noticed_for = user.access_until
             self._tell_administrators(self.env._('Akses %(name)s berakhir %(day)s', name=user.name, day=format_date(self.env, user.access_until)),
-                                      self.env._('Setelah tanggal itu akunnya nonaktif sendiri. Masih diperlukan? Ubah Akses Berakhir di Pengaturan ▸ Pengguna.'))
+                                      self.env._('Setelah tanggal itu akunnya nonaktif sendiri. Masih diperlukan? Ubah Akses Berakhir di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'))
 
     @api.model
     def _tell_administrators(self, subject, body):
+        body = guide_note(self.env, body, 'base.action_res_users', self.env._('Buka Pengguna & Peran'), self._access_administrators()[:1])
         admins = self._access_administrators().filtered(lambda u: u.id != self.env.ref('base.user_root').id)
         if admins:
             self.env['mail.thread'].sudo().message_notify(partner_ids=admins.partner_id.ids, subject=subject, body=body)

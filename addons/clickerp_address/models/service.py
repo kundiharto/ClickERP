@@ -525,7 +525,7 @@ class AddressService(models.AbstractModel):
     def external_parse(self, raw, country_id=None):
         parser = self.env['clickerp.address.external.parser']
         if not parser.is_enabled():
-            return {'enabled': False, 'message': self.env._('Pengurai AI belum aktif. Nyalakan di Pengaturan dan isi kunci AI.')}
+            return {'enabled': False, 'message': self.env._('Pengurai AI belum aktif. Nyalakan di Pengaturan ▸ Mesin Alamat ▸ Pengaturan Alamat, lalu isi kunci AI.')}
         return {'enabled': True, 'result': parser.parse(raw, country_id)}
 
     # ------------------------------------------------------------ Address Hygiene (admin)

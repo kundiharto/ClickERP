@@ -254,7 +254,7 @@ class ProductMerge(models.AbstractModel):
         out = []
         quants = self._quants(self._variant(loser))
         if any(q.quantity < 0 for q in quants) or (quants and any(q.quantity < 0 for q in self._quants(self._variant(winner)))):
-            out.append(env._('Ada stok minus. Rapikan dulu lewat penyesuaian stok di menu Persediaan.'))
+            out.append(env._('Ada stok minus. Rapikan dulu lewat penyesuaian stok di Inventaris ▸ Operasi ▸ Inventaris Fisik.'))
         if any(not q.company_id for q in quants):
             out.append(env._('"%s" sedang dalam perjalanan antarperusahaan. Selesaikan pengirimannya dulu.', loser.name))
         if quants and 'lot_valuated' in loser._fields and loser.lot_valuated:

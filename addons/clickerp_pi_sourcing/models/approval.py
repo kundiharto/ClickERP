@@ -51,8 +51,8 @@ class ApprovableMixin(models.AbstractModel):
     def _approval_missing_approver_message(self):
         name = self.env.ref(self._approval_group()).name
         if self._approval_allow_self():
-            return self.env._('Belum ada penyetuju. Minta Administrator memberikan peran "%s" kepada orang yang ditunjuk.', name)
-        return self.env._('Belum ada penyetuju selain Anda. Minta Administrator menambahkan pengguna ke peran "%s".', name)
+            return self.env._('Belum ada penyetuju. Berikan peran "%s" kepada orang yang ditunjuk di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.', name)
+        return self.env._('Belum ada penyetuju selain Anda. Tambahkan pengguna ke peran "%s" di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.', name)
 
     def _on_approved(self, request, actor):
         raise NotImplementedError

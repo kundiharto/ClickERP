@@ -229,7 +229,7 @@ Di langkah terakhir, klik “Alihkan dan Selesaikan”.</field>
         <field name="level">warning</field>
         <field name="title">Karyawan ini akan keluar</field>
         <field name="body">Akun masuknya berhenti sehari sesudah hari terakhir. Proses ini selesai setelah asetnya beres.</field>
-        <field name="steps">Catat pengembalian aset di Serah Terima Aset.
+        <field name="steps">Catat pengembalian aset di Karyawan ▸ Berkas dan Aset ▸ Serah Terima Aset.
 Pekerjaan yang baru masuk ikut berpindah ke penerimanya pada hari terakhir. Klik “Pindai Ulang” untuk melihatnya lebih dulu.</field>
         <field name="highlight_buttons">action_scan</field>
     </record>

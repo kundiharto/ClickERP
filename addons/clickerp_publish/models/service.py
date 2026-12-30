@@ -54,7 +54,7 @@ class ServiceRegistry(models.AbstractModel):
             return self.env._('Layanan ini sedang tidak dibuka.')
         allowed = line.group_ids or policy.group_ids
         if allowed and not allowed & user.sudo().all_group_ids or service.groups and not any(user.has_group(group) for group in service.groups):
-            return self.env._('Anda belum termasuk yang boleh meminta %s. Minta Manajer Kreatif atau Manajer Konten membukanya di Pengaturan ClickPublish.', service.label)
+            return self.env._('Anda belum termasuk yang boleh meminta %s. Minta Manajer Kreatif atau Manajer Konten membukanya di ClickPublish ▸ Pengaturan.', service.label)
         if record is None and not service.standalone or record is not None and not service.supports(record._name):
             return self.env._('%s tidak bisa diminta dari sini.', service.label)
         if record is not None and not record.with_user(user).has_access('read'):

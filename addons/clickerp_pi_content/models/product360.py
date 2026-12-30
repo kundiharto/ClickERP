@@ -25,7 +25,7 @@ class Product360(models.AbstractModel):
             self.env._('Konten edukasi & artikel'), [self.env._('Konten'), self.env._('Jenis'), self.env._('Status'), self.env._('Rencana terbit')],
             [[cell(c.title, None, 'pi.content', c.id), self._label(c, 'type'), cell(self._label(c, 'state'), CONTENT_BADGE.get(c.state)),
               self._day(c.planned_date, template)] for c in contents],
-            self.env._('Belum ada konten untuk produk ini. Buat dari Konten ▸ Ide Konten.'),
+            self.env._('Belum ada konten untuk produk ini. Buat dari Produk Intelijen ▸ Konten ▸ Ide Konten.'),
             [self._window(self.env._('Konten Produk'), template.action_pi_open_contents())])]
 
     def _tab_digital(self, template):

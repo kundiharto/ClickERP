@@ -159,7 +159,7 @@ class ChangeSeal(models.Model):
         if missing := [seal for seal in old if seal not in copied]:
             return self.env._('Segel %s belum punya salinan di luar database.', missing[0])
         if copied and max(copied) > max((row[0] for row in seals), default=0):
-            return self.env._('Salinan di luar database lebih baru: memuat segel %s yang tidak ada di sini. Bila database ini baru dipulihkan dari cadangan, administrator memilih Tindakan ▸ Mulai Salinan Baru. '
+            return self.env._('Salinan di luar database lebih baru: memuat segel %s yang tidak ada di sini. Bila database ini baru dipulihkan dari cadangan, administrator memilih “Mulai Salinan Baru” di menu Tindakan. '
                               'Bila tidak, ada catatan yang dihapus.', max(copied))
         return ''
 

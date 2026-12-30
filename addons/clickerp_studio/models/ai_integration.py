@@ -199,7 +199,7 @@ class AiAction(models.Model):
         if self.model == AUTOMATION and self.kind == 'method' and self.method == 'action_pause':
             autos = self.env[AUTOMATION].search([('id', 'in', self.res_ids or [])])
             items = Markup('').join(Markup('<li><b>%s</b><br/>%s</li>') % (a.name, a.summary or '') for a in autos)
-            return Markup('<p><b>Menjeda otomasi</b></p><ul>%s</ul><p>Otomasi berhenti berjalan sampai Anda mengaktifkannya lagi di Studio ▸ Otomasi. '
+            return Markup('<p><b>Menjeda otomasi</b></p><ul>%s</ul><p>Otomasi berhenti berjalan sampai Anda mengaktifkannya lagi di <a href="/odoo/action-clickerp_studio.action_studio_automation">Studio ▸ Otomasi</a>. '
                           'Riwayatnya tetap tersimpan.</p>') % items
         rows = self._studio_rows()
         if rows is None:
@@ -213,7 +213,7 @@ class AiAction(models.Model):
         title = 'Membuat laporan'
         if self.kind == 'write':
             title = 'Mengubah laporan ' + ', '.join(f'“{r.name}”' for r in self.env[REPORT].search([('id', 'in', self.res_ids or [])]))
-        return Markup('<p><b>%s</b> di Studio ▸ Laporan. Laporan hanya membaca data dan hanya terlihat oleh Anda.</p>'
+        return Markup('<p><b>%s</b> di <a href="/odoo/action-clickerp_studio.action_studio_report">Studio ▸ Laporan</a>. Laporan hanya membaca data dan hanya terlihat oleh Anda.</p>'
                       '<table class="table table-sm w-auto"><thead><tr><th>Keterangan</th>%s<th>%s</th></tr></thead><tbody>%s</tbody></table>') % (
             title, Markup('<th>Sekarang</th>') if compare else '', 'Menjadi' if compare else 'Isi', body)
 

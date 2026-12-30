@@ -11,7 +11,7 @@ class ProductTemplate(models.Model):
 
     readiness_ids = fields.One2many('clickerp.product.readiness', 'product_tmpl_id', 'Kesiapan', groups='clickerp_pi_core.group_pi_user')
     web_publishable = fields.Boolean('Siap Tampil di Website', compute='_compute_web_publishable', search='_search_web_publishable',
-                                     help='Dihitung dari status, foto, angka teknis, deskripsi, dan datasheet menurut Pengaturan ClickPublish. Tidak bisa diisi sendiri.')
+                                     help='Dihitung dari status, foto, angka teknis, deskripsi, dan datasheet menurut ClickPublish ▸ Pengaturan. Tidak bisa diisi sendiri.')
     web_missing_count = fields.Integer('Syarat yang Kurang', compute='_compute_web_publishable')
     web_state = fields.Selection([('off', 'Tidak dinilai'), ('pending', 'Belum dihitung'), ('lacking', 'Masih kurang'), ('ready', 'Siap tampil')], 'Kesiapan Website', compute='_compute_web_publishable')
 

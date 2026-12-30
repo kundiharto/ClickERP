@@ -148,7 +148,7 @@ class ProductWebsite(models.Model):
         if self.intent != 'do_not_publish':
             return False
         reason = f' ({self.intent_reason})' if self.intent_reason else ''
-        return self.env._('Produk "%(p)s" tidak boleh ditampilkan di %(w)s%(r)s. Bila sekarang boleh, ubah "Rencana" di Halaman Produk per Website.',
+        return self.env._('Produk "%(p)s" tidak boleh ditampilkan di %(w)s%(r)s. Bila sekarang boleh, ubah "Rencana" di Produk Intelijen ▸ Kehadiran Digital ▸ Halaman Produk per Website.',
                           p=self.product_tmpl_id.name, w=self.website_id.name, r=reason)
 
     @api.model

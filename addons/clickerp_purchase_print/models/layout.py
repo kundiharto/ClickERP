@@ -18,7 +18,7 @@ class PurchaseLayout(models.Model):
     conditions_en = fields.Text('Syarat Pembelian (Inggris)', tracking=True, help='Dipakai di surat berbahasa Inggris. Kosong berarti memakai yang di atas.')
     invoice_note = fields.Text('Alamat dan Syarat Penagihan', help='Misalnya alamat kirim tagihan dan dokumen yang harus dilampirkan.')
     show_vendor_code = fields.Boolean('Cetak Kode Barang Pemasok', default=True, help='Kode dan nama barang menurut pemasoknya, bila terisi di data produk.')
-    show_words = fields.Boolean('Cetak Terbilang', default=True, help='Hanya untuk order dalam rupiah dan surat berbahasa Indonesia, dan selama terbilang dinyalakan di pengaturan Akuntansi.')
+    show_words = fields.Boolean('Cetak Terbilang', default=True, help='Hanya untuk order dalam rupiah dan surat berbahasa Indonesia, dan selama terbilang dinyalakan di Pengaturan ▸ Penagihan.')
     sign_buyer = fields.Boolean('Kolom Tanda Tangan Pembeli', default=True)
     sign_approver = fields.Boolean('Kolom Tanda Tangan Penyetuju', default=True)
     approver_name = fields.Char('Nama Penyetuju', help='Kosong berarti nama yang menyetujui order itu di aplikasi. Bila tidak ada, garisnya kosong.')

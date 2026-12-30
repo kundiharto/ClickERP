@@ -258,7 +258,7 @@ class SaleException(models.Model):
         return 'pending'
 
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada penyetuju selain Anda. Minta Administrator menunjuknya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
+        return self.env._('Belum ada penyetuju selain Anda. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
 
     def _on_approved(self, request, actor):
         if self._outdated():

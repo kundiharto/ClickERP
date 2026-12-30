@@ -99,7 +99,7 @@ Klik “Setujui” atau “Tolak”.</field>
         <field name="scope">screen</field>
         <field name="level">info</field>
         <field name="title">Belum ada klarifikasi atau koreksi</field>
-        <field name="steps">Buka pekerjaannya di “Penjelajah SLA”.
+        <field name="steps">Buka pekerjaannya di Kinerja ▸ Pekerjaan ▸ Penjelajah SLA.
 Klik “Ajukan Klarifikasi” dan tulis alasannya.</field>
     </record>
     <record id="guide_perf_pv_draft" model="clickerp.guide.rule">

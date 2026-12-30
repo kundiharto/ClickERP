@@ -115,7 +115,7 @@ class CurrencyFeed(models.Model):
         now, today = self.env.cr.now(), self._today()
         currencies = feed._currencies()
         if not currencies:
-            feed._store_result('ok', self.env._('Belum ada mata uang asing yang aktif. Aktifkan dulu di Mata Uang, misalnya USD.'))
+            feed._store_result('ok', self.env._('Belum ada mata uang asing yang aktif. Aktifkan dulu di Keuangan & Akuntansi ▸ Konfigurasi ▸ Mata Uang, misalnya USD.'))
             return 0
         last = {currency: feed._last_rate(currency) for currency in currencies}
         oldest = today - timedelta(days=WINDOW_DAYS)
@@ -142,7 +142,7 @@ class CurrencyFeed(models.Model):
             held += [jump] if jump else []
         notes = held[:]
         if missing:
-            notes.append(self.env._('Tidak tersedia di sumber ini: %s. Isi kursnya sendiri di Mata Uang, atau ganti sumbernya.', ', '.join(missing)))
+            notes.append(self.env._('Tidak tersedia di sumber ini: %s. Isi kursnya sendiri di Keuangan & Akuntansi ▸ Konfigurasi ▸ Mata Uang, atau ganti sumbernya.', ', '.join(missing)))
         newest = feed._newest_auto_date()
         stale = newest and (today - newest).days > STALE_DAYS and len(missing) < len(wanted)
         if stale:

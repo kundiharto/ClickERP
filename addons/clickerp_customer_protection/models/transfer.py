@@ -157,7 +157,7 @@ class CustomerTransfer(models.Model):
         return 'pending'
 
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada penyetuju yang tidak berkepentingan. Minta Administrator menunjuknya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
+        return self.env._('Belum ada penyetuju yang tidak berkepentingan. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
 
     def _involved(self):
         return self.old_owner_id | self.new_owner_id | self.submitter_id

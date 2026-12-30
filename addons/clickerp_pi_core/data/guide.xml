@@ -110,7 +110,7 @@ Setelah itu “Buat Revisi” dan ajukan persetujuan.</field>
         <field name="domain">[('status', '=', 'no_offer')]</field>
         <field name="title">Belum ada versi berlaku</field>
         <field name="body">Produk ini belum dapat ditawarkan dengan sah.</field>
-        <field name="steps">Buat versi penawaran baru dari menu “Versi Penawaran”.</field>
+        <field name="steps">Buat versi penawaran baru di Produk Intelijen ▸ Komersial ▸ Versi Penawaran.</field>
     </record>
     <record id="guide_pi_offer_expiring" model="clickerp.guide.rule">
         <field name="code">guide_pi_offer_expiring</field>
@@ -232,8 +232,8 @@ Klik “Ajukan Tinjauan”.</field>
         <field name="level">info</field>
         <field name="title">Siapa yang boleh membuat produk baru?</field>
         <field name="body">Produk yang dibuat lewat jalur biasa langsung aktif, jadi hanya pemegang izin “PI — Boleh Membuat Produk Jalur Biasa” (bawaan: Admin Produk) yang boleh. Staf Pembelian mengusulkan produk baru lewat menu Kandidat Produk.</field>
-        <field name="steps">Untuk usul produk baru: buka Produk ▸ Kandidat Produk ▸ Baru.
-Untuk memberi izin ke orang lain: Pengaturan ▸ Pengguna ▸ pilih pengguna ▸ centang izin tersebut.</field>
+        <field name="steps">Untuk usul produk baru: buka Produk Intelijen ▸ Produk ▸ Kandidat Produk, lalu klik “Baru”.
+Untuk memberi izin ke orang lain: buka Pengaturan ▸ ClickERP ▸ Pengguna &amp; Peran, pilih orangnya, lalu centang izin tersebut.</field>
         <field name="group_ids" eval="[(4, ref('clickerp_pi_core.group_pi_user'))]"/>
     </record>
     <record id="guide_pi_product_review" model="clickerp.guide.rule">

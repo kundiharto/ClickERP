@@ -222,8 +222,8 @@ class SupplierProfile(models.Model):
         return 'under_review'
 
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada Manajer Purchasing selain Anda untuk menyetujui pemasok. Minta Administrator menambahkan '
-                          'pengguna ke grup Purchase "Manajer".')
+        return self.env._('Belum ada Manajer Purchasing selain Anda untuk menyetujui pemasok. Tambahkan '
+                          'pengguna ke grup Purchase "Manajer" di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.')
 
     def _on_approved(self, request, actor):
         internal(self).write({'state': 'approved', 'state_reason': False})

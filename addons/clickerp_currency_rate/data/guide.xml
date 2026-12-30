@@ -66,7 +66,7 @@ Kurs terakhir yang keliru? Betulkan di Mata Uang, lalu klik “Ambil Sekarang”
         <field name="title">Kurs sudah lama tidak diperbarui</field>
         <field name="body">Dokumen baru masih memakai kurs terakhir.</field>
         <field name="steps">Klik “Ambil Sekarang” dan baca “Keterangan”.
-Masih gagal? Ganti “Sumber”, atau isi kurs hari ini sendiri di Mata Uang.</field>
+Masih gagal? Ganti “Sumber”, atau isi kurs hari ini sendiri di Keuangan &amp; Akuntansi ▸ Konfigurasi ▸ Mata Uang.</field>
         <field name="highlight_buttons">action_fetch</field>
         <field name="highlight_fields">source</field>
     </record>
@@ -75,6 +75,6 @@ Masih gagal? Ganti “Sumber”, atau isi kurs hari ini sendiri di Mata Uang.</f
         <field name="model_id" search="[('model', '=', 'clickerp.currency.feed')]"/>
         <field name="scope">screen</field>
         <field name="title">Belum ada pengaturan kurs otomatis</field>
-        <field name="steps">Buka Akuntansi ▸ Konfigurasi ▸ Kurs Otomatis.</field>
+        <field name="steps">Buka Keuangan &amp; Akuntansi ▸ Konfigurasi ▸ Kurs Otomatis.</field>
     </record>
 </odoo>

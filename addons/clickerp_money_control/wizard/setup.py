@@ -70,21 +70,21 @@ class MoneySetup(models.TransientModel):
         checkers, payers = holders('group_money_verifier'), holders('group_money_payer')
         mail = self.env['ir.mail_server'].sudo().search_count([], limit=1) or config.get('smtp_server') not in (None, False, '', 'localhost')
         return [
-            (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Konfigurasi ▸ Jurnal'), now),
-            (bool(banks) and not numberless, _('Nomor rekening bank sendiri terisi'), _('Isi di Konfigurasi ▸ Jurnal: %s. Tanpa ini, rekening Anda bisa terbaca sebagai pengirim', names(numberless)), now),
+            (bool(banks) and not banks.filtered(lambda journal: not journal.suspense_account_id), _('Setiap rekening punya akun penampung'), _('Isi Akun Penampung di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal'), now),
+            (bool(banks) and not numberless, _('Nomor rekening bank sendiri terisi'), _('Isi di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal: %s. Tanpa ini, rekening Anda bisa terbaca sebagai pengirim', names(numberless)), now),
             (bool(company.money_deposit_account_id), _('Akun titipan dipilih'), _('Pilih di atas. Dibutuhkan untuk salah transfer'), now),
             (bool(company.money_unidentified_account_id), _('Akun dana belum teridentifikasi dipilih'), _('Pilih di atas bila dipakai saat tutup buku'), now),
             (bool(company.money_user_id), _('Penanggung jawab bawaan dipilih'), _('Pilih di atas, supaya setiap kasus ada yang mengerjakan'), now),
-            (bool(banks) and not direct, _('Pembayaran keluar punya akun perantara'), _('Isi di Konfigurasi ▸ Jurnal ▸ Pembayaran Keluar: %s', names(direct)), later),
+            (bool(banks) and not direct, _('Pembayaran keluar punya akun perantara'), _('Isi di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal, tab Pembayaran Keluar: %s', names(direct)), later),
             ('downpayment_account_id' not in company._fields or bool(company.downpayment_account_id), _('Akun uang muka penjualan dipilih'),
-             _('Isi di Pengaturan Akuntansi. Bila kosong, faktur uang muka masuk ke pendapatan'), later),
-            (bool(rules) and not vacant, _('Setiap aturan persetujuan punya penyetuju'), _('Isi di Aturan Persetujuan: %s', ', '.join(vacant.mapped('name')) or _('belum ada aturan')), approval),
+             _('Isi di Pengaturan ▸ Penagihan. Bila kosong, faktur uang muka masuk ke pendapatan'), later),
+            (bool(rules) and not vacant, _('Setiap aturan persetujuan punya penyetuju'), _('Isi di Uang Masuk & Pengembalian ▸ Aturan Persetujuan: %s', ', '.join(vacant.mapped('name')) or _('belum ada aturan')), approval),
             (bool(rules.filtered(lambda rule: not rule.extra and not rule.max_amount and not rule.type_id and not rule.risk and not rule.new_account)), _('Semua nominal punya aturan'),
              _('Tambah aturan tanpa batas nominal, jenis, dan risiko'), approval),
-            (bool(checkers), _('Pemeriksa rekening ditunjuk'), _('Beri kelompok Pemeriksa Rekening di Pengaturan ▸ Pengguna. Dibutuhkan bila rekening tujuannya berbeda atau nominalnya di atas batas'), approval),
-            (bool(payers), _('Pelaksana bayar ditunjuk'), _('Beri kelompok Pelaksana Bayar di Pengaturan ▸ Pengguna, kepada orang yang bukan penyetuju'), later),
+            (bool(checkers), _('Pemeriksa rekening ditunjuk'), _('Beri kelompok Pemeriksa Rekening di Pengaturan ▸ ClickERP ▸ Pengguna & Peran. Dibutuhkan bila rekening tujuannya berbeda atau nominalnya di atas batas'), approval),
+            (bool(payers), _('Pelaksana bayar ditunjuk'), _('Beri kelompok Pelaksana Bayar di Pengaturan ▸ ClickERP ▸ Pengguna & Peran, kepada orang yang bukan penyetuju'), later),
             (box.ready(), _('Kunci sandi terpasang'), _('Minta pengelola server mengisi MONEY_ENCRYPTION_KEY. Tanpa kunci, portalnya tetap tertutup'), portal),
-            (bool(mail), _('Server email terpasang'), _('Isi di Pengaturan ▸ Teknis ▸ Server Email Keluar. Kode verifikasi dikirim lewat email'), portal),
+            (bool(mail), _('Server email terpasang'), _('Isi di Pengaturan ▸ Teknis ▸ Email ▸ Server - Surat Keluar. Kode verifikasi dikirim lewat email'), portal),
             (bool(company.email_formatted), _('Email perusahaan terisi'), _('Isi di data perusahaan. Dipakai sebagai pengirim kode'), portal),
         ]
 

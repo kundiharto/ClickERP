@@ -8,7 +8,7 @@
         <field name="level">info</field>
         <field name="title">Belum ada hitungan laci</field>
         <field name="body">Hitungan dibuat dari layar Kas Kecil, supaya saldonya langsung dibandingkan.</field>
-        <field name="steps">Buka Akuntansi ▸ Kas Kecil, lalu klik “Hitung Laci”.</field>
+        <field name="steps">Buka Keuangan &amp; Akuntansi ▸ Akuntansi ▸ Kas Kecil, lalu klik “Hitung Laci”.</field>
     </record>
     <record id="guide_petty_count_draft" model="clickerp.guide.rule">
         <field name="code">guide_petty_count_draft</field>
