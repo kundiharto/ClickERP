@@ -24,7 +24,7 @@ required_permissions: [clickerp_payroll.group_payroll_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Skema di Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi, dan faktur yang sudah lunas."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_purchasing, purchase.group_purc
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Profil pemasok berstatus Draf; pakai saringan Perlu tindakan."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

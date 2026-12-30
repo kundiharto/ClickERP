@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Foto struk apa pun milik Anda. Simpan sebagai draf, lalu hapus."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: full_with_permission

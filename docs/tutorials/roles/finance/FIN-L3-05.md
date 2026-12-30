@@ -23,7 +23,7 @@ required_permissions: [account.group_account_invoice, account.group_account_read
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Mutasi yang belum dicocokkan di Rekonsiliasi, bila ada."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

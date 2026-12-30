@@ -1,0 +1,102 @@
+{
+ "exceptions": [
+  {
+   "file": "addons/clickerp_expense_ai/models/hr_expense.py",
+   "contains": "Di iPhone, pilih Pengaturan",
+   "reason": "Pengaturan di ponsel iPhone, bukan di ClickERP.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_customer_protection/security/protection_security.xml",
+   "contains": "Orang lain ditunjuk di Penjualan",
+   "reason": "Keterangan kelompok hak di formulir pengguna bawaan, yang hanya menerima teks.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_sale_control/security/control_security.xml",
+   "contains": "Ditunjuk di Penjualan",
+   "reason": "Keterangan kelompok hak di formulir pengguna bawaan, yang hanya menerima teks.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_mcp/models/client.py",
+   "contains": "Minta Administrator mendaftarkannya",
+   "reason": "Jawaban kepada aplikasi AI luar lewat protokol masuk, tidak tampil di layar ClickERP.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_mcp/models/connection.py",
+   "contains": "Koneksi ini dijeda atau dicabut",
+   "reason": "Jawaban kepada aplikasi AI luar, tidak tampil di layar ClickERP.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_studio/models/ai_integration.py",
+   "contains": "coba dulu dengan preview_report",
+   "reason": "Petunjuk untuk model AI, bukan teks yang dibaca pengguna.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_studio/models/ai_integration.py",
+   "contains": "USULKAN menyimpan laporan",
+   "reason": "Petunjuk untuk model AI, bukan teks yang dibaca pengguna.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_roles/models/partner_lookup.py",
+   "contains": "Pencarian data perusahaan di layanan luar",
+   "reason": "Jawaban internal kepada pencarian otomatis bawaan, yang tidak menampilkannya.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_dashboard/models/widgets_chart.py",
+   "contains": "Nilai faktur pelanggan terbit",
+   "reason": "Keterangan sumber angka di tooltip. Kartunya sendiri membuka daftarnya bila diklik.",
+   "status": "already_clickable"
+  },
+  {
+   "file": "addons/clickerp_serial/models/policy.py",
+   "contains": "Diatur di Inventaris",
+   "reason": "Isian ini tidak ditampilkan di formulir mana pun.",
+   "status": "no_target_gap"
+  },
+  {
+   "file": "addons/clickerp_publish/models/product.py",
+   "contains": "menurut ClickPublish",
+   "reason": "Bantuan isian bawaan muncul sebagai tooltip, yang tidak bisa memuat tombol.",
+   "status": "no_target_gap"
+  }
+ ],
+ "shown_in": {
+  "addons/clickerp_address/models/service.py": "Pemberitahuan di isian alamat (GuideLinks di Notification)",
+  "addons/clickerp_ai/models/ai_core.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_currency_rate/models/currency_feed.py": "Isian Keterangan di formulir Kurs Otomatis",
+  "addons/clickerp_customer_protection/models/transfer.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_hcm_payroll/models/finding.py": "Isian Saran di formulir temuan gaji",
+  "addons/clickerp_hcm_time/models/kiosk.py": "Banner di Pengaturan ▸ Absensi",
+  "addons/clickerp_insights/models/rule.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog) dan banner di formulir aturan",
+  "addons/clickerp_money_control/wizard/setup.py": "Daftar periksa di Pengaturan Uang Masuk & Pengembalian",
+  "addons/clickerp_payroll_policy/models/payslip.py": "Banner peringatan di slip gaji",
+  "addons/clickerp_pi_content/models/link_target.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_pi_content/models/product360.py": "Bagian kosong di Product 360°",
+  "addons/clickerp_pi_dossier/models/product360.py": "Bagian kosong di Product 360°",
+  "addons/clickerp_pi_pricing/models/service.py": "Dialog galat saat menawarkan barang yang harganya belum bisa dihitung",
+  "addons/clickerp_pi_sourcing/models/approval.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_pi_sourcing/models/cost.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog) dan banner kurs di Analisis Biaya",
+  "addons/clickerp_pi_sourcing/models/supplier.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_product_dedupe/models/merge.py": "Banner di layar penggabungan, dan dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_publish/models/service.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_publish/wizard/plan.py": "Pemberitahuan sesudah rencana ditetapkan",
+  "addons/clickerp_quotation/models/mail_failure.py": "Banner email gagal di penawaran",
+  "addons/clickerp_roles/models/auditor.py": "Pesan ke administrator, lewat guide_note",
+  "addons/clickerp_sale_control/models/exception.py": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)",
+  "addons/clickerp_sales_marketing_report/models/engine.py": "Catatan di kartu Laporan Penjualan",
+  "addons/clickerp_sales_marketing_report/models/page.py": "Pemberitahuan di Laporan Penjualan",
+  "addons/clickerp_studio/models/ai_integration.py": "Jawaban Asisten AI dan rincian usulannya",
+  "addons/clickerp_wa_marketing/models/campaign.py": "Banner di kampanye WhatsApp",
+  "addons/clickerp_payment_stage/models/control.py": "Kalimat bertombol di bawah isiannya",
+  "addons/clickerp_smartfill/models/res_config_settings.py": "Kalimat bertombol di bawah isiannya",
+  "addons/clickerp_l10n_id_tax/models/tax_object.py": "Kalimat bertombol di bawah isiannya",
+  "addons/clickerp_purchase_print/models/layout.py": "Kalimat bertombol di bawah isiannya"
+ }
+}

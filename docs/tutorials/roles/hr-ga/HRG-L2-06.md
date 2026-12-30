@@ -27,7 +27,7 @@ required_permissions: [clickerp_appraisals.group_appraisal_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Departemen Sales & Business Development dengan sembilan karyawan."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

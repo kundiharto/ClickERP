@@ -1267,7 +1267,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran Terkirim milik sendiri. Pengaturan Konfirmasi Order menyala untuk semua pesanan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Konfirmasi Order",
@@ -1522,7 +1522,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1599,7 +1599,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk di data latihan belum punya minimum pesanan. Minta Manajer Pembelian & Gudang mengisi Minimum Pesanan di satu produk untuk mencobanya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1758,7 +1758,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pilih produk yang sudah punya pemasok dan lama kirim di data latihan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -1838,7 +1838,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Saring Kartu Garansi dengan Segera Habis. Bila kosong, minta manajer mengisinya dari pengiriman lebih dulu.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Kartu Garansi",
     "Penjualan ▸ Konfigurasi ▸ Aturan Garansi"
@@ -2425,7 +2425,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Scorecard satu sales yang punya target bulan ini dan puluhan penawaran terbuka.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Laporan Penjualan ▸ Scorecard Sales",
     "Insights ▸ Rekomendasi"
@@ -3091,7 +3091,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada alat sewa di data latihan. Tandai satu alat di Alat dan Tarif lebih dulu.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Sewa Alat ▸ Kalender Sewa",
@@ -3173,7 +3173,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
@@ -3251,7 +3251,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran berstatus Penawaran mana pun. Cukup buka jendela kirimnya, lalu Buang.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Profil Sales Saya"
@@ -3403,7 +3403,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket latihan buatan sendiri, tanpa pelanggan, supaya tidak ada email yang terkirim.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Helpdesk ▸ Tiket ▸ Semua Tiket"
@@ -3709,7 +3709,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Layanan Lapangan ▸ Tugas"
@@ -3787,7 +3787,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket yang sudah mendapat penilaian.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Rating Pelanggan"
    ],
@@ -4017,7 +4017,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk yang sudah pernah terkirim ke pelanggan. Data latihan hampir tidak memuat nomor seri, jadi buat satu dulu bersama Gudang.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Tiket Saya",
     "Perbaikan ▸ Order",
@@ -4093,7 +4093,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tiket satu tahun dengan empat kebijakan SLA; pakai saringan SLA Gagal di Analisis Tiket.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Helpdesk ▸ Pelaporan ▸ Analisis Status SLA",
     "Helpdesk ▸ Pelaporan ▸ Analisis Tiket"
@@ -4237,7 +4237,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
@@ -4320,7 +4320,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Foto struk apa pun milik Anda. Simpan sebagai draf, lalu hapus.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran Saya",
     "Pengeluaran ▸ Pengeluaran Saya ▸ Pengeluaran untuk Diproses"
@@ -4655,7 +4655,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Faktur Pajak. Baca kolom Kredit dan Catatan/Masalah tanpa mengubah apa pun.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak",
@@ -4749,7 +4749,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pajak Indonesia ▸ Bukti Potong PPh. Buka satu bukti yang sudah diterbitkan dan telusuri tagihannya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Bukti Potong PPh"
@@ -4826,7 +4826,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Vendor ▸ Pembayaran Batch. Buka satu batch yang sudah direkonsiliasi dan lihat isinya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Vendor ▸ Pembayaran",
@@ -5019,7 +5019,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan pemasok berstatus draf untuk jasa yang berlaku beberapa bulan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Keuangan & Akuntansi ▸ Laporan ▸ Manajemen ▸ Beban Dibayar di Muka"
@@ -5100,7 +5100,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pelanggan instansi atau BUMN yang membayar tanpa PPN.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Kontak ▸ Kontak",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -5265,7 +5265,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu PDF tagihan yang teksnya bisa disorot dengan kursor.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -5477,7 +5477,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan vendor bermata uang asing yang belum dibayar, di daftar Tagihan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
    ],
@@ -5709,7 +5709,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Mutasi yang belum dicocokkan di Rekonsiliasi, bila ada.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur"
@@ -5783,7 +5783,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Faktur yang sudah lewat jatuh tempo lebih dari setahun di Umur Piutang.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Laporan ▸ Laporan Partner ▸ Umur Piutang",
     "Keuangan & Akuntansi ▸ Pelanggan ▸ Piutang Dihapus",
@@ -6041,7 +6041,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Masa PPN Desember 2026 yang masih draf.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
@@ -6199,7 +6199,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat tagihan dari order pembelian yang barangnya sudah diterima, lalu naikkan harganya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -6279,7 +6279,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penutupan untuk tahun berjalan. Hasil periksanya tampil setelah mengklik Tinjau.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Tinjauan ▸ Penutupan Buku"
    ],
@@ -6598,7 +6598,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Barang di Perlu Dipesan Ulang yang tanggal Pesan Sebelum-nya berwarna merah.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Perlu Dipesan Ulang",
     "Pembelian ▸ Order ▸ Permintaan Penawaran"
@@ -6673,7 +6673,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Harga Beli per Produk",
@@ -6760,7 +6760,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Sourcing ▸ Analisis Biaya. Buka satu analisis yang sudah disetujui dan bandingkan harga kutipan dengan biaya mendaratnya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya"
@@ -7161,7 +7161,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kutipan pemasok berstatus terverifikasi yang sudah dipakai di satu analisis biaya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Analisis Biaya",
@@ -7236,7 +7236,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Profil pemasok berstatus Draf; pakai saringan Perlu tindakan.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Sourcing ▸ Profil Pemasok",
     "Produk Intelijen ▸ Sourcing ▸ Pengaturan Sourcing"
@@ -7606,7 +7606,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan yang belum divalidasi dan produknya wajib diperiksa.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
@@ -8008,7 +8008,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik"
@@ -8091,7 +8091,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan dari pemasok luar negeri yang sudah divalidasi, setelah Biaya Impor diaktifkan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
@@ -8167,7 +8167,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu, dengan saringan Belum Diperiksa.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
@@ -8320,7 +8320,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Proyek yang sudah punya tugas dan tanggal rencana.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Proyek ▸ Project",
     "Layanan Lapangan ▸ Tugas"
@@ -8404,7 +8404,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan yang punya pemeriksaan berjenis ukur dan belum dicatat hasilnya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu",
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
@@ -8499,7 +8499,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Data latihan belum memuat nomor seri. Pakai satu produk yang dilacak per nomor seri dan penerimaan beberapa unit.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Mutu ▸ Kontrol ▸ Pemeriksaan Mutu"
@@ -8669,7 +8669,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Empat alat standar bernomor seri STD di Maintenance ▸ Peralatan, dengan riwayat kalibrasi 2026.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Alat Standar",
     "Mutu ▸ Konfigurasi ▸ Aturan Kalibrasi",
@@ -8763,7 +8763,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan. Daftarnya terisi setelah Manajer Penjualan mengatur jarak kalibrasi satu kategori.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang",
@@ -9011,7 +9011,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "BOM yang sudah ada, untuk melihat susunan dan biayanya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Manufaktur ▸ Produk ▸ Daftar Kebutuhan Material (BOM)",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -10145,7 +10145,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "AI ▸ Pengaturan Sambungan. Sambungannya masih mati. Baca pilihannya tanpa menyalakannya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "AI ▸ Pengaturan Sambungan",
     "AI ▸ Aplikasi Tersambung",
@@ -10776,7 +10776,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Publikasi berstatus terbit. Jangan klik Periksa Sekarang pada alamat website sungguhan saat latihan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Kehadiran Digital ▸ Halaman Produk per Website",
     "Produk Intelijen ▸ Kehadiran Digital ▸ Pemeriksa Tautan",
@@ -10870,7 +10870,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Buat satu akun latihan. Jangan mencoba langkah ini pada akun yang sedang dipakai.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "AI ▸ Aplikasi Tersambung",
@@ -11022,7 +11022,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
@@ -11172,7 +11172,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi. Buka satu halaman yang sudah terbit, lalu baca tombolnya tanpa mengubah alamat.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi",
     "Produk Intelijen ▸ Kehadiran Digital ▸ Riwayat Alamat",
@@ -11241,7 +11241,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada kampanye di data latihan. Muat templat Promosi untuk mencobanya.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Otomasi Pemasaran ▸ Kampanye",
     "WhatsApp ▸ Persetujuan Promosi",
@@ -12482,7 +12482,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar karyawan dengan tanggal bergabung yang berbeda-beda.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Payroll ▸ Slip Gaji ▸ Siapkan THR",
     "Payroll ▸ Slip Gaji ▸ Penyesuaian Slip Gaji",
@@ -12644,7 +12644,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kasbon di Payroll ▸ Slip Gaji ▸ Kasbon.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Kasbon"
@@ -12791,7 +12791,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Templat Perjanjian Kerja di Sign ▸ Templat.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Sign ▸ Templat",
     "Karyawan ▸ Manajemen",
@@ -12885,7 +12885,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Departemen Sales & Business Development dengan sembilan karyawan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Appraisal ▸ Luncurkan Kampanye",
     "Appraisal ▸ Appraisal",
@@ -13111,7 +13111,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan di Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening.",
-   "last_verified_at": "2026-12-26",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Kepegawaian Saya",
     "Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening"
@@ -13183,7 +13183,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dokumen berstatus Segera Habis di Karyawan ▸ Berkas dan Aset ▸ Dokumen.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Berkas dan Aset ▸ Dokumen"
    ],
@@ -13316,7 +13316,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu keahlian yang sudah tercatat pada seorang karyawan di Karyawan ▸ Keahlian dan Pelatihan ▸ Peta Keahlian.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Peta Keahlian",
     "Karyawan ▸ Keahlian dan Pelatihan ▸ Pelatihan",
@@ -13400,7 +13400,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu lamaran di tahap wawancara, dengan pewawancara yang sudah dipilih.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Perekrutan ▸ Lamaran ▸ Lembar Wawancara"
@@ -14017,7 +14017,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Karyawan contoh dengan proses keluar yang sudah dijadwalkan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Masuk dan Keluar ▸ Hak Akhir",
     "Payroll ▸ Laporan ▸ Rekap Pajak Tahunan",
@@ -14175,7 +14175,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pay run draf di Payroll ▸ Slip Gaji, dengan Pemeriksaan Gaji menyala di Kebijakan SDM.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Payroll ▸ Slip Gaji ▸ Pay Run",
     "Payroll ▸ Slip Gaji ▸ Kejanggalan",
@@ -14259,7 +14259,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Skema di Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi, dan faktur yang sudah lunas.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Payroll ▸ Komisi ▸ Komisi Bulanan",
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
@@ -14544,7 +14544,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
@@ -14609,7 +14609,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar libur tahun berjalan di Libur Perusahaan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Cuti ▸ Konfigurasi ▸ Isi Hari Libur",
     "Cuti ▸ Konfigurasi ▸ Libur Perusahaan",
@@ -14700,7 +14700,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Karyawan ▸ Wawasan ▸ Survei Karyawan"
    ],
@@ -14766,7 +14766,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -14839,7 +14839,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -15158,7 +15158,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laporan Januari sampai November 2026 sudah terkunci.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Laporan Penjualan ▸ Target",
     "Laporan Penjualan ▸ Laporan Tim",
@@ -15251,7 +15251,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
     "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
@@ -15508,7 +15508,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Aturan bawaan di Insights bisa diduplikat untuk latihan.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Insights ▸ Aturan",
     "Insights ▸ Rekomendasi",
@@ -15592,7 +15592,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada skema komisi di data latihan. Buat satu skema untuk satu sales lebih dulu.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
     "Payroll ▸ Komisi ▸ Komisi Bulanan",
@@ -15678,7 +15678,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Bagian Alasan Kalah di Laporan Tim berisi contoh alasan dan jumlah yang tidak dicatat.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Laporan Penjualan ▸ Laporan Tim",
     "CRM ▸ Penjualan ▸ Pipeline Saya",
@@ -15903,7 +15903,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka lihat baris teratas 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya tersedia atas belum absen akan keluar bawah dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry bila pembagian dibantu klik usulannya 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan menugaskan sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target ikut malam respons dinilai balasannya lebih diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai kalah penerimanya keputusannya omzet"
+   "searchable_text": "mgt l4 11 sales mana yang masih sanggup menerima prospek baru besar diserahkan ke omzetnya tertinggi padahal pekerjaannya sudah penuh baca beban ketersediaan dan indeks tiap di satu daftar sebelum menyerahkan atau proyek manajer direksi b2b industri instansi kerja kapasitas performa konversi cuti laporan penjualan crm konfigurasi clickerp allocation marketing report pemasaran peran tugasnya alur ini ketua tim membaca lalu memutuskan siapa angkanya sendiri membereskan pekerjaan menggantung dipakai saat ada pelanggan perlu pj hasil akhirnya jatuh orang hadir masuk paling tinggi ia sedang memegang tiga ratus penawaran itu dibalas lima hari kemudian rekan sebelahnya longgar konversinya sama baiknya tetapi tidak melihatnya 1 buka lihat baris teratas 2 dari nilainya 3 bebannya cocokkan dengan jumlah peluangnya tersedia atas belum absen akan keluar bawah dipertimbangkan terpakai tingkat pilih normal mulai padat bandingkan beserta keyakinan nya rendah cukup untuk 4 serahkan prospeknya mengganti penanggung jawabnya peluang inquiry bila pembagian dibantu klik usulannya 5 merangkap tugas lain orangnya isi khusus tab berhenti sementara sampai sebabnya estafet kritis melihat peringatan layarnya cara menurunkannya hanya timnya semuanya data kosong bukan nilai nol bagian punya dihitung alasannya tertulis dibandingkan sejenis jadi kanal sulit langsung terlihat buruk alihan diperhitungkan targetnya dikurangi dioper tetap menjadi lama memegangnya mati sebagai tampil ditutup supaya dibereskan gaji komisi penilaian karyawan menugaskan sendirinya terjadi penyebab dilakukan seseorang terlalu banyak tanpa biasanya diisi target ikut malam respons dinilai balasannya lebih diketik omnicrm apa bobotnya dibagikan semua penuhnya angka kecil biasa aturannya anggota tambahkan turun karena salah sambung alasan kalahnya ditandai tandai gagal penerimanya keputusannya omzet"
   },
   {
    "id": "MGT-L4-12",
@@ -15940,7 +15940,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "CRM ▸ Laporan ▸ Simulasi Pembagian. Jalankan dengan rentang bawaan; tidak ada dokumen yang berubah.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Perbandingan Pembagian",
     "CRM ▸ Laporan ▸ Usulan Pembagian",
@@ -16025,7 +16025,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laporan Penjualan ▸ Kontribusi ▸ Per Pesanan. Bila semua pesanan dikerjakan satu orang, daftarnya memang kosong.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Laporan Penjualan ▸ Kontribusi ▸ Per Pesanan",
     "Laporan Penjualan ▸ Kontribusi ▸ Per Orang",
@@ -16106,7 +16106,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu pelamar berstatus Wawancara di Semua Aplikasi, lalu pay run untuk bulan yang belum pernah dibuat.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Karyawan ▸ Manajemen",
@@ -16248,7 +16248,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -16683,7 +16683,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman alat kualitas air yang sudah selesai dan difakturkan, dengan barang yang dibeli lewat order pembelian.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Peringatan Mutu",
     "Pembelian ▸ Order ▸ Klaim Pemasok",
@@ -17115,7 +17115,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Laba Rugi bulan lalu, satu order pembelian yang sudah diterima tetapi belum ditagih, dan satu lokasi gudang untuk dihitung.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik",
     "Inventaris ▸ Overview",
@@ -17302,7 +17302,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan, setelah jarak kalibrasi kategorinya diatur. Produk jasa kalibrasi sudah ada di daftar produk.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-30",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Order ▸ Penawaran",

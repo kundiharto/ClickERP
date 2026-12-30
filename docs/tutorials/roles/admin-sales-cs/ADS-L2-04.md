@@ -19,7 +19,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket yang sudah mendapat penilaian."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: none

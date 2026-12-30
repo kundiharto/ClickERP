@@ -19,7 +19,7 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tagihan vendor bermata uang asing yang belum dibayar, di daftar Tagihan."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

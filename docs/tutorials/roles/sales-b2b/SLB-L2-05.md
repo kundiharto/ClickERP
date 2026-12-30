@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pilih produk yang sudah punya pemasok dan lama kirim di data latihan."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

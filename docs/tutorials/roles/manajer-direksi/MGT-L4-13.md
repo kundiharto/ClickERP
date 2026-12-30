@@ -21,7 +21,7 @@ required_permissions: [clickerp_sales_attribution.group_approver]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Laporan Penjualan ▸ Kontribusi ▸ Per Pesanan. Bila semua pesanan dikerjakan satu orang, daftarnya memang kosong."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

@@ -128,3 +128,20 @@ Karyawan, departemen, jabatan, absensi, cuti, dan slip tetap memakai data yang s
 5. Bandingkan satu bulan gaji dan komisi dengan hitungan yang dipakai sekarang sebelum dijadikan dasar pembayaran.
 6. Isi bobot penilaian tiap templat dan tandai keahlian yang penting bagi usaha.
 7. Coba bantuan AI perekrutan dengan penyedia yang sebenarnya sebelum dinyalakan untuk tim.
+
+## 2026-12-30 — Petunjuk yang bisa diklik
+
+Setiap petunjuk yang menyuruh ke layar lain membawa pembacanya ke sana, sesuai haknya. Hasil pemeriksaannya ada di [docs/ux](docs/ux/ACTIONABLE_GUIDANCE_AUDIT.md) dan cara memakainya di [standar panduan](docs/STANDAR_PANDUAN_PENGGUNA.md#5-petunjuk-yang-bisa-diklik).
+
+| Gelombang | Isi | Keadaan |
+|---|---|---|
+| 0 | Audit 120 modul, pembantu galat, dan pengenal jalur menu | Selesai |
+| 1 | Pesan galat dan validasi | Selesai |
+| 2 | Banner, penjelasan di formulir, dan layar kosong | Selesai |
+| 3 | Panduan, bantuan isian, pesan, aktivitas, dan pemberitahuan | Selesai |
+| Penjaga | `scripts/check_actionable_guidance.py` dan ujinya | Selesai |
+
+### Langkah berikutnya
+
+1. Beri layar sendiri untuk alasan hambatan produksi, lalu sambungkan galatnya.
+2. Jalankan skrip penjaga di CI bila alur pemeriksaan kode selain situs tutorial sudah ada.

@@ -80,7 +80,22 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 
 - Banner per status dan hak pengguna. Yang hanya boleh melihat membaca siapa yang mengerjakannya, misalnya "Dikerjakan oleh Akuntan"
 - Bantuan pada layar kosong
+- [Petunjuk yang bisa diklik](#petunjuk-yang-bisa-diklik) di pesan galat, banner, dan pemberitahuan
 - [Standar penulisan panduan](../STANDAR_PANDUAN_PENGGUNA.md)
+
+### Petunjuk yang bisa diklik
+
+Pesan yang menyuruh Anda ke layar lain punya tombol menuju layar itu. Contohnya "Belum ada atribut bertanda Spesifikasi Inti" kini punya tombol **Buka Atribut Spesifikasi**, yang langsung menyaring atribut untuk kategori produk yang sedang Anda kerjakan.
+
+| Keadaan Anda | Yang tampil |
+|---|---|
+| Berhak membereskannya | Tombol menuju layarnya. Bila tujuannya di Pengaturan, bagiannya tersorot |
+| Tidak berhak | Peran yang mengerjakannya, misalnya "Bagian ini dikerjakan oleh Manajer Keuangan" |
+| Tidak berhak, tetapi dokumennya boleh Anda baca | Ditambah tombol **Minta Bantuan** pada pesan yang menyangkut dokumen itu. Satu rekan yang berwenang mendapat aktivitas di sana, sekali saja |
+
+- Isian yang belum disimpan tidak hilang: tujuannya dibuka di tab baru.
+- Hak akses tidak berubah. Tombol hanya muncul bagi yang memang bisa membuka layarnya.
+- Tooltip bantuan isian tidak bisa memuat tombol. Sebagian isian punya kalimat bertombol di bawahnya.
 
 ## Tautan dokumen
 

@@ -23,7 +23,7 @@ required_permissions: [clickerp_barcode.group_barcode_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

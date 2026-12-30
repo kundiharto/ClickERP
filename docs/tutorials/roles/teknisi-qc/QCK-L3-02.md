@@ -23,7 +23,7 @@ required_permissions: [clickerp_quality.group_quality_user, stock.group_stock_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Data latihan belum memuat nomor seri. Pakai satu produk yang dilacak per nomor seri dan penerimaan beberapa unit."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

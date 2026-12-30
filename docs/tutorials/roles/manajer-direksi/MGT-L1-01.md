@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

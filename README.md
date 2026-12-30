@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 30 Desember 2026, 08.15 WIB | **Petunjuk kini bisa diklik.** Pesan yang menyuruh ke layar lain membawa Anda langsung ke sana, sesuai hak akses. Yang tidak berhak bisa meminta bantuan rekan yang berwenang dengan satu klik. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik) |
 | 30 Desember 2026, 03.19 WIB | **Foto yang disetujui langsung menjadi foto produk, dan brosurnya jadi dalam satu klik.** Brosur dan katalog kini berfoto dan memakai logo perusahaan. Tenggat materi dan rencana terbit terlihat di satu kalender. [Panduan](docs/modul/clickpublish.md#foto-produk) |
 | 29 Desember 2026, 22.45 WIB | **Minta foto, brosur, atau halaman website dari dokumen mana pun.** Data produknya ikut terkirim, dan pemohon dikabari saat selesai. Kesiapan produk dan keadaannya di tiap website terlihat di ClickPublish. [Panduan](docs/modul/clickpublish.md) |
 | 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 21.20 WIB | **Profil kontak lebih lengkap.** Hubungan antarperusahaan, peran tiap orang, dan beberapa industri. Dokumennya bisa dikirim ke orang yang tepat. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak) |
 | 29 Desember 2026, 14.05 WIB | **Usulan sales untuk setiap Inquiry baru.** Sistem mencatat siapa yang paling tepat dan apa sebabnya, tanpa menugaskan siapa pun. Aturannya bisa dicoba dulu di simulasi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek) |
 | 29 Desember 2026, 12.13 WIB | **Terlihat siapa yang masih sanggup menerima prospek.** Beban, ketersediaan, dan indeks performa tiap sales dihitung dari dokumen yang ada. Sales hanya melihat miliknya. [Panduan](docs/modul/penjualan-layanan.md#performa-dan-beban-sales) |
-| 29 Desember 2026, 11.19 WIB | **Proyek tender tercatat sejak ditemukan.** Permintaan dari pemenangnya dicocokkan dengan proyek yang terdaftar, penerimanya tetap melayani, dan penemunya tidak hilang. [Panduan](docs/modul/penjualan-layanan.md#proyek-pasar) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

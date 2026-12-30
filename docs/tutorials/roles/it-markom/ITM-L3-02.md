@@ -31,7 +31,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Publikasi berstatus terbit. Jangan klik Periksa Sekarang pada alamat website sungguhan saat latihan."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

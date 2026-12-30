@@ -23,7 +23,7 @@ required_permissions: [account.group_account_readonly]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

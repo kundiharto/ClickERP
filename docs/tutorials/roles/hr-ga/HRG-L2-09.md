@@ -23,7 +23,7 @@ required_permissions: [hr.group_hr_user, account.group_account_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pengajuan di Karyawan ▸ Berkas dan Aset ▸ Perubahan Rekening."
-last_verified_at: "2026-12-26"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

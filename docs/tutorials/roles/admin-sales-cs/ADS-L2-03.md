@@ -23,7 +23,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, project.group_proj
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Tiket mana pun yang sedang dikerjakan dan belum punya tugas lapangan. Buka saja, tidak perlu membuat tugasnya."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

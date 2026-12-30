@@ -46,7 +46,7 @@ Rekan di sebelahnya sedang longgar dan konversinya sama baiknya, tetapi tidak ad
 | Respons seseorang tidak dinilai | Balasannya lebih banyak diketik langsung di OmniCRM | Tidak perlu apa-apa. Bobotnya sudah dibagikan ke bagian lain |
 | Semua orang terlihat penuh | Kapasitas penuhnya angka tetap yang terlalu kecil | Pilih **Dari beban tim yang biasa** di aturannya |
 | Orangnya tidak ada di daftar | Belum menjadi anggota tim penjualan | Tambahkan di **CRM ▸ Konfigurasi ▸ Tim Penjualan** |
-| Konversi turun karena banyak salah sambung | Alasan kalahnya belum ditandai | Tandai **Bukan Prospek** di **CRM ▸ Konfigurasi ▸ Alasan Kalah** |
+| Konversi turun karena banyak salah sambung | Alasan kalahnya belum ditandai | Tandai **Bukan Prospek** di **CRM ▸ Konfigurasi ▸ Alasan Gagal** |
 
 ## 7. Checklist Selesai dengan Benar
 

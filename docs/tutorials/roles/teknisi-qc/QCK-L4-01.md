@@ -28,7 +28,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Empat alat standar bernomor seri STD di Maintenance ▸ Peralatan, dengan riwayat kalibrasi 2026."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

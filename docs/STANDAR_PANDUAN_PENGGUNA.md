@@ -21,7 +21,7 @@ Pengguna dapat menyembunyikan banner (tautan "Sembunyikan panduan") dan memuncul
 4. **Field.** Setiap field yang artinya tidak jelas dari labelnya, atau yang berakibat besar (mis. mode otomatis, batas nominal), punya `help="…"` berbahasa Indonesia: *apa ini* dan *apa akibatnya*.
 5. **Form sendiri.** Jangan memakai form otomatis Odoo untuk model yang dilihat pengguna; buat `form` yang mengelompokkan informasi, memberi judul bagian, dan menaruh tombol utama di `<header>` dengan `string` yang jelas. Setiap tombol berisiko memakai `confirm="…"`. Tombol yang hanya boleh ditekan peran tertentu wajib memakai `groups="…"`, bukan hanya ditolak di Python.
 6. **Nama tampilan rekaman.** Atur `_rec_name`/`display_name` supaya judul halaman bermakna (bukan "model,123").
-7. **Galat yang membantu.** `UserError`/`ValidationError` menyebut *apa yang salah* dan *apa yang harus dilakukan* ("Isi pemasok dulu, lalu klik Konfirmasi"), bukan istilah teknis.
+7. **Galat yang membantu.** `UserError`/`ValidationError` menyebut *apa yang salah* dan *apa yang harus dilakukan* ("Isi pemasok dulu, lalu klik Konfirmasi"), bukan istilah teknis. Bila dibereskan di layar lain, sertakan tombolnya ([caranya](#5-petunjuk-yang-bisa-diklik)).
 8. **Dokumentasi.** Daftar uji manual di dokumen modul menyebut teks panduan yang seharusnya muncul.
 
 Model baris/anak yang hanya tampil di dalam form induknya boleh tidak punya aturan sendiri (daftarkan di `LEGACY_UNCOVERED` hanya bila benar-benar anak/sistem; jangan menambahkan model kerja pengguna).
@@ -72,7 +72,43 @@ Isi tambahan yang kadang perlu ditulis:
 
 Panduan yang domainnya memakai `uid` dianggap khusus untuk orang itu, jadi tombol "Buka …" pun menjadi langkahnya.
 
-## 5. Penegakan (tes)
+## 5. Petunjuk yang bisa diklik
+Petunjuk yang menyuruh ke layar lain harus membawa pembacanya ke sana. Pembantunya ada di `clickerp_guide`:
+
+| Tempat | Pakai |
+|---|---|
+| Galat | `raise guide_error(env, pesan, 'modul.action_x', 'Buka X', konteks, record=self)` |
+| Galat yang dibereskan di Pengaturan | `raise settings_error(env, pesan, 'stock', 'consign_out', 'Buka Titip Jual')`. Bagiannya tersorot |
+| Banner atau penjelasan di formulir | Tulis jalurnya, lalu tambahkan `<widget name="clickerp_guide_links"/>` di dalam elemen yang sama |
+| Komponen OWL | `<GuideLinks/>` dari `@clickerp_guide/navigation` |
+| Pesan dan aktivitas | `guide_note(env, teks, 'modul.action_x', 'Buka X', penerima)` |
+| Pemberitahuan singkat | `guide_toast(env, teks, 'modul.action_x', 'Buka X')` |
+| Banner "Langkah Anda" dan layar kosong | Cukup tulis jalurnya; tombolnya muncul sendiri |
+
+```python
+from odoo.addons.clickerp_guide.navigation import guide_error
+
+raise guide_error(self.env, self.env._('Akun titipan belum dipilih. Isi di Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Pengaturan.'),
+                  'clickerp_money_control.action_setup_open', self.env._('Buka Pengaturan'), record=self)
+```
+
+- **Tulis jalurnya lengkap dengan ` ▸ `**, persis seperti di menu. Judul kelompok di menu turun boleh dilewati.
+- **Haknya diperiksa sungguhan:** hak atas modelnya, aturan rekamannya, grup aksinya, dan menunya. `operation` menyebut hak yang diperlukan untuk membereskannya; bawaannya `write`.
+- **Yang tidak berhak** tidak mendapat tombol. Ia membaca sebabnya, peran yang mengerjakannya, dan tombol **Minta Bantuan** bila `record` diisi. Permintaannya menjadi satu aktivitas di dokumen itu.
+- **Bawa konteksnya:** `res_id` untuk membuka satu dokumen, `search_default_…` untuk menyaring, `default_…` untuk mengisi yang baru.
+- **Kelas galatnya tetap** `UserError`, `ValidationError`, atau `AccessError`. Jangan memakai `RedirectWarning` langsung: di versi 20 ia bukan turunan `UserError`, jadi impor dan pekerjaan terjadwal tidak menangkapnya.
+- **Tujuannya hanya ID XML aksi.** Alamat website dan aksi yang tidak terdaftar ditolak.
+- Belum ada layarnya? Jangan membuat tombolnya. Catat di `scripts/actionable_guidance_allowlist.json` beserta alasannya.
+
+Periksa sebelum commit:
+
+```bash
+python3 scripts/check_actionable_guidance.py
+```
+
+Skripnya menyebut berkas dan barisnya bila ada galat yang masih menyuruh mencari sendiri, jalur menu yang tidak ada, atau aksi yang tidak terdaftar. Menu baru? Perbarui dulu daftar tujuannya dengan `scripts/navigation_targets.py`.
+
+## 6. Penegakan (tes)
 `clickerp_roles/tests/test_guide_standard.py`:
 - model ClickERP berstatus tanpa panduan → **gagal** (kecuali daftar `LEGACY_UNCOVERED`, yang tidak boleh ditambah untuk model kerja);
 - tombol yang disorot harus ada di form modelnya;
@@ -80,10 +116,12 @@ Panduan yang domainnya memakai `uid` dianggap khusus untuk orang itu, jadi tombo
 - setiap aksi daftar ClickERP harus menghasilkan bantuan layar kosong yang informatif;
 - setiap panduan diperiksa untuk **setiap peran**: tidak ada yang menyuruh menekan tombol yang tidak tampil baginya, tidak ada judul perintah bagi yang hanya melihat, dan tidak ada "klik Baru" bagi yang tidak berhak menambah data.
 
-## 6. Admin dapat menyesuaikan
+## 7. Admin dapat menyesuaikan
 Pengaturan ▸ Pengguna & Perusahaan ▸ **Panduan Pengguna**: ubah teks, nonaktifkan, atau batasi per grup tanpa menyentuh kode. Teks bawaan modul diperbarui saat modul diperbarui; untuk teks sendiri, nonaktifkan aturan bawaan dan buat aturan baru.
 
-## 7. Batas yang diketahui
+## 8. Batas yang diketahui
+- Tooltip bantuan isian tidak bisa memuat tombol. Tulis kalimat bertombol di bawah isiannya bila tujuannya penting.
+- Jalur yang cocok dengan lebih dari satu layar tidak diberi tombol, supaya tidak salah tujuan.
 - Panduan mengikuti kondisi yang **tersimpan**; perubahan yang belum disimpan belum memicu panduan baru. Banner diperbarui sendiri setelah tombol formulir, simpan, dan pindah rekaman (tes peramban: `clickerp_guide/static/tests`, buka `/web/tests`).
 - Penyorotan memakai atribut `name` tombol; tombol yang memakai ID aksi numerik tidak dapat disorot.
 - Banner tampil pada form di halaman utama, bukan pada dialog/wizard (wizard sebaiknya memuat teks penjelasnya di dalam formnya).

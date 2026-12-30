@@ -24,7 +24,7 @@ required_permissions: [clickerp_pi_core.group_pi_cost, sales_team.group_sale_sal
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Kutipan pemasok berstatus terverifikasi yang sudah dipakai di satu analisis biaya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 9
 automation_potential: none

@@ -24,7 +24,7 @@ required_permissions: [sales_team.group_sale_salesman, account.group_account_inv
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran Terkirim milik sendiri. Pengaturan Konfirmasi Order menyala untuk semua pesanan."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

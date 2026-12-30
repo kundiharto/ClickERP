@@ -27,7 +27,7 @@ required_permissions: [clickerp_wa_hub.group_wa_manager]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Belum ada kampanye di data latihan. Muat templat Promosi untuk mencobanya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

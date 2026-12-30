@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `08.15 WIB` · **Petunjuk yang menyuruh ke layar lain kini punya tombolnya.** Berlaku di pesan galat, banner, layar kosong, dan pemberitahuan. Layar tujuannya sudah menyaring data yang dimaksud, dan bagian Pengaturan yang perlu diubah tersorot. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik)
+- `08.15 WIB` · **Yang tidak berhak tahu siapa yang mengerjakannya, dan bisa klik Minta Bantuan.** Satu rekan yang berwenang mendapat aktivitas di dokumen itu. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik)
 - `05.08 WIB` · **Rekening dan NPWP mitra hanya terlihat lengkap oleh yang memerlukannya.** Bawaannya Keuangan dan Pembelian; yang lain melihat empat angka terakhirnya, juga di ekspor, pencarian, dan asisten AI. Pembacanya diatur di Pengaturan ▸ Privasi Kontak. [Panduan](docs/modul/fondasi.md#privasi-kontak)
 - `03.19 WIB` · **Foto yang disetujui langsung menjadi foto utama produknya.** Foto yang dipasang orang tidak ditimpa, dan pilihannya bisa diubah per perusahaan. [Panduan](docs/modul/clickpublish.md#foto-produk)
 - `03.19 WIB` · **Setiap produk punya galeri foto.** Urutannya digeser, dan foto baru bisa ditambah langsung dari halaman produk. [Panduan](docs/modul/clickpublish.md#galeri-produk)
@@ -17,6 +19,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Lebih baik**
 
+- `08.15 WIB` · **Jalur menu di petunjuk disesuaikan dengan menu yang sebenarnya tampil.** Tiga belas di antaranya menunjuk menu yang tidak ada. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik)
+- `08.15 WIB` · **Isian yang belum disimpan tidak hilang saat tombol galatnya diklik.** Tujuannya dibuka di tab baru. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik)
 - `03.19 WIB` · **Laporan halaman situs ikut menghitung permintaan yang masuk sebelum pukul 07.00.** Terjadi pada pengguna yang zona waktunya belum diatur. [Panduan](docs/modul/penjualan-layanan.md)
 - `03.19 WIB` · **Galeri dan asal fotonya ikut saat dua produk digabung.** [Panduan](docs/modul/clickpublish.md#galeri-produk)
 - `03.19 WIB` · **Katalog yang sudah dirilis mengunduh berkas yang disetujui.** Sebelumnya PDF-nya digambar ulang dari data terkini. [Panduan](docs/modul/clickpublish.md#brosur-dan-katalog-berfoto)

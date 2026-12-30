@@ -24,7 +24,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Buat satu akun latihan. Jangan mencoba langkah ini pada akun yang sedang dipakai."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

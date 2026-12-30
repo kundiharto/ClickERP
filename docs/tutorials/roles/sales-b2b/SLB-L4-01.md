@@ -26,7 +26,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Scorecard satu sales yang punya target bulan ini dan puluhan penawaran terbuka."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 4
 automation_potential: partial

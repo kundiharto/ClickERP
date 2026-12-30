@@ -44,7 +44,7 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
 | Tombol **Jaminan** tidak ada di peluang atau pesanan | Belum terhubung ke proyek pasar, dan belum punya jaminan | Buat dari daftar **Jaminan Tender** |
-| Tombol jurnalnya menolak | Jurnal atau akunnya belum diatur | Minta Manajer Keuangan mengisinya di Akuntansi ▸ Konfigurasi ▸ Jaminan Tender |
+| Tombol jurnalnya menolak | Jurnal atau akunnya belum diatur | Minta Manajer Keuangan mengisinya di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jaminan Tender |
 | Jurnal uang kembali tertahan | Tambahan setoran belum diposting | Posting dulu setorannya |
 | Ditandai boleh ditarik padahal belum | Proyek atau pesanannya sudah selesai di sistem | Manajer mengklik **Kembalikan Status** |
 | Uangnya kembali lewat jalur lain | Tidak dibukukan dari jaminan ini | Klik **Uang Sudah Kembali** |

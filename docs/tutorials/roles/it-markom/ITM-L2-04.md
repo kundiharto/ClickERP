@@ -27,7 +27,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "AI ▸ Pengaturan Sambungan. Sambungannya masih mati. Baca pilihannya tanpa menyalakannya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

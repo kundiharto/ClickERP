@@ -25,7 +25,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, sales_team.group_s
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk yang sudah pernah terkirim ke pelanggan. Data latihan hampir tidak memuat nomor seri, jadi buat satu dulu bersama Gudang."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

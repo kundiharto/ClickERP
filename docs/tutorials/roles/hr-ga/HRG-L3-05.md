@@ -27,7 +27,7 @@ required_permissions: [clickerp_payroll.group_payroll_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pay run draf di Payroll ▸ Slip Gaji, dengan Pemeriksaan Gaji menyala di Kebijakan SDM."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

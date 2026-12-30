@@ -1,3 +1,20 @@
+# PR_TERAKHIR — Petunjuk yang bisa diklik
+
+- **`clickerp_guide` 20.0.0.3.0:** `guide_error`, `settings_error`, `guide_note`, dan `guide_toast` membawa tombol ke tujuannya. Galatnya tetap turunan `UserError`, jadi impor, API, dan pekerjaan terjadwal tidak berubah.
+- **Pengenal jalur menu:** "A ▸ B ▸ C" di dialog, banner, layar kosong, pemberitahuan, dan jawaban Asisten AI menjadi tombol bila menunya ada dan boleh dibuka pembacanya. Yang meragukan tidak diberi tombol.
+- **Hak akses tidak berubah.** Yang diperiksa hak model, aturan rekaman, grup aksi, dan menunya sampai ke aplikasinya.
+- **Minta Bantuan** memakai aktivitas bawaan. Isinya ditandatangani server, jadi tidak bisa ditulis ulang dari peramban.
+- **Atribut Spesifikasi:** galatnya menyebut kategorinya, dan daftarnya tersaring untuk kategori produk itu.
+- **Audit 120 modul:** 126 petunjuk tanpa tombol dan 13 jalur yang tidak ada, sekarang nol. [Rinciannya](docs/ux/ACTIONABLE_GUIDANCE_AUDIT.md).
+- **Penjaga:** `python3 scripts/check_actionable_guidance.py`, dengan pengecualian yang wajib beralasan.
+- **Pengujian:** 5.088 uji di 81 modul. Tujuh gagal: dua kesalahan perubahan ini, empat uji yang mencocokkan kalimat lama, dan satu uji kurs yang bergantung pada isi database. Semuanya dibetulkan dan lulus saat diulang. Dipasang di salinan data tanpa galat dan tanpa mengubah jumlah data.
+- **Belum selesai:**
+  - Alasan hambatan produksi belum punya layar, jadi galatnya tetap tanpa tombol.
+  - Tooltip bantuan isian tidak bisa memuat tombol. Empat isian yang penting diberi kalimat bertombol di bawahnya.
+  - Skrip penjaganya belum berjalan di CI, karena CI yang ada hanya membangun situs tutorial.
+  - Tiga uji peramban `clickerp_theme` (akses channel) gagal sejak sebelum perubahan ini.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_guide,clickerp_account_closing,clickerp_appraisals,clickerp_approvals,clickerp_plm`, dan mulai ulang server. Modul yang bergantung padanya ikut diperbarui.
+
 # PR_TERAKHIR — ClickPublish: foto, galeri, brosur berfoto, dan satu kalender
 
 - **`clickerp_pi_creative` 20.0.0.4.0:** foto aset yang disetujui mengisi foto utama produk, dan asalnya dicatat. Galeri dibaca dari Pustaka Aset; yang disimpan hanya urutannya.

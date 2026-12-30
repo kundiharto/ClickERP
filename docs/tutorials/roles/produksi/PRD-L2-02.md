@@ -23,7 +23,7 @@ required_permissions: [mrp.group_mrp_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "BOM yang sudah ada, untuk melihat susunan dan biayanya."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

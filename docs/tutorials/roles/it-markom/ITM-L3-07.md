@@ -24,7 +24,7 @@ required_permissions: [clickerp_pi_core.group_pi_content]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi. Buka satu halaman yang sudah terbit, lalu baca tombolnya tanpa mengubah alamat."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

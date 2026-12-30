@@ -23,7 +23,7 @@ required_permissions: [hr_recruitment.group_hr_recruitment_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Satu lamaran di tahap wawancara, dengan pewawancara yang sudah dipilih."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

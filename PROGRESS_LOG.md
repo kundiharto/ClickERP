@@ -566,3 +566,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Janji harus sesuai kemampuannya.** Administrator yang menulis kode di tindakan otomatis bisa menyentuh database langsung. Yang dijanjikan: ketahuan, bukan mustahil.
 - **Jadwal pembayaran ✅** Satu sumber dengan prakiraan. Baris gaji sempat ikut tampil beserta namanya; dicoba di salinan data server baru terlihat.
 - **Pelajaran:** kolom `Many2oneReference` butuh kolom modelnya di tampilan, dan tes server tidak menangkapnya. Model baru tertutup untuk Auditor sampai didaftarkan, walau grupnya sudah diberi hak baca. Tes `post_install` hanya jalan untuk modul yang ikut diperbarui.
+
+## 2026-12-30 — Petunjuk yang bisa diklik, branch `feat/actionable-guidance-clickable-links`
+
+- **Audit ✅** 126 petunjuk menyuruh mencari sendiri dan 13 jalur menunya tidak ada, di 54 dari 120 modul. Hanya empat galat yang sudah bertombol.
+- **`RedirectWarning` bukan turunan `UserError` di versi 20.** Dipakai langsung, ia lolos dari 75 tempat yang menangkap `UserError`: impor, pekerjaan terjadwal, dan API. Karena itu galat bertombolnya turunan keduanya, dan kalimatnya tetap sama bila dibaca kode lain.
+- **Nama menu di teks sering bukan nama yang dilihat pengguna.** Bilah samping memakai nama sendiri. Pengenal jalurnya membaca nama itu dari berkas bilah samping, jadi sumbernya tetap satu.
+- **Boleh membaca datanya tidak sama dengan punya layarnya.** Tautan untuk sekadar melihat juga mensyaratkan menunya tampil bagi orang itu.
+- **Tombol bawaan `RedirectWarning` membuang isian yang belum disimpan.** Kini tujuannya dibuka di tab baru bila formulirnya sedang diisi.
+- **Pelajaran:** kalimat yang bertombol harus dibuktikan di tempat tampilnya, bukan di tempat ditulisnya. Skrip penjaga mewajibkan teks yang disusun kode mencatat di mana ia muncul.

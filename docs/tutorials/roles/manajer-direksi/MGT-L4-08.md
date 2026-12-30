@@ -27,7 +27,7 @@ required_permissions: [clickerp_payroll.group_payroll_manager]
 visibility: management_only
 status: verified
 sandbox_anchor: "Belum ada skema komisi di data latihan. Buat satu skema untuk satu sales lebih dulu."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

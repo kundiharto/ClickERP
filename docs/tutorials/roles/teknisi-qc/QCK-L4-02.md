@@ -27,7 +27,7 @@ required_permissions: [clickerp_helpdesk.group_helpdesk_user, clickerp_quality.g
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penjualan ▸ Order ▸ Alat Pelanggan. Daftarnya terisi setelah Manajer Penjualan mengatur jarak kalibrasi satu kategori."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

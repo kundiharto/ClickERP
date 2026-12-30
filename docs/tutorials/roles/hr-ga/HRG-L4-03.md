@@ -31,7 +31,7 @@ required_permissions: [hr.group_hr_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Daftar libur tahun berjalan di Libur Perusahaan."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: none

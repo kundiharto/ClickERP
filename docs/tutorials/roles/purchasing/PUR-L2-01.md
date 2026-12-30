@@ -27,7 +27,7 @@ required_permissions: [clickerp_pi_core.group_pi_cost, purchase.group_purchase_u
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Sourcing ▸ Harga Beli per Produk. Cari produk yang punya lebih dari satu Jumlah Minimal."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

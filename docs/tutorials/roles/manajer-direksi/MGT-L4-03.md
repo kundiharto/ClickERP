@@ -31,7 +31,7 @@ required_permissions: [clickerp_sales_marketing_report.group_org]
 visibility: management_only
 status: verified
 sandbox_anchor: "Laporan Januari sampai November 2026 sudah terkunci."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

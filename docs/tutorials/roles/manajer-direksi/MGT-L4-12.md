@@ -22,7 +22,7 @@ required_permissions: [sales_team.group_sale_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "CRM ▸ Laporan ▸ Simulasi Pembagian. Jalankan dengan rentang bawaan; tidak ada dokumen yang berubah."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

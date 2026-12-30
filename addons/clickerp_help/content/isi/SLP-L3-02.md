@@ -24,7 +24,7 @@ Sebuah kontraktor menyewa alat ukur ketebalan selama lima hari. Alatnya kembali 
 **Persiapan sekali saja**
 
 - **Manajer Penjualan** membuka **Penjualan ▸ Sewa Alat ▸ Alat dan Tarif** lalu mengisi tarif per hari pada alat yang disewakan. **Disewakan** menyala sendiri. Tarif per minggu dan deposit boleh kosong.
-- Bila alatnya belum ada di daftar itu, pengelola perawatan menambahkannya di **Perawatan ▸ Peralatan**.
+- Bila alatnya belum ada di daftar itu, pengelola perawatan menambahkannya di **Maintenance ▸ Peralatan**.
 
 **Setiap ada sewa**
 

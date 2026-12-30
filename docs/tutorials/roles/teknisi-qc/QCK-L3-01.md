@@ -27,7 +27,7 @@ required_permissions: [clickerp_quality.group_quality_user, stock.group_stock_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penerimaan yang punya pemeriksaan berjenis ukur dan belum dicatat hasilnya."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-30"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
