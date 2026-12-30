@@ -14,7 +14,7 @@
                 </header>
                 <sheet>
                     <div class="alert alert-danger" role="alert" invisible="not basis_changed">Dasar biaya sudah berubah (harga kutipan, kutipan ditarik, atau kurs bergeser). Buat analisis baru sebelum dipakai ulang.</div>
-                    <div class="alert alert-warning" role="alert" invisible="not fx_warning"><field name="fx_warning" readonly="1" nolabel="1"/></div>
+                    <div class="alert alert-warning" role="alert" invisible="not fx_warning"><field name="fx_warning" readonly="1" nolabel="1"/><widget name="clickerp_guide_links"/></div>
                     <div class="alert alert-info" role="alert" invisible="assumption_count == 0 or state == 'approved'">
                         <field name="assumption_count" readonly="1" class="oe_inline"/> komponen masih berlabel <strong>asumsi</strong> (tarif/pajak belum divalidasi Finance). Hasil perhitungan ini adalah perkiraan.
                     </div>

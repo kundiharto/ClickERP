@@ -157,6 +157,6 @@
         <field name="context">{'search_default_needs_offer': 1}</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alat yang perlu ditawarkan</p>
             <p>Daftar ini terisi sendiri dari pengiriman, untuk kategori yang punya jarak kalibrasi. Hapus saringan “Perlu Ditawarkan” untuk melihat semua alat.</p>
-            <p>Masih kosong? Manajer Penjualan mengaturnya di Penjualan › Konfigurasi › Kalibrasi Ulang.</p></field>
+            <p>Masih kosong? Manajer Penjualan mengaturnya di Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang.</p></field>
     </record>
 </odoo>

@@ -145,7 +145,7 @@
                 </div>
                 <div name="step_done" invisible="setup_step != 'done'">
                     <h3>Sudah sesuai?</h3>
-                    <p class="text-muted">Semuanya sudah tersimpan dan bisa diubah kapan saja di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.</p>
+                    <p class="text-muted">Semuanya sudah tersimpan dan bisa diubah kapan saja di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.<widget name="clickerp_guide_links"/></p>
                     <field name="setup_summary" readonly="1"/>
                 </div>
                 <footer>

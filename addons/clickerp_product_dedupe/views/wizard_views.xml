@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form>
                 <field name="kind" invisible="1"/>
-                <div class="alert alert-warning" role="alert" invisible="not blocker"><field name="blocker" nolabel="1"/></div>
+                <div class="alert alert-warning" role="alert" invisible="not blocker"><field name="blocker" nolabel="1"/><widget name="clickerp_guide_links"/></div>
                 <group><field name="keep" widget="radio" options="{'horizontal': true}"/></group>
                 <field name="preview" nolabel="1"/>
                 <div class="alert alert-warning mt-3 mb-0" role="alert" invisible="not effects or blocker">

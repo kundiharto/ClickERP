@@ -8,6 +8,7 @@
             <xpath expr="//field[@name='credit_mode']/.." position="after">
                 <group string="Termin Bertahap" name="stages">
                     <field name="stage_ready_rule" widget="radio" readonly="not can_edit_standard"/>
+                    <div colspan="2" class="text-muted">Lokasi siap jual diatur di Inventaris ▸ Konfigurasi ▸ Lokasi.<widget name="clickerp_guide_links"/></div>
                     <field name="stage_hold_delivery" readonly="not can_edit_standard"/>
                     <field name="stage_customer" readonly="not can_edit_standard"/>
                 </group>

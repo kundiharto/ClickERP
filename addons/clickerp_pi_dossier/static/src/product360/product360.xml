@@ -66,7 +66,7 @@
                                     </table>
                                 </t>
                                 <t t-elif="sec.type === 'table'">
-                                    <div t-if="!sec.rows.length" class="p-3 text-muted" t-out="sec.empty"/>
+                                    <div t-if="!sec.rows.length" class="p-3 text-muted"><t t-out="sec.empty"/><GuideLinks/></div>
                                     <div t-else="" class="table-responsive">
                                         <table class="table table-sm table-hover mb-0">
                                             <thead><tr><th t-foreach="sec.columns" t-as="c" t-key="c_index" t-out="c"/></tr></thead>

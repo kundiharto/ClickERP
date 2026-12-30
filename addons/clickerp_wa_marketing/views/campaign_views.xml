@@ -42,7 +42,7 @@
                 <field name="wa_approved_by_id" invisible="not wa_approved_by_id"/>
             </xpath>
             <xpath expr="//sheet/group" position="before">
-                <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" readonly="1" nolabel="1"/></div>
+                <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" readonly="1" nolabel="1"/><widget name="clickerp_guide_links"/></div>
             </xpath>
         </field>
     </record>
@@ -62,7 +62,7 @@
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
-                    <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" nolabel="1"/></div>
+                    <div class="alert alert-warning" role="alert" invisible="not wa_notice"><field name="wa_notice" nolabel="1"/><widget name="clickerp_guide_links"/></div>
                     <group>
                         <group><field name="user_id"/><field name="model_id" string="Penerima dari"/><field name="wa_audience"/></group>
                         <group><field name="wa_approved_by_id"/><field name="wa_approved_at"/></group>

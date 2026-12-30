@@ -14,7 +14,7 @@
                                 <group string="Cara Menghitung"><field name="revenue_basis" widget="radio"/><field name="csat_rule" widget="radio"/><field name="share_short"/><field name="mature_days"/><field name="par"/></group>
                                 <group string="Bila Datanya Sedikit"><field name="strength"/><field name="min_sample"/><field name="min_coverage"/><field name="min_evidence"/></group>
                             </group>
-                            <p class="text-muted">Alasan kalah yang memang bukan prospek, misalnya salah sambung, ditandai <b>Bukan Prospek</b> di CRM ▸ Konfigurasi ▸ Alasan Kalah.</p>
+                            <p class="text-muted">Alasan kalah yang memang bukan prospek, misalnya salah sambung, ditandai <b>Bukan Prospek</b> di CRM ▸ Konfigurasi ▸ Alasan Gagal.<widget name="clickerp_guide_links"/></p>
                         </page>
                         <page string="Pembagian Prospek" name="split">
                             <group>
@@ -23,7 +23,7 @@
                                 <group string="Bagian Tiap Sales"><field name="perf_push"/><field name="least_share"/><field name="most_share"/></group>
                                 <group string="Batas dan Bidang"><field name="daily_max"/><field name="prefer_boost"/></group>
                             </group>
-                            <p class="text-muted">Siapa memegang bidang, kota, atau kanal tertentu diatur di <b>Konfigurasi ▸ Aturan Khusus Pembagian</b>. Siapa yang ikut menerima prospek diatur per orang di <b>Laporan Penjualan ▸ Performa dan Beban</b>.</p>
+                            <p class="text-muted">Siapa memegang bidang, kota, atau kanal tertentu diatur di <b>CRM ▸ Konfigurasi ▸ Aturan Khusus Pembagian</b>. Siapa yang ikut menerima prospek diatur per orang di <b>Laporan Penjualan ▸ Performa dan Beban</b>.<widget name="clickerp_guide_links"/></p>
                         </page>
                         <page string="Beban dan Kapasitas" name="capacity">
                             <group>

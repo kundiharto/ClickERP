@@ -8,7 +8,7 @@
                 <header><button name="%(action_thr_wizard)d" type="action" string="Siapkan THR" class="btn-primary"/></header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not compliance_note"><strong>Perlu diperiksa</strong><field name="compliance_note" nolabel="1"/></div>
-                    <div class="alert alert-info" role="alert" invisible="next_holiday">Tanggal hari raya berikutnya belum diketahui, jadi belum ada pengingat. Isi Tanggal Hari Raya di bawah, atau tambahkan di Hari Libur Perusahaan.</div>
+                    <div class="alert alert-info" role="alert" invisible="next_holiday">Tanggal hari raya berikutnya belum diketahui, jadi belum ada pengingat. Isi Tanggal Hari Raya di bawah, atau tambahkan di Payroll ▸ Konfigurasi ▸ Hari Libur Perusahaan.<widget name="clickerp_guide_links"/></div>
                     <group>
                         <group string="Siapa dan Berapa">
                             <field name="min_months"/><field name="full_months"/><field name="month_count"/>

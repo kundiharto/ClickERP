@@ -1,6 +1,7 @@
 import { Component, onWillDestroy, proxy, signal, useOnChange, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { GuideLinks } from "@clickerp_guide/navigation";
 import { loadPDFJSAssets } from "@web/core/utils/pdfjs";
 import { url } from "@web/core/utils/urls";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
@@ -15,6 +16,7 @@ const ARROWS = { ArrowLeft: [-STEP, 0], ArrowRight: [STEP, 0], ArrowUp: [0, -STE
  */
 export class SignPlacement extends Component {
     static template = "clickerp_sign.Placement";
+    static components = { GuideLinks };
     props = useProps({ ...standardWidgetProps });
     canvasRef = signal.ref(HTMLCanvasElement);
     layerRef = signal.ref(HTMLDivElement);
@@ -208,7 +210,7 @@ export class SignPlacement extends Component {
             return;
         }
         if (!this.state.role) {
-            this.state.error = "Belum ada peran penandatangan. Minta administrator Sign menambahkannya di Konfigurasi ▸ Peran.";
+            this.state.error = "Belum ada peran penandatangan. Administrator Sign menambahkannya di Sign ▸ Konfigurasi ▸ Peran.";
             return;
         }
         const page = this.layerRef().getBoundingClientRect();

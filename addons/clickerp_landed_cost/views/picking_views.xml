@@ -31,7 +31,7 @@
         <field name="domain">[('landed_cost_state', '=', 'needed')]</field>
         <field name="context">{'create': False}</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Semua penerimaan impor sudah dibagi biayanya</p>
-            <p>Penerimaan dari pemasok luar negeri muncul di sini sampai biaya impornya diisi. Fitur ini diaktifkan di Pengaturan Stok.</p></field>
+            <p>Penerimaan dari pemasok luar negeri muncul di sini sampai biaya impornya diisi. Fitur ini diaktifkan di Pengaturan ▸ Inventaris.</p></field>
     </record>
     <menuitem id="menu_receipts_need_cost" name="Penerimaan Perlu Biaya Impor" parent="purchase.menu_procurement_management" action="action_receipts_need_cost" sequence="61" groups="purchase.group_purchase_user"/>
 </odoo>

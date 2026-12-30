@@ -25,6 +25,7 @@
                         <group>
                             <field name="dpp_percent"/><field name="rate"/><field name="rate_no_npwp"/>
                             <field name="payable_account_id" options="{'no_create': True}"/>
+                            <div colspan="2" class="text-muted" invisible="payable_account_id">Memakai akun bawaan di Pajak Indonesia ▸ Konfigurasi.<widget name="clickerp_guide_links"/></div>
                         </group>
                     </group>
                     <group><field name="legal_basis"/><field name="note"/></group>

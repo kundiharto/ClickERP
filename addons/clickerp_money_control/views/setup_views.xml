@@ -20,7 +20,7 @@
                     <p class="text-muted" invisible="money_portal_state != 'trial'">Selama uji coba, undang hanya pelanggan yang tahu ini percobaan.</p>
                     <group string="Jejak Kejadian"><field name="money_anchor_email" placeholder="nama@contoh.com"/></group>
                     <div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Kesiapan</div>
-                    <field name="checks_html" nolabel="1" readonly="1"/>
+                    <div><field name="checks_html" nolabel="1" readonly="1"/><widget name="clickerp_guide_links"/></div>
                 </sheet>
             </form>
         </field>

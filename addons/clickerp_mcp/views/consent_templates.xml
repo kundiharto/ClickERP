@@ -43,7 +43,7 @@
                             <button type="submit" name="decision" value="allow" class="btn btn-primary">Izinkan</button>
                             <button type="submit" name="decision" value="deny" class="btn btn-secondary">Tolak</button>
                         </div>
-                        <p class="small text-muted mt-3 mb-0">Berlaku 90 hari. Anda dapat mencabutnya kapan saja di AI ▸ Aplikasi Tersambung.</p>
+                        <p class="small text-muted mt-3 mb-0">Berlaku 90 hari. Anda dapat mencabutnya kapan saja di <a href="/odoo/action-clickerp_mcp.action_connection" target="_blank">AI ▸ Aplikasi Tersambung</a>.</p>
                     </div>
                 </form>
             </main>

@@ -1,6 +1,7 @@
 import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { GuideLinks } from "@clickerp_guide/navigation";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const MODEL = "pi.presence.map";
@@ -8,6 +9,7 @@ const MODEL = "pi.presence.map";
 /** Peta Kehadiran Digital: matriks produk × website. Data sepenuhnya dari server; komponen tidak menyimpan apa pun. */
 export class PresenceMap extends Component {
     static template = "clickerp_pi_content.PresenceMap";
+    static components = { GuideLinks };
     props = useProps({ ...standardActionServiceProps });
 
     setup() {

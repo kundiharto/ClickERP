@@ -2,6 +2,7 @@ import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { GuideLinks } from "@clickerp_guide/navigation";
 import { LucideIcon } from "@clickerp_theme/icons/icon";
 
 const WIDTH = 640, HEIGHT = 220, LEFT = 34, BOTTOM = 26, TOP = 10;
@@ -46,7 +47,7 @@ export class ScoreTrend extends Component {
 /** Layar Kinerja Kerja. Angka, warna, dan tujuan klik dihitung server; komponen ini hanya menggambar dan berpindah halaman. */
 export class WorkPerformance extends Component {
     static template = "clickerp_performance.Page";
-    static components = { LucideIcon, ScoreTrend };
+    static components = { GuideLinks, LucideIcon, ScoreTrend };
     /** Komponen tambahan untuk bagian bertipe "component", diisi layar lain yang memakai kerangka ini. */
     static sections = {};
     props = useProps({ ...standardActionServiceProps });

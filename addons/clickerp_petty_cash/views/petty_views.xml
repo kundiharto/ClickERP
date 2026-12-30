@@ -99,7 +99,7 @@
         <field name="view_mode">list,form</field>
         <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_petty_drawer_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_petty_cash_form')})]"/>
         <field name="domain">[('type', '=', 'cash')]</field>
-        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada laci kas</p><p>Buat jurnal berjenis Kas di Konfigurasi ▸ Jurnal. Lacinya lalu muncul di sini.</p></field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada laci kas</p><p>Buat jurnal berjenis Kas di Keuangan &amp; Akuntansi ▸ Konfigurasi ▸ Jurnal. Lacinya lalu muncul di sini.</p></field>
     </record>
 
     <record id="view_petty_expense_form" model="ir.ui.view">

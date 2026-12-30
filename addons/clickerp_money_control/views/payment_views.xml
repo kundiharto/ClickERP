@@ -18,7 +18,7 @@
         <field name="domain">[('action', '=', 'outside_request')]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Semua uang yang keluar ke pelanggan lewat pengajuan</p>
-            <p>Uang yang dikembalikan ke pelanggan tanpa pengajuan tercatat di sini. Mencatat atau menolaknya diatur di Pengaturan.</p>
+            <p>Uang yang dikembalikan ke pelanggan tanpa pengajuan tercatat di sini. Mencatat atau menolaknya diatur di Uang Masuk &amp; Pengembalian ▸ Pengaturan.</p>
         </field>
     </record>
 </odoo>

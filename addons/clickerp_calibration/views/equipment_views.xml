@@ -37,7 +37,7 @@
         <field name="view_mode">list,form</field>
         <field name="domain">[('needs_calibration', '=', True)]</field>
         <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_equipment_calibration_list')})]"/>
-        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alat standar</p><p>Nyalakan “Ingatkan Kalibrasi” pada kategori alatnya di Mutu › Konfigurasi › Aturan Kalibrasi.</p></field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada alat standar</p><p>Nyalakan “Ingatkan Kalibrasi” pada kategori alatnya di Mutu ▸ Konfigurasi ▸ Aturan Kalibrasi.</p></field>
     </record>
 
     <record id="view_category_form_calibration" model="ir.ui.view">

@@ -39,7 +39,7 @@
         <t t-foreach="d.sections" t-as="s" t-key="s_index">
             <div t-if="s.type === 'notice'" class="wp-notice" role="status">
                 <span t-att-class="'wp-icon wp-' + s.tone"><LucideIcon name="s.icon" size="20"/></span>
-                <div><b t-if="s.title" t-out="s.title"/><p t-out="s.text"/></div>
+                <div><b t-if="s.title" t-out="s.title"/><p><t t-out="s.text"/><GuideLinks/></p></div>
             </div>
 
             <div t-elif="s.type === 'cards'" class="wp-cards">
@@ -54,7 +54,7 @@
                     <div t-else="" t-att-class="'wp-value' + (c.missing ? ' wp-missing' : '')" t-out="c.display"/>
                     <span t-if="c.percent !== null and c.percent !== undefined" class="wp-track"><i t-att-class="'wp-fill wp-' + c.tone" t-att-style="this.width(c.percent)"/></span>
                     <span t-if="c.change" t-att-class="'ck-pill ' + this.changeClass(c.change)" t-out="this.changeText(c.change)"/>
-                    <small t-if="c.note" class="ck-muted" t-out="c.note"/>
+                    <small t-if="c.note" class="ck-muted"><t t-out="c.note"/><GuideLinks/></small>
                     <small t-if="this.state.open === key" class="wp-formula" t-out="c.formula"/>
                 </section>
             </div>
@@ -67,7 +67,7 @@
                         <button t-if="b.action" class="ck-link" t-on-click="() => this.run(b.action)" t-out="b.label"/><span t-else="" t-out="b.label"/>
                         <span class="wp-track"><i t-att-class="'wp-fill wp-' + b.tone" t-att-style="this.width(b.value, s.max || this.top(s))"/><em t-if="s.mark" t-att-style="'left: ' + (100 * s.mark / this.top(s)) + '%'"/></span>
                         <span class="wp-end" t-out="b.display"/>
-                        <small t-if="b.note" class="wp-note ck-muted" t-out="b.note"/>
+                        <small t-if="b.note" class="wp-note ck-muted"><t t-out="b.note"/><GuideLinks/></small>
                     </li>
                 </ul>
             </section>

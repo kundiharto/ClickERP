@@ -34,7 +34,7 @@
                 <sheet>
                     <group>
                         <group><field name="employee_id" readonly="1"/><field name="payslip_id" readonly="1"/><field name="severity"/><field name="source"/></group>
-                        <group><field name="evidence"/><field name="impact"/><field name="advice"/><field name="reason" readonly="state != 'open' or severity == 'block'" invisible="severity == 'block'"/><field name="decided_by_id" invisible="not decided_by_id"/></group>
+                        <group><field name="evidence"/><field name="impact"/><label for="advice"/><div><field name="advice"/><widget name="clickerp_guide_links"/></div><field name="reason" readonly="state != 'open' or severity == 'block'" invisible="severity == 'block'"/><field name="decided_by_id" invisible="not decided_by_id"/></group>
                     </group>
                 </sheet>
             </form>

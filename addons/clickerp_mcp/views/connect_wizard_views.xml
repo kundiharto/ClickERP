@@ -36,7 +36,7 @@
                         <p class="mt-3">ClickERP akan terbuka dan menanyakan data mana yang boleh dibaca.</p>
                     </div>
                     <div class="alert alert-warning" role="status" invisible="app != 'web' or oauth_enabled">
-                        Masuk lewat peramban belum dinyalakan. Minta Administrator menyalakannya di AI ▸ Pengaturan Sambungan.
+                        Masuk lewat peramban belum dinyalakan. Administrator menyalakannya di AI ▸ Pengaturan Sambungan.<widget name="clickerp_guide_links"/>
                     </div>
                 </div>
                 <div invisible="stage != 'done'">

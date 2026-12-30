@@ -1,6 +1,7 @@
 import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { GuideLinks } from "@clickerp_guide/navigation";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const SERVICE = "pi.product.360";
@@ -11,6 +12,7 @@ const SERVICE = "pi.product.360";
  */
 export class Product360 extends Component {
     static template = "clickerp_pi_dossier.Product360";
+    static components = { GuideLinks };
     props = useProps({ ...standardActionServiceProps });
 
     setup() {

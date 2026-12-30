@@ -21,7 +21,7 @@
                     <button type="button" class="o_sign_next btn btn-sm btn-outline-secondary" t-att-disabled="this.state.page === this.state.pages" t-on-click="() => this.turn(1)">Berikutnya</button>
                 </div>
             </div>
-            <div t-if="this.state.error" class="alert alert-warning py-2" role="alert" t-out="this.state.error"/>
+            <div t-if="this.state.error" class="alert alert-warning py-2" role="alert"><t t-out="this.state.error"/><GuideLinks/></div>
             <p t-elif="!this.locked" class="small text-muted mb-2">Klik halaman untuk menambah bidang. Geser bidang untuk memindahkannya, tarik pojok kanan bawahnya untuk mengubah ukurannya. Dengan papan ketik: panah memindahkan, Shift + panah mengubah ukuran, Delete menghapus.</p>
             <div class="o_sign_sheet" t-att-class="{ 'opacity-50': this.state.loading, 'd-none': this.state.error and !this.state.pages }">
                 <canvas t-ref="this.canvasRef" aria-hidden="true"/>

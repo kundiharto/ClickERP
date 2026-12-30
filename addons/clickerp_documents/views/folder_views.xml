@@ -60,7 +60,7 @@
                                 <field name="alias_email" widget="email" readonly="1" invisible="not alias_email"/>
                                 <field name="default_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             </group>
-                            <div class="text-muted">Email yang masuk ke alias ini menjadi dokumen di folder ini. Perlu domain alias terkonfigurasi di Pengaturan Umum.</div>
+                            <div class="text-muted">Email yang masuk ke alias ini menjadi dokumen di folder ini. Perlu domain alias, diatur di Pengaturan ▸ Pengaturan Umum.<widget name="clickerp_guide_links"/></div>
                         </page>
                         <page string="Aksi" name="actions">
                             <field name="server_action_ids"/>

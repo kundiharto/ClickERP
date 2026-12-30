@@ -62,7 +62,7 @@
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Belum ada berkas Search Console</p>
-            <p>Buka Halaman yang Berujung Permintaan, lalu klik “Impor dari Search Console”. Berkas yang salah dapat dihapus di sini.</p>
+            <p>Buka Website ▸ Laporan ▸ Halaman yang Berujung Permintaan, lalu klik “Impor dari Search Console”. Berkas yang salah dapat dihapus di sini.</p>
         </field>
     </record>
 </odoo>

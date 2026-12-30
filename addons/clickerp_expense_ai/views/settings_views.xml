@@ -8,12 +8,12 @@
             <xpath expr="//setting[@id='expense_extract_settings']" position="attributes"><attribute name="invisible">1</attribute></xpath>
             <xpath expr="//setting[@id='expense_extract_settings']" position="after">
                 <setting id="clickerp_receipt" string="Baca Struk" company_dependent="1"
-                         help="Foto struk menjadi draf pengeluaran. Foto dikirim ke penyedia AI yang diatur di Pengaturan AI.">
+                         help="Foto struk menjadi draf pengeluaran. Foto dikirim ke penyedia AI yang diatur di AI ▸ Pengaturan.">
                     <field name="clickerp_receipt_mode"/>
                     <field name="clickerp_receipt_no_vision" invisible="1"/>
                     <div class="text-warning mt-2" invisible="not clickerp_receipt_no_vision or clickerp_receipt_mode == 'no'">
                         Penyedia AI yang aktif belum bisa membaca foto, atau AI belum diatur. Struk PDF yang berteks tetap bisa dibaca.
-                        Untuk foto, pilih penyedia yang mendukung gambar di Pengaturan AI.
+                        Untuk foto, pilih penyedia yang mendukung gambar di AI ▸ Pengaturan.<widget name="clickerp_guide_links"/>
                     </div>
                 </setting>
                 <setting id="clickerp_receipt_photo" string="Tanggal dari Foto Struk" company_dependent="1"

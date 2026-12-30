@@ -29,7 +29,7 @@
                         <strong>Akun admin masih memakai kata sandi bawaan.</strong> Siapa pun yang mengenal aplikasi ini bisa masuk sebagai administrator. Ganti sekarang.
                     </div>
                     <field name="general_rule" invisible="1"/>
-                    <div class="alert alert-warning" role="alert" invisible="not general_rule">Pengaturan Umum sudah mewajibkan kode masuk lewat email untuk semua orang. Selama itu menyala, pilihan “Tidak diminta” di bawah tidak berlaku.</div>
+                    <div class="alert alert-warning" role="alert" invisible="not general_rule">Kode masuk lewat email sudah diwajibkan untuk semua orang di Pengaturan ▸ Pengaturan Umum. Selama itu menyala, pilihan “Tidak diminta” di bawah tidak berlaku.<widget name="clickerp_guide_links"/></div>
                     <h2>1. Kode masuk dan kunci layar per peran</h2>
                     <p class="text-muted">Bila seseorang memegang beberapa peran, yang paling ketat berlaku.</p>
                     <field name="rule_ids" nolabel="1">

@@ -64,7 +64,7 @@
                 <group string="Isian Cepat (Zero-Friction)">
                     <field name="clickerp_smartfill_ai_fallback"/>
                 </group>
-                <div class="text-muted">Tempel/seret teks WhatsApp, email, atau baris Excel selalu diproses dengan aturan tanpa AI. AI hanya cadangan dan tidak pernah menyimpan apa pun sendiri.</div>
+                <div class="text-muted">Tempel/seret teks WhatsApp, email, atau baris Excel selalu diproses dengan aturan tanpa AI. AI hanya cadangan dan tidak pernah menyimpan apa pun sendiri. Penyedianya diatur di AI ▸ Pengaturan.<widget name="clickerp_guide_links"/></div>
             </form>
         </field>
     </record>

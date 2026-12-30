@@ -24,7 +24,7 @@
                             <field name="last_date"/>
                             <field name="last_check"/>
                             <field name="failing_since" invisible="not failing_since"/>
-                            <field name="message" invisible="not message"/>
+                            <label for="message" invisible="not message"/><div invisible="not message"><field name="message"/><widget name="clickerp_guide_links"/></div>
                         </group>
                     </group>
                     <separator string="Kurs yang dipakai sekarang"/>

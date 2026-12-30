@@ -2,6 +2,7 @@ import { Component, proxy, onMounted, signal, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { Dialog } from "@web/core/dialog/dialog";
+import { GuideLinks } from "@clickerp_guide/navigation";
 
 const TOOL_LABELS = {
     list_models: "Melihat daftar data",
@@ -31,7 +32,7 @@ const STATE_LABELS = {
 
 export class AiChatDialog extends Component {
     static template = "clickerp_ai.ChatDialog";
-    static components = { Dialog };
+    static components = { Dialog, GuideLinks };
     props = useProps({ close: t.function(), prompt: t.string().optional() });
     list = signal.ref();
 
