@@ -6,7 +6,7 @@
     'category': 'Manufacturing/PLM',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mrp', 'mail'],
+    'depends': ['mrp', 'mail', 'clickerp_guide'],
     'data': [
         'security/ir.access.csv',
         'data/plm_data.xml',

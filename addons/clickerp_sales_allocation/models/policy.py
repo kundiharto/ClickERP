@@ -1,9 +1,10 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 WRITE_DENIED_MODELS.update({'clickerp.allocation.policy', 'clickerp.allocation.curve', 'clickerp.sales.index', 'clickerp.sales.index.line', 'clickerp.sales.capacity',
                             'clickerp.allocation.rule', 'clickerp.allocation.decision', 'clickerp.allocation.candidate', 'clickerp.allocation.simulation', 'clickerp.allocation.simulation.line'})
@@ -142,7 +143,8 @@ class AllocationPolicy(models.Model):
         self.check_access('write')
         count = self.env['clickerp.sales.index']._refresh(self.company_id)
         if not count:
-            raise UserError(self.env._('Belum ada anggota di tim penjualan. Isi dulu di CRM ▸ Konfigurasi ▸ Tim Penjualan.'))
+            raise guide_error(self.env, self.env._('Belum ada anggota di tim penjualan. Isi dulu di CRM ▸ Konfigurasi ▸ Tim Penjualan.'),
+                              'sales_team.crm_team_action_config', self.env._('Buka Tim Penjualan'))
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'type': 'success', 'message': self.env._('Indeks %s sales dihitung ulang.', count)}}
 
 

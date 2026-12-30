@@ -7,6 +7,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import email_normalize
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_wa_hub.lib import text
 
 from ..models.confirmation import SELF, SENT_VIA
@@ -128,7 +129,8 @@ class OrderConfirmSend(models.TransientModel):
         order = self.order_id
         partner = order.partner_id
         if not email_normalize(partner.email or ''):
-            raise UserError(self.env._('Alamat email pelanggan belum diisi atau tidak sah. Lengkapi di kontaknya, atau pilih jalur lain.'))
+            raise guide_error(self.env, self.env._('Alamat email pelanggan belum diisi atau tidak sah. Lengkapi di kontaknya, atau pilih jalur lain.'),
+                              'base.action_partner_form', self.env._('Buka Kontaknya'), res_id=partner.id, record=order)
         body = str(escape(self.body))
         if text.LINK_TOKEN in body:
             if not self.include_link:

@@ -9,6 +9,8 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, LockError, UserError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .matching import LEVELS
 from .statement_line import FINANCE
 
@@ -337,14 +339,16 @@ class FundCase(models.Model):
         self._need_finance()
         self.ensure_one()
         if self.partner_id:
-            raise UserError(self.env._('Uang ini sudah ada pemiliknya. Pengembaliannya lewat Pengajuan Pengembalian.'))
+            raise guide_error(self.env, self.env._('Uang ini sudah ada pemiliknya. Pengembaliannya lewat Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian.'),
+                              'clickerp_money_control.action_refund_request', self.env._('Buka Pengajuan Pengembalian'), operation='read')
         return self._wizard('clickerp.fund.note', self.env._('Kembalikan lewat Bank Pengirim'), kind='bank')
 
     def action_clear_owner(self):
         self._need_finance('identified')
         self.ensure_one()
         if self._booked():
-            raise UserError(self.env._('Uangnya sudah dibukukan atas nama %s. Batalkan dulu pencocokannya di Rekonsiliasi, lalu ulangi.', self.partner_id.name))
+            raise guide_error(self.env, self.env._('Uangnya sudah dibukukan atas nama %s. Batalkan dulu pencocokannya di Akuntansi ▸ Rekonsiliasi, lalu ulangi.', self.partner_id.name),
+                              'clickerp_bank_reconcile.action_clickerp_bank_matching', self.env._('Buka Rekonsiliasi'), operation='read')
         return self._wizard('clickerp.fund.note', self.env._('Batalkan Pemilik'), kind='clear')
 
     def action_answer(self):
@@ -374,7 +378,8 @@ class FundCase(models.Model):
         if parked and account != company.money_unidentified_account_id:
             journal = self.env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', company.id)], limit=1)
             if not journal:
-                raise UserError(self.env._('Belum ada jurnal umum untuk memindahkan uangnya. Buat satu di Konfigurasi ▸ Jurnal.'))
+                raise guide_error(self.env, self.env._('Belum ada jurnal umum untuk memindahkan uangnya. Buat satu di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal.'),
+                                  'account.action_account_journal_form', self.env._('Buka Jurnal'), {'default_type': 'general'}, operation='create')
             values = lambda acc, partner, sign: {'name': label, 'account_id': acc.id, 'partner_id': partner.id, 'currency_id': parked.currency_id.id,      # noqa: E731
                                                  'amount_currency': -sign * sum(parked.mapped('amount_residual_currency')), 'balance': -sign * sum(parked.mapped('amount_residual'))}
             move = self.env['account.move'].create({'move_type': 'entry', 'journal_id': journal.id, 'date': fields.Date.context_today(self), 'ref': f'{self.name} · {label}', 'line_ids': [
@@ -390,7 +395,8 @@ class FundCase(models.Model):
         for case in self:
             account = case.company_id.sudo().money_unidentified_account_id
             if not account:
-                raise UserError(self.env._('Akun dana belum teridentifikasi belum dipilih. Minta Manajer Keuangan mengisinya di Uang Masuk & Pengembalian ▸ Pengaturan.'))
+                raise guide_error(self.env, self.env._('Akun dana belum teridentifikasi belum dipilih. Isi di Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Pengaturan.'),
+                                  'clickerp_money_control.action_setup_open', self.env._('Buka Pengaturan'))
             if case.partner_id:
                 raise UserError(self.env._('%s sudah ada pemiliknya. Bukukan lewat “Konfirmasi Pemilik”.', case.name))
             suspense, _waiting = case._open_lines()

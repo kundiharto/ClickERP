@@ -2,7 +2,9 @@ import math
 from urllib.parse import quote_plus
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import UserError, ValidationError
+
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 VISIT = 'clickerp_field_service.activity_fsm_visit'
 
@@ -177,7 +179,8 @@ class Task(models.Model):
     def action_fsm_navigate(self):
         self.ensure_one()
         if not self.fsm_navigation_url:
-            raise UserError(self.env._('Pelanggan belum punya alamat.'))
+            raise guide_error(self.env, self.env._('Pelanggan belum punya alamat. Isi di kontaknya.'),
+                              'base.action_partner_form', self.env._('Buka Kontaknya'), res_id=self.partner_id.id, record=self)
         return {'type': 'ir.actions.act_url', 'url': self.fsm_navigation_url, 'target': 'new'}
 
     def action_fsm_sign(self, signature, name):

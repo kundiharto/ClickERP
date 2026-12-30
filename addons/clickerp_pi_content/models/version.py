@@ -9,6 +9,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import html2plaintext
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, sealed
 
 from .content import CONTENT, SCOPE_OPEN
@@ -117,8 +118,9 @@ class ContentVersion(models.Model):
                 for rec in self:
                     live = rec.content_id._live_slug()
                     if live and vals['seo_slug'] not in (live, rec.seo_slug):
-                        raise UserError(self.env._('Halaman ini sudah tayang dengan slug "%s". Untuk memindahkannya, buka Publikasi lalu klik "Ganti Alamat", '
-                                                   'supaya alamat lamanya tersimpan.', live))
+                        raise guide_error(self.env, self.env._('Halaman ini sudah tayang dengan slug "%s". Untuk memindahkannya, buka Produk Intelijen ▸ Kehadiran Digital ▸ Publikasi, lalu klik "Ganti Alamat", '
+                                                   'supaya alamat lamanya tersimpan.', live),
+                                          'clickerp_pi_content.action_pi_publication', self.env._('Buka Publikasi'), domain=[('content_id', '=', rec.content_id.id)], operation='read')
         return super().write(vals)
 
     def unlink(self):

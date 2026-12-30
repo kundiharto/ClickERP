@@ -2,6 +2,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
@@ -29,7 +31,8 @@ class AccountMove(models.Model):
     def _post(self, soft=True):
         for move in self.filtered(lambda m: m.move_type in ('in_invoice', 'in_refund') and not m.reversed_entry_id):
             if move.invoice_line_ids.filtered(lambda l: l.consign_sold and not l.purchase_line_id) and not move._consign_own():
-                raise UserError(self.env._('Salinan tagihan barang titipan tidak bisa dikonfirmasi, supaya barangnya tidak ditagihkan dua kali. Hapus salinan ini, lalu klik “Tagihkan yang Laku” di Pemasok Penitip.'))
+                raise guide_error(self.env, self.env._('Salinan tagihan barang titipan tidak bisa dikonfirmasi, supaya barangnya tidak ditagihkan dua kali. Hapus salinan ini, lalu klik “Tagihkan yang Laku” di Pembelian ▸ Order ▸ Pemasok Penitip.'),
+                                  'clickerp_consignment.action_vendor', self.env._('Buka Pemasok Penitip'), operation='read')
         posted = super()._post(soft)
         posted._consign_reversed()._release()
         return posted
@@ -43,13 +46,15 @@ class AccountMove(models.Model):
     def button_draft(self):
         self._consign_keep_reversal()
         if gone := self._consign_own().filtered('cancelled'):
-            raise UserError(self.env._('Tagihan %s sudah dibatalkan dan barangnya bisa ditagihkan lagi. Buat yang baru dari Pemasok Penitip.', ', '.join(gone.mapped('name'))))
+            raise guide_error(self.env, self.env._('Tagihan %s sudah dibatalkan dan barangnya bisa ditagihkan lagi. Buat yang baru di Pembelian ▸ Order ▸ Pemasok Penitip.', ', '.join(gone.mapped('name'))),
+                              'clickerp_consignment.action_vendor', self.env._('Buka Pemasok Penitip'), operation='read')
         return super().button_draft()
 
     def _consign_keep_reversal(self):
         """Setelah dibalik penuh, barangnya sudah boleh ditagihkan lagi, jadi pembaliknya tidak boleh dicabut."""
         if self._consign_reversed().filtered('cancelled'):
-            raise UserError(self.env._('Dokumen ini membatalkan tagihan barang titipan, dan barangnya sudah bisa ditagihkan lagi. Buat tagihan yang baru dari Pemasok Penitip.'))
+            raise guide_error(self.env, self.env._('Dokumen ini membatalkan tagihan barang titipan, dan barangnya sudah bisa ditagihkan lagi. Buat tagihan yang baru di Pembelian ▸ Order ▸ Pemasok Penitip.'),
+                              'clickerp_consignment.action_vendor', self.env._('Buka Pemasok Penitip'), operation='read')
 
     def unlink(self):
         self._consign_own()._release()
@@ -125,7 +130,8 @@ class PurchaseOrder(models.Model):
 
     def button_draft(self):
         if self.filtered(lambda o: o.state == 'cancel')._consign_own().filtered('cancelled'):
-            raise UserError(self.env._('PO ini sudah dibatalkan dan barangnya bisa ditagihkan lagi. Buat yang baru dari Pemasok Penitip.'))
+            raise guide_error(self.env, self.env._('PO ini sudah dibatalkan dan barangnya bisa ditagihkan lagi. Buat yang baru di Pembelian ▸ Order ▸ Pemasok Penitip.'),
+                              'clickerp_consignment.action_vendor', self.env._('Buka Pemasok Penitip'), operation='read')
         return super().button_draft()
 
     def unlink(self):

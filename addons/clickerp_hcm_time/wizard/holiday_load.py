@@ -5,6 +5,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..lib import holidays as H
 from ..models.attendance_import import to_utc
 
@@ -72,7 +74,8 @@ class HcmHolidayLoad(models.TransientModel):
     def _deduct(self, policy, line):
         """Cuti bersama yang memotong saldo: satu cuti disetujui per karyawan. (yang tercatat, yang saldonya kurang)"""
         if not policy.annual_type_id:
-            raise UserError(self.env._('Pilih “Jenis Cuti Tahunan” di Kebijakan SDM dulu, karena cuti bersama memotong cuti tahunan.'))
+            raise guide_error(self.env, self.env._('Cuti bersama memotong cuti tahunan, tetapi jenis cuti tahunannya belum dipilih. Pilih di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                              'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
         Leave = self.env['hr.leave'].sudo().with_company(self.company_id).with_context(tracking_disable=True, mail_activity_automation_skip=True, mail_notify_force_send=False, leave_fast_create=True)
         done, missing = self.env['hr.employee'], self.env['hr.employee']
         for employee in self.env['hr.employee'].sudo().search([('company_id', '=', self.company_id.id)]):

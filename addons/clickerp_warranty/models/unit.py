@@ -10,6 +10,8 @@ from odoo.fields import Domain
 from odoo.tools import format_date
 from odoo.tools.sql import escape_like_value
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .policy import MANAGER
 from .ticket import COUNTED, DIGIT
 
@@ -352,7 +354,8 @@ class CustomerUnit(models.Model):
         policy = self.env['clickerp.warranty.policy']._for(company)
         service = policy.extension_product_id.with_env(self.env)
         if not service:
-            raise UserError(self.env._('Jasa perpanjangannya belum dipilih. Minta Manajer Layanan mengisi Jasa Perpanjangan Bawaan di Helpdesk ▸ Konfigurasi ▸ Aturan Garansi.'))
+            raise guide_error(self.env, self.env._('Jasa perpanjangannya belum dipilih. Isi Jasa Perpanjangan Bawaan di Helpdesk ▸ Konfigurasi ▸ Aturan Garansi.'),
+                              'clickerp_warranty.action_policy', self.env._('Buka Aturan Garansi'))
         months = service.product_tmpl_id.warranty_extension_months or policy.extension_months
         contact = self.contact_id.filtered(lambda c: c.active and c.commercial_partner_id == partner)[:1] or partner
         groups = list(self.grouped('product_id').items())

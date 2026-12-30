@@ -1,5 +1,7 @@
 from odoo import fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
+
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 from .policy import MANAGER
 from .term import Terms
@@ -17,7 +19,8 @@ class SaleOrder(models.Model):
             for line, rows in linked.grouped('order_line_id').items():
                 units = sum(rows.unit_id.mapped('qty'))
                 if line.product_uom_qty and line.product_uom_id.compare(line.product_uom_qty, units) != 0:
-                    raise UserError(self.env._('Penawaran ini menyebut %(a)g alat, tetapi jumlah perpanjangannya %(b)g. Bila pelanggan hanya mau sebagian, batalkan penawaran ini, lalu pilih alatnya di Kartu Garansi dan tawarkan lagi.', a=units, b=line.product_uom_qty))
+                    raise guide_error(self.env, self.env._('Penawaran ini menyebut %(a)g alat, tetapi jumlah perpanjangannya %(b)g. Bila pelanggan hanya mau sebagian, batalkan penawaran ini, lalu pilih alatnya di Helpdesk ▸ Kartu Garansi dan tawarkan lagi.', a=units, b=line.product_uom_qty),
+                                      'clickerp_warranty.action_warranty', self.env._('Buka Kartu Garansi'), operation='read')
         return super().action_confirm()
 
     # ------------------------------------------------------------------ ketentuan di surat

@@ -6,6 +6,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import sql
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .plan import EDITOR
 from .sources import month_end
 
@@ -167,5 +169,6 @@ class AccountMove(models.Model):
         for move in self:
             lines = move.line_ids.filtered(lambda line: line._to_pay())
             if len(lines) > 1:
-                raise UserError(self.env._('Tagihan ini dibayar bertahap. Atur tiap tahapnya di Vendor ▸ Jadwal Pembayaran.'))
+                raise guide_error(self.env, self.env._('Tagihan ini dibayar bertahap. Atur tiap tahapnya di Keuangan & Akuntansi ▸ Vendor ▸ Jadwal Pembayaran.'),
+                                  'clickerp_cash_forecast.action_pay_schedule', self.env._('Buka Jadwal Pembayaran'))
             lines.pay_on = move.pay_on

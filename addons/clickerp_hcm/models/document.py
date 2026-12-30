@@ -4,6 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .policy import day_list
 
 
@@ -107,7 +109,8 @@ class HcmDocument(models.Model):
         self.check_access('read')
         if self.medical:
             if not self.env['hcm.policy']._can('view_medical', self.company_id):
-                raise AccessError(self.env._('Dokumen medis hanya bisa dibuka oleh yang ditunjuk di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Dokumen medis hanya bisa dibuka oleh yang ditunjuk di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'), record=self, kind=AccessError)
             self.env['hcm.audit.log']._record('view_medical', self.employee_id.sudo(), self.type_id.name)
         return {'type': 'ir.actions.act_url', 'url': f'/web/content/{self._name}/{self.id}/file/{self.file_name or "dokumen"}?download=true', 'target': 'new'}
 

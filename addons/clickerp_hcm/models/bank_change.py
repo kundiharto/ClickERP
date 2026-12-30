@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..lib import vault as V
 from .secret_char import SecretChar
 
@@ -82,7 +84,8 @@ class HcmBankChange(models.Model):
                 continue
             holders = policy._holders('approve_bank_change') - (self.env.user | person.user_id)
             if not holders:
-                raise UserError(self.env._('Belum ada orang lain yang boleh menyetujui perubahan rekening. Tambahkan di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang boleh menyetujui perubahan rekening. Tambahkan di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             for user in holders:
                 change.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Periksa perubahan rekening %s', person.name), technical_usage='hcm_bank')
         return True
@@ -92,7 +95,8 @@ class HcmBankChange(models.Model):
             if change._own():
                 raise UserError(self.env._('Pengajuan rekening ini harus diperiksa orang lain: Anda pengaju atau pemilik rekeningnya.'))
             if not self.env['hcm.policy']._can('approve_bank_change', change.company_id):
-                raise AccessError(self.env._('Yang boleh memutuskan perubahan rekening diatur di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Yang boleh memutuskan perubahan rekening diatur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'), record=change, kind=AccessError)
             if change.state != 'pending_verification':
                 raise UserError(self.env._('Pengajuan ini tidak sedang menunggu pemeriksaan.'))
 

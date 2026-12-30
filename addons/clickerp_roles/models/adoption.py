@@ -5,6 +5,8 @@ Modul ini sengaja menjadi satu-satunya tempat yang "mengenal" banyak modul sekal
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 
 # --------------------------------------------------------------------------- persetujuan transaksi
 class PurchaseOrder(models.Model):
@@ -242,10 +244,12 @@ class PayslipRunPayment(models.Model):
             raise UserError(self.env._('Karyawan tanpa kontak kerja: %s.', ', '.join(missing.employee_id.mapped('name'))))
         journal = self._salary_payment_journal()
         if not journal:
-            raise UserError(self.env._('Belum ada jurnal bank untuk membayar gaji.'))
+            raise guide_error(self.env, self.env._('Belum ada jurnal bank untuk membayar gaji. Tambahkan di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal.'),
+                              'account.action_account_journal_form', self.env._('Buka Jurnal'), {'default_type': 'bank'}, operation='create')
         method = journal.outbound_payment_method_line_ids[:1]
         if not method:
-            raise UserError(self.env._('Jurnal "%s" belum punya metode pembayaran keluar.', journal.name))
+            raise guide_error(self.env, self.env._('Jurnal "%s" belum punya metode pembayaran keluar. Isi di jurnalnya, tab Pembayaran Keluar.', journal.name),
+                              'account.action_account_journal_form', self.env._('Buka Jurnalnya'), res_id=journal.id)
         Payment = self.env['account.payment'].sudo()
         payments = Payment
         for slip, members, net, _held in groups:

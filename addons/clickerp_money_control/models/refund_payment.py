@@ -11,6 +11,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact
 
 from .crypt import box, prints
@@ -57,7 +58,8 @@ class RefundDisbursement(models.Model):
         credit = request._credit_lines(source, request.partner_id)
         method = journal._get_available_payment_method_lines('outbound').sorted(lambda line: line.code != 'manual')[:1]
         if not method:
-            raise UserError(self.env._('Rekening %s belum punya metode pembayaran keluar. Isi di Konfigurasi ▸ Jurnal.', journal.name))
+            raise guide_error(self.env, self.env._('Rekening %s belum punya metode pembayaran keluar. Isi di jurnalnya, tab Pembayaran Keluar.', journal.name),
+                              'account.action_account_journal_form', self.env._('Buka Jurnalnya'), res_id=journal.id)
         payment = self.env['account.payment'].create({
             'payment_type': 'outbound', 'partner_type': 'customer', 'partner_id': request.partner_id.id, 'amount': request.approved_amount, 'currency_id': request.currency_id.id, 'date': date,
             'journal_id': journal.id, 'payment_method_line_id': method.id, 'memo': request.name, 'partner_bank_id': account.id if account else False,
@@ -65,7 +67,8 @@ class RefundDisbursement(models.Model):
         disbursement.payment_id = payment
         payment.action_post()
         if not payment.move_id or payment.outstanding_account_id == journal.default_account_id:
-            raise UserError(self.env._('Pembayaran keluar dari %s belum memakai akun perantara, jadi tidak bisa dibandingkan dengan mutasi bank. Isi di Konfigurasi ▸ Jurnal ▸ Pembayaran Keluar.', journal.name))
+            raise guide_error(self.env, self.env._('Pembayaran keluar dari %s belum memakai akun perantara, jadi tidak bisa dibandingkan dengan mutasi bank. Isi di jurnalnya, tab Pembayaran Keluar.', journal.name),
+                              'account.action_account_journal_form', self.env._('Buka Jurnalnya'), res_id=journal.id)
         counterpart = payment.move_id.line_ids.filtered(lambda line: line.account_id == payment.destination_account_id)
         if credit:
             (counterpart | credit).sudo().reconcile()
@@ -168,7 +171,8 @@ class RefundRequest(models.Model):
         self.ensure_one()
         _, request = self.env._, self.sudo()
         if not self.env.user.has_group(PAYER):
-            raise AccessError(_('Pembayaran dikerjakan Pelaksana Bayar. Minta administrator menunjuknya di data pengguna.'))
+            raise guide_error(self.env, _('Pembayaran dikerjakan Pelaksana Bayar. Orangnya ditunjuk di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                              'base.action_res_users', _('Buka Pengguna & Peran'), record=self[:1], kind=AccessError)
         self.check_access('read')
         if request.state == 'paying' and request.payer_id != self.env.user:
             raise UserError(_('%(who)s sedang membayar pengajuan ini. Jangan mentransfer lagi; tanyakan dulu kepadanya.', who=request.payer_id.name))
@@ -362,7 +366,8 @@ class AccountPayment(models.Model):
         outside = self.filtered(lambda p: p.state in (False, 'draft') and p.payment_type == 'outbound' and p.partner_type == 'customer' and not p.sudo().refund_disbursement_ids)
         policy = {payment: payment.company_id.sudo().money_refund_policy for payment in outside}
         if any(rule == 'required' for rule in policy.values()):
-            raise UserError(self.env._('Pengembalian dana ke pelanggan dibayar lewat pengajuannya. Buka Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian, lalu klik “Buatkan untuk Pelanggan”.'))
+            raise guide_error(self.env, self.env._('Pengembalian dana ke pelanggan dibayar lewat pengajuannya. Buka Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Pengajuan Pengembalian, lalu klik “Buatkan untuk Pelanggan”.'),
+                              'clickerp_money_control.action_refund_request', self.env._('Buka Pengajuan Pengembalian'), operation='read')
         result = super().action_post()
         for payment, rule in policy.items():
             if rule == 'warn':

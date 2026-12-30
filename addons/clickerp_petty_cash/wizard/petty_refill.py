@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 
 class PettyRefill(models.TransientModel):
     _name = 'clickerp.petty.refill'
@@ -35,6 +37,7 @@ class PettyRefill(models.TransientModel):
             raise UserError(self.env._('Isi jumlah uang yang dimasukkan ke laci.'))
         account = self.journal_id.company_id.transfer_account_id
         if not account:
-            raise UserError(self.env._('Akun Transfer Internal belum diisi. Buka Konfigurasi ▸ Pengaturan, bagian Akun Bawaan.'))
+            raise settings_error(self.env, self.env._('Akun Transfer Internal belum diisi. Isi di Pengaturan ▸ Penagihan ▸ Akun Bawaan.'),
+                                 'account', button=self.env._('Buka Pengaturan'))
         self.journal_id._petty_record(self.date, self.env._('Isi ulang %s', self.journal_id.name), self.amount, account)
         return {'type': 'ir.actions.act_window_close'}

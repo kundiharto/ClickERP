@@ -4,6 +4,8 @@ Aturan ini sama dengan tombol Terapkan di layar Barcode. Staf tetap bebas mengis
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 SYSTEM = object()   # hanya bisa dipegang kode; konteks dari luar berupa JSON
 COUNTER = ('counted_by_id', 'counted_at')
 
@@ -62,8 +64,9 @@ class StockQuant(models.Model):
     def _check_count_apply(self):
         if self.env.su or self.env.context.get('count_apply') is SYSTEM or self.env.user.has_group('stock.group_stock_manager'):
             return
-        raise UserError(self.env._('Jumlah stok hanya berubah setelah hitungannya diterapkan manajer gudang. '
-                                   'Isi hitungan Anda di kolom Dihitung pada Inventaris Fisik atau di Barcode, lalu kabari manajer.'))
+        raise guide_error(self.env, self.env._('Jumlah stok hanya berubah setelah hitungannya diterapkan manajer gudang. '
+                                   'Isi hitungan Anda di kolom Dihitung pada Inventaris ▸ Operasi ▸ Inventaris Fisik, atau di Barcode, lalu kabari manajer.'),
+                          'stock.action_view_inventory_tree', self.env._('Buka Inventaris Fisik'), operation='read')
 
     def action_apply_inventory(self, date=None):
         self._check_count_apply()

@@ -4,6 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 STATUS = [('none', 'Belum Diajukan'), ('pending', 'Menunggu'), ('approved', 'Disetujui'), ('refused', 'Ditolak')]
 
 
@@ -283,7 +285,8 @@ class ApprovalMixin(models.AbstractModel):
         self.ensure_one()
         gate = self._approval_gate()
         if not gate:
-            raise UserError(self.env._('Belum ada gerbang persetujuan aktif untuk transaksi ini (Persetujuan ▸ Konfigurasi ▸ Gerbang).'))
+            raise guide_error(self.env, self.env._('Belum ada gerbang persetujuan aktif untuk transaksi ini. Aktifkan di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan.'),
+                              'clickerp_approvals.action_gate', self.env._('Buka Gerbang Persetujuan'))
         state = self._approval_state()
         if state in ('pending', 'approved'):
             raise UserError(self.env._('Persetujuan sudah %s.', dict(STATUS)[state].lower()))

@@ -3,6 +3,8 @@ pemeriksaan ini berdiri di depannya dan hanya berlaku bila dinyalakan di Kebijak
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 REVIEW = [('draft', 'Belum Dihitung'), ('simulated', 'Simulasi'), ('under_review', 'Diperiksa'), ('approved', 'Disetujui'), ('closed_locked', 'Terkunci'), ('paid', 'Dibayar')]
 STAMPS = {'prepared_by_id', 'prepared_at', 'pay_approved_by_id', 'pay_approved_at', 'locked_by_id', 'locked_at', 'reviewer_ids'}
 FROZEN = {'employee_id', 'company_id', 'date_from', 'date_to', 'struct_id', 'version_id', 'payslip_run_id', 'line_ids', 'worked_days_line_ids', 'input_line_ids', 'basis_note', 'refund_of_id', 'bank_account_id'}
@@ -119,7 +121,8 @@ class HrPayslip(models.Model):
         if not slips:
             raise UserError(self.env._('Tidak ada slip draf yang bisa dikirim.'))
         if off := slips.filtered(lambda s: not s.pay_controlled):
-            raise UserError(self.env._('Pemeriksaan gaji belum dinyalakan di Kebijakan SDM %s.', off[0].company_id.name))
+            raise guide_error(self.env, self.env._('Pemeriksaan gaji belum dinyalakan untuk %s. Nyalakan di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.', off[0].company_id.name),
+                              'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
         slips.filtered(lambda s: not s.line_ids).action_compute_sheet()
         slips.action_find()
         if slips._blockers():       # bukan galat: galat membatalkan catatan temuannya, padahal itulah yang perlu dibuka
@@ -128,7 +131,8 @@ class HrPayslip(models.Model):
             policy = self.env['hcm.policy']._for(company)
             people = policy._holders('approve_payroll') - self.env.user
             if not people:
-                raise UserError(self.env._('Belum ada orang lain yang berhak menyetujui gaji di %s. Atur di Kebijakan SDM.', company.name))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang berhak menyetujui gaji di %s. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.', company.name),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             group.sudo().write({'prepared_by_id': self.env.uid, 'prepared_at': fields.Datetime.now(), 'pay_approved_by_id': False, 'pay_approved_at': False, 'reviewer_ids': [(6, 0, people.ids)]})
             # Pay run hanya terbuka bagi yang diminta memeriksanya, bukan bagi semua karyawan.
             reviewers = self.env.ref('clickerp_hcm_payroll.group_payroll_reviewer').sudo()

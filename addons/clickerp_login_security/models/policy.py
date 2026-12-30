@@ -6,6 +6,8 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .res_groups import STEPS
 
 OLD_PASSWORDS = [('off', 'Dibiarkan'), ('remind', 'Diingatkan menggantinya'), ('required', 'Wajib diganti saat masuk')]
@@ -70,7 +72,8 @@ class LoginPolicy(models.Model):
             if name in limits and not limits[name][0] <= self[name] <= limits[name][1]:
                 raise ValidationError(self.env._('%(label)s diisi antara %(low)s dan %(high)s.', label=self._fields[name].string, low=limits[name][0], high=limits[name][1]))
         if 'email_code' in chosen and self.email_code and not self.env['res.users']._login_mail_server():
-            raise UserError(self.env._('Email keluar belum disiapkan, jadi kodenya tidak akan sampai. Siapkan server emailnya dulu di Pengaturan Umum, lalu kirim email percobaan.'))
+            raise guide_error(self.env, self.env._('Email keluar belum disiapkan, jadi kodenya tidak akan sampai. Siapkan server email keluarnya dulu, lalu kirim email percobaan.'),
+                              'base.action_ir_mail_server_list', self.env._('Buka Server Email'))
 
     def write(self, vals):
         chosen = [name for name in PARAMS if name in vals]

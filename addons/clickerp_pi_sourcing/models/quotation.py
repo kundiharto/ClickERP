@@ -6,6 +6,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import (internal, is_internal, local_end_of_day_inclusive, local_start_of_day,
                                                       pi_timezone, utc_to_local)
 from odoo.addons.clickerp_pi_core.models.validity import parse_schedule, status_at
@@ -201,8 +202,9 @@ class SupplierQuotation(models.Model):
         if gate in ('1', 'true', 'True'):
             for rec in self:
                 if rec.supplier_state != 'approved':
-                    raise UserError(self.env._('Pemasok %s belum disetujui. Selesaikan "Persetujuan Pemasok" di profilnya dulu '
-                                               '(gerbang pemasok sedang aktif di pengaturan Sourcing).', rec.partner_id.display_name))
+                    raise guide_error(self.env, self.env._('Pemasok %s belum disetujui. Selesaikan "Persetujuan Pemasok" di profilnya dulu '
+                                               '(gerbang pemasok sedang aktif di pengaturan Sourcing).', rec.partner_id.display_name),
+                                      'clickerp_pi_sourcing.action_pi_supplier', self.env._('Buka Profil Pemasok'), {'search_default_partner_id': rec.partner_id.id}, operation='read')
 
     def action_verify(self):
         self._require_purchasing()

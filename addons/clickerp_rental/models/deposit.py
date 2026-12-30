@@ -2,6 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_money_control.models.statement_line import FINANCE
 
 from .rental import MONEY
@@ -42,7 +43,8 @@ class Rental(models.Model):
         if rental.deposit_state != 'waiting':
             raise UserError(self.env._('Deposit sewa ini sudah dicatat, atau sewanya tidak memakai deposit.'))
         if not rental.company_id.money_deposit_account_id:
-            raise UserError(self.env._('Akun titipan belum dipilih. Minta Manajer Keuangan mengisinya di Uang Masuk & Pengembalian ▸ Pengaturan.'))
+            raise guide_error(self.env, self.env._('Akun titipan belum dipilih. Isi di Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Pengaturan.'),
+                              'clickerp_money_control.action_setup_open', self.env._('Buka Pengaturan'))
         wizard = self.env['clickerp.rental.deposit'].create({'rental_id': self.id})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Catat Deposit Masuk'), 'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
 
@@ -59,7 +61,8 @@ class Rental(models.Model):
         payment.action_post()
         rental.deposit_payment_id = payment
         if not rental._deposit_line():
-            raise UserError(self.env._('Penerimaan di %s tidak membentuk jurnal. Isi akun perantaranya di Konfigurasi ▸ Jurnal ▸ Pembayaran Masuk.', journal.name))
+            raise guide_error(self.env, self.env._('Penerimaan di %s tidak membentuk jurnal. Isi akun perantaranya di jurnal itu, tab Pembayaran Masuk.', journal.name),
+                              'account.action_account_journal_form', self.env._('Buka Jurnalnya'), res_id=journal.id)
         return payment
 
     def action_return_deposit(self):
@@ -79,7 +82,8 @@ class Rental(models.Model):
                 rental.deposit_back_id = back
             return {'type': 'ir.actions.act_window', 'name': _('Pengembalian Deposit'), 'res_model': 'account.payment', 'res_id': back.id, 'view_mode': 'form', 'views': [(False, 'form')]}
         if self.env['clickerp.refund.request'].sudo()._limit(payment.move_id, partner) <= 0:
-            raise UserError(_('Deposit ini belum bisa diajukan: penerimaannya belum cocok dengan mutasi bank, atau pengembaliannya sudah diajukan. Cocokkan dulu di Rekonsiliasi, atau lihat Pengajuan Pengembalian.'))
+            raise guide_error(self.env, _('Deposit ini belum bisa diajukan: penerimaannya belum cocok dengan mutasi bank, atau pengembaliannya sudah diajukan. Cocokkan dulu di Akuntansi ▸ Rekonsiliasi, atau lihat Pengajuan Pengembalian.'),
+                              'clickerp_bank_reconcile.action_clickerp_bank_matching', _('Buka Rekonsiliasi'), operation='read')
         return {'type': 'ir.actions.act_window', 'name': _('Kembalikan Deposit'), 'res_model': 'clickerp.refund.new', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'context': {'default_partner_id': partner.id, 'default_source_move_id': payment.move_id.id, 'default_reason': _('Pengembalian deposit sewa %s', rental.name)}}
 

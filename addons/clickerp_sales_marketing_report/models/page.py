@@ -2,6 +2,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..lib import present, scoring
 from ..lib.metrics import ARCHETYPES, COST_KEYS, GROUPS, M
 from ..lib.numbers import D, group, percent, rupiah, short_money
@@ -100,7 +102,8 @@ class SalesReportPage(models.AbstractModel):
             return 'org', False
         team = access._teams()[:1]
         if not team:
-            raise AccessError(self.env._('Laporan tim untuk ketua tim penjualan. Hasil Anda sendiri ada di menu Scorecard Sales.'))
+            raise guide_error(self.env, self.env._('Laporan tim untuk ketua tim penjualan. Hasil Anda sendiri ada di Laporan Penjualan ▸ Scorecard Sales.'),
+                              'clickerp_sales_marketing_report.action_page_user', self.env._('Buka Scorecard Sales'), operation='read', kind=AccessError)
         return 'team', team.id
 
     @api.model
@@ -201,7 +204,7 @@ class SalesReportPage(models.AbstractModel):
         if locked and locked['revision']:
             out.append({'type': 'notice', 'tone': 'blue', 'icon': 'lock', 'title': f"Revisi {locked['revision']}", 'text': f"Alasan: {locked['reason']}" + ('' if locked['latest'] else ' Sudah ada revisi yang lebih baru.')})
         elif locked and not locked['latest']:
-            out.append({'type': 'notice', 'tone': 'amber', 'icon': 'lock', 'title': 'Versi lama', 'text': 'Laporan periode ini sudah direvisi. Buka periodenya dari menu Laporan Tim untuk melihat versi terbaru.'})
+            out.append({'type': 'notice', 'tone': 'amber', 'icon': 'lock', 'title': 'Versi lama', 'text': 'Laporan periode ini sudah direvisi. Buka periodenya di Laporan Penjualan ▸ Laporan Tim untuk melihat versi terbaru.'})
         if report.get('unlisted'):
             out.append({'type': 'notice', 'tone': 'amber', 'icon': 'info', 'title': 'Tidak tercatat di laporan terkunci', 'text': 'Saat periode ini dikunci belum ada kegiatan di sini. Angka berikut dihitung langsung.'})
         metrics = report['metrics']
@@ -216,7 +219,7 @@ class SalesReportPage(models.AbstractModel):
         target, rows = report['target'], []
         if not target['lines']:
             who = {'org': 'perusahaan', 'team': 'tim ini', 'user': 'sales ini'}[report['scope']['type']]
-            return [{'type': 'notice', 'tone': 'amber', 'icon': 'target', 'title': 'Belum ada target', 'text': f'Target {who} untuk periode ini belum diisi, jadi pencapaian dan skornya belum bisa dihitung. Isi di menu Target.'}]
+            return [{'type': 'notice', 'tone': 'amber', 'icon': 'target', 'title': 'Belum ada target', 'text': f'Target {who} untuk periode ini belum diisi, jadi pencapaian dan skornya belum bisa dihitung. Isi di Laporan Penjualan ▸ Target.'}]
         with_left = report['scope']['type'] == 'user' and not report['locked']      # isi laporan terkunci tidak berubah
         for line in target['lines']:
             unit_note = {'restricted': 'Perlu hak lihat biaya', **scoring.UNSCORED}.get(line['reason'], '')

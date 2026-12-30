@@ -12,6 +12,8 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import format_date
 from odoo.tools.date_utils import end_of, start_of
 
+from odoo.addons.clickerp_guide.navigation import guide_error, settings_error
+
 MANAGER = 'account.group_account_manager'
 DECIDED = ('validated', 'submitted')
 MONTHS = ('Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember')
@@ -95,7 +97,8 @@ class ClickerpClosing(models.Model):
     @api.constrains('kind', 'company_id')
     def _check_month_enabled(self):
         if any(c.kind == 'month' and not c.company_id.sudo().clickerp_month_closing for c in self):
-            raise ValidationError('Tutup bulan belum dinyalakan. Administrator menyalakannya di Pengaturan ▸ Penagihan ▸ Tutup Buku.')
+            raise settings_error(self.env, 'Tutup bulan belum dinyalakan. Nyalakan di Pengaturan ▸ Penagihan ▸ Tutup Buku.',
+                                 'account', 'clickerp_month_closing', 'Buka Tutup Buku', kind=ValidationError)
 
     def _check_manager(self):
         if not self.env.su and not self.env.user.has_group(MANAGER):
@@ -354,7 +357,8 @@ class ClickerpClosing(models.Model):
         ea = self.company_id.get_unaffected_earnings_account()
         journal = self.journal_id or self.env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', self.company_id.id)], limit=1)
         if not journal:
-            raise UserError('Tidak ada jurnal bertipe Lain-lain (general).')
+            raise guide_error(self.env, 'Belum ada jurnal bertipe Lain-lain. Tambahkan di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jurnal.',
+                              'account.action_account_journal_form', 'Buka Jurnal', {'default_type': 'general'}, operation='create')
         lines = [Command.create({'account_id': acc.id, 'debit': -bal if bal < 0 else 0.0, 'credit': bal if bal > 0 else 0.0, 'name': f'Penutupan {acc.display_name}'}) for acc, bal in rows]
         total = sum(b for _a, b in rows)
         lines.append(Command.create({'account_id': ea.id, 'debit': total if total > 0 else 0.0, 'credit': -total if total < 0 else 0.0, 'name': 'Alokasi laba/rugi ke laba ditahan'}))

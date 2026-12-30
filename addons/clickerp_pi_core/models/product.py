@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .util import brand_key, compact, internal, is_internal
 
 BLOCKED_STATES = ('candidate', 'under_review')
@@ -141,10 +143,11 @@ class ProductTemplate(models.Model):
             [('all_group_ids', 'in', group.id), ('share', '=', False), ('id', '>', 2)], limit=5)
         names = ', '.join(holders.mapped('name')) or self.env._('(belum ada yang ditunjuk; hubungi administrator sistem)')
         if self.has_access('create'):
-            raise AccessError(self.env._(
-                'Anda belum diizinkan membuat produk lewat jalur biasa. Usulkan produk baru lewat menu Kandidat Produk, '
+            raise guide_error(self.env, self.env._(
+                'Anda belum diizinkan membuat produk lewat jalur biasa. Usulkan produk baru di Produk Intelijen ▸ Produk ▸ Kandidat Produk, '
                 'atau minta orang yang berwenang: %(names)s. Izin ini diatur pada grup "PI — Boleh Membuat Produk Jalur Biasa".',
-                names=names))
+                names=names),
+                              'clickerp_pi_core.action_pi_candidates', self.env._('Buka Kandidat Produk'), operation='read', kind=AccessError)
         raise AccessError(self.env._(
             'Anda belum diizinkan membuat produk. Minta Staf Pembelian mengusulkannya sebagai kandidat, atau minta orang yang berwenang: %(names)s. '
             'Izin ini diatur pada grup "PI — Boleh Membuat Produk Jalur Biasa".', names=names))

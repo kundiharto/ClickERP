@@ -7,6 +7,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 KEYS = {'match_requested_key', 'match_approved_key'}
 
 
@@ -21,12 +23,14 @@ class AccountMove(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if not self.env.su and any(KEYS & set(vals) for vals in vals_list):
-            raise AccessError(self.env._('Pengecualian pencocokan hanya bisa diberikan lewat Persetujuan.'))
+            raise guide_error(self.env, self.env._('Pengecualian pencocokan hanya bisa diberikan lewat Persetujuan.'),
+                              'clickerp_approvals.action_request_mine', self.env._('Buka Permintaan Saya'), operation='read', kind=AccessError)
         return super().create(vals_list)
 
     def write(self, vals):
         if not self.env.su and KEYS & set(vals):
-            raise AccessError(self.env._('Pengecualian pencocokan hanya bisa diberikan lewat Persetujuan.'))
+            raise guide_error(self.env, self.env._('Pengecualian pencocokan hanya bisa diberikan lewat Persetujuan.'),
+                              'clickerp_approvals.action_request_mine', self.env._('Buka Permintaan Saya'), operation='read', kind=AccessError)
         return super().write(vals)
 
     def _match_key(self):
@@ -76,7 +80,8 @@ class AccountMove(models.Model):
         rows = category._approvers_for(self.env.user, self.env.user, self.company_id) if category else []
         mine = [row for row in rows if row['user_id'] == self.env.uid]   # masih penyetuju karena tidak punya atasan
         if gate and not category.approver_ids and not category.manager_approval:
-            raise UserError(self.env._('Penyetuju pengecualian belum diisi. Minta admin mengisinya di Persetujuan ▸ Konfigurasi, kategori “%s”.', category.name))
+            raise guide_error(self.env, self.env._('Penyetuju pengecualian belum diisi. Isi pada kategori “%s” di Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan.', category.name),
+                              'clickerp_approvals.action_category', self.env._('Buka Kategori Persetujuan'), res_id=category.id)
         if mine and (len(mine) == len(rows) or mine[0]['required']):
             raise UserError(self.env._('Anda sendiri penyetujunya dan belum punya atasan di data karyawan, jadi pengecualian ini harus diajukan oleh rekan lain.'))
         action = super().action_request_approval()

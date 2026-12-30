@@ -3,11 +3,14 @@ import io
 import json
 import logging
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import formatLang
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+from odoo.addons.clickerp_guide.navigation import settings_error
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact, normalize_tax_id
 from odoo.addons.clickerp_smartfill.models.parsers import hasil
 
@@ -249,7 +252,8 @@ class AccountMove(models.Model):
             if m.move_type != 'in_invoice' or m.state != 'draft':
                 raise UserError('Digitalisasi hanya untuk tagihan vendor berstatus Draf.')
             if m.company_id.clickerp_digitize_mode == 'no':
-                raise UserError('Digitalisasi dokumen dinonaktifkan di Pengaturan Akuntansi.')
+                raise settings_error(self.env, 'Digitalisasi dokumen dimatikan. Nyalakan di Pengaturan ▸ Penagihan.',
+                                     'account', button='Buka Pengaturan')
             att = m._clickerp_pick_attachment()
             if not att:
                 raise UserError('Lampirkan PDF atau gambar tagihan terlebih dahulu.')
@@ -272,7 +276,7 @@ class AccountMove(models.Model):
                 partner.clickerp_unchanged_count += 1
                 if partner.clickerp_autopost == 'ask' and partner.clickerp_unchanged_count == THRESHOLD:
                     m.activity_schedule('mail.mail_activity_data_todo', summary='Aktifkan posting otomatis?',
-                                        note=f'{partner.name}: {THRESHOLD} tagihan berturut-turut divalidasi tanpa perubahan. Setel “Posting Otomatis Tagihan” ke Selalu pada kartu mitra bila ingin.',
+                                        note=Markup('<p>%s</p>') % Markup('%s: %s tagihan berturut-turut divalidasi tanpa perubahan. Setel “Posting Otomatis Tagihan” ke Selalu di kontaknya bila ingin.') % (partner._get_html_link(), THRESHOLD),
                                         user_id=self.env.user.id)
             else:
                 partner.clickerp_unchanged_count = 0

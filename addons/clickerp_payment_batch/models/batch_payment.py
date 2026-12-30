@@ -9,6 +9,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import BinaryBytes
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_smartfill.lib.identifiers import compact
 
 EPS = 0.005
@@ -167,9 +168,10 @@ class AccountBatchPayment(models.Model):
         for b in self:
             missing = b.payment_ids.filtered(lambda p: not p.partner_bank_id.account_number)
             if missing:
-                raise UserError(self.env._('Rekening bank penerima ini belum ada: %s. Isi rekeningnya di kontak penerima, lalu klik Validasi lagi. '
+                raise guide_error(self.env, self.env._('Rekening bank penerima ini belum ada: %s. Isi rekeningnya di kontak penerima, lalu klik Validasi lagi. '
                                            'Bila rekeningnya lebih dari satu, pilih di pembayarannya.',
-                                           ', '.join(f'{p.partner_id.display_name or "-"} ({p.name or f"#{p.id}"})' for p in missing)))
+                                           ', '.join(f'{p.partner_id.display_name or "-"} ({p.name or f"#{p.id}"})' for p in missing)),
+                                  'base.action_partner_form', self.env._('Buka Kontaknya'), res_id=missing[0].commercial_partner_id.id, record=b)
 
     def _check_not_paid_out(self):
         for b in self.filtered(lambda x: x.batch_type == 'outbound'):

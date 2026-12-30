@@ -1,6 +1,8 @@
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .res_partner import digits
 
 
@@ -100,20 +102,23 @@ class AccountMove(models.Model):
                 continue
             who = f'{move.display_name}, {move.commercial_partner_id.display_name}'
             if move.is_sale_document():
-                raise UserError(self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN-nya tidak akan terhitung di masa mana pun. '
-                                           'Pakai tanggal di masa yang masih terbuka, atau minta Administrator Pajak membuka kembali masanya.',
-                                           m=who, p=period.name))
-            raise UserError(self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN masukannya tidak akan dikreditkan di masa mana pun. '
+                raise guide_error(self.env, self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN-nya tidak akan terhitung di masa mana pun. '
+                                           'Pakai tanggal di masa yang masih terbuka. Bila masanya memang perlu dibuka lagi, buka di Masa PPN.',
+                                           m=who, p=period.name),
+                                  'clickerp_l10n_id_tax.action_tax_vat_period', self.env._('Buka Masa PPN'), res_id=period.id, record=self[:1])
+            raise guide_error(self.env, self.env._('%(m)s bertanggal di %(p)s yang sudah ditutup, jadi PPN masukannya tidak akan dikreditkan di masa mana pun. '
                                        'Isi Tanggal Faktur Pajak dengan masa yang masih terbuka, pilih “Tidak dapat dikreditkan”, '
-                                       'atau minta Administrator Pajak membuka kembali masanya.', m=who, p=period.name))
+                                       'atau buka kembali masanya di Masa PPN.', m=who, p=period.name),
+                              'clickerp_l10n_id_tax.action_tax_vat_period', self.env._('Buka Masa PPN'), res_id=period.id, record=self[:1])
 
     def _clickerp_check_reported(self):
         """Dokumen yang PPN-nya sudah dihitung di masa tertutup tidak boleh ditarik kembali: angkanya sudah dilaporkan."""
         line = self.env['clickerp.tax.vat.line']._settled(self)[:1]
         if line:
-            raise UserError(self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi tidak bisa dikembalikan ke draf atau dibatalkan. '
-                                       'Buat nota kredit di masa yang masih terbuka, atau minta Administrator Pajak membuka kembali masanya.',
-                                       m=line.move_id.display_name, p=line.period_id.name))
+            raise guide_error(self.env, self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi tidak bisa dikembalikan ke draf atau dibatalkan. '
+                                       'Buat nota kredit di masa yang masih terbuka, atau buka kembali masanya di Masa PPN.',
+                                       m=line.move_id.display_name, p=line.period_id.name),
+                              'clickerp_l10n_id_tax.action_tax_vat_period', self.env._('Buka Masa PPN'), res_id=line.period_id.id, record=line.move_id)
 
     def _clickerp_check_closed_vat(self, vals):
         """Faktur yang sudah dihitung di Masa PPN tertutup tidak boleh pindah masa atau berubah status kreditnya."""
@@ -128,9 +133,10 @@ class AccountMove(models.Model):
             if line.direction == 'in' and 'clickerp_credit_status' in vals:
                 recredited = vals['clickerp_credit_status'] != move.clickerp_credit_status
             if moved or recredited:
-                raise UserError(self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi masa dan status kreditnya tidak bisa diubah. '
-                                           'Minta Administrator Pajak membuka kembali masanya bila memang perlu dibetulkan.',
-                                           m=move.display_name, p=period.name))
+                raise guide_error(self.env, self.env._('%(m)s sudah dihitung di %(p)s yang ditutup, jadi masa dan status kreditnya tidak bisa diubah. '
+                                           'Bila memang perlu dibetulkan, buka kembali masanya di Masa PPN.',
+                                           m=move.display_name, p=period.name),
+                                  'clickerp_l10n_id_tax.action_tax_vat_period', self.env._('Buka Masa PPN'), res_id=period.id, record=move)
 
     def action_view_withholdings(self):
         self.ensure_one()

@@ -4,6 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Command
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 RELEASE = object()   # penanda di memori; konteks dari peramban atau RPC berupa JSON sehingga tidak bisa menirunya
 MANAGER = 'clickerp_quality.group_quality_manager'
 FAIL_FIELDS = {'fail_action', 'fail_qty', 'fail_reason', 'fail_user_id', 'released_qty'}
@@ -425,7 +427,8 @@ class StockMoveLine(models.Model):
                 lambda l: l.location_id in quarantines and l.location_dest_id not in quarantines
                 and l.location_dest_id.usage in ('internal', 'transit', 'customer', 'production') and l.quantity > 0)
             if leaving:
-                raise UserError(self.env._(
-                    '%s masih di karantina karena gagal pemeriksaan mutu. Manajer Mutu dapat melepasnya dari Peringatan Mutu lewat “Lepas dari Karantina”. '
-                    'Retur ke pemasok dan barang rusak tidak ditahan.', ', '.join(leaving.product_id.mapped('display_name'))))
+                raise guide_error(self.env, self.env._(
+                    '%s masih di karantina karena gagal pemeriksaan mutu. Manajer Mutu dapat melepasnya dari Mutu ▸ Kontrol ▸ Peringatan Mutu lewat “Lepas dari Karantina”. '
+                    'Retur ke pemasok dan barang rusak tidak ditahan.', ', '.join(leaving.product_id.mapped('display_name'))),
+                                  'clickerp_quality.action_quality_alert', self.env._('Buka Peringatan Mutu'))
         return super()._action_done()

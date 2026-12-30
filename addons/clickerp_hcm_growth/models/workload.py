@@ -4,9 +4,9 @@ Setiap faktor bernilai 0 sampai 100 atau None (tidak tersedia). Yang tidak terse
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_hcm.lib.text import plain
 
 from .policy import LOAD
@@ -171,7 +171,8 @@ class HcmWorkloadSignal(models.Model):
         for row in self.sudo():
             manager = row.employee_id.parent_id.user_id
             if not manager:
-                raise UserError(self.env._('Atasan %s belum diisi atau belum punya akun.', row.employee_id.name))
+                raise guide_error(self.env, self.env._('Atasan %s belum diisi atau belum punya akun. Lengkapi di data karyawannya.', row.employee_id.name),
+                                  'hr.open_view_employee_list_my', self.env._('Buka Data Karyawan'), res_id=row.employee_id.id)
             row.employee_id.activity_schedule('mail.mail_activity_data_todo', user_id=manager.id, date_deadline=fields.Date.add(fields.Date.context_today(self), days=3),
                                               summary=self.env._('Tinjau beban kerja %s', row.employee_id.name), note=row.advice or '')
         return True

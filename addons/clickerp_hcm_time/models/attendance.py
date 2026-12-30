@@ -3,6 +3,8 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..lib.geo import distance
 
 NOW = timedelta(minutes=2)      # selisih wajar antara menekan tombol dan tersimpan
@@ -107,7 +109,8 @@ class HrEmployee(models.Model):
             status, area, meters = person._hcm_locate(policy, *((geo.get('latitude'), geo.get('longitude')) if agreed else (None, None)))
             if policy.area_rule == 'block' and status != 'inside':
                 if not agreed:
-                    raise UserError(self.env._('Absen dicocokkan dengan tempat kerja. Setujui dulu pencatatan lokasi di Kepegawaian Saya, lalu coba lagi.'))
+                    raise guide_error(self.env, self.env._('Absen dicocokkan dengan tempat kerja. Setujui dulu pencatatan lokasi di Kepegawaian Saya, lalu coba lagi.'),
+                                      'clickerp_hcm.action_my_space', self.env._('Buka Kepegawaian Saya'), operation='read')
                 if status == 'unknown':
                     raise UserError(self.env._('Lokasi Anda tidak terbaca. Izinkan peramban memakai lokasi, lalu coba lagi. Bila tetap gagal, buat Koreksi Absensi.'))
                 raise UserError(self.env._('Anda berada sekitar %(meters)s meter dari %(place)s, di luar area absen. Bila sedang bertugas di luar, buat Koreksi Absensi.', meters=meters, place=area.name))

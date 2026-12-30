@@ -1,6 +1,8 @@
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 ROUTE = 'stock_dropshipping.route_drop_shipping'
 
 
@@ -101,7 +103,8 @@ class SaleOrder(models.Model):
             lines = order.order_line.filtered(lambda l: l.direct_ship and l.product_id)
             blank = lines.filtered(lambda l: not l._direct_sellers())
             if blank:
-                raise UserError(self.env._('%s belum punya pemasok, jadi belum bisa dikirim langsung. Minta Pembelian mengisi pemasoknya di produk.', blank[0].product_id.display_name))
+                raise guide_error(self.env, self.env._('%s belum punya pemasok, jadi belum bisa dikirim langsung. Isi pemasoknya di produk itu.', blank[0].product_id.display_name),
+                                  'product.product_template_action_all', self.env._('Buka Produknya'), res_id=blank[0].product_id.product_tmpl_id.id, record=order)
         res = super().action_confirm()
         self.sudo().order_line.filtered('direct_ship')._sync_supply()       # PO-nya baru saja disiapkan
         return res

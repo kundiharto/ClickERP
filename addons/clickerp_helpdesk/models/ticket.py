@@ -10,6 +10,7 @@ from odoo.tools import SQL, html_escape
 from odoo.tools.sql import escape_psql
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 PRIORITIES = [('0', 'Rendah'), ('1', 'Penting'), ('2', 'Tinggi'), ('3', 'Mendesak')]
 URGENT = re.compile(r'\b(?:urgent|mendesak|darurat|emergency)\b', re.I)
@@ -342,7 +343,8 @@ class HelpdeskTicket(models.Model):
         for rec in self:
             stage = rec.team_id._close_stage()
             if not stage:
-                raise UserError(self.env._('Tim "%s" belum punya tahap penutup (terlipat).', rec.team_id.name))
+                raise guide_error(self.env, self.env._('Tim "%s" belum punya tahap penutup. Tandai satu tahap sebagai terlipat di Helpdesk ▸ Konfigurasi ▸ Tahap.', rec.team_id.name),
+                                  'clickerp_helpdesk.action_stage', self.env._('Buka Tahap'), {'default_team_ids': rec.team_id.ids}, record=rec)
             rec.stage_id = stage
         return True
 

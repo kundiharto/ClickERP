@@ -8,6 +8,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.sql import escape_like_value
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 
 MODES = [('off', 'Diisi sendiri'), ('order', 'Saat penawaran pertamanya dibuat'), ('contact', 'Saat dicatat sebagai pelanggan')]
@@ -90,7 +91,8 @@ class SaleControl(models.Model):
             code = f'{self.code_prefix or ""}{int(self._code_sequence().next_by_id()):0{self.code_digits}d}'
             if code.lower() not in taken if taken is not None else not Partner.search_count([('ref', '=ilike', escape_like_value(code))], limit=1):
                 return code
-        raise UserError(self.env._('Seribu nomor berturut-turut sudah terpakai. Naikkan Nomor Berikutnya di Kendali Penjualan.'))
+        raise guide_error(self.env, self.env._('Seribu nomor berturut-turut sudah terpakai. Naikkan Nomor Berikutnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.'),
+                          'clickerp_sale_control.action_control_current', self.env._('Buka Kendali Penjualan'))
 
     def _code_assign(self, partners):
         for partner in partners.sudo().commercial_partner_id.filtered(lambda p: not (p.ref or '').strip()):

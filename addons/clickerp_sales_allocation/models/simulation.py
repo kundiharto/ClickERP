@@ -8,6 +8,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import pi_timezone
 
 from ..lib import queue, replay
@@ -95,7 +96,8 @@ class AllocationSimulation(models.TransientModel):
         if not asks:
             raise UserError(self.env._('Tidak ada Inquiry pelanggan pada rentang ini.'))
         if not people:
-            raise UserError(self.env._('Belum ada sales yang menerima prospek. Periksa di Laporan Penjualan ▸ Performa dan Beban.'))
+            raise guide_error(self.env, self.env._('Belum ada sales yang menerima prospek. Periksa di Laporan Penjualan ▸ Performa dan Beban.'),
+                              'clickerp_sales_allocation.action_capacity', self.env._('Buka Performa dan Beban'), operation='read')
         return asks, others, people
 
     def _replay(self, asks, others, people, settings):

@@ -172,7 +172,7 @@ class TestBadDebt(AccountTestInvoicingCommon):
     def test_account_is_chosen_once_and_never_created(self):
         self.company.clickerp_bad_debt_account_id = False
         before = self.env['account.account'].search_count([])
-        with self.assertRaisesRegex(UserError, 'Pengaturan'):
+        with self.assertRaisesRegex(UserError, 'belum dipilih'):
             self._ask(self._invoice())
         self.assertEqual(self.env['account.account'].search_count([]), before)
         named = self.expense.copy({'name': 'Beban Piutang Tak Tertagih', 'code': '699802'})

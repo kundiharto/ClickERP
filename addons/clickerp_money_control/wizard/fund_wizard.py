@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..models.fund_case import BASIS, TODO
 
 
@@ -27,7 +29,8 @@ class FundOwner(models.TransientModel):
         if self.basis in ('proof', 'other') and not note:
             raise UserError(self.env._('Tulis buktinya, misalnya nomor referensi di bukti transfer.'))
         if case.partner_id and case.partner_id != self.partner_id and case._booked():
-            raise UserError(self.env._('Uangnya sudah dibukukan atas nama %s. Batalkan dulu pencocokannya di Rekonsiliasi.', case.partner_id.name))
+            raise guide_error(self.env, self.env._('Uangnya sudah dibukukan atas nama %s. Batalkan dulu pencocokannya di Akuntansi ▸ Rekonsiliasi.', case.partner_id.name),
+                              'clickerp_bank_reconcile.action_clickerp_bank_matching', self.env._('Buka Rekonsiliasi'), operation='read')
         before = case.partner_id.name or ''
         case._own(self.partner_id, self.basis, note)
         case._event('owner_confirmed', self.partner_id.display_name, before=before, basis=self.basis, note=note, treatment=self.treatment)
@@ -37,7 +40,8 @@ class FundOwner(models.TransientModel):
         if self.treatment == 'deposit':
             account = case.company_id.sudo().money_deposit_account_id
             if not account:
-                raise UserError(self.env._('Akun titipan belum dipilih. Minta Manajer Keuangan mengisinya di Uang Masuk & Pengembalian ▸ Pengaturan.'))
+                raise guide_error(self.env, self.env._('Akun titipan belum dipilih. Isi di Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Pengaturan.'),
+                                  'clickerp_money_control.action_setup_open', self.env._('Buka Pengaturan'))
             case._book(account, self.env._('Titipan %s', case.name))
         elif self.treatment == 'credit':
             case._book(self.partner_id.with_company(case.company_id).property_account_receivable_id, self.env._('Kredit pelanggan %s', case.name))

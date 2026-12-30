@@ -4,6 +4,8 @@ Yang dibuat hanya draf dengan jumlah saran. Batas minimum, batas maksimum, dan p
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error, settings_error
+
 PARAMETER = 'clickerp_roles.buyer_reorder'
 
 
@@ -49,7 +51,8 @@ class StockWarehouseOrderpoint(models.Model):
     def action_buyer_reorder(self):
         """Buat draf permintaan pembelian sejumlah saran. Barang dari pemasok yang sama masuk ke satu draf."""
         if not self._may_reorder():
-            raise AccessError(self.env._('Memesan ulang stok diserahkan ke pengelola stok. Pengaturannya di Pembelian > Konfigurasi > Pengaturan.'))
+            raise settings_error(self.env, self.env._('Memesan ulang stok diserahkan ke pengelola stok. Pengaturannya di Pengaturan ▸ Pembelian.'),
+                                 'purchase', 'clickerp_buyer_reorder', self.env._('Buka Pengaturan'), kind=AccessError)
         self.check_access('read')
         bought = self.filtered(lambda point: point._is_bought())
         if not bought:
@@ -59,7 +62,8 @@ class StockWarehouseOrderpoint(models.Model):
             raise UserError(self.env._('Stoknya sudah cukup, atau permintaan pembeliannya sudah dibuat.'))
         missing = points.filtered(lambda point: not point.effective_vendor_id)
         if missing:
-            raise UserError(self.env._('Pemasok belum diisi di data produk: %s.', ', '.join(missing.product_id.mapped('display_name'))))
+            raise guide_error(self.env, self.env._('Pemasok belum diisi di data produk: %s.', ', '.join(missing.product_id.mapped('display_name'))),
+                              'product.product_template_action_all', self.env._('Buka Produknya'), res_id=missing.product_id[:1].product_tmpl_id.id)
         # sudo: titik pesannya hanya dibaca Pembelian. Pemesannya tetap pengguna ini.
         self.env.flush_all()
         before, products = self.env.cr.now(), points.product_id        # titik buatan sistem dihapus sesudah dipesan, jadi ordernya dicari lewat barangnya

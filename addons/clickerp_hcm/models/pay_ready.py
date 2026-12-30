@@ -4,6 +4,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_payroll_id.models.hr_version import PTKP_STATUS
 
 from .secret_char import SecretChar
@@ -79,7 +80,8 @@ class HrEmployee(models.Model):
         if not task:
             maker = self.env['hcm.policy']._for(person.company_id)._account_maker()
             if not maker:
-                raise UserError(_('Belum ada yang bisa membuatkan akun. Isi Pembuat Akun di Kebijakan SDM, tab Masuk Kerja.'))
+                raise guide_error(self.env, _('Belum ada yang bisa membuatkan akun. Isi Pembuat Akun di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM, tab Masuk Kerja.'),
+                                  'clickerp_hcm.action_policy', _('Buka Kebijakan SDM'))
             task = person.activity_schedule('mail.mail_activity_data_todo', user_id=maker.id, technical_usage='hcm_account', summary=_(
                 'Buatkan akun untuk %(name)s (%(email)s), jabatan %(job)s.', name=person.name, email=person.work_email, job=person.job_id.name or '-'))
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {

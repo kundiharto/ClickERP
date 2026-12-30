@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 
 class PettyCount(models.Model):
     """Hitungan uang di laci. Selisihnya dibukukan, dan yang di atas batas disetujui orang lain."""
@@ -88,7 +90,8 @@ class PettyCount(models.Model):
         journal = self.journal_id
         account = journal.loss_account_id if self.difference < 0 else journal.profit_account_id
         if not account:
-            raise UserError(self.env._('Akun selisih kas belum diisi. Buka Konfigurasi ▸ Jurnal ▸ %s, lalu isi Akun Laba dan Akun Rugi.', journal.name))
+            raise guide_error(self.env, self.env._('Akun selisih kas belum diisi. Isi Akun Laba dan Akun Rugi di jurnal %s.', journal.name),
+                              'account.action_account_journal_form', self.env._('Buka Jurnalnya'), res_id=journal.id)
         line = journal._petty_record(self.date, self.env._('Selisih hitung laci: %s', self.reason.strip()), self.difference, account)
         self.sudo().write({'state': 'done', 'move_id': line.move_id.id})
         self.sudo().activity_ids.unlink()

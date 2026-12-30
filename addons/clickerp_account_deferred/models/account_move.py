@@ -3,6 +3,8 @@ from dateutil.relativedelta import relativedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 from .spread import month_end, remaining_after, spread
 
 EXPENSE_TYPES = ('expense', 'expense_direct_cost', 'expense_depreciation', 'expense_other')
@@ -68,7 +70,8 @@ class AccountMove(models.Model):
         cfg = {'journal': c[f'deferred_{kind}_journal_id'], 'account': c[f'deferred_{kind}_account_id'],
                'generate': c[f'generate_deferred_{kind}_entries_method'], 'method': c[f'deferred_{kind}_amount_computation_method']}
         if not cfg['journal'] or not cfg['account']:
-            raise UserError(f'Atur jurnal dan akun penangguhan {"pengeluaran" if kind == "expense" else "pendapatan"} di Akuntansi ‣ Konfigurasi ‣ Pengaturan.')
+            raise settings_error(self.env, f'Atur jurnal dan akun penangguhan {"pengeluaran" if kind == "expense" else "pendapatan"} di Pengaturan ▸ Penagihan ▸ Pendapatan dan Beban Ditangguhkan.',
+                                 'account', button='Buka Pengaturan')
         return cfg
 
     def _clickerp_deferred_lines(self):

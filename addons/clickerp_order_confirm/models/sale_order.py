@@ -10,6 +10,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_repr, format_amount
 
+from odoo.addons.clickerp_guide.navigation import guide_error, guide_toast
 from odoo.addons.clickerp_pi_core.models.util import internal
 
 from .confirmation import ACTIVE, VALID
@@ -190,7 +191,8 @@ class SaleOrder(models.Model):
         self.ensure_one()
         self.check_access('read')
         if not self.env['clickerp.sale.control']._confirm_is_handler(self.env.user, self.company_id):
-            raise AccessError(self.env._('Hanya petugas Konfirmasi Order yang dapat melakukan ini. Petugasnya diatur di Kendali Penjualan.'))
+            raise guide_error(self.env, self.env._('Hanya petugas Konfirmasi Order yang dapat melakukan ini. Petugasnya diatur di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.'),
+                              'clickerp_sale_control.action_control_current', self.env._('Buka Kendali Penjualan'), record=self, kind=AccessError)
 
     def action_order_confirm_request(self):
         """Minta Penagihan: sales menyatakan pelanggan jadi memesan. Draf ditandai terkirim supaya isinya terkunci sejak diperiksa."""
@@ -210,10 +212,11 @@ class SaleOrder(models.Model):
         if self.env['clickerp.sale.control']._confirm_is_handler(self.env.user, self.company_id):
             return self.action_order_confirm_send()
         names = ', '.join(self.env['clickerp.sale.control']._confirm_handlers(record.company_id).mapped('name')[:3])
-        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
-            'type': 'success' if names else 'warning',
-            'message': self.env._('Permintaan masuk ke %s.', names) if names else self.env._('Permintaan tercatat, tetapi belum ada petugasnya. Minta Administrator memilih petugas di Kendali Penjualan.'),
-            'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+        reload = {'type': 'ir.actions.client', 'tag': 'soft_reload'}
+        if not names:
+            return guide_toast(self.env, self.env._('Permintaan tercatat, tetapi belum ada petugasnya. Administrator memilihnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.'),
+                               'clickerp_sale_control.action_control_current', self.env._('Buka Kendali Penjualan'), type='warning', next=reload)
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {'type': 'success', 'message': self.env._('Permintaan masuk ke %s.', names), 'next': reload}}
 
     def action_order_confirm_send(self):
         self._order_confirm_check_handler()

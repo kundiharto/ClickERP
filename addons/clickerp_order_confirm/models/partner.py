@@ -2,6 +2,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_FIELDS
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 WRITE_DENIED_FIELDS.setdefault('res.partner', set()).add('order_confirm_exempt')
 
@@ -22,7 +23,8 @@ class ResPartner(models.Model):
             value = partner.sudo().order_confirm_exempt
             owner = partner.sudo().commercial_partner_id
             if value != before.get(partner.id, False) and not (owner != partner and value == owner.order_confirm_exempt):
-                raise AccessError(self.env._('“Tanpa Konfirmasi Order” hanya dapat diubah oleh penyetuju yang ditunjuk di Kendali Penjualan.'))
+                raise guide_error(self.env, self.env._('“Tanpa Konfirmasi Order” hanya dapat diubah oleh penyetuju yang ditunjuk di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.'),
+                                  'clickerp_sale_control.action_control_current', self.env._('Buka Kendali Penjualan'), record=partner, kind=AccessError)
 
     @api.model_create_multi
     def create(self, vals_list):

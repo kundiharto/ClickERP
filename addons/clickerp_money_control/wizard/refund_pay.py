@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error, guide_toast
+
 
 class RefundConfirm(models.TransientModel):
     """Yang dilihat pelaksana saat mentransfer: ke mana, berapa, dan berita transfernya. Setelah terkirim, ia mengisi referensi dan buktinya di sini juga."""
@@ -74,15 +76,15 @@ class RefundConfirm(models.TransientModel):
         """Dibayar lewat berkas bank: pembayarannya dibukukan sekarang, lalu dimasukkan ke Pembayaran Batch."""
         attempts = self._mine()
         if attempts.sudo().payment_id:
-            raise UserError(self.env._('Pembayaran ini sudah dibukukan. Masukkan ke Pembayaran Batch, lalu konfirmasi setelah berkasnya diproses bank.'))
+            raise guide_error(self.env, self.env._('Pembayaran ini sudah dibukukan. Masukkan ke Vendor ▸ Pembayaran Batch, lalu konfirmasi setelah berkasnya diproses bank.'),
+                              'clickerp_payment_batch.action_batch_payment_outbound', self.env._('Buka Pembayaran Batch'), operation='read')
         self._use_journal(attempts)
         for attempt in attempts:
             payment = attempt._book(fields.Date.context_today(self), attempt._bank_account())
             attempt.sudo().request_id.with_env(self.env)._event('refund_paying', self.env._('Lewat berkas bank, pembayaran %s', payment.name))
-        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
-            'type': 'success', 'sticky': True, 'title': self.env._('Siap dimasukkan ke berkas bank'),
-            'message': self.env._('Buka daftar Pembayaran, pilih pembayarannya, lalu Tindakan ▸ Buat pembayaran batch. Setelah bank memprosesnya, klik “Konfirmasi Pengembalian” di batch itu.'),
-            'next': {'type': 'ir.actions.act_window_close'}}}
+        return guide_toast(self.env, self.env._('Pilih pembayarannya di daftar Pembayaran, lalu klik Tindakan dan “Buat pembayaran batch”. Setelah bank memprosesnya, klik “Konfirmasi Pengembalian” di batch itu.'),
+                           'account.action_account_payments', self.env._('Buka Pembayaran'), sticky=True, title=self.env._('Siap dimasukkan ke berkas bank'),
+                           next={'type': 'ir.actions.act_window_close'})
 
 
 class RefundFail(models.TransientModel):

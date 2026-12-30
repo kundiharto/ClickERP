@@ -110,6 +110,7 @@ class TestCurrencyFeed(TransactionCase):
             Feed.create({'company_id': branch.id})
 
     def test_07_switching_off_stops_the_schedule(self):
+        self.env['clickerp.currency.feed']._ensure_feeds()        # perusahaan lain di database ini boleh belum punya pengaturan
         self.env['clickerp.currency.feed'].search([]).enabled = False
         self.assertEqual(self.feed.state, 'off')
         with patch.object(sources, 'cross_rates', side_effect=AssertionError('tidak boleh dipanggil')) as call:

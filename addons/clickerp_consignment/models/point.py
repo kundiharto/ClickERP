@@ -7,6 +7,8 @@ from odoo import api, fields, models, tools
 from odoo.exceptions import UserError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 _logger = logging.getLogger(__name__)
 MONEY = 'sales_team.group_sale_salesman,account.group_account_readonly,account.group_account_invoice'      # gudang tidak melihat harga
 MANAGER = 'sales_team.group_sale_manager'
@@ -76,7 +78,8 @@ class ConsignPoint(models.Model):
         points = super().create(vals_list)
         for point in points:
             if not point.company_id.sudo().consign_out:
-                raise UserError(self.env._('Titip jual ke pelanggan belum dinyalakan di perusahaan ini. Administrator menyalakannya di Pengaturan ▸ Inventaris ▸ Titip Jual.'))
+                raise settings_error(self.env, self.env._('Titip jual ke pelanggan belum dinyalakan di perusahaan ini. Nyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.'),
+                                     'stock', 'consign_out', self.env._('Buka Titip Jual'))
             point.sudo().location_id = point._make_location()
         return points
 

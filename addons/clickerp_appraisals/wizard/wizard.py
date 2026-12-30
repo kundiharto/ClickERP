@@ -4,6 +4,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 
 class AppraisalCampaign(models.TransientModel):
     _name = 'hr.appraisal.campaign'
@@ -178,7 +180,8 @@ class AppraisalFeedbackWizard(models.TransientModel):
         if self.appraisal_id.state == 'draft':
             raise UserError(self.env._('Konfirmasi appraisal terlebih dahulu sebelum meminta umpan balik.'))
         if not self.appraisal_id.company_id.sudo().appraisal_360:
-            raise UserError(self.env._('Aktifkan Umpan Balik 360 di Konfigurasi ▸ Pengaturan.'))
+            raise guide_error(self.env, self.env._('Aktifkan Umpan Balik 360 di Appraisal ▸ Konfigurasi ▸ Pengaturan.'),
+                              'clickerp_appraisals.action_settings', self.env._('Buka Pengaturan Appraisal'))
         survey = self.survey_id.sudo()
         limit = self.deadline or self.appraisal_id.date_close
         deadline = fields.Datetime.to_datetime(limit) + relativedelta(hours=23, minutes=59) if limit else False

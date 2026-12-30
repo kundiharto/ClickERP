@@ -4,6 +4,8 @@ Batas yang sebenarnya ada di security/. Keterangan di sini hanya menjelaskannya 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 SALES_OWNED = "Dokumen ini dipegang %s. Anda bisa membaca, berkomentar, dan menyalinnya, tetapi perubahan dilakukan pemegangnya atau Admin Penjualan."
 
 OPTIONAL_APPS = [(('repair.order', 'repair.service.line', 'repair.tags'), ('repair.menu_repair_order', 'repair.repair_order_menu'))]
@@ -138,7 +140,8 @@ class StockPicking(models.Model):
 
     def button_validate(self):
         if not self._clickerp_may_validate():
-            raise AccessError(self.env._('Barang masuk dan keluar divalidasi oleh Staf Gudang. Bila Anda juga bertugas di gudang, minta Administrator menambahkan peran Staf Gudang.'))
+            raise guide_error(self.env, self.env._('Barang masuk dan keluar divalidasi oleh Staf Gudang. Bila Anda juga bertugas di gudang, peran Staf Gudang ditambahkan di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'), record=self[:1], kind=AccessError)
         return super().button_validate()
 
 

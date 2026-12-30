@@ -11,6 +11,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 LIMIT = 5       # batas terkecil, tidak bisa diturunkan dari pengaturan
 SCALE = {'1': 'Sangat tidak setuju', '2': 'Tidak setuju', '3': 'Biasa saja', '4': 'Setuju', '5': 'Sangat setuju'}
 STARTERS = ['Saya tahu apa yang diharapkan dari pekerjaan saya.', 'Beban kerja saya wajar.', 'Atasan saya mendengarkan bila ada masalah.', 'Saya bersedia menyarankan perusahaan ini kepada teman.']
@@ -216,7 +218,8 @@ class HcmPulse(models.Model):
         """Draf ringkasan. Hanya komentar yang memang sudah boleh dibaca pemakainya, dan hanya bila cukup banyak."""
         self.ensure_one()
         if not self.can_read_comment:
-            raise AccessError(self.env._('Komentar survei dibaca orang yang ditunjuk di Kebijakan SDM.'))
+            raise guide_error(self.env, self.env._('Komentar survei dibaca orang yang ditunjuk di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                              'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'), record=self, kind=AccessError)
         texts = self._comments()
         if len(texts) < self.min_group:
             raise UserError(self.env._('Komentarnya kurang dari %s, jadi tidak diringkas.', self.min_group))

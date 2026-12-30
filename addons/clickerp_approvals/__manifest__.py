@@ -6,7 +6,7 @@
     'category': 'Human Resources/Approvals',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['hr', 'product', 'purchase', 'mail'],
+    'depends': ['hr', 'product', 'purchase', 'mail', 'clickerp_guide'],
     'data': [
         'security/approval_security.xml',
         'security/ir.access.csv',

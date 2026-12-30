@@ -12,6 +12,8 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_round
 from odoo.tools.misc import format_date, formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 EDITOR = 'clickerp_payroll.group_payroll_manager'
 CATEGORY = 'clickerp_hcm_severance.approval_category_severance'
 SYSTEM = {'state', 'approval_request_id', 'bill_id', 'self_decided', 'rule_id', 'wage_found', 'wage_note', 'offboarding_id'}
@@ -196,7 +198,8 @@ class HcmSeverance(models.Model):
             raise UserError(_('%s bukan karyawan tetap atau kontrak, jadi tidak ada hak akhir yang dihitung.', employee.name))
         rule = self.env['hcm.severance.rule']._for(right.company_id, day)
         if not rule:
-            raise UserError(_('Belum ada Aturan Hak Akhir yang berlaku pada %s. Tambahkan di Payroll ▸ Konfigurasi.', format_date(self.env, day)))
+            raise guide_error(self.env, _('Belum ada Aturan Hak Akhir yang berlaku pada %s. Tambahkan di Payroll ▸ Konfigurasi ▸ Aturan Hak Akhir.', format_date(self.env, day)),
+                              'clickerp_hcm_severance.action_severance_rule', _('Buka Aturan Hak Akhir'))
         thr = self.env['hr.thr.policy'].sudo().search([('company_id', '=', right.company_id.id)], limit=1) or self.env['hr.thr.policy'].sudo().new({'company_id': right.company_id.id})
         wage, note = thr._monthly_wage(employee, version, day)
         calendar = version.resource_calendar_id or right.company_id.resource_calendar_id
@@ -249,13 +252,15 @@ class HcmSeverance(models.Model):
         if self.state != 'draft':
             raise UserError(_('Hitungan ini sudah diajukan.'))
         if self.last_day != self.offboarding_id.last_day:
-            raise UserError(_('Hari terakhirnya sudah diubah di Keluar Kerja. Klik “Hitung Ulang” dulu.'))
+            raise guide_error(self.env, _('Hari terakhirnya sudah diubah di Keluar Kerja. Klik “Hitung Ulang” dulu.'),
+                              'clickerp_hcm.action_offboarding', _('Buka Keluar Kerja'), res_id=self.offboarding_id.id, operation='read')
         if self.kind == 'permanent' and not self.reason_id:
             raise UserError(_('Pilih dulu alasan berhentinya. Pesangonnya bergantung pada alasan itu.'))
         if self.currency_id.compare_amounts(self.gross, 0) <= 0:
             raise UserError(_('Belum ada yang dibayarkan. Periksa upah, masa kerja, dan alasannya.'))
         if not policy.severance_account_id or self.tax and not policy.severance_tax_account_id:
-            raise UserError(_('Akun beban dan utang pajak hak akhir belum dipilih. Isi sekali di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM, bagian Keluar Kerja.'))
+            raise guide_error(self.env, _('Akun beban dan utang pajak hak akhir belum dipilih. Isi sekali di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM, bagian Keluar Kerja.'),
+                              'clickerp_hcm.action_policy', _('Buka Kebijakan SDM'))
         right.write({'state': 'waiting', 'self_decided': False})
         self.with_company(self.company_id).action_request_approval()
         request = right._approval_requests()[:1]
@@ -320,7 +325,8 @@ class HcmSeverance(models.Model):
         _, policy, employee = self.env._, self.env['hcm.policy']._for(self.company_id).sudo(), self.employee_id
         partner = employee.work_contact_id
         if not partner:
-            raise UserError(_('%s belum punya kontak, jadi tagihannya tidak bisa dibuat. Isi kontak kerjanya di data karyawan.', employee.name))
+            raise guide_error(self.env, _('%s belum punya kontak, jadi tagihannya tidak bisa dibuat. Isi kontak kerjanya di data karyawan.', employee.name),
+                              'hr.open_view_employee_list_my', _('Buka Data Karyawan'), res_id=employee.id, record=self)
         today = fields.Date.context_today(self)
         line = lambda name, account, amount: Command.create({'name': name, 'account_id': account.id, 'quantity': 1, 'price_unit': amount, 'tax_ids': [Command.clear()]})
         lines = [line(f'{name}, {text}' if text else name, policy.severance_account_id, amount) for name, text, amount in self._lines()]
@@ -423,13 +429,15 @@ class ApprovalRequest(models.Model):
 
     def action_draft(self):
         if self._severances():
-            raise UserError(self.env._('Ajukan lagi dari Hak Akhir, supaya angkanya diperiksa ulang.'))
+            raise guide_error(self.env, self.env._('Ajukan lagi dari Hak Akhir, supaya angkanya diperiksa ulang.'),
+                              'clickerp_hcm_severance.action_severance', self.env._('Buka Hak Akhir'), res_id=next(iter(self._severances().values())).id, operation='read')
         return super().action_draft()
 
     def action_cancel(self):
         rights = self._severances()
         if any(rec.state == 'approved' for rec in rights):
-            raise UserError(self.env._('Tagihannya sudah dibuat. Bila karyawannya batal keluar, batalkan dari Keluar Kerja.'))
+            raise guide_error(self.env, self.env._('Tagihannya sudah dibuat. Bila karyawannya batal keluar, batalkan dari Keluar Kerja.'),
+                              'clickerp_hcm.action_offboarding', self.env._('Buka Keluar Kerja'), res_id=next(right.offboarding_id.id for rec, right in rights.items() if rec.state == 'approved'))
         result = super().action_cancel()
         for rec, right in rights.items():
             if right.state == 'waiting' and right.approval_request_id == rec:

@@ -2,6 +2,8 @@
 from odoo import api, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 MANAGER = 'clickerp_pi_content.group_pi_content_manager'
 CATEGORY = 'clickerp_pi_content.pi_category_content'
 
@@ -17,8 +19,9 @@ class ContentApproval(models.AbstractModel):
         approvers = self.env.ref(MANAGER).sudo().all_user_ids.filtered(
             lambda u: u.active and not u.share and u.id not in excluded and company in u.company_ids)
         if not approvers:
-            raise UserError(self.env._('Belum ada Manajer Konten selain penulis dan pengaju. Minta Administrator menambahkan pengguna ke peran '
-                                       '"PI — Manajer Konten & Web" lebih dulu.'))
+            raise guide_error(self.env, self.env._('Belum ada Manajer Konten selain penulis dan pengaju. Tambahkan pengguna ke peran '
+                                       '"PI — Manajer Konten & Web" di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'))
         request = self.env['clickerp.approval.request'].sudo().create({
             'category_id': self.env.ref(CATEGORY).id, 'name': self.env._('Persetujuan publikasi: %s', record.display_name),
             'request_owner_id': self.env.uid, 'res_model': record._name, 'res_id': record.id, 'reference': record.display_name,

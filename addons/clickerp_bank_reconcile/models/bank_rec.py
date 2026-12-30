@@ -14,6 +14,8 @@ from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 EPS = 0.005
 RECV_PAY = ('asset_receivable', 'liability_payable')
 # Kata yang ada di hampir semua keterangan bank atau nama perusahaan, jadi tidak menunjuk siapa pun.
@@ -284,9 +286,10 @@ class AccountBankStatementLine(models.Model):
         expected = [self._clickerp_value_now(aml, part) for aml, part in amls]
         total = sum(expected)
         if not self._clickerp_within_tolerance(-need, total):
-            raise UserError(f'Nilai transaksi {formatLang(self.env, abs(need), currency_obj=cc)} terlalu jauh dari nilai dokumennya menurut kurs {self.date}, '
+            raise settings_error(self.env, f'Nilai transaksi {formatLang(self.env, abs(need), currency_obj=cc)} terlalu jauh dari nilai dokumennya menurut kurs {self.date}, '
                             f'yaitu {formatLang(self.env, abs(total), currency_obj=cc)}. Untuk pembayaran sebagian, isi jumlah valas yang dibayar. '
-                            f'Batas perbedaannya {self.company_id.clickerp_fx_tolerance:g}% (Pengaturan Akuntansi).')
+                            f'Batas perbedaannya {self.company_id.clickerp_fx_tolerance:g}% (Pengaturan ▸ Penagihan ▸ Rekonsiliasi Bank).',
+                                 'account', 'clickerp_fx_tolerance', 'Buka Batas Selisih Kurs')
         result, left = [], need
         for index, ((aml, part), value) in enumerate(zip(amls, expected)):
             balance = left if index == len(amls) - 1 else cc.round(need * value / total)
@@ -386,7 +389,8 @@ class AccountBankStatementLine(models.Model):
         company = self.company_id
         account = company.expense_currency_exchange_account_id if balance > 0 else company.income_currency_exchange_account_id
         if not account:
-            raise UserError('Akun laba/rugi selisih kurs belum diisi. Lengkapi di Pengaturan Akuntansi.')
+            raise settings_error(self.env, 'Akun laba/rugi selisih kurs belum diisi. Lengkapi di Pengaturan ▸ Penagihan.',
+                                 'account', button='Buka Pengaturan')
         return account
 
     def clickerp_preview(self, matches=None, writeoff=None, model_id=None):

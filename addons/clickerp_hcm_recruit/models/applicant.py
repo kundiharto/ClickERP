@@ -3,6 +3,8 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .stage import KINDS
 
 ORDER = [key for key, _label in KINDS]
@@ -90,7 +92,8 @@ class HrApplicant(models.Model):
             raise UserError(_('Lengkapi dulu: %s.', self.sudo().hcm_missing))
         stage = self.env['hr.recruitment.stage'].search([('hired_stage', '=', True), '|', ('job_ids', '=', False), ('job_ids', 'in', self.job_id.ids)], limit=1)
         if not stage:
-            raise UserError(_('Belum ada tahap Diterima. Tambahkan di Konfigurasi, Tahap.'))
+            raise guide_error(self.env, _('Belum ada tahap Diterima. Tambahkan di daftar tahap perekrutan.'),
+                              'hr_recruitment.hr_recruitment_stage_act', _('Buka Tahap Perekrutan'))
         super(HrApplicant, self).write({'stage_id': stage.id})
         action = super().create_employee_from_applicant()
         employee = self.env['hr.employee'].browse(action['res_id'])

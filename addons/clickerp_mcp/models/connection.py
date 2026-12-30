@@ -8,6 +8,8 @@ from psycopg2.errors import SerializationFailure
 from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error, guide_note
+
 from .scope import AREA_FIELDS, SCOPE_FIELDS
 
 _logger = logging.getLogger(__name__)
@@ -113,9 +115,11 @@ class McpConnection(models.Model):
     @api.model
     def _check_may_connect(self, user):
         if not self._is_enabled():
-            raise UserError('Sambungan aplikasi AI belum dinyalakan. Minta Administrator menyalakannya di AI ▸ Pengaturan Sambungan.')
+            raise guide_error(self.env, 'Sambungan aplikasi AI belum dinyalakan. Nyalakan di AI ▸ Pengaturan Sambungan.',
+                              'clickerp_mcp.action_mcp_settings', 'Buka Pengaturan Sambungan', operation='create')
         if not user.active or user.share or not user.has_group(GROUP_USER):
-            raise AccessError('Anda belum mendapat izin menyambungkan aplikasi AI. Minta Administrator memberi Anda grup “Pengguna Sambungan AI”.')
+            raise guide_error(self.env, 'Anda belum mendapat izin menyambungkan aplikasi AI. Izinnya adalah grup “Pengguna Sambungan AI” di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.',
+                              'base.action_res_users', 'Buka Pengguna & Peran', kind=AccessError)
 
     @api.model
     def _open_connection(self, user, name, scope, method='key', client=None, days=DEFAULT_DAYS):
@@ -131,8 +135,8 @@ class McpConnection(models.Model):
             **scope, 'name': (name or '').strip()[:80] or 'Aplikasi AI', 'user_id': user.id, 'method': method,
             'client_id': client.id if client else False, 'usage_id': self.env['clickerp.mcp.usage'].sudo().create({}).id, 'expires_at': fields.Datetime.now() + timedelta(days=days)})
         connection._notify_owner('Aplikasi AI baru tersambung ke akun Anda',
-                                 f'“{connection.name}” sekarang dapat membaca data ClickERP dengan hak akses Anda ({connection.scope_label}). '
-                                 'Bukan Anda? Buka AI ▸ Aplikasi Tersambung lalu klik “Cabut Akses”.')
+                                 guide_note(connection.env, f'“{connection.name}” sekarang dapat membaca data ClickERP dengan hak akses Anda ({connection.scope_label}). '
+                                            'Bukan Anda? Klik “Cabut Akses” di AI ▸ Aplikasi Tersambung.', 'clickerp_mcp.action_connection', 'Buka Aplikasi Tersambung', connection.user_id))
         return connection
 
     def _notify_owner(self, subject, body):

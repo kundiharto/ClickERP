@@ -2,6 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.product import PRODUCT_ADMIN
 
 from ..lib.terms import normalized, split_terms
@@ -40,7 +41,8 @@ class ProductCategory(models.Model):
     def create(self, vals_list):
         if not self.env.su:
             if not self.env.user.has_group(PRODUCT_ADMIN):
-                raise AccessError(self.env._('Kategori baru hanya dibuat oleh Admin Produk. Kirim lewat Produk Intelijen ▸ Produk ▸ Usulkan Kategori.'))
+                raise guide_error(self.env, self.env._('Kategori baru hanya dibuat oleh Admin Produk. Kirim lewat Produk Intelijen ▸ Produk ▸ Usulkan Kategori.'),
+                                  'clickerp_pi_measure.action_category_proposal', self.env._('Usulkan Kategori'), operation='create', kind=AccessError)
             for vals in vals_list:
                 self._pi_check_terms([vals.get('name') or vals.get('name_id'), vals.get('name_en'), *split_terms(vals.get('synonyms'))])
         return super().create(vals_list)

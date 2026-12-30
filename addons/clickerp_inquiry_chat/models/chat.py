@@ -4,6 +4,7 @@ import re
 from odoo import api, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error, settings_error
 from odoo.addons.clickerp_pi_inquiry.models.inquiry import CLOSED, SALES
 from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_phone_e164
 from odoo.addons.clickerp_wa_hub.lib.moments import moment_of
@@ -23,10 +24,12 @@ class InquiryChat(models.AbstractModel):
     def _mapping(self):
         user = self.env.user
         if not user.has_group(GROUP) or not user.has_group(SALES):
-            raise AccessError(self.env._('Mengambil Inquiry dari WhatsApp belum dinyalakan untuk Anda.'))
+            raise settings_error(self.env, self.env._('Mengambil Inquiry dari WhatsApp belum dinyalakan untuk Anda.'),
+                                 'crm', 'inquiry_chat', self.env._('Buka Pengaturan'), record=self[:1], kind=AccessError)
         mapping = self.env['clickerp.wa.user.mapping']._for_user(user)
         if not mapping:
-            raise UserError(self.env._('Akun Anda belum dipasangkan dengan OmniCRM. Hubungi Pengelola WhatsApp.'))
+            raise guide_error(self.env, self.env._('Akun Anda belum dipasangkan dengan OmniCRM. Pasangkan di WhatsApp ▸ Konfigurasi ▸ Pasangan Pengguna.'),
+                              'clickerp_wa_hub.action_wa_mapping', self.env._('Buka Pasangan Pengguna'))
         return mapping
 
     @api.model
@@ -82,7 +85,8 @@ class InquiryChat(models.AbstractModel):
     def conversations(self):
         mapping, inboxes = self._mapping(), self._inboxes()
         if not inboxes:
-            raise UserError(self.env._('Belum ada nomor WhatsApp untuk Anda. Hubungi Pengelola WhatsApp.'))
+            raise guide_error(self.env, self.env._('Belum ada nomor WhatsApp untuk Anda. Beri izinnya di WhatsApp ▸ Konfigurasi ▸ Izin Nomor.'),
+                              'clickerp_wa_hub.action_wa_permission', self.env._('Buka Izin Nomor'))
         rows = [c for c in self._ask(self.env['clickerp.wa.client']._conversations, mapping) if c.get('channel_id') in inboxes and not c.get('is_group')]
         existing = self._existing([str(c['id']) for c in rows])
         return [{**self._row(c, inboxes), 'inquiry': existing.get(str(c['id']), False)} for c in rows]

@@ -11,6 +11,7 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import settings_error
 from odoo.addons.clickerp_pi_sourcing.models.cost import KINDS, NOT_CAPITALIZED
 
 COST_KINDS = [kind for kind in KINDS if kind[0] not in NOT_CAPITALIZED]
@@ -177,7 +178,8 @@ class StockLandedCost(models.Model):
         super()._check_can_validate()
         for cost in self:
             if not cost.company_id.landed_cost_active:
-                raise UserError(self.env._('Biaya impor ke nilai stok belum diaktifkan untuk %s. Aktifkan di Pengaturan Stok setelah bagian keuangan menyetujuinya.', cost.company_id.name))
+                raise settings_error(self.env, self.env._('Biaya impor ke nilai stok belum diaktifkan untuk %s. Aktifkan di Pengaturan ▸ Inventaris setelah bagian keuangan menyetujuinya.', cost.company_id.name),
+                                     'stock', button=self.env._('Buka Pengaturan'))
             if not cost.cost_lines or cost.reversal_of_id:
                 if not cost.cost_lines:
                     raise UserError(self.env._('Tambahkan biayanya dulu.'))

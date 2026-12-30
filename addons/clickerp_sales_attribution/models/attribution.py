@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal, pi_timezone
 
 from ..lib import sharing
@@ -325,7 +326,8 @@ class Attribution(models.Model):
         if self._waiting():
             raise UserError(self.env._('Masih ada kontribusi yang menunggu diperiksa.'))
         if self.sudo()._unpaid() is None:
-            raise UserError(self.env._('Perusahaan ini belum punya Skema Komisi, jadi belum ada komisi yang bisa dibagi.'))
+            raise guide_error(self.env, self.env._('Perusahaan ini belum punya Skema Komisi, jadi belum ada komisi yang bisa dibagi. Buat di Payroll ▸ Konfigurasi ▸ Skema Komisi.'),
+                              'clickerp_hcm_commission.action_plan', self.env._('Buka Skema Komisi'), record=self)
         if not self.others and not self.agreed:
             raise UserError(self.env._('Seluruh bagiannya memang milik penjualnya, jadi tidak ada yang perlu diajukan.'))
         self._ask_decision()

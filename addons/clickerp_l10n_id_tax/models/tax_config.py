@@ -1,5 +1,7 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
+
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 
 class TaxConfig(models.Model):
@@ -49,15 +51,17 @@ class TaxConfig(models.Model):
         journal = self.journal_id or self.env['account.journal'].search(
             [('type', '=', 'general'), ('company_id', '=', self.company_id.id)], limit=1)
         if not journal:
-            raise UserError(self.env._('Belum ada jurnal umum untuk %s. Isi Jurnal Pajak di Pajak ▸ Konfigurasi.', self.company_id.name))
+            raise guide_error(self.env, self.env._('Belum ada jurnal umum untuk %s. Isi Jurnal Pajak di Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Konfigurasi.', self.company_id.name),
+                              'clickerp_l10n_id_tax.action_tax_config', self.env._('Buka Konfigurasi Pajak'), res_id=self.id)
         return journal
 
     def _account(self, field):
         self.ensure_one()
         acc = self[field]
         if not acc:
-            raise UserError(self.env._('Akun "%(f)s" belum diisi di Pajak ▸ Konfigurasi (%(c)s).',
-                                       f=self._fields[field].string, c=self.company_id.name))
+            raise guide_error(self.env, self.env._('Akun "%(f)s" untuk %(c)s belum diisi. Isi di Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Konfigurasi.',
+                                       f=self._fields[field].string, c=self.company_id.name),
+                              'clickerp_l10n_id_tax.action_tax_config', self.env._('Buka Konfigurasi Pajak'), res_id=self.id)
         return acc
 
     def action_autofill_ppn(self):

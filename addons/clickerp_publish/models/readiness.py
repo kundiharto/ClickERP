@@ -11,6 +11,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_content.models.sources import PUBLISHABLE_PRODUCT_STATES
 
 _logger = logging.getLogger(__name__)
@@ -288,7 +289,8 @@ class ProductReadiness(models.Model):
         label, role, _group = LACKS[code]
         person = self._responsible(code)
         if not person:
-            raise UserError(self.env._('Belum ada pengguna berperan %s. Hubungi Administrator.', role))
+            raise guide_error(self.env, self.env._('Belum ada pengguna berperan %s. Tambahkan orangnya di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.', role),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'))
         product, summary = self.product_tmpl_id.sudo(), self.env._('Lengkapi untuk website: %s', label)
         note = {'status': self.status_note, 'spec': self.spec_note, 'verify': self.verify_note}.get(code)
         if not product.activity_ids.filtered(lambda a: a.readiness_id == self and a.readiness_lack == code and a.user_id == person):

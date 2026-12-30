@@ -6,7 +6,7 @@
     'category': 'Human Resources/Appraisals',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['hr', 'hr_skills', 'calendar', 'survey', 'mail'],
+    'depends': ['hr', 'hr_skills', 'calendar', 'survey', 'mail', 'clickerp_guide'],
     'data': [
         'security/appraisal_security.xml',
         'security/ir.access.csv',

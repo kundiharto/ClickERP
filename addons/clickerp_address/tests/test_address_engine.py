@@ -336,7 +336,7 @@ class TestAddressEngine(TransactionCase):
         summary = self.svc.hygiene_summary()
         self.assertIn('needs_review', summary['by_status'])
         self.assertFalse(self.svc.external_parser_enabled())
-        self.assertEqual(self.svc.external_parse('x'), {'enabled': False, 'message': 'Pengurai AI belum aktif. Nyalakan di Pengaturan dan isi kunci AI.'})
+        self.assertEqual(self.svc.external_parse('x'), {'enabled': False, 'message': 'Pengurai AI belum aktif. Nyalakan di Pengaturan ▸ Mesin Alamat ▸ Pengaturan Alamat, lalu isi kunci AI.'})
 
     def test_44_state_after_city_when_district_shares_its_name(self):
         """"Kec. Bandung Wetan" memuat kata Bandung; provinsi tetap segmen sesudah "Kota Bandung" (bukan "Kota Bandung" itu sendiri)."""

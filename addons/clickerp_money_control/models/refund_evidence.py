@@ -14,6 +14,8 @@ from odoo.tools.binary import BinaryBytes
 from odoo.tools.mimetypes import guess_mimetype
 from odoo.tools.pdf import PdfReader
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .crypt import box
 from .statement_line import FINANCE
 
@@ -193,7 +195,8 @@ class RefundEvidence(models.Model):
     def action_accept(self):
         """Menerima bukti rekening berarti membenarkan rekening tujuannya, jadi hanya untuk orang yang ditunjuk."""
         if any(evidence.kind == 'account' for evidence in self) and not self.env.user.has_group(VERIFIER):
-            raise AccessError(self.env._('Bukti rekening diperiksa Pemeriksa Rekening. Minta administrator menunjuknya di data pengguna.'))
+            raise guide_error(self.env, self.env._('Bukti rekening diperiksa Pemeriksa Rekening. Orangnya ditunjuk di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'), record=self[:1], kind=AccessError)
         if self.env.user in self.sudo().request_id.staff_id:
             raise UserError(self.env._('Anda yang membuatkan pengajuan ini, jadi berkasnya diperiksa rekan lain.'))
         return self._judge('accepted', 'evidence_accepted')

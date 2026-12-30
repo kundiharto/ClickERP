@@ -1,6 +1,8 @@
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 STATES = [('needed', 'Perlu diisi'), ('draft', 'Menunggu Akuntan'), ('done', 'Sudah dibagi')]
 
 
@@ -46,7 +48,8 @@ class StockPicking(models.Model):
         cost = self.landed_cost_ids.sorted(lambda c: (c.state != 'draft', -c.id))[:1]
         if not cost:
             if not self.company_id.landed_cost_active:
-                raise UserError(self.env._('Biaya impor ke nilai stok belum diaktifkan. Aktifkan di Pengaturan Stok setelah bagian keuangan menyetujuinya.'))
+                raise settings_error(self.env, self.env._('Biaya impor ke nilai stok belum diaktifkan. Aktifkan di Pengaturan ▸ Inventaris setelah bagian keuangan menyetujuinya.'),
+                                     'stock', button=self.env._('Buka Pengaturan'))
             if any(picking.state != 'done' or picking.picking_type_code != 'incoming' for picking in self):
                 raise UserError(self.env._('Biaya impor diisi setelah penerimaannya divalidasi.'))
             cost = self.env['stock.landed.cost'].with_company(self.company_id).create({'company_id': self.company_id.id, 'picking_ids': [Command.set(self.ids)]})

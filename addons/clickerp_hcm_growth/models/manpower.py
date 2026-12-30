@@ -3,6 +3,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_hcm.lib.text import plain
 
 KINDS = [('load', 'Beban berlebih'), ('replace', 'Mengganti yang keluar'), ('growth', 'Perluasan usaha'), ('skill', 'Keahlian yang belum ada')]
@@ -94,7 +95,8 @@ class HcmManpowerRequest(models.Model):
         for request in self.filtered(lambda r: r.state == 'draft'):
             people = self.env['hcm.policy']._for(request.company_id)._holders('approve_manpower') - request.user_id
             if not people:
-                raise UserError(self.env._('Belum ada orang lain yang berhak menyetujui. Atur di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang berhak menyetujui. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             request.sudo().write({'state': 'submitted', 'snapshot': request._facts(), 'approver_ids': [(6, 0, people.ids)]})
             for user in people:
                 request.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Putuskan permintaan %s', request.display_name))

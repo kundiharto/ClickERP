@@ -7,6 +7,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_hcm_growth.models.manpower import PRIVATE
 
 KINDS = [('add', 'Tambah orang'), ('leave', 'Keluar tanpa pengganti'), ('replace', 'Keluar dan diganti'), ('move', 'Pindah departemen'), ('overtime', 'Kurangi lembur'), ('skill', 'Tambah orang yang menguasai keahlian'),
@@ -185,7 +186,8 @@ class HcmScenario(models.Model):
                 raise UserError(self.env._('Lengkapi dulu: %s.', record.missing))
             people = self.env['hcm.policy']._for(record.company_id)._holders('approve_manpower') - record.user_id
             if not people:
-                raise UserError(self.env._('Belum ada orang lain yang berhak menyetujui. Atur di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang berhak menyetujui. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             record.sudo().write({'state': 'submitted', 'frozen': record.sudo()._simulate(), 'approver_ids': [(6, 0, people.ids)]})
             for user in people:
                 record.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Putuskan simulasi %s', record.name))

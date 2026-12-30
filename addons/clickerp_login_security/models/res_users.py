@@ -4,6 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import config
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .res_groups import STEPS
 
 PROTECTIONS = [('app', 'Kata sandi dan aplikasi'), ('email', 'Kata sandi dan kode email'), ('setup', 'Diminta menyiapkan saat masuk'), ('password', 'Kata sandi saja')]
@@ -61,7 +63,8 @@ class ResUsers(models.Model):
 
     def _login_check_disable(self):
         if self.env.user in self and self.env.user._login_need() == 'required':
-            raise UserError(self.env._('Peran Anda wajib memakai kode masuk, jadi tidak bisa dimatikan sendiri. Bila ponselnya hilang atau diganti, minta administrator mematikannya dari data pengguna Anda.'))
+            raise guide_error(self.env, self.env._('Peran Anda wajib memakai kode masuk, jadi tidak bisa dimatikan sendiri. Bila ponselnya hilang atau diganti, kode masuknya dimatikan administrator dari data pengguna Anda.'),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'))
 
     def action_totp_disable(self):
         self._login_check_disable()

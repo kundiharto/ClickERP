@@ -13,6 +13,8 @@ from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 BY_HAND = object()      # dikenali dari objeknya, jadi tidak bisa dikirim lewat context dari luar
 OWN_JOURNAL_MODELS = ('account.payment', 'account.bank.statement.line')
 HAND_METHODS = {'create', 'write', 'unlink', 'copy', 'load', 'web_save', 'web_save_multi', 'web_save_offline', 'name_create', 'execute_import'}
@@ -263,7 +265,8 @@ class AutomaticEntryWizard(models.TransientModel):
         gate = self.env['account.move'].new({'move_type': 'entry', 'entry_by_hand': True, 'company_id': self.company_id.id})._approval_gate()
         total = max(sum(max(line.balance, 0) for line in self.move_line_ids), sum(max(-line.balance, 0) for line in self.move_line_ids)) * (self.percentage or 100) / 100
         if gate and total >= gate.min_amount:
-            raise UserError(self.env._('Pemindahan senilai ini perlu disetujui. Buat sebagai jurnal di Akuntansi ▸ Entri Jurnal, lalu klik “Minta Persetujuan”.'))
+            raise guide_error(self.env, self.env._('Pemindahan senilai ini perlu disetujui. Buat sebagai jurnal di Keuangan & Akuntansi ▸ Akuntansi ▸ Entri Jurnal, lalu klik “Minta Persetujuan”.'),
+                              'account.action_move_journal_line', self.env._('Buka Entri Jurnal'), operation='create')
         return super().do_action()
 
 

@@ -11,6 +11,8 @@ from odoo.exceptions import AccessError
 from odoo.tools import format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 COST = 'clickerp_pi_core.group_pi_cost'
 BASE = 'clickerp_pi_core.group_pi_user'
 TABS = [('summary', 'Ringkasan'), ('technical', 'Teknis'), ('sourcing', 'Pemasok & Biaya'), ('commercial', 'Komersial'),
@@ -39,7 +41,8 @@ class Product360(models.AbstractModel):
     # ------------------------------------------------------------------ pintu masuk
     def _template(self, template_id):
         if not (self.env.user.has_group(BASE) or self.env.su):
-            raise AccessError(self.env._('Product 360° untuk pengguna Product Intelligence. Minta Administrator memberi peran yang sesuai.'))
+            raise guide_error(self.env, self.env._('Product 360° untuk pengguna Product Intelligence. Perannya diatur di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                              'base.action_res_users', self.env._('Buka Pengguna & Peran'), kind=AccessError)
         template = self.env['product.template'].browse(int(template_id)).exists()
         if not template:
             raise AccessError(self.env._('Produk tidak ditemukan atau sudah dihapus.'))
@@ -213,7 +216,7 @@ class Product360(models.AbstractModel):
                      self._local(l.quotation_id.valid_until, template) if l.quotation_id.valid_until else ''] for l in lines]
             sections.append(self._tbl(self.env._('Kutipan pemasok'), [self.env._('Pemasok'), self.env._('Kutipan'), self.env._('Jml min'), self.env._('Harga'),
                                                                         self.env._('Status'), self.env._('Berlaku sampai')], rows,
-                                        self._empty(self.env._('Belum ada kutipan pemasok untuk produk ini.'), self.env._('Catat di Sourcing ▸ Kutipan Pemasok.'), 'pi.supplier.quotation')))
+                                        self._empty(self.env._('Belum ada kutipan pemasok untuk produk ini.'), self.env._('Catat di Produk Intelijen ▸ Sourcing ▸ Kutipan Pemasok.'), 'pi.supplier.quotation')))
         infos = self.env['product.supplierinfo'].sudo().search([('product_tmpl_id', '=', template.id)], limit=30)
         rows = [[cell(i.partner_id.display_name), self._number(i.min_qty), self._price(i.price, i.currency_id), self._day(i.date_start), self._day(i.date_end)] for i in infos]
         sections.append(self._tbl(self.env._('Harga beli tercatat'),
@@ -238,7 +241,7 @@ class Product360(models.AbstractModel):
             if has_cost:
                 row.append(formatLang(self.env, v.margin_pct, digits=1))
             rows.append(row)
-        sections.append(self._tbl(self.env._('Versi penawaran'), columns, rows, self.env._('Belum ada versi penawaran. Buat di Komersial ▸ Penawaran Komersial.'),
+        sections.append(self._tbl(self.env._('Versi penawaran'), columns, rows, self.env._('Belum ada versi penawaran. Buat di Produk Intelijen ▸ Komersial ▸ Penawaran Komersial.'),
                                     [self._window(self.env._('Buka Penawaran'), template.action_pi_open_offers())]))
         service = self.env['pi.commercial.service']
         validity = service.validate_commercial_validity(template, at=now)

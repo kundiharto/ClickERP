@@ -54,7 +54,7 @@ class TestMailFailure(RevisionCommon, MockEmail):
         self._notification().write({'failure_type': 'mail_smtp', 'failure_reason': 'Connection refused'})
         self.order.invalidate_recordset()
         self.assertIn('Server email tidak bisa dihubungi', self.order.quote_mail_failure)
-        self.assertIn('administrator', self.order.quote_mail_failure)
+        self.assertIn('Administrator', self.order.quote_mail_failure)
 
     def test_06_retry_from_history_clears_it(self):
         self._send_mail(fail='x')

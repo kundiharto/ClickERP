@@ -4,6 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..models.refund_evidence import KINDS, REQUEST_KINDS
 from ..models.refund_request import LIVE_STATES
 from ..models.statement_line import FINANCE
@@ -236,7 +238,8 @@ class RefundApprovers(models.TransientModel):
         self.rule_id.check_access('write')
         category, users = self.rule_id.sudo().category_id, self.line_ids.sorted(lambda line: (line.sequence, line.id)).user_id
         if not category.is_refund:
-            raise UserError(self.env._('Kategori ini dipakai transaksi lain. Penyetujunya diubah administrator di Persetujuan ▸ Konfigurasi.'))
+            raise guide_error(self.env, self.env._('Kategori ini dipakai transaksi lain. Ubah penyetujunya di Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan.'),
+                              'clickerp_approvals.action_category', self.env._('Buka Kategori Persetujuan'))
         if any(user.share or not user.active for user in users):
             raise UserError(self.env._('Pilih karyawan yang akunnya masih aktif.'))
         category.write({'approver_ids': [(5, 0, 0), *((0, 0, {'user_id': user.id, 'sequence': 10 * index, 'required': self.mode != 'any'}) for index, user in enumerate(users, 1))],

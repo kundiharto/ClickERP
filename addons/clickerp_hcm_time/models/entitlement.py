@@ -3,7 +3,8 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 from ..lib.holidays import end_of_month
 
@@ -58,7 +59,8 @@ class HcmPolicy(models.Model):
         policy, today = self.sudo(), self.env['hcm.reminder']._today(self.company_id)
         year, kind = year or today.year, policy.annual_type_id
         if not kind:
-            raise UserError(self.env._('Pilih “Jenis Cuti Tahunan” di Kebijakan SDM dulu.'))
+            raise guide_error(self.env, self.env._('Jenis cuti tahunannya belum dipilih. Pilih di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                              'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
         Allocation, end = self.env['hr.leave.allocation'].sudo().with_company(policy.company_id).with_context(tracking_disable=True, mail_activity_automation_skip=True), date(year, 12, 31)
         given = {(a.employee_id.id, a.hcm_kind) for a in Allocation.search([('hcm_year', '=', year), ('hcm_kind', '!=', False), ('employee_id.company_id', '=', policy.company_id.id)])}
         rows = []

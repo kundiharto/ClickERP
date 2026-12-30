@@ -1,8 +1,9 @@
 """Permintaan berhenti yang disampaikan langsung ke sales dicatat dari kontaknya, tanpa menunggu pengelola WhatsApp."""
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_smartfill.lib.identifiers import normalize_phone_e164
 
 
@@ -42,7 +43,8 @@ class ResPartner(models.Model):
         self.check_access('read')
         number = normalize_phone_e164(self._wa_phone())
         if not number:
-            raise UserError(self.env._('Kontak ini belum punya nomor telepon yang benar. Isi nomornya dulu, contohnya 0812 3456 7890.'))
+            raise guide_error(self.env, self.env._('Kontak ini belum punya nomor telepon yang benar. Isi nomornya dulu, contohnya 0812 3456 7890.'),
+                              'base.action_partner_form', self.env._('Buka Kontaknya'), res_id=self.id, record=self)
         # sudo sempit: hak kontaknya sudah diperiksa, dan yang ditulis hanya larangan. Hak mengubah atau mencabut Permintaan STOP tidak ikut terbuka.
         preference = self.env['clickerp.wa.contact.preference']._get(number, create=True)
         if not preference._blocks('marketing'):

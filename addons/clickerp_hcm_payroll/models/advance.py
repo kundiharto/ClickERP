@@ -6,6 +6,8 @@ from odoo.exceptions import UserError
 from odoo.tools import float_compare, format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 POSTED = ('paid', 'reconciled')
 LOCKED = {'state', 'requested_by_id', 'decided_by_id', 'decided_date', 'approver_ids'}
 
@@ -133,7 +135,8 @@ class HcmCashAdvance(models.Model):
                 raise UserError(problem)
             people = policy._holders('approve_advance') - (self.env.user | person.user_id)
             if not people:
-                raise UserError(self.env._('Belum ada orang lain yang boleh menyetujui kasbon. Tambahkan di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang boleh menyetujui kasbon. Tambahkan di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             rec.sudo().write({'state': 'submitted', 'requested_by_id': self.env.uid, 'approver_ids': [(6, 0, people.ids)]})
             for user in people:
                 rec.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Putuskan kasbon %s', person.name))
@@ -295,7 +298,8 @@ class HrSalaryAttachment(models.Model):
 
     def write(self, vals):
         if not self.env.su and {'amount', 'paid_amount', 'state', 'employee_id', 'salary_rule_id', 'is_recurring', 'hcm_advance_id'} & set(vals) and self.filtered('hcm_advance_id'):
-            raise UserError(self.env._('Cicilan ini mengikuti kasbonnya. Ubah dari halaman Kasbon.'))
+            raise guide_error(self.env, self.env._('Cicilan ini mengikuti kasbonnya. Ubah dari kasbonnya.'),
+                              'clickerp_hcm_payroll.action_advance', self.env._('Buka Kasbonnya'), res_id=self.hcm_advance_id[:1].id, operation='read')
         return super().write(vals)
 
     def _mark_paid(self, slip):

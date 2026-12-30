@@ -8,6 +8,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_sales_marketing_report.lib.numbers import D
 
 from .engine import CommissionFacts
@@ -284,7 +285,8 @@ class HcmCommissionPeriod(models.Model):
                 raise UserError(self.env._('Belum ada komisi bulan ini.'))
             people = self.env['hcm.policy']._for(period.company_id)._holders('approve_commission') - self.env.user - period.sudo().statement_ids.employee_id.user_id
             if not people:
-                raise UserError(self.env._('Belum ada orang lain yang berhak menyetujui komisi. Atur di Kebijakan SDM.'))
+                raise guide_error(self.env, self.env._('Belum ada orang lain yang berhak menyetujui komisi. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             period.sudo().write({'state': 'review', 'prepared_by_id': self.env.uid, 'approver_ids': [(6, 0, people.ids)]})
             for user in people:
                 period.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Periksa %s', period.display_name))
@@ -373,7 +375,8 @@ class HcmCommissionStatement(models.Model):
         for row in self.filtered(lambda s: s.payable and not s.attachment_id):
             rule = row.employee_id.version_id.structure_type_id.default_struct_id.rule_ids.filtered(lambda r: r.code == 'COMMISSION' and r.input_usage in ('employee', 'both'))[:1]
             if not rule:
-                raise UserError(self.env._('Struktur gaji %s belum punya aturan berkode COMMISSION.', row.employee_id.name))
+                raise guide_error(self.env, self.env._('Struktur gaji %s belum punya aturan berkode COMMISSION.', row.employee_id.name),
+                                  'clickerp_payroll.action_structure', self.env._('Buka Struktur Gaji'), res_id=row.employee_id.version_id.structure_type_id.default_struct_id.id)
             row.attachment_id = self.env['hr.salary.attachment'].create({
                 'employee_id': row.employee_id.id, 'company_id': row.company_id.id, 'salary_rule_id': rule.id, 'amount': row.payable, 'date_start': row.period_id.pay_date, 'hcm_statement_id': row.id,
                 'description': row.period_id.display_name})

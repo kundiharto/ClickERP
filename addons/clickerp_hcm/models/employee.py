@@ -6,6 +6,8 @@ from lxml import etree
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .secret_char import SecretChar
 
 HR = 'hr.group_hr_user'
@@ -156,8 +158,9 @@ class HrEmployee(models.Model):
                                                  manager=employee.parent_id.name, name=employee.name))
             other = employee.parent_id.sudo().company_id
             if other and employee.company_id and other != employee.company_id and not self.env['hcm.policy']._for(employee.company_id).manager_other_company:
-                raise ValidationError(self.env._('%(manager)s bekerja di %(company)s. Nyalakan “Atasan Boleh dari Perusahaan Lain” di Kebijakan SDM bila memang begitu.',
-                                                 manager=employee.parent_id.name, company=other.name))
+                raise guide_error(self.env, self.env._('%(manager)s bekerja di %(company)s. Nyalakan “Atasan Boleh dari Perusahaan Lain” di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM bila memang begitu.',
+                                                 manager=employee.parent_id.name, company=other.name),
+                                  'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'), record=employee, kind=ValidationError)
 
     def _hcm_check_bank(self, vals):
         if 'bank_account_ids' not in vals or (self.env.su and self.env.context.get('hcm_bank_approved')) or self.env.user._is_superuser():

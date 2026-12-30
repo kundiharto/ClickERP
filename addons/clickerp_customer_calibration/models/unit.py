@@ -9,6 +9,8 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command
 from odoo.tools.sql import escape_like_value
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 STEPS = [('late', 'Lewat Jatuh Tempo'), ('soon', 'Perlu Ditawarkan'), ('quoted', 'Sedang Ditawarkan'), ('ordered', 'Sudah Dipesan'), ('paused', 'Ditunda'),
          ('ok', 'Belum Waktunya'), ('none', 'Tanpa Jadwal'), ('stopped', 'Tidak Diingatkan')]
 SEPARATOR = re.compile(r'[,;\n\t]+')
@@ -230,7 +232,8 @@ class CustomerUnit(models.Model):
     def _make_offer(self, company, partner):
         service = self.env['clickerp.recal.policy']._for(company).service_product_id.with_env(self.env)
         if not service:
-            raise UserError(self.env._('Jasa kalibrasinya belum dipilih. Minta Manajer Penjualan mengisi Jasa Kalibrasi Bawaan di Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang.'))
+            raise guide_error(self.env, self.env._('Jasa kalibrasinya belum dipilih. Isi Jasa Kalibrasi Bawaan di Penjualan ▸ Konfigurasi ▸ Kalibrasi Ulang.'),
+                              'clickerp_customer_calibration.action_policy', self.env._('Buka Kalibrasi Ulang'))
         contact = self.contact_id.filtered(lambda c: c.active and c.commercial_partner_id == partner)[:1] or partner
         groups = list(self.grouped('product_id').items())
         order = self.env['sale.order'].with_company(company).create({

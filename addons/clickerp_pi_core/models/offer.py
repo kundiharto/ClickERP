@@ -3,7 +3,9 @@ import hashlib
 import json
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, UserError
+
+from odoo.addons.clickerp_guide.navigation import guide_error
 
 from .validity import RENEWABLE
 from .util import internal, is_internal, local_end_of_day_inclusive, local_start_of_day, pi_timezone, sealed
@@ -260,8 +262,9 @@ class OfferVersion(models.Model):
             approvers = self.env.ref(PRICING).sudo().all_user_ids.filtered(
                 lambda u: u.active and not u.share and u.id != self.env.uid and rec.company_id in u.company_ids)
             if not approvers:
-                raise UserError(self.env._('Belum ada Penyetuju Harga selain Anda. Minta Administrator menambahkan pengguna '
-                                           'ke peran "PI — Penyetuju Harga".'))
+                raise guide_error(self.env, self.env._('Belum ada Penyetuju Harga selain Anda. Tambahkan pengguna '
+                                           'ke peran "PI — Penyetuju Harga" di Pengaturan ▸ ClickERP ▸ Pengguna & Peran.'),
+                                  'base.action_res_users', self.env._('Buka Pengguna & Peran'), record=rec)
             category = self.env.ref(APPROVAL_CATEGORY)
             request = self.env['clickerp.approval.request'].sudo().create({
                 'category_id': category.id, 'name': self.env._('Harga jual: %s', rec.display_name),

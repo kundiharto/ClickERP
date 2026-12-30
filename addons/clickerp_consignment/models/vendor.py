@@ -1,8 +1,9 @@
 """Pemasok yang menitipkan barangnya ke kita. Barangnya ditandai lewat pemilik stok bawaan, jadi tidak pernah masuk nilai persediaan kita."""
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
+from odoo.addons.clickerp_guide.navigation import settings_error
 
 WRITE_DENIED_MODELS.update({'clickerp.consign.vendor', 'clickerp.consign.vendor.line', 'clickerp.consign.settlement', 'clickerp.consign.settlement.line', 'clickerp.consign.point', 'clickerp.consign.note', 'clickerp.consign.note.line'})
 BUYER = 'purchase.group_purchase_user'
@@ -43,7 +44,8 @@ class ConsignVendor(models.Model):
     def create(self, vals_list):
         records = super().create(vals_list)
         if records.company_id.filtered(lambda c: not c.sudo().consign_in):
-            raise UserError(self.env._('Titipan pemasok belum dinyalakan di perusahaan ini. Administrator menyalakannya di Pengaturan ▸ Inventaris ▸ Titip Jual.'))
+            raise settings_error(self.env, self.env._('Titipan pemasok belum dinyalakan di perusahaan ini. Nyalakan di Pengaturan ▸ Inventaris ▸ Titip Jual.'),
+                                 'stock', 'consign_in', self.env._('Buka Titip Jual'))
         return records
 
     def _stock_domain(self):

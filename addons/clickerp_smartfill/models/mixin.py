@@ -3,6 +3,8 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error, guide_toast
+
 STAGE_LABELS = {'submit': 'Ajukan', 'approve': 'Setujui', 'publish': 'Terbitkan', 'confirm': 'Konfirmasi', 'done': 'Selesai'}
 
 
@@ -196,8 +198,9 @@ class SmartFillMixin(models.AbstractModel):
         found = self.env['clickerp.smartfill.preset'].resolve(self._name, self._zf_preset_scope())
         found = {k: v for k, v in found.items() if k in self._zf_preset_fields}
         if not found:
-            raise UserError(self.env._('Belum ada preset untuk dokumen ini. Isi sekali lalu klik "Simpan sebagai Preset", '
-                                       'atau buat di Pengaturan ▸ ClickERP ▸ Preset Isian.'))
+            raise guide_error(self.env, self.env._('Belum ada preset untuk dokumen ini. Isi sekali lalu klik "Simpan sebagai Preset", '
+                                       'atau buat di Pengaturan ▸ ClickERP ▸ Preset Isian.'),
+                              'clickerp_smartfill.action_smartfill_preset', self.env._('Buka Preset Isian'), operation='create')
         out = self.zf_apply_results(found)
         labels = [self._fields[f]._description_string(self.env) for f in out['applied']]
         kept = [c['label'] for c in out['conflicts']]
@@ -223,6 +226,5 @@ class SmartFillMixin(models.AbstractModel):
             'name': self.env._('Preset dari %s', self.display_name), 'res_model': self._name,
             'scope_kind': 'partner' if scope.get('partner_id') else 'global', 'partner_id': scope.get('partner_id') or False,
             'values_json': json.dumps(data, ensure_ascii=False)})
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'title': self.env._('Preset tersimpan'), 'type': 'success', 'sticky': False,
-                           'message': self.env._('"%(n)s" berisi: %(v)s. Ubah di Pengaturan ▸ ClickERP ▸ Preset Isian.', n=preset.name, v=preset.values_summary)}}
+        return guide_toast(self.env, self.env._('"%(n)s" berisi: %(v)s. Bisa diubah di Pengaturan ▸ ClickERP ▸ Preset Isian.', n=preset.name, v=preset.values_summary),
+                           'clickerp_smartfill.action_smartfill_preset', self.env._('Buka Preset Isian'), title=self.env._('Preset tersimpan'))

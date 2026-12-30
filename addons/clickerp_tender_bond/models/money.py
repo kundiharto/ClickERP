@@ -2,6 +2,8 @@
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .bond import FINANCE
 
 STEPS = [('out', 'Biaya dan setoran jaminan'), ('back', 'Uang jaminan kembali'), ('claim', 'Jaminan dicairkan')]
@@ -115,7 +117,8 @@ class TenderBond(models.Model):
             names += ['fee_account_id'] * bool(fee) + ['deposit_account_id'] * bool(deposit)
         missing = [rule._fields[name]._description_string(self.env) for name in names if not rule[name]]
         if missing:
-            raise UserError(self.env._('Jurnalnya belum bisa disiapkan. Minta Manajer Keuangan mengisi %s di Akuntansi ▸ Konfigurasi ▸ Jaminan Tender.', ', '.join(missing)))
+            raise guide_error(self.env, self.env._('Jurnalnya belum bisa disiapkan karena ini belum diisi: %s. Lengkapi di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jaminan Tender.', ', '.join(missing)),
+                              'clickerp_tender_bond.action_rule', self.env._('Buka Pengaturan Jaminan'))
         return rule
 
     def _draft_entry(self, step, rows, **vals):

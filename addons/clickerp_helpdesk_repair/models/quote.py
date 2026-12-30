@@ -5,6 +5,8 @@ pelanggan, berisi suku cadang dan jasa dari order perbaikan. Harganya diperiksa 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 OPEN = ('draft', 'sent')
 
 
@@ -40,7 +42,8 @@ class RepairOrder(models.Model):
                                    and self.env['sale.order'].with_user(u).has_access('create'))
             if found:
                 return found[0]
-        raise UserError(self.env._('Belum ada yang bisa menerima permintaan ini. Isi Salesperson di kontak %s, lalu coba lagi.', customer.display_name))
+        raise guide_error(self.env, self.env._('Belum ada yang bisa menerima permintaan ini. Isi Salesperson di kontak %s, lalu coba lagi.', customer.display_name),
+                          'base.action_partner_form', self.env._('Buka Kontaknya'), res_id=customer.id, record=repair)
 
     def action_request_quote(self):
         self.ensure_one()

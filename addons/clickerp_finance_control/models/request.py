@@ -4,6 +4,8 @@ from markupsafe import Markup
 from odoo import models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 MONEY_MODELS = ('account.payment', 'account.batch.payment', 'account.move')
 
 
@@ -18,7 +20,8 @@ class ApprovalMixin(models.AbstractModel):
         if self._name in MONEY_MODELS:
             rows = gate.category_id._approvers_for(self.env.user, self.env.user, self._approval_company())
             if rows and all(row['user_id'] == self.env.uid for row in rows):
-                raise UserError(self.env._('Penyetujunya hanya Anda sendiri. Minta administrator menambahkan orang lain di Penagihan ▸ Konfigurasi ▸ Kendali Keuangan.'))
+                raise guide_error(self.env, self.env._('Penyetujunya hanya Anda sendiri. Tambahkan orang lain di Keuangan & Akuntansi ▸ Konfigurasi ▸ Kendali Keuangan.'),
+                                  'clickerp_finance_control.action_finance_control', self.env._('Buka Kendali Keuangan'))
         return super()._approval_send(gate, content, amount, reason)
 
 

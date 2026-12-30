@@ -3,6 +3,8 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from ..lib.calculator import D, pct
 
 SOURCES = [('stock_fifo', 'Stok (FIFO)'), ('stock_avg', 'Stok (rata-rata)'), ('supplier_info', 'Harga beli pemasok'),
@@ -81,8 +83,9 @@ class LandedCostSheet(models.Model):
             if min(rec.fob_unit, rec.fx_buffer_pct, rec.freight_insurance, rec.import_duty, rec.qc_calibration, rec.warranty_provision) < 0:
                 raise ValidationError(self.env._('Komponen biaya tidak boleh negatif.'))
             if rec.fob_unit and rec.base_fx_rate <= 0:
-                raise ValidationError(self.env._('Kurs %s belum ada di tabel kurs. Isi "Kurs Dasar" atau lengkapi tabel kurs di Akuntansi.',
-                                                 rec.currency_id.name))
+                raise guide_error(self.env, self.env._('Kurs %s belum ada di tabel kurs. Isi "Kurs Dasar" atau lengkapi di Keuangan & Akuntansi ▸ Konfigurasi ▸ Mata Uang.',
+                                                 rec.currency_id.name),
+                                  'clickerp_currency_rate.action_feed_current', self.env._('Buka Mata Uang'), kind=ValidationError)
             if not rec.total_landed_cost:
                 raise ValidationError(self.env._('Total biaya masih nol. Isi "Harga Beli / Satuan".'))
             if rec.expires_at and rec.expires_at < rec.effective_date:

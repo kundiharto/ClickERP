@@ -5,6 +5,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
 
+from odoo.addons.clickerp_guide.navigation import settings_error
+
 HANDOVER_CODE = 'install_handover'
 
 
@@ -102,7 +104,8 @@ class SaleOrder(models.Model):
             raise UserError(self.env._('Konfirmasi pesanannya dulu, lalu buat proyek instalasinya.'))
         templates = (self.company_id or self.env.company)._install_templates()
         if not templates:
-            raise UserError(self.env._('Belum ada templat proyek instalasi. Pilih templatnya di Pengaturan ▸ Proyek ▸ Proyek Instalasi dari Pesanan.'))
+            raise settings_error(self.env, self.env._('Belum ada templat proyek instalasi. Pilih templatnya di Pengaturan ▸ Proyek ▸ Proyek Instalasi dari Pesanan.'),
+                                 'project', 'install_project', self.env._('Buka Proyek Instalasi'))
         if len(templates) > 1:
             return {'type': 'ir.actions.act_window', 'name': self.env._('Buat Proyek Instalasi'), 'res_model': 'clickerp.install.project', 'views': [[False, 'form']], 'target': 'new',
                     'context': {'default_order_id': self.id}}

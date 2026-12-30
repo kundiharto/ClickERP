@@ -7,6 +7,8 @@ from odoo import api, fields, models
 from odoo.exceptions import LockError, UserError
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .refund_type import SOURCES
 
 REFUND = 'clickerp.refund.request'
@@ -70,15 +72,18 @@ class RefundRequest(models.Model):
             raise UserError(_('Salah transfer hanya dikembalikan ke rekening yang mengirimnya. Rekening tujuan pengajuan ini berbeda dari rekening pengirim menurut bank.'))
         base, extra = self._rules()
         if not base:
-            raise UserError(_('Belum ada aturan persetujuan untuk nominal, jenis, atau risiko ini, jadi uangnya belum bisa dikembalikan. Minta Manajer Keuangan melengkapinya di Aturan Persetujuan.'))
+            raise guide_error(self.env, _('Belum ada aturan persetujuan untuk nominal, jenis, atau risiko ini, jadi uangnya belum bisa dikembalikan. Lengkapi di Aturan Persetujuan.'),
+                              'clickerp_money_control.action_refund_rule', _('Buka Aturan Persetujuan'), record=self[:1])
         empty = (base | extra).filtered(lambda rule: not rule.category_id.approver_ids and not rule.category_id.manager_approval)
         if empty:
-            raise UserError(_('Penyetuju untuk aturan “%s” belum diisi. Minta Manajer Keuangan mengisinya di Aturan Persetujuan.', empty[0].name))
+            raise guide_error(self.env, _('Penyetuju untuk aturan “%s” belum diisi. Isi di Aturan Persetujuan.', empty[0].name),
+                              'clickerp_money_control.action_refund_rule', _('Buka Aturan Persetujuan'), record=self[:1])
         people = self.env['res.users'].sudo().browse([row['user_id'] for row in self._approver_rows(self.env.user, self.env.user | self._barred())])
         same = people & (self.env.user | self._barred())
         if same:
-            raise UserError(_('%s penyetujunya, tetapi ikut menyiapkan pengajuan ini dan tidak punya atasan yang bisa menggantikan. Minta rekan lain yang mengajukannya, atau tambah penyetuju di Aturan Persetujuan.',
-                              ', '.join(same.mapped('name'))))
+            raise guide_error(self.env, _('%s penyetujunya, tetapi ikut menyiapkan pengajuan ini dan tidak punya atasan yang bisa menggantikan. Minta rekan lain yang mengajukannya, atau tambah penyetuju di Uang Masuk & Pengembalian ▸ Aturan Persetujuan.',
+                              ', '.join(same.mapped('name'))),
+                              'clickerp_money_control.action_refund_rule', _('Buka Aturan Persetujuan'), record=self[:1])
         self._reserve()
         request.write({'state': 'approval', 'reminded_at': False, 'short_told': False, 'user_id': request.user_id.id or self.env.uid})
         request.activity_unlink([TODO])

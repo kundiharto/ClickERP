@@ -14,6 +14,8 @@ from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
 from odoo.tools.misc import format_date, formatLang
 
+from odoo.addons.clickerp_guide.navigation import guide_error, settings_error
+
 DEBT = 'clickerp.bad.debt'
 ASKERS = 'account.group_account_user'
 DECIDER = 'account.group_account_manager'
@@ -103,7 +105,8 @@ class BadDebt(models.Model):
         if self.reason == 'other' and not (self.note or '').strip():
             raise UserError(_('Tulis penjelasannya, karena alasannya “Lainnya”.'))
         if not move.company_id.sudo()._clickerp_bad_debt_account():
-            raise UserError(_('Akun beban untuk piutang tak tertagih belum dipilih. Minta Manajer Keuangan memilihnya sekali di Akuntansi ▸ Konfigurasi ▸ Pengaturan, bagian Faktur Pelanggan.'))
+            raise settings_error(self.env, _('Akun beban untuk piutang tak tertagih belum dipilih. Pilih sekali di Pengaturan ▸ Penagihan ▸ Piutang Tak Tertagih.'),
+                                 'account', 'clickerp_bad_debt', _('Buka Pengaturan'))
         debt.attachment_ids.write({'res_model': DEBT, 'res_id': self.id})
         debt.flush_model(['state'])      # yang lama sudah bukan "menunggu" di database sebelum yang ini menjadi satu-satunya
         debt.write({'state': 'waiting', 'amount': move.amount_residual})
@@ -158,7 +161,8 @@ class BadDebt(models.Model):
             decider = category._superiors(owner, company)[:1] or (owner if owner.has_group(DECIDER) else owner.browse())
             rows = [{'user_id': decider.id, 'required': True, 'sequence': 0}] if decider else []
         if not rows:
-            raise UserError(self.env._('Penyetuju penghapusan piutang belum ada. Minta Manajer Keuangan mengajukannya, atau minta administrator mengisi penyetuju di Persetujuan ▸ Konfigurasi ▸ Kategori “%s”.', category.name))
+            raise guide_error(self.env, self.env._('Penyetuju penghapusan piutang belum ada. Isi penyetuju kategori “%s” di Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan.', category.name),
+                              'clickerp_approvals.action_category', self.env._('Buka Kategori Persetujuan'), res_id=category.id)
         return rows
 
     def _clickerp_on_approval(self, request, state):
@@ -187,7 +191,8 @@ class BadDebt(models.Model):
         journal = self.env['account.journal'].search([('type', '=', 'general'), ('company_id', 'parent_of', company.id),
                                                       ('id', 'not in', (company.currency_exchange_journal_id | company.tax_cash_basis_journal_id).ids)], limit=1)
         if not account or not journal:
-            raise UserError(_('Akun beban piutang tak tertagih atau jurnal umumnya belum tersedia. Lengkapi di Akuntansi ▸ Konfigurasi, lalu setujui lagi.'))
+            raise settings_error(self.env, _('Akun beban piutang tak tertagih atau jurnal umumnya belum tersedia. Lengkapi di Pengaturan ▸ Penagihan ▸ Piutang Tak Tertagih, lalu setujui lagi.'),
+                                 'account', 'clickerp_bad_debt', _('Buka Pengaturan'))
         label, partner = _('Penghapusan piutang %(invoice)s %(customer)s', invoice=move.name, customer=self.partner_id.name), self.partner_id
         foreign, booked = sum(lines.mapped('amount_residual_currency')), sum(lines.mapped('amount_residual'))
         self.amount = move.amount_residual

@@ -7,6 +7,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.addons.clickerp_ai.models.ai_tools import WRITE_DENIED_MODELS
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_insights.lib import registry
 from odoo.addons.clickerp_insights.lib.registry import context_provider
 from odoo.addons.clickerp_pi_core.models.events import on_event
@@ -201,7 +202,8 @@ class InsightActionRun(models.Model):
             'res_model': RUN, 'res_id': run.id, 'reason': _('%(t)s. %(l)s', t=run.insight_id.title, l=lines)})
         request.approver_ids.filtered(lambda a: a.user_id == run.user_id).unlink()
         if not request.approver_ids:
-            raise UserError(_('Belum ada penyetuju selain Anda. Isi atasan Anda di data karyawan, atau penyetuju pada kategori “%s” di Persetujuan.', category.name))
+            raise guide_error(self.env, _('Belum ada penyetuju selain Anda. Isi atasan Anda di data karyawan, atau penyetuju pada kategori “%s” di Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan.', category.name),
+                              'clickerp_approvals.action_category', _('Buka Kategori Persetujuan'), res_id=category.id)
         request.action_confirm()
         return {'type': 'ir.actions.act_window', 'res_model': 'clickerp.approval.request', 'res_id': request.id, 'views': [[False, 'form']], 'target': 'current'}
 

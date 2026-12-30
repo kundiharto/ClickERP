@@ -14,6 +14,7 @@ from odoo.tools.image import image_process
 from odoo.tools.misc import format_amount, format_date
 
 from odoo.addons.clickerp_ai.models.ai_core import NOT_CONFIGURED
+from odoo.addons.clickerp_guide.navigation import guide_error, settings_error
 from odoo.addons.clickerp_invoice_ai.models.rules import parse_bill_text
 from odoo.addons.clickerp_smartfill.models.parsers import hasil
 
@@ -154,7 +155,8 @@ class HrExpense(models.Model):
             text = self.env['account.move']._clickerp_pdf_text(self._clickerp_receipt_bytes(attachment))
             data = parse_bill_text(text, own_tax_id=self.company_id.vat, own_name=self.company_id.name)
         if not data:
-            raise UserError('Foto struk hanya bisa dibaca dengan AI, dan AI belum diatur. Isi sendiri, atau minta administrator mengaturnya.')
+            raise guide_error(self.env, 'Foto struk hanya bisa dibaca dengan AI, dan AI belum diatur. Isi struknya sendiri, atau atur AI di AI ▸ Pengaturan.',
+                              'clickerp_ai.action_ai_settings', 'Buka Pengaturan AI', operation='create')
         return {'merchant': data.get('vendor_name'), 'vendor_tax_id': data.get('vendor_tax_id'), 'date': data.get('invoice_date'),
                 'total': data.get('total'), 'currency': data.get('currency')}
 
@@ -248,7 +250,8 @@ class HrExpense(models.Model):
             if expense.state != 'draft':
                 raise UserError('Struk hanya bisa dibaca selama pengeluaran masih Draf.')
             if expense.company_id.sudo().clickerp_receipt_mode == 'no':
-                raise UserError('Pembacaan struk dimatikan di Pengaturan ▸ Pengeluaran.')
+                raise settings_error(self.env, 'Pembacaan struk dimatikan. Nyalakan di Pengaturan ▸ Pengeluaran ▸ Baca Struk.',
+                                     'hr_expense', 'clickerp_receipt', 'Buka Baca Struk')
             attachment = expense._clickerp_pick_receipt()
             if not attachment:
                 raise UserError('Belum ada struk. Klik “Lampirkan Bukti Bayar” dulu, lalu “Baca Struk”.')

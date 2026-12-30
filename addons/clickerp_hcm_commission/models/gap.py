@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 REASONS = [('no_seller', 'Fakturnya tidak bernama penjual'), ('no_employee', 'Belum punya data karyawan'), ('no_plan', 'Belum masuk skema komisi'),
            ('mismatch', 'Skemanya tidak berlaku untuk tanggal atau jenis pelanggan faktur ini')]
 
@@ -66,7 +68,8 @@ class HcmCommissionGap(models.Model):
         if not self.user_id:
             raise UserError(self.env._('Baris ini tidak bernama penjual. Klik “Lengkapi” untuk mengisi penjual di fakturnya.'))
         if self.period_state != 'draft':
-            raise UserError(self.env._('Periode ini sudah dikirim atau terkunci. Tandai penjualnya di Kebijakan SDM, tab Komisi.'))
+            raise guide_error(self.env, self.env._('Periode ini sudah dikirim atau terkunci. Tandai penjualnya di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM, tab Komisi.'),
+                              'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
         self.env['hcm.policy']._for(self.company_id).commission_exempt_user_ids = [(4, self.user_id.id)]
         rows = self.sudo().search([('user_id', '=', self.user_id.id), ('company_id', '=', self.company_id.id), ('period_id.state', '=', 'draft')])
         for period in rows.period_id:

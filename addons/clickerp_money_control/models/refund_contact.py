@@ -6,6 +6,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import email_normalize
 
+from odoo.addons.clickerp_guide.navigation import guide_error
+
 from .crypt import box
 from .refund_request import LIVE_STATES
 from .statement_line import FINANCE
@@ -152,7 +154,8 @@ class RefundContact(models.Model):
         partner.check_access('read')
         company, email = self.env.company, email_normalize(partner.email)
         if not email:
-            raise UserError(self.env._('%s belum punya satu alamat email yang benar. Lengkapi dulu di Kontak.', partner.name))
+            raise guide_error(self.env, self.env._('%s belum punya satu alamat email yang benar. Lengkapi dulu di kontaknya.', partner.name),
+                              'base.action_partner_form', self.env._('Buka Kontak'), res_id=partner.id)
         if any(user._is_internal() for user in partner.sudo().with_context(active_test=False).user_ids):
             raise UserError(self.env._('%s adalah karyawan, jadi tidak bisa diundang sebagai pelanggan.', partner.name))
         history = self.sudo().search([('company_id', '=', company.id), ('partner_id', '=', partner.id)])
