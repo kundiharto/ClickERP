@@ -9,3 +9,4 @@ from . import res_users_settings
 from . import activity_feed
 from . import dashboard
 from . import mail_message
+from . import menu_labels

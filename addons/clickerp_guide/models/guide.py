@@ -11,6 +11,7 @@ import re
 from datetime import date, datetime
 
 from lxml import etree, html as lxml_html
+from markupsafe import Markup
 
 from odoo import SUPERUSER_ID, api, fields, models, tools
 from odoo.exceptions import AccessError, ValidationError
@@ -352,10 +353,13 @@ class GuideService(models.AbstractModel):
     @api.model
     def _safe_adapt(self, item, record, view_id=None, operation='write'):
         try:
-            return self._adapt(item, record, view_id, operation)
+            item = self._adapt(item, record, view_id, operation)
+            # setelah disesuaikan: langkah yang bukan untuk pembacanya sudah dibuang, jadi tidak menjadi tombol
+            item['links'] = [link for link in item['links'] + self.sudo(False)._path_links(*item['steps'], item['body']) if link['allowed']]
+            return item
         except Exception:  # noqa: BLE001  (panduan tidak boleh mengganggu formulir)
             _logger.exception('Hak pembaca panduan %s gagal dinilai', item.get('code'))
-            return {**item, 'steps': [], 'buttons': [], 'fields': [], 'hints': {}, 'waiting': '', 'reader': True}
+            return {**item, 'steps': [], 'buttons': [], 'fields': [], 'hints': {}, 'waiting': '', 'reader': True, 'links': []}
 
     @api.model
     def _normalize(self, item):
@@ -367,6 +371,7 @@ class GuideService(models.AbstractModel):
         item.setdefault('fields', [])
         item.setdefault('hints', {})
         item.setdefault('ai_prompt', '')
+        item.setdefault('links', [])
         for key, empty in (('reader_title', ''), ('reader_body', ''), ('actor_group_ids', []), ('personal', False)):
             item.setdefault(key, empty)
         return item
@@ -428,6 +433,20 @@ def _help_is_empty(help_html):
         return True
     from odoo.tools import html2plaintext
     return html2plaintext(str(help_html)).strip().lower() in ('buat dokumen baru', 'create a new document', 'create new document')
+
+
+def _help_links(env, help_html):
+    """Tombol bagi jalur menu yang disebut bantuan layar kosong, hanya yang boleh dibuka pembacanya."""
+    from markupsafe import escape
+    from odoo.tools import html2plaintext
+    if '▸' not in str(help_html) and '›' not in str(help_html):
+        return help_html
+    links = [link for link in env['clickerp.guide.service'].sudo(False)._path_links(html2plaintext(str(help_html), include_references=False)) if link['allowed']]
+    if not links:
+        return help_html
+    buttons = ' '.join(str(Markup('<a type="action" class="btn btn-secondary" name="%s" data-context="%s">%s</a>') % (link['xmlid'], link['context'], escape(link['label'])))
+                       for link in links)
+    return f'{help_html}<p>{buttons}</p>'
 
 
 def _help_for_readers(help_html, waiting):
@@ -494,7 +513,7 @@ class Base(models.AbstractModel):
         steps = (screen or {}).get('steps') or []
         if steps:
             html += '<ol class="text-start d-inline-block">' + ''.join(f'<li>{escape(s)}</li>' for s in steps) + '</ol>'
-        return html
+        return _help_links(self.env, html)
 
 
 class IrActionsActWindow(models.Model):
@@ -521,4 +540,5 @@ class IrActionsActWindow(models.Model):
                 creator = self.env['clickerp.guide.service'].sudo(False)._creator(model)
                 if creator is not None:
                     vals['help'] = _help_for_readers(vals['help'], self.env._('Dikelola oleh %s.', creator))
+                vals['help'] = _help_links(self.env, vals['help'])
         return res

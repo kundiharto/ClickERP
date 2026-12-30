@@ -54,9 +54,9 @@ SPLITS = {
 MAX_SLICES = 5      # sesudah itu digabung sebagai Lainnya: warnanya hanya lima dan yang lebih kecil tidak terbaca
 DOMINANT = .7       # satu cabang di atas ini berarti pembagiannya belum bercerita apa-apa
 SPLIT_SOURCES = {
-    'sale.report': 'Nilai pesanan penjualan terkonfirmasi sebelum pajak (Penjualan ▸ Pelaporan)',
-    'account.invoice.report': 'Nilai faktur pelanggan terbit sebelum pajak (Keuangan ▸ Analisis Faktur)',
-    'purchase.report': 'Nilai pesanan pembelian terkonfirmasi sebelum pajak (Pembelian ▸ Pelaporan)',
+    'sale.report': 'Nilai pesanan penjualan terkonfirmasi sebelum pajak, dari laporan penjualan',
+    'account.invoice.report': 'Nilai faktur pelanggan terbit sebelum pajak (Keuangan & Akuntansi ▸ Laporan ▸ Analisis Faktur)',
+    'purchase.report': 'Nilai pesanan pembelian terkonfirmasi sebelum pajak, dari laporan pembelian',
 }
 
 

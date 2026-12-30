@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.WarningDialog" t-inherit-mode="extension">
+        <xpath expr="//div[@role='alert']" position="inside">
+            <p t-if="this.guide.who" class="mt-3 mb-0">Bagian ini dikerjakan oleh <t t-out="this.guide.who"/>.</p>
+        </xpath>
+        <xpath expr="//t[@t-set-slot='footer']/button" position="before">
+            <button t-foreach="this.guide.links" t-as="link" t-key="link_index" type="button" class="btn btn-primary" t-on-click="() => this.openGuideLink(link)" t-out="link.label"/>
+            <button t-if="this.guide.help" type="button" class="btn btn-secondary" t-on-click="this.askForHelp">Minta Bantuan</button>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.NotificationWowl" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_notification_content')]" position="inside"><GuideLinks/></xpath>
+    </t>
+
+    <t t-name="clickerp_guide.Links">
+        <span t-ref="this.root" class="o_clickerp_guide_links">
+            <button t-foreach="this.state.links" t-as="link" t-key="link_index" type="button" class="btn btn-link p-0 ms-1 align-baseline" t-on-click="() => this.open(link)" t-out="link.label"/>
+        </span>
+    </t>
+</templates>

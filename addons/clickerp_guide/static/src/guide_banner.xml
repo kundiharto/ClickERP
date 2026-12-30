@@ -19,6 +19,9 @@
                             <li t-foreach="g.steps" t-as="s" t-key="s_index" t-out="s"/>
                         </ol>
                         <p t-if="g.waiting" class="o_clickerp_card_text o_clickerp_card_waiting" t-out="g.waiting"/>
+                        <div t-if="(g.links or []).length" class="o_clickerp_card_links">
+                            <button t-foreach="g.links" t-as="link" t-key="link_index" type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openLink(link)" t-out="link.label"/>
+                        </div>
                         <div class="o_clickerp_card_actions">
                             <button t-if="this.hasAi and g_index === 0" type="button" class="btn btn-sm btn-link p-0 me-3" t-on-click="() => this.askAi(g)">
                                 <i class="oi me-1" data-icon="wand_stars"/>Tanya AI

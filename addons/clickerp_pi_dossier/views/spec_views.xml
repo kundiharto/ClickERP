@@ -5,7 +5,7 @@
         <field name="name">pi.spec.attribute.list</field>
         <field name="model">pi.spec.attribute</field>
         <field name="arch" type="xml">
-            <list>
+            <list multi_edit="1">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="group"/>
@@ -59,6 +59,8 @@
             <search>
                 <field name="name"/>
                 <field name="category_ids"/>
+                <filter name="for_category" string="Berlaku untuk kategori produk ini" invisible="not context.get('spec_category_ids')"
+                        domain="['|', ('category_ids', '=', False), ('category_ids', 'in', context.get('spec_category_ids', []))]"/>
                 <filter name="core" string="Spesifikasi inti" domain="[('required', '=', True)]"/>
                 <filter name="archived" string="Diarsipkan" domain="[('active', '=', False)]"/>
                 <group>

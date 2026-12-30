@@ -2,7 +2,10 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
+
+from .spec import category_chain
 
 SCORE_FIELDS = {'pi_brand', 'pi_brand_id', 'pi_model', 'pi_part_number', 'pi_manufacturer_id', 'description_sale', 'categ_id'}
 
@@ -85,8 +88,12 @@ class ProductTemplate(models.Model):
         Spec = self.env['pi.product.spec']
         core = self.env['pi.spec.attribute']._applicable(self).filtered('required')
         if not core:
-            raise UserError(self.env._('Belum ada atribut bertanda "Spesifikasi Inti" untuk kategori ini. '
-                                       'Atur di Konfigurasi ▸ Atribut Spesifikasi.'))
+            category = self.categ_id
+            raise guide_error(self.env, self.env._('Belum ada atribut bertanda “Spesifikasi Inti” untuk kategori %s. '
+                                                   'Tandai atributnya di Produk Intelijen ▸ Konfigurasi ▸ Atribut Spesifikasi.', category.display_name),
+                              'clickerp_pi_dossier.action_pi_spec_attribute', self.env._('Buka Atribut Spesifikasi'),
+                              {'search_default_for_category': 1, 'spec_category_ids': category_chain(category), 'default_category_ids': category.ids, 'default_required': True},
+                              record=self)
         # atribut Ya/Tidak tidak disiapkan: baris kosongnya akan terbaca sebagai jawaban "Tidak"
         missing = core.sudo(False).filtered(lambda a: a.value_type != 'boolean') - self.pi_spec_ids.attribute_id
         Spec.create([{'product_tmpl_id': self.id, 'attribute_id': a.id} for a in missing])

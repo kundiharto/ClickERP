@@ -3,6 +3,7 @@ import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
 import { useService } from "@web/core/utils/hooks";
 import { FormController } from "@web/views/form/form_controller";
+import { openGuideTarget } from "./navigation";
 
 const LS_OFF = "clickerp_guide.off";
 const LS_COLLAPSED = "clickerp_guide.collapsed";
@@ -124,6 +125,9 @@ export class ClickerpGuideBanner extends Component {
         } else {
             this.schedule(0);
         }
+    }
+    openLink(link) {
+        return openGuideTarget(this.action, link.xmlid, link.context);
     }
     askAi(guide) {
         const rec = this.props.record;
