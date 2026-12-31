@@ -28,6 +28,8 @@ class TestViewSmoke(TransactionCase):
         """Layar meminta keterangan semua isian modelnya. Satu isian yang rusak membuat daftar dan formulirnya tidak terbuka sama sekali."""
         problems = []
         for model in self.env.registry.models:
+            if self.env[model]._abstract:       # kerangka tidak punya layar
+                continue
             try:
                 self.env[model].sudo().fields_get()
             except Exception as exc:  # noqa: BLE001

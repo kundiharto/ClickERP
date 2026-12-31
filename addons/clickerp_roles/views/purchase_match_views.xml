@@ -11,8 +11,7 @@
                 <span invisible="not match_hold or approval_status != 'refused'">Pengecualian terakhir ditolak.</span>
                 <strong class="d-block" invisible="match_hold or approval_status != 'approved'">Pengecualian pembayarannya sudah disetujui.</strong>
                 <button name="action_request_approval" type="object" string="Minta Pengecualian" class="btn-secondary mt-2 d-block"
-                        invisible="not match_hold or approval_status == 'pending'"
-                        confirm="Ajukan agar tagihan ini tetap boleh dibayar walau tidak cocok? Penyetuju akan melihat alasan ketidakcocokannya."/>
+                        invisible="not match_hold or approval_status == 'pending'"/>
             </xpath>
             <!-- Akuntan sudah mendapat tombol order bawaan (account_move_views.xml); jangan tampilkan dua. -->
             <xpath expr="//button[@name='action_match_open_orders']" position="attributes">
