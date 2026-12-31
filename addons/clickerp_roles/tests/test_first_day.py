@@ -27,6 +27,17 @@ class TestFirstDay(TransactionCase):
         self.assertEqual((fresh.inventory_valuation, fresh.cost_method, fresh.stock_text_confirmation), ('real_time', 'average', False))
         self.assertEqual((used.inventory_valuation, used.stock_text_confirmation), ('periodic', True))
 
+    def test_price_lists_follow_the_second_currency(self):
+        from odoo.addons.clickerp_roles import post_init_hook
+        if self.env['account.move'].search_count([], limit=1):
+            self.skipTest('Pilihan awal hanya untuk database yang belum punya jurnal')
+        everyone, price_lists = self.env.ref('base.group_user'), self.env.ref('product.group_product_pricelist')
+        self.env.ref('base.USD').active = self.env.ref('base.IDR').active = True
+        everyone.sudo()._remove_group(price_lists)
+        self.assertNotIn(price_lists, everyone.all_implied_ids)
+        post_init_hook(self.env)
+        self.assertIn(price_lists, everyone.all_implied_ids)
+
     def test_the_valuation_choice_is_on_the_settings_page(self):
         arch = self.env['res.config.settings'].get_view(self.env.ref('base.res_config_settings_view_form').id, 'form')['arch']
         for name in ('inventory_valuation', 'inventory_period', 'cost_method'):
