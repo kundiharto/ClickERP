@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
 | 31 Desember 2026, 14.39 WIB | **Akibat sebuah tombol terbaca sebelum ditekan.** Tindakan yang menyentuh stok, uang, atau pesan keluar bertanya dulu, dengan angka dokumennya. Yang mudah dikoreksi tetap langsung berjalan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol) |
 | 30 Desember 2026, 08.15 WIB | **Petunjuk kini bisa diklik.** Pesan yang menyuruh ke layar lain membawa Anda langsung ke sana, sesuai hak akses. Yang tidak berhak bisa meminta bantuan rekan yang berwenang dengan satu klik. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik) |
 | 30 Desember 2026, 03.19 WIB | **Foto yang disetujui langsung menjadi foto produk, dan brosurnya jadi dalam satu klik.** Brosur dan katalog kini berfoto dan memakai logo perusahaan. Tenggat materi dan rencana terbit terlihat di satu kalender. [Panduan](docs/modul/clickpublish.md#foto-produk) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
 | 29 Desember 2026, 21.20 WIB | **Riwayat klaim dan biaya garansi.** Kerusakan berulang ditandai, ketentuannya jelas, dan pelanggan bisa melihat alatnya sendiri di portal. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
 | 29 Desember 2026, 21.20 WIB | **Profil kontak lebih lengkap.** Hubungan antarperusahaan, peran tiap orang, dan beberapa industri. Dokumennya bisa dikirim ke orang yang tepat. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak) |
-| 29 Desember 2026, 14.05 WIB | **Usulan sales untuk setiap Inquiry baru.** Sistem mencatat siapa yang paling tepat dan apa sebabnya, tanpa menugaskan siapa pun. Aturannya bisa dicoba dulu di simulasi. [Panduan](docs/modul/penjualan-layanan.md#pembagian-prospek) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

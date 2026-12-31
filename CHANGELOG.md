@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `15.45 WIB` · **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, dan pajaknya terisi sejak pemasangan, dan urutan persiapannya tertulis. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan)
+- `15.45 WIB` · **Cara menilai persediaan bisa dipilih di Pengaturan ▸ Inventaris.** Perusahaan baru memakai perpetual dengan harga rata-rata, jadi harga pokoknya benar sejak faktur pertama. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan)
 - `14.39 WIB` · **Akibat sebuah tombol terbaca sebelum ditekan.** Arahkan kursor untuk membaca gunanya dan cara mengoreksinya. Berlaku untuk lebih dari 1.100 tindakan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
 - `14.39 WIB` · **Tindakan yang berdampak besar bertanya dulu, dengan angka dokumennya.** Contohnya barang apa yang keluar dari stok, atau piutang siapa yang bertambah. Yang mudah dikoreksi tetap langsung berjalan, dan pertanyaannya bisa dimatikan per tindakan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
 - `14.39 WIB` · **Hapus dan tindakan massal menyebut jumlah, nama, dan data yang ikut terhapus.** Yang tidak bisa dibatalkan perlu dicentang dulu. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
@@ -16,6 +18,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `15.45 WIB` · **Barang baru dilacak stoknya dari menu mana pun ia dibuat.** Sebelumnya hanya dari Inventaris dan Manufaktur.
 - `13.28 WIB` · **Layar Produksi dan Pergerakan Barang terbuka lagi.** Sejak Pelacakan Nomor Seri dipasang, keduanya menampilkan pesan galat.
 
 ## 30 Desember 2026

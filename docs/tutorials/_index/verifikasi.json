@@ -10282,7 +10282,7 @@
   }
  },
  "ITM-L3-05": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -10320,11 +10320,11 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "151aca1d1e9983d2",
-   "addons/clickerp_roles/__manifest__.py": "5ccfaf03c8902f26"
+   "addons/clickerp_roles/__manifest__.py": "2e4e8edbec3a33f3"
   }
  },
  "ITM-L3-06": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_dashboard.menu_root": {
     "menu_path": "Ringkasan",
@@ -10436,7 +10436,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "cc3efe6aa72b4d93"
+   "docs/INSTALASI.md": "e603a5f877357091"
   }
  },
  "ITM-L3-07": {
@@ -11242,7 +11242,7 @@
   }
  },
  "ITM-L4-04": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_backup.menu_backup": {
     "menu_path": "Pengaturan ▸ Pencadangan",
@@ -11263,7 +11263,7 @@
   },
   "files": {
    "addons/clickerp_backup/models/backup.py": "c6e7eea6fa9afb39",
-   "docs/INSTALASI.md": "cc3efe6aa72b4d93"
+   "docs/INSTALASI.md": "e603a5f877357091"
   }
  },
  "MGT-L1-01": {

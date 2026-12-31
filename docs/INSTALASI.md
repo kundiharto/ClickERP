@@ -26,6 +26,8 @@ docker-compose run --rm web -d clickerp --db_host=db --db_user=odoo \
   --load-language=id_ID --without-demo=all --stop-after-init
 ```
 
+Perusahaan pertamanya langsung memakai negara Indonesia, rupiah, bagan akun dan pajak Indonesia, serta persediaan perpetual dengan harga pokok rata-rata. Semuanya masih bisa diganti sebelum transaksi pertama.
+
 ## 3. Jalankan dan masuk
 
 ```bash
@@ -37,6 +39,25 @@ Buka <http://127.0.0.1:8069>. Akun awalnya `admin` dengan kata sandi `admin`; **
 Data wilayah untuk mesin alamat diunduh terpisah; caranya ada di [Mesin Alamat](address-engine.md).
 
 Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi sendiri saat pemasangan. Cara melengkapinya lagi ada di [Katalog Instrumen](product-intelligence-capability.md#mengisi-master).
+
+## 4. Siapkan perusahaan
+
+Kerjakan berurutan, sebelum transaksi pertama. Urutan ini sudah dicoba dari database kosong sampai uang pelanggan masuk.
+
+| Langkah | Dikerjakan oleh | Yang terjadi bila dilewati |
+|---|---|---|
+| 1. Nama, alamat, NPWP, dan **logo** perusahaan | Administrator | Surat ke pelanggan memakai logo ClickERP dan alamat kosong |
+| 2. Server email keluar | Administrator | Penawaran, undangan, dan pengingat tidak terkirim |
+| 3. Pengguna beserta perannya, sedikitnya dua administrator | Administrator | Satu orang lupa sandi, semuanya terkunci |
+| 4. **Nilai Persediaan** di **Pengaturan ▸ Inventaris** | Administrator | Bila diganti ke Periodik, harga pokok baru benar setelah **penutupan persediaan** dijalankan |
+| 5. Jurnal bank beserta **nomor rekeningnya** | Manajer Keuangan | Faktur tidak menyebut ke mana pelanggan membayar |
+| 6. Pelanggan, pemasok, dan produk | Penjualan, Pembelian, Administrator | |
+| 7. Stok awal: Gudang mengisi hitungannya, Manajer Gudang menerapkannya | Gudang | |
+| 8. Jurnal saldo awal | Manajer Keuangan | |
+
+- **Saldo Persediaan di jurnal saldo awal harus sama dengan nilai stok awal.** Stok awal tidak membuat jurnal sendiri. Bila berbeda, nilai stok di neraca tidak akan cocok.
+- **Piutang dan utang lama lebih baik dimasukkan sebagai faktur dan tagihan per dokumen.** Bila hanya satu baris jurnal, jatuh tempo dan pengingatnya tidak berjalan.
+- Isi `HCM_ENCRYPTION_KEY` dan `MONEY_ENCRYPTION_KEY` di `.env` sebelum data karyawan dan rekening dimasukkan.
 
 ## Menjalankan tes
 

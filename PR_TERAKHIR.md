@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Mulai pakai dari database kosong
+
+- **Gladi bersih:** ClickERP dipasang persis menurut petunjuknya, lalu satu hari kerja dijalani per peran, dari permintaan pelanggan sampai mutasi bank dicocokkan. Neraca saldonya cocok.
+- **`clickerp_guide` 20.0.0.4.1:** perusahaan pertama di database baru memakai negara Indonesia dan rupiah sebelum akuntansi terpasang, jadi bagan akun dan pajaknya ikut Indonesia. Sebelumnya menjadi perusahaan Amerika.
+- **`clickerp_roles` 20.0.0.46.1:** perusahaan tanpa jurnal memakai persediaan perpetual, harga pokok rata-rata, dan tanpa SMS pengiriman. Barang yang dibuat dari menu Penjualan dan Pembelian dilacak stoknya.
+- **`clickerp_landed_cost` 20.0.0.1.2:** pilihan Nilai Persediaan di Pengaturan ▸ Inventaris. Mesin intinya punya pilihan itu, tetapi tidak menampilkannya.
+- **Perusahaan yang sudah berjalan tidak berubah.** Bawaan baru hanya berlaku saat modulnya pertama kali dipasang dan belum ada jurnal.
+- **Pengujian:** pemasangan dari nol diulang lima kali, dan harinya dijalani tiga kali sampai hasilnya benar. 5.170 uji di 82 modul lulus di database baru dengan bawaan ini. Di salinan data server, 43 uji `clickerp_roles` gagal, sama persis dengan versi sebelumnya, karena ditulis untuk database kosong.
+- **Belum selesai:** susunan untuk server sungguhan (HTTPS, tanpa mode pengembangan), dan satu halaman yang memperlihatkan apa yang belum disiapkan.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_guide,clickerp_landed_cost,clickerp_roles`, dan mulai ulang server.
+
 # PR_TERAKHIR — Penjelasan tindakan sebelum tombolnya ditekan
 
 - **`clickerp_guide` 20.0.0.4.0:** katalog `action_info.py` di tiap modul mengisi tooltip dan dialog konfirmasi. Tujuan, akibat, cara mengoreksi, dan risikonya ditulis sekali.

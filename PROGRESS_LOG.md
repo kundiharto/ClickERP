@@ -584,3 +584,10 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Bukti, bukan dugaan.** Fungsi faktanya dijalankan pada dokumen nyata sebagai administrator dan sales; 30 tindakan belum punya dokumen di data uji. Isi dialog untuk pesanan, stok, faktur, pembayaran, dan produksi dibandingkan dengan keadaan sesudah tombolnya dijalankan.
 - **Ketahuan sambil jalan:** layar Produksi dan Pergerakan Barang tidak terbuka sejak Nomor Seri dipasang. Uji tampilannya menyusun layar tanpa meminta keterangan isiannya.
 - **Pelajaran:** pemampat JavaScript membuang spasi di dalam teks bertingkat (`…${`…`}…`). Menu Tindakan mengirim nomor aksi, bukan ID XML-nya. Skrip penjaga harus gagal keras bila sebuah berkas tidak termuat, karena yang terlewat diam-diam terlihat seperti lulus.
+
+## 2026-12-31 — Gladi bersih mulai pakai, branch `fix/mulai-pakai`
+
+- **Alurnya siap, bawaannya yang belum.** Satu hari kerja tembus di percobaan pertama. Yang salah adalah pilihan awal yang tidak pernah ditanyakan: negara, mata uang, bagan akun, cara menilai persediaan, dan SMS.
+- **Skrip data tutorial diam-diam menutupi cacat pemasangan.** Ia mengganti negara sebelum modul lain dipasang, sedangkan petunjuk resminya tidak menyebutnya.
+- **Nilai persediaan periodik terlihat benar sampai dibandingkan.** Harga pokoknya tercatat dari pembelian, bukan dari barang yang keluar, sampai persediaan ditutup.
+- **Pelajaran:** petunjuk instalasi harus dijalankan persis seperti tertulis, di database kosong, sebelum setiap rilis besar.
