@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_setup.Guide">
+        <div class="o_action ck-dashboard cs-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page cs-body">
+                <div class="ck-toolbar cs-toolbar">
+                    <div class="cs-title">
+                        <h1>Pemandu Persiapan</h1>
+                        <p class="ck-muted">Yang perlu beres sebelum <t t-out="this.state.page ? this.state.page.company : 'perusahaan'"/> memakai ClickERP. Statusnya dibaca dari data, bukan dicentang.</p>
+                    </div>
+                    <div class="ck-toolbar-end">
+                        <button class="ck-btn ck-btn-icon" aria-label="Periksa ulang" title="Periksa ulang" t-att-disabled="this.state.loading" t-on-click="() => this.run('get_page', [])"><LucideIcon name="'refresh-cw'" size="18"/></button>
+                    </div>
+                </div>
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.run('get_page', [])">Coba lagi</button></div></div>
+                <div t-elif="!this.state.page" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memeriksa"><i/><i/><i/><i/></div></div>
+                <t t-else="">
+                    <div class="ck-card cs-summary" t-att-class="{ 'cs-stuck': this.state.page.blocking }">
+                        <div><strong t-out="this.headline"/><span class="ck-muted"><t t-out="this.state.page.ready"/> dari <t t-out="this.state.page.total"/> langkah siap</span></div>
+                        <div class="cs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percent" aria-label="Kesiapan"><i t-attf-style="width: {{this.percent}}%"/></div>
+                    </div>
+                    <div class="cs-grid">
+                        <nav class="ck-card cs-nav" aria-label="Bagian persiapan">
+                            <button t-foreach="this.state.page.sections" t-as="part" t-key="part.key" t-att-class="{ 'cs-on': part.key === this.state.section }" t-att-aria-current="part.key === this.state.section ? 'true' : undefined" t-on-click="() => this.pick(part.key)">
+                                <LucideIcon name="part.icon" size="17"/><span class="cs-name" t-out="part.title"/>
+                                <span t-attf-class="cs-mark cs-{{this.mark(part)}}"><LucideIcon name="this.states[this.mark(part)].icon" size="15"/><t t-if="part.blocking or part.open" t-out="part.blocking or part.open"/><span class="visually-hidden" t-out="this.states[this.mark(part)].label"/></span>
+                            </button>
+                        </nav>
+                        <section class="ck-card cs-steps">
+                            <h2 t-out="this.section.title"/>
+                            <article t-foreach="this.section.steps" t-as="step" t-key="step.key" t-attf-class="cs-step cs-{{step.state}}">
+                                <LucideIcon name="this.states[step.state].icon" size="19"/>
+                                <div class="cs-main">
+                                    <h3><t t-out="step.title"/> <span t-attf-class="ck-pill {{this.states[step.state].pill}}" t-out="this.states[step.state].label"/></h3>
+                                    <p t-if="step.detail" t-out="step.detail"/>
+                                    <p t-if="step.state !== 'done'" class="ck-muted"><t t-out="step.why"/> Dikerjakan: <t t-out="step.who"/>.</p>
+                                    <form t-if="this.state.skipping === step.key" class="cs-skip" t-on-submit.prevent="() => this.skip(step)">
+                                        <label t-attf-for="cs-reason-{{step.key}}">Mengapa dilewati?</label>
+                                        <input class="o_input" t-attf-id="cs-reason-{{step.key}}" maxlength="200" t-att-value="this.state.reason" t-on-input="(ev) => { this.state.reason = ev.target.value; }" placeholder="Misalnya: menyusul bulan depan"/>
+                                        <button type="submit" class="ck-btn ck-btn-sm ck-btn-primary" t-att-disabled="this.state.loading">Lewati</button>
+                                        <button type="button" class="ck-btn ck-btn-sm" t-on-click="() => this.cancelSkip()">Batal</button>
+                                    </form>
+                                    <p t-if="this.state.problem and this.state.skipping === step.key" class="cs-problem" role="alert" t-out="this.state.problem"/>
+                                </div>
+                                <div class="cs-do" t-if="this.state.skipping !== step.key">
+                                    <button t-if="step.target" class="ck-btn ck-btn-sm" t-att-class="{ 'ck-btn-primary': step.state === 'blocking' }" t-on-click="() => this.open(step)">Buka</button>
+                                    <button t-if="step.can_skip and step.state === 'open'" class="ck-btn ck-btn-sm" t-on-click="() => this.askSkip(step)">Lewati…</button>
+                                    <button t-if="step.can_skip and step.state === 'skipped'" class="ck-btn ck-btn-sm" t-on-click="() => this.unskip(step)">Kembalikan</button>
+                                </div>
+                            </article>
+                        </section>
+                    </div>
+                </t>
+            </div></div>
+        </div>
+    </t>
+</templates>

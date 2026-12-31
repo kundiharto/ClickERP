@@ -1,0 +1,41 @@
+// Pemandu Persiapan. Warna, radius, dan bayangan memakai token --ck-* dari clickerp_theme.
+.cs-page {
+    .cs-body { max-width: 1120px; }
+    .cs-toolbar { margin-bottom: 14px; padding-top: 10px; }
+    .cs-title { min-width: 0; h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -.02em; color: var(--ck-text); } p { margin: 2px 0 0; } }
+    .cs-summary {
+        margin-bottom: 16px; padding: 14px 18px;
+        > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+        strong { font-size: 16px; }
+    }
+    .cs-bar { height: 8px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: var(--ck-surface-2); i { display: block; height: 100%; border-radius: inherit; background: var(--ck-mint-ink); } }
+    .cs-stuck .cs-bar i { background: var(--ck-primary); }
+    .cs-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .cs-nav {
+        padding: 6px;
+        button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 10px; border: 0; border-radius: var(--ck-radius-md); background: none; text-align: left; color: var(--ck-text); }
+        button:hover, button:focus-visible { background: var(--ck-surface-2); }
+        .cs-on { background: var(--ck-surface-2); font-weight: 600; }
+    }
+    .cs-name { flex: 1; min-width: 0; }
+    .cs-mark { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; }
+    .cs-done > svg, .cs-mark.cs-done { color: var(--ck-mint-ink); }
+    .cs-blocking > svg, .cs-mark.cs-blocking, .cs-problem { color: var(--ck-rose-ink); }
+    .cs-open > svg, .cs-mark.cs-open { color: var(--ck-amber-ink); }
+    .cs-steps { padding: 14px 18px 6px; h2 { margin: 0 0 4px; font-size: 16px; } }
+    .cs-step {
+        display: flex; align-items: flex-start; gap: 12px; padding: 14px 0;
+        & + .cs-step { border-top: 1px solid var(--ck-border); }
+        > svg { flex: none; margin-top: 2px; }
+        h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 14.5px; font-weight: 600; }
+        p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+    }
+    .ck-pill.cs-pill-warn { background: var(--ck-amber-soft); color: var(--ck-amber-ink); }
+    .cs-main { flex: 1; min-width: 0; }
+    .cs-do { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .cs-skip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; label { width: 100%; margin: 0; font-size: 13px; } input { flex: 1; min-width: 180px; } }
+}
+@container ckpage (max-width: 760px) {
+    .cs-page .cs-grid { grid-template-columns: minmax(0, 1fr); }
+    .cs-page .cs-step { flex-wrap: wrap; .cs-do { width: 100%; justify-content: flex-start; padding-left: 31px; } }
+}

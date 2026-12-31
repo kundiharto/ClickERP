@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_setup_skip_admin,setup.skip.admin,clickerp.setup.skip,base.group_system,r,
+access_setup_skip_company,setup.skip.company,clickerp.setup.skip,,crud,"[('company_id', 'in', company_ids)]"

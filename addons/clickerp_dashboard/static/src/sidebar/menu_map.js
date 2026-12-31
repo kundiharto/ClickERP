@@ -62,6 +62,7 @@ export const GROUPS = [
         "clickerp_help.menu_root": ["circle-help"],
     } },
     { id: "system", label: "Sistem", items: {
+        "clickerp_setup.menu_root": ["clipboard-list"],
         "clickerp_ai.menu_ai_root": ["sparkles"],
         "clickerp_studio.menu_studio_root": ["puzzle"],
         "base.menu_management": ["layout-grid"],

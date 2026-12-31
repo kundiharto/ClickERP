@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_setup" model="ir.actions.client">
+        <field name="name">Pemandu Persiapan</field>
+        <field name="tag">clickerp_setup</field>
+        <field name="path">pemandu-persiapan</field>
+    </record>
+    <!-- Yang tidak punya langkah sendiri tidak melihat menunya (models/guide.py) -->
+    <menuitem id="menu_root" name="Pemandu Persiapan" action="action_setup" sequence="245" web_icon="clickerp_setup,static/description/icon.png" groups="base.group_user"/>
+</odoo>

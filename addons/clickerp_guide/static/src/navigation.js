@@ -97,6 +97,8 @@ patch(SettingsFormController.prototype, {
         const setting = this.props.context.clickerp_setting;
         if (typeof setting === "string" && /^[\w-]+$/.test(setting)) {
             browser.history.replaceState(browser.history.state, "", `#${setting}`);
+            // Inti menyorot bagiannya, tetapi tidak menggulir ke sana. Ditunda sampai halamannya selesai menata gulirannya sendiri.
+            onMounted(() => browser.setTimeout(() => document.getElementById(setting)?.scrollIntoView({ block: "center" }), 0));
         }
         super.setup();
     },
