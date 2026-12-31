@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "668ec752fe7b9d49"
+   "docs/IZIN_DAN_PERAN.md": "0eb1d1992b73ef12"
   }
  },
  "ITM-L1-03": {
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "668ec752fe7b9d49"
+   "docs/IZIN_DAN_PERAN.md": "0eb1d1992b73ef12"
   }
  },
  "ITM-L2-04": {
@@ -10436,7 +10436,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "ee127e0130491baa"
+   "docs/INSTALASI.md": "6c274f03bbb81ed5"
   }
  },
  "ITM-L3-07": {
@@ -11263,7 +11263,7 @@
   },
   "files": {
    "addons/clickerp_backup/models/backup.py": "c6e7eea6fa9afb39",
-   "docs/INSTALASI.md": "ee127e0130491baa"
+   "docs/INSTALASI.md": "6c274f03bbb81ed5"
   }
  },
  "MGT-L1-01": {
@@ -16642,7 +16642,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "88441f4e703c7362"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "d0e5d011d06c5182"
   }
  }
 }

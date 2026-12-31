@@ -1199,7 +1199,7 @@ Bekerja di layar modul lain atau di belakang layar.
 
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
-| Pemandu Persiapan | `/odoo/pemandu-persiapan` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Periksa ulang, Coba lagi, Lewati, Batal, Buka | `addons/clickerp_setup/static/src/setup.js` | - |
+| Pemandu Persiapan | `/odoo/pemandu-persiapan` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Terapkan semua…, Unduh contoh, Simpan yang sekarang, Buang, Buang berkasnya | `addons/clickerp_setup/static/src/setup.js` | - |
 
 ### WhatsApp
 

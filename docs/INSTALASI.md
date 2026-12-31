@@ -42,7 +42,7 @@ Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi 
 
 ## 4. Siapkan perusahaan
 
-Buka **Pemandu Persiapan** di menu kiri. Halaman itu memeriksa sendiri apa yang belum siap. Urutan yang disarankan, sebelum transaksi pertama:
+Buka **Pemandu Persiapan** di menu kiri. Halaman itu memeriksa sendiri apa yang belum siap. Punya [profil perusahaan](modul/fondasi.md#profil-perusahaan)? Muat di sana, dan sebagian besar langkah di bawah terisi sekaligus. Urutan yang disarankan, sebelum transaksi pertama:
 
 | Langkah | Dikerjakan oleh | Yang terjadi bila dilewati |
 |---|---|---|

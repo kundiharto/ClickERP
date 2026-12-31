@@ -599,3 +599,13 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Tersorot belum tentu terlihat.** Tombol petunjuk ke Pengaturan menyorot bagian yang berada jauh di bawah layar. Uji komponennya lulus; yang menemukannya adalah membuka halamannya di peramban.
 - **Peta menu menangkap yang lolos dari 5.197 uji.** Di database baru, menu Daftar Harga ternyata mati. Rupiah dinyalakan sebelum modul produk terpasang, jadi aturan bawaan yang menyalakannya terlewat. Uji lengkapnya tidak mempersoalkannya karena tidak ada yang mensyaratkan menu itu.
 - **Pelajaran:** keluaran uji yang diam bukan bukti lulus. Skrip uji perambannya hanya mencetak kegagalan, jadi jumlah uji per modul harus ikut diperiksa.
+
+## 2027-01-01 — Profil perusahaan (Pemandu Persiapan tahap 2), branch `feat/profil-perusahaan`
+
+- **Mesinnya umum, daftarnya pendek.** Isian 23 halaman aturan dibaca dari modelnya, jadi pilihan baru ikut tanpa menulis ulang. Yang ditulis tangan hanya urutan, pengenal, dan pengecualiannya.
+- **Bukti terkuatnya bolak-balik.** Seluruh pilihan salinan data server disimpan sebagai profil, dimuat lagi, dan tidak satu pun berbeda.
+- **Database kosong menjadi perusahaan contoh dalam lima detik,** lalu satu hari kerja dijalani di atasnya sampai mutasi bank dicocokkan. Neraca saldonya seimbang.
+- **Menerapkan profil sempat mengirim enam pemberitahuan** ke orang yang baru dibuat. Kini tidak ada yang keluar, tetapi catatannya tetap tertulis.
+- **Pemeriksa pelanggan tahap 1 keliru.** Mesin inti menganggap mitra sebagai perusahaan bila punya NPWP, jadi pelanggan tanpa NPWP tidak terhitung. Baru ketahuan setelah harinya dijalani di database baru, karena data server sudah terlalu lengkap untuk memperlihatkannya.
+- **Uji yang berjalan lewat tengah malam tahun baru** menemukan dua uji lama yang memakai tanggal UTC, padahal aplikasinya memakai WIB. Aplikasinya benar; ujinya yang dibetulkan.
+- **Pelajaran:** pencarian nama lengkap kategori ikut membawa semua turunannya. Induk harus ditelusuri satu tingkat demi satu tingkat.

@@ -214,6 +214,8 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - **Pemeriksanya memakai hak sistem dan hanya membaca.** Keterangannya tidak memuat angka uang, gaji, atau kunci.
 - **Melewati langkah** hanya oleh yang mengerjakannya, dengan alasan. Langkah yang menghalangi tidak bisa dilewati, juga oleh administrator.
 - **Tidak memberi hak baru:** tombol **Buka** hanya tampil bila orangnya memang boleh membuka halamannya.
+- **Berkas profil** hanya dimuat, disimpan, dan dibuang administrator. Menerapkan satu bagian memerlukan hak tulis atas datanya, dan penulisannya memakai hak orang itu. Administrator teknis tanpa hak akuntansi, misalnya, tidak bisa menerapkan termin; layarnya menyebut bagian mana yang menunggu orang lain.
+- **Riwayat penerapan** (siapa, kapan, nilai sebelumnya) hanya terbaca administrator dan tidak bisa diubah dari layar.
 
 **ClickPublish** (`clickerp_publish`):
 

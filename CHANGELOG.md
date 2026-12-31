@@ -4,6 +4,17 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 1 Januari 2027
+
+**Baru**
+
+- `00.36 WIB` · **Profil perusahaan: isi pengaturan sekaligus dari satu berkas.** Perubahannya tampil dulu sebagai sekarang dan menjadi, lalu diterapkan per bagian dengan hak Anda sendiri. Setiap bagian bisa dikembalikan. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
+- `00.36 WIB` · **Pengaturan yang sudah jadi bisa disimpan sebagai profil.** Tanpa logo, kata sandi, dan penggajian. Ada juga contoh untuk distributor alat ukur. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
+
+**Perbaikan**
+
+- `00.36 WIB` · **Pemandu Persiapan menghitung pelanggan tanpa NPWP.** Sebelumnya hanya yang ber-NPWP.
+
 ## 31 Desember 2026
 
 **Baru**

@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 1 Januari 2027, 00.36 WIB | **Isi pengaturan sekaligus dari satu berkas profil.** Perubahannya dilihat dulu, diterapkan per bagian, dan bisa dikembalikan. Kata sandi ditolak dari berkasnya. [Panduan](docs/modul/fondasi.md#profil-perusahaan) |
 | 31 Desember 2026, 20.13 WIB | **Pemandu Persiapan menunjukkan apa yang belum siap.** ClickERP memeriksa datanya sendiri, menyebut siapa yang mengerjakannya, dan membuka halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan) |
 | 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
 | 31 Desember 2026, 14.39 WIB | **Akibat sebuah tombol terbaca sebelum ditekan.** Tindakan yang menyentuh stok, uang, atau pesan keluar bertanya dulu, dengan angka dokumennya. Yang mudah dikoreksi tetap langsung berjalan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
 | 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
 | 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
-| 29 Desember 2026, 21.20 WIB | **Riwayat klaim dan biaya garansi.** Kerusakan berulang ditandai, ketentuannya jelas, dan pelanggan bisa melihat alatnya sendiri di portal. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -260,7 +260,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
 | **Tautan Dokumen**<br><sub><code>clickerp_doc_links</code></sub> | Nomor dokumen di layar langsung membuka dokumennya | [Baca](docs/modul/fondasi.md#tautan-dokumen) |
 | **Pusat Panduan**<br><sub><code>clickerp_help</code></sub> | Studi kasus per peran, tombol **?** di setiap layar, dan daftar bagian yang masih ribet | [Baca](docs/modul/fondasi.md#pusat-panduan) |
-| **Pemandu Persiapan**<br><sub><code>clickerp_setup</code></sub> | Memeriksa sendiri apa yang belum siap sebelum ClickERP dipakai, dan siapa yang mengerjakannya | [Baca](docs/modul/fondasi.md#pemandu-persiapan) |
+| **Pemandu Persiapan**<br><sub><code>clickerp_setup</code></sub> | Memeriksa sendiri apa yang belum siap sebelum ClickERP dipakai, dan mengisi pengaturannya dari satu berkas profil | [Baca](docs/modul/fondasi.md#pemandu-persiapan) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |

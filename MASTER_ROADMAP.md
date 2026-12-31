@@ -170,7 +170,7 @@ Perusahaan baru tahu apa yang masih kurang sebelum mulai memakai ClickERP, tanpa
 | Tahap | Isi | Keadaan |
 |---|---|---|
 | 1 | Halaman pemandu dan pemeriksanya (`clickerp_setup`) | Selesai |
-| 2 | Profil perusahaan: satu berkas yang dibandingkan dulu, lalu diterapkan per bagian, dan bisa dikembalikan | Berikutnya |
-| 3 | Isi profil untuk perusahaan pertama, disimpan di luar repositori | Menunggu tahap 2 |
+| 2 | Profil perusahaan: satu berkas yang dibandingkan dulu, lalu diterapkan per bagian, dan bisa dikembalikan | Selesai |
+| 3 | Isi profil untuk perusahaan pertama, disimpan di luar repositori | Berikutnya |
 | 4 | Sambungan ke pemindahan data lama, dan gladi dengan data sungguhan | Menunggu cara pemindahannya dipilih |
 | 5 | Pindah ke server sungguhan | Menunggu tahap 4 |

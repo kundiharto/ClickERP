@@ -1,3 +1,14 @@
+# PR_TERAKHIR — Profil perusahaan
+
+- **`clickerp_setup` 20.0.0.2.0:** satu berkas mengisi pengaturan 43 bagian, dari identitas sampai keamanan masuk. Dibandingkan dulu, diterapkan per bagian atau sekaligus, dan bisa dikembalikan.
+- **Tidak menyimpan pengaturan kedua kali.** Profil membaca dan menulis ke halaman aturan yang sudah ada. Yang disimpan hanya berkasnya dan riwayat penerapannya.
+- **Hak akses:** ditulis dengan hak orang yang menyetujui. Berkasnya hanya dikelola administrator.
+- **Pengaman:** kata sandi dan kunci ditolak; usulan yang datanya berubah sejak dilihat harus diperiksa lagi; nomor dokumen tidak bisa mundur; cara menilai persediaan terkunci setelah ada jurnal; tidak ada pemberitahuan yang terkirim.
+- **Pemeriksa Data pelanggan dibetulkan:** pelanggan tanpa NPWP kini terhitung.
+- **Pengujian:** 5.217 uji di 83 modul dijalankan di database yang dipasang dari nol. Dua di antaranya gagal karena berjalan lewat tengah malam dan membaca hari menurut UTC; ujinya dibetulkan, dan 254 uji kedua modul itu lulus. Profil contoh diterapkan ke database kosong, diterapkan ulang tanpa menggandakan apa pun, dikembalikan, lalu satu hari kerja dijalani di atasnya sampai mutasi bank dicocokkan.
+- **Belum selesai:** penggajian tidak ikut profil. Isi untuk perusahaan pertama menyusul, di luar repositori.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_setup`, dan mulai ulang server.
+
 # PR_TERAKHIR — Pemandu Persiapan
 
 - **Modul baru `clickerp_setup` 20.0.0.1.0:** halaman yang memeriksa 41 langkah di sembilan bagian, dari identitas perusahaan sampai pencadangan. Statusnya dibaca dari data setiap kali dibuka.

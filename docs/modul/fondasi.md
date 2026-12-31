@@ -82,6 +82,30 @@ Satu halaman yang menjawab: **apa yang masih kurang sebelum perusahaan ini bisa 
 - Yang diperiksa hanya ada atau tidaknya, bukan benar tidaknya keputusan Anda. Tarif pajak, batas diskon, dan saldo tetap harus dicek orang yang mengerti.
 - Untuk pengembang: modul lain bisa mendaftarkan langkahnya lewat `clickerp_setup/registry.py`.
 
+### Profil perusahaan
+
+Satu berkas berisi pilihan sebuah perusahaan: identitas, pengguna dan perannya, rekening, termin, batas persetujuan, gudang, garansi, dan seterusnya. Dengan berkas ini, database kosong terisi dalam satu kali jalan.
+
+1. Di **Pemandu Persiapan**, administrator menekan **Pilih berkas**. Belum punya? **Unduh contoh**, atau **Simpan yang sekarang** dari ClickERP yang sudah diatur.
+2. Usulannya tampil sebagai **sekarang → menjadi**. Belum ada yang berubah.
+3. Tekan **Terapkan** per bagian, atau **Terapkan semua**.
+4. Bila keliru, tekan **Kembalikan**. Nilai sebelumnya ditulis lagi.
+
+| Yang perlu diketahui | |
+|---|---|
+| Hak | Diterapkan dengan hak orang yang menekannya. Manajer hanya melihat dan menerapkan bagiannya |
+| Rahasia | Berkas yang memuat kata sandi, token, atau kunci ditolak. Isi sendiri di halamannya |
+| Pengguna baru | Dibuat dengan perannya, tanpa dikirimi undangan. Undang mereka dari halaman Pengguna saat siap |
+| Diterapkan dua kali | Tidak menggandakan apa pun |
+| Dikembalikan | Yang sudah diubah orang sesudahnya dibiarkan, dan disebutkan. Data yang dibuat profil diarsipkan, bukan dihapus |
+| Setelah ada jurnal | Cara menilai persediaan tidak bisa lagi diganti dari profil |
+| Tidak ikut | Penggajian, saldo awal, stok, pelanggan, dan daftar barang |
+
+> [!WARNING]
+> Berkas profil memuat nama orang, email, dan nomor rekening. Simpan seperti dokumen perusahaan lain, dan jangan menaruhnya di repositori publik.
+
+Bentuknya JSON. Contoh lengkapnya, dengan perusahaan fiktif, ada di `clickerp_setup/profiles/`. Rujukan ditulis dengan nama yang dikenal orang: login pengguna, kode akun, atau nama tim. Bagian baru didaftarkan di `clickerp_setup/profile/parts.py`; isian halaman aturan terbaca sendiri dari modelnya.
+
 ## Panduan pengguna
 
 `clickerp_guide` — Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya.
