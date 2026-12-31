@@ -7,3 +7,4 @@ def post_init_hook(env):
         env.cr.execute(f"""UPDATE {table} r SET first_touch_user_id = u.id FROM res_users u
                             WHERE u.id = r.create_uid AND r.first_touch_user_id IS NULL AND NOT u.share AND u.id != %s""", [env.ref('base.user_root').id])
     env.invalidate_all()
+from . import action_info

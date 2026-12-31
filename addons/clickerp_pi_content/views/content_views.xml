@@ -78,15 +78,12 @@
                     <button name="action_plan" type="object" string="Rencanakan" invisible="state != 'idea'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_start" type="object" string="Mulai Menulis" class="oe_highlight" invisible="state not in ('idea', 'planned')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_open_version" type="object" string="Buka Isi" class="oe_highlight" invisible="state != 'drafting'"/>
-                    <button name="action_submit" type="object" string="Ajukan" invisible="state != 'drafting'" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Versi ini dikirim ke Manajer Konten. Selama ditinjau isinya terkunci."/>
+                    <button name="action_submit" type="object" string="Ajukan" invisible="state != 'drafting'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_schedule" type="object" string="Jadwalkan" class="oe_highlight" invisible="state not in ('approved', 'published', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_copy_package" type="object" string="Salin Paket Terbit" class="oe_highlight" invisible="state != 'scheduled'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_open_publications" type="object" string="Buka Publikasi" invisible="state not in ('scheduled', 'published', 'update_needed')"/>
-                    <button name="action_new_version" type="object" string="Buat Versi Baru" invisible="state not in ('approved', 'scheduled', 'published', 'update_needed', 'unpublished')" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Versi baru disalin dari yang disetujui. Halaman yang sudah tayang tidak berubah sampai versi baru diterbitkan."/>
-                    <button name="action_archive_content" type="object" string="Arsipkan" invisible="state == 'archived'" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Arsipkan konten ini? Publikasi terjadwal dibatalkan."/>
+                    <button name="action_new_version" type="object" string="Buat Versi Baru" invisible="state not in ('approved', 'scheduled', 'published', 'update_needed', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_archive_content" type="object" string="Arsipkan" invisible="state == 'archived'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_restore" type="object" string="Pulihkan" invisible="state != 'archived'" groups="clickerp_pi_core.group_pi_content"/>
                     <field name="state" widget="statusbar" statusbar_visible="idea,planned,drafting,review,approved,scheduled,published"/>
                 </header>
@@ -197,8 +194,7 @@
         <field name="arch" type="xml">
             <form create="false">
                 <header>
-                    <button name="action_submit" type="object" string="Ajukan" class="oe_highlight" invisible="state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Versi ini dikirim ke Manajer Konten. Selama ditinjau isinya terkunci."/>
+                    <button name="action_submit" type="object" string="Ajukan" class="oe_highlight" invisible="state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_copy_package" type="object" string="Salin Paket Terbit" invisible="state != 'approved'" groups="clickerp_pi_core.group_pi_content"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved"/>
                 </header>

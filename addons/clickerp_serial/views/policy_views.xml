@@ -6,10 +6,8 @@
         <field name="arch" type="xml">
             <form create="0" delete="0" duplicate="0">
                 <header>
-                    <button name="action_start" type="object" string="Mulai" class="btn-primary" invisible="running" groups="stock.group_stock_manager"
-                            confirm="Barang yang Anda pilih akan ditandai dilacak, dan dokumen yang belum selesai ikut diminta nomornya. Lanjutkan?"/>
-                    <button name="action_stop" type="object" string="Hentikan" invisible="not running" groups="stock.group_stock_manager"
-                            confirm="Aplikasi berhenti meminta nomor. Nomor yang sudah tercatat tetap tersimpan. Lanjutkan?"/>
+                    <button name="action_start" type="object" string="Mulai" class="btn-primary" invisible="running" groups="stock.group_stock_manager"/>
+                    <button name="action_stop" type="object" string="Hentikan" invisible="not running" groups="stock.group_stock_manager"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

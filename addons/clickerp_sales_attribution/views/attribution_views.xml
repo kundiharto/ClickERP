@@ -17,7 +17,7 @@
                     <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <field name="agreed" invisible="1"/><button name="action_propose" type="object" string="Ajukan Pembagian" invisible="state not in ('recorded', 'rejected') or (not others and not agreed)" groups="clickerp_sales_attribution.group_approver"/>
-                    <button name="action_review_again" type="object" string="Tinjau Ulang" invisible="state != 'approved'" groups="sales_team.group_sale_manager" confirm="Pembagian yang berlaku tetap dipakai sampai ada keputusan baru."/>
+                    <button name="action_review_again" type="object" string="Tinjau Ulang" invisible="state != 'approved'" groups="sales_team.group_sale_manager"/>
                     <button name="action_refresh" type="object" string="Baca Ulang Dokumennya" invisible="state not in ('recorded', 'rejected')" groups="clickerp_sales_attribution.group_approver"/>
                     <button name="action_add" type="object" string="Catat Kontribusi" invisible="state not in ('recorded', 'pending', 'rejected')"/>
                     <field name="state" widget="statusbar" statusbar_visible="recorded,pending,approved"/>

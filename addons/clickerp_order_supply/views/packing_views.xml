@@ -47,8 +47,7 @@
                     <button name="action_packing_edit" type="object" string="Ubah Isi" invisible="state != 'in_progress'" groups="purchase.group_purchase_user"/>
                     <button name="action_packing_landed_cost" type="object" string="Biaya Impor" invisible="list_stage not in ('shipped', 'port', 'customs', 'released', 'arrived')" groups="purchase.group_purchase_user,account.group_account_user,stock.group_stock_manager"/>
                     <button name="action_print" type="object" string="Cetak" invisible="state != 'in_progress'" groups="stock.group_stock_user"/>
-                    <button name="action_packing_cancel" type="object" string="Batalkan" invisible="state != 'in_progress' or list_stage == 'arrived'" groups="purchase.group_purchase_user"
-                            confirm="Barangnya kembali menunggu di PO masing-masing, dengan jadwal PO-nya. Lanjutkan?"/>
+                    <button name="action_packing_cancel" type="object" string="Batalkan" invisible="state != 'in_progress' or list_stage == 'arrived'" groups="purchase.group_purchase_user"/>
                     <field name="list_stage" widget="statusbar" statusbar_visible="preparing,shipped,arrived"/>
                 </header>
                 <sheet>

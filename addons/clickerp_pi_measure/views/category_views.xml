@@ -81,7 +81,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_approve" type="object" string="Buat Kategori" class="oe_highlight" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin" confirm="Kategori baru langsung bisa dipakai semua orang. Sudah dicek tidak ada yang sama?"/>
+                    <button name="action_approve" type="object" string="Buat Kategori" class="oe_highlight" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
                     <button name="action_merge" type="object" string="Gabungkan" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="state != 'candidate' or not id" groups="clickerp_pi_core.group_pi_product_admin"/>
                     <field name="state" widget="statusbar" statusbar_visible="candidate,approved"/>

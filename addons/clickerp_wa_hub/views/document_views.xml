@@ -44,8 +44,7 @@
             <!-- Di bawah nomornya, bukan di deretan tombol atas: di sana kalimat sepanjang ini menimpa penomoran halaman. -->
             <xpath expr="(//field[@name='phone'])[1]/parent::div" position="after">
                 <div class="ms-md-4 mb-1" colspan="2" groups="base.group_user" invisible="not id or wa_stop_state != 'open'">
-                    <button name="action_wa_stop" type="object" class="btn btn-link btn-sm p-0" icon="block" string="Catat Permintaan Berhenti"
-                            confirm="Nomor kontak ini tidak akan dikirimi promosi WhatsApp lagi. Hanya pengelola WhatsApp yang bisa mencabutnya. Catat sekarang?"/>
+                    <button name="action_wa_stop" type="object" class="btn btn-link btn-sm p-0" icon="block" string="Catat Permintaan Berhenti"/>
                 </div>
             </xpath>
         </field>

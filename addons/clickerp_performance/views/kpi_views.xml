@@ -40,7 +40,7 @@
             <form create="0">
                 <header>
                     <button name="action_submit" groups="clickerp_performance.group_kpi_policies,clickerp_performance.group_kpi_targets" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_approve" type="object" string="Setujui dan Berlakukan" class="btn-primary" invisible="state != 'submitted'" groups="clickerp_performance.group_kpi_policies" confirm="Berlakukan bobot dan batas ini mulai hari ini? Periode berjalan tetap memakai versi awal periodenya."/>
+                    <button name="action_approve" type="object" string="Setujui dan Berlakukan" class="btn-primary" invisible="state != 'submitted'" groups="clickerp_performance.group_kpi_policies"/>
                     <button name="action_back_to_draft" groups="clickerp_performance.group_kpi_policies,clickerp_performance.group_kpi_targets" type="object" string="Kembalikan ke Draf" invisible="state != 'submitted'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
@@ -80,7 +80,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not id or state != 'proposed'" groups="clickerp_performance.group_kpi_targets" confirm="Berlakukan target ini? Target lama untuk sasaran yang sama digantikan, tanpa berlaku mundur."/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not id or state != 'proposed'" groups="clickerp_performance.group_kpi_targets"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not id or state != 'proposed'" groups="clickerp_performance.group_kpi_targets"/>
                     <field name="state" widget="statusbar" statusbar_visible="proposed,approved"/>
                 </header>

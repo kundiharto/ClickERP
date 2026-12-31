@@ -48,7 +48,7 @@
         <field name="arch" type="xml">
             <form create="0">
                 <header>
-                    <button name="action_activate" type="object" string="Aktifkan" class="btn-primary" invisible="state != 'draft'" groups="clickerp_performance.group_kpi_policies" confirm="Aktifkan versi ini sekarang? Pekerjaan baru memakai aturan ini; yang sudah berjalan tetap memakai versi lama."/>
+                    <button name="action_activate" type="object" string="Aktifkan" class="btn-primary" invisible="state != 'draft'" groups="clickerp_performance.group_kpi_policies"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

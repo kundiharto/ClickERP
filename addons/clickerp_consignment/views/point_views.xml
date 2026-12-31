@@ -51,7 +51,7 @@
                 <header>
                     <button name="action_prepare" type="object" string="Siapkan Transfer" class="btn-primary" invisible="state != 'draft' or kind == 'sold' or not mine_to_change"/>
                     <button name="action_sell" type="object" string="Buat Pesanan" class="btn-primary" invisible="state != 'draft' or kind != 'sold' or not mine_to_change"/>
-                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="state not in ('draft', 'ready') or not mine_to_change" confirm="Batalkan catatan ini?" confirm-label="Ya, Batalkan" cancel-label="Kembali"/>
+                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="state not in ('draft', 'ready') or not mine_to_change"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,ready,done"/>
                 </header>
                 <sheet>

@@ -33,7 +33,7 @@
                     <button name="action_pay_failed" type="object" string="Pembayaran Gagal" groups="account.group_account_user" invisible="state != 'paying'"/>
                     <button name="action_pay_failed" type="object" string="Pembayaran Gagal" groups="account.group_account_manager" invisible="state != 'paid' or outcome != 'waiting'"/>
                     <button name="action_print_package" type="object" string="Cetak Paket Bukti" groups="account.group_account_readonly" invisible="state != 'paid'"/>
-                    <button name="action_withdraw_approval" type="object" string="Tarik Kembali" groups="account.group_account_user" invisible="state not in ('approval', 'approved')" confirm="Persetujuannya gugur dan harus diminta lagi dari awal. Lanjutkan?"/>
+                    <button name="action_withdraw_approval" type="object" string="Tarik Kembali" groups="account.group_account_user" invisible="state not in ('approval', 'approved')"/>
                     <button name="action_upload" type="object" string="Tambah Berkas" groups="account.group_account_user" invisible="not staff_id or state not in ('submitted', 'review')"/>
                     <button name="action_revise" type="object" string="Minta Dilengkapi" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review')"/>
                     <button name="action_message" type="object" string="Kirim Pesan" groups="account.group_account_user" invisible="staff_id or state not in ('submitted', 'review', 'revise')"/>
@@ -175,8 +175,8 @@
                 <field name="active_from" optional="hide"/><field name="sees_company"/>
                 <field name="added_by_id" optional="show"/><field name="confirmed_by_id" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
-                <button name="action_confirm" type="object" string="Benarkan" groups="account.group_account_user" invisible="state != 'waiting'" confirm="Pastikan dulu lewat telepon ke nomor lama bahwa pelanggan memang mengganti alamatnya. Kode berikutnya dikirim ke alamat baru. Lanjutkan?"/>
-                <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'" confirm="Alamat ini tidak bisa menerima kode lagi. Bila diundang ulang, alamatnya menunggu dibenarkan rekan lain. Lanjutkan?"/>
+                <button name="action_confirm" type="object" string="Benarkan" groups="account.group_account_user" invisible="state != 'waiting'"/>
+                <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'"/>
             </list>
         </field>
     </record>
@@ -186,8 +186,8 @@
         <field name="arch" type="xml">
             <form create="0" delete="0" string="Kontak Portal">
                 <header>
-                    <button name="action_confirm" type="object" string="Benarkan" class="btn-primary" groups="account.group_account_user" invisible="state != 'waiting'" confirm="Kode berikutnya dikirim ke alamat baru, dan alamat lama tidak berlaku lagi. Pelanggannya sudah Anda hubungi?"/>
-                    <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'" confirm="Alamat ini tidak bisa menerima kode lagi. Bila diundang ulang, alamatnya menunggu dibenarkan rekan lain. Lanjutkan?"/>
+                    <button name="action_confirm" type="object" string="Benarkan" class="btn-primary" groups="account.group_account_user" invisible="state != 'waiting'"/>
+                    <button name="action_revoke" type="object" string="Cabut" groups="account.group_account_user" invisible="state == 'revoked'"/>
                     <field name="state" widget="badge" class="ms-auto fs-6" decoration-success="state == 'active'" decoration-warning="state == 'waiting'"/>
                 </header>
                 <sheet>

@@ -15,8 +15,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_revoke_connections" type="object" string="Cabut Semua Koneksi" invisible="not connection_count"
-                            confirm="Semua pengguna aplikasi ini langsung kehilangan akses. Lanjutkan?"/>
+                    <button name="action_revoke_connections" type="object" string="Cabut Semua Koneksi" invisible="not connection_count"/>
                 </header>
                 <sheet>
                     <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Mis. Aplikasi AI kantor"/></h1></div>

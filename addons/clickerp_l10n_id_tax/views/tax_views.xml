@@ -118,7 +118,7 @@
                 <header>
                     <button name="action_issue" string="Terbitkan" type="object" class="oe_highlight" invisible="state != 'draft'"/>
                     <button name="action_print" string="Cetak PDF" type="object" invisible="state == 'cancel'"/>
-                    <button name="action_cancel" string="Batalkan" type="object" invisible="state == 'cancel'" confirm="Batalkan bukti potong dan jurnal utang pajaknya?"/>
+                    <button name="action_cancel" string="Batalkan" type="object" invisible="state == 'cancel'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

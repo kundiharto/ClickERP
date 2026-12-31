@@ -7,8 +7,7 @@
             <form string="Serah Terima Aset">
                 <header>
                     <button name="action_return" type="object" string="Catat Kembali" class="btn-primary" invisible="state != 'held' or not id" groups="hr.group_hr_user"/>
-                    <button name="action_waive" type="object" string="Lepas Kewajiban" invisible="state != 'held' or not id" groups="hr.group_hr_manager"
-                            confirm="Karyawan tidak lagi wajib mengembalikan aset ini. Lanjutkan?"/>
+                    <button name="action_waive" type="object" string="Lepas Kewajiban" invisible="state != 'held' or not id" groups="hr.group_hr_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="held,returned"/>
                 </header>
                 <sheet>

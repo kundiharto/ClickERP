@@ -15,16 +15,13 @@
                 <button name="action_pi_embed_active_versions" type="object" string="Sematkan Versi Aktif" invisible="not pi_is_asset or pi_creative_state in ('in_review', 'approved', 'retired')"
                         groups="clickerp_pi_core.group_pi_creative"/>
                 <button name="action_pi_submit_asset" type="object" string="Ajukan Persetujuan" class="oe_highlight"
-                        invisible="not pi_is_asset or (pi_request_id and pi_request_state not in ('approved', 'delivered', 'cancelled')) or pi_creative_state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_creative"
-                        confirm="Aset dikirim ke Manajer Kreatif. Selama ditinjau, berkas, tautan, produk, dan versi penawarannya terkunci."/>
+                        invisible="not pi_is_asset or (pi_request_id and pi_request_state not in ('approved', 'delivered', 'cancelled')) or pi_creative_state not in ('draft', 'rejected')" groups="clickerp_pi_core.group_pi_creative"/>
                 <button name="action_pi_spec_reviewed" type="object" string="Tandai Sudah Diperiksa" class="oe_highlight" invisible="not pi_spec_stale"
-                        groups="clickerp_pi_core.group_pi_creative"
-                        confirm="Konfirmasi bahwa isi aset sudah dicocokkan dengan spesifikasi terbaru produk."/>
-                <button name="action_pi_make_main_photo" type="object" string="Jadikan Foto Utama" invisible="not pi_is_photo or pi_creative_state != 'approved'" groups="clickerp_pi_core.group_pi_creative"
-                        confirm="Foto utama semua produk di daftar aset ini diganti dengan foto ini, termasuk yang dipasang langsung di produknya."/>
+                        groups="clickerp_pi_core.group_pi_creative"/>
+                <button name="action_pi_make_main_photo" type="object" string="Jadikan Foto Utama" invisible="not pi_is_photo or pi_creative_state != 'approved'" groups="clickerp_pi_core.group_pi_creative"/>
                 <button name="action_pi_compare" type="object" string="Tinjau &amp; Bandingkan" invisible="not pi_is_asset or version_count == 0"/>
                 <button name="action_pi_retire" type="object" string="Pensiunkan" invisible="not pi_is_asset or pi_creative_state == 'retired'"
-                        groups="clickerp_pi_creative.group_pi_creative_manager" confirm="Aset dipensiunkan dan tidak boleh dipakai lagi sampai dibuka kembali."/>
+                        groups="clickerp_pi_creative.group_pi_creative_manager"/>
                 <button name="action_pi_reopen" type="object" string="Buka Kembali sebagai Draf" invisible="not pi_is_asset or pi_creative_state != 'retired'"
                         groups="clickerp_pi_core.group_pi_creative"/>
                 <field name="pi_creative_state" widget="statusbar" statusbar_visible="draft,in_review,approved" invisible="not pi_is_asset"/>

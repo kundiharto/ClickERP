@@ -6,8 +6,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_mark_ready" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Brief Siap" class="oe_highlight" invisible="state != 'draft'"
-                            confirm="Brief akan terkunci. Perubahan berikutnya dibuat sebagai revisi brief baru."/>
+                    <button name="action_mark_ready" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Brief Siap" class="oe_highlight" invisible="state != 'draft'"/>
                     <button name="action_derive_from_products" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Isi dari Produk" invisible="state != 'draft'"/>
                     <button name="action_new_revision" groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_creative" type="object" string="Buat Revisi Brief" invisible="state != 'ready'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,ready"/>

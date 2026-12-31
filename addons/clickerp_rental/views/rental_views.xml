@@ -13,8 +13,7 @@
                     <button name="action_return_deposit" type="object" string="Kembalikan Deposit" class="btn-primary" invisible="deposit_state != 'due'" groups="account.group_account_user"/>
                     <button name="action_receive_deposit" type="object" string="Catat Deposit Masuk" class="btn-primary" invisible="deposit_state != 'waiting' or state == 'cancelled'" groups="account.group_account_user"/>
                     <button name="action_extend" type="object" string="Perpanjang" invisible="state not in ('reserved', 'out')" groups="sales_team.group_sale_salesman"/>
-                    <button name="action_cancel_rental" type="object" string="Batalkan Sewa" invisible="state != 'reserved'" groups="sales_team.group_sale_salesman"
-                            confirm="Alat ini batal disewa dan tanggalnya kosong lagi. Baris sewanya di pesanan menjadi nol. Lanjutkan?"/>
+                    <button name="action_cancel_rental" type="object" string="Batalkan Sewa" invisible="state != 'reserved'" groups="sales_team.group_sale_salesman"/>
                     <field name="state" widget="statusbar" statusbar_visible="reserved,out,returned"/>
                 </header>
                 <sheet>

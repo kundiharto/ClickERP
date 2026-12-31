@@ -15,7 +15,7 @@
                 <header>
                     <button name="action_submit" type="object" string="Kirim untuk Diperiksa" class="btn-primary" groups="clickerp_payroll.group_payroll_user" invisible="state != 'draft'"/>
                     <button name="action_compute" type="object" string="Hitung Ulang" groups="clickerp_payroll.group_payroll_user" invisible="state != 'draft'"/>
-                    <button name="action_lock" type="object" string="Setujui dan Kunci" class="btn-primary" invisible="not can_approve" confirm="Komisi yang terkunci masuk ke slip gaji dan tidak bisa diubah lagi. Lanjutkan?"/>
+                    <button name="action_lock" type="object" string="Setujui dan Kunci" class="btn-primary" invisible="not can_approve"/>
                     <button name="action_withdraw" type="object" string="Tarik untuk Diperbaiki" invisible="state != 'review'"/>
                     <field name="state" widget="statusbar"/>
                 </header>

@@ -7,8 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_cancel']" position="before">
                 <button name="action_new_creative_request" type="object" string="Permintaan Kreatif" invisible="not id or state in ('lost', 'cancelled')"
-                        groups="clickerp_pi_core.group_pi_sales"
-                        confirm="Buat permintaan kreatif dari inquiry ini? Produk terpilih, pelanggan, kebutuhan, tenggat, dan lampiran dibawa otomatis."/>
+                        groups="clickerp_pi_core.group_pi_sales"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_creative_requests" type="object" class="oe_stat_button" icon="brush" invisible="creative_request_count == 0">

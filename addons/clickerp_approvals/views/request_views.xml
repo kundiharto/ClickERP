@@ -65,8 +65,7 @@
                     <button name="action_withdraw" string="Tarik Keputusan" type="object"
                             invisible="state not in ('pending', 'refused') or user_status not in ('approved', 'refused')"/>
                     <button name="action_force_approve" string="Setujui Paksa" type="object"
-                            invisible="state != 'pending' or not is_officer"
-                            confirm="Setujui permintaan ini tanpa menunggu approver?"/>
+                            invisible="state != 'pending' or not is_officer"/>
                     <button name="action_cancel" string="Batalkan" type="object"
                             invisible="state not in ('pending', 'approved', 'refused')"/>
                     <button name="action_draft" string="Kembali ke Draft" type="object"

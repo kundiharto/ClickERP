@@ -1,4 +1,4 @@
-from . import lib, models, wizard
+from . import action_info, lib, models, wizard
 
 
 def post_init_hook(env):

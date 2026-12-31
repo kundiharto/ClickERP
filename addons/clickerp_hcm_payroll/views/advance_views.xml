@@ -21,7 +21,7 @@
                     <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_pay" type="object" string="Bayarkan" class="btn-primary" groups="account.group_account_invoice" invisible="state != 'approved'"/>
-                    <button name="action_deduct_all" type="object" string="Potong Semua Sisanya" groups="clickerp_payroll.group_payroll_user" invisible="state != 'paid'" confirm="Seluruh sisanya dipotong di slip gaji berikutnya. Lanjutkan?"/>
+                    <button name="action_deduct_all" type="object" string="Potong Semua Sisanya" groups="clickerp_payroll.group_payroll_user" invisible="state != 'paid'"/>
                     <button name="action_settle" type="object" string="Catat Pelunasan" groups="account.group_account_invoice" invisible="state != 'paid'"/>
                     <button name="action_withdraw" type="object" string="Tarik ke Draf" invisible="state != 'submitted'"/>
                     <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'submitted', 'approved')"/>

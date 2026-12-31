@@ -38,9 +38,7 @@
             <form create="false" edit="false" delete="false">
                 <header>
                     <field name="can_cancel" invisible="1"/>
-                    <button name="action_cancel_open" type="object" string="Batalkan yang Belum Berjalan" invisible="not can_cancel"
-                            confirm="Order produksi dan permintaan pembelian di kelompok ini yang belum dikerjakan akan dibatalkan, dan jumlahnya kembali muncul di jadwal induk. Lanjutkan?"
-                            confirm-label="Ya, batalkan" cancel-label="Tidak jadi"/>
+                    <button name="action_cancel_open" type="object" string="Batalkan yang Belum Berjalan" invisible="not can_cancel"/>
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -58,9 +56,7 @@
                             <field name="document_names" width="130px"/>
                             <field name="state" widget="badge" decoration-success="state == 'done'"/>
                             <button name="action_open" type="object" string="Buka" icon="open_in_new" invisible="document_names == '-'"/>
-                            <button name="action_cancel" type="object" string="Batalkan" icon="close" invisible="state == 'cancel'"
-                                    confirm="Dokumennya dibatalkan dan jumlahnya kembali muncul di jadwal induk. Lanjutkan?"
-                                    confirm-label="Ya, batalkan" cancel-label="Tidak jadi"/>
+                            <button name="action_cancel" type="object" string="Batalkan" icon="close" invisible="state == 'cancel'"/>
                         </list>
                     </field>
                 </sheet>

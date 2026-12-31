@@ -16,8 +16,7 @@
                 <field name="expires_at" widget="date" optional="show"/>
                 <field name="expired" column_invisible="1"/>
                 <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'" decoration-muted="state == 'revoked'"/>
-                <button name="action_revoke" type="object" string="Cabut Akses" icon="block" invisible="state == 'revoked'"
-                        confirm="Aplikasi ini langsung kehilangan akses dan usulannya yang belum diputuskan ditutup. Lanjutkan?"/>
+                <button name="action_revoke" type="object" string="Cabut Akses" icon="block" invisible="state == 'revoked'"/>
             </list>
         </field>
     </record>
@@ -27,8 +26,7 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <header>
-                    <button name="action_revoke" type="object" string="Cabut Akses" class="btn-danger" invisible="state == 'revoked'"
-                            confirm="Aplikasi ini langsung kehilangan akses dan usulannya yang belum diputuskan ditutup. Lanjutkan?"/>
+                    <button name="action_revoke" type="object" string="Cabut Akses" class="btn-danger" invisible="state == 'revoked'"/>
                     <button name="action_pause" type="object" string="Jeda" invisible="state != 'active'"/>
                     <button name="action_resume" type="object" string="Lanjutkan" class="btn-primary" invisible="state != 'paused'"/>
                     <field name="state" widget="statusbar"/>

@@ -181,7 +181,7 @@
         <field name="arch" type="xml">
             <form edit="1">
                 <header>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide" confirm="Setujui koreksi ini? Angka mentahnya tetap tersimpan dan keputusannya tidak dapat dibatalkan."/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <field name="state" widget="statusbar"/>
                 </header>

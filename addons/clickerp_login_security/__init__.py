@@ -14,3 +14,4 @@ def _keep_current_rules(env):
 def _remove_choices(env):
     """Supaya pemasangan berikutnya kembali mulai dari keadaan mati."""
     env['ir.config_parameter'].sudo().search([('key', '=like', 'clickerp_login.%')]).unlink()
+from . import action_info

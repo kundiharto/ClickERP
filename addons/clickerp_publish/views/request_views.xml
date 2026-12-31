@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <form string="Permintaan Layanan" create="0" edit="0" delete="0">
                 <header>
-                    <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')" confirm="Permintaan ini dibatalkan. Lanjutkan?"/>
+                    <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')"/>
                     <field name="is_mine" invisible="1"/>
                     <field name="state" invisible="1"/>
                 </header>
@@ -115,7 +115,7 @@
             <xpath expr="//header/button[@name='action_start']" position="before">
                 <field name="result_kind" invisible="1"/>
                 <field name="is_mine" invisible="1"/>
-                <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')" groups="!clickerp_pi_core.group_pi_sales,!clickerp_pi_core.group_pi_creative" confirm="Permintaan ini dibatalkan. Lanjutkan?"/>
+                <button name="action_withdraw" type="object" string="Tarik Permintaan" invisible="not is_mine or state not in ('new', 'brief_ready')" groups="!clickerp_pi_core.group_pi_sales,!clickerp_pi_core.group_pi_creative"/>
                 <button name="action_open_contents" type="object" string="Buka Konten" class="oe_highlight" invisible="result_kind != 'content' or state in ('delivered', 'cancelled')"/>
                 <button name="action_plan_websites" type="object" string="Tetapkan Rencana Tampil" class="oe_highlight" invisible="result_kind != 'publication' or state in ('delivered', 'cancelled')" groups="clickerp_pi_core.group_pi_content"/>
             </xpath>

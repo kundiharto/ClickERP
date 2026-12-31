@@ -40,8 +40,7 @@
                                 <group string="Saat Foto Disetujui"><field name="photo_mode" widget="radio"/></group>
                                 <group string="Foto yang Sudah Ada">
                                     <field name="photo_waiting_count"/>
-                                    <button name="action_fill_photos" type="object" string="Isi Foto Utama" class="btn-secondary" colspan="2" invisible="not photo_waiting_count" groups="clickerp_pi_creative.group_pi_creative_manager"
-                                            confirm="Produk yang belum berfoto diisi dengan foto pertama yang sudah disetujui. Foto yang dipasang orang tidak diubah. Lanjutkan?"/>
+                                    <button name="action_fill_photos" type="object" string="Isi Foto Utama" class="btn-secondary" colspan="2" invisible="not photo_waiting_count" groups="clickerp_pi_creative.group_pi_creative_manager"/>
                                     <div class="text-muted" colspan="2" invisible="photo_waiting_count">Semua foto yang disetujui sudah menjadi foto produknya.</div>
                                 </group>
                             </group>

@@ -30,8 +30,7 @@
                                     <field name="vault_state" widget="badge" decoration-success="vault_state == 'on'" decoration-danger="vault_state in ('off', 'locked')" decoration-warning="vault_state == 'ready'"/>
                                     <field name="vault_note"/>
                                     <field name="vault_old" invisible="1"/>
-                                    <button name="action_activate_vault" type="object" string="Aktifkan Sandi" class="btn-primary" groups="base.group_system" invisible="vault_state != 'ready'"
-                                            confirm="Semua data pribadi karyawan akan disandikan. Pastikan salinan kuncinya sudah disimpan terpisah dari cadangan database: tanpa kunci itu datanya tidak bisa dibuka lagi. Lanjutkan?"/>
+                                    <button name="action_activate_vault" type="object" string="Aktifkan Sandi" class="btn-primary" groups="base.group_system" invisible="vault_state != 'ready'"/>
                                     <button name="action_activate_vault" type="object" string="Pindahkan ke Kunci Terbaru" class="btn-secondary" groups="base.group_system" invisible="not vault_old"/>
                                 </group>
                             </group>

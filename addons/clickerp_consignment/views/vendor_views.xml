@@ -86,7 +86,7 @@
                 <header>
                     <button name="action_open_document" type="object" string="Buka Dokumennya" class="btn-primary" invisible="not bill_id and not purchase_id"/>
                     <button name="%(action_print)d" type="action" string="Cetak Laporan" class="btn-secondary"/>
-                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="cancelled" groups="purchase.group_purchase_user" confirm="Batalkan penagihan ini? Barangnya kembali tercatat belum ditagihkan." confirm-label="Ya, Batalkan" cancel-label="Kembali"/>
+                    <button name="action_cancel" type="object" string="Batalkan" class="btn-secondary" invisible="cancelled" groups="purchase.group_purchase_user"/>
                 </header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not diff_note"><field name="diff_note"/></div>

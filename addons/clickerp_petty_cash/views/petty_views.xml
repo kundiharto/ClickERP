@@ -153,8 +153,7 @@
         <field name="arch" type="xml">
             <form create="0" delete="0" duplicate="0">
                 <header>
-                    <button name="action_approve" string="Setujui Selisih" type="object" class="btn-primary" invisible="not can_approve" groups="account.group_account_manager"
-                            confirm="Selisihnya dibukukan sebagai kerugian atau pendapatan selisih kas. Lanjutkan?"/>
+                    <button name="action_approve" string="Setujui Selisih" type="object" class="btn-primary" invisible="not can_approve" groups="account.group_account_manager"/>
                     <button name="action_recount" string="Hitung Ulang" type="object" invisible="state != 'waiting'" groups="account.group_account_user"/>
                     <field name="state" widget="statusbar" statusbar_visible="waiting,done"/>
                 </header>

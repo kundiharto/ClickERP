@@ -14,8 +14,7 @@
                         context="{'default_document_id': id}"/>
                 <button name="sheet_save_version" type="object" string="Simpan Versi" invisible="type != 'spreadsheet'"/>
                 <button name="action_toggle_collab" type="object" string="Aktif/Nonaktifkan Edit Bersama"
-                        invisible="type != 'spreadsheet'"
-                        confirm="Mengubah mode edit bersama akan memulai riwayat revisi baru. Lanjutkan?"/>
+                        invisible="type != 'spreadsheet'"/>
             </xpath>
             <xpath expr="//field[@name='tag_ids']" position="after">
                 <field name="collab_enabled" readonly="1" invisible="type != 'spreadsheet'"/>

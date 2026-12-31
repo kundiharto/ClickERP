@@ -9,8 +9,7 @@
                     <field name="can_decide" invisible="1"/>
                     <field name="self_warning" invisible="1"/>
                     <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide or self_warning"/>
-                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not self_warning"
-                            confirm="Harga ini rugi, atau biaya produknya belum diisi. Tetap setujui? Keputusan Anda tercatat di riwayat." confirm-label="Ya, Setujui" cancel-label="Kembali"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not self_warning"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_open_line" type="object" string="Buka Inquiry" invisible="not inquiry_id"
                             groups="clickerp_pi_core.group_pi_sales,clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>

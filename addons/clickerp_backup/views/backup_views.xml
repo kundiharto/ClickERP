@@ -21,8 +21,7 @@
             <form string="Pencadangan" create="0" delete="0" duplicate="0">
                 <header>
                     <button name="action_backup_now" string="Cadangkan Sekarang" type="object" class="btn-primary" invisible="busy"/>
-                    <button name="action_test_restore" string="Uji Pemulihan" type="object" invisible="busy or not last_backup"
-                            confirm="Cadangan terbaru dipulihkan ke database percobaan, lalu percobaannya dibuang. Data yang dipakai tidak tersentuh, tetapi server bisa melambat beberapa menit. Lanjutkan?"/>
+                    <button name="action_test_restore" string="Uji Pemulihan" type="object" invisible="busy or not last_backup"/>
                 </header>
                 <div role="alert" class="alert alert-info m-0" invisible="not busy">Sedang dikerjakan. Muat ulang halaman ini untuk melihat hasilnya.</div>
                 <div role="alert" class="alert alert-danger m-0" invisible="health not in ('never', 'late', 'service', 'off') or (busy and health == 'never')"><field name="health_note" nolabel="1" readonly="1"/></div>

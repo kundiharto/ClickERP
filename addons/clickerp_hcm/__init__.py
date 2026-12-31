@@ -11,3 +11,4 @@ def post_init_hook(env):
         env['hcm.policy']._for(company)
     env['hr.employee'].with_context(active_test=False).search([])._hcm_assign_code()
     env['hcm.asset.handover']._adopt_existing()
+from . import action_info

@@ -88,8 +88,7 @@
             <form create="0" delete="0">
                 <header>
                     <button name="action_approve" type="object" string="Setujui &amp; Jalankan" class="btn-primary"
-                            invisible="state != 'pending' or not is_owner"
-                            confirm="Tindakan di bawah akan dijalankan sekarang dengan hak akses Anda. Lanjutkan?"/>
+                            invisible="state != 'pending' or not is_owner"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="state != 'pending' or not is_owner"/>
                     <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
                 </header>

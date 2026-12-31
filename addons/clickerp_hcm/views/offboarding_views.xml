@@ -7,12 +7,11 @@
             <form string="Keluar Kerja">
                 <header>
                     <button name="action_next" type="object" string="Lanjut" class="btn-primary" invisible="state != 'draft' or step == 'review'"/>
-                    <button name="action_schedule" type="object" string="Jadwalkan Keluar" class="btn-primary" invisible="state != 'draft' or step != 'review' or is_late"
-                            confirm="Akun masuknya berakhir sesudah hari terakhir, dan pekerjaan yang masih Belum ikut berpindah ke penerimanya saat itu. Lanjutkan?"/>
+                    <button name="action_schedule" type="object" string="Jadwalkan Keluar" class="btn-primary" invisible="state != 'draft' or step != 'review' or is_late"/>
                     <button name="action_finish_late" type="object" string="Alihkan dan Selesaikan" class="btn-primary" invisible="not is_late or step != 'review'"/>
                     <button name="action_previous" type="object" string="Kembali" invisible="state != 'draft' or step == 'impact'"/>
                     <button name="action_scan" type="object" string="Pindai Ulang" invisible="state not in ('draft', 'scheduled') or not scanned"/>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'scheduled') or not id" confirm="Rencana keluar ini dibatalkan. Pekerjaan yang sudah dialihkan tidak dikembalikan. Lanjutkan?"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'scheduled') or not id"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,done"/>
                 </header>
                 <sheet>

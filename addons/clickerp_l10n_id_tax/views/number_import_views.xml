@@ -33,8 +33,7 @@
             <form string="Impor Nomor dari Coretax" create="0">
                 <header>
                     <button name="action_apply" type="object" string="Isi Nomor yang Dicentang" class="btn-primary" invisible="state != 'draft' or not selected_count"/>
-                    <button name="action_undo" type="object" string="Batalkan Impor" invisible="state != 'done'"
-                            confirm="Nomor yang diisi oleh impor ini akan dikosongkan lagi. Lanjutkan?" confirm-label="Ya, kosongkan" cancel-label="Tidak jadi"/>
+                    <button name="action_undo" type="object" string="Batalkan Impor" invisible="state != 'done'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <div class="alert alert-warning mb-0" role="alert" invisible="not missing_columns or state != 'draft'">

@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Pengganti Penyetuju">
                 <header>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="not id or state not in ('scheduled', 'active')" confirm="Permintaan yang masih menunggu kembali ke orang yang digantikan. Lanjutkan?"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="not id or state not in ('scheduled', 'active')"/>
                     <field name="state" widget="statusbar" statusbar_visible="scheduled,active,ended"/>
                 </header>
                 <sheet>

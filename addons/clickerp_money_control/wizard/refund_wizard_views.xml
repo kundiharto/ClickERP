@@ -130,7 +130,7 @@
                 </group>
                 <footer>
                     <button name="action_confirm" type="object" string="Konfirmasi Pembayaran" class="btn-primary" data-hotkey="q"/>
-                    <button name="action_bank_file" type="object" string="Bayar lewat Berkas Bank" invisible="booked" confirm="Pembayarannya dibukukan sekarang, lalu Anda memasukkannya ke Pembayaran Batch. Lanjutkan?"/>
+                    <button name="action_bank_file" type="object" string="Bayar lewat Berkas Bank" invisible="booked"/>
                     <button string="Tutup Dulu" special="cancel" data-hotkey="x"/>
                 </footer>
             </form>

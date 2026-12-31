@@ -47,7 +47,7 @@
                     <button name="action_run_tests" type="object" string="Jalankan Uji" invisible="kind == 'code' or not test_ids"/>
                     <button name="action_simulate" type="object" string="Coba pada Data Nyata" invisible="kind == 'code' or not id"/>
                     <button name="action_pause" type="object" string="Jeda" invisible="state != 'active'"/>
-                    <button name="action_retire" type="object" string="Hentikan" invisible="kind == 'code' or state not in ('active', 'paused')" confirm="Aturan dihentikan dan rekomendasinya ditutup. Riwayatnya tetap ada. Lanjutkan?"/>
+                    <button name="action_retire" type="object" string="Hentikan" invisible="kind == 'code' or state not in ('active', 'paused')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
                 </header>
                 <div class="alert alert-warning mb-0" role="status" invisible="not access_notice"><field name="access_notice" nolabel="1" readonly="1"/><widget name="clickerp_guide_links"/></div>
@@ -115,7 +115,7 @@
                             </group>
                         </page>
                         <page string="Riwayat Versi" name="versions" invisible="not version_ids">
-                            <field name="version_ids"><list><field name="number"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="summary"/><field name="activated_by"/><field name="activated_at"/><button name="action_restore" type="object" string="Pakai Lagi" confirm="Isi versi ini disalin ke formulir dan belum berlaku sampai Anda menekan Aktifkan. Lanjutkan?"/></list></field>
+                            <field name="version_ids"><list><field name="number"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="summary"/><field name="activated_by"/><field name="activated_at"/><button name="action_restore" type="object" string="Pakai Lagi"/></list></field>
                         </page>
                     </notebook>
                     <p class="text-muted" invisible="kind != 'code'">Aturan ini bagian dari program dan dihitung dengan hak akses tiap pengguna. Di sini Anda bisa menjedanya bila tidak diperlukan.</p>
@@ -138,7 +138,7 @@
         <field name="model">clickerp.insight.rule.version</field>
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
-                <header><button name="action_restore" type="object" string="Pakai Lagi" confirm="Isi versi ini disalin ke formulir aturan dan belum berlaku sampai diaktifkan. Lanjutkan?"/><field name="state" widget="statusbar"/></header>
+                <header><button name="action_restore" type="object" string="Pakai Lagi"/><field name="state" widget="statusbar"/></header>
                 <sheet><group><group><field name="rule_id"/><field name="number"/></group><group><field name="activated_by"/><field name="activated_at"/></group></group><field name="summary"/></sheet>
             </form>
         </field>

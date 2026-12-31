@@ -111,8 +111,7 @@
                 </sheet>
                 <footer>
                     <button name="action_find" type="object" string="Cari" class="btn-primary"/>
-                    <button name="action_delete_selected" type="object" string="Hapus yang Dipilih" class="btn-secondary"
-                            confirm="Hapus transaksi yang dipilih? Tindakan ini tidak dapat dibatalkan."/>
+                    <button name="action_delete_selected" type="object" string="Hapus yang Dipilih" class="btn-secondary"/>
                     <button string="Tutup" special="cancel"/>
                 </footer>
             </form>

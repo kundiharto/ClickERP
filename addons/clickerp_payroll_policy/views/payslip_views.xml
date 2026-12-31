@@ -20,7 +20,7 @@
         <field name="arch" type="xml">
             <button name="action_print_payslip" position="after">
                 <button name="action_send_slip" string="Kirim lewat Email" type="object" groups="clickerp_payroll.group_payroll_user"
-                        invisible="state not in ('validated', 'paid') or refund_of_id or email_status == 'queued'" confirm="Kirim slip gaji ini ke email karyawannya?"/>
+                        invisible="state not in ('validated', 'paid') or refund_of_id or email_status == 'queued'"/>
             </button>
             <field name="worked_days_total" position="after">
                 <field name="email_status" widget="badge" invisible="state not in ('validated', 'paid') or refund_of_id" decoration-success="email_status == 'sent'" decoration-danger="email_status == 'failed'" decoration-info="email_status == 'queued'"/>
@@ -45,8 +45,7 @@
         <field name="inherit_id" ref="clickerp_payroll.view_payslip_run_form"/>
         <field name="arch" type="xml">
             <button name="action_open_pay_wizard" position="after">
-                <button name="action_send_slips" string="Kirim Slip lewat Email" type="object" groups="clickerp_payroll.group_payroll_user" invisible="not can_send_slips"
-                        confirm="Kirim slip gaji ke email masing-masing karyawan? Yang sudah terkirim tidak dikirim lagi."/>
+                <button name="action_send_slips" string="Kirim Slip lewat Email" type="object" groups="clickerp_payroll.group_payroll_user" invisible="not can_send_slips"/>
             </button>
             <field name="total_net" position="after">
                 <field name="email_summary" invisible="not email_summary"/>

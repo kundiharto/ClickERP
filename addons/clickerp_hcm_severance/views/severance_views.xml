@@ -8,7 +8,7 @@
                 <header>
                     <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
                     <button name="%(action_report_severance)d" type="action" string="Cetak Rincian" invisible="state == 'cancelled'"/>
-                    <button name="action_recompute" type="object" string="Hitung Ulang" invisible="state != 'draft'" confirm="Upah, masa kerja, dan sisa cuti dibaca ulang dari data karyawan. Lanjutkan?"/>
+                    <button name="action_recompute" type="object" string="Hitung Ulang" invisible="state != 'draft'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,waiting,approved"/>
                 </header>
                 <sheet>

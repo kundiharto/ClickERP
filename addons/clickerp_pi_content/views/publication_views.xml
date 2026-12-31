@@ -26,10 +26,8 @@
                     <button name="action_recheck" type="object" string="Periksa Sekarang" invisible="not url or state in ('scheduled', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_publish_latest" type="object" string="Terbitkan Versi Terbaru" class="oe_highlight" invisible="state != 'stale'" groups="clickerp_pi_core.group_pi_content"/>
                     <button name="action_change_url" type="object" string="Ganti Alamat" invisible="not address_locked or not url or state in ('unpublish_requested', 'unpublished')" groups="clickerp_pi_core.group_pi_content"/>
-                    <button name="action_request_unpublish" type="object" string="Minta Ditarik" invisible="state not in ('published', 'stale', 'broken')" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Catat bahwa halaman ini harus ditarik? Tugas dibuat untuk penanggung jawab website."/>
-                    <button name="action_confirm_unpublished" type="object" string="Sudah Ditarik" class="oe_highlight" invisible="state != 'unpublish_requested'" groups="clickerp_pi_core.group_pi_content"
-                            confirm="Pastikan halamannya sudah dihapus atau disembunyikan di website."/>
+                    <button name="action_request_unpublish" type="object" string="Minta Ditarik" invisible="state not in ('published', 'stale', 'broken')" groups="clickerp_pi_core.group_pi_content"/>
+                    <button name="action_confirm_unpublished" type="object" string="Sudah Ditarik" class="oe_highlight" invisible="state != 'unpublish_requested'" groups="clickerp_pi_core.group_pi_content"/>
                     <field name="state" widget="statusbar" statusbar_visible="scheduled,published,unpublished"/>
                 </header>
                 <sheet>

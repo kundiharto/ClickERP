@@ -7,8 +7,7 @@
             <form string="Kendali Keuangan" create="0" delete="0" duplicate="0">
                 <header>
                     <field name="can_edit" invisible="1"/><field name="all_off" invisible="1"/>
-                    <button name="action_suggested" type="object" string="Nyalakan yang Disarankan" class="btn-primary" invisible="not can_edit or not all_off or not approver_ids"
-                            confirm="Pembayaran satuan mulai Rp10 juta, semua batch keluar, jurnal manual mulai Rp10 juta, dan nota kredit mulai Rp5 juta perlu disetujui dulu. Riwayat jurnal juga tidak bisa dihapus. Batasnya bisa diubah sesudahnya. Lanjutkan?"/>
+                    <button name="action_suggested" type="object" string="Nyalakan yang Disarankan" class="btn-primary" invisible="not can_edit or not all_off or not approver_ids"/>
                     <button name="action_open_approvers" type="object" string="Atur Penyetuju" class="btn-primary" invisible="not can_edit or approver_ids"/>
                     <button name="action_open_approvers" type="object" string="Atur Penyetuju" invisible="not can_edit or not approver_ids"/>
                 </header>

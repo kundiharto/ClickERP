@@ -195,8 +195,7 @@
             <list>
                 <field name="number"/><field name="name"/><field name="user_id"/><field name="date"/>
                 <button name="action_download" type="object" string="Unduh" icon="download"/>
-                <button name="action_restore" type="object" string="Pulihkan" icon="undo"
-                        confirm="Jadikan versi ini sebagai file saat ini?"/>
+                <button name="action_restore" type="object" string="Pulihkan" icon="undo"/>
             </list>
         </field>
     </record>

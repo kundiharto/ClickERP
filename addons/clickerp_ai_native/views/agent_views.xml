@@ -76,8 +76,7 @@
         <field name="inherit_id" ref="clickerp_ai.view_ai_action_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='state']" position="before">
-                <button name="action_undo_plan" type="object" string="Batalkan Hasilnya" invisible="kind != 'plan' or state != 'done' or undone"
-                        confirm="Langkah yang punya padanan pembalik (konfirmasi pesanan, posting faktur) akan dibalikkan. Lanjutkan?"/>
+                <button name="action_undo_plan" type="object" string="Batalkan Hasilnya" invisible="kind != 'plan' or state != 'done' or undone"/>
             </xpath>
             <xpath expr="//field[@name='executed_at']" position="after">
                 <field name="policy_id" string="Dibuat oleh kebijakan agen" invisible="not policy_id"/>

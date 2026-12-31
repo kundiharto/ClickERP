@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <form create="0" duplicate="0">
                 <header>
-                    <button name="action_lock" type="object" string="Kunci Sekarang" class="btn-primary" invisible="status != 'open_rolling'" confirm="Angka periode ini disimpan permanen dan tidak bisa diubah lagi. Lanjutkan?" groups="clickerp_sales_marketing_report.group_lock"/>
+                    <button name="action_lock" type="object" string="Kunci Sekarang" class="btn-primary" invisible="status != 'open_rolling'" groups="clickerp_sales_marketing_report.group_lock"/>
                     <button name="action_open_page" type="object" string="Buka Laporan" class="btn-primary" invisible="status != 'closed_locked'"/>
                     <button name="action_revise" type="object" string="Buat Revisi" invisible="status != 'closed_locked' or not is_latest" groups="clickerp_sales_marketing_report.group_lock"/>
                     <field name="status" widget="statusbar"/>

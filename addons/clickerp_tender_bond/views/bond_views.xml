@@ -6,14 +6,14 @@
             <form string="Jaminan Tender">
                 <header>
                     <button name="action_activate" type="object" string="Nyatakan Berlaku" class="btn-primary" invisible="state != 'draft' or not may_edit"/>
-                    <button name="action_returned" type="object" string="Sudah Dikembalikan" class="btn-primary" invisible="state not in ('release', 'expired') or not may_edit" confirm="Jaminan aslinya sudah Anda terima kembali?" confirm-label="Ya, Sudah" cancel-label="Belum"/>
+                    <button name="action_returned" type="object" string="Sudah Dikembalikan" class="btn-primary" invisible="state not in ('release', 'expired') or not may_edit"/>
                     <button name="action_extend" type="object" string="Perpanjang" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired', 'release') or not may_edit"/>
                     <button name="action_release" type="object" string="Boleh Ditarik" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired') or not may_edit"/>
                     <button name="action_book_out" type="object" string="Siapkan Jurnal Setoran" class="btn-secondary" invisible="not to_book" groups="account.group_account_invoice"/>
                     <button name="action_book_back" type="object" string="Siapkan Jurnal Uang Kembali" class="btn-secondary" invisible="money_state != 'held' or state not in ('release', 'returned', 'expired')" groups="account.group_account_invoice"/>
-                    <button name="action_money_back" type="object" string="Uang Sudah Kembali" class="btn-secondary" invisible="money_state != 'plan' or state not in ('release', 'returned', 'expired')" groups="account.group_account_invoice" confirm="Tandai uangnya sudah kembali tanpa membuat jurnal?" confirm-label="Ya, Sudah Kembali" cancel-label="Belum"/>
+                    <button name="action_money_back" type="object" string="Uang Sudah Kembali" class="btn-secondary" invisible="money_state != 'plan' or state not in ('release', 'returned', 'expired')" groups="account.group_account_invoice"/>
                     <button name="action_book_claim" type="object" string="Siapkan Jurnal Kerugian" class="btn-secondary" invisible="money_state != 'held' or state != 'claimed'" groups="account.group_account_invoice"/>
-                    <button name="action_claimed" type="object" string="Dicairkan" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired', 'release') or not may_edit" confirm="Pemilik pekerjaan benar-benar mencairkan jaminan ini?" confirm-label="Ya, Dicairkan" cancel-label="Tidak"/>
+                    <button name="action_claimed" type="object" string="Dicairkan" class="btn-secondary" invisible="state not in ('active', 'extended', 'expired', 'release') or not may_edit"/>
                     <button name="action_undo" type="object" string="Kembalikan Status" class="btn-secondary" invisible="state not in ('release', 'returned', 'claimed') or not may_fix"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active,release,returned"/>
                 </header>

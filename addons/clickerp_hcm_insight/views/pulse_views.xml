@@ -21,7 +21,7 @@
             <form>
                 <header>
                     <button name="action_open" type="object" string="Buka Survei" class="btn-primary" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
-                    <button name="action_close" type="object" string="Tutup Survei" invisible="state != 'open'" groups="hr.group_hr_manager" confirm="Setelah ditutup, survei tidak bisa diisi lagi dan hasilnya dihitung. Tutup sekarang?"/>
+                    <button name="action_close" type="object" string="Tutup Survei" invisible="state != 'open'" groups="hr.group_hr_manager"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

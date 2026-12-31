@@ -9,9 +9,9 @@
                     <button name="action_start_search" type="object" string="Mulai Cari" class="oe_highlight" invisible="state != 'new'" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_candidates_found" type="object" string="Kandidat Ditemukan" class="oe_highlight" invisible="state not in ('new', 'searching')" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_start_verification" type="object" string="Mulai Verifikasi Teknis" class="oe_highlight" invisible="state not in ('candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing"/>
-                    <button name="action_resolve" type="object" string="Selesaikan" invisible="state not in ('candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Inquiry yang menunggu akan diberi tahu dan dicocokkan ulang. Lanjutkan?"/>
-                    <button name="action_cannot_fulfill" type="object" string="Tidak Bisa Dipenuhi" invisible="state not in ('new', 'searching', 'candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Inquiry yang menunggu akan ditandai tidak bisa dipenuhi. Lanjutkan?"/>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('new', 'searching', 'candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Discovery dibatalkan dan tugas terkait ditutup. Lanjutkan?"/>
+                    <button name="action_resolve" type="object" string="Selesaikan" invisible="state not in ('candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_cannot_fulfill" type="object" string="Tidak Bisa Dipenuhi" invisible="state not in ('new', 'searching', 'candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('new', 'searching', 'candidates_found', 'verifying')" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_open_origins" type="object" string="Buka Inquiry Asal" invisible="origin_count == 0"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,searching,candidates_found,verifying,resolved"/>
                 </header>

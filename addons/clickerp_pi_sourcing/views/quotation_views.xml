@@ -16,7 +16,7 @@
                     <button name="action_duplicate_modify" type="object" string="Duplikat &amp; Ubah" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_zf_apply_preset" type="object" string="Terapkan Preset" invisible="state != 'received' or not id" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <button name="action_zf_save_preset" type="object" string="Simpan sebagai Preset" invisible="not id" groups="clickerp_pi_core.group_pi_purchasing"/>
-                    <button name="action_withdraw" type="object" string="Tarik" invisible="state not in ('verified', 'valid', 'expiring', 'expired')" groups="clickerp_pi_core.group_pi_purchasing" confirm="Harga beli dari kutipan ini ditutup dan versi penawaran yang memakainya diminta revalidasi. Lanjutkan?"/>
+                    <button name="action_withdraw" type="object" string="Tarik" invisible="state not in ('verified', 'valid', 'expiring', 'expired')" groups="clickerp_pi_core.group_pi_purchasing"/>
                     <field name="effective_state" widget="statusbar" statusbar_visible="received,verified,valid,expiring"/>
                 </header>
                 <sheet>

@@ -7,8 +7,7 @@
             <form string="Ubah Rekening Gaji">
                 <header>
                     <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"
-                            confirm="Gaji berikutnya akan dikirim ke rekening baru ini. Sudah dicocokkan dengan pemiliknya?"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,pending_verification,approved"/>
                 </header>

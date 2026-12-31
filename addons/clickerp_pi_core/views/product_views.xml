@@ -11,8 +11,8 @@
                     <button name="action_pi_submit_review" type="object" string="Ajukan Tinjauan" class="oe_highlight" invisible="pi_state != 'candidate'" groups="clickerp_pi_core.group_pi_purchasing,clickerp_pi_core.group_pi_product_admin"/>
                     <button name="action_pi_approve" type="object" string="Setujui Produk" class="oe_highlight" invisible="pi_state != 'under_review'" groups="clickerp_pi_core.group_pi_product_admin"/>
                     <button name="action_pi_activate" type="object" string="Aktifkan Produk" invisible="pi_state not in ('approved', 'discontinued')" groups="clickerp_pi_core.group_pi_product_admin"/>
-                    <button name="action_pi_discontinue" type="object" string="Hentikan Produk" invisible="pi_state not in ('approved', 'active')" groups="clickerp_pi_core.group_pi_product_admin" confirm="Produk tidak dapat ditawarkan atau dibeli lagi. Lanjutkan?"/>
-                    <button name="action_pi_archive" type="object" string="Arsipkan Siklus" invisible="pi_state not in ('candidate', 'under_review', 'discontinued')" groups="clickerp_pi_core.group_pi_product_admin" confirm="Arsipkan produk ini?"/>
+                    <button name="action_pi_discontinue" type="object" string="Hentikan Produk" invisible="pi_state not in ('approved', 'active')" groups="clickerp_pi_core.group_pi_product_admin"/>
+                    <button name="action_pi_archive" type="object" string="Arsipkan Siklus" invisible="pi_state not in ('candidate', 'under_review', 'discontinued')" groups="clickerp_pi_core.group_pi_product_admin"/>
                     <button name="action_pi_check_eligibility" type="object" string="Periksa Kelayakan" invisible="not id" groups="clickerp_pi_core.group_pi_user"/>
                     <button name="action_pi_request_revalidation" type="object" string="Minta Revalidasi" invisible="pi_eligibility_status not in ('blocked', 'conditional', 'no_offer')" groups="clickerp_pi_core.group_pi_user"/>
                     <field name="pi_state" widget="statusbar" statusbar_visible="candidate,under_review,approved,active"/>
@@ -92,7 +92,7 @@
                 <header>
                     <button name="action_pass" type="object" string="Nyatakan Lulus" class="oe_highlight" invisible="result != 'pending' or not id" groups="clickerp_pi_core.group_pi_technical"/>
                     <button name="action_pass_conditional" type="object" string="Lulus Bersyarat" invisible="result != 'pending' or not id" groups="clickerp_pi_core.group_pi_technical"/>
-                    <button name="action_fail" type="object" string="Nyatakan Gagal" invisible="result != 'pending' or not id" groups="clickerp_pi_core.group_pi_technical" confirm="Produk tidak dapat disetujui. Lanjutkan?"/>
+                    <button name="action_fail" type="object" string="Nyatakan Gagal" invisible="result != 'pending' or not id" groups="clickerp_pi_core.group_pi_technical"/>
                     <field name="result" widget="statusbar" statusbar_visible="pending,passed"/>
                 </header>
                 <sheet>

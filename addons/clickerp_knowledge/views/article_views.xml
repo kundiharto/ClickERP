@@ -15,8 +15,7 @@
                     <button name="action_save_version" type="object" string="Simpan Versi" invisible="not can_edit"/>
                     <button name="action_archive_article" type="object" string="Arsipkan" invisible="not active or not can_edit"/>
                     <button name="action_unarchive_article" type="object" string="Pulihkan dari Arsip" invisible="active"/>
-                    <button name="action_trash" type="object" string="Pindah ke Sampah" invisible="trashed or not can_edit"
-                            confirm="Artikel dan turunannya dihapus permanen setelah 30 hari. Lanjutkan?"/>
+                    <button name="action_trash" type="object" string="Pindah ke Sampah" invisible="trashed or not can_edit"/>
                     <button name="action_restore" type="object" string="Pulihkan dari Sampah" invisible="not trashed"/>
                 </header>
                 <sheet>
@@ -154,7 +153,7 @@
         <field name="model">clickerp.knowledge.version</field>
         <field name="arch" type="xml">
             <list><field name="date"/><field name="name"/><field name="user_id"/>
-                <button name="action_restore" type="object" string="Pulihkan" icon="undo" confirm="Kembalikan isi artikel ke versi ini?"/></list>
+                <button name="action_restore" type="object" string="Pulihkan" icon="undo"/></list>
         </field>
     </record>
     <record id="view_version_form" model="ir.ui.view">

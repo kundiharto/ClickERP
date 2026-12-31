@@ -57,9 +57,7 @@
                 <header>
                     <field name="can_decide" invisible="1"/>
                     <field name="self_warning" invisible="1"/>
-                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide or self_warning"/>
-                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not self_warning"
-                            confirm="Harga ini rugi, atau biaya produknya belum diisi. Tetap setujui? Keputusan Anda tercatat di riwayat." confirm-label="Ya, Setujui" cancel-label="Kembali"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_open_order" type="object" string="Buka Penawaran" groups="sales_team.group_sale_salesman"/>
                     <button name="action_cancel_request" type="object" string="Tarik Pengajuan" invisible="state != 'pending' or submitter_id != uid"/>

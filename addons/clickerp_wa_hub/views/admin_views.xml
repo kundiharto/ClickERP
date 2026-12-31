@@ -26,7 +26,7 @@
         <field name="model">clickerp.wa.inbox</field>
         <field name="arch" type="xml">
             <form>
-                <header><button name="action_default_scope" groups="clickerp_wa_hub.group_wa_manager" type="object" string="Kembalikan Cakupan Bawaan" confirm="Cakupan nomor ini diganti dengan bawaan untuk jenisnya. Lanjutkan?"/></header>
+                <header><button name="action_default_scope" groups="clickerp_wa_hub.group_wa_manager" type="object" string="Kembalikan Cakupan Bawaan"/></header>
                 <sheet>
                     <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Misalnya: WA Sales Rina"/></h1></div>
                     <group>
@@ -143,7 +143,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_revoke" groups="sales_team.group_sale_manager,clickerp_wa_hub.group_wa_manager" type="object" string="Akhiri Sekarang" invisible="not id or validity == 'expired'" confirm="Izin ini langsung berakhir. Lanjutkan?"/>
+                    <button name="action_revoke" groups="sales_team.group_sale_manager,clickerp_wa_hub.group_wa_manager" type="object" string="Akhiri Sekarang" invisible="not id or validity == 'expired'"/>
                 </header>
                 <sheet>
                     <group>
@@ -295,7 +295,7 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <header>
-                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('queued', 'needs_contact')" confirm="Batalkan pesan ini?"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('queued', 'needs_contact')"/>
                     <button name="action_delete" type="object" string="Hapus dari Riwayat" invisible="not active or state in ('queued', 'needs_contact')" groups="clickerp_wa_hub.group_wa_delete_dispatch_log"/>
                     <field name="state" widget="statusbar" statusbar_visible="queued,accepted,sent,delivered,read"/>
                 </header>

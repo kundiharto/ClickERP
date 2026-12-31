@@ -18,9 +18,7 @@
                 <button name="action_fill_estimate" type="object" string="Isi dari Analisis Biaya" invisible="state != 'draft' or cost_lines or not picking_ids"/>
                 <button name="button_cancel" type="object" string="Batalkan Draf" invisible="state != 'draft'"/>
                 <button name="action_reverse" type="object" string="Batalkan Pembagian" groups="account.group_account_user"
-                        invisible="state != 'done' or reversed_by_id or reversal_of_id"
-                        confirm="Nilai stok dan jurnalnya dikembalikan lewat pembagian lawan. Tagihannya bisa dibagi lagi sesudahnya. Lanjutkan?"
-                        confirm-label="Batalkan pembagian" cancel-label="Kembali"/>
+                        invisible="state != 'done' or reversed_by_id or reversal_of_id"/>
             </xpath>
             <xpath expr="//div[hasclass('oe_title')]" position="before">
                 <widget name="web_ribbon" title="Dibatalkan" bg_color="text-bg-danger" invisible="not reversed_by_id"/>

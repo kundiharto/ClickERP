@@ -6,12 +6,10 @@
         <field name="arch" type="xml">
             <form create="0" delete="0" duplicate="0">
                 <header>
-                    <button name="action_preset_remind" type="object" string="Ingatkan Dulu" class="btn-primary" invisible="stage != 'off'"
-                            confirm="Administrator, direktur, keuangan, dan SDM diingatkan menyiapkan kode masuk, dan layarnya terkunci setelah 30 menit tidak dipakai. Kata sandi baru minimal 10 huruf. Tidak ada yang tertahan. Lanjutkan?"/>
+                    <button name="action_preset_remind" type="object" string="Ingatkan Dulu" class="btn-primary" invisible="stage != 'off'"/>
                     <field name="stage" invisible="1"/>
-                    <button name="action_preset_required" type="object" string="Wajibkan" class="btn-primary" invisible="stage != 'remind'" confirm="Administrator, direktur, keuangan, dan SDM wajib memakai kode masuk, termasuk Anda bila memegang peran itu. Yang belum menyiapkannya akan dituntun saat masuk. Lanjutkan?"/>
-                    <button name="action_preset_required" type="object" string="Wajibkan" invisible="stage != 'off'"
-                            confirm="Administrator, direktur, keuangan, dan SDM wajib memakai kode masuk, termasuk Anda bila memegang peran itu. Yang belum menyiapkannya akan dituntun saat masuk. Lanjutkan?"/>
+                    <button name="action_preset_required" type="object" string="Wajibkan" class="btn-primary" invisible="stage != 'remind'"/>
+                    <button name="action_preset_required" type="object" string="Wajibkan" invisible="stage != 'off'"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

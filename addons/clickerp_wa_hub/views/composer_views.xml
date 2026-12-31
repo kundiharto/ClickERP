@@ -82,7 +82,7 @@
                                 </div>
                                 <footer class="d-flex gap-2 pt-2">
                                     <a t-if="record.thread_url.raw_value" name="action_open_thread" type="object" role="button" class="btn btn-sm btn-secondary">Buka Thread di OmniCRM</a>
-                                    <a t-if="record.can_operate.raw_value and ['queued', 'needs_contact'].includes(record.state.raw_value)" name="action_cancel" type="object" role="button" class="btn btn-sm btn-secondary" confirm="Batalkan pesan ini?">Batalkan</a>
+                                    <a t-if="record.can_operate.raw_value and ['queued', 'needs_contact'].includes(record.state.raw_value)" name="action_cancel" type="object" role="button" class="btn btn-sm btn-secondary">Batalkan</a>
                                     <a t-if="record.can_delete.raw_value and !['queued', 'needs_contact'].includes(record.state.raw_value)" name="action_delete" type="object" role="button" class="btn btn-sm btn-link text-danger">Hapus dari Riwayat</a>
                                 </footer>
                             </t>

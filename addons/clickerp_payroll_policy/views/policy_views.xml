@@ -47,11 +47,9 @@
             <form>
                 <header>
                     <button name="action_try" type="object" string="Coba Hitung" class="btn-primary" groups="clickerp_payroll.group_payroll_manager"/>
-                    <button name="action_activate" type="object" string="Berlakukan" class="btn-primary" invisible="state == 'active'" groups="clickerp_payroll.group_payroll_manager"
-                            confirm="Slip yang dihitung sesudah ini memakai kebijakan ini sejak tanggal mulainya. Slip yang sudah divalidasi tidak berubah."/>
+                    <button name="action_activate" type="object" string="Berlakukan" class="btn-primary" invisible="state == 'active'" groups="clickerp_payroll.group_payroll_manager"/>
                     <button name="action_new_version" type="object" string="Ubah Mulai Bulan Depan" invisible="state != 'active'" groups="clickerp_payroll.group_payroll_manager"/>
-                    <button name="action_deactivate" type="object" string="Hentikan" invisible="state != 'active'" groups="clickerp_payroll.group_payroll_manager"
-                            confirm="Slip yang dihitung sesudah ini tidak lagi memakai kebijakan ini, termasuk untuk bulan yang lalu. Bila hanya aturannya yang berganti, pakai “Ubah Mulai Bulan Depan”."/>
+                    <button name="action_deactivate" type="object" string="Hentikan" invisible="state != 'active'" groups="clickerp_payroll.group_payroll_manager"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>

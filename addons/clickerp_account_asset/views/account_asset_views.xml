@@ -32,7 +32,7 @@
                     <button name="action_pause" string="Jeda" type="object" invisible="state != 'open'"/>
                     <button name="action_resume" string="Lanjutkan Penyusutan" type="object" invisible="state != 'paused'"/>
                     <button name="action_set_to_draft" string="Setel ke Draf" type="object" invisible="state not in ('open', 'paused')"/>
-                    <button name="action_cancel" string="Batalkan" type="object" invisible="state not in ('draft', 'open', 'paused')" confirm="Batalkan aset ini?"/>
+                    <button name="action_cancel" string="Batalkan" type="object" invisible="state not in ('draft', 'open', 'paused')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,open,close"/>
                 </header>
                 <sheet>

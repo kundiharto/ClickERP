@@ -24,12 +24,9 @@
         <field name="inherit_id" ref="clickerp_marketing_automation.view_campaign_form"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='action_open_workflow']" position="after">
-                <button name="action_wa_go_live" type="object" string="Aktifkan Kirim WhatsApp" invisible="not has_whatsapp or wa_state != 'dry_run' or state == 'running'"
-                        confirm="Setelah kampanye dimulai, pesan WhatsApp dikirim ke pelanggan atas nama Anda. Lanjutkan?"/>
-                <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'" groups="clickerp_wa_hub.group_wa_manager"
-                        confirm="Promosi ini akan dikirim ke pelanggan setelah kampanye dimulai. Setujui?"/>
-                <button name="action_wa_dry_run" type="object" string="Kembali ke Uji Coba" invisible="not has_whatsapp or wa_state == 'dry_run'"
-                        confirm="Pesan WhatsApp yang masih antre dibatalkan. Lanjutkan?"/>
+                <button name="action_wa_go_live" type="object" string="Aktifkan Kirim WhatsApp" invisible="not has_whatsapp or wa_state != 'dry_run' or state == 'running'"/>
+                <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'" groups="clickerp_wa_hub.group_wa_manager"/>
+                <button name="action_wa_dry_run" type="object" string="Kembali ke Uji Coba" invisible="not has_whatsapp or wa_state == 'dry_run'"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_whatsapp" type="object" class="oe_stat_button" icon="chat_bubble" invisible="wa_count == 0">
@@ -55,8 +52,7 @@
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
                 <header>
-                    <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'"
-                            confirm="Promosi ini akan dikirim ke pelanggan setelah kampanye dimulai. Setujui?"/>
+                    <button name="action_wa_approve" type="object" string="Setujui Promosi" class="btn-primary" invisible="wa_state != 'waiting'"/>
                     <button name="action_wa_dry_run" type="object" string="Kembalikan ke Uji Coba" invisible="wa_state == 'dry_run'"/>
                     <field name="wa_state" widget="statusbar"/>
                 </header>

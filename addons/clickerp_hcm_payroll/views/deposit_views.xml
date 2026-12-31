@@ -38,7 +38,7 @@
             <form create="0" delete="0">
                 <header>
                     <button name="action_mark_deposited" type="object" string="Sudah Disetor" class="btn-primary" invisible="state != 'todo'"/>
-                    <button name="action_unmark" type="object" string="Batalkan Tanda Setor" invisible="not manual_amount" confirm="Setoran ini kembali dianggap belum disetor, kecuali pembayarannya sudah dibukukan. Lanjutkan?"/>
+                    <button name="action_unmark" type="object" string="Batalkan Tanda Setor" invisible="not manual_amount"/>
                     <button name="action_export" type="object" string="Unduh Excel"/>
                     <field name="state" widget="statusbar" statusbar_visible="todo,done"/>
                 </header>

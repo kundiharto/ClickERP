@@ -6,7 +6,7 @@
     'category': 'Manufacturing/Manufacturing',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mrp', 'hr', 'maintenance'],
+    'depends': ['mrp', 'hr', 'maintenance', 'clickerp_guide'],
     'data': [
         'security/ir.access.csv',
         'wizard/copy_steps_views.xml',

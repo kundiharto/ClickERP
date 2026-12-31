@@ -48,8 +48,7 @@
             <form>
                 <header>
                     <button name="action_compute_sheet" groups="clickerp_payroll.group_payroll_user" string="Hitung" type="object" invisible="state != 'draft'" class="btn-secondary"/>
-                    <button name="action_validate" groups="clickerp_payroll.group_payroll_user" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"
-                            confirm="Validasi slip gaji ini? Slip tidak bisa diubah lagi."/>
+                    <button name="action_validate" groups="clickerp_payroll.group_payroll_user" string="Validasi" type="object" class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_open_pay_wizard" groups="clickerp_payroll.group_payroll_user" string="Bayar" type="object" class="btn-primary" invisible="state != 'validated'"/>
                     <button name="action_open_correction" string="Perbarui Slip Gaji" type="object" invisible="not leave_modified"/>
                     <button name="action_print_payslip" string="Cetak" type="object" invisible="state == 'draft'"/>

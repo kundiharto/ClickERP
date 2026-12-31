@@ -43,8 +43,7 @@
                             <field name="code_sample"/>
                             <label for="code_missing"/>
                             <div><field name="code_missing" class="oe_inline"/>
-                                <button name="action_code_missing" type="object" string="Beri Kode Sekarang" class="btn-link py-0" invisible="not code_missing or not can_edit_standard"
-                                        confirm="Semua pelanggan lama yang belum punya kode diberi kode berurutan. Kode yang sudah ada tidak berubah. Lanjutkan?" confirm-label="Ya, Beri Kode" cancel-label="Kembali"/></div>
+                                <button name="action_code_missing" type="object" string="Beri Kode Sekarang" class="btn-link py-0" invisible="not code_missing or not can_edit_standard"/></div>
                         </group>
                         <div colspan="2" class="text-muted">Kodenya tersimpan di Referensi kontak. Cabang dan orang-orangnya mengikuti kode perusahaannya.</div>
                     </group>

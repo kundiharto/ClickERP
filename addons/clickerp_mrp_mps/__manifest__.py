@@ -6,7 +6,7 @@
     'category': 'Manufacturing/Manufacturing',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mrp'],
+    'depends': ['mrp', 'clickerp_guide'],
     'data': ['security/ir.access.csv', 'data/sequence.xml', 'views/mps_views.xml'],
     'assets': {'web.assets_backend': ['clickerp_mrp_mps/static/src/**/*']},
     'installable': True,

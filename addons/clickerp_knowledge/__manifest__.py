@@ -6,7 +6,7 @@
     'category': 'Productivity/Knowledge',
     'author': 'ClickERP',
     'license': 'LGPL-3',
-    'depends': ['mail', 'portal'],
+    'depends': ['mail', 'portal', 'clickerp_guide'],
     'data': [
         'security/ir.access.csv',
         'data/knowledge_data.xml',
