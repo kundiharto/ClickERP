@@ -866,7 +866,7 @@
   {
    "module": "clickerp_hcm",
    "file": "addons/clickerp_hcm/views/policy_views.xml",
-   "line": 148,
+   "line": 147,
    "surface_type": "form_text",
    "current_text": "Semuanya sudah tersimpan dan bisa diubah kapan saja di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
    "target_menu_label": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
@@ -1481,7 +1481,7 @@
   {
    "module": "clickerp_login_security",
    "file": "addons/clickerp_login_security/views/policy_views.xml",
-   "line": 32,
+   "line": 30,
    "surface_type": "banner",
    "current_text": "Kode masuk lewat email sudah diwajibkan untuk semua orang di Pengaturan ▸ Pengaturan Umum. Selama itu menyala, pilihan “Tidak diminta” di bawah tidak berlaku.",
    "target_menu_label": "Pengaturan ▸ Pengaturan Umum",

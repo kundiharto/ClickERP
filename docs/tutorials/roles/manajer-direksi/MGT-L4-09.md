@@ -27,7 +27,7 @@ required_permissions: [clickerp_sales_marketing_report.group_self]
 visibility: management_only
 status: verified
 sandbox_anchor: "Bagian Alasan Kalah di Laporan Tim berisi contoh alasan dan jumlah yang tidak dicatat."
-last_verified_at: "2026-12-30"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

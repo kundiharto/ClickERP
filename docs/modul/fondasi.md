@@ -97,6 +97,23 @@ Pesan yang menyuruh Anda ke layar lain punya tombol menuju layar itu. Contohnya 
 - Hak akses tidak berubah. Tombol hanya muncul bagi yang memang bisa membuka layarnya.
 - Tooltip bantuan isian tidak bisa memuat tombol. Sebagian isian punya kalimat bertombol di bawahnya.
 
+### Penjelasan sebelum menekan tombol
+
+Arahkan kursor ke sebuah tombol untuk membaca gunanya dan cara mengoreksinya. Untuk tindakan yang berdampak besar, ClickERP bertanya dulu dan menyebut dokumennya. Contohnya sebelum memvalidasi pengiriman: "Stok berkurang: 1 Unit …", "Dari WH/Stok ke Customers", dan "Untuk mengembalikan barangnya, klik Retur".
+
+| Tindakan | Yang terjadi |
+|---|---|
+| Membuka layar atau mencari | Langsung berjalan |
+| Mudah dikoreksi | Langsung berjalan; penjelasannya di tooltip |
+| Berdampak ke stok, uang, pesan keluar, atau orang lain | Ditanya dulu, dengan akibat dan angkanya |
+| Tidak bisa dibatalkan | Ditanya dulu, dan tombol Enter jatuh di **Batal** |
+| Banyak data sekaligus | Selalu ditanya, dengan jumlah dan nama datanya |
+
+- **Terlalu sering ditanya?** Centang **Jangan tanya lagi untuk tindakan ini**. Pilihan itu hanya untuk Anda dan hanya untuk satu dokumen. Untuk mengembalikannya, buka Preferensi Anda, lalu klik **Tanyakan Lagi Semuanya**.
+- **Administrator** bisa membatasi pertanyaannya hanya untuk yang tidak bisa dibatalkan, di Pengaturan ▸ Pengaturan Umum ▸ Konfirmasi Tindakan.
+- Hak akses tidak berubah. Dialog hanya menjelaskan; yang tidak berhak tetap ditolak.
+- Hapus dan Arsipkan menyebut data lain yang ikut terhapus dan apakah bisa dikembalikan.
+
 ## Tautan dokumen
 
 `clickerp_doc_links` — Nomor dokumen yang tertulis di formulir dan daftar bisa diklik untuk membuka dokumennya.

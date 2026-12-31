@@ -27,7 +27,7 @@ required_permissions: [mrp.group_mrp_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Dua belas produk yang sudah terdaftar di Jadwal Induk Produksi dengan stok pengaman."
-last_verified_at: "2026-12-27"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 9
 automation_potential: partial

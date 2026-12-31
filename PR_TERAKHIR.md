@@ -1,3 +1,21 @@
+# PR_TERAKHIR — Penjelasan tindakan sebelum tombolnya ditekan
+
+- **`clickerp_guide` 20.0.0.4.0:** katalog `action_info.py` di tiap modul mengisi tooltip dan dialog konfirmasi. Tujuan, akibat, cara mengoreksi, dan risikonya ditulis sekali.
+- **1.162 tindakan dijelaskan**, dari 53. 265 di antaranya ditanyakan dulu, 21 hanya pada keadaan tertentu, dan 123 menghitung angka dokumennya. [Auditnya](docs/ux/CONTEXTUAL_ACTION_INTELLIGENCE_AUDIT.md).
+- **Dialog bukan pengaman baru.** Hak akses, syarat, dan logika bisnis tidak berubah; yang tidak berhak tetap ditolak server.
+- **Supaya tidak lelah ditanya:** hanya tindakan berdampak besar yang ditanyakan, tiap orang bisa mematikannya per tindakan, dan administrator bisa membatasinya untuk yang tidak bisa dibatalkan.
+- **Hapus, Arsipkan, dan menu Tindakan** menyebut jumlah, nama, dan data yang ikut terhapus. Tindakan kritis untuk banyak data harus dicentang dulu.
+- **Komponen layar:** Barcode, Shop Floor, rekonsiliasi bank, kampanye, dan jadwal kerja memakai dialog yang sama. Tombol ikonnya kini punya nama.
+- **Konfirmasi lama yang keliru dibetulkan**, misalnya validasi slip gaji yang disebut tidak bisa diubah lagi.
+- **Penjaga:** `python3 scripts/check_action_explanations.py`.
+- **Pengujian:** 5.160 uji di 82 modul lulus di database yang dipasang dari nol, dan 435 uji lulus di salinan data server. Isi dialog untuk pesanan, stok, faktur, pembayaran, dan produksi dibandingkan dengan hasilnya.
+- **Belum selesai:**
+  - 85 tombol modul bawaan yang jarang dipakai belum dijelaskan, misalnya gamifikasi dan SMS massal.
+  - 30 tindakan belum punya dokumen di data uji, jadi angkanya baru diuji dengan dokumen kosong.
+  - Tiga uji peramban `clickerp_theme` (akses channel) gagal sejak sebelum perubahan ini.
+  - Skrip penjaganya belum berjalan di CI, karena CI yang ada hanya membangun situs tutorial.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_guide,clickerp_knowledge,clickerp_mrp_mps,clickerp_mrp_shopfloor,clickerp_mrp_planning`, dan mulai ulang server. Modul lain yang berubah ikut diperbarui.
+
 # PR_TERAKHIR — Layar Produksi dan Pergerakan Barang terbuka lagi
 
 - **`clickerp_serial` 20.0.0.1.1:** isian pelacakan di produksi dan pergerakan barang mengambil pilihannya dari produk dengan cara yang benar. Sebelumnya server menolak saat layarnya meminta keterangan isian itu, sehingga daftar dan formulirnya tidak terbuka.

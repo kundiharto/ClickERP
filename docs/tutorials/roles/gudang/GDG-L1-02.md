@@ -23,7 +23,7 @@ required_permissions: [stock.group_stock_user, clickerp_barcode.group_barcode_us
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pengiriman berstatus Siap. Urutkan menurut tanggal terjadwalnya."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

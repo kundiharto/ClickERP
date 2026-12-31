@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `14.39 WIB` · **Akibat sebuah tombol terbaca sebelum ditekan.** Arahkan kursor untuk membaca gunanya dan cara mengoreksinya. Berlaku untuk lebih dari 1.100 tindakan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
+- `14.39 WIB` · **Tindakan yang berdampak besar bertanya dulu, dengan angka dokumennya.** Contohnya barang apa yang keluar dari stok, atau piutang siapa yang bertambah. Yang mudah dikoreksi tetap langsung berjalan, dan pertanyaannya bisa dimatikan per tindakan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
+- `14.39 WIB` · **Hapus dan tindakan massal menyebut jumlah, nama, dan data yang ikut terhapus.** Yang tidak bisa dibatalkan perlu dicentang dulu. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
 - `13.11 WIB` · **Jaminan tender dicatat langsung dari peluang atau pesanannya.** Berlaku juga bila tendernya tidak dicatat sebagai Proyek Pasar. Klik ⋮ di samping namanya, lalu Catat Jaminan Tender, dan pemilik pekerjaan serta nilainya sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender)
 - `13.11 WIB` · **Agen Layanan mencatat sendiri ongkos garansi yang ia bayar.** Ia hanya melihat catatannya sendiri, tanpa harga pokok. Bisa dimatikan di Aturan Garansi. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
 

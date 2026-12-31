@@ -145,3 +145,20 @@ Setiap petunjuk yang menyuruh ke layar lain membawa pembacanya ke sana, sesuai h
 
 1. Beri layar sendiri untuk alasan hambatan produksi, lalu sambungkan galatnya.
 2. Jalankan skrip penjaga di CI bila alur pemeriksaan kode selain situs tutorial sudah ada.
+
+## 2026-12-31 — Penjelasan tindakan
+
+Orang tahu akibat sebuah tombol sebelum menekannya. Hasil pemeriksaannya ada di [docs/ux](docs/ux/CONTEXTUAL_ACTION_INTELLIGENCE_AUDIT.md) dan cara menulisnya di [standar panduan](docs/STANDAR_PANDUAN_PENGGUNA.md#8-penjelasan-tindakan).
+
+| Gelombang | Isi | Keadaan |
+|---|---|---|
+| 0 | Audit 2.350 tombol dan 239 tindakan menu di database berisi semua modul | Selesai |
+| 1 | Katalog, tooltip, dialog konfirmasi, dan pilihan "jangan tanya lagi" | Selesai |
+| 2 | Penjelasan tombol ClickERP dan tombol bawaan yang dipakai | Selesai |
+| 3 | Komponen layar: Barcode, Shop Floor, rekonsiliasi, kampanye, dan jadwal kerja | Selesai |
+| Penjaga | `scripts/check_action_explanations.py`, ujinya, dan uji yang membandingkan isi dialog dengan hasilnya | Selesai |
+
+### Langkah berikutnya
+
+1. Jelaskan 85 tombol modul bawaan yang jarang dipakai (gamifikasi, SMS massal, passkey, dan sejenisnya) bila modulnya mulai dipakai.
+2. Beri jalan mundur untuk tindakan yang belum punya, mulai dari yang paling sering keliru.

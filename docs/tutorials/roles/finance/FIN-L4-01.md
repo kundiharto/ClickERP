@@ -23,7 +23,7 @@ required_permissions: [clickerp_l10n_id_tax.group_tax_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Masa PPN Desember 2026 yang masih draf."
-last_verified_at: "2026-12-30"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

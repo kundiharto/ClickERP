@@ -575,3 +575,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Boleh membaca datanya tidak sama dengan punya layarnya.** Tautan untuk sekadar melihat juga mensyaratkan menunya tampil bagi orang itu.
 - **Tombol bawaan `RedirectWarning` membuang isian yang belum disimpan.** Kini tujuannya dibuka di tab baru bila formulirnya sedang diisi.
 - **Pelajaran:** kalimat yang bertombol harus dibuktikan di tempat tampilnya, bukan di tempat ditulisnya. Skrip penjaga mewajibkan teks yang disusun kode mencatat di mana ia muncul.
+
+## 2026-12-31 — Penjelasan tindakan, branch `feat/contextual-action-intelligence`
+
+- **Audit ✅** dari tampilan yang hidup, bukan dari berkas: 2.350 tombol dan 239 tindakan menu. Hanya 53 punya penjelasan dan 145 punya konfirmasi, sebagian keliru. Konfirmasi slip gaji menyebut "tidak bisa diubah lagi", padahal bisa.
+- **Memakai tempat bawaan.** Mesin inti sudah punya atribut `help`, `confirm`, dan `confirm-label` serta pencegah klik ganda. Katalognya mengisi atribut itu, jadi tombol tetap aman walau dialog lengkapnya tidak termuat.
+- **Pertanyaan bersyarat.** Menautkan permintaan ke proyek tidak ditanya, kecuali bila itu menggabungkan dua proyek.
+- **Bukti, bukan dugaan.** Fungsi faktanya dijalankan pada dokumen nyata sebagai administrator dan sales; 30 tindakan belum punya dokumen di data uji. Isi dialog untuk pesanan, stok, faktur, pembayaran, dan produksi dibandingkan dengan keadaan sesudah tombolnya dijalankan.
+- **Ketahuan sambil jalan:** layar Produksi dan Pergerakan Barang tidak terbuka sejak Nomor Seri dipasang. Uji tampilannya menyusun layar tanpa meminta keterangan isiannya.
+- **Pelajaran:** pemampat JavaScript membuang spasi di dalam teks bertingkat (`…${`…`}…`). Menu Tindakan mengirim nomor aksi, bukan ID XML-nya. Skrip penjaga harus gagal keras bila sebuah berkas tidak termuat, karena yang terlewat diam-diam terlihat seperti lulus.

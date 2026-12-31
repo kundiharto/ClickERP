@@ -24,7 +24,7 @@ required_permissions: [clickerp_planning.group_planning_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Shift Teknisi dan Staf Umum pada minggu 21 Desember 2026."
-last_verified_at: "2026-12-28"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

@@ -126,3 +126,45 @@ Pengaturan ▸ Pengguna & Perusahaan ▸ **Panduan Pengguna**: ubah teks, nonakt
 - Penyorotan memakai atribut `name` tombol; tombol yang memakai ID aksi numerik tidak dapat disorot.
 - Banner tampil pada form di halaman utama, bukan pada dialog/wizard (wizard sebaiknya memuat teks penjelasnya di dalam formnya).
 - Panduan untuk antarmuka non-form (Gantt, Shop Floor, Spreadsheet, Barcode) harus ditulis di dalam komponennya sendiri.
+
+## 8. Penjelasan tindakan
+
+Tombol yang mengubah data menjelaskan akibatnya sebelum ditekan. Penjelasannya ditulis sekali di `action_info.py` milik modulnya, lalu tampil sendiri sebagai tooltip dan, bila perlu, dialog konfirmasi. Jangan menulis `confirm="…"` di XML.
+
+```python
+from odoo.addons.clickerp_guide.action_info import describe, facts
+
+describe('clickerp.rental', 'action_confirm', 'high', 'Mengonfirmasi sewa dan menahan alatnya untuk tanggal itu.',
+         effects=['Alatnya tidak bisa disewakan ke pelanggan lain pada tanggal yang sama.'],
+         undo='Klik “Batalkan” selama alatnya belum diserahkan.', confirm='Ya, Konfirmasi Sewa')
+
+
+@facts('clickerp.rental', 'action_confirm')
+def _(rentals):
+    return [rentals.env._('%s alat ditahan.', len(rentals.line_ids))]
+```
+
+| Risiko | Kapan | Yang tampil |
+|---|---|---|
+| `low` | Membuka, mencari, atau menyiapkan | Tooltip bila namanya kurang jelas |
+| `medium` | Mengubah data, tetapi mudah dikoreksi | Tooltip berisi tujuan dan cara mengoreksi |
+| `high` | Berdampak ke stok, uang, pesan keluar, atau orang lain | Dialog konfirmasi |
+| `critical` | Tidak bisa dibatalkan | Dialog dengan fokus di “Batal”; banyak data harus dicentang dulu, dan tidak bisa dimatikan |
+
+- **Baca kodenya dulu.** Jangan menyebut jurnal, stok, atau email bila metodenya tidak melakukannya. Tulis `undo` hanya bila tombolnya memang ada.
+- **Fakta dihitung saat tombolnya diklik**, dengan hak pengguna itu, dan hanya membaca. Bila gagal dihitung, dialognya tetap tampil tanpa fakta.
+- **Label tombolnya menyebut tindakannya**, misalnya “Ya, Batalkan Pesanan”. “OK”, “Ya”, dan “Lanjutkan” ditolak.
+- **Hanya kadang berbahaya?** Tambahkan `@asks_when(model, metode)`, supaya dialognya hanya muncul pada keadaan itu.
+- **Sudah membuka jendela isian?** Isi `opens='…'` sebagai ganti `confirm`, supaya tidak bertanya dua kali.
+- **Modul lain menambah akibat?** Pakai `adds(model, metode, 'Kalimatnya.')` di modul itu. Kalimatnya hanya tampil bila modulnya terpasang.
+- **Tombol di komponen OWL:** `askAction(this, {model, name, ids, label}, jalankan)` dari `@clickerp_guide/action_confirm`. Jangan memakai `window.confirm`.
+- **Dialog bukan pengaman.** Hak akses dan syaratnya tetap diperiksa di metodenya.
+- Menurunkan risiko lebih baik daripada menambah pertanyaan. Tanyakan hanya bila salah klik memang merugikan.
+
+Periksa sebelum commit, lalu perbarui [auditnya](ux/CONTEXTUAL_ACTION_INTELLIGENCE_AUDIT.md):
+
+```bash
+python3 scripts/check_action_explanations.py --audit
+```
+
+Skripnya gagal bila ada tombol yang mengubah data tanpa penjelasan, konfirmasi yang ditulis di XML, atau tombol ikon tanpa nama. Tombol yang namanya sudah cukup didaftarkan di `scripts/action_explanations_allowlist.json`.

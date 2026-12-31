@@ -31,7 +31,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

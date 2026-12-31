@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pengaturan ▸ Inventaris ▸ Titip Jual. Menunya baru tampil setelah arahnya dinyalakan."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

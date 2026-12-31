@@ -21,6 +21,9 @@ export async function buka({ lebar = 1280, tinggi = 800 } = {}) {
   if (GELAP) await konteks.addCookies([{ name: 'color_scheme', value: 'dark', url: ALAMAT }]);
   const hal = await konteks.newPage();
   hal.setDefaultTimeout(30000);
+  // Tindakan penting ditanyakan dulu; alat potret selalu menyetujuinya.
+  const tanya = hal.locator('.modal:has(.o_clickerp_confirm) .modal-footer button').first();
+  await hal.addLocatorHandler(tanya, async () => { await tanya.click(); });
   const galat = [];
   hal.on('pageerror', (e) => galat.push(String(e)));
   return { browser, konteks, hal, galat };

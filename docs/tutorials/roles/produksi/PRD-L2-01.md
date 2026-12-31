@@ -23,7 +23,7 @@ required_permissions: [mrp.group_mrp_user, clickerp_quality.group_quality_user, 
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Manufaktur ▸ Operasi ▸ Order Produksi. Buka satu order yang sudah selesai dan baca tab Komponen. Sensor di data latihan belum dilacak per nomor seri."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

@@ -26,6 +26,7 @@ Aturan yang membuat modul ClickERP bekerja sebagai satu sistem (hasil audit inte
 | Tindakan dari rekomendasi | `@action(kode, inputs=[...])` atau `add_workflow(model, tombol, label, sensitive=...)` | Yang sensitif selalu lewat persetujuan |
 | Aksi yang boleh diusulkan AI | `METHOD_WHITELIST` (diperluas di `clickerp_roles/models/bridges.py`) | AI tidak boleh menyetujui/menolak persetujuan |
 | Galat atau petunjuk yang menuju layar lain | `guide_error`, `settings_error`, `guide_note`, `guide_toast` dari `clickerp_guide.navigation` | [Cara memakainya](STANDAR_PANDUAN_PENGGUNA.md#5-petunjuk-yang-bisa-diklik); dijaga `scripts/check_actionable_guidance.py` |
+| Penjelasan dan konfirmasi tombol | `describe`, `facts`, `asks_when`, `adds` dari `clickerp_guide.action_info`, di `action_info.py` modulnya | [Cara menulisnya](STANDAR_PANDUAN_PENGGUNA.md#8-penjelasan-tindakan); dijaga `scripts/check_action_explanations.py` |
 | Peristiwa untuk Otomasi Pemasaran | `marketing.campaign._trigger_event(kind, partner)` + `event_type` via `selection_add` | Bawaan: langganan, keranjang, pembelian, tiket ditutup, janji temu dikonfirmasi, dokumen ditandatangani |
 
 ## 3. Izin

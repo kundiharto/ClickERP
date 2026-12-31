@@ -1905,7 +1905,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ Inventaris ▸ Titip Jual. Menunya baru tampil setelah arahnya dinyalakan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Titipan ke Pelanggan ▸ Penerima Titipan",
     "Penjualan ▸ Order ▸ Titipan ke Pelanggan ▸ Barang di Titipan"
@@ -3175,7 +3175,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Peluang terbuka di kolom Tidak Ada pada Prakiraan, yaitu yang belum punya tanggal keputusan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "CRM ▸ Laporan ▸ Prakiraan",
     "CRM ▸ Penjualan ▸ Pipeline Saya"
@@ -4174,7 +4174,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Tagihan dengan saringan Tidak Cocok.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan"
    ],
@@ -4241,7 +4241,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Transaksi yang belum dicocokkan di layar Rekonsiliasi, pada rekening rupiah mana pun.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Impor Mutasi Bank",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi"
@@ -6045,7 +6045,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Masa PPN Desember 2026 yang masih draf.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Masa PPN",
     "Keuangan & Akuntansi ▸ Pajak Indonesia ▸ Faktur Pajak"
@@ -7088,7 +7088,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ Inventaris ▸ Titip Jual. Menunya baru tampil setelah arahnya dinyalakan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Titipan Pemasok ▸ Pemasok Penitip",
     "Pembelian ▸ Order ▸ Titipan Pemasok ▸ Barang Laku"
@@ -7316,7 +7316,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kartu Penerimaan di Barcode yang angka siapnya lebih dari nol.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan"
@@ -7389,7 +7389,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman berstatus Siap. Urutkan menurut tanggal terjadwalnya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
     "Barcode"
@@ -7469,7 +7469,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan berstatus Siap dengan jumlah lebih dari satu unit.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
     "Barcode"
@@ -8012,7 +8012,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Hitung tiga produk di satu lokasi lewat Barcode, lalu buang hitungannya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Barcode",
     "Inventaris ▸ Operasi ▸ Penyesuaian ▸ Inventaris Fisik"
@@ -8095,7 +8095,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penerimaan dari pemasok luar negeri yang sudah divalidasi, setelah Biaya Impor diaktifkan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Penerimaan Perlu Biaya Impor",
     "Pembelian ▸ Order ▸ Biaya Impor"
@@ -8673,7 +8673,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Empat alat standar bernomor seri STD di Maintenance ▸ Peralatan, dengan riwayat kalibrasi 2026.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Mutu ▸ Kontrol ▸ Alat Standar",
     "Mutu ▸ Konfigurasi ▸ Aturan Kalibrasi",
@@ -8853,7 +8853,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order di Shop Floor dengan saringan MO Siap menyala.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -8939,7 +8939,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Manufaktur ▸ Operasi ▸ Order Produksi. Buka satu order yang sudah selesai dan baca tab Komponen. Sensor di data latihan belum dilacak per nomor seri.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Operasi ▸ Order Produksi"
@@ -9103,7 +9103,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order produksi yang sudah dikonfirmasi dan memuat work order. Bila tidak ada, buat satu untuk jumlah kecil.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Manufaktur ▸ Operasi ▸ Shop Floor",
     "Manufaktur ▸ Laporan ▸ Panel Kontrol",
@@ -9352,7 +9352,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Dua belas produk yang sudah terdaftar di Jadwal Induk Produksi dengan stok pengaman.",
-   "last_verified_at": "2026-12-27",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Manufaktur ▸ Perencanaan ▸ Jadwal Induk Produksi (MPS)",
     "Manufaktur ▸ Konfigurasi ▸ Produk Jadwal Induk",
@@ -11245,7 +11245,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada kampanye di data latihan. Muat templat Promosi untuk mencobanya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Otomasi Pemasaran ▸ Kampanye",
     "WhatsApp ▸ Persetujuan Promosi",
@@ -11327,7 +11327,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Log berisi percakapan contoh. Setujui satu usulan kecil bila belum ada perubahan data.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "AI ▸ Log Audit",
     "AI ▸ Usulan Tindakan",
@@ -12042,7 +12042,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan berstatus Akan Disetujui di Cuti ▸ Manajemen ▸ Cuti.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Cuti ▸ Overview"
@@ -12112,7 +12112,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Shift Teknisi dan Staf Umum pada minggu 21 Desember 2026.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Planning ▸ Jadwal ▸ Jadwal per Sumber Daya",
     "Planning ▸ Jadwal ▸ Shift Terbuka",
@@ -14548,7 +14548,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
@@ -14770,7 +14770,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -15430,7 +15430,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Bulan yang sudah berakhir di 2026 bisa dibuka di Periode dan Riwayat Hasil.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Kinerja ▸ Konfigurasi ▸ Periode",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
@@ -15512,7 +15512,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Aturan bawaan di Insights bisa diduplikat untuk latihan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Insights ▸ Aturan",
     "Insights ▸ Rekomendasi",
@@ -15596,7 +15596,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Belum ada skema komisi di data latihan. Buat satu skema untuk satu sales lebih dulu.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Payroll ▸ Konfigurasi ▸ Gaji ▸ Skema Komisi",
     "Payroll ▸ Komisi ▸ Komisi Bulanan",
@@ -15682,7 +15682,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Bagian Alasan Kalah di Laporan Tim berisi contoh alasan dan jumlah yang tidak dicatat.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Laporan Penjualan ▸ Laporan Tim",
     "CRM ▸ Penjualan ▸ Pipeline Saya",
