@@ -128,8 +128,9 @@ class TestWarrantyCost(WarrantyCommon):
         for user in (self.agent, self.chief, self.keeper):
             with self.assertRaises(AccessError):
                 self.env[MODEL].with_user(user).search([])
-            with self.assertRaises(AccessError):
-                self.env['clickerp.warranty.expense'].with_user(user).search([])
+            if user == self.keeper:
+                with self.assertRaises(AccessError):
+                    self.env['clickerp.warranty.expense'].with_user(user).search([])
             shown = self.env['ir.ui.menu'].with_user(user)._visible_menu_ids()
             self.assertNotIn(self.env.ref('clickerp_warranty.menu_cost_helpdesk').id, shown)
         with self.assertRaises(AccessError):

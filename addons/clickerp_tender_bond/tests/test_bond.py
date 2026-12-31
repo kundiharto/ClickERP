@@ -510,3 +510,24 @@ class TestBond(TransactionCase):
         Form(order.with_user(self.ani))
         Form(project.with_user(self.ani))
         self.assertEqual(project.with_user(self.ani).action_open_bonds()['context']['default_project_id'], project.id)
+
+    def test_from_a_deal_without_a_market_project(self):
+        """Tender tidak selalu dicatat sebagai Proyek Pasar. Jaminannya tetap dicatat dari peluang atau pesanannya, tanpa mencari ulang."""
+        lead = self.env['crm.lead'].create({'name': 'Tender biasa', 'type': 'opportunity', 'partner_id': self.owner.id, 'user_id': self.ani.id, 'expected_revenue': 200_000_000})
+        order = self.env['sale.order'].create({'partner_id': self.owner.id, 'user_id': self.ani.id})
+        for record, name in ((lead, 'action_lead_bond'), (order, 'action_order_bond')):
+            shortcut = self.env.ref(f'clickerp_tender_bond.{name}')
+            offered = lambda user: [a['id'] for a in self.env['ir.actions.actions'].with_user(user).get_bindings(record._name).get('action', [])]      # noqa: B023, E731
+            self.assertIn(shortcut.id, offered(self.ani))
+            self.assertNotIn(shortcut.id, offered(self.keeper))
+            action = shortcut.with_user(self.ani).with_context(active_model=record._name, active_id=record.id, active_ids=record.ids).run()
+            self.assertEqual((action['res_model'], action['views'][0][1]), ('clickerp.tender.bond', 'form'))
+            with Form(self.Bond.with_user(self.ani).with_context(**action['context'])) as form:
+                self.assertEqual(form.partner_id, self.owner)
+                form.kind_id, form.issuer_id, form.number = self.performance, self.bank, 'BG-7'
+            bond = record.with_user(self.ani).env['clickerp.tender.bond'].search([(record._bond_link, '=', record.id)])
+            self.assertEqual(len(bond), 1)
+            self.assertEqual(record.with_user(self.ani).bond_count, 1)
+            again = shortcut.with_user(self.ani).with_context(active_model=record._name, active_id=record.id, active_ids=record.ids).run()
+            self.assertFalse(again.get('res_id'), 'jaminan kedua tetap formulir baru')
+        self.assertEqual(self.Bond.search([('lead_id', '=', lead.id)], limit=1).amount, 10_000_000, 'lima persen dari nilai peluangnya')

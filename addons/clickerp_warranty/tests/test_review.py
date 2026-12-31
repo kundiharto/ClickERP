@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 from odoo import Command
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, HttpCase, new_test_user, tagged
 
 from .common import WarrantyCommon
@@ -115,7 +115,54 @@ class TestReviewClaims(ReviewCommon):
             form.note, form.amount = 'Servis pabrik', 300_000
         self.assertEqual((self.row(ticket).net_cost, self.row(ticket).cost_status), (300_000, 'known'))
         self.assertEqual(ticket.claim_result, 'accepted')
+        self.assertEqual(ticket.with_user(self.agent).own_expense_ids, self.env['clickerp.warranty.expense'], 'ongkos orang lain tidak tampil')
+
+    def test_agent_records_the_costs_they_paid(self):
+        """Yang membayar ongkos kirimnya mencatatnya sendiri, tanpa melihat harga pokok atau ongkos orang lain."""
+        self.card()
+        ticket = self.ticket(serial='KL-1')
+        theirs = self.expense(ticket)
+        mine = ticket.with_user(self.agent)
+        self.assertTrue(mine.can_add_expense)
+        action = mine.action_add_warranty_expense()
+        with Form(self.env[action['res_model']].with_user(self.agent).with_context(**action['context'])) as form:
+            form.note, form.amount = 'Ongkos kirim', 75_000
+        own = mine.own_expense_ids
+        self.assertEqual(own.mapped('amount'), [75_000])
+        self.assertEqual(self.env['clickerp.warranty.expense'].with_user(self.agent).search([('ticket_id', '=', ticket.id)]), own)
+        own.amount = 80_000
+        self.assertEqual(self.row(ticket).other_cost, 180_000)
+        for change in (lambda: own.write({'ticket_id': self.ticket(serial='KL-1').id}), lambda: theirs.with_user(self.agent).read(['amount']), lambda: theirs.with_user(self.agent).write({'amount': 1}), lambda: own.unlink(),
+                       lambda: self.env[COST_VIEW].with_user(self.agent).search([])):
+            with self.assertRaises(AccessError):
+                change()
+        self.assertFalse(ticket.with_user(self.chief).own_expense_ids, 'manajer tanpa hak harga pokok juga hanya melihat miliknya')
+
+    def test_agent_costs_can_be_switched_off(self):
+        self.card()
+        ticket = self.ticket(serial='KL-1')
+        self.policy.agent_expense = False
         self.assertFalse(ticket.with_user(self.agent).can_add_expense)
+        with self.assertRaisesRegex(UserError, 'Aturan Garansi'):
+            self.env['clickerp.warranty.expense'].with_user(self.agent).create({'ticket_id': ticket.id, 'note': 'x', 'amount': 1})
+        self.assertTrue(self.expense(ticket), 'yang berhak melihat harga pokok tidak terpengaruh')
+
+    def test_agent_costs_do_not_decide_the_warranty(self):
+        """Ongkos di tiket tanpa perbaikan membuat klaimnya tercatat ditanggung. Jadi agen hanya mencatatnya bila garansinya memang berlaku."""
+        Expense = self.env['clickerp.warranty.expense'].with_user(self.agent)
+        self.card('KL-9', months=20)
+        expired = self.ticket(serial='KL-9')
+        self.assertEqual(expired.warranty_state, 'expired')
+        typed = self.ticket(product_id=self.plain.id, partner_id=self.customer.id, delivered_on=self.today, warranty_months=12)
+        self.assertEqual(typed.warranty_state, 'valid')
+        for ticket in (expired, typed):
+            self.assertFalse(ticket.with_user(self.agent).can_add_expense)
+            with self.assertRaises(UserError):
+                Expense.create({'ticket_id': ticket.id, 'note': 'x', 'amount': 1})
+        self.ask_repair(typed)
+        self.assertTrue(typed.with_user(self.agent).can_add_expense, 'perbaikannya sudah menunggu keputusan manajer')
+        with self.assertRaises(AccessError):
+            Expense.create({'repair_id': typed.sudo().repair_ids.id, 'note': 'x', 'amount': 1})
 
     # ---------------------------------------------------------------- 4
     def test_placeholder_numbers_do_not_connect_tickets(self):

@@ -24,6 +24,9 @@ class WarrantyPolicy(models.Model):
                                    help='Bila tanggal atau masa garansi di tiket berbeda dari data pengirimannya. Sebelum diputuskan, perbaikannya tercatat berbayar.')
     repair_rule = fields.Selection([('manager', 'Hanya manajer'), ('free', 'Siapa pun yang membuat perbaikan')], 'Garansi Perbaikan Tanpa Tiket', default='manager', required=True, tracking=True,
                                    help='Siapa yang boleh menandai perbaikan barang pelanggan sebagai garansi bila tidak ada tiketnya.')
+    agent_expense = fields.Boolean('Agen Mencatat Ongkos yang Ia Bayar', default=True, tracking=True,
+                                   help='Misalnya ongkos kirim. Agen hanya melihat ongkos yang ia catat sendiri, tanpa harga pokok dan laporan Biaya Garansi. '
+                                        'Bila dimatikan, hanya yang berhak melihat harga pokok yang mencatatnya.')
     replace_rule = fields.Selection([('rest', 'Sisa garansi unit lama'), ('new', 'Garansi baru')], 'Garansi Unit Pengganti', default='rest', required=True, tracking=True)
 
     covered_text = fields.Text('Yang Ditanggung', tracking=True, help='Satu hal per baris. Berlaku untuk semua barang yang tidak punya ketentuan sendiri.')

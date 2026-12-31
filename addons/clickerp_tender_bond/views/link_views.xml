@@ -18,4 +18,17 @@
             <xpath expr="//div[@name='button_box']" position="inside"><button name="action_open_bonds" type="object" class="oe_stat_button" icon="verified" invisible="not id or not bond_count and not market_project_id" groups="sales_team.group_sale_salesman,account.group_account_invoice"><field name="bond_count" widget="statinfo" string="Jaminan"/></button></xpath>
         </field>
     </record>
+    <!-- Di menu Tindakan, supaya peluang dan pesanan yang bukan tender tidak bertambah tombol -->
+    <record id="action_lead_bond" model="ir.actions.server">
+        <field name="name">Catat Jaminan Tender</field>
+        <field name="model_id" ref="crm.model_crm_lead"/><field name="binding_model_id" ref="crm.model_crm_lead"/><field name="binding_view_types">form</field>
+        <field name="state">code</field><field name="code">action = record.action_new_bond()</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="action_order_bond" model="ir.actions.server">
+        <field name="name">Catat Jaminan Tender</field>
+        <field name="model_id" ref="sale.model_sale_order"/><field name="binding_model_id" ref="sale.model_sale_order"/><field name="binding_view_types">form</field>
+        <field name="state">code</field><field name="code">action = record.action_new_bond()</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman')), (4, ref('account.group_account_invoice'))]"/>
+    </record>
 </odoo>

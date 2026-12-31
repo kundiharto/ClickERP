@@ -1105,7 +1105,7 @@ Manajer Penjualan yang tidak berkepentingan langsung menggantinya dari layar yan
 
 **Cara memakai**
 
-1. Buka proyek pasar, peluang, atau pesanannya, lalu klik **Jaminan**. Pemilik pekerjaan dan nilai pekerjaannya terisi sendiri.
+1. Buka proyek pasarnya, lalu klik **Jaminan**. Di peluang atau pesanan yang belum terhubung ke proyek pasar, klik **⋮** di samping namanya, lalu pilih **Catat Jaminan Tender**. Pemilik pekerjaan dan nilai pekerjaannya terisi sendiri.
 2. Pilih jenis dan bentuknya, lalu isi nilai, penerbit, nomor, dan masa berlakunya. Nilainya bisa dihitung dari persentase. Lampirkan pindaiannya bila ada.
 3. Klik **Nyatakan Berlaku**. Penanggung jawab dan Keuangan diingatkan 30 hari dan 7 hari sebelum masa berlakunya habis.
 4. Bila pekerjaannya mundur, klik **Perpanjang**. Tanggal, nomor, dan biaya lamanya tetap tersimpan di riwayat.
@@ -1308,6 +1308,7 @@ Kedua arahnya mati sejak awal dan dinyalakan sendiri-sendiri di **Pengaturan ▸
 - Isinya suku cadang, jasa, dan unit pengganti tiap klaim, dikurangi penggantian dari pemasok: nota kredit yang sudah diposting, atau barang pengganti yang sudah diterima lewat retur ke pemasoknya. Bila dokumennya memuat barang lain juga, yang dihitung hanya sebanyak **Jumlah Bermasalah** di kasusnya. Angkanya dibaca dari stok dan pembukuan yang sudah ada; tidak ada jurnal baru.
 - Biaya yang tidak tercatat ditulis **Belum diketahui**, bukan nol. Kolom **Klaim Belum Lengkap** menunjukkan berapa klaim yang angkanya masih kurang.
 - Ongkos yang tidak lewat stok, seperti ongkos kirim atau bengkel luar, dicatat dengan **Catat Ongkos** di baris klaimnya, atau **Catat Ongkos Garansi** di tiketnya. Klaim yang seluruhnya dikerjakan bengkel luar muncul di laporan setelah ongkosnya dicatat, dan ongkos tetap dihitung walau garansinya kemudian ditolak. Isi 0 bila klaimnya memang tidak berbiaya. Salah catat? Matikan **Dihitung**; perubahannya tersimpan di riwayat ongkosnya.
+- **Agen Layanan mencatat ongkos yang ia bayar sendiri** langsung dari tiketnya, bila garansinya berlaku atau sedang ditangani. Ia hanya melihat catatannya sendiri, tanpa harga pokok dan laporan Biaya Garansi. Bisa dimatikan di Aturan Garansi.
 - **Penggantian Belum Tercatat** berarti pemasok sudah setuju tetapi nota kredit atau barangnya belum masuk. Tandanya hilang setelah salah satunya tercatat, atau setelah kasusnya dipindahkan ke tahap selesai.
 - Dibandingkan dengan **Cadangan Garansi** di Lembar Biaya, memakai lembar yang berlaku saat barangnya dikirim. Produk tanpa lembar biaya kolom cadangannya kosong.
 

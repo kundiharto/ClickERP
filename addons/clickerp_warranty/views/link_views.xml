@@ -19,9 +19,16 @@
                     <field name="history_note" nolabel="1"/><button name="action_open_history" type="object" string="Lihat Riwayat" class="btn-link p-0" invisible="not id"/>
                 </div>
             </xpath>
+            <xpath expr="//sheet/notebook" position="before">
+                <group string="Ongkos yang Anda Catat" invisible="not own_expense_ids">
+                    <field name="own_expense_ids" nolabel="1" colspan="2" readonly="1">
+                        <list no_open="1" decoration-muted="not active"><field name="active" column_invisible="1"/><field name="currency_id" column_invisible="1"/><field name="date"/><field name="note"/><field name="amount"/><button name="action_open" type="object" string="Betulkan" class="btn-link"/></list>
+                    </field>
+                </group>
+            </xpath>
             <xpath expr="//button[@name='action_convert_to_lead']" position="before">
                 <field name="can_add_expense" invisible="1"/>
-                <button name="action_add_warranty_expense" type="object" string="Catat Ongkos Garansi" invisible="not can_add_expense or not product_id" groups="clickerp_pi_core.group_pi_cost"/>
+                <button name="action_add_warranty_expense" type="object" string="Catat Ongkos Garansi" invisible="not can_add_expense or not product_id"/>
             </xpath>
             <xpath expr="//notebook/page[@name='description']" position="after">
                 <page string="Ketentuan Garansi" name="warranty_terms" invisible="not warranty_terms"><field name="warranty_terms" nolabel="1"/></page>

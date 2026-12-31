@@ -43,6 +43,9 @@ await alur(async (hal) => {
       await foto(hal, 'tawar-penerima', [[hal.locator('.modal .o_field_widget[name=partner_ids]').first(), 'atas']]);
     },
     'SLP-L2-04': async () => {
+      await buka(hal, 'dimas', `action-crm.crm_lead_action_pipeline/${nomor.g_peluang_pabrik}`);
+      await hal.locator('.o_cp_action_menus button').first().click();
+      await foto(hal, 'jaminan-peluang', [[hal.getByRole('menuitem', { name: 'Catat Jaminan Tender' }).first(), 'kiri']]);
       await buka(hal, 'dimas', `action-clickerp_tender_bond.action_bond/${nomor.g_jaminan_draf}`);
       await tengah(isian(hal, 'amount'));
       await foto(hal, 'jaminan-draf', [[kancing(hal, 'Nyatakan Berlaku'), 'bawah'], [isian(hal, 'percent'), 'atas'], [isian(hal, 'deposit'), 'atas']]);
@@ -61,9 +64,14 @@ await alur(async (hal) => {
     'ADS-L2-05': async () => {
       await buka(hal, 'fajar', `action-clickerp_helpdesk.action_ticket/${nomor.g_klaim_3}`);
       await tengah(isian(hal, 'history_note'));
-      await foto(hal, 'klaim-berulang', [[kancing(hal, 'Minta Perbaikan'), 'atas'], [isian(hal, 'history_note'), 'atas'], [kancing(hal, 'Lihat Riwayat'), 'kanan'], [isian(hal, 'warranty_state'), 'kanan']]);
+      await foto(hal, 'klaim-berulang', [[kancing(hal, 'Minta Perbaikan'), 'atas'], [kancing(hal, 'Catat Ongkos Garansi'), 'bawah'], [isian(hal, 'history_note'), 'atas'], [kancing(hal, 'Lihat Riwayat'), 'kanan'], [isian(hal, 'warranty_state'), 'kanan']]);
       await buka(hal, 'fajar', 'action-clickerp_warranty.action_claims');
       await foto(hal, 'klaim-riwayat', [[hal.locator('th[data-name=serial]'), 'atas'], [hal.locator('th[data-name=claim_result]'), 'atas']]);
+      await buka(hal, 'fajar', `action-clickerp_helpdesk.action_ticket/${nomor.g_klaim_3}`);
+      await klik(hal, 'Catat Ongkos Garansi');
+      await hal.locator('.modal .o_field_widget[name=note] input').fill('Ongkos kirim ke pabrik');
+      await hal.locator('.modal .o_field_widget[name=amount] input').fill('75000');
+      await foto(hal, 'klaim-ongkos', [[hal.locator('.modal .o_field_widget[name=note]'), 'atas'], [hal.locator('.modal .o_field_widget[name=amount]'), 'atas']]);
     },
   });
 });

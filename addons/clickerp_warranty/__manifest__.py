@@ -2,7 +2,7 @@
     'name': 'ClickERP — Kartu Garansi',
     'summary': 'Garansi tiap barang terkirim, ketentuannya, riwayat klaim dan biayanya, perpanjangan, serta halaman Alat Saya di portal pelanggan',
     'description': 'Garansi yang tanggalnya diketik sendiri diputuskan Manajer Layanan sebelum perbaikannya gratis.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Services/Helpdesk',
     'author': 'ClickERP',
     'license': 'LGPL-3',

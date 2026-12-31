@@ -20,3 +20,4 @@ access_warranty_expense_sales,warranty.expense.sales,clickerp.warranty.expense,s
 access_warranty_expense_purchase,warranty.expense.purchase,clickerp.warranty.expense,purchase.group_purchase_user,cu,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"
 access_warranty_expense_service,warranty.expense.service,clickerp.warranty.expense,clickerp_helpdesk.group_helpdesk_manager,cu,"[(1, '=', 1)] if user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"
 access_warranty_expense_company,warranty.expense.company,clickerp.warranty.expense,,crud,"[('company_id', 'in', company_ids)]"
+access_warranty_expense_agent,warranty.expense.agent,clickerp.warranty.expense,clickerp_helpdesk.group_helpdesk_user,cru,"[('create_uid', '=', user.id), ('ticket_id', '!=', False)] if not user.has_group('clickerp_pi_core.group_pi_cost') else [(0, '=', 1)]"

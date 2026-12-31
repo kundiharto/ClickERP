@@ -1838,7 +1838,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Saring Kartu Garansi dengan Segera Habis. Bila kosong, minta manajer mengisinya dari pengiriman lebih dulu.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Kartu Garansi",
     "Penjualan ▸ Konfigurasi ▸ Aturan Garansi"
@@ -2212,7 +2212,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Insights ▸ Rekomendasi",
@@ -2933,12 +2933,16 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender. Daftarnya kosong sampai jaminan pertama dicatat.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Uang Jaminan Belum Kembali"
    ],
    "images": [
+    {
+     "src": "/clickerp_help/static/panduan/panduan/jaminan-peluang.webp",
+     "alt": "Menu di samping nama peluang yang terbuka, dengan pilihan Catat Jaminan Tender yang ditandai"
+    },
     {
      "src": "/clickerp_help/static/panduan/panduan/jaminan-draf.webp",
      "alt": "Jaminan pelaksanaan yang masih disiapkan: nilainya terhitung dari persentase, uang yang ditahan terisi, dan tombol Nyatakan Berlaku ditandai"
@@ -2973,14 +2977,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 6,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-BND-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "slp l2 04 jaminan tender dari terbit sampai uangnya kembali tendernya kalah dan uang jaminannya tidak pernah diminta catat proyek atau peluangnya perpanjang sebelum habis lalu minta aslinya sales instansi finance ar ap tax b2b industri manajer direksi bank garansi penawaran pelaksanaan provisi setoran crm penjualan pasar keuangan akuntansi transaksi belum clickerp bond market project account penagihan peran tugasnya di alur ini mencatat memperpanjang meminta membukukan yang mengatur jenis membetulkan status keliru dipakai saat kontrak muka pemeliharaan hasil akhirnya tengah pekerjaan seluruhnya pada bulan maret penawarannya masih panitia ditahan lain pekerjaannya mundur dua pelaksanaannya lebih dulu pemilik menahan pembayaran 1 buka satu klik baru 2 pilih jenisnya isi persentasenya perhatikan nilainya terhitung sendiri 3 sebagai untuk melihat jumlah pasarnya dicatat peluang pesanannya bentuk nilai penerbit nomor masa berlakunya biaya bila ada nyatakan berlaku 4 begitu pengingatnya masuk 5 setelah ditandai boleh ditarik sudah dikembalikan 6 mengklik siapkan jurnal estafet ke menyiapkan setorannya dibukukan tetap tampil daftarnya diingatkan 30 hari 7 penanggung jawab ditutup hilang muncul lagi tiap 14 selama jurnalnya selalu draf memeriksa mempostingnya riwayat perpanjangan tersimpan lengkap dengan tanggal lamanya hanya miliknya tanggalnya dibetulkan terjadi penyebab dilakukan tombol pesanan terhubung punya buat daftar menolak akunnya diatur mengisinya konfigurasi tertahan tambahan diposting posting padahal selesai sistem kembalikan lewat jalur statusnya provisinya"
+   "searchable_text": "slp l2 04 jaminan tender dari terbit sampai uangnya kembali tendernya kalah dan uang jaminannya tidak pernah diminta catat proyek atau peluangnya perpanjang sebelum habis lalu minta aslinya sales instansi finance ar ap tax b2b industri manajer direksi bank garansi penawaran pelaksanaan provisi setoran crm penjualan pasar keuangan akuntansi transaksi belum clickerp bond market project account penagihan peran tugasnya di alur ini mencatat memperpanjang meminta membukukan yang mengatur jenis membetulkan status keliru dipakai saat kontrak muka pemeliharaan hasil akhirnya tengah pekerjaan seluruhnya pada bulan maret penawarannya masih panitia ditahan lain pekerjaannya mundur dua pelaksanaannya lebih dulu pemilik menahan pembayaran 1 buka satu klik baru 2 pilih jenisnya isi persentasenya perhatikan nilainya terhitung sendiri 3 sebagai untuk melihat jumlah pasarnya dicatat peluang pesanannya samping namanya sudah terisi bentuk nilai penerbit nomor masa berlakunya biaya bila ada nyatakan berlaku 4 begitu pengingatnya masuk 5 setelah ditandai boleh ditarik dikembalikan 6 mengklik siapkan jurnal estafet ke menyiapkan setorannya dibukukan tetap tampil daftarnya diingatkan 30 hari 7 penanggung jawab ditutup hilang muncul lagi tiap 14 selama jurnalnya selalu draf memeriksa mempostingnya riwayat perpanjangan tersimpan lengkap dengan tanggal lamanya hanya miliknya tanggalnya dibetulkan terjadi penyebab dilakukan tombol pesanan terhubung punya tombolnya pertamanya menolak akunnya diatur mengisinya konfigurasi tertahan tambahan diposting posting padahal selesai sistem kembalikan lewat jalur statusnya provisinya"
   },
   {
    "id": "SLP-L3-01",
@@ -3854,7 +3856,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Helpdesk ▸ Kartu Garansi. Pilih alat yang punya tiket, atau buat tiket contoh dengan nomor serinya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Helpdesk ▸ Tiket ▸ Semua Tiket",
     "Helpdesk ▸ Kartu Garansi",
@@ -3863,11 +3865,15 @@
    "images": [
     {
      "src": "/clickerp_help/static/panduan/panduan/klaim-berulang.webp",
-     "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, dan tombol Minta Perbaikan"
+     "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, serta tombol Minta Perbaikan dan Catat Ongkos Garansi"
     },
     {
      "src": "/clickerp_help/static/panduan/panduan/klaim-riwayat.webp",
      "alt": "Riwayat Klaim Garansi: dua klaim untuk nomor seri yang sama, keduanya ditanggung"
+    },
+    {
+     "src": "/clickerp_help/static/panduan/panduan/klaim-ongkos.webp",
+     "alt": "Jendela Catat Ongkos di tiket: untuk apa ongkosnya dan berapa biayanya, diisi agen layanan sendiri"
     }
    ],
    "deep_links": [
@@ -3893,14 +3899,12 @@
     }
    ],
    "friction": {
-    "friction_level": "moderate",
+    "friction_level": "smooth",
     "current_step_count": 5,
     "automation_potential": "partial",
-    "friction_refs": [
-     "FRIC-WAR-01"
-    ]
+    "friction_refs": []
    },
-   "searchable_text": "ads l2 05 alat yang sama rusak lagi cek klaim dan ketentuan garansinya satu masuk servis tiga kali tiap petugas mengira itu pertama baca riwayat di tiketnya cocokkan dengan ketentuannya lalu putuskan alasan tercatat admin sales cs teknisi qc kalibrasi purchasing sourcing manajer direksi garansi kerusakan berulang penolakan biaya portal helpdesk tiket semua kartu pelaporan clickerp warranty stock barang peran tugasnya alur ini layanan mengisi barangnya membaca riwayatnya mengabari pelanggan memperbaiki mencatat suku cadangnya memutuskan ragu mengatur dipakai saat mengeluhkan pernah diservis atau meminta mungkin tidak ditanggung hasil akhirnya keputusannya siapa pun melayani alasannya bisa dibaca sebuah refraktometer ketiga kalinya dalam setahun ditangani orang berbeda jadi ada sadar alatnya pemasoknya sebenarnya mau mengganti unit klaimnya diajukan 1 buka masa dasarnya 2 sudah diisi lihat bagian 3 kelompokkan menurut produk isi nomor seri belum tahu nomornya klik pilih dari pengiriman keluhan sebelumnya tanda beri pembelian sebelum memperbaikinya 4 minta perbaikan bila kerusakannya mengklik ubah memilih daftar 5 ongkos luar stok misalnya kirim tulis jumlahnya log catatan rekan berhak melihat harga pokok catat estafet ke masih bergaransi pemasok diklaim penggantiannya mengurangi dua 12 bulan ditandai ditolak dihitung angkanya diubah paling khusus merek kategori umum tampil hanya tertulis bahwa disampaikan oleh tim ditulis diketahui bukan nol membukanya mati sejak awal menyalakannya setelah diperiksa terjadi penyebab dilakukan kosong pengisian pertamanya berjalan malam hari sekarang aturan tanpa lebih serinya tombol untuk penjualan mencatatnya dihubungkan pengirimannya pengaturannya atas nama perusahaan lain periksa kartunya terisi judul keluhannya penolakannya memakai dicatat"
+   "searchable_text": "ads l2 05 alat yang sama rusak lagi cek klaim dan ketentuan garansinya satu masuk servis tiga kali tiap petugas mengira itu pertama baca riwayat di tiketnya cocokkan dengan ketentuannya lalu putuskan alasan tercatat admin sales cs teknisi qc kalibrasi purchasing sourcing manajer direksi garansi kerusakan berulang penolakan biaya portal helpdesk tiket semua kartu pelaporan clickerp warranty stock barang peran tugasnya alur ini layanan mengisi barangnya membaca riwayatnya mengabari pelanggan memperbaiki mencatat suku cadangnya memutuskan ragu mengatur dipakai saat mengeluhkan pernah diservis atau meminta mungkin tidak ditanggung hasil akhirnya keputusannya siapa pun melayani alasannya bisa dibaca sebuah refraktometer ketiga kalinya dalam setahun ditangani orang berbeda jadi ada sadar alatnya pemasoknya sebenarnya mau mengganti unit klaimnya diajukan 1 buka masa dasarnya 2 sudah diisi lihat bagian 3 kelompokkan menurut produk isi nomor seri belum tahu nomornya klik pilih dari pengiriman keluhan sebelumnya tanda beri pembelian sebelum memperbaikinya 4 minta perbaikan bila kerusakannya mengklik ubah memilih daftar 5 ongkos luar stok misalnya kirim catat untuk apa berapa catatan anda tampil salah ketik dibetulkan sana estafet ke masih bergaransi pemasok diklaim penggantiannya mengurangi dua 12 bulan ditandai ditolak dihitung angkanya diubah paling khusus merek kategori umum hanya tertulis bahwa disampaikan oleh tim ditulis diketahui bukan nol laporannya dibuka berhak melihat harga pokok agen ia sendiri mati sejak awal menyalakannya setelah diperiksa terjadi penyebab dilakukan kosong pengisian pertamanya berjalan malam hari sekarang aturan tanpa jumlahnya lebih serinya tombol habis diputuskan pencatatan dimatikan dulu memeriksanya dihubungkan pengirimannya pengaturannya atas nama perusahaan lain periksa kartunya terisi judul keluhannya penolakannya memakai dicatat"
   },
   {
    "id": "ADS-L3-01",
@@ -7865,7 +7869,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman berstatus Selesai. Lihat tombol Retur di atasnya, tanpa mengkliknya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
@@ -10396,7 +10400,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Milis pelanggan yang sudah ada, dan surat yang pernah dikirim.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Email Marketing ▸ Surat",
     "Email Marketing ▸ Penerima ▸ Milis",
@@ -10483,7 +10487,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Beranda dan Hubungi Kami.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Website ▸ Situs ▸ Beranda",
     "Website ▸ Situs ▸ Konten ▸ Halaman"
@@ -16248,7 +16252,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -16550,7 +16554,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order pembelian dalam dolar yang belum diterima, dan pesanan pelanggan yang menunggu barangnya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
@@ -17302,7 +17306,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan, setelah jarak kalibrasi kategorinya diatur. Produk jasa kalibrasi sudah ada di daftar produk.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Order ▸ Penawaran",

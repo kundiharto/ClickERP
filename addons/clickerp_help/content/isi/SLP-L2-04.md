@@ -22,7 +22,7 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 
 ## 4. Langkah Penyelesaian & Titik Estafet
 
-1. Buka proyek pasarnya, lalu klik **Jaminan**. Tendernya tidak dicatat sebagai proyek pasar? Buka **CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender**, klik **Baru**, lalu pilih peluang atau pesanannya.
+1. Buka proyek pasarnya, lalu klik **Jaminan**. Tendernya tidak dicatat sebagai proyek pasar? Buka peluang atau pesanannya, klik **⋮** di samping namanya, lalu pilih **Catat Jaminan Tender**. Pemilik pekerjaan dan nilainya sudah terisi.
 2. Isi jenis, bentuk, nilai, penerbit, nomor, dan masa berlakunya. Isi **Biaya Provisi** dan **Uang yang Ditahan** bila ada.
 3. Klik **Nyatakan Berlaku**.
 4. Pekerjaannya mundur? Klik **Perpanjang** begitu pengingatnya masuk.
@@ -43,7 +43,7 @@ Di proyek lain, pekerjaannya mundur dua bulan. Jaminan pelaksanaannya habis lebi
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
-| Tombol **Jaminan** tidak ada di peluang atau pesanan | Belum terhubung ke proyek pasar, dan belum punya jaminan | Buat dari daftar **Jaminan Tender** |
+| Tombol **Jaminan** tidak ada di peluang atau pesanan | Belum terhubung ke proyek pasar, dan belum punya jaminan | Klik **⋮** di samping namanya, lalu pilih **Catat Jaminan Tender**. Tombolnya tampil setelah jaminan pertamanya tersimpan |
 | Tombol jurnalnya menolak | Jurnal atau akunnya belum diatur | Minta Manajer Keuangan mengisinya di Keuangan & Akuntansi ▸ Konfigurasi ▸ Jaminan Tender |
 | Jurnal uang kembali tertahan | Tambahan setoran belum diposting | Posting dulu setorannya |
 | Ditandai boleh ditarik padahal belum | Proyek atau pesanannya sudah selesai di sistem | Manajer mengklik **Kembalikan Status** |

@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 COST = 'clickerp_pi_core.group_pi_cost'
 
@@ -36,6 +36,36 @@ class WarrantyExpense(models.Model):
     def _may_add(self):
         """Yang mengerjakannya dan berhak melihat biaya. Direktur melihat biaya tetapi hanya membaca."""
         return self.env.user.has_group(COST) and self.has_access('create')
+
+    @api.model
+    def _agent_refusal(self, ticket):
+        """Kenapa agen tanpa hak harga pokok belum bisa mencatat ongkosnya di tiket ini, atau False.
+
+        Ongkos di tiket tanpa perbaikan membuat klaimnya tercatat ditanggung, jadi garansinya harus sudah pasti berlaku atau sedang ditangani."""
+        policy = self.env['clickerp.warranty.policy']._for(ticket.company_id or self.env.company)
+        if not policy.agent_expense:
+            return self.env._('Ongkos garansi hanya dicatat oleh yang berhak melihat harga pokok. Manajer Layanan mengubahnya di Aturan Garansi.')
+        if ticket.claim_result in ('review', 'pending', 'accepted') or ticket.warranty_state == 'valid' and not (policy.manual_rule == 'manager' and ticket._warranty_typed()):
+            return False
+        return self.env._('Garansi alat ini tidak berlaku atau belum diputuskan, jadi ongkosnya belum bisa dicatat sebagai ongkos garansi. Klik “Minta Perbaikan” dulu, atau tagihkan ke pelanggan.')
+
+    def _is_agent(self):
+        return not self.env.su and not self.env.user.has_group(COST)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if self._is_agent():
+            usual = self.default_get(['ticket_id']).get('ticket_id')
+            for ticket in self.env['clickerp.helpdesk.ticket'].browse({vals.get('ticket_id', usual) for vals in vals_list} - {False, None}):
+                ticket.check_access('read')
+                if refusal := self._agent_refusal(ticket.sudo()):       # sebelum disimpan: ongkosnya sendiri sudah membuat klaimnya tercatat ditanggung
+                    raise UserError(refusal)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if self._is_agent() and {'ticket_id', 'repair_id', 'alert_id'} & set(vals):
+            raise AccessError(self.env._('Ongkosnya tidak dipindahkan ke klaim lain. Matikan “Dihitung” di sini, lalu catat di tiket yang benar.'))
+        return super().write(vals)
 
     @api.model
     def _open_new(self, source, source_id, company):

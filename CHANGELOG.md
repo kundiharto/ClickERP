@@ -4,6 +4,13 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 31 Desember 2026
+
+**Baru**
+
+- `13.11 WIB` · **Jaminan tender dicatat langsung dari peluang atau pesanannya.** Berlaku juga bila tendernya tidak dicatat sebagai Proyek Pasar. Klik ⋮ di samping namanya, lalu Catat Jaminan Tender, dan pemilik pekerjaan serta nilainya sudah terisi. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender)
+- `13.11 WIB` · **Agen Layanan mencatat sendiri ongkos garansi yang ia bayar.** Ia hanya melihat catatannya sendiri, tanpa harga pokok. Bisa dimatikan di Aturan Garansi. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi)
+
 ## 30 Desember 2026
 
 **Baru**

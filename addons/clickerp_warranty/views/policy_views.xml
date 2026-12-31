@@ -24,6 +24,7 @@
                         <group string="Siapa yang Memutuskan">
                             <field name="manual_rule" widget="radio"/>
                             <field name="repair_rule" widget="radio"/>
+                            <field name="agent_expense" widget="boolean_toggle"/>
                         </group>
                         <group string="Unit Pengganti">
                             <field name="replace_rule" widget="radio"/>

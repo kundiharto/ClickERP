@@ -535,7 +535,7 @@
   }
  },
  "ADS-L2-05": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_warranty.menu_claims": {
     "menu_path": "Helpdesk ▸ Pelaporan ▸ Riwayat Klaim Garansi",
@@ -620,8 +620,8 @@
   },
   "files": {
    "addons/clickerp_helpdesk_stock/models/warranty.py": "a3f9fcb6033427b9",
-   "addons/clickerp_warranty/models/policy.py": "ed7e4ca453e92cc8",
-   "addons/clickerp_warranty/models/ticket.py": "af7a728916b5b888"
+   "addons/clickerp_warranty/models/policy.py": "fda8ac774d3c29a2",
+   "addons/clickerp_warranty/models/ticket.py": "a349f7940105a9b2"
   }
  },
  "ADS-L3-01": {
@@ -1066,7 +1066,7 @@
   }
  },
  "E2E-L3-01": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "screens": {
    "account.menu_action_account_payments_receivable": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran",
@@ -1346,7 +1346,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "7562e68612f1dec4",
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "E2E-L3-02": {
@@ -1594,7 +1594,7 @@
   }
  },
  "E2E-L3-03": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -1813,7 +1813,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "E2E-L3-04": {
@@ -2793,7 +2793,7 @@
   }
  },
  "E2E-L4-02": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -2978,7 +2978,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "833e1a25d659a949",
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "FIN-L1-01": {
@@ -5661,7 +5661,7 @@
   }
  },
  "GDG-L3-04": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "stock.out_picking": {
     "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
@@ -5684,7 +5684,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "GDG-L3-05": {
@@ -9559,7 +9559,7 @@
   }
  },
  "ITM-L2-07": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "mass_mailing.mailing_menu_report_mailing": {
     "menu_path": "Email Marketing ▸ Laporan ▸ Analisis Mailing",
@@ -9626,11 +9626,11 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "ITM-L2-08": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "website.custom_menu_edit_menu": {
     "menu_path": "Website ▸ Situs ▸ Halaman ini ▸ Menu Edit",
@@ -9865,7 +9865,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "ITM-L2-09": {
@@ -15241,7 +15241,7 @@
   }
  },
  "SLB-L2-06": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_warranty.menu_warranty_helpdesk": {
     "menu_path": "Helpdesk ▸ Kartu Garansi",
@@ -15293,7 +15293,7 @@
   },
   "files": {
    "addons/clickerp_warranty/models/extension.py": "4402257b73b3846e",
-   "addons/clickerp_warranty/models/policy.py": "ed7e4ca453e92cc8",
+   "addons/clickerp_warranty/models/policy.py": "fda8ac774d3c29a2",
    "addons/clickerp_warranty/models/unit.py": "f6105a9ebe28f386"
   }
  },
@@ -15527,7 +15527,7 @@
   }
  },
  "SLB-L3-03": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -15660,7 +15660,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "8983eb593b7b4dfb"
+   "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
  "SLB-L3-04": {
@@ -16294,7 +16294,7 @@
   }
  },
  "SLP-L2-04": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-31",
   "screens": {
    "clickerp_tender_bond.menu_bond": {
     "menu_path": "CRM ▸ Penjualan ▸ Proyek Pasar ▸ Jaminan Tender",

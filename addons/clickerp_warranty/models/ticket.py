@@ -19,6 +19,7 @@ class HelpdeskTicket(models.Model):
     claim_reject_id = fields.Many2one('clickerp.warranty.reason', 'Alasan Penolakan', compute='_compute_claim_result', store=True, compute_sudo=True, index='btree_not_null')
     warranty_expense_ids = fields.One2many('clickerp.warranty.expense', 'ticket_id', 'Ongkos Garansi', groups=COST)
     can_add_expense = fields.Boolean(compute='_compute_can_add_expense')
+    own_expense_ids = fields.Many2many('clickerp.warranty.expense', string='Ongkos yang Anda Catat', compute='_compute_own_expense_ids')
     warranty_terms = fields.Text('Ketentuan Garansi', compute='_compute_warranty_terms')
     history_note = fields.Char(compute='_compute_history')
     repeat_failure = fields.Boolean('Kerusakan Berulang', compute='_compute_history')
@@ -105,8 +106,20 @@ class HelpdeskTicket(models.Model):
         return (count, joins) if count >= least else (0, False)
 
     @api.depends_context('uid')
+    @api.depends('claim_result', 'warranty_state')
     def _compute_can_add_expense(self):
-        self.can_add_expense = self.env['clickerp.warranty.expense']._may_add()
+        Expense = self.env['clickerp.warranty.expense']
+        may, viewer = Expense._may_add(), self.env.user.has_group(COST)
+        for rec in self:
+            rec.can_add_expense = may or not viewer and bool(rec.product_id) and Expense.has_access('create') and not Expense._agent_refusal(rec.sudo())
+
+    @api.depends_context('uid')
+    def _compute_own_expense_ids(self):
+        """Hanya bagi yang tidak bisa membuka Biaya Garansi, supaya ia bisa memeriksa dan membetulkan catatannya sendiri."""
+        Expense = self.env['clickerp.warranty.expense']
+        see = not self.env.user.has_group(COST) and Expense.has_access('read')
+        for rec in self:
+            rec.own_expense_ids = Expense.with_context(active_test=False).search([('ticket_id', '=', rec._origin.id), ('create_uid', '=', self.env.uid)]) if see and rec._origin.id else False
 
     def action_add_warranty_expense(self):
         self.ensure_one()

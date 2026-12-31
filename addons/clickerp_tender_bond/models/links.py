@@ -23,6 +23,11 @@ class BondSource(models.AbstractModel):
         action = {'type': 'ir.actions.act_window', 'name': self.env._('Jaminan Tender'), 'res_model': 'clickerp.tender.bond', 'domain': [(self._bond_link, '=', self.id)], 'views': [(False, 'list'), (False, 'form')], 'context': self._bond_defaults()}
         return action if self.bond_count else {**action, 'views': [(False, 'form')]}
 
+    def action_new_bond(self):
+        """Jaminan baru dari dokumen ini, juga bila tendernya tidak dicatat sebagai Proyek Pasar."""
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Catat Jaminan Tender'), 'res_model': 'clickerp.tender.bond', 'views': [(False, 'form')], 'context': self._bond_defaults()}
+
     def _bond_defaults(self):
         return {f'default_{self._bond_link}': self.id, 'default_company_id': (self.company_id or self.env.company).id}
 

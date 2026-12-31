@@ -27,7 +27,7 @@ required_permissions: [sales_team.group_sale_salesman, purchase.group_purchase_u
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok."
-last_verified_at: "2026-12-29"
+last_verified_at: "2026-12-31"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none

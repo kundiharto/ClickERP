@@ -1457,6 +1457,10 @@
  ],
  "SLP-L2-04": [
   {
+   "nama": "panduan/jaminan-peluang",
+   "alt": "Menu di samping nama peluang yang terbuka, dengan pilihan Catat Jaminan Tender yang ditandai"
+  },
+  {
    "nama": "panduan/jaminan-draf",
    "alt": "Jaminan pelaksanaan yang masih disiapkan: nilainya terhitung dari persentase, uang yang ditahan terisi, dan tombol Nyatakan Berlaku ditandai"
   },
@@ -1482,11 +1486,15 @@
  "ADS-L2-05": [
   {
    "nama": "panduan/klaim-berulang",
-   "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, dan tombol Minta Perbaikan"
+   "alt": "Tiket dengan tanda kerusakan berulang: klaim ketiga dalam 12 bulan, tautan Lihat Riwayat, masa garansinya, serta tombol Minta Perbaikan dan Catat Ongkos Garansi"
   },
   {
    "nama": "panduan/klaim-riwayat",
    "alt": "Riwayat Klaim Garansi: dua klaim untuk nomor seri yang sama, keduanya ditanggung"
+  },
+  {
+   "nama": "panduan/klaim-ongkos",
+   "alt": "Jendela Catat Ongkos di tiket: untuk apa ongkosnya dan berapa biayanya, diisi agen layanan sendiri"
   }
  ]
 }
