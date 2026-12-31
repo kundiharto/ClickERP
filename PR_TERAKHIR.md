@@ -1,3 +1,10 @@
+# PR_TERAKHIR — Profil perusahaan: masa berlaku penawaran, dan peringatan email
+
+- **`clickerp_setup` 20.0.0.2.1:** masa berlaku penawaran ikut profil. Sebelumnya database baru selalu memakai 30 hari.
+- **Akun yang belum pernah masuk tidak dikirimi peringatan** saat profil mengubah emailnya. Orang yang sudah memakai akunnya tetap diperingatkan.
+- **Pengujian:** 48 uji modulnya lulus di database baru. Satu profil lengkap diterapkan, dijalani dari penawaran sampai barang dikirim, lalu dikembalikan.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_setup`, dan mulai ulang server.
+
 # PR_TERAKHIR — Migrasi Pintar
 
 - **Modul baru `clickerp_migration` 20.0.0.3.0:** pemandu pindah dari sistem lama di database baru. Mengambil pengguna, pelanggan, vendor, produk, harga pemasok, nomor seri, peluang, Inquiry, penawaran, pesanan, pembelian, kiriman, faktur, garansi, perbaikan, brosur, dan lampirannya.

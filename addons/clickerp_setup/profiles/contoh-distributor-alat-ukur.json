@@ -425,6 +425,12 @@
         "overdue_days": 30
       }
     },
+    "sales.validity": {
+      "asal": "Umum untuk barang yang harganya mengikuti kurs.",
+      "isi": {
+        "quotation_validity_days": 14
+      }
+    },
     "sales.approvers": {
       "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
       "isi": {

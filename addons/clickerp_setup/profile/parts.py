@@ -189,6 +189,7 @@ policy('finance.tax', 'finance', 'Pajak Indonesia', 'clickerp.tax.config')
 # ---------------------------------------------------------------------- penjualan
 rows('sales.terms', 'sales', 'Termin pembayaran', 'account.payment.term', ('name',), ('note', 'line_ids', 'early_discount', 'discount_percentage', 'discount_days'))
 policy('sales.control', 'sales', 'Kendali penjualan', 'clickerp.sale.control')
+policy('sales.validity', 'sales', 'Masa berlaku penawaran', 'res.company', names=('quotation_validity_days',))
 policy('sales.approvers', 'sales', 'Penyetuju diskon', 'res.company', gate='res.users', names=('_',), extras={'logins': approvers('Penyetuju diskon', 'clickerp_pi_pricing.group_discount_approver')})
 rows('sales.teams', 'sales', 'Tim penjualan', 'crm.team', ('name',), ('user_id', 'member_ids'), adopt=_unused_team)
 rows('sales.pricing', 'sales', 'Batas harga dan diskon', 'pi.pricing.profile', ('name',), (

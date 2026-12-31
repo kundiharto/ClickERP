@@ -1,6 +1,7 @@
 """Profil perusahaan: dibandingkan dulu, diterapkan dengan hak orangnya, tidak menggandakan, dan bisa dikembalikan."""
 import json
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
@@ -56,6 +57,14 @@ class TestSetupProfile(TransactionCase):
         with self.assertRaises(UserError):
             self.profile().undo(run['id'])
 
+    def test_quotation_validity_reaches_the_next_quotation(self):
+        if 'sale.order' not in self.env:
+            self.skipTest('Penjualan tidak terpasang')
+        self.load(sales__validity={'quotation_validity_days': 9})
+        self.apply('sales.validity')
+        order = self.env['sale.order'].with_company(self.company).create({'partner_id': self.env['res.partner'].create({'name': 'Pelanggan Uji'}).id, 'company_id': self.company.id})
+        self.assertEqual((order.validity_date - fields.Date.context_today(order)).days, 9)
+
     def test_what_someone_changed_afterwards_is_kept(self):
         self.load(identity__company={'name': 'PT Baru', 'city': 'Semarang'})
         run = self.part(self.apply('identity.company'), 'identity.company')['run']
@@ -110,6 +119,14 @@ class TestSetupProfile(TransactionCase):
         self.assertEqual((user.company_id, self.env['mail.mail'].search_count([]) - mails, page['different']), (self.company, 0, 0))
         self.load(people__users=[{'login': 'baru@example.com', 'roles': ['Peran Karangan']}])
         self.assertIn('Peran Karangan', self.part(self.profile().page(), 'people.users')['problems'][0])
+
+    def test_only_people_who_already_use_the_account_are_warned(self):
+        fresh = new_test_user(self.env, 'belum@example.com', 'base.group_user', name='Belum Masuk', email='lama1@example.com', company_id=self.company.id, company_ids=[(6, 0, self.company.ids)])
+        active = new_test_user(self.env, 'sudah@example.com', 'base.group_user', name='Sudah Masuk', email='lama2@example.com', company_id=self.company.id, company_ids=[(6, 0, self.company.ids)])
+        self.env['res.users.log'].with_user(active).sudo().create({})
+        self.load(people__users=[{'login': user.login, 'email': f'baru-{user.id}@example.com'} for user in (fresh, active)])
+        self.apply('people.users')
+        self.assertEqual(self.env['mail.mail'].search([('email_to', 'in', ('lama1@example.com', 'lama2@example.com'))]).mapped('email_to'), ['lama2@example.com'])
 
     def test_parts_wait_for_each_other_then_run_in_order(self):
         if 'hr.department' not in self.env:
