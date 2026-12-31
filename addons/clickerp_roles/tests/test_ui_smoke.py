@@ -24,6 +24,16 @@ class TestViewSmoke(TransactionCase):
                 problems.append('%s (%s): %s' % (view.name, view.key or view.id, str(exc)[:120]))
         self.assertEqual(problems, [])
 
+    def test_01b_every_field_can_be_described(self):
+        """Layar meminta keterangan semua isian modelnya. Satu isian yang rusak membuat daftar dan formulirnya tidak terbuka sama sekali."""
+        problems = []
+        for model in self.env.registry.models:
+            try:
+                self.env[model].sudo().fields_get()
+            except Exception as exc:  # noqa: BLE001
+                problems.append('%s: %s' % (model, str(exc)[:120]))
+        self.assertEqual(problems, [])
+
     def test_02_every_client_action_is_registered_in_js(self):
         base = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         js = ''

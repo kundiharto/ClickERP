@@ -6,13 +6,16 @@ from odoo.exceptions import UserError
 class MrpProduction(models.Model):
     _inherit = 'mrp.production'
 
-    product_tracking = fields.Selection(related=None, compute='_compute_product_tracking', selection=lambda self: self.env['product.product']._fields['tracking'].selection)
+    product_tracking = fields.Selection(related=None, compute='_compute_product_tracking', selection='_serial_tracking_choices')
 
     @api.depends('product_id.tracking', 'picking_type_id.serial_mode', 'lot_producing_ids', 'product_id.serial_rule', 'product_id.categ_id.serial_effective')
     def _compute_product_tracking(self):
         for order in self:
             free = order.product_id and not order.lot_producing_ids and order.product_id._serial_free(order.picking_type_id)
             order.product_tracking = False if free else order.product_id.tracking
+
+    def _serial_tracking_choices(self):
+        return self.env['product.product'].fields_get(['tracking'], ['selection'])['tracking']['selection']
 
     def button_mark_done(self):
         for order in self:

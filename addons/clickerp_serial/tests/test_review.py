@@ -488,3 +488,11 @@ class TestReview(SerialCommon):
         self.assertNotEqual(res['status'], 'error', res['message'])
         self.assertTrue(self.env['clickerp.barcode.service'].with_user(self.keeper).validate('stock.picking', picking.id).get('done'))
         self.assertEqual((self.where(lot), self.negative()), ([('customer', 1)], 0))
+
+    def test_screens_that_show_the_tracking_still_open(self):
+        """Pilihan pelacakannya milik produk; isian penggantinya di produksi dan pergerakan harus bisa menyebutkannya."""
+        choices = dict(self.env['product.product'].fields_get(['tracking'])['tracking']['selection'])
+        for model, field in (('mrp.production', 'product_tracking'), ('stock.move.line', 'tracking')):
+            with self.subTest(model=model):
+                self.assertEqual(dict(self.env[model].fields_get([field])[field]['selection']), choices)
+                self.assertTrue(self.env[model].with_user(self.manager).get_views([(False, 'list'), (False, 'form')])['views'])

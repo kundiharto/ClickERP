@@ -9,7 +9,7 @@ NO_SKIP = {'serial_skip': False, 'serial_note': False, 'serial_skip_user_id': Fa
 class StockMoveLine(models.Model):
     _inherit = 'stock.move.line'
 
-    tracking = fields.Selection(related=None, compute='_compute_tracking', selection=lambda self: self.env['product.product']._fields['tracking'].selection)
+    tracking = fields.Selection(related=None, compute='_compute_tracking', selection='_serial_tracking_choices')
     serial_checked = fields.Boolean('Nomor Dicocokkan', readonly=True, copy=False, help='Dipindai atau dikonfirmasi orang, bukan sekadar dipilihkan mesin stok.')
     serial_skip = fields.Selection(SKIPS + [('skipped', 'Dilewati')], 'Tanpa Nomor Karena', readonly=True, copy=False, index='btree_not_null')
     serial_note = fields.Char('Keterangan', readonly=True, copy=False)
@@ -20,6 +20,9 @@ class StockMoveLine(models.Model):
         for line in self:
             free = not line.lot_id and not line.lot_name and line.product_id and (line.serial_skip or line.product_id._serial_free(line.move_id.picking_type_id))
             line.tracking = False if free else line.product_id.tracking
+
+    def _serial_tracking_choices(self):
+        return self.env['product.product'].fields_get(['tracking'], ['selection'])['tracking']['selection']
 
     def _serial_all(self):
         """Baris yang nomornya diminta, sudah terisi atau belum."""

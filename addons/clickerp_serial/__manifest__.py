@@ -2,7 +2,7 @@
     'name': 'ClickERP — Pelacakan Nomor Seri',
     'summary': 'Pilih kapan nomor seri diminta dan untuk barang apa; stok lama diberi nomor saat dikirim',
     'description': 'Memakai nomor seri, telusur, dan nilai persediaan bawaan mesin stok. Bawaannya mati sampai Manajer Gudang memulainya.',
-    'version': '20.0.0.1.0',
+    'version': '20.0.0.1.1',
     'category': 'Supply Chain/Inventory',
     'author': 'ClickERP',
     'license': 'LGPL-3',

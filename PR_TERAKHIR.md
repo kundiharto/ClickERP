@@ -1,3 +1,10 @@
+# PR_TERAKHIR — Layar Produksi dan Pergerakan Barang terbuka lagi
+
+- **`clickerp_serial` 20.0.0.1.1:** isian pelacakan di produksi dan pergerakan barang mengambil pilihannya dari produk dengan cara yang benar. Sebelumnya server menolak saat layarnya meminta keterangan isian itu, sehingga daftar dan formulirnya tidak terbuka.
+- **Mengapa lolos:** uji tampilan yang ada menyusun layarnya, tetapi tidak meminta keterangan isiannya. Sekarang semua isian di semua model diuji.
+- **Pengujian:** ujinya gagal dulu di salinan data server, lalu 82 uji lulus sesudah dibetulkan. Kedua layar juga dibuka di peramban.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_serial`, dan mulai ulang server. Tidak ada data yang berubah.
+
 # PR_TERAKHIR — Petunjuk yang bisa diklik
 
 - **`clickerp_guide` 20.0.0.3.0:** `guide_error`, `settings_error`, `guide_note`, dan `guide_toast` membawa tombol ke tujuannya. Galatnya tetap turunan `UserError`, jadi impor, API, dan pekerjaan terjadwal tidak berubah.
