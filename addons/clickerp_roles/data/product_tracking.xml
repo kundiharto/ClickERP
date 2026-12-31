@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barang baru dilacak stoknya, dari menu mana pun ia dibuat. Bawaannya hanya begitu di menu Inventaris dan Manufaktur. Jasa tidak terpengaruh. -->
+<odoo>
+    <record id="sale.product_template_action" model="ir.actions.act_window">
+        <field name="context">{"search_default_filter_to_sell": 1, "sale_multi_pricelist_product_template": 1, "default_is_storable": True}</field>
+    </record>
+    <record id="purchase.product_normal_action_puchased" model="ir.actions.act_window">
+        <field name="context">{"search_default_filter_to_purchase": 1, "purchase_product_template": 1, "show_lst_price": False, "show_standard_price": True, "default_is_storable": True}</field>
+    </record>
+</odoo>

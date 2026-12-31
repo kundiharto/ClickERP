@@ -29,3 +29,6 @@ class ResConfigSettings(models.TransientModel):
     landed_cost_active = fields.Boolean(related='company_id.landed_cost_active', readonly=False)
     landed_cost_since = fields.Date(related='company_id.landed_cost_since', readonly=False,
                                     help='Penerimaan dari luar negeri sejak tanggal ini ditandai sampai biaya impornya dibagi.')
+    inventory_valuation = fields.Selection(related='company_id.inventory_valuation', readonly=False)
+    inventory_period = fields.Selection(related='company_id.inventory_period', readonly=False)
+    cost_method = fields.Selection(related='company_id.cost_method', readonly=False)

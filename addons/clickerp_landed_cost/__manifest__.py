@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Biaya Impor ke Nilai Stok',
     'summary': 'Ongkos kirim, bea masuk, dan biaya lokal dibagi ke nilai barang yang diterima, dengan isian awal dari Analisis Biaya',
-    'version': '20.0.0.1.1',
+    'version': '20.0.0.1.2',
     'category': 'Supply Chain/Inventory',
     'author': 'ClickERP',
     'license': 'LGPL-3',
