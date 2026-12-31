@@ -12,8 +12,20 @@ function halaman(rows) {
     const bagian = (key, title, list) => ({ key, title, icon: "users", steps: list, ...hitung(list) });
     return { company: "PT Uji", sections: [bagian("a", "Beres Semua", [langkah("Sudah", "done")]), bagian("b", "Keuangan", rows)], ...hitung([langkah("Sudah", "done"), ...rows]) };
 }
+const tanpaProfil = { loaded: false, name: "", note: "", admin: false, parts: [], different: 0, ready: 0, others: [], sections: {}, mark: "" };
 const props = { action: { id: 1, type: "ir.actions.client", tag: "clickerp_setup" }, actionId: 1, updateActionState: () => {}, className: "" };
+const profil = (parts, lain = {}) => ({ loaded: true, name: "Profil Uji", note: "", admin: true, parts, different: parts.filter((p) => p.changes.length).length, ready: parts.filter((p) => p.can_apply).length, others: [], sections: { b: { title: "Keuangan", icon: "users" } }, mark: "semua", ...lain });
+const usulan = (key, lain = {}) => ({ key, section: "b", title: key, origin: "Sistem lama", may: true, problems: [], waits: [], mark: "sidik-" + key, can_apply: true, run: null, changes: [{ kind: "write", label: key, lines: [{ label: "Batas", before: "0", after: "10.000.000" }] }], ...lain });
 const siap = async () => {
+    onRpc("clickerp.setup.profile", "page", () => tanpaProfil);
+    await mountWithCleanup(SetupGuide, { props });
+    await animationFrame();
+    await animationFrame();
+};
+
+const siapProfil = async (isi) => {
+    onRpc("clickerp.setup.guide", "get_page", () => halaman([langkah("Rekening", "blocking")]));
+    onRpc("clickerp.setup.profile", "page", () => isi);
     await mountWithCleanup(SetupGuide, { props });
     await animationFrame();
     await animationFrame();
@@ -80,4 +92,52 @@ test("gagal memuat menampilkan sebabnya dan tombol coba lagi", async () => {
     await contains("[role=alert] button").click();
     await animationFrame();
     expect(".cs-summary strong").toHaveText("Semuanya siap");
+});
+
+test("usulan profil tampil sebagai sekarang dan menjadi, dan yang diterapkan persis yang dilihat", async () => {
+    await siapProfil(profil([usulan("Kendali"), usulan("Menunggu", { can_apply: false, waits: ["Penyetuju: menunggu Ratna."] })]));
+    expect(".cs-proposals .cs-diff:first tbody tr").toHaveText("Batas 0 10.000.000");
+    expect(".cs-proposals .cs-do button").toHaveCount(1);
+    expect(".cs-column > :first-child").toHaveClass("cs-proposals");
+    onRpc("clickerp.setup.profile", "apply", ({ args }) => {
+        expect.step(args);
+        return profil([usulan("Kendali", { can_apply: false, changes: [], run: { id: 7, who: "Sari", when: "2026-12-31 10:00:00", can_undo: true } })]);
+    });
+    await contains(".cs-proposals .cs-do button").click();
+    await animationFrame();
+    expect.verifySteps([["Kendali", "sidik-Kendali"]]);
+    expect(".cs-told-good").toHaveText("Kendali diterapkan.");
+    expect(queryAllTexts(".cs-proposals .cs-do button")).toEqual(["Kembalikan"]);
+});
+
+test("menerapkan semua bertanya dulu, dan yang gagal disebut sebabnya", async () => {
+    await siapProfil(profil([usulan("Kendali")], { others: ["Termin pembayaran"] }));
+    onRpc("clickerp.setup.profile", "apply_all", ({ args }) => {
+        expect.step(args);
+        return { ...profil([usulan("Kendali")]), done: 2, failed: ["Kendali: Penyetujunya belum diisi."] };
+    });
+    await contains(".cs-profile button:contains(Terapkan semua)").click();
+    expect.verifySteps([]);
+    await contains(".cs-confirm button:contains(Terapkan semua)").click();
+    await animationFrame();
+    expect.verifySteps([["semua"]]);
+    expect(".cs-told-info").toHaveText("2 bagian diterapkan. 1 belum:");
+    expect(".cs-failed li").toHaveText("Kendali: Penyetujunya belum diisi.");
+});
+
+test("penolakan server tampil di tempatnya, dan yang bukan administrator tidak melihat pengelola berkas", async () => {
+    await siapProfil(profil([usulan("Kendali")]));
+    onRpc("clickerp.setup.profile", "apply", () => {
+        throw new Error("Datanya berubah");
+    });
+    await contains(".cs-proposals .cs-do button").click();
+    await animationFrame();
+    expect(".cs-told-bad").toHaveCount(1);
+    expect(".cs-proposals .cs-do button").toHaveCount(1);
+});
+
+test("manajer hanya melihat usulan bagiannya, tanpa tombol berkas", async () => {
+    await siapProfil(profil([usulan("Kendali")], { admin: false }));
+    expect(".cs-profile button, .cs-file").toHaveCount(0);
+    expect(".cs-proposals .cs-do button").toHaveCount(1);
 });

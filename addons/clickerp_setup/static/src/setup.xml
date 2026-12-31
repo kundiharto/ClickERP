@@ -9,7 +9,7 @@
                         <p class="ck-muted">Yang perlu beres sebelum <t t-out="this.state.page ? this.state.page.company : 'perusahaan'"/> memakai ClickERP. Statusnya dibaca dari data, bukan dicentang.</p>
                     </div>
                     <div class="ck-toolbar-end">
-                        <button class="ck-btn ck-btn-icon" aria-label="Periksa ulang" title="Periksa ulang" t-att-disabled="this.state.loading" t-on-click="() => this.run('get_page', [])"><LucideIcon name="'refresh-cw'" size="18"/></button>
+                        <button class="ck-btn ck-btn-icon" aria-label="Periksa ulang" title="Periksa ulang" t-att-disabled="this.state.loading or this.state.busy" t-on-click="() => this.refresh()"><LucideIcon name="'refresh-cw'" size="18"/></button>
                     </div>
                 </div>
                 <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.run('get_page', [])">Coba lagi</button></div></div>
@@ -19,14 +19,18 @@
                         <div><strong t-out="this.headline"/><span class="ck-muted"><t t-out="this.state.page.ready"/> dari <t t-out="this.state.page.total"/> langkah siap</span></div>
                         <div class="cs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percent" aria-label="Kesiapan"><i t-attf-style="width: {{this.percent}}%"/></div>
                     </div>
+                    <ProfileBar t-if="this.state.profile" page="this.state.profile" busy="this.state.busy" told="this.state.told" ask="(method, args) => this.changeProfile(method, args)" tell="(kind, text) => this.tell(kind, text)"/>
                     <div class="cs-grid">
                         <nav class="ck-card cs-nav" aria-label="Bagian persiapan">
-                            <button t-foreach="this.state.page.sections" t-as="part" t-key="part.key" t-att-class="{ 'cs-on': part.key === this.state.section }" t-att-aria-current="part.key === this.state.section ? 'true' : undefined" t-on-click="() => this.pick(part.key)">
+                            <button t-foreach="this.sections" t-as="part" t-key="part.key" t-att-class="{ 'cs-on': part.key === this.state.section }" t-att-aria-current="part.key === this.state.section ? 'true' : undefined" t-on-click="() => this.pick(part.key)">
                                 <LucideIcon name="part.icon" size="17"/><span class="cs-name" t-out="part.title"/>
+                                <span t-if="this.differing(part.key)" class="cs-dot" t-attf-title="{{this.differing(part.key)}} usulan dari profil"><t t-out="this.differing(part.key)"/><span class="visually-hidden"> usulan dari profil</span></span>
                                 <span t-attf-class="cs-mark cs-{{this.mark(part)}}"><LucideIcon name="this.states[this.mark(part)].icon" size="15"/><t t-if="part.blocking or part.open" t-out="part.blocking or part.open"/><span class="visually-hidden" t-out="this.states[this.mark(part)].label"/></span>
                             </button>
                         </nav>
-                        <section class="ck-card cs-steps">
+                        <div class="cs-column">
+                        <Proposals t-if="this.differing(this.section.key)" parts="this.proposals(this.section.key)" busy="this.state.busy" ask="(method, args) => this.changeProfile(method, args)" tell="(kind, text) => this.tell(kind, text)"/>
+                        <section t-if="this.section.steps.length" class="ck-card cs-steps">
                             <h2 t-out="this.section.title"/>
                             <article t-foreach="this.section.steps" t-as="step" t-key="step.key" t-attf-class="cs-step cs-{{step.state}}">
                                 <LucideIcon name="this.states[step.state].icon" size="19"/>
@@ -49,6 +53,8 @@
                                 </div>
                             </article>
                         </section>
+                        <Proposals t-if="this.proposals(this.section.key).length and !this.differing(this.section.key)" parts="this.proposals(this.section.key)" busy="this.state.busy" ask="(method, args) => this.changeProfile(method, args)" tell="(kind, text) => this.tell(kind, text)"/>
+                        </div>
                     </div>
                 </t>
             </div></div>

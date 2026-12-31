@@ -1,3 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
 access_setup_skip_admin,setup.skip.admin,clickerp.setup.skip,base.group_system,r,
 access_setup_skip_company,setup.skip.company,clickerp.setup.skip,,crud,"[('company_id', 'in', company_ids)]"
+access_setup_profile_admin,setup.profile.admin,clickerp.setup.profile,base.group_system,r,
+access_setup_profile_company,setup.profile.company,clickerp.setup.profile,,crud,"[('company_id', 'in', company_ids)]"
+access_setup_run_admin,setup.run.admin,clickerp.setup.run,base.group_system,r,
+access_setup_run_company,setup.run.company,clickerp.setup.run,,crud,"[('company_id', 'in', company_ids)]"

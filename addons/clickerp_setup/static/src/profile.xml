@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_setup.ProfileBar">
+        <div t-if="this.props.page.loaded or this.props.page.admin" class="ck-card cs-profile">
+            <div class="cs-profile-row">
+                <LucideIcon name="'file-text'" size="19"/>
+                <div class="cs-main">
+                    <strong t-out="this.props.page.loaded ? this.props.page.name : 'Punya profil perusahaan?'"/>
+                    <p class="ck-muted" t-if="!this.props.page.loaded">Satu berkas yang mengisi pengaturannya sekaligus. Anda melihat perubahannya dulu, dan bisa mengembalikannya.</p>
+                    <t t-else=""><p t-out="this.status"/><p t-if="this.props.page.note" class="ck-muted" t-out="this.props.page.note"/></t>
+                </div>
+                <div class="cs-do" t-if="this.props.page.admin and !this.state.asking">
+                    <button t-if="this.props.page.ready" class="ck-btn ck-btn-sm ck-btn-primary" t-att-disabled="this.props.busy" t-on-click="() => { this.state.asking = 'apply'; }">Terapkan semua…</button>
+                    <label class="ck-btn ck-btn-sm cs-file" t-att-class="{ 'ck-btn-primary': !this.props.page.loaded }"><t t-out="this.props.page.loaded ? 'Ganti berkas' : 'Pilih berkas'"/><input type="file" accept=".json,application/json" class="visually-hidden" t-att-disabled="this.props.busy" t-on-change="(ev) => this.load(ev)"/></label>
+                    <button t-if="!this.props.page.loaded" class="ck-btn ck-btn-sm" t-att-disabled="this.props.busy" t-on-click="() => this.download('example')">Unduh contoh</button>
+                    <button class="ck-btn ck-btn-sm" t-att-disabled="this.props.busy" title="Pilihan yang berlaku sekarang disimpan sebagai berkas profil, tanpa logo, kata sandi, dan penggajian" t-on-click="() => this.download('export')">Simpan yang sekarang</button>
+                    <button t-if="this.props.page.loaded" class="ck-btn ck-btn-sm" t-att-disabled="this.props.busy" t-on-click="() => { this.state.asking = 'remove'; }">Buang</button>
+                </div>
+            </div>
+            <div t-if="this.state.asking" class="cs-confirm" role="group" aria-label="Konfirmasi">
+                <p t-if="this.state.asking === 'apply'">Semua bagian yang berhak Anda ubah diterapkan berurutan. Pengguna baru dibuat tanpa dikirimi undangan. Tiap bagian bisa dikembalikan sesudahnya.</p>
+                <p t-else="">Berkas profilnya dibuang dari sini. Yang sudah diterapkan tidak berubah.</p>
+                <div class="cs-do">
+                    <button t-if="this.state.asking === 'apply'" class="ck-btn ck-btn-sm ck-btn-primary" t-att-disabled="this.props.busy" t-on-click="() => this.applyAll()"><t t-out="this.props.busy ? 'Menerapkan…' : 'Terapkan semua'"/></button>
+                    <button t-else="" class="ck-btn ck-btn-sm ck-btn-primary" t-att-disabled="this.props.busy" t-on-click="() => this.remove()">Buang berkasnya</button>
+                    <button class="ck-btn ck-btn-sm" t-att-disabled="this.props.busy" t-on-click="() => { this.state.asking = ''; }">Batal</button>
+                </div>
+            </div>
+            <p t-if="this.props.told" t-attf-class="cs-told cs-told-{{this.props.told.kind}}" t-att-role="this.props.told.kind === 'bad' ? 'alert' : 'status'" t-out="this.props.told.text"/>
+            <ul t-if="this.state.failed.length" class="cs-failed"><li t-foreach="this.state.failed" t-as="text" t-key="text" t-out="text"/></ul>
+            <p t-if="this.props.page.others.length" class="ck-muted cs-told">Diterapkan oleh yang berhak, karena Anda tidak boleh mengubah datanya: <t t-out="this.props.page.others.join(', ')"/>.</p>
+        </div>
+    </t>
+
+    <t t-name="clickerp_setup.Proposals">
+        <section class="ck-card cs-steps cs-proposals">
+            <h2>Usulan dari profil</h2>
+            <article t-foreach="this.props.parts" t-as="part" t-key="part.key" class="cs-step">
+                <div class="cs-main">
+                    <h3><t t-out="part.title"/> <span t-attf-class="ck-pill {{this.status(part).pill}}" t-out="this.status(part).label"/></h3>
+                    <p t-if="part.origin and part.changes.length" class="ck-muted">Asal: <t t-out="part.origin"/></p>
+                    <p t-foreach="part.problems.slice(0, 5)" t-as="text" t-key="text_index" class="cs-problem" t-out="text"/>
+                    <p t-foreach="part.waits.slice(0, 3)" t-as="text" t-key="text_index" class="ck-muted" t-out="text"/>
+                    <p t-if="part.run" class="ck-muted">Diterapkan oleh <t t-out="part.run.who"/>.</p>
+                    <button t-if="part.changes.length" class="cs-link" t-att-aria-expanded="this.isOpen(part) ? 'true' : 'false'" t-on-click="() => this.toggle(part)"><t t-out="this.isOpen(part) ? 'Sembunyikan' : 'Lihat perubahannya'"/></button>
+                    <t t-if="this.isOpen(part)">
+                        <table t-foreach="this.shown(part)" t-as="change" t-key="change_index" class="cs-diff">
+                            <caption><t t-out="change.label"/> <span t-if="this.kind(change)" class="ck-pill ck-pill-neutral" t-out="this.kind(change)"/></caption>
+                            <thead class="visually-hidden"><tr><th>Isian</th><th>Sekarang</th><th>Menjadi</th></tr></thead>
+                            <tbody><tr t-foreach="change.lines" t-as="line" t-key="line_index"><th scope="row" t-out="line.label"/><td><span t-if="line.before" t-att-class="{ 'cs-before': line.before !== 'Kosong', 'ck-muted': line.before === 'Kosong' }" t-out="line.before"/></td><td class="cs-after" t-out="line.after"/></tr></tbody>
+                        </table>
+                        <button t-if="this.hidden(part)" class="cs-link" t-on-click="() => { this.state.all[part.key] = true; }">Tampilkan <t t-out="this.hidden(part)"/> lagi</button>
+                    </t>
+                </div>
+                <div class="cs-do">
+                    <button t-if="part.can_apply" class="ck-btn ck-btn-sm ck-btn-primary" t-att-disabled="this.props.busy" t-on-click="() => this.apply(part)">Terapkan</button>
+                    <button t-if="part.run and part.run.can_undo" class="ck-btn ck-btn-sm" t-att-disabled="this.props.busy" t-on-click="() => this.undo(part)">Kembalikan</button>
+                </div>
+            </article>
+        </section>
+    </t>
+</templates>

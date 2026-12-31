@@ -133,6 +133,19 @@ class TestSetupSteps(TransactionCase):
         self.assertEqual(self.state('finance.opening_stock'), DONE)
 
     # ------------------------------------------------------------------ penjualan, gudang, sambungan
+    def test_a_customer_without_a_tax_number_counts(self):
+        if 'sale.order' not in self.env:
+            self.skipTest('Penjualan tidak terpasang')
+        own = self.env['res.company'].search([]).partner_id | self.env['res.users'].with_context(active_test=False).search([]).partner_id
+        if 'hr.employee' in self.env:
+            own |= self.env['hr.employee'].with_context(active_test=False).search([]).work_contact_id
+        others = self.env['res.partner'].search([('parent_id', '=', False), ('id', 'not in', own.ids)])
+        if len(others) > 50:
+            self.skipTest('Database ini sudah berisi pelanggan')
+        for partner in others:
+            partner.parent_id = self.company.partner_id
+        self.both('sales.customers', lambda: self.env['res.partner'].create({'name': 'CV Tanpa NPWP'}))
+
     def test_terms(self):
         def fill():
             control = self.env['clickerp.sale.control'].create({'company_id': self.company.id})

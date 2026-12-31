@@ -1,0 +1,521 @@
+{
+  "profil_clickerp": 1,
+  "nama": "Contoh: distributor alat ukur",
+  "catatan": "Perusahaan, orang, dan nomornya fiktif. Salin berkas ini, lalu ganti isinya.",
+  "bagian": {
+    "identity.company": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "name": "PT Ukur Contoh Nusantara",
+        "street": "Jalan Contoh Raya No. 10",
+        "city": "Semarang",
+        "zip": "50100",
+        "country_id": "ID",
+        "state_id": "#base.state_id_jt",
+        "phone": "+62 24 5550100",
+        "email": "halo@example.com",
+        "website": "https://example.com",
+        "vat": "1234567890123456"
+      }
+    },
+    "finance.valuation": {
+      "asal": "Umum untuk pedagang: nilai stok tercatat saat barang bergerak. Pastikan FIFO atau rata-rata dengan akuntan.",
+      "isi": {
+        "inventory_valuation": "real_time",
+        "cost_method": "fifo"
+      }
+    },
+    "people.users": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "login": "ratna@example.com",
+          "name": "Ratna Direktur",
+          "email": "ratna@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Direktur atau Pemilik"
+          ]
+        },
+        {
+          "login": "bayu@example.com",
+          "name": "Bayu Admin Sistem",
+          "email": "bayu@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Administrator ClickERP"
+          ]
+        },
+        {
+          "login": "sari@example.com",
+          "name": "Sari Penjualan",
+          "email": "sari@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Manajer Penjualan"
+          ]
+        },
+        {
+          "login": "dimas@example.com",
+          "name": "Dimas Sales",
+          "email": "dimas@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Staf Penjualan & Pemasaran"
+          ]
+        },
+        {
+          "login": "wulan@example.com",
+          "name": "Wulan Pembelian",
+          "email": "wulan@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Manajer Pembelian & Gudang"
+          ]
+        },
+        {
+          "login": "joko@example.com",
+          "name": "Joko Gudang",
+          "email": "joko@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Staf Gudang"
+          ]
+        },
+        {
+          "login": "tuti@example.com",
+          "name": "Tuti Keuangan",
+          "email": "tuti@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Manajer Keuangan"
+          ]
+        },
+        {
+          "login": "nina@example.com",
+          "name": "Nina SDM",
+          "email": "nina@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Manajer SDM"
+          ]
+        },
+        {
+          "login": "agus@example.com",
+          "name": "Agus Teknisi",
+          "email": "agus@example.com",
+          "lang": "id_ID",
+          "tz": "Asia/Jakarta",
+          "roles": [
+            "Manajer Layanan"
+          ]
+        }
+      ]
+    },
+    "staff.departments": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Manajemen",
+          "parent_id": ""
+        },
+        {
+          "name": "Penjualan",
+          "parent_id": ""
+        },
+        {
+          "name": "Pembelian & Gudang",
+          "parent_id": ""
+        },
+        {
+          "name": "Keuangan & SDM",
+          "parent_id": ""
+        },
+        {
+          "name": "Layanan Teknis",
+          "parent_id": ""
+        }
+      ]
+    },
+    "staff.jobs": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Direktur",
+          "department_id": "Manajemen"
+        },
+        {
+          "name": "Admin Sistem",
+          "department_id": "Manajemen"
+        },
+        {
+          "name": "Kepala Penjualan",
+          "department_id": "Penjualan"
+        },
+        {
+          "name": "Staf Penjualan",
+          "department_id": "Penjualan"
+        },
+        {
+          "name": "Kepala Pembelian",
+          "department_id": "Pembelian & Gudang"
+        },
+        {
+          "name": "Staf Gudang",
+          "department_id": "Pembelian & Gudang"
+        },
+        {
+          "name": "Kepala Keuangan",
+          "department_id": "Keuangan & SDM"
+        },
+        {
+          "name": "Kepala SDM",
+          "department_id": "Keuangan & SDM"
+        },
+        {
+          "name": "Kepala Teknisi",
+          "department_id": "Layanan Teknis"
+        }
+      ]
+    },
+    "staff.employees": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Ratna Direktur",
+          "user_id": "ratna@example.com",
+          "department_id": "Manajemen",
+          "job_id": "Direktur",
+          "parent_id": "",
+          "work_email": "ratna@example.com"
+        },
+        {
+          "name": "Bayu Admin Sistem",
+          "user_id": "bayu@example.com",
+          "department_id": "Manajemen",
+          "job_id": "Admin Sistem",
+          "parent_id": "Ratna Direktur",
+          "work_email": "bayu@example.com"
+        },
+        {
+          "name": "Sari Penjualan",
+          "user_id": "sari@example.com",
+          "department_id": "Penjualan",
+          "job_id": "Kepala Penjualan",
+          "parent_id": "Ratna Direktur",
+          "work_email": "sari@example.com"
+        },
+        {
+          "name": "Dimas Sales",
+          "user_id": "dimas@example.com",
+          "department_id": "Penjualan",
+          "job_id": "Staf Penjualan",
+          "parent_id": "Sari Penjualan",
+          "work_email": "dimas@example.com"
+        },
+        {
+          "name": "Wulan Pembelian",
+          "user_id": "wulan@example.com",
+          "department_id": "Pembelian & Gudang",
+          "job_id": "Kepala Pembelian",
+          "parent_id": "Ratna Direktur",
+          "work_email": "wulan@example.com"
+        },
+        {
+          "name": "Joko Gudang",
+          "user_id": "joko@example.com",
+          "department_id": "Pembelian & Gudang",
+          "job_id": "Staf Gudang",
+          "parent_id": "Wulan Pembelian",
+          "work_email": "joko@example.com"
+        },
+        {
+          "name": "Tuti Keuangan",
+          "user_id": "tuti@example.com",
+          "department_id": "Keuangan & SDM",
+          "job_id": "Kepala Keuangan",
+          "parent_id": "Ratna Direktur",
+          "work_email": "tuti@example.com"
+        },
+        {
+          "name": "Nina SDM",
+          "user_id": "nina@example.com",
+          "department_id": "Keuangan & SDM",
+          "job_id": "Kepala SDM",
+          "parent_id": "Ratna Direktur",
+          "work_email": "nina@example.com"
+        },
+        {
+          "name": "Agus Teknisi",
+          "user_id": "agus@example.com",
+          "department_id": "Layanan Teknis",
+          "job_id": "Kepala Teknisi",
+          "parent_id": "Ratna Direktur",
+          "work_email": "agus@example.com"
+        }
+      ]
+    },
+    "staff.managers": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Manajemen",
+          "parent_id": "",
+          "manager_id": "Ratna Direktur"
+        },
+        {
+          "name": "Penjualan",
+          "parent_id": "",
+          "manager_id": "Sari Penjualan"
+        },
+        {
+          "name": "Pembelian & Gudang",
+          "parent_id": "",
+          "manager_id": "Wulan Pembelian"
+        },
+        {
+          "name": "Keuangan & SDM",
+          "parent_id": "",
+          "manager_id": "Tuti Keuangan"
+        },
+        {
+          "name": "Layanan Teknis",
+          "parent_id": "",
+          "manager_id": "Agus Teknisi"
+        }
+      ]
+    },
+    "stock.warehouses": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "code": "SMG",
+          "name": "Gudang Semarang"
+        },
+        {
+          "code": "SVC",
+          "name": "Gudang Servis"
+        }
+      ]
+    },
+    "identity.numbering": {
+      "asal": "Awalan yang umum. Lanjutkan nomor terakhir dari sistem lama lewat “number_next_actual”.",
+      "isi": [
+        {
+          "code": "purchase.order",
+          "prefix": "PO/%(year)s/",
+          "padding": 4
+        }
+      ]
+    },
+    "finance.banks": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "code": "BNK1",
+          "name": "Bank Contoh Rupiah",
+          "account_number": "0000111122"
+        },
+        {
+          "code": "BNK2",
+          "name": "Bank Contoh Kedua",
+          "account_number": "0000333344"
+        }
+      ]
+    },
+    "finance.habits": {
+      "asal": "Umum untuk pedagang.",
+      "isi": {
+        "clickerp_month_closing": true
+      }
+    },
+    "people.approvals": {
+      "asal": "Contoh. Yang memutuskan pembayaran, jurnal, dan nota kredit.",
+      "isi": [
+        {
+          "name": "Persetujuan Transaksi",
+          "approval_minimum": 1,
+          "approver_ids": [
+            {
+              "user_id": "ratna@example.com",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "finance.control": {
+      "asal": "Batasnya contoh. Sesuaikan dengan kebiasaan perusahaan.",
+      "isi": {
+        "payment_on": true,
+        "payment_min": 10000000.0,
+        "batch_on": true,
+        "batch_min": 10000000.0,
+        "entry_on": true,
+        "entry_min": 0.0,
+        "credit_on": true,
+        "credit_min": 0.0
+      }
+    },
+    "finance.incoming": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "money_user_id": "tuti@example.com"
+      }
+    },
+    "finance.cash": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "user_id": "tuti@example.com"
+      }
+    },
+    "sales.terms": {
+      "asal": "Termin yang umum untuk alat ukur.",
+      "isi": [
+        {
+          "name": "DP 30%, sisanya 14 hari",
+          "note": "<p>Uang muka 30%, pelunasan 14 hari setelah faktur.</p>",
+          "line_ids": [
+            {
+              "value": "percent",
+              "value_amount": 30.0,
+              "delay_type": "days_after",
+              "nb_days": 0
+            },
+            {
+              "value": "percent",
+              "value_amount": 70.0,
+              "delay_type": "days_after",
+              "nb_days": 14
+            }
+          ]
+        },
+        {
+          "name": "Tempo 30 hari",
+          "note": "<p>Pelunasan 30 hari setelah faktur.</p>",
+          "line_ids": [
+            {
+              "value": "percent",
+              "value_amount": 100.0,
+              "delay_type": "days_after",
+              "nb_days": 30
+            }
+          ]
+        }
+      ]
+    },
+    "sales.control": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "payment_term_id": "DP 30%, sisanya 14 hari",
+        "approver_ids": [
+          "ratna@example.com",
+          "sari@example.com"
+        ],
+        "dp_percent": 0.3,
+        "overdue_hold": true,
+        "overdue_days": 30
+      }
+    },
+    "sales.approvers": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "logins": [
+          "ratna@example.com",
+          "sari@example.com"
+        ]
+      }
+    },
+    "sales.teams": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Penjualan Alat Ukur",
+          "user_id": "sari@example.com",
+          "member_ids": [
+            "dimas@example.com",
+            "sari@example.com"
+          ]
+        }
+      ]
+    },
+    "sales.pricing": {
+      "asal": "Angkanya contoh, bukan saran harga.",
+      "isi": [
+        {
+          "name": "Global (bawaan)",
+          "floor_margin_pct": 15.0,
+          "target_margin_pct": 25.0,
+          "validity_days": 14
+        }
+      ]
+    },
+    "identity.quotation": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "tagline": "Alat ukur dan alat uji",
+        "footer_name": "PT Ukur Contoh Nusantara",
+        "footer_address": "Jalan Contoh Raya No. 10, Semarang",
+        "footer_phone": "+62 24 5550100",
+        "footer_email": "halo@example.com",
+        "footer_website": "example.com",
+        "bank_heading": "Pembayaran ke rekening",
+        "bank_lines": "Bank Contoh 0000111122 a.n. PT Ukur Contoh Nusantara",
+        "general_conditions": "Harga berlaku selama masa penawaran.\nBarang indent dikirim sesuai waktu tunggu yang tertulis.",
+        "remark_ids": [
+          {
+            "sequence": 10,
+            "name": "Garansi",
+            "text": "Garansi mengikuti ketentuan di kartu garansi."
+          },
+          {
+            "sequence": 20,
+            "name": "Kalibrasi",
+            "text": "Harga belum termasuk sertifikat kalibrasi, kecuali disebutkan."
+          }
+        ]
+      }
+    },
+    "service.teams": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": [
+        {
+          "name": "Dukungan Pelanggan",
+          "member_ids": [
+            "agus@example.com"
+          ]
+        }
+      ]
+    },
+    "service.warranty": {
+      "asal": "Ketentuan yang umum. Baca lagi sebelum dipakai.",
+      "isi": {
+        "covered_text": "Kerusakan karena cacat pabrik\nKesalahan pembacaan di luar toleransi pabrik",
+        "excluded_text": "Kerusakan karena jatuh, air, atau salah pakai\nBaterai, kabel, dan bagian habis pakai",
+        "quote_terms": "short"
+      }
+    },
+    "staff.policy": {
+      "asal": "Contoh. Ganti dengan milik perusahaan Anda.",
+      "isi": {
+        "reminder_user_id": "nina@example.com",
+        "probation_months": 3
+      }
+    },
+    "connections.login": {
+      "asal": "Aman untuk kantor kecil.",
+      "isi": {
+        "password_length": 10,
+        "password_mixed": true
+      }
+    }
+  }
+}
