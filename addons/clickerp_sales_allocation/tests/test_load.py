@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError
@@ -131,13 +131,12 @@ class TestLoad(SalesCase):
 
     def test_absence_only_for_those_who_clock_in(self):
         employee = self.employee(self.ani)
-        now = fields.Datetime.now()
-        zone_start = self.env.cr.now()
-        self.assertTrue(zone_start)
+        now = datetime.combine(self.today, time(5))     # pukul 12.00 WIB, supaya hasilnya sama walau ujinya berjalan lewat tengah malam
         self.assertFalse(self.profile(self.ani)._missing_today(employee, self.today), 'tidak pernah absen')
         self.env['hr.attendance'].create({'employee_id': employee.id, 'check_in': now - timedelta(days=3, hours=8), 'check_out': now - timedelta(days=3)})
         hours, begin = self.env['clickerp.work.hours'], now - timedelta(hours=3)
         self.patch(type(hours), '_windows', lambda *_args: [(begin, now)])
+        self.patch(type(hours), '_now', lambda _self: now)
         profile = self.profile(self.ani)
         self.assertFalse(profile._missing_today(employee, self.today), 'belum seorang pun absen')
         self.env['hr.attendance'].create({'employee_id': self.employee(self.budi).id, 'check_in': now - timedelta(minutes=1)})

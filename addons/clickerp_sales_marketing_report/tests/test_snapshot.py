@@ -3,12 +3,13 @@ from unittest.mock import patch
 
 import psycopg2
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
 from ..lib.numbers import D
-from ..lib.periods import Period
+from ..lib.periods import Period, local_date
 from .common import COST, GROUP, JUNE, SalesReportCommon
 
 PARAMS = {'kind': 'month', 'year': 2026, 'number': 6}
@@ -103,7 +104,7 @@ class TestSnapshot(SalesReportCommon):
 
     def test_06_conditions(self):
         with self.assertRaisesRegex(UserError, 'belum berakhir'):
-            self.env['clickerp.sales.report']._prepare(Period.containing(date.today()))
+            self.env['clickerp.sales.report']._prepare(Period.containing(local_date(fields.Datetime.now())))
         report = self.env['clickerp.sales.report']._prepare(JUNE)
         self.policy.sudo().company_code = False
         report.company_code = False
