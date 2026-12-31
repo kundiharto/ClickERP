@@ -1,12 +1,23 @@
+# PR_TERAKHIR — Pemandu Persiapan
+
+- **Modul baru `clickerp_setup` 20.0.0.1.0:** halaman yang memeriksa 41 langkah di sembilan bagian, dari identitas perusahaan sampai pencadangan. Statusnya dibaca dari data setiap kali dibuka.
+- **Tidak menyimpan pengaturan sendiri.** Tombolnya membuka halaman aslinya. Yang disimpan hanya langkah yang dilewati, siapa, dan alasannya.
+- **Hak akses:** administrator dan direktur melihat semuanya, manajer hanya bagiannya, dan yang lain ditolak server. Langkah yang menghalangi tidak bisa dilewati siapa pun.
+- **`clickerp_guide`:** tujuan di Pengaturan kini digulir sampai terlihat, bukan hanya disorot. Berlaku untuk semua tombol petunjuk.
+- **`clickerp_dashboard`:** menunya masuk kelompok Sistem di bilah samping.
+- **Pengujian:** 5.198 uji lulus di database yang dipasang dari nol, dan 125 uji modul yang berubah lulus di salinan data server. Setiap pemeriksa dibuktikan dua arah: belum beres saat datanya kosong, beres sesudah diisi. Halamannya dibuka di peramban, juga selebar ponsel.
+- **Belum selesai:** pemandu baru memeriksa. Mengisi pengaturannya sekaligus dari satu berkas profil perusahaan menyusul di tahap berikutnya.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_setup -u clickerp_guide,clickerp_dashboard`, dan mulai ulang server.
+
 # PR_TERAKHIR — Mulai pakai dari database kosong
 
 - **Gladi bersih:** ClickERP dipasang persis menurut petunjuknya, lalu satu hari kerja dijalani per peran, dari permintaan pelanggan sampai mutasi bank dicocokkan. Neraca saldonya cocok.
 - **`clickerp_guide` 20.0.0.4.1:** perusahaan pertama di database baru memakai negara Indonesia dan rupiah sebelum akuntansi terpasang, jadi bagan akun dan pajaknya ikut Indonesia. Sebelumnya menjadi perusahaan Amerika.
-- **`clickerp_roles` 20.0.0.46.1:** perusahaan tanpa jurnal memakai persediaan perpetual, harga pokok rata-rata, dan tanpa SMS pengiriman. Barang yang dibuat dari menu Penjualan dan Pembelian dilacak stoknya.
+- **`clickerp_roles` 20.0.0.46.1:** perusahaan tanpa jurnal memakai persediaan perpetual, harga pokok rata-rata, dan tanpa SMS pengiriman. Daftar Harga menyala bila mata uangnya lebih dari satu. Barang yang dibuat dari menu Penjualan dan Pembelian dilacak stoknya.
 - **`clickerp_landed_cost` 20.0.0.1.2:** pilihan Nilai Persediaan di Pengaturan ▸ Inventaris. Mesin intinya punya pilihan itu, tetapi tidak menampilkannya.
 - **Perusahaan yang sudah berjalan tidak berubah.** Bawaan baru hanya berlaku saat modulnya pertama kali dipasang dan belum ada jurnal.
 - **Pengujian:** pemasangan dari nol diulang lima kali, dan harinya dijalani tiga kali sampai hasilnya benar. 5.170 uji di 82 modul lulus di database baru dengan bawaan ini. Di salinan data server, 43 uji `clickerp_roles` gagal, sama persis dengan versi sebelumnya, karena ditulis untuk database kosong.
-- **Belum selesai:** susunan untuk server sungguhan (HTTPS, tanpa mode pengembangan), dan satu halaman yang memperlihatkan apa yang belum disiapkan.
+- **Belum selesai:** susunan untuk server sungguhan (HTTPS, tanpa mode pengembangan), dan tempat cadangan kedua.
 - **Pemasangan:** cadangkan database, lalu `-u clickerp_guide,clickerp_landed_cost,clickerp_roles`, dan mulai ulang server.
 
 # PR_TERAKHIR — Penjelasan tindakan sebelum tombolnya ditekan

@@ -8,6 +8,7 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 |---|---|
 | [Rekomendasi proaktif](#rekomendasi-proaktif) | Menyaring hal penting dan menyarankan langkah berikutnya. |
 | [Studio](#studio) | Membuat laporan dan otomasi tanpa menulis kode. |
+| [Pemandu Persiapan](#pemandu-persiapan) | Memeriksa sendiri apa yang belum siap sebelum ClickERP dipakai. |
 | [Panduan pengguna](#panduan-pengguna) | Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya. |
 | [Tautan dokumen](#tautan-dokumen) | Nomor dokumen di layar langsung membuka dokumennya. |
 | [Pusat Panduan](#pusat-panduan) | Studi kasus per peran dan bantuan untuk layar yang sedang dibuka. |
@@ -64,6 +65,22 @@ Bagian yang dipakai bersama oleh seluruh aplikasi. Asisten AI dibahas di [Penyed
 **Batasan saat ini**
 
 - Kolom kustom hanya bisa ditambah administrator, dan tidak bisa dihapus dari Studio.
+
+## Pemandu Persiapan
+
+Satu halaman yang menjawab: **apa yang masih kurang sebelum perusahaan ini bisa memakai ClickERP?** Statusnya dibaca dari data, bukan dicentang orang. Bila rekening bank dihapus, langkahnya kembali merah.
+
+| Status | Artinya |
+|---|---|
+| **Menghalangi** | Pekerjaan pertama akan salah atau berhenti tanpa ini. Tidak bisa dilewati |
+| **Perlu dicek** | Boleh menyusul. Bisa dilewati dengan menulis alasannya |
+| **Dilewati** | Sengaja dilewati; nama orang dan alasannya tampil |
+| **Beres** | Datanya sudah ada dan cocok |
+
+- Setiap langkah menyebut akibatnya bila dilewati, siapa yang mengerjakannya, dan tombol **Buka** ke halaman aslinya. Pemandu tidak menyimpan pengaturan sendiri.
+- **Administrator dan Direktur** melihat semua bagian. **Manajer** hanya melihat bagiannya. Yang lain tidak melihat menunya.
+- Yang diperiksa hanya ada atau tidaknya, bukan benar tidaknya keputusan Anda. Tarif pajak, batas diskon, dan saldo tetap harus dicek orang yang mengerti.
+- Untuk pengembang: modul lain bisa mendaftarkan langkahnya lewat `clickerp_setup/registry.py`.
 
 ## Panduan pengguna
 

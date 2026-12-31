@@ -591,3 +591,11 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Skrip data tutorial diam-diam menutupi cacat pemasangan.** Ia mengganti negara sebelum modul lain dipasang, sedangkan petunjuk resminya tidak menyebutnya.
 - **Nilai persediaan periodik terlihat benar sampai dibandingkan.** Harga pokoknya tercatat dari pembelian, bukan dari barang yang keluar, sampai persediaan ditutup.
 - **Pelajaran:** petunjuk instalasi harus dijalankan persis seperti tertulis, di database kosong, sebelum setiap rilis besar.
+
+## 2026-12-31 — Pemandu Persiapan tahap 1, branch `feat/pemandu-persiapan`
+
+- **Status dibaca, bukan dicentang.** Daftar centang cepat tidak cocok dengan keadaan sebenarnya. Setiap langkah punya pemeriksa sendiri di `steps/`, dan modul lain bisa menambahkannya lewat `registry.py`.
+- **Yang benar di hari pertama belum tentu benar sesudahnya.** Pemeriksa persediaan awalnya membandingkan nilai stok dengan bukunya. Di salinan data server ia keliru menyala, karena barang yang sudah diterima tetapi belum ditagih memang membuat selisih. Setelah ada faktur, yang diperiksa hanya jurnal saldo awalnya.
+- **Tersorot belum tentu terlihat.** Tombol petunjuk ke Pengaturan menyorot bagian yang berada jauh di bawah layar. Uji komponennya lulus; yang menemukannya adalah membuka halamannya di peramban.
+- **Peta menu menangkap yang lolos dari 5.197 uji.** Di database baru, menu Daftar Harga ternyata mati. Rupiah dinyalakan sebelum modul produk terpasang, jadi aturan bawaan yang menyalakannya terlewat. Uji lengkapnya tidak mempersoalkannya karena tidak ada yang mensyaratkan menu itu.
+- **Pelajaran:** keluaran uji yang diam bukan bukti lulus. Skrip uji perambannya hanya mencetak kegagalan, jadi jumlah uji per modul harus ikut diperiksa.

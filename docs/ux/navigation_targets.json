@@ -5337,6 +5337,12 @@
   },
   {
    "path": [
+    "Pemandu Persiapan"
+   ],
+   "action": "clickerp_setup.action_setup"
+  },
+  {
+   "path": [
     "Pembelian",
     "Konfigurasi",
     "Atribut"
@@ -11632,6 +11638,24 @@
    "path": [
     "Pengaturan",
     "Pengaturan Umum",
+    "Konfirmasi Tindakan"
+   ],
+   "module": "general_settings",
+   "setting": "clickerp_confirm_from"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Pengaturan Umum",
+    "Tanyakan Sebelum"
+   ],
+   "module": "general_settings",
+   "setting": "clickerp_confirm_from"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Pengaturan Umum",
     "Bahasa"
    ],
    "module": "general_settings",
@@ -12642,149 +12666,6 @@
   {
    "path": [
     "Pengaturan",
-    "Purchase"
-   ],
-   "module": "purchase",
-   "setting": ""
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Order"
-   ],
-   "module": "purchase",
-   "setting": "po_order_approval"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Peringatan"
-   ],
-   "module": "purchase",
-   "setting": "get_order_warnings"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Blanket purchase order adalah persetujuan pembelian di antara pembeli dan supplier untuk mengirimkan produk atau layanan ke pembeli pada harga yang ditentukan sebelumnya untuk periode waktu tertentu."
-   ],
-   "module": "purchase",
-   "setting": "manage_purchase_agreements"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Klaim Pemasok"
-   ],
-   "module": "purchase",
-   "setting": "vendor_claim_days"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Pasokan Pesanan"
-   ],
-   "module": "purchase",
-   "setting": "supply_link_origin"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Penagihan"
-   ],
-   "module": "purchase",
-   "setting": "three_way_matching"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Jika diaktifkan, gunakan pencocokan 3 arah pada tagihan pemasok : barang-barang harus diterima terlebih dahulu sebelum membayar faktur."
-   ],
-   "module": "purchase",
-   "setting": "three_way_matching"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Pencocokan Tagihan Vendor"
-   ],
-   "module": "purchase",
-   "setting": "clickerp_purchase_match"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Penerimaan Melebihi Pesanan"
-   ],
-   "module": "purchase",
-   "setting": "clickerp_over_receipt"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Uang Muka ke Vendor"
-   ],
-   "module": "purchase",
-   "setting": "clickerp_vendor_dp"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Produk"
-   ],
-   "module": "purchase",
-   "setting": "variant_options"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Bila diinstal, varian produk akan ditambahkan ke SPB melalui entri grid."
-   ],
-   "module": "purchase",
-   "setting": "product_matrix"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Logistik"
-   ],
-   "module": "purchase",
-   "setting": ""
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Ini akan menambahkan rute dropship untuk diterapkan pada produk untuk meminta pemasok Anda mengirim langsung ke pelanggan Anda. Produk akan di-dropship akan membuat permintaan pembelian untuk penawaran ketika order penjualan dikonfirmasi. Ini adalah alur on-demand. Alamat pengiriman adalah alamat pelanggan Anda dan bukan alamat gudang Anda."
-   ],
-   "module": "purchase",
-   "setting": ""
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Purchase",
-    "Ini menambahkan rute Replenish On Order (MTO) untuk diterapkan ke produk agar dapat membuat pemulihan saat diminta yang terhubung ke sales orders Anda (sebagai contoh) saat mereka dikonfirmasi, dengan link langsung. Purchase order, manufacturing order, dsb. dipicu berdasarkan cara mereka dipulihkan yang ditetapkan di produk (rute Beli atau Produksi)."
-   ],
-   "module": "purchase",
-   "setting": ""
-  },
-  {
-   "path": [
-    "Pengaturan",
     "Pembelian"
    ],
    "module": "purchase",
@@ -12920,6 +12801,149 @@
    "path": [
     "Pengaturan",
     "Pembelian",
+    "Ini menambahkan rute Replenish On Order (MTO) untuk diterapkan ke produk agar dapat membuat pemulihan saat diminta yang terhubung ke sales orders Anda (sebagai contoh) saat mereka dikonfirmasi, dengan link langsung. Purchase order, manufacturing order, dsb. dipicu berdasarkan cara mereka dipulihkan yang ditetapkan di produk (rute Beli atau Produksi)."
+   ],
+   "module": "purchase",
+   "setting": ""
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase"
+   ],
+   "module": "purchase",
+   "setting": ""
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Order"
+   ],
+   "module": "purchase",
+   "setting": "po_order_approval"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Peringatan"
+   ],
+   "module": "purchase",
+   "setting": "get_order_warnings"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Blanket purchase order adalah persetujuan pembelian di antara pembeli dan supplier untuk mengirimkan produk atau layanan ke pembeli pada harga yang ditentukan sebelumnya untuk periode waktu tertentu."
+   ],
+   "module": "purchase",
+   "setting": "manage_purchase_agreements"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Klaim Pemasok"
+   ],
+   "module": "purchase",
+   "setting": "vendor_claim_days"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Pasokan Pesanan"
+   ],
+   "module": "purchase",
+   "setting": "supply_link_origin"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Penagihan"
+   ],
+   "module": "purchase",
+   "setting": "three_way_matching"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Jika diaktifkan, gunakan pencocokan 3 arah pada tagihan pemasok : barang-barang harus diterima terlebih dahulu sebelum membayar faktur."
+   ],
+   "module": "purchase",
+   "setting": "three_way_matching"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Pencocokan Tagihan Vendor"
+   ],
+   "module": "purchase",
+   "setting": "clickerp_purchase_match"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Penerimaan Melebihi Pesanan"
+   ],
+   "module": "purchase",
+   "setting": "clickerp_over_receipt"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Uang Muka ke Vendor"
+   ],
+   "module": "purchase",
+   "setting": "clickerp_vendor_dp"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Produk"
+   ],
+   "module": "purchase",
+   "setting": "variant_options"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Bila diinstal, varian produk akan ditambahkan ke SPB melalui entri grid."
+   ],
+   "module": "purchase",
+   "setting": "product_matrix"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Logistik"
+   ],
+   "module": "purchase",
+   "setting": ""
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
+    "Ini akan menambahkan rute dropship untuk diterapkan pada produk untuk meminta pemasok Anda mengirim langsung ke pelanggan Anda. Produk akan di-dropship akan membuat permintaan pembelian untuk penawaran ketika order penjualan dikonfirmasi. Ini adalah alur on-demand. Alamat pengiriman adalah alamat pelanggan Anda dan bukan alamat gudang Anda."
+   ],
+   "module": "purchase",
+   "setting": ""
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Purchase",
     "Ini menambahkan rute Replenish On Order (MTO) untuk diterapkan ke produk agar dapat membuat pemulihan saat diminta yang terhubung ke sales orders Anda (sebagai contoh) saat mereka dikonfirmasi, dengan link langsung. Purchase order, manufacturing order, dsb. dipicu berdasarkan cara mereka dipulihkan yang ditetapkan di produk (rute Beli atau Produksi)."
    ],
    "module": "purchase",
@@ -13085,6 +13109,15 @@
    ],
    "module": "stock",
    "setting": "additional_cost_setting"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Inventaris",
+    "Nilai Persediaan"
+   ],
+   "module": "stock",
+   "setting": "clickerp_inventory_value"
   },
   {
    "path": [
@@ -14426,41 +14459,6 @@
   {
    "path": [
     "Pengaturan",
-    "Project"
-   ],
-   "module": "project",
-   "setting": ""
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Project",
-    "Manajemen Tugas"
-   ],
-   "module": "project",
-   "setting": "project_stages"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Project",
-    "Proyek Instalasi dari Pesanan"
-   ],
-   "module": "project",
-   "setting": "install_project"
-  },
-  {
-   "path": [
-    "Pengaturan",
-    "Project",
-    "Manajemen Waktu"
-   ],
-   "module": "project",
-   "setting": "log_time_tasks_setting"
-  },
-  {
-   "path": [
-    "Pengaturan",
     "Proyek"
    ],
    "module": "project",
@@ -14488,6 +14486,41 @@
    "path": [
     "Pengaturan",
     "Proyek",
+    "Manajemen Waktu"
+   ],
+   "module": "project",
+   "setting": "log_time_tasks_setting"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Project"
+   ],
+   "module": "project",
+   "setting": ""
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Project",
+    "Manajemen Tugas"
+   ],
+   "module": "project",
+   "setting": "project_stages"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Project",
+    "Proyek Instalasi dari Pesanan"
+   ],
+   "module": "project",
+   "setting": "install_project"
+  },
+  {
+   "path": [
+    "Pengaturan",
+    "Project",
     "Manajemen Waktu"
    ],
    "module": "project",
@@ -14940,6 +14973,7 @@
    "base_geolocalize",
    "cf-turnstile",
    "clickerp_access_until",
+   "clickerp_confirm_from",
    "companies_setting",
    "company_details_settings",
    "digest",
@@ -15052,6 +15086,7 @@
    "additional_cost_setting",
    "allow_spontaneous_returns",
    "annual_inventory_date",
+   "clickerp_inventory_value",
    "clickerp_module_quality_control",
    "clickerp_module_stock_barcode",
    "clickerp_warranty_from",
@@ -20178,6 +20213,13 @@
     "stock.group_production_lot"
    ]
   },
+  "clickerp_setup.action_setup": {
+   "type": "ir.actions.client",
+   "model": "",
+   "groups": [
+    "base.group_user"
+   ]
+  },
   "clickerp_sign.action_request": {
    "type": "ir.actions.act_window",
    "model": "clickerp.sign.request",
@@ -20373,6 +20415,21 @@
    "model": "clickerp.tender.bond",
    "groups": [
     "account.group_account_readonly"
+   ]
+  },
+  "clickerp_tender_bond.action_lead_bond": {
+   "type": "ir.actions.server",
+   "model": "",
+   "groups": [
+    "sales_team.group_sale_salesman"
+   ]
+  },
+  "clickerp_tender_bond.action_order_bond": {
+   "type": "ir.actions.server",
+   "model": "",
+   "groups": [
+    "account.group_account_invoice",
+    "sales_team.group_sale_salesman"
    ]
   },
   "clickerp_tender_bond.action_rule": {

@@ -138,6 +138,7 @@
 | `clickerp_help` | [Pusat Panduan](modul/fondasi.md#pusat-panduan) · [cara menulis dan merawatnya](tutorials/README.md) |
 | `clickerp_smartfill` | [Isian Cepat](modul/fondasi.md#isian-cepat) |
 | `clickerp_duplicate_guard` | [Mencegah Data Ganda](pencegahan-data-ganda.md) |
+| `clickerp_setup` | [Pemandu Persiapan](modul/fondasi.md#pemandu-persiapan) |
 | `clickerp_roles` | [Peran & Integrasi](modul/fondasi.md#peran-dan-integrasi) |
 | `clickerp_vault` | [Pustaka Sandi](modul/fondasi.md#pustaka-sandi) |
 | `clickerp_login_security` | [Keamanan Masuk](modul/fondasi.md#keamanan-masuk) |

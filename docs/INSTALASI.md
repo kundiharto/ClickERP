@@ -42,7 +42,7 @@ Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi 
 
 ## 4. Siapkan perusahaan
 
-Kerjakan berurutan, sebelum transaksi pertama. Urutan ini sudah dicoba dari database kosong sampai uang pelanggan masuk.
+Buka **Pemandu Persiapan** di menu kiri. Halaman itu memeriksa sendiri apa yang belum siap. Urutan yang disarankan, sebelum transaksi pertama:
 
 | Langkah | Dikerjakan oleh | Yang terjadi bila dilewati |
 |---|---|---|

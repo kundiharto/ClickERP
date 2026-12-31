@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `20.13 WIB` · **Pemandu Persiapan: satu halaman yang menunjukkan apa yang belum siap.** Statusnya dibaca dari data, bukan dicentang. Setiap langkah menyebut akibatnya, siapa yang mengerjakannya, dan tombol ke halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan)
+- `20.13 WIB` · **Manajer melihat langkah bagiannya sendiri.** Yang belum perlu bisa dilewati dengan menulis alasannya, kecuali yang menghalangi mulai pakai. [Panduan](docs/modul/fondasi.md#pemandu-persiapan)
 - `15.45 WIB` · **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, dan pajaknya terisi sejak pemasangan, dan urutan persiapannya tertulis. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan)
 - `15.45 WIB` · **Cara menilai persediaan bisa dipilih di Pengaturan ▸ Inventaris.** Perusahaan baru memakai perpetual dengan harga rata-rata, jadi harga pokoknya benar sejak faktur pertama. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan)
 - `14.39 WIB` · **Akibat sebuah tombol terbaca sebelum ditekan.** Arahkan kursor untuk membaca gunanya dan cara mengoreksinya. Berlaku untuk lebih dari 1.100 tindakan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol)
@@ -18,6 +20,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `20.13 WIB` · **Tombol ke Pengaturan langsung menggulir ke bagiannya.** Sebelumnya bagian itu disorot, tetapi bisa berada di luar layar.
 - `15.45 WIB` · **Barang baru dilacak stoknya dari menu mana pun ia dibuat.** Sebelumnya hanya dari Inventaris dan Manufaktur.
 - `13.28 WIB` · **Layar Produksi dan Pergerakan Barang terbuka lagi.** Sejak Pelacakan Nomor Seri dipasang, keduanya menampilkan pesan galat.
 

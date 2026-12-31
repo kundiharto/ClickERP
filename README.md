@@ -3,7 +3,7 @@
 <img src="docs/assets/hero.svg" alt="ClickERP: ERP yang menunjukkan langkah berikutnya" width="100%">
 
 <img alt="Status: pengembangan aktif" src="https://img.shields.io/badge/Status-pengembangan%20aktif-6552c8?style=flat-square">
-<img alt="Modul: 120" src="https://img.shields.io/badge/Modul-120-6552c8?style=flat-square">
+<img alt="Modul: 121" src="https://img.shields.io/badge/Modul-121-6552c8?style=flat-square">
 <img alt="Tes otomatis: 1.800+" src="https://img.shields.io/badge/Tes%20otomatis-1.800%2B-1d7a5c?style=flat-square">
 <img alt="Bahasa: Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-3a62c8?style=flat-square">
 <img alt="Lisensi: LGPL-3" src="https://img.shields.io/badge/Lisensi-LGPL--3-5f6377?style=flat-square">
@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 31 Desember 2026, 20.13 WIB | **Pemandu Persiapan menunjukkan apa yang belum siap.** ClickERP memeriksa datanya sendiri, menyebut siapa yang mengerjakannya, dan membuka halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan) |
 | 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
 | 31 Desember 2026, 14.39 WIB | **Akibat sebuah tombol terbaca sebelum ditekan.** Tindakan yang menyentuh stok, uang, atau pesan keluar bertanya dulu, dengan angka dokumennya. Yang mudah dikoreksi tetap langsung berjalan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol) |
 | 30 Desember 2026, 08.15 WIB | **Petunjuk kini bisa diklik.** Pesan yang menyuruh ke layar lain membawa Anda langsung ke sana, sesuai hak akses. Yang tidak berhak bisa meminta bantuan rekan yang berwenang dengan satu klik. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
 | 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
 | 29 Desember 2026, 21.20 WIB | **Riwayat klaim dan biaya garansi.** Kerusakan berulang ditandai, ketentuannya jelas, dan pelanggan bisa melihat alatnya sendiri di portal. [Panduan](docs/modul/penjualan-layanan.md#kartu-garansi) |
-| 29 Desember 2026, 21.20 WIB | **Profil kontak lebih lengkap.** Hubungan antarperusahaan, peran tiap orang, dan beberapa industri. Dokumennya bisa dikirim ke orang yang tepat. [Panduan](docs/modul/penjualan-layanan.md#profil-kontak) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -89,7 +89,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 ## Aplikasi
 
-120 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
+121 modul dalam tujuh kelompok ditambah Product Intelligence. Klik nama kelompok untuk membukanya; setiap modul punya tautan ke dokumennya.
 
 <details open>
 <summary><b>💰&nbsp; Keuangan dan akuntansi</b> · 21 modul</summary>
@@ -246,7 +246,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 </details>
 
 <details>
-<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 20 modul</summary>
+<summary><b>✨&nbsp; AI, analitik, dan fondasi</b> · 21 modul</summary>
 <br>
 
 | Modul | Fungsi | Dokumen |
@@ -260,6 +260,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Panduan Pengguna**<br><sub><code>clickerp_guide</code></sub> | “Langkah Anda” di setiap formulir | [Baca](docs/modul/fondasi.md#panduan-pengguna) |
 | **Tautan Dokumen**<br><sub><code>clickerp_doc_links</code></sub> | Nomor dokumen di layar langsung membuka dokumennya | [Baca](docs/modul/fondasi.md#tautan-dokumen) |
 | **Pusat Panduan**<br><sub><code>clickerp_help</code></sub> | Studi kasus per peran, tombol **?** di setiap layar, dan daftar bagian yang masih ribet | [Baca](docs/modul/fondasi.md#pusat-panduan) |
+| **Pemandu Persiapan**<br><sub><code>clickerp_setup</code></sub> | Memeriksa sendiri apa yang belum siap sebelum ClickERP dipakai, dan siapa yang mengerjakannya | [Baca](docs/modul/fondasi.md#pemandu-persiapan) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |

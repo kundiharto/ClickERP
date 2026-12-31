@@ -9516,7 +9516,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
@@ -10086,7 +10086,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2026-12-31",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],

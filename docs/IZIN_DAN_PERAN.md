@@ -208,6 +208,13 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 
 **Konten & Kehadiran Digital** (`clickerp_pi_content`) menambah grup **PI — Manajer Konten & Web** (implisit memuat PI — Konten). Paket peran: Staf Penjualan & Pemasaran → PI Konten; Administrator ClickERP → Manajer Konten. Hanya Manajer Konten (dan Admin Tata Kelola) yang mendaftarkan website; **penulis tidak dapat menyetujui tulisannya sendiri**.
 
+**Pemandu Persiapan** (`clickerp_setup`):
+
+- **Yang melihat:** Administrator dan Direktur melihat semua bagian. Manajer Penjualan, Gudang, Keuangan, Layanan, dan SDM hanya melihat bagiannya. Yang lain tidak melihat menunya, dan server menolaknya.
+- **Pemeriksanya memakai hak sistem dan hanya membaca.** Keterangannya tidak memuat angka uang, gaji, atau kunci.
+- **Melewati langkah** hanya oleh yang mengerjakannya, dengan alasan. Langkah yang menghalangi tidak bisa dilewati, juga oleh administrator.
+- **Tidak memberi hak baru:** tombol **Buka** hanya tampil bila orangnya memang boleh membuka halamannya.
+
 **ClickPublish** (`clickerp_publish`):
 
 - **Permintaan layanan:** setiap karyawan membaca permintaannya sendiri dan membuatnya lewat **Minta Layanan**, tanpa grup Product Intelligence. Papan lengkapnya tetap untuk PI — Pengguna Dasar ke atas. Tidak ada grup baru.

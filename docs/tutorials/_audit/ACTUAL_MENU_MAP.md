@@ -4,7 +4,7 @@
 
 Dibaca dari registry menu, aksi, izin, dan tampilan pada server uji berisi semua modul, lalu dicocokkan dengan berkas sumbernya. Terlihat atau tidaknya sebuah menu diuji dengan satu pengguna contoh per paket peran pada pengaturan bawaan. Yang diperiksa adalah menu, izin, dan tombol; isi alurnya baru dijalankan untuk temuan P0 dan tiga artikel pilot.
 
-**926 menu yang membuka layar** dari 178 modul, 839 alamat berbeda: 746 `active`, 19 `partial`, 161 `disabled`.
+**927 menu yang membuka layar** dari 179 modul, 840 alamat berbeda: 747 `active`, 19 `partial`, 161 `disabled`.
 
 - `active`: tampil untuk sedikitnya satu peran pada pengaturan bawaan. `partial`: layarnya ada, tetapi sebagian fungsinya belum ada atau belum terbukti; alasannya di kolom Catatan.
 - `disabled`: menunya ada di kode, tetapi tertutup oleh opsi fitur, mode pengembang, atau diarsipkan.
@@ -967,10 +967,10 @@ Bekerja di layar modul lain atau di belakang layar.
 | Kreatif ▸ Tempel Permintaan (WA/Email) | `/odoo/action-clickerp_pi_creative.action_pi_creative_paste` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_creative/wizard/wizard_views.xml:3` | - |
 | Kreatif ▸ Pustaka Aset | `/odoo/action-clickerp_pi_creative.action_pi_asset` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Minta Tanda Tangan, Buka Spreadsheet, Sisipkan Data, Tanya AI | `addons/clickerp_pi_creative/views/asset_views.xml:75` | - |
 | Kreatif ▸ Katalog & Brosur | `/odoo/action-clickerp_pi_creative.action_pi_catalog` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Susun, Buat PDF sebagai Aset, Unduh PDF, Minta Tanda Tangan | `addons/clickerp_pi_creative/views/catalog_views.xml:3` | - |
+| Konten ▸ Antrean Publikasi | `/odoo/action-clickerp_pi_content.action_pi_publication_queue` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Salin Paket Terbit, Catat Terbit, Periksa Sekarang, Terbitkan Versi Terbaru | `addons/clickerp_pi_content/views/publication_views.xml:3` | - |
 | Konten ▸ Kalender Konten | `/odoo/action-clickerp_pi_content.action_pi_content_calendar` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Rencanakan, Mulai Menulis, Buka Isi, Ajukan, Jadwalkan | `addons/clickerp_pi_content/views/content_views.xml:72` | - |
 | Konten ▸ Konten | `/odoo/action-clickerp_pi_content.action_pi_content` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Rencanakan, Mulai Menulis, Buka Isi, Ajukan | `addons/clickerp_pi_content/views/content_views.xml:18` | - |
 | Konten ▸ Ide Konten | `/odoo/action-clickerp_pi_content.action_pi_content_idea_wizard` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +1 | Baru | `addons/clickerp_pi_content/wizard/wizard_views.xml:73` | - |
-| Konten ▸ Antrean Publikasi | `/odoo/action-clickerp_pi_content.action_pi_publication_queue` | active | Staf Penjualan & Pemasaran, Admin Penjualan, Manajer Penjualan, +6 | Baru, Salin Paket Terbit, Catat Terbit, Periksa Sekarang, Terbitkan Versi Terbaru | `addons/clickerp_pi_content/views/publication_views.xml:3` | - |
 
 ### Mutu
 
@@ -1194,6 +1194,12 @@ Bekerja di layar modul lain atau di belakang layar.
 | Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
 |---|---|---|---|---|---|---|
 | Pekerjaan Saya | `/odoo/pekerjaan-saya` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Segarkan, Coba lagi, Tandai selesai, +1 hari, +7 hari | `addons/clickerp_project/static/src/my_work/my_work.js` | - |
+
+### Pemandu Persiapan
+
+| Menu | Alamat | Status | Peran | Tombol utama | Sumber | Catatan |
+|---|---|---|---|---|---|---|
+| Pemandu Persiapan | `/odoo/pemandu-persiapan` | active | Peran / Light User, Staf Penjualan & Pemasaran, Admin Penjualan, +14 | Periksa ulang, Coba lagi, Lewati, Batal, Buka | `addons/clickerp_setup/static/src/setup.js` | - |
 
 ### WhatsApp
 

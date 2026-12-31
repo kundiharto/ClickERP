@@ -162,3 +162,15 @@ Orang tahu akibat sebuah tombol sebelum menekannya. Hasil pemeriksaannya ada di 
 
 1. Jelaskan 85 tombol modul bawaan yang jarang dipakai (gamifikasi, SMS massal, passkey, dan sejenisnya) bila modulnya mulai dipakai.
 2. Beri jalan mundur untuk tindakan yang belum punya, mulai dari yang paling sering keliru.
+
+## 2026-12-31 — Pemandu Persiapan
+
+Perusahaan baru tahu apa yang masih kurang sebelum mulai memakai ClickERP, tanpa membaca dokumen panjang.
+
+| Tahap | Isi | Keadaan |
+|---|---|---|
+| 1 | Halaman pemandu dan pemeriksanya (`clickerp_setup`) | Selesai |
+| 2 | Profil perusahaan: satu berkas yang dibandingkan dulu, lalu diterapkan per bagian, dan bisa dikembalikan | Berikutnya |
+| 3 | Isi profil untuk perusahaan pertama, disimpan di luar repositori | Menunggu tahap 2 |
+| 4 | Sambungan ke pemindahan data lama, dan gladi dengan data sungguhan | Menunggu cara pemindahannya dipilih |
+| 5 | Pindah ke server sungguhan | Menunggu tahap 4 |
