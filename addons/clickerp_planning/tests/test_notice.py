@@ -34,7 +34,7 @@ class TestPlanningNotice(PlanningCommon):
         mine.with_user(self.mgr).write({'end_datetime': mine.end_datetime + timedelta(hours=1)})
         self.assertEqual((mine.needs_notice, other.needs_notice, mine.notice_text), (True, False, 'Karyawan Satu'))
         grid = self.env[S].with_user(self.mgr).planning_grid(fields.Datetime.to_string(self.future), 7)
-        self.assertGreaterEqual(grid['untold'], 1)
+        self.assertIn(mine.id, grid['untold'])
         self.assertEqual({s['id']: s['untold'] for r in grid['rows'] for s in r['slots'] if s['id'] in (mine.id, other.id)}, {mine.id: 'Karyawan Satu', other.id: False})
         mine.with_user(self.mgr).action_send_changes()
         sent = self._mails() - before

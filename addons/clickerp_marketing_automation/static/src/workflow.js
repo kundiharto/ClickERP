@@ -1,7 +1,7 @@
+import { askAction } from "@clickerp_guide/action_confirm";
 import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const ICONS = {
@@ -158,15 +158,10 @@ export class MarketingWorkflow extends Component {
         this.openForm(node.id, {});
     }
     remove(node) {
-        this.dialog.add(ConfirmationDialog, {
-            title: "Hapus langkah",
-            body: `Hapus "${node.name}" beserta semua langkah di bawahnya?`,
-            confirmLabel: "Hapus",
-            confirm: async () => {
-                await this.orm.unlink("marketing.activity", [node.id]);
-                await this.load();
-            },
-            cancel: () => {},
+        const plain = { risk: "critical", purpose: `Menghapus "${node.name}" beserta semua langkah di bawahnya.`, undo: "Tidak bisa dikembalikan.", confirm: "Ya, Hapus Langkah" };
+        return askAction(this, { model: "marketing.activity", name: "unlink", ids: [node.id], label: "Hapus Langkah", plain }, async () => {
+            await this.orm.unlink("marketing.activity", [node.id]);
+            await this.load();
         });
     }
     async call(method) {
@@ -178,7 +173,7 @@ export class MarketingWorkflow extends Component {
         }
     }
     start() {
-        return this.call("action_start");
+        return askAction(this, { model: "marketing.campaign", name: "action_start", ids: [this.campaignId], label: "Mulai Kampanye" }, () => this.call("action_start"));
     }
     stop() {
         return this.call("action_stop");

@@ -12,13 +12,13 @@
                 </div>
                 <span t-if="this.state.data" class="badge" t-att-class="this.state.data.state === 'running' ? 'text-bg-success' : this.state.data.state === 'stopped' ? 'text-bg-warning' : 'text-bg-secondary'" t-out="this.stateLabel(this.state.data.state)"/>
                 <button t-if="this.state.data and this.state.data.state !== 'running'" class="btn btn-primary btn-sm" t-on-click="this.start">Mulai</button>
-                <button t-if="this.state.data and this.state.data.state === 'running'" class="btn btn-outline-secondary btn-sm" t-on-click="this.stop">Hentikan</button>
+                <button t-if="this.state.data and this.state.data.state === 'running'" class="btn btn-outline-secondary btn-sm" t-on-click="this.stop" title="Menahan langkah yang masih menunggu; dilanjutkan saat kampanye dimulai lagi">Hentikan</button>
                 <button class="btn btn-outline-secondary btn-sm" t-on-click="this.test">Tes</button>
                 <div class="btn-group btn-group-sm">
                     <button class="btn" t-att-class="this.state.view === 'diagram' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setView('diagram')">Diagram</button>
                     <button class="btn" t-att-class="this.state.view === 'list' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setView('list')">Daftar</button>
                 </div>
-                <button class="btn btn-outline-secondary btn-sm" t-on-click="this.load"><i class="oi" data-icon="refresh"/></button>
+                <button class="btn btn-outline-secondary btn-sm" t-on-click="this.load" title="Muat ulang alur" aria-label="Muat ulang alur"><i class="oi" data-icon="refresh"/></button>
                 <button class="btn btn-outline-secondary btn-sm" t-on-click="this.openCampaign">Formulir Kampanye</button>
             </div>
             <div class="mw_body">
@@ -59,8 +59,8 @@
                                         <button class="btn btn-sm btn-outline-danger py-0" t-on-click="() => this.addChild(b.node, 'no')">+ Tidak</button>
                                     </t>
                                     <button t-else="" class="btn btn-sm btn-outline-primary py-0" t-on-click="() => this.addChild(b.node)">+ Langkah</button>
-                                    <button class="btn btn-sm btn-light py-0" t-on-click="() => this.edit(b.node)"><i class="oi" data-icon="edit"/></button>
-                                    <button class="btn btn-sm btn-light text-danger py-0" t-on-click="() => this.remove(b.node)"><i class="oi" data-icon="delete"/></button>
+                                    <button class="btn btn-sm btn-light py-0" t-on-click="() => this.edit(b.node)" title="Ubah langkah" aria-label="Ubah langkah"><i class="oi" data-icon="edit"/></button>
+                                    <button class="btn btn-sm btn-light text-danger py-0" t-on-click="() => this.remove(b.node)" title="Hapus langkah" aria-label="Hapus langkah"><i class="oi" data-icon="delete"/></button>
                                 </div>
                             </div>
                         </div>

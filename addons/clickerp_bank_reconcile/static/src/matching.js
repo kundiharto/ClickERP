@@ -1,3 +1,4 @@
+import { askAction } from "@clickerp_guide/action_confirm";
 import { Component, proxy, onMounted, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -13,6 +14,7 @@ export class BankMatching extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.dialog = useService("dialog");
         this.state = proxy({
             journals: [], journalId: null, onlyOpen: true, lines: [], total: 0, openTotal: 0,
             loading: true, error: "", notice: "", expanded: null, preview: null,
@@ -256,16 +258,16 @@ export class BankMatching extends Component {
         await this.run(line, () => this.orm.call(ST, "clickerp_undo", [[line.id]]));
     }
     async remove(line) {
-        if (!window.confirm("Hapus transaksi bank ini?")) {
-            return;
-        }
-        this.state.error = "";
-        try {
-            await this.orm.call(ST, "clickerp_delete", [[line.id]]);
-            await this.loadLines();
-        } catch (e) {
-            this.fail(e);
-        }
+        const plain = { risk: "critical", purpose: "Menghapus transaksi bank ini.", undo: "Tidak bisa dikembalikan.", confirm: "Ya, Hapus Transaksi" };
+        await askAction(this, { model: ST, name: "unlink", ids: [line.id], label: "Hapus Transaksi Bank", plain }, async () => {
+            this.state.error = "";
+            try {
+                await this.orm.call(ST, "clickerp_delete", [[line.id]]);
+                await this.loadLines();
+            } catch (e) {
+                this.fail(e);
+            }
+        });
     }
     async run(line, fn) {
         this.state.error = "";

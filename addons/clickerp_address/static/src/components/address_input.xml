@@ -66,7 +66,7 @@
                                t-att-value="this.state.open === lv.key ? this.state.query : this.displayOf(lv)"
                                placeholder="Ketik untuk mencari (alias dan salah ketik dikenali)…"
                                t-on-focus="() => this.onFocusLevel(lv)" t-on-input="(ev) => this.onInputLevel(lv, ev)" t-on-blur="() => this.onBlurLevel(lv)"/>
-                        <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.clearLevel(lv)" title="Kosongkan">×</button>
+                        <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.clearLevel(lv)" title="Kosongkan" aria-label="Kosongkan">×</button>
                     </div>
                     <small t-if="this.isManual(lv)" class="text-warning">Diisi manual — perlu ditinjau</small>
                     <ul t-if="this.state.open === lv.key" class="list-group position-absolute w-100 shadow o_clickerp_addr_dropdown" style="z-index: 1050; max-height: 240px; overflow: auto;">
@@ -113,7 +113,7 @@
                 <h4 class="mb-0">Address Hygiene</h4>
                 <span class="flex-grow-1"/>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()">Muat ulang</button>
-                <button class="btn btn-sm btn-primary" t-on-click="() => this.autoResolve()">Cocokkan otomatis</button>
+                <button class="btn btn-sm btn-primary" t-on-click="() => this.autoResolve()" title="Mengisi kota dan provinsi master untuk alamat yang teks kotanya jelas cocok, paling banyak 200 alamat sekali jalan">Cocokkan otomatis</button>
             </div>
             <div t-if="this.state.error" class="alert alert-danger" t-out="this.state.error"/>
             <div t-if="this.state.msg" class="alert alert-info" t-out="this.state.msg"/>

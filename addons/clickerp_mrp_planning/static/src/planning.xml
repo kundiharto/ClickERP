@@ -4,9 +4,9 @@
         <div class="pl_root o_action">
             <div class="pl_toolbar">
                 <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="oi" data-icon="chevron_left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)" title="Sebelumnya" aria-label="Sebelumnya"><i class="oi" data-icon="chevron_left"/></button>
                     <button class="btn btn-outline-secondary" t-on-click="this.today">Hari ini</button>
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="oi" data-icon="chevron_right"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)" title="Berikutnya" aria-label="Berikutnya"><i class="oi" data-icon="chevron_right"/></button>
                 </div>
                 <strong class="pl_range" t-out="this.rangeLabel"/>
                 <div class="btn-group btn-group-sm">
@@ -17,10 +17,10 @@
                     <input type="checkbox" t-model.proxy="this.state.onlyConflicts"/> Hanya bentrok
                 </label>
                 <span t-if="this.conflictCount" class="badge text-bg-danger"><t t-out="this.conflictCount"/> bermasalah</span>
-                <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('forward')">Jadwalkan Otomatis (Maju)</button>
-                <button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('backward')">Jadwalkan Mundur dari Tenggat</button>
-                <button class="btn btn-sm btn-outline-danger" t-att-disabled="this.state.busy or !this.conflictCount" t-on-click="this.resolve">Selesaikan Bentrok</button>
-                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load"><i class="oi" data-icon="refresh"/></button>
+                <button class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('forward')" title="Menjadwalkan pesanan yang belum punya jadwal, mulai secepatnya. Pesanan yang semua langkahnya sudah terjadwal tidak berubah.">Jadwalkan Otomatis (Maju)</button>
+                <button class="btn btn-sm btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.auto('backward')" title="Menjadwalkan pesanan yang belum punya jadwal, mundur dari tenggatnya. Pesanan yang semua langkahnya sudah terjadwal tidak berubah.">Jadwalkan Mundur dari Tenggat</button>
+                <button class="btn btn-sm btn-outline-danger" t-att-disabled="this.state.busy or !this.conflictCount" t-on-click="this.resolve" title="Menjadwalkan ulang pesanan yang bentrok. Pesanan lain tetap.">Selesaikan Bentrok</button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load" title="Muat ulang" aria-label="Muat ulang"><i class="oi" data-icon="refresh"/></button>
             </div>
 
             <div class="pl_main">

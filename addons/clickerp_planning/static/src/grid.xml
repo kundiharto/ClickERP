@@ -5,13 +5,13 @@
             <div class="o_cp_grid_bar">
                 <h4 class="mb-0">Jadwal</h4>
                 <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)"><i class="oi" data-icon="chevron_left"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(-1)" title="Sebelumnya" aria-label="Sebelumnya"><i class="oi" data-icon="chevron_left"/></button>
                     <button class="btn btn-outline-secondary" t-on-click="this.today">Hari Ini</button>
-                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)"><i class="oi" data-icon="chevron_right"/></button>
+                    <button class="btn btn-outline-secondary" t-on-click="() => this.shift(1)" title="Berikutnya" aria-label="Berikutnya"><i class="oi" data-icon="chevron_right"/></button>
                 </div>
                 <span class="text-muted" t-out="this.title"/>
                 <span class="flex-grow-1"/>
-                <button t-if="this.state.data and this.state.data.untold" class="btn btn-sm btn-warning o_cp_untold" t-att-disabled="this.state.loading" t-on-click="this.sendChanges" title="Kirim email hanya ke orang yang shiftnya berubah setelah terbit"><i class="oi me-1" data-icon="notifications"/>Kabarkan Perubahan (<t t-out="this.state.data.untold"/>)</button>
+                <button t-if="this.state.data and this.state.data.untold.length" class="btn btn-sm btn-warning o_cp_untold" t-att-disabled="this.state.loading" t-on-click="this.askSendChanges" title="Kirim email hanya ke orang yang shiftnya berubah setelah terbit"><i class="oi me-1" data-icon="notifications"/>Kabarkan Perubahan (<t t-out="this.state.data.untold.length"/>)</button>
                 <button t-if="this.state.data and this.state.data.can_manage" class="btn btn-sm btn-primary" t-on-click="this.openSendWizard">Terbitkan &amp; Kirim</button>
                 <button class="btn btn-sm btn-outline-secondary" t-on-click="this.openList">Daftar</button>
             </div>

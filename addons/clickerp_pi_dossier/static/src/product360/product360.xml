@@ -29,7 +29,7 @@
                     </div>
                     <div class="d-flex gap-2">
                         <button t-foreach="h.actions" t-as="a" t-key="a_index" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.runAction(a)" t-out="a.label"/>
-                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.reload" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="this.reload" title="Muat ulang" aria-label="Muat ulang"><i class="oi" data-icon="refresh"/></button>
                     </div>
                 </div>
                 <div t-if="h.suggestions.length" class="p-3 pb-0">

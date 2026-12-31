@@ -12,14 +12,14 @@
                         <t t-out="wc.name"/>
                         <span class="sf_badge" t-out="wc.count"/>
                     </button>
-                    <button class="sf_tab sf_tab_add" title="Aktifkan work center" t-on-click="this.openWcDialog"><i class="oi" data-icon="add"/></button>
+                    <button class="sf_tab sf_tab_add" title="Aktifkan work center" aria-label="Aktifkan work center" t-on-click="this.openWcDialog"><i class="oi" data-icon="add"/></button>
                 </nav>
                 <div class="sf_search">
                     <span t-if="this.state.onlyReady" class="sf_facet">MO Siap <i class="oi" data-icon="close" t-on-click="this.toggleReady"/></span>
                     <input type="search" placeholder="Cari MO, produk, atau pindai barcode…" t-att-value="this.state.search" t-on-input="this.onSearchInput" t-on-keydown="this.onSearchKey"/>
-                    <button t-if="this.state.search" class="sf_clear" t-on-click="this.clearSearch"><i class="oi" data-icon="close"/></button>
+                    <button t-if="this.state.search" class="sf_clear" t-on-click="this.clearSearch" title="Hapus pencarian" aria-label="Hapus pencarian"><i class="oi" data-icon="close"/></button>
                 </div>
-                <button class="btn btn-sm btn-light" t-on-click="this.load" title="Segarkan"><i class="oi" data-icon="refresh"/></button>
+                <button class="btn btn-sm btn-light" t-on-click="this.load" title="Segarkan" aria-label="Segarkan"><i class="oi" data-icon="refresh"/></button>
                 <button class="btn btn-sm btn-light" t-on-click="this.exit">Tutup</button>
             </header>
 
@@ -73,7 +73,7 @@
                                 </div>
                                 <div class="sf_card_foot">
                                     <button class="btn btn-light" t-on-click="() => this.openForm('addwo', {mo: mo})"><i class="oi" data-icon="add"/> Work Order</button>
-                                    <button t-if="mo.can_close" class="btn btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.closeMo(mo)">Tutup Produksi</button>
+                                    <button t-if="mo.can_close" class="btn btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.askCloseMo(mo)">Tutup Produksi</button>
                                 </div>
                             </article>
                         </div>

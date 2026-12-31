@@ -59,7 +59,7 @@
             <!-- ========== DAFTAR DOKUMEN ========== -->
             <t t-if="this.state.screen === 'list'">
                 <header class="cbc_top">
-                    <button class="btn btn-light" t-on-click="this.goHome"><i class="oi" data-icon="arrow_back"/></button>
+                    <button class="btn btn-light" t-on-click="this.goHome" title="Kembali ke beranda pindai" aria-label="Kembali ke beranda pindai"><i class="oi" data-icon="arrow_back"/></button>
                     <h2 class="cbc_title ms-2" t-out="this.state.list.title"/>
                     <span class="flex-grow-1"/>
                     <input type="search" class="form-control cbc_search" placeholder="Cari nomor atau mitra…" t-att-value="this.state.list.search" t-on-input="this.onListSearch"/>
@@ -78,7 +78,7 @@
             <!-- ========== LAYAR OPERASI ========== -->
             <t t-if="this.state.screen === 'op' and this.state.doc">
                 <header class="cbc_top">
-                    <button class="btn btn-light" t-on-click="this.backFromOp"><i class="oi" data-icon="arrow_back"/></button>
+                    <button class="btn btn-light" t-on-click="this.backFromOp" title="Kembali" aria-label="Kembali"><i class="oi" data-icon="arrow_back"/></button>
                     <div class="ms-2">
                         <h2 class="cbc_title" t-out="this.state.doc.name"/>
                         <div class="text-muted small">
@@ -90,8 +90,8 @@
                     <span class="flex-grow-1"/>
                     <button t-if="this.state.doc.editable" class="btn btn-light me-1" t-on-click="this.openAdd"><i class="oi" data-icon="add"/> Produk</button>
                     <button t-if="this.state.doc.editable and this.state.doc.model !== 'mrp.production'" class="btn btn-light me-1" t-on-click="this.putInPack"><i class="oi" data-icon="archive"/> Paket</button>
-                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera"><i class="oi" data-icon="photo_camera"/></button>
-                    <button t-if="this.state.doc.model === 'stock.picking'" class="btn btn-light me-1" t-on-click="this.printDoc"><i class="oi" data-icon="print"/></button>
+                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera" title="Buka atau tutup kamera pemindai" aria-label="Buka atau tutup kamera pemindai"><i class="oi" data-icon="photo_camera"/></button>
+                    <button t-if="this.state.doc.model === 'stock.picking'" class="btn btn-light me-1" t-on-click="this.printDoc" title="Cetak dokumen" aria-label="Cetak dokumen"><i class="oi" data-icon="print"/></button>
                     <button t-if="this.state.doc.editable and this.state.doc.model !== 'mrp.production'" class="btn btn-outline-danger me-1" t-on-click="this.cancelDoc">Batal</button>
                     <button t-if="this.state.doc.editable" class="btn btn-success btn-lg" t-att-disabled="this.state.busy" t-on-click="() => this.validate()">
                         <i class="oi" data-icon="check"/> <t t-out="this.state.doc.model === 'mrp.production' ? 'Selesaikan MO' : 'Validasi'"/>
@@ -136,10 +136,10 @@
             <!-- ========== HITUNG STOK ========== -->
             <t t-if="this.state.screen === 'count'">
                 <header class="cbc_top">
-                    <button class="btn btn-light" t-on-click="this.goHome"><i class="oi" data-icon="arrow_back"/></button>
+                    <button class="btn btn-light" t-on-click="this.goHome" title="Kembali ke beranda pindai" aria-label="Kembali ke beranda pindai"><i class="oi" data-icon="arrow_back"/></button>
                     <h2 class="cbc_title ms-2">Penyesuaian Inventaris</h2>
                     <span class="flex-grow-1"/>
-                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera"><i class="oi" data-icon="photo_camera"/></button>
+                    <button class="btn btn-light me-1" t-on-click="this.toggleCamera" title="Buka atau tutup kamera pemindai" aria-label="Buka atau tutup kamera pemindai"><i class="oi" data-icon="photo_camera"/></button>
                     <button class="btn btn-light me-1" t-on-click="this.openPaste">Tempel daftar</button>
                     <button class="btn btn-light me-1" t-on-click="this.toggleExpected"><t t-out="this.state.count.showExpected ? 'Sembunyikan jumlah sistem' : 'Tampilkan jumlah sistem'"/></button>
                     <button class="btn btn-outline-danger me-1" t-on-click="this.countDiscardAll">Buang</button>
@@ -176,7 +176,7 @@
             <!-- ========== CETAK ========== -->
             <t t-if="this.state.screen === 'print'">
                 <header class="cbc_top">
-                    <button class="btn btn-light" t-on-click="this.goHome"><i class="oi" data-icon="arrow_back"/></button>
+                    <button class="btn btn-light" t-on-click="this.goHome" title="Kembali ke beranda pindai" aria-label="Kembali ke beranda pindai"><i class="oi" data-icon="arrow_back"/></button>
                     <h2 class="cbc_title ms-2">Cetak Label Barcode</h2>
                     <span class="flex-grow-1"/>
                     <button class="btn btn-primary btn-lg" t-att-disabled="!this.printCount" t-on-click="this.doPrint"><i class="oi" data-icon="print"/> Cetak (<t t-out="this.printCount"/>)</button>

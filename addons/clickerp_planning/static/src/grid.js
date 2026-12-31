@@ -1,3 +1,4 @@
+import { askAction } from "@clickerp_guide/action_confirm";
 import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -29,6 +30,7 @@ export class PlanningGrid extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = proxy({ loading: true, data: null, start: mondayOf(new Date()), days: 7, error: "" });
         onWillStart(() => this.load());
@@ -132,10 +134,16 @@ export class PlanningGrid extends Component {
         return this.action.doAction("clickerp_planning.action_send_wizard", { onClose: () => this.load() });
     }
 
-    async sendChanges() {
+    /** Mengirim email, jadi ditanyakan dulu: berapa shift dan apa akibatnya. */
+    askSendChanges() {
+        const ids = this.state.data.untold;
+        return askAction(this, { model: MODEL, name: "action_send_changes", ids, label: "Kabarkan Perubahan" }, () => this.sendChanges(ids));
+    }
+
+    async sendChanges(ids) {
         this.state.loading = true;
         try {
-            const result = await this.orm.call(MODEL, "action_send_changes", [[]]);
+            const result = await this.orm.call(MODEL, "action_send_changes", [ids]);
             this.notification.add(result.params.message, { type: result.params.type, sticky: result.params.sticky });
         } catch (error) {
             this.notification.add((error && error.data && error.data.message) || String(error), { type: "danger" });

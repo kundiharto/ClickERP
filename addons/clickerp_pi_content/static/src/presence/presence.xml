@@ -13,7 +13,7 @@
                     <button class="btn btn-sm" t-att-class="this.state.only === 'stale' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('stale')">Usang (<t t-out="d.counts.stale"/>)</button>
                     <button class="btn btn-sm" t-att-class="this.state.only === 'missing' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.filter('missing')">Belum tampil (<t t-out="d.counts.missing"/>)</button>
                 </t>
-                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="this.load" title="Muat ulang" aria-label="Muat ulang"><i class="oi" data-icon="refresh"/></button>
             </div>
             <div t-if="this.state.loading and !this.state.data" class="text-muted">Memuat Peta Kehadiran…</div>
             <t t-if="this.state.data">
@@ -52,7 +52,7 @@
                 <t t-set="x" t-value="this.state.detail"/>
                 <div class="card-header d-flex">
                     <span class="fw-bold flex-grow-1"><t t-out="x.product"/> · <t t-out="x.website"/></span>
-                    <button class="btn btn-sm btn-link" t-on-click="() => this.state.detail = null" title="Tutup"><i class="oi" data-icon="close"/></button>
+                    <button class="btn btn-sm btn-link" t-on-click="() => this.state.detail = null" title="Tutup" aria-label="Tutup"><i class="oi" data-icon="close"/></button>
                 </div>
                 <div class="card-body">
                     <div t-if="x.mapping">

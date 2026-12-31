@@ -1,3 +1,4 @@
+import { askAction } from "@clickerp_guide/action_confirm";
 import { Component, proxy, markup, onMounted, onWillUnmount, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -36,6 +37,7 @@ export class ShopFloor extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = proxy({
             loading: true,
@@ -348,6 +350,10 @@ export class ShopFloor extends Component {
         if (res) {
             this.notification.add(`${card.name} selesai.`, { type: "success" });
         }
+    }
+    /** Memindahkan stok, jadi ditanyakan dulu dengan penjelasan yang sama seperti di formulir produksinya. */
+    askCloseMo(mo) {
+        return askAction(this, { model: "mrp.production", name: "button_mark_done", ids: [mo.id], label: "Tutup Produksi" }, () => this.closeMo(mo));
     }
     async closeMo(mo) {
         const wo = mo.workorders[0];

@@ -490,7 +490,7 @@ class PlanningSlot(models.Model):
         ordered = sorted(rows.values(), key=lambda r: (r['id'] != 0, r['name']))
         manager = self.env.user.has_group('clickerp_planning.group_planning_manager')
         return {'from': fields.Datetime.to_string(start), 'days': days, 'rows': ordered, 'can_manage': manager,
-                'untold': self.search_count(self._untold_domain()) if manager else 0}
+                'untold': self.search(self._untold_domain()).ids if manager else []}
 
     # ------------------------------------------------------------------ kirim jadwal
     def _send_schedule_mail(self, employee, slots):

@@ -10,7 +10,7 @@
                 <select id="pi_analytics_days" class="form-select form-select-sm w-auto" t-on-change="(ev) => this.setDays(ev)">
                     <option t-foreach="[30, 90, 180, 365]" t-as="p" t-key="p" t-att-value="p" t-att-selected="p === this.state.days"><t t-out="p"/> hari terakhir</option>
                 </select>
-                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()" title="Muat ulang"><i class="oi" data-icon="refresh"/></button>
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.load()" title="Muat ulang" aria-label="Muat ulang"><i class="oi" data-icon="refresh"/></button>
                 </div>
             </div>
             <p class="text-muted">Klik angka untuk melihat datanya, atau tanda tanya untuk melihat arti dan sumbernya.
@@ -28,7 +28,7 @@
                         <div class="card-body p-3">
                             <div class="d-flex">
                                 <span class="flex-grow-1 small fw-bold" t-out="m.name"/>
-                                <button class="btn btn-sm btn-link p-0" t-on-click="() => this.toggle(m.code)" title="Arti angka ini" t-att-aria-expanded="this.state.open === m.code ? 'true' : 'false'"><i class="oi" data-icon="help"/></button>
+                                <button class="btn btn-sm btn-link p-0" t-on-click="() => this.toggle(m.code)" title="Arti angka ini" aria-label="Arti angka ini" t-att-aria-expanded="this.state.open === m.code ? 'true' : 'false'"><i class="oi" data-icon="help"/></button>
                             </div>
                             <div class="my-1">
                                 <a t-if="m.status === 'ok' and m.action" href="#" class="fs-2 fw-bold" t-on-click.prevent="() => this.run(m.action)" t-out="m.display"/>

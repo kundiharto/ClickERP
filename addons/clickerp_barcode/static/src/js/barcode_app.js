@@ -1,5 +1,6 @@
 /** Aplikasi Barcode ClickERP (Owl 3). Seluruh logika pindai ada di server (clickerp.barcode.service);
  * file ini hanya: menangkap pemindai keyboard-wedge, kamera (BarcodeDetector), umpan balik, dan tampilan. */
+import { askAction } from "@clickerp_guide/action_confirm";
 import { Component, proxy, onMounted, onWillUnmount, signal, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { rpc } from "@web/core/network/rpc";
@@ -33,6 +34,8 @@ export class BarcodeApp extends Component {
 
     setup() {
         this.action = useService("action");
+        this.orm = useService("orm");
+        this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = proxy({
             screen: "home", // home | list | op | count | print
@@ -497,14 +500,14 @@ export class BarcodeApp extends Component {
     }
     async cancelDoc() {
         const d = this.state.doc;
-        if (!window.confirm(`Batalkan ${d.name}?`)) {
-            return;
-        }
-        const res = await this.call("cancel", { model: d.model, res_id: d.id });
-        if (res.data) {
-            this.state.doc = res.data;
-        }
-        this.feedback(res);
+        const plain = { purpose: `Membatalkan ${d.name}.`, confirm: "Ya, Batalkan Dokumen" };
+        await askAction(this, { model: d.model, name: "action_cancel", ids: [d.id], label: "Batalkan", plain }, async () => {
+            const res = await this.call("cancel", { model: d.model, res_id: d.id });
+            if (res.data) {
+                this.state.doc = res.data;
+            }
+            this.feedback(res);
+        });
     }
     async putInPack() {
         const d = this.state.doc;
@@ -686,27 +689,35 @@ export class BarcodeApp extends Component {
         this.state.count.rows = res.rows;
     }
     async countDiscardAll() {
-        const question = this.state.cfg.manager
-            ? "Buang semua hitungan yang belum diterapkan, termasuk hitungan rekan?"
-            : "Buang hitungan Anda yang belum diterapkan?";
-        if (!this.state.count.rows.length || !window.confirm(question)) {
+        const ids = this.state.count.rows.map((r) => r.id);
+        if (!ids.length) {
             return;
         }
-        const res = await this.call("count_discard", { quant_ids: this.state.count.rows.map((r) => r.id) });
-        this.state.count.rows = res.rows;
-        this.feedback(res);
+        const plain = {
+            purpose: this.state.cfg.manager
+                ? "Membuang semua hitungan yang belum diterapkan, termasuk hitungan rekan. Stoknya tidak berubah."
+                : "Membuang hitungan Anda yang belum diterapkan. Stoknya tidak berubah.",
+            undo: "Barangnya harus dihitung lagi.",
+            confirm: "Ya, Buang Hitungan",
+        };
+        await askAction(this, { label: "Buang Hitungan", plain }, async () => {
+            const res = await this.call("count_discard", { quant_ids: ids });
+            this.state.count.rows = res.rows;
+            this.feedback(res);
+        });
     }
     async countApply() {
         const rows = this.state.count.rows;
         if (!rows.length) {
             return;
         }
-        if (!window.confirm(`Terapkan ${rows.length} hitungan menjadi penyesuaian inventaris?`)) {
-            return;
-        }
-        const res = await this.call("count_apply", { quant_ids: rows.map((r) => r.id) });
-        this.state.count.rows = res.rows;
-        this.feedback(res);
+        const ids = rows.map((r) => r.id);
+        const plain = { purpose: `Menerapkan ${rows.length} hitungan menjadi penyesuaian stok.`, confirm: "Ya, Terapkan Hitungan" };
+        await askAction(this, { model: "stock.quant", name: "action_apply_inventory", ids, label: "Terapkan Hitungan", plain }, async () => {
+            const res = await this.call("count_apply", { quant_ids: ids });
+            this.state.count.rows = res.rows;
+            this.feedback(res);
+        });
     }
     toggleExpected() {
         this.state.count.showExpected = !this.state.count.showExpected;
