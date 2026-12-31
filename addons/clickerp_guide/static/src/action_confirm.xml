@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_guide.ActionConfirm">
+        <Dialog size="'md'" title="this.props.title" modalRef="this.modalRef">
+            <div class="o_clickerp_confirm" t-attf-class="o_clickerp_confirm_{{this.brief.risk}}">
+                <p t-if="this.recordText" class="o_clickerp_confirm_records">
+                    <strong t-if="this.brief.records.count > 1"><t t-out="this.brief.records.count"/> data dipilih: </strong><t t-out="this.recordText"/>
+                </p>
+                <p class="text-prewrap" t-out="this.brief.purpose"/>
+                <ul t-if="this.brief.facts.length or this.brief.effects.length">
+                    <li t-foreach="this.brief.facts" t-as="line" t-key="'f' + line_index"><strong t-out="line"/></li>
+                    <li t-foreach="this.brief.effects" t-as="line" t-key="'e' + line_index" t-out="line"/>
+                </ul>
+                <p t-if="this.brief.dirty" class="text-muted">Perubahan yang belum disimpan ikut disimpan lebih dulu.</p>
+                <p t-if="this.brief.check" class="o_clickerp_confirm_note"><i class="oi" data-icon="checklist" aria-hidden="true"/><span><strong>Periksa dulu: </strong><t t-out="this.brief.check"/></span></p>
+                <p t-if="this.brief.undo" class="o_clickerp_confirm_note"><i class="oi" t-att-data-icon="this.brief.risk === 'critical' ? 'warning' : 'undo'" aria-hidden="true"/><span><strong>Bila keliru: </strong><t t-out="this.brief.undo"/></span></p>
+                <label t-if="this.brief.acknowledge" class="o_clickerp_confirm_choice"><input type="checkbox" class="form-check-input" t-att-checked="this.choice.sure" t-on-change="(ev) => { this.choice.sure = ev.target.checked; }"/> Saya sudah memeriksa <t t-out="this.brief.records.count"/> data ini.</label>
+                <label t-if="this.brief.mutable" class="o_clickerp_confirm_choice text-muted"><input type="checkbox" class="form-check-input" t-att-checked="this.choice.mute" t-on-change="(ev) => { this.choice.mute = ev.target.checked; }"/> Jangan tanya lagi untuk tindakan ini</label>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn" t-ref="this.confirmRef" t-att-class="this.props.confirmClass" t-att-disabled="this.waiting" t-on-click="this._confirm" t-out="this.props.confirmLabel" data-hotkey="q"/>
+                <button class="btn btn-secondary" t-ref="this.cancelRef" t-on-click="this._cancel" t-out="this.props.cancelLabel" data-hotkey="x"/>
+            </t>
+        </Dialog>
+    </t>
+</templates>

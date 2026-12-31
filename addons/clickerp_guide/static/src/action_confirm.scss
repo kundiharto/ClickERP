@@ -1,0 +1,10 @@
+.o_clickerp_confirm {
+    ul { padding-left: 1.2rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.2rem; }
+    p { margin-bottom: 0.75rem; }
+
+    &_records { padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--ck-surface-2, rgba(99, 102, 241, 0.08)); }
+    &_note { display: flex; gap: 0.5rem; align-items: flex-start; .oi { margin-top: 0.15rem; } }
+    &_choice { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; cursor: pointer; }
+    &.o_clickerp_confirm_critical &_note .oi { color: var(--bs-danger); }
+}

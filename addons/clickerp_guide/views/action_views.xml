@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_actions" model="ir.ui.view">
+        <field name="name">res.config.settings.clickerp.action.confirm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']//block[@name='users_setting_container']" position="after">
+                <block title="Konfirmasi Tindakan" name="clickerp_action_confirm">
+                    <setting id="clickerp_confirm_from" string="Tanyakan Sebelum" help="Dialognya menyebut dokumen, akibat, dan cara mengoreksinya. Setiap orang bisa mematikannya sendiri per tindakan, kecuali yang tidak bisa dibatalkan.">
+                        <field name="clickerp_confirm_from" widget="radio"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_users_form_unmute" model="ir.ui.view">
+        <field name="name">res.users.preferences.clickerp.unmute</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <div invisible="not muted_confirmation_count" class="text-muted mt-3">
+                    <field name="muted_confirmation_count" class="oe_inline" nolabel="1"/> tindakan tidak lagi menanyakan konfirmasi kepada Anda.
+                    <button name="action_unmute_confirmations" type="object" string="Tanyakan Lagi Semuanya" class="btn-link p-0 align-baseline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
