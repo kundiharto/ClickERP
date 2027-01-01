@@ -609,3 +609,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Pemeriksa pelanggan tahap 1 keliru.** Mesin inti menganggap mitra sebagai perusahaan bila punya NPWP, jadi pelanggan tanpa NPWP tidak terhitung. Baru ketahuan setelah harinya dijalani di database baru, karena data server sudah terlalu lengkap untuk memperlihatkannya.
 - **Uji yang berjalan lewat tengah malam tahun baru** menemukan dua uji lama yang memakai tanggal UTC, padahal aplikasinya memakai WIB. Aplikasinya benar; ujinya yang dibetulkan.
 - **Pelajaran:** pencarian nama lengkap kategori ikut membawa semua turunannya. Induk harus ditelusuri satu tingkat demi satu tingkat.
+
+## 2027-01-01 — Setujui dengan Perubahan, branch `feat/setujui-dengan-perubahan`
+
+- **Satu mesin, sebelas pemakai.** Diskon sudah punya kolom “Disetujui” sejak dulu. Daripada menyalinnya ke tiap jenis, aturannya ditaruh di modul Persetujuan dan tiap jenis hanya mendaftarkan isiannya.
+- **Arah perubahan menentukan siapa yang ditanya lagi.** Nilai yang turun tercakup persetujuan sebelumnya. Yang naik atau berganti jenis tidak.
+- **Uji menemukan celah di rancangannya sendiri.** Isi baru dicatat sebagai yang disetujui setelah diterapkan. Rekening yang diganti sesudah diajukan sempat ikut disahkan begitu penyetuju menurunkan nominalnya. Isi dokumennya kini diperiksa sebelum diterapkan.
+- **Memotret layar menemukan cacat lama:** permintaan persetujuan biasa tidak bisa disimpan dari formulirnya, karena layar mengirim isian kosong milik pengajuan bersama. 92 uji modulnya lolos karena semuanya membuat permintaan tanpa lewat layar.
+- **Uji lama yang gagal setiap 1 Januari** di Kendali Keuangan dibetulkan: aset contohnya mulai di bulan yang sama, sehingga belum ada penyusutan yang jatuh tempo.
+- **Pelajaran:** pengaturan baru di formulir lama bisa mendorong yang lebih penting ke luar layar. Ketahuan karena alat potretnya menolak unsur yang tidak terlihat.

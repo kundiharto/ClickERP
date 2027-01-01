@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 1 Januari 2027, 10.47 WIB | **Setujui dengan Perubahan.** Penyetuju membetulkan jumlah atau nominalnya lalu langsung menyetujui, tanpa menolak dan menunggu diajukan ulang. Yang diminta tetap tercatat. [Panduan](docs/modul/produktivitas.md#setujui-dengan-perubahan) |
 | 1 Januari 2027, 10.37 WIB | **Surat penawaran mengikuti bahasa pelanggan.** Indonesia, atau Inggris untuk pelanggan asing, tanpa langkah tambahan bagi sales. [Panduan](docs/modul/penjualan-layanan.md#penawaran) |
 | 1 Januari 2027, 00.36 WIB | **Isi pengaturan sekaligus dari satu berkas profil.** Perubahannya dilihat dulu, diterapkan per bagian, dan bisa dikembalikan. Kata sandi ditolak dari berkasnya. [Panduan](docs/modul/fondasi.md#profil-perusahaan) |
 | 31 Desember 2026, 20.13 WIB | **Pemandu Persiapan menunjukkan apa yang belum siap.** ClickERP memeriksa datanya sendiri, menyebut siapa yang mengerjakannya, dan membuka halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 30 Desember 2026, 03.19 WIB | **Foto yang disetujui langsung menjadi foto produk, dan brosurnya jadi dalam satu klik.** Brosur dan katalog kini berfoto dan memakai logo perusahaan. Tenggat materi dan rencana terbit terlihat di satu kalender. [Panduan](docs/modul/clickpublish.md#foto-produk) |
 | 29 Desember 2026, 22.45 WIB | **Minta foto, brosur, atau halaman website dari dokumen mana pun.** Data produknya ikut terkirim, dan pemohon dikabari saat selesai. Kesiapan produk dan keadaannya di tiap website terlihat di ClickPublish. [Panduan](docs/modul/clickpublish.md) |
 | 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
-| 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -192,7 +192,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Dokumen**<br><sub><code>clickerp_documents</code></sub> | Gudang dokumen, versi, hak akses, gabung/pisah PDF | [Baca](docs/modul/produktivitas.md#dokumen) |
 | **Spreadsheet**<br><sub><code>clickerp_spreadsheet</code></sub> | Lembar kerja yang terhubung ke data ClickERP | [Baca](docs/modul/produktivitas.md#spreadsheet) |
 | **Tanda Tangan Elektronik**<br><sub><code>clickerp_sign</code></sub> | Penandatangan berurutan, OTP, dan jejak audit | [Baca](docs/modul/produktivitas.md#tanda-tangan-elektronik) |
-| **Persetujuan**<br><sub><code>clickerp_approvals</code></sub> | Permintaan dan gerbang persetujuan transaksi | [Baca](docs/modul/produktivitas.md#persetujuan) |
+| **Persetujuan**<br><sub><code>clickerp_approvals</code></sub> | Permintaan dan gerbang persetujuan transaksi, dan angka yang bisa dibetulkan penyetujunya | [Baca](docs/modul/produktivitas.md#persetujuan) |
 | **Knowledge**<br><sub><code>clickerp_knowledge</code></sub> | Basis pengetahuan dengan artikel bersarang | [Baca](docs/modul/produktivitas.md#knowledge) |
 | **Planning**<br><sub><code>clickerp_planning</code></sub> | Jadwal shift karyawan dan material | [Baca](docs/modul/produktivitas.md#planning) |
 

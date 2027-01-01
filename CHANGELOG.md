@@ -8,12 +8,17 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `10.47 WIB` · **Penyetuju bisa membetulkan angkanya, lalu langsung menyetujui.** Berlaku untuk permintaan umum, order pembelian, pengembalian dana, dan pembayaran. Yang diminta tetap tercatat, dokumennya ikut berubah, dan pemohon dikabari. [Panduan](docs/modul/produktivitas.md#setujui-dengan-perubahan)
+- `10.47 WIB` · **Kasbon, koreksi absen, dan permintaan karyawan baru juga bisa dibetulkan penyetujunya.** Cuti yang tanggalnya diubah menunggu karyawannya menerima. [Panduan](docs/modul/sdm.md#setujui-dengan-perubahan)
+- `10.47 WIB` · **Penyetuju bisa menunda sebagian pembayaran dalam satu batch.** Yang lain tetap berjalan, dan yang ditunda kembali menunggu. [Panduan](docs/modul/produktivitas.md#setujui-dengan-perubahan)
+- `10.47 WIB` · **Semua perubahan penyetuju terkumpul di satu daftar.** Siapa mengubah apa, dari berapa menjadi berapa, ada di Persetujuan ▸ Pelaporan. [Panduan](docs/modul/produktivitas.md#setujui-dengan-perubahan)
 - `10.37 WIB` · **Surat penawaran mengikuti bahasa pelanggan.** Judul, label, tanggal, dan terbilangnya berbahasa Indonesia, atau Inggris untuk pelanggan asing. Sales tidak memilih apa pun. Syarat dan Ketentuan serta Catatan punya isian Inggris sendiri. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - `00.36 WIB` · **Profil perusahaan: isi pengaturan sekaligus dari satu berkas.** Perubahannya tampil dulu sebagai sekarang dan menjadi, lalu diterapkan per bagian dengan hak Anda sendiri. Setiap bagian bisa dikembalikan. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
 - `00.36 WIB` · **Pengaturan yang sudah jadi bisa disimpan sebagai profil.** Tanpa logo, kata sandi, dan penggajian. Ada juga contoh untuk distributor alat ukur. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
 
 **Perbaikan**
 
+- `10.47 WIB` · **Permintaan persetujuan baru bisa disimpan lagi dari formulirnya.** Sejak Kendali Penjualan terpasang, menyimpannya menampilkan pesan galat.
 - `10.37 WIB` · **Judul email penawaran berbahasa Indonesia.** Misalnya "Penawaran S00012 dari PT Contoh", sebelumnya masih memuat kata "Quotation". Judul yang sudah Anda ubah sendiri tetap.
 - `10.37 WIB` · **Email Ringkasan Berkala sepenuhnya beridentitas ClickERP dan perusahaan Anda.** Promosi aplikasi ponsel, gambar dari server luar, dan tips bawaannya dihilangkan. [Panduan](docs/modul/fondasi.md#merek-dan-tema)
 - `10.37 WIB` · **Ikon dan warna ClickERP tampil saat aplikasinya dipasang di ponsel.** Berlaku juga di halaman saat internet terputus. [Panduan](docs/modul/fondasi.md#merek-dan-tema)

@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Setujui dengan Perubahan
+
+- **`clickerp_approvals` 20.0.0.12.0:** mesin bersama. Yang diminta dibekukan saat diajukan, perubahan penyetuju dibandingkan, diperiksa arahnya, dicatat, dan dikabarkan. Aturannya per kategori: boleh mengubah atau tidak, dan langsung berlaku atau menunggu pemohon.
+- **Yang memakainya:** permintaan umum, order pembelian dan kenaikannya (`clickerp_roles`), pengembalian dana (`clickerp_money_control`), pembayaran dan batch (`clickerp_finance_control`), cuti, lembur, dan koreksi absen (`clickerp_hcm_time`), kasbon dan pengeluaran (`clickerp_hcm_payroll`), tambahan orang (`clickerp_hcm_growth`), harga khusus Inquiry (`clickerp_pi_pricing`), koreksi kinerja (`clickerp_performance`), dan PJ proyek pasar (`clickerp_market_project`).
+- **Diskon, syarat khusus, dan PJ pelanggan** sudah bisa diubah penyetujunya sejak dulu. Alurnya tetap; perubahannya kini ikut ke riwayat bersama.
+- **Pengaman:** hanya penyetuju yang sedang ditunggu, hanya isian yang didaftarkan, dan bawaannya hanya untuk mengurangi. Pemasok, penerima, rekening, dan mata uang tidak termasuk. Dokumen yang berubah sejak diajukan ditolak sebelum perubahannya diterapkan. Harga pembelian mengikuti haknya, dan AI tidak bisa mengubah angka yang sedang diputuskan.
+- **`clickerp_sale_control`:** permintaan persetujuan biasa bisa disimpan lagi dari formulirnya.
+- **Dirilis bersama:** bahasa surat penawaran (`clickerp_quotation`, `clickerp_payment_stage`) serta email ringkasan dan ikon ponsel (`clickerp_brand`).
+- **Pengujian:** 3.771 uji di 48 modul lulus pada hasil gabungan. Satu di antaranya sempat kehabisan waktu saat dua jalur uji berjalan bersamaan, dan lulus saat diulang sendiri. Alurnya dicoba di layar sebagai penyetuju dan pemohon.
+- **Belum selesai:** pembayaran dengan selisih yang dihapus hanya disetujui atau ditolak. Di harga khusus Inquiry, penyetuju mengubah harganya saja, belum jumlah minimumnya.
+- **Pemasangan:** cadangkan database, lalu `-u clickerp_approvals,clickerp_ai,clickerp_pi_core,clickerp_brand,clickerp_quotation,clickerp_payment_stage,clickerp_warranty`, dan mulai ulang server.
+
 # PR_TERAKHIR — Profil perusahaan
 
 - **`clickerp_setup` 20.0.0.2.0:** satu berkas mengisi pengaturan 43 bagian, dari identitas sampai keamanan masuk. Dibandingkan dulu, diterapkan per bagian atau sekaligus, dan bisa dikembalikan.

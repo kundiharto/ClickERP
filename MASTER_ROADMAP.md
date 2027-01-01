@@ -174,3 +174,18 @@ Perusahaan baru tahu apa yang masih kurang sebelum mulai memakai ClickERP, tanpa
 | 3 | Isi profil untuk perusahaan pertama, disimpan di luar repositori | Berikutnya |
 | 4 | Sambungan ke pemindahan data lama, dan gladi dengan data sungguhan | Menunggu cara pemindahannya dipilih |
 | 5 | Pindah ke server sungguhan | Menunggu tahap 4 |
+
+## 2027-01-01 — Setujui dengan Perubahan
+
+Penyetuju membetulkan angkanya lalu menyetujui, tanpa menolak dan menunggu diajukan ulang.
+
+| Tahap | Isi | Keadaan |
+|---|---|---|
+| 1 | Mesin bersama, permintaan umum, order pembelian, dan kenaikannya | Selesai |
+| 2 | Kasbon, koreksi absen, tambahan orang; catatan untuk cuti, lembur, dan pengeluaran | Selesai |
+| 3 | Pengembalian dana, pembayaran dan batch, harga khusus Inquiry, koreksi kinerja, PJ proyek pasar | Selesai |
+
+### Langkah berikutnya
+
+1. Batas wewenang per nominal untuk tiap penyetuju, sehingga kenaikan nilai bisa naik ke penyetuju berikutnya.
+2. Syarat jumlah minimum pada harga khusus Inquiry, seperti di pengajuan diskon.
