@@ -254,7 +254,7 @@ Satu penawaran dapat direvisi berkali-kali tanpa membuat penawaran baru. Nomorny
 
 **Batasan saat ini**
 
-- Judul dan label surat berbahasa Inggris.
+- Di surat berbahasa Inggris, nama barang, **Keterangan**, dan kalimat yang diketik sales sendiri tidak ikut diterjemahkan.
 - Kolom Disc.% hanya muncul bila ada baris yang berdiskon.
 - Penawaran lama tidak mendapat Format Nomor baru.
 - Nomor WhatsApp jalur resmi di luar 24 jam tetap memakai template resmi, bukan templat pribadi.
