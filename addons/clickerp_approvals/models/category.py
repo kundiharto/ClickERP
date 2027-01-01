@@ -3,6 +3,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from .adjust import EFFECTS, MODES
+
 REQ = [('required', 'Wajib'), ('optional', 'Opsional'), ('no', 'Tidak Ada')]
 
 
@@ -45,6 +47,9 @@ class ApprovalCategory(models.Model):
     approval_minimum = fields.Integer('Persetujuan Minimum', default=1, required=True, tracking=True)
     sequential = fields.Boolean('Berurutan', tracking=True, help='Approver diminta satu per satu menurut urutannya. Mati = semua diminta sekaligus.')
     allow_delegation = fields.Boolean('Boleh Didelegasikan', tracking=True, help='Approver yang berhalangan boleh menunjuk pengganti untuk satu permintaan. Penunjukannya tercatat.')
+    adjust_mode = fields.Selection(MODES, 'Penyetuju Boleh Mengubah', default='down', required=True, tracking=True,
+        help='Penyetuju membetulkan angka atau jenisnya lalu langsung menyetujui. Yang diminta tetap tercatat, dan pemohon dikabari.')
+    adjust_effect = fields.Selection(EFFECTS, 'Setelah Diubah', default='now', required=True, tracking=True)
     invalid_minimum = fields.Boolean(compute='_compute_invalid_minimum')
 
     request_count = fields.Integer(compute='_compute_counts')

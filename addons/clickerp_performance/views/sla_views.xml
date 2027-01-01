@@ -181,20 +181,23 @@
         <field name="arch" type="xml">
             <form edit="1">
                 <header>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <field name="adjust_changed" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide or adjust_changed"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or not adjust_changed"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <field name="adjust_html" nolabel="1" readonly="1" invisible="not adjust_changed"/>
                     <field name="can_decide" invisible="1"/>
                     <group>
                         <group>
                             <field name="instance_id" readonly="1" force_save="1" invisible="not instance_id"/>
                             <field name="snapshot_id" readonly="1" force_save="1" invisible="not snapshot_id"/>
                             <field name="kind" readonly="id or snapshot_id" force_save="1"/>
-                            <field name="excluded_hours" widget="float_time" invisible="kind != 'time'" required="kind == 'time'" readonly="id"/>
+                            <field name="excluded_hours" widget="float_time" invisible="kind != 'time'" required="kind == 'time'" readonly="id and not can_decide"/>
                             <field name="component" invisible="kind != 'snapshot'" required="kind == 'snapshot'" readonly="id"/>
-                            <field name="new_value" invisible="kind != 'snapshot'" readonly="id"/>
+                            <field name="new_value" invisible="kind != 'snapshot'" readonly="id and not can_decide"/>
                             <field name="reason" readonly="id" placeholder="Apa yang terjadi, dan buktinya di mana?"/>
                         </group>
                         <group invisible="not id">

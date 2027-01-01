@@ -18,7 +18,9 @@
             <form>
                 <header>
                     <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_adjust_accept" type="object" string="Terima Perubahan" class="btn-primary" invisible="not adjust_mine"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide or adjust_changed"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or not adjust_changed"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_pay" type="object" string="Bayarkan" class="btn-primary" groups="account.group_account_invoice" invisible="state != 'approved'"/>
                     <button name="action_deduct_all" type="object" string="Potong Semua Sisanya" groups="clickerp_payroll.group_payroll_user" invisible="state != 'paid'"/>
@@ -30,17 +32,30 @@
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not note"><field name="note" nolabel="1"/></div>
                     <field name="can_decide" invisible="1"/><field name="currency_id" invisible="1"/>
+                    <field name="adjust_changed" invisible="1"/><field name="adjust_mine" invisible="1"/><field name="adjust_waiting" invisible="1"/>
+                    <div class="alert alert-info" role="status" invisible="not adjust_waiting">
+                        <span invisible="adjust_mine">Disetujui dengan perubahan, menunggu pemohon menerimanya.</span>
+                        <span invisible="not adjust_mine">Disetujui dengan perubahan. Periksa bedanya, lalu klik “Terima Perubahan”.</span>
+                    </div>
+                    <p class="text-muted" invisible="not can_decide or adjust_changed">Kurang pas? Ubah langsung di sini, lalu setujui. Pemohon dikabari apa yang berubah.</p>
+                    <div class="mb-3" invisible="not adjust_changed">
+                        <field name="adjust_html" nolabel="1" readonly="1"/>
+                        <div class="d-flex gap-2 align-items-baseline mt-2">
+                            <label for="adjust_note" class="text-nowrap"/>
+                            <field name="adjust_note" class="flex-grow-1" readonly="not can_decide" placeholder="Boleh kosong"/>
+                        </div>
+                    </div>
                     <div class="oe_title" invisible="state == 'draft'"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
                             <field name="employee_id" readonly="state != 'draft'" options="{'no_create': True}"/>
-                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft' and not can_decide"/>
                             <field name="reason" readonly="state != 'draft'"/>
                             <field name="refuse_reason" invisible="not can_decide and not refuse_reason" readonly="not can_decide" placeholder="Diisi hanya bila ditolak"/>
                         </group>
                         <group>
-                            <field name="months" readonly="state != 'draft'"/>
-                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="months" readonly="state != 'draft' and not can_decide"/>
+                            <field name="date_start" readonly="state != 'draft' and not can_decide"/>
                             <field name="installment"/>
                             <field name="deducted" invisible="state not in ('paid', 'done')"/>
                             <field name="settled" invisible="not settled"/>

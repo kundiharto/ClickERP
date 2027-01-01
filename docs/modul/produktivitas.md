@@ -100,7 +100,7 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 **Cara memakai**
 
 1. Pilih kategori, isi data, lalu klik **Kirim**.
-2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**. Saat menolak, ia memilih atau menulis alasannya. Alasan itu dikirim ke pemohon, dan tampil di permintaan serta riwayat dokumennya.
+2. Penyetuju membuka daftar tinjauan, lalu **Setujui** atau **Tolak**. Angkanya kurang pas? Ubah langsung di permintaannya, lalu klik **Setujui dengan Perubahan**. Saat menolak, ia memilih atau menulis alasannya. Alasan itu dikirim ke pemohon, dan tampil di permintaan serta riwayat dokumennya.
 3. Berhalangan beberapa hari? Tunjuk rekan di **Persetujuan Saya ▸ Pengganti Penyetuju**, atau pilih di formulir cuti. Permintaan diteruskan selama tanggal itu, lalu kembali sendiri. Untuk satu permintaan saja, klik **Delegasikan**. Nama Anda tetap tercatat.
    Bila pengajunya sendiri penyetuju, permintaannya beralih ke atasannya menurut data karyawan. Atasan yang akunnya tidak aktif dilewati ke atasan berikutnya. Bila tidak punya atasan, ia memutuskan sendiri dan riwayatnya mencatat itu.
    Penyetuju yang akunnya sudah nonaktif juga digantikan atasannya, termasuk pada permintaan yang sedang menunggu. Bila tidak ada penggantinya, permintaan baru ditolak dengan nama yang harus diganti.
@@ -118,13 +118,40 @@ Dokumen, tanda tangan, persetujuan, pengetahuan, dan jadwal tim di satu tempat.
 - Penyetuju bersamaan atau berurutan, menurut kategorinya
 - Sembilan kategori siap pakai
 - Pengaju boleh menambah penyetuju sebelum mengirim, tetapi tidak dirinya sendiri. Penyetuju dari kategori yang terhapus ditambahkan kembali saat dikirim, dan tercatat di riwayatnya
-- Setelah dikirim, isi dan baris produknya terkunci. Untuk memperbaikinya, klik **Batalkan**, lalu **Kembali ke Draft**, dan kirim lagi
+- [Setujui dengan Perubahan](#setujui-dengan-perubahan): penyetuju membetulkan angkanya tanpa menolak dan menunggu diajukan ulang
+- Setelah dikirim, pemohon tidak bisa mengubah isi dan baris produknya. Untuk memperbaikinya, klik **Batalkan**, lalu **Kembali ke Draft**, dan kirim lagi
 - Setelah dikirim, daftar penyetuju hanya berubah lewat **Delegasikan**. Pada permintaan dari transaksi, isi dan daftarnya selalu mengikuti transaksinya
 - Permintaan penawaran pembelian dibuat otomatis
 - Perubahan batas gerbang, status aktifnya, dan daftar penyetuju tercatat di riwayat **Kategori Persetujuan** beserta pengubahnya, dan para penyetujunya dikabari
 
+### Setujui dengan Perubahan
+
+Penyetuju mengganti angka atau jenisnya di permintaan yang sedang ia putuskan, lalu menyetujui. Yang diminta tetap terbaca di sebelahnya, dokumennya ikut berubah, dan pemohon dikabari apa yang berubah.
+
+| Jenis | Yang bisa diubah penyetuju |
+|---|---|
+| Permintaan umum | Nominal, jumlah, tanggal, periode, lokasi, barang dan jumlahnya, isian tambahan |
+| Order pembelian | Jumlah tiap barang, barang yang dikeluarkan (jumlah 0), harga satuan, tanggal tiba |
+| Ajukan Kenaikan | Nilai tertingginya |
+| Pengembalian dana | Nominal |
+| Pembayaran | Nominal, sehingga tagihannya terbayar sebagian |
+| Batch pembayaran | Pembayaran yang ditunda |
+| Kasbon, koreksi absen, tambahan orang, cuti, lembur, pengeluaran | Lihat [SDM](sdm.md#setujui-dengan-perubahan) |
+| Diskon, syarat khusus, harga khusus Inquiry, PJ pelanggan, PJ proyek, koreksi kinerja | Di layar pengajuannya sendiri, kolom **Disetujui** atau **Ditetapkan** |
+
+- **Aturannya per kategori**, di tab **Approver** pada Kategori Persetujuan. **Penyetuju Boleh Mengubah**: tidak, hanya mengurangi atau mengganti jenis (bawaan), atau juga menambah. Kenaikan wajib beralasan.
+- **Setelah Diubah**: langsung berlaku (bawaan), atau menunggu pemohon mengklik **Terima Perubahan**.
+- **Beberapa penyetuju:** nilai yang turun tidak membatalkan persetujuan sebelumnya. Bila sesudahnya nilainya naik atau jenisnya berganti, yang sudah menyetujui ditanya lagi.
+- **Tidak pernah bisa diubah dari persetujuan:** pemasok, penerima uang, rekening, mata uang, dan kategorinya.
+- Dokumen yang diubah orang lain selagi menunggu tidak ditimpa; penyetuju diberi tahu supaya diajukan ulang.
+- Harga yang diturunkan berlaku sebagai batas. Bila pemasok tidak setuju dan harganya dikembalikan, persetujuannya gugur.
+- Semua perubahan terkumpul di **Persetujuan ▸ Pelaporan ▸ Perubahan Penyetuju**.
+- Jurnal manual, nota kredit, penghapusan piutang, gaji, hak akhir, masa PPN, dan pengecualian tagihan tetap hanya disetujui atau ditolak: penyetuju yang menulis angkanya sendiri berarti tidak ada orang kedua yang memeriksa.
+
 **Batasan saat ini**
 
+- Permintaan dari transaksi yang dikirim sebelum pembaruan ini tetap bisa disetujui atau ditolak, tetapi belum punya kolom Disetujui.
+- Pembayaran dengan selisih yang dihapus hanya disetujui atau ditolak, karena jurnalnya sudah terbentuk.
 - Gerbang persetujuan nonaktif sampai diatur.
 - Pemasok dan mata uang order pembelian yang sudah dikonfirmasi dan nilainya di atas batas tidak bisa diganti. Batalkan ordernya, lalu buat yang baru.
 - Order pembelian di atas batas yang disetujui sebelum 26 Desember 2026 perlu diajukan lagi bila nilainya dinaikkan.

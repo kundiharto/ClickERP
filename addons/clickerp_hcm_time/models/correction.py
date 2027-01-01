@@ -119,7 +119,8 @@ class HcmAttendanceCorrection(models.Model):
         if not self.env.su:
             if {'state', 'decided_by_id', 'attendance_id', 'before', 'approver_id'} & set(vals):
                 raise UserError(self.env._('Keputusan koreksi diubah lewat tombolnya.'))
-            if {'employee_id', 'date', 'hour_in', 'hour_out', 'reason'} & set(vals) and self.filtered(lambda r: r.state != 'draft'):
+            locked = {'employee_id', 'date', 'hour_in', 'hour_out', 'reason'} & set(vals)
+            if locked and self.filtered(lambda r: r.state != 'draft' and not (locked <= set(r._adjust_names) and r._adjust_open())):
                 raise UserError(self.env._('Koreksi yang sudah diajukan tidak bisa diubah. Tarik dulu ke draf bila perlu.'))
         return super().write(vals)
 
@@ -154,6 +155,7 @@ class HcmAttendanceCorrection(models.Model):
         for rec in self.filtered(lambda r: r.state == 'draft'):
             rec._check_date()
             rec.sudo().write({'state': 'submitted', 'refuse_reason': False})
+            rec._adjust_freeze()
             receiver = self.env['clickerp.approval.delegation']._resolve(rec.approver_id)[0] if rec.approver_id else rec.approver_id
             if receiver and receiver != rec.employee_id.sudo().user_id:
                 rec.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=receiver.id, summary=self.env._('Putuskan koreksi absen %s', rec.employee_id.name))
@@ -173,6 +175,9 @@ class HcmAttendanceCorrection(models.Model):
             rec.lock_for_update()
             rec._check_may_decide()
             rec._check_date()
+            if rec._adjust_pause():
+                continue
+            changed = rec._adjust_diff()
             rows, (start, stop) = rec._rows(), rec._interval()
             before, Attendance = rec._text(rows), self.env['hr.attendance'].sudo()
             row = rows._hcm_spans()[0][0] if rows else rows
@@ -188,7 +193,8 @@ class HcmAttendanceCorrection(models.Model):
             rec.write({'state': 'approved', 'decided_by_id': self.env.uid, 'attendance_id': row.id, 'before': before})
             row.message_post(body=self.env._('Dikoreksi menjadi %(start)s–%(stop)s, disetujui %(user)s. Sebelumnya: %(before)s. Alasan: %(reason)s', start=clock(rec.hour_in), stop=clock(rec.hour_out),
                                              user=self.env.user.name, before=before, reason=rec.reason))
-            rec._close(self.env._('Koreksi absen Anda untuk %s disetujui.', format_date(self.env, rec.date)))
+            rec._adjust_done() if changed else None
+            rec._close(False if changed else self.env._('Koreksi absen Anda untuk %s disetujui.', format_date(self.env, rec.date)))
             rec._mark_drafts()
         self.env['hcm.attendance.issue'].sudo()._sync(self.sudo().company_id)
         return True
@@ -215,7 +221,7 @@ class HcmAttendanceCorrection(models.Model):
     def _close(self, text):
         self.activity_unlink(['mail.mail_activity_data_todo'])
         user = self.employee_id.user_id
-        if user and user != self.env.user:
+        if text and user and user != self.env.user:
             self.message_notify(partner_ids=user.partner_id.ids, body=text, subject=self.display_name)
 
     def _mark_drafts(self):

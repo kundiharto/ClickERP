@@ -22,3 +22,10 @@ access_approval_refuse,approval.refuse,clickerp.approval.refuse,base.group_user,
 access_delegation_own,approval.delegation.own,clickerp.approval.delegation,base.group_user,crud,"[('user_id', '=', user.id)]"
 access_delegation_substitute,approval.delegation.substitute,clickerp.approval.delegation,base.group_user,r,"[('substitute_id', '=', user.id)]"
 access_delegation_manager,approval.delegation.manager,clickerp.approval.delegation,group_approval_manager,crud,
+access_item_user,approval.item.user,clickerp.approval.item,base.group_user,ru,"['|', ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', '=', user.id)]"
+access_item_officer,approval.item.officer,clickerp.approval.item,group_approval_user,ru,
+access_item_company,approval.item.company,clickerp.approval.item,,crud,"[('request_id.company_id', 'in', company_ids)]"
+access_change_own,approval.change.own,clickerp.approval.change,base.group_user,r,"['|', ('user_id', '=', user.id), ('owner_id', '=', user.id)]"
+access_change_officer,approval.change.officer,clickerp.approval.change,group_approval_user,r,"[('private', '=', False)]"
+access_change_manager,approval.change.manager,clickerp.approval.change,group_approval_manager,r,
+access_change_company,approval.change.company,clickerp.approval.change,,crud,"[('company_id', 'in', [*company_ids, False])]"

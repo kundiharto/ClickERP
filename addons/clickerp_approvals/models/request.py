@@ -3,6 +3,8 @@ from odoo.exceptions import AccessError, LockError, UserError
 
 from odoo.addons.clickerp_guide.navigation import guide_error
 
+from .adjust import term
+
 STATES = [('new', 'Baru'), ('pending', 'Terkirim'), ('approved', 'Disetujui'),
           ('refused', 'Ditolak'), ('cancel', 'Dibatalkan')]
 APPROVER_STATUS = [('new', 'Baru'), ('pending', 'Untuk Disetujui'), ('approved', 'Disetujui'),
@@ -12,6 +14,10 @@ TODO = 'clickerp_approvals.mail_activity_data_approval'
 BUSINESS_FIELDS = {'name', 'category_id', 'request_owner_id', 'company_id', 'partner_id', 'date', 'date_start', 'date_end', 'quantity', 'amount',
                    'reference', 'location', 'reason', 'request_properties', 'product_line_ids', 'approver_ids'}
 # isi yang berasal dari transaksinya, jadi tidak pernah diubah tangan
+# yang boleh dibetulkan penyetuju selagi menunggu keputusannya, beserta aturan kategorinya: isian yang tidak ditampilkan kategorinya tidak bisa diubah diam-diam
+ADJUST_RULES = {'amount': 'has_amount', 'quantity': 'has_quantity', 'date': 'has_date', 'date_start': 'has_period', 'date_end': 'has_period', 'location': 'has_location',
+                'product_line_ids': 'has_item', 'request_properties': None}
+ADJUST_FIELDS = set(ADJUST_RULES)
 LINKED_FIELDS = {'name', 'category_id', 'request_owner_id', 'company_id', 'partner_id', 'amount', 'reference', 'product_line_ids', 'approver_ids'}
 
 
@@ -50,7 +56,7 @@ class DecisionLock(models.AbstractModel):
 class ApprovalRequest(models.Model):
     _name = 'clickerp.approval.request'
     _description = 'Permintaan Persetujuan'
-    _inherit = ['clickerp.approval.lock', 'mail.thread', 'mail.activity.mixin']
+    _inherit = ['clickerp.approval.lock', 'clickerp.approval.adjust', 'mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
 
     # `approval_minimum` tidak punya nilai awal yang sah dari luar: selalu dihitung dari kategori
@@ -105,6 +111,10 @@ class ApprovalRequest(models.Model):
     res_id = fields.Many2oneReference('Rekaman Terkait', model_field='res_model', copy=False, readonly=True)
     record_snapshot = fields.Json('Isi Saat Diajukan', copy=False, readonly=True)   # diisi sistem; pembanding bila transaksinya diubah
 
+    item_ids = fields.One2many('clickerp.approval.item', 'request_id', 'Yang Disetujui', copy=False)
+    item_kind = fields.Char(compute='_compute_item_kind')
+    can_adjust = fields.Boolean(compute='_compute_can_adjust')
+
     # ------------------------------------------------------------------ compute
     @api.depends('category_id', 'request_owner_id')
     def _compute_approver_ids(self):
@@ -152,6 +162,137 @@ class ApprovalRequest(models.Model):
         for rec in self:
             rec.attachment_count = counts.get(rec.id, 0)
 
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    @api.depends('item_ids.kind')
+    def _compute_item_kind(self):
+        for rec in self:
+            rec.item_kind = rec.item_ids[:1].kind or False
+
+    @api.depends_context('uid')
+    @api.depends('approver_ids.status', 'state', 'category_id.adjust_mode', 'item_ids')
+    def _compute_can_adjust(self):
+        for rec in self:
+            rec.can_adjust = rec.can_approve and rec.category_id.adjust_mode != 'no' and (not rec.res_model or bool(rec.item_ids))
+
+    def _adjust_depends(self):
+        return ['amount', 'quantity', 'date', 'date_start', 'date_end', 'location', 'request_properties', 'product_line_ids.product_id', 'product_line_ids.description',
+                'product_line_ids.quantity', 'product_line_ids.uom_id', 'item_ids.ok_qty', 'item_ids.ok_price', 'item_ids.ok_date', 'item_ids.ok_amount', 'item_ids.keep']
+
+    def _adjust_terms(self):
+        self.ensure_one()
+        _, env, category, out = self.env._, self.env, self.category_id, {}
+        if self.res_model:
+            for item in self.sudo().item_ids:
+                out.update(item._terms())
+            return out
+        shown = lambda name: category[name] != 'no'
+        if shown('has_amount'):
+            out['amount'] = term(env, _('Nominal'), self.amount, 'amount', currency=self.company_id.currency_id)
+        if shown('has_quantity'):
+            out['quantity'] = term(env, _('Jumlah'), self.quantity, 'number')
+        if shown('has_date'):
+            out['date'] = term(env, _('Tanggal'), self.date, 'date')
+        if shown('has_period'):
+            out['date_start'], out['date_end'] = term(env, _('Mulai'), self.date_start, 'date'), term(env, _('Selesai'), self.date_end, 'date')
+        if shown('has_location'):
+            out['location'] = term(env, _('Lokasi'), (self.location or '').strip())
+        if shown('has_item'):
+            for line in self.product_line_ids:
+                key = f'line{line._origin.id or line.id}'
+                name = line.description or line.product_id.display_name or '-'
+                base = line.product_id.uom_id or line.uom_id
+                quantity = line.uom_id._compute_quantity(line.quantity, base, round=False) if line.uom_id and base and line.uom_id != base else line.quantity
+                out[key] = term(env, _('Barang'), [line.product_id.id, line.description or ''], text=name)
+                out[key + 'q'] = term(env, _('Jumlah %s', name), quantity, 'number', unit=base.name or '')
+        values = self.request_properties or {}
+        for definition in category.request_properties_definition or []:
+            kind, label, value = definition['type'], definition.get('string') or definition['name'], values.get(definition['name'])
+            if kind in ('separator', 'html', 'signature'):
+                continue
+            if kind in ('integer', 'float', 'monetary'):
+                out['prop' + definition['name']] = term(env, label, value, 'number')
+            else:
+                value, text = self._adjust_property(definition, value)
+                out['prop' + definition['name']] = term(env, label, value, text=text)
+        return out
+
+    def _adjust_property(self, definition, value):
+        """(nilai yang bisa dibandingkan, tulisannya) satu isian tambahan."""
+        if isinstance(value, models.BaseModel):
+            return value.ids, ', '.join(value.sudo().mapped('display_name')) or '-'
+        if definition['type'] == 'boolean':
+            return bool(value), self.env._('ya') if value else self.env._('tidak')
+        if definition['type'] == 'selection':
+            return value, dict(definition.get('selection') or []).get(value) or '-'
+        if definition['type'] == 'tags':
+            names = {tag[0]: tag[1] for tag in definition.get('tags') or []}
+            return list(value or []), ', '.join(names.get(tag, tag) for tag in value or []) or '-'
+        return (value.isoformat() if hasattr(value, 'isoformat') else value), None if hasattr(value, 'isoformat') else str(value) if value else '-'
+
+    def _adjust_names(self):
+        self.ensure_one()
+        category = self.sudo().category_id
+        return {name for name, rule in ADJUST_RULES.items() if (category[rule] != 'no' if rule else category.request_properties_definition)}
+
+    def _adjust_decider(self):
+        self.ensure_one()
+        return self.state == 'pending' and bool(self._my_lines(['pending']))
+
+    def _adjust_mode(self):
+        return self.sudo().category_id.adjust_mode
+
+    def _adjust_effect(self):
+        return self.sudo().category_id.adjust_effect
+
+    def _adjust_owner(self):
+        return self.sudo().request_owner_id.sudo(False)
+
+    def _adjust_accept(self):
+        self.sudo()._finish('approved')
+
+    def _adjust_ask_again(self, mine):
+        """Yang sudah menyetujui ditanya lagi bila sesudah itu nilainya naik atau jenisnya berganti. Nilai yang turun tetap tercakup keputusannya."""
+        self.ensure_one()
+        again = self.approver_ids.browse()
+        for line in self.approver_ids.filtered(lambda a: a.status == 'approved') - mine:
+            if line.approved_terms and any(change['move'] != 'down' for change in self._adjust_diff(line.approved_terms)):
+                again |= line
+        if not again:
+            return
+        again.write({'status': 'pending', 'asked_at': fields.Datetime.now()})
+        names = ', '.join(again.user_id.mapped('name'))
+        self.message_post(body=self.env._('Isinya diubah sesudah %s menyetujui, jadi keputusannya diminta lagi.', names))
+        for line in again:
+            self.activity_schedule(TODO, user_id=line.user_id.id, summary=self.env._('Tinjau lagi, isinya berubah: %s', self.name or self.category_id.name))
+
+    def _adjust_apply(self, record):
+        """Terapkan yang disetujui ke transaksinya, lalu catat isi barunya sebagai yang disetujui."""
+        self.ensure_one()
+        record._approval_adjust_apply(self)
+        content = record._approval_content() if hasattr(record, '_approval_content') else None
+        if content is not None and self.record_snapshot:
+            kept = {name: value for name, value in self.record_snapshot.items() if name not in content}
+            self.record_snapshot = record._approval_adjust_content(self, {**kept, **content})
+        gate = record._approval_gate() if hasattr(record, '_approval_gate') else None
+        if gate and self.category_id.has_amount != 'no':
+            self.amount = record._approval_adjust_amount(self, gate)
+
+    def _adjust_restore(self):
+        """Kembali ke draf: isinya kembali seperti yang diminta, bukan seperti yang sempat diubah penyetuju."""
+        for rec in self:
+            asked = rec.adjust_asked or {}
+            if asked and not rec.res_model and rec._adjust_diff():
+                simple = ('amount', 'quantity', 'date', 'date_start', 'date_end', 'location')
+                rec.write({name: fields.Datetime.to_datetime(asked[name]['value']) if name.startswith('date') and asked[name]['value'] else asked[name]['value']
+                           for name in simple if name in asked})
+                for line in rec.product_line_ids:
+                    if f'line{line.id}' in asked:
+                        product, description = asked[f'line{line.id}']['value']
+                        line.product_id = product
+                        base = line.product_id.uom_id or line.uom_id
+                        line.write({'description': description, 'uom_id': base.id, 'quantity': asked[f'line{line.id}q']['value']})
+            rec.write({'adjust_asked': False, 'adjust_waiting': False, 'adjust_accepted': False, 'adjust_note': False, 'adjust_by_id': False})
+
     # ------------------------------------------------------------------ CRUD
     @api.model
     def default_get(self, fields):
@@ -172,24 +313,30 @@ class ApprovalRequest(models.Model):
 
     def write(self, vals):
         if not self.env.su and BUSINESS_FIELDS & set(vals):
-            self._check_content_editable(linked=bool(LINKED_FIELDS & set(vals)))
+            self._check_content_editable(linked=bool(LINKED_FIELDS & set(vals)), names=BUSINESS_FIELDS & set(vals))
         for rec in self:
             if rec.state not in ('new',) and ({'category_id', 'request_owner_id'} & set(vals)):
                 raise UserError(self.env._('Kategori dan pemilik tidak dapat diubah setelah dikirim.'))
-        return super().write(vals)
+        result = super().write(vals)
+        if not self.env.su and ADJUST_FIELDS & set(vals):
+            self.filtered(lambda rec: rec.state == 'pending')._adjust_check()
+        return result
 
     def unlink(self):
         if any(r.state == 'approved' for r in self):
             raise UserError(self.env._('Permintaan yang sudah disetujui tidak dapat dihapus, hanya diarsipkan.'))
         return super().unlink()
 
-    def _check_content_editable(self, linked=True):
+    def _check_content_editable(self, linked=True, names=None):
         """Isi, baris produk, dan penyetuju hanya disusun pemiliknya (atau petugas) sebelum dikirim, supaya yang diputuskan sama dengan yang diajukan.
-        `linked`: perubahannya menyentuh bagian yang ditentukan transaksinya."""
+        `linked`: perubahannya menyentuh bagian yang ditentukan transaksinya. `names`: isian yang diubah; yang boleh dibetulkan penyetuju dilewatkan
+        selama keputusannya ditunggu."""
         if self.env.su:
             return
         officer = self.env.user.has_group('clickerp_approvals.group_approval_user')
         for rec in self:
+            if names and names <= rec._adjust_names() and not rec.res_model and rec._adjust_open():
+                continue
             if not officer and self.env.user not in rec.request_owner_id | rec.create_uid:
                 raise AccessError(self.env._('Hanya pemilik permintaan yang dapat mengubahnya.'))
             if linked and rec.res_model:
@@ -277,7 +424,8 @@ class ApprovalRequest(models.Model):
             required_ok = all(a.status == 'approved' for a in lines if a.required)
             minimum = min(rec.approval_minimum, len(lines))
             if required_ok and len(lines.filtered(lambda a: a.status == 'approved')) >= minimum:
-                rec._finish('approved')
+                if not rec._adjust_hold():
+                    rec._finish('approved')
             else:
                 rec._ask_next()
 
@@ -296,10 +444,13 @@ class ApprovalRequest(models.Model):
         self.state = state
         self._clear_activities()
         record = self._linked_record()
+        changed = state == 'approved' and self._adjust_diff()
+        if changed and record is not None:
+            self._adjust_apply(record)
         if record is not None and hasattr(record, '_clickerp_on_approval'):
             record._clickerp_on_approval(self, state)
         if state == 'approved':
-            self.message_post(body=self.env._('Permintaan disetujui.'))
+            self._adjust_done() if changed else self.message_post(body=self.env._('Permintaan disetujui.'))
             self._on_approved()
         else:
             self.message_post(body=self.env._('Permintaan ditolak. Alasan: %s', self.refuse_reason) if self.refuse_reason else self.env._('Permintaan ditolak.'),
@@ -336,7 +487,7 @@ class ApprovalRequest(models.Model):
             lines = [(0, 0, {
                 'product_id': l.product_id.id, 'name': l.description or l.product_id.display_name,
                 'product_qty': l.quantity, 'uom_id': (l.uom_id or l.product_id.uom_id).id,
-            }) for l in self.product_line_ids if l.product_id]
+            }) for l in self.product_line_ids if l.product_id and l.quantity]
             rfq = self.env['purchase.order'].sudo().create({
                 'partner_id': self.partner_id.id, 'origin': self.name,
                 'company_id': self.company_id.id, 'order_line': lines,
@@ -355,7 +506,8 @@ class ApprovalRequest(models.Model):
         self._note_own_decision()
         self.mapped('approval_minimum')     # hanya dihitung selagi Baru; permintaan yang dibuat dan dikirim sekaligus belum sempat dihitung
         for rec in self.sudo():
-            rec.approver_ids.write({'status': 'new'})
+            rec.approver_ids.write({'status': 'new', 'approved_terms': False})
+            rec._adjust_freeze()
             rec.state = 'pending'
             rec._ask_next()
         return True
@@ -381,7 +533,9 @@ class ApprovalRequest(models.Model):
             lines = rec._my_lines(['pending'])
             if not lines:
                 raise UserError(self.env._('Anda bukan approver yang menunggu pada permintaan ini.'))
-            lines.sudo().write({'status': 'approved'})
+            rec._adjust_check(final=True)
+            lines.sudo().write({'status': 'approved', 'approved_terms': rec._adjust_terms()})
+            rec.sudo()._adjust_ask_again(lines)
             rec.with_context(approval_skip_activity=True).activity_feedback([TODO], user_id=self.env.uid)
             rec.sudo()._update_state()
         return True
@@ -423,6 +577,9 @@ class ApprovalRequest(models.Model):
             if rec.state == 'refused':
                 rec.sudo().write({'state': 'pending', 'refuse_reason': False})
             lines.sudo().write({'status': 'pending', 'asked_at': fields.Datetime.now()})
+            if rec.sudo().adjust_waiting:
+                rec._adjust_close_activity()
+                rec.sudo().adjust_waiting = False
             if rec.category_id.sequential:   # yang sesudahnya kembali menunggu giliran
                 later = rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending' and a not in lines and (a.sequence, a.id) > (lines[0].sequence, lines[0].id))
                 later.write({'status': 'new'})
@@ -440,15 +597,17 @@ class ApprovalRequest(models.Model):
             if rec.request_owner_id != self.env.user and not rec.is_officer:
                 raise AccessError(self.env._('Hanya pemilik atau petugas yang dapat membatalkan.'))
             rec.sudo().approver_ids.write({'status': 'cancel'})
+            rec._adjust_close_activity()
             rec.sudo()._clear_activities()
-            rec.sudo().state = 'cancel'
+            rec.sudo().write({'state': 'cancel', 'adjust_waiting': False})
         return True
 
     def action_draft(self):
         for rec in self:
             if rec.state not in ('cancel', 'refused'):
                 raise UserError(self.env._('Hanya permintaan dibatalkan atau ditolak yang dapat dikembalikan ke draf.'))
-            rec.sudo().approver_ids.write({'status': 'new'})
+            rec.sudo().approver_ids.write({'status': 'new', 'approved_terms': False})
+            rec.sudo()._adjust_restore()
             rec.sudo().write({'state': 'new', 'forced': False, 'refuse_reason': False})
         return True
 
@@ -462,6 +621,8 @@ class ApprovalRequest(models.Model):
             above = self.env['clickerp.approval.category']._superiors(self.env.user, rec.company_id) if self.env.user in rec._applicants() else None
             if above:
                 raise UserError(self.env._('Permintaan Anda sendiri diputuskan atasan Anda, %s, jadi tidak bisa disetujui paksa.', above[:1].name))
+            if rec._adjust_diff():
+                raise UserError(self.env._('Isinya sudah diubah penyetuju, jadi tidak bisa disetujui paksa. Minta penyetuju yang mengubahnya memutuskan.'))
             rec.sudo().forced = True
             rec.sudo().approver_ids.filtered(lambda a: a.status == 'pending').write({'status': 'approved'})
             rec.sudo()._finish('approved')
@@ -484,7 +645,7 @@ class ApprovalApprover(models.Model):
     _inherit = ['clickerp.approval.lock']
     _order = 'sequence, id'
 
-    _system_fields = {'status': 'new', 'delegated_by_id': False, 'asked_at': False}
+    _system_fields = {'status': 'new', 'delegated_by_id': False, 'asked_at': False, 'approved_terms': None}
 
     request_id = fields.Many2one('clickerp.approval.request', required=True, ondelete='cascade', index=True)
     sequence = fields.Integer(default=10)
@@ -493,6 +654,7 @@ class ApprovalApprover(models.Model):
     required = fields.Boolean('Wajib')
     delegated_by_id = fields.Many2one('res.users', 'Mewakili', readonly=True, copy=False)
     asked_at = fields.Datetime('Diminta Sejak', readonly=True, copy=False, help='Saat permintaan ini mulai menunggu keputusan penyetuju ini.')
+    approved_terms = fields.Json(readonly=True, copy=False, groups='base.group_system')      # isi yang ia setujui, pembanding bila penyetuju lain mengubahnya sesudah itu
     company_id = fields.Many2one(related='request_id.company_id', store=True)
 
     _unique_user = models.Constraint('unique(request_id, user_id)', 'Pengguna ini sudah menjadi approver permintaan.')
@@ -612,10 +774,15 @@ class ApprovalProductLine(models.Model):
         return lines
 
     def write(self, vals):
-        self.request_id._check_content_editable()
+        adjusting = set(vals) <= {'product_id', 'description', 'quantity', 'uom_id'}
+        self.request_id._check_content_editable(names={'product_line_ids'} if adjusting else None)
+        if not self.env.su and vals.get('quantity', 0) < 0:
+            raise UserError(self.env._('Jumlahnya tidak boleh negatif.'))
         res = super().write(vals)
         if 'request_id' in vals:   # juga permintaan tujuannya
             self.request_id._check_content_editable()
+        if not self.env.su:
+            self.request_id.filtered(lambda request: request.state == 'pending')._adjust_check()
         return res
 
     def unlink(self):

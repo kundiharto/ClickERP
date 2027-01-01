@@ -38,6 +38,28 @@ class TestOverride(PricingCommon):
         order = self.quote(line.inquiry_id)
         self.assertEqual((order.order_line.price_unit, order.order_line.pi_price_override_id), (11.8 * M, override))
 
+    def test_approver_raises_the_price(self):
+        """Yang disetujui 12 jt, bukan 11,8 jt: harganya langsung masuk ke baris, dan 11,8 jt tidak tercakup."""
+        line = self.below(qty=2)
+        override = self.ask(line)
+        mine = override.with_user(self.approver)
+        for user, price in ((self.sales, 12 * M), (self.approver, 11 * M)):
+            with self.assertRaises(UserError), self.cr.savepoint():
+                override.with_user(user).ok_price = price
+        mine.ok_price = 12 * M
+        self.assertTrue(mine.changed)
+        self.assertEqual(override.gap_amount, 100_000)
+        self.assertAlmostEqual(override.projected_net_profit, (12 * M * 0.98 - 10 * M) * 2)
+        mine.decide('approve')
+        self.assertEqual((override.state, line.selected_unit_price, line.pricing_status), ('approved', 12 * M, 'approved_override'))
+        change = self.env['clickerp.approval.change'].search([('res_model', '=', 'pi.price.override'), ('res_id', '=', override.id)])
+        self.assertEqual((change.label, change.user_id, change.owner_id), ('Harga', self.approver, self.sales))
+        order = self.quote(line.inquiry_id)
+        self.assertEqual(order.order_line.price_unit, 12 * M)
+        self.assertTrue(order.order_line._pi_override_valid())
+        order.order_line.price_unit = 11.8 * M
+        self.assertFalse(order.order_line._pi_override_valid())
+
     def test_lowering_price_invalidates(self):
         line = self.below()
         override = self.ask(line)

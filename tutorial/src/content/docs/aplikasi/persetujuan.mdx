@@ -50,7 +50,7 @@ Di tab **Opsi**, tentukan isian mana yang wajib untuk kategori itu, misalnya jum
    <Layar nama="persetujuan/03-permintaan" alt="Permintaan pengadaan pompa vakum senilai Rp 3.500.000 dengan tombol Kirim yang ditandai" />
 </Steps>
 
-Setelah dikirim, isinya tidak bisa diubah. Perkembangannya terlihat di **Persetujuan Saya ▸ Permintaan Saya**.
+Setelah dikirim, Fajar tidak bisa lagi mengubah isinya. Hanya Ratna yang bisa membetulkan angkanya saat memutuskan. Perkembangannya terlihat di **Persetujuan Saya ▸ Permintaan Saya**.
 
 ## Memberi keputusan
 
@@ -70,6 +70,27 @@ Setelah dikirim, isinya tidak bisa diubah. Perkembangannya terlihat di **Persetu
 </Hasil>
 
 Berubah pikiran sebelum semuanya selesai? Klik **Tarik Keputusan**.
+
+## Menyetujui dengan angka yang berbeda
+
+Fajar mengajukan satu permintaan lagi: 20 pasang sarung tangan kerja senilai Rp 900.000. Ratna setuju, tetapi 12 pasang dulu. Ia tidak perlu menolak dan menunggu Fajar mengajukan ulang.
+
+<Steps>
+1. Sebagai Ratna, buka permintaannya dari **Persetujuan untuk Ditinjau**.
+2. Ganti jumlahnya menjadi `12` dan nilainya menjadi `540000`. Yang diminta dan yang disetujui langsung tampil berdampingan (1).
+3. Tulis catatan bila perlu (2), lalu klik **Setujui dengan Perubahan** (3).
+
+   <Layar nama="persetujuan/06-dengan-perubahan" alt="Permintaan sarung tangan dengan jumlah dan nilai yang diubah Ratna, beserta tombol Setujui dengan Perubahan" />
+</Steps>
+
+Fajar langsung dikabari: diminta Rp 900.000, disetujui Rp 540.000. Yang tercatat tetap keduanya.
+
+Hal yang sama berlaku untuk permintaan dari aplikasi lain:
+
+- **Order pembelian:** tab **Yang Disetujui** memuat setiap barang. Ubah jumlahnya, atau isi 0 untuk mengeluarkannya. Order pembeliannya ikut berubah.
+- **Kasbon, cuti, lembur, dan koreksi absen:** ubah langsung di pengajuannya. Cuti yang tanggalnya diubah menunggu karyawannya mengklik **Terima Perubahan**.
+
+Sejak awal, penyetuju hanya boleh mengurangi atau mengganti jenisnya. Di tab **Approver** pada kategorinya, administrator bisa mengizinkan penambahan atau mematikan perubahan sama sekali. Pemasok, penerima uang, dan rekening tidak pernah bisa diubah dari sini.
 
 ## Kategori yang tersedia
 
@@ -96,6 +117,7 @@ Anda juga akan melihat kategori berawalan **PI**, **Diskon Penawaran**, dan **Pe
 |---|---|---|
 | Permintaan tidak bisa dikirim | Ada isian wajib yang kosong, atau kategorinya belum punya penyetuju | Baca pesannya. Bila soal penyetuju, minta administrator mengisinya |
 | Tombol **Setujui** tidak ada | Anda bukan penyetuju, atau sudah memutuskan | Lihat tab **Approver** |
+| Angka yang disetujui ditolak sistem | Nilainya lebih besar daripada yang diminta | Minta administrator mengizinkan penambahan di kategorinya, atau minta pemohon mengajukan ulang |
 | Salah isi setelah dikirim | Isian terkunci | Klik **Batalkan**, lalu **Kembali ke Draft** |
 
 ## Latihan
@@ -106,6 +128,15 @@ Fajar ingin meminjam tangga milik perusahaan selama dua hari. Kategori mana yang
 <summary>Cocokkan jawabannya</summary>
 
 **Pinjam Barang**. Barang dan periodenya wajib diisi.
+
+</details>
+
+Dimas mengajukan kasbon Rp 5.000.000, dan Ratna hanya ingin memberi Rp 3.000.000. Apa yang dilakukan Ratna?
+
+<details>
+<summary>Cocokkan jawabannya</summary>
+
+Ganti jumlahnya menjadi `3000000` di kasbon itu, lalu klik **Setujui dengan Perubahan**. Cicilannya mengikuti jumlah yang disetujui, dan Dimas dikabari.
 
 </details>
 

@@ -174,6 +174,7 @@ class CustomerTransfer(models.Model):
             raise UserError(self.env._('Anda PJ lama atau calon PJ-nya, jadi keputusannya harus diambil orang lain.'))
         if self.partner_id.sudo().user_id != self.old_owner_id:
             raise UserError(self.env._('PJ pelanggan ini sudah berganti sejak diajukan. Tolak pengajuan ini, lalu ajukan lagi bila perlu.'))
+        self.env['clickerp.approval.change']._log(self, [(self.env._('PJ Pelanggan'), self.new_owner_id.name, self.ok_owner_id.name, 'other')], actor, self.submitter_id, self.decision_note)
         self._run(actor, request)
 
     def _run(self, actor, request=None):

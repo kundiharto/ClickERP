@@ -96,6 +96,20 @@ class TestWorkload(HcmCase):
             request.with_user(self.hr_manager).action_approve()
         self.assertEqual(self.job.no_of_recruitment, 3)
 
+    def test_manpower_with_fewer_people(self):
+        request = self._request()
+        request.action_submit()
+        before, decider = self.job.no_of_recruitment, self.hr_manager
+        with self.assertRaises(UserError), self.cr.savepoint():
+            request.with_user(decider).count = 3
+        with self.assertRaises(UserError), self.cr.savepoint():
+            request.count = 1
+        request.with_user(decider).write({'count': 1, 'budget': 5_000_000})
+        request.with_user(decider).action_approve()
+        self.assertEqual((request.state, self.job.no_of_recruitment), ('approved', before + 1))
+        rows = self.env['clickerp.approval.change'].search([('res_model', '=', request._name), ('res_id', '=', request.id)])
+        self.assertEqual({row.label: row.move for row in rows}, {'Jumlah Orang': 'down', 'Biaya Sebulan per Orang': 'other'})
+
     def test_manpower_rejected(self):
         request = self._request()
         request.action_submit()

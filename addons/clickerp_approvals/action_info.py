@@ -5,7 +5,7 @@ GATED = ['clickerp.approval.mixin', 'hcm.severance', 'clickerp.sales.report', 'c
          'clickerp.bad.debt', 'account.batch.payment']
 
 describe(REQUEST, 'action_confirm', 'medium', 'Mengirim permintaan ini ke penyetuju untuk diputuskan.',
-         effects=['Penyetuju yang mendapat giliran menerima tugas meninjau.', 'Isinya tidak bisa diubah selama sudah dikirim.'],
+         effects=['Penyetuju yang mendapat giliran menerima tugas meninjau.', 'Sesudah dikirim, hanya penyetuju yang bisa membetulkan angkanya, dan Anda dikabari.'],
          undo='Klik “Batalkan”, lalu “Kembali ke Draft”.')
 describe(REQUEST, 'action_refuse', 'high', 'Menolak permintaan ini atas nama Anda.',
          effects=['Permintaannya berstatus Ditolak, tanpa menunggu penyetuju lain.', 'Pemohon diberi tahu, dan dokumen terkaitnya ikut dinyatakan ditolak.'],
@@ -21,6 +21,9 @@ describe(REQUEST, 'action_cancel', 'high', 'Membatalkan permintaan persetujuan i
          confirm='Ya, Batalkan Permintaan')
 describe(REQUEST, 'action_draft', 'medium', 'Mengembalikan permintaan ke draf supaya bisa diperbaiki.',
          effects=['Keputusan penyetuju sebelumnya dikosongkan.'], undo='Klik “Kirim” lagi.')
+describe('clickerp.approval.adjust', 'action_adjust_accept', 'medium', 'Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui.',
+         effects=['Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta.'],
+         undo='Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu.')
 describe('clickerp.approval.delegate', 'action_delegate', 'medium', 'Menyerahkan giliran menyetujui Anda kepada orang lain.',
          effects=['Penggantinya menerima tugas meninjau, dan tugas Anda dihapus.', 'Delegasi beserta alasannya dicatat di riwayat.'],
          undo='Hanya penggantinya yang bisa menyerahkannya kembali, lewat “Delegasikan”.')
@@ -69,6 +72,11 @@ def _(requests):
     env = requests.env
     waiting = requests.approver_ids.filtered(lambda line: line.status == 'pending').user_id - env.user
     lines = [env._('Diajukan oleh %s.', ', '.join(requests.request_owner_id.mapped('name')))]
+    for request in requests:
+        changes = request._adjust_diff()
+        lines += [env._('%(l)s: diminta %(a)s, disetujui %(b)s.', l=c['label'], a=c['old'], b=c['new']) for c in changes if not c['private']][:6]
+        if changes:
+            lines.append(env._('Pemohon dikabari apa yang berubah.'))
     if waiting:
         lines.append(env._('Masih menunggu keputusan: %s.', ', '.join(waiting.mapped('name')[:5])))
     return lines

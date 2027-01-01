@@ -4,9 +4,8 @@ from odoo.tests import Form, tagged
 from .test_wave2 import Common
 
 
-@tagged('post_install', '-at_install', 'clickerp_roles')
-class TestPurchaseRaise(Common):
-    """Batas persetujuan tetap berlaku setelah order dikonfirmasi: nilainya hanya naik bila sudah disetujui."""
+class PurchaseGate(Common):
+    """Order pembelian bergerbang Rp 1.000 dengan satu penyetuju."""
 
     @classmethod
     def setUpClass(cls):
@@ -52,6 +51,11 @@ class TestPurchaseRaise(Common):
             change()
         self.env.invalidate_all()
         self.assertEqual(po.amount_total, before)
+
+
+@tagged('post_install', '-at_install', 'clickerp_roles')
+class TestPurchaseRaise(PurchaseGate):
+    """Batas persetujuan tetap berlaku setelah order dikonfirmasi: nilainya hanya naik bila sudah disetujui."""
 
     # ------------------------------------------------------------------ ditahan
     def test_01_raise_above_the_limit(self):

@@ -3,7 +3,7 @@
     'summary': 'Pemeriksaan dua orang sebelum gaji dikunci, penemu kejanggalan, penjelasan angka slip, metode pajak, kasbon, batas pengeluaran, serta rekap setoran BPJS dan PPh 21',
     'description': 'Menambah kendali di sekeliling Payroll yang sudah ada: angka aturan diperiksa Keuangan, kejanggalan ditemukan sebelum gajian, hasilnya disetujui orang lain '
                    'lalu dikunci beserta potret datanya, dan setiap karyawan bisa membaca alasan di balik angka slipnya. Semua aturannya diatur di Kebijakan SDM.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.3.0',
     'category': 'Human Resources',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -19,6 +19,7 @@
         'views/payslip_run_views.xml',
         'views/snapshot_views.xml',
         'views/advance_views.xml',
+        'views/expense_views.xml',
         'views/deposit_views.xml',
         'views/menus.xml',
         'data/guide.xml',

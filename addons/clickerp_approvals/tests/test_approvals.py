@@ -110,7 +110,10 @@ class TestApprovals(TransactionCase):
             'group_ids': [(6, 0, [self.env.ref('base.group_user').id])]})
         self.assertNotIn(r, Req.with_user(outsider).search([]))
         with self.assertRaises(AccessError):
-            r.with_user(self.a1).write({'amount': 1})
+            r.with_user(outsider).write({'amount': 1})
+        for vals in ({'quantity': 1}, {'reference': 'x'}):      # tidak dipakai kategorinya, atau bukan untuk penyetuju
+            with self.assertRaises(AccessError):
+                r.with_user(self.a1).write(vals)
 
     def test_09_manager_approval_and_sequence(self):
         mgr_emp = self.env['hr.employee'].create({'name': 'Atasan', 'user_id': self.a1.id})

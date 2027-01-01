@@ -46,3 +46,16 @@ def _(matches):
 @asks_when('clickerp.market.match', 'action_link')
 def _(matches):
     return matches.kind == 'twin'
+
+
+HANDOVER = 'clickerp.market.handover'
+describe(HANDOVER, 'action_approve', 'high', 'Menyetujui pergantian PJ proyek dan langsung menerapkannya.',
+         effects=['PJ proyeknya menjadi orang di “PJ yang Ditetapkan”.', 'PJ lama tetap menjadi anggota proyek, dan semua pihak dikabari.'],
+         undo='Ganti lagi lewat “Ganti PJ” di proyeknya.', confirm='Ya, Ganti PJ Proyek')
+describe(HANDOVER, 'action_reject', 'medium', 'Menolak pergantian PJ proyek ini.', effects=['PJ-nya tetap, dan pengajunya dikabari.'], undo='Ajukan lagi lewat “Ganti PJ” di proyeknya.')
+
+
+@facts(HANDOVER, 'action_approve')
+def _(handovers):
+    env = handovers.env
+    return [env._('%(a)s → %(b)s, yang diusulkan %(c)s.', a=h.old_id.name or '-', b=h._owner().name, c=h.new_id.name) for h in handovers.sudo()[:3]]

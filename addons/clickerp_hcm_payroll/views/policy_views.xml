@@ -35,6 +35,8 @@
                             <field name="advance_months" invisible="not advance_on"/>
                             <field name="advance_journal_id" options="{'no_create': True}" invisible="not advance_on"/>
                             <field name="advance_account_id" options="{'no_create': True}" invisible="not advance_on"/>
+                            <field name="adjust_mode" widget="radio" invisible="not advance_on"/>
+                            <field name="adjust_confirm_advance" invisible="not advance_on or adjust_mode == 'no'"/>
                         </group>
                         <group string="Pengeluaran Karyawan" name="claim">
                             <field name="company_currency_id" invisible="1"/>
@@ -42,6 +44,7 @@
                             <field name="expense_receipt_from"/>
                             <field name="expense_over" widget="radio"/>
                             <field name="expense_twin" widget="radio"/>
+                            <field name="adjust_confirm_expense"/>
                             <button name="action_expense_types" type="object" string="Isi Batas per Jabatan" class="btn-secondary" colspan="2"/>
                         </group>
                     </group>

@@ -23,23 +23,38 @@
                 <header>
                     <field name="can_decide" invisible="1"/>
                     <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide"/>
+                    <button name="action_adjust_accept" type="object" string="Terima Perubahan" class="btn-primary" invisible="not adjust_mine"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide or adjust_changed"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or not adjust_changed"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_withdraw" type="object" string="Tarik Kembali" invisible="state != 'submitted' or user_id != uid"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
                 </header>
                 <sheet>
+                    <field name="adjust_changed" invisible="1"/><field name="adjust_mine" invisible="1"/><field name="adjust_waiting" invisible="1"/>
+                    <div class="alert alert-info" role="status" invisible="not adjust_waiting">
+                        <span invisible="adjust_mine">Disetujui dengan perubahan, menunggu pemohon menerimanya.</span>
+                        <span invisible="not adjust_mine">Disetujui dengan perubahan. Periksa bedanya, lalu klik “Terima Perubahan”.</span>
+                    </div>
+                    <p class="text-muted" invisible="not can_decide or adjust_changed">Kurang pas? Ubah langsung di sini, lalu setujui. Pemohon dikabari apa yang berubah.</p>
+                    <div class="mb-3" invisible="not adjust_changed">
+                        <field name="adjust_html" nolabel="1" readonly="1"/>
+                        <div class="d-flex gap-2 align-items-baseline mt-2">
+                            <label for="adjust_note" class="text-nowrap"/>
+                            <field name="adjust_note" class="flex-grow-1" readonly="not can_decide" placeholder="Boleh kosong"/>
+                        </div>
+                    </div>
                     <group>
                         <group>
-                            <field name="job_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="job_id" readonly="state != 'draft' and not can_decide" options="{'no_create': True}"/>
                             <field name="department_id" readonly="state != 'draft'" options="{'no_create': True}"/>
-                            <field name="count" readonly="state != 'draft'"/>
+                            <field name="count" readonly="state != 'draft' and not can_decide"/>
                             <field name="kind" readonly="state != 'draft'"/>
                         </group>
                         <group>
-                            <field name="needed_on"/>
+                            <field name="needed_on" readonly="state != 'draft' and not can_decide"/>
                             <field name="currency_id" invisible="1"/>
-                            <field name="budget" readonly="state != 'draft'"/>
+                            <field name="budget" readonly="state != 'draft' and not can_decide"/>
                             <field name="user_id"/>
                             <field name="decided_by_id" invisible="not decided_by_id"/>
                             <field name="reject_reason" invisible="not can_decide and state != 'rejected'" readonly="not can_decide"/>

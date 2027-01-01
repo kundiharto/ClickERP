@@ -83,6 +83,24 @@ class TestGovernance(PerformanceCase):
         with self.assertRaises(UserError):
             request.sudo().unlink()
 
+    def test_04a_decider_gives_fewer_hours(self):
+        instance = self.finished(1, hours=4)
+        request = self.env['clickerp.work.adjustment'].with_user(self.staff).create({'instance_id': instance.id, 'kind': 'time', 'excluded_hours': 2, 'reason': 'Sistem mati'})
+        mine = request.with_user(self.director)
+        for user, vals in ((self.staff, {'excluded_hours': 1}), (self.director, {'excluded_hours': 3}), (self.director, {'excluded_hours': 1, 'reason': 'x'}), (self.director, {'kind': 'exclude'})):
+            with self.assertRaises(UserError), self.env.cr.savepoint():
+                request.with_user(user).write(vals)
+        mine.excluded_hours = 1
+        self.assertTrue(mine.adjust_changed)
+        with self.clock(at(2, 8)):
+            mine.action_approve()
+        self.assertEqual(instance.adjusted_seconds, 3600)
+        change = self.env['clickerp.approval.change'].search([('res_model', '=', request._name), ('res_id', '=', request.id)])
+        self.assertEqual((change.asked, change.approved, change.move), ('02.00', '01.00', 'down'))
+        told = self.env['mail.notification'].sudo().search([('res_partner_id', '=', self.staff.partner_id.id), ('mail_message_id.res_id', '=', request.id), ('mail_message_id.model', '=', request._name)])
+        self.assertEqual(len(told), 1, 'satu kabar, bukan dua')
+        self.assertIn('01.00', told.mail_message_id.body)
+
     def test_04b_both_sides_are_told(self):
         instance = self.finished(1, hours=4)
         kind = self.env.ref('clickerp_performance.activity_adjustment')

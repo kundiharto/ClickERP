@@ -6,6 +6,7 @@ from odoo.exceptions import UserError
 from odoo.tools import float_compare, format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.clickerp_approvals.models.adjust import term
 from odoo.addons.clickerp_guide.navigation import guide_error
 
 POSTED = ('paid', 'reconciled')
@@ -15,8 +16,11 @@ LOCKED = {'state', 'requested_by_id', 'decided_by_id', 'decided_date', 'approver
 class HcmCashAdvance(models.Model):
     _name = 'hcm.cash.advance'
     _description = 'Kasbon'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['hcm.adjust', 'mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
+
+    _adjust_names = ('amount', 'months', 'date_start')
+    _adjust_confirm = 'adjust_confirm_advance'
 
     name = fields.Char('Nomor', readonly=True, copy=False, default=lambda s: s.env._('Baru'))
     employee_id = fields.Many2one('hr.employee', 'Karyawan', required=True, index=True, ondelete='restrict', default=lambda s: s.env.user.employee_id, tracking=True)
@@ -114,7 +118,8 @@ class HcmCashAdvance(models.Model):
         if not self.env.su:
             if LOCKED & set(vals):
                 raise UserError(self.env._('Status kasbon diubah lewat tombolnya.'))
-            if {'employee_id', 'amount', 'months', 'date_start'} & set(vals) and self.filtered(lambda a: a.state != 'draft'):
+            locked = {'employee_id', 'amount', 'months', 'date_start'} & set(vals)
+            if locked and self.filtered(lambda a: a.state != 'draft' and not (locked <= set(a._adjust_names) and a._adjust_open())):
                 raise UserError(self.env._('Kasbon yang sudah diajukan tidak bisa diubah. Tarik dulu ke draf.'))
         return super().write(vals)
 
@@ -138,6 +143,7 @@ class HcmCashAdvance(models.Model):
                 raise guide_error(self.env, self.env._('Belum ada orang lain yang boleh menyetujui kasbon. Tambahkan di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
                                   'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             rec.sudo().write({'state': 'submitted', 'requested_by_id': self.env.uid, 'approver_ids': [(6, 0, people.ids)]})
+            rec._adjust_freeze()
             for user in people:
                 rec.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Putuskan kasbon %s', person.name))
         return True
@@ -175,10 +181,30 @@ class HcmCashAdvance(models.Model):
         self.sudo().write({'state': state, 'decided_by_id': self.env.uid, 'decided_date': fields.Datetime.now()})
         self.sudo().activity_unlink(['mail.mail_activity_data_todo'])
 
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def _adjust_terms(self):
+        _, env = self.env._, self.env
+        return {'amount': term(env, _('Jumlah'), self.amount, 'amount', currency=self.currency_id), 'months': term(env, _('Dicicil'), self.months, text=_('%s bulan', self.months)),
+                'date_start': term(env, _('Mulai Dipotong'), self.date_start, 'date')}
+
+    def _adjust_decider(self):
+        return self.can_decide
+
+    def _adjust_owner(self):
+        rec = self.sudo()
+        return (rec.employee_id.user_id or rec.requested_by_id).sudo(False)
+
     def action_approve(self):
-        self._decide('approved')
-        for rec in self.sudo():
+        self._check_may_decide()
+        for rec in self.filtered(lambda a: a._adjust_diff()):
+            if problem := rec._blocking_problem():
+                raise UserError(problem)
+        ready = self - self._adjust_pause()
+        ready._decide('approved')
+        for rec in ready.sudo():
             rec._prepare_payment()
+        for rec in ready:
+            rec._adjust_done()
         return True
 
     def action_reject(self):

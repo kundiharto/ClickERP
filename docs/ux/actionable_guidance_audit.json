@@ -328,7 +328,7 @@
   {
    "module": "clickerp_approvals",
    "file": "addons/clickerp_approvals/models/request.py",
-   "line": 232,
+   "line": 379,
    "surface_type": "UserError",
    "current_text": "Atasan %s belum diisi atau akunnya sudah tidak aktif, padahal kategori ini wajib disetujui atasan. Isi di data karyawannya, lalu kirim lagi.",
    "target_menu_label": "Karyawan ▸ Manajemen",
@@ -341,7 +341,7 @@
   {
    "module": "clickerp_approvals",
    "file": "addons/clickerp_approvals/models/request.py",
-   "line": 240,
+   "line": 387,
    "surface_type": "UserError",
    "current_text": "%(who)s sudah tidak aktif dan belum ada penggantinya. Ganti di kategori persetujuan “%(category)s”, lalu kirim lagi. , name",
    "target_menu_label": "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
@@ -919,7 +919,7 @@
   {
    "module": "clickerp_hcm_growth",
    "file": "addons/clickerp_hcm_growth/models/manpower.py",
-   "line": 98,
+   "line": 102,
    "surface_type": "UserError",
    "current_text": "Belum ada orang lain yang berhak menyetujui. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
    "target_menu_label": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
@@ -971,7 +971,7 @@
   {
    "module": "clickerp_hcm_payroll",
    "file": "addons/clickerp_hcm_payroll/models/advance.py",
-   "line": 301,
+   "line": 327,
    "surface_type": "UserError",
    "current_text": "Cicilan ini mengikuti kasbonnya. Ubah dari kasbonnya.",
    "target_menu_label": "Payroll ▸ Slip Gaji ▸ Kasbon",
@@ -984,7 +984,7 @@
   {
    "module": "clickerp_hcm_payroll",
    "file": "addons/clickerp_hcm_payroll/models/advance.py",
-   "line": 138,
+   "line": 143,
    "surface_type": "UserError",
    "current_text": "Belum ada orang lain yang boleh menyetujui kasbon. Tambahkan di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
    "target_menu_label": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
@@ -1640,7 +1640,7 @@
   {
    "module": "clickerp_money_control",
    "file": "addons/clickerp_money_control/models/refund_approval.py",
-   "line": 75,
+   "line": 90,
    "surface_type": "UserError",
    "current_text": "Belum ada aturan persetujuan untuk nominal, jenis, atau risiko ini, jadi uangnya belum bisa dikembalikan. Lengkapi di Aturan Persetujuan.",
    "target_menu_label": "Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Aturan Persetujuan",
@@ -1653,7 +1653,7 @@
   {
    "module": "clickerp_money_control",
    "file": "addons/clickerp_money_control/models/refund_approval.py",
-   "line": 79,
+   "line": 94,
    "surface_type": "UserError",
    "current_text": "Penyetuju untuk aturan “%s” belum diisi. Isi di Aturan Persetujuan.",
    "target_menu_label": "Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Aturan Persetujuan",
@@ -1666,7 +1666,7 @@
   {
    "module": "clickerp_money_control",
    "file": "addons/clickerp_money_control/models/refund_approval.py",
-   "line": 84,
+   "line": 99,
    "surface_type": "UserError",
    "current_text": "%s penyetujunya, tetapi ikut menyiapkan pengajuan ini dan tidak punya atasan yang bisa menggantikan. Minta rekan lain yang mengajukannya, atau tambah penyetuju di Uang Masuk & Pengembalian ▸ Aturan Persetujuan. , name",
    "target_menu_label": "Keuangan & Akuntansi ▸ Uang Masuk & Pengembalian ▸ Aturan Persetujuan",

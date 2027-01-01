@@ -38,6 +38,8 @@ class PriceOverride(models.Model):
     min_qty = fields.Float('Minimal Jumlah', digits='Product Unit', readonly=True, help='Harga ini berlaku mulai jumlah ini. 0: hanya untuk jumlah yang diajukan.')
     max_qty = fields.Float('Maksimal Jumlah', digits='Product Unit', readonly=True, help='0: tanpa batas atas.')
     requested_price = fields.Monetary('Harga Diminta', readonly=True)
+    ok_price = fields.Monetary('Harga Disetujui', help='Diisi harga yang diminta. Penyetuju boleh menaikkannya; harga itu langsung masuk ke barisnya.')
+    changed = fields.Boolean('Disetujui dengan Perubahan', compute='_compute_changed')
     floor_price = fields.Monetary('Batas Bawah', readonly=True)
     gap_amount = fields.Monetary('Selisih', readonly=True)
     gap_pct = fields.Float('Selisih %', readonly=True, digits=(16, 2))
@@ -70,6 +72,16 @@ class PriceOverride(models.Model):
                 rec.submitter_id == self.env.user and rec._approval_superior(self.env.user, rec.company_id))
             rec.self_warning = rec.can_decide and rec.submitter_id == self.env.user and rec._without_profit()
 
+    @api.depends('ok_price', 'requested_price')
+    def _compute_changed(self):
+        for rec in self:
+            rec.changed = bool(rec.ok_price and rec.currency_id and rec.currency_id.compare_amounts(rec.ok_price, rec.requested_price))
+
+    def _price(self):
+        """Harga terendah yang disetujui. Override dari pengajuan diskon tidak mengisi `ok_price`."""
+        self.ensure_one()
+        return self.ok_price or self.requested_price
+
     def _without_profit(self):
         rec = self.sudo()
         return not rec.cost_known or rec.projected_net_profit < 0
@@ -83,11 +95,37 @@ class PriceOverride(models.Model):
 
     def write(self, vals):
         if not is_internal(self.env):
-            if set(vals) - APPROVER_WRITABLE:
+            if set(vals) - APPROVER_WRITABLE - {'ok_price'}:
                 raise AccessError(self.env._('Isi override tidak dapat diubah. Ajukan override baru dari baris Inquiry.'))
             if 'decision_note' in vals and self.filtered(lambda r: not r.can_decide):
                 raise AccessError(self.env._('Catatan keputusan hanya dapat diisi oleh penyetuju yang sedang ditunggu.'))
+            if 'ok_price' in vals:
+                if self.filtered(lambda r: not r.can_decide or not r.line_id):
+                    raise AccessError(self.env._('Harga yang disetujui hanya dapat diubah oleh penyetuju yang sedang ditunggu.'))
+                if self.filtered(lambda r: r.currency_id.compare_amounts(vals['ok_price'], r.requested_price) < 0):
+                    raise UserError(self.env._('Harga yang disetujui tidak boleh lebih rendah dari yang diminta.'))
+                result = super().write(vals)
+                for rec in self:
+                    internal(rec.sudo()).write(rec._impact(rec.ok_price))
+                return result
         return super().write(vals)
+
+    def _impact(self, price):
+        """Selisih ke batas dan proyeksi laba pada harga ini, dengan jumlah dan biaya baris Inquiry-nya sekarang."""
+        self.ensure_one()
+        rec, Service = self.sudo(), self.env['pi.pricing.service']
+        ctx = rec.line_id._pricing_context()
+        res = Service._calculate(ctx)
+        profit = Service._profit_at(res, D(price), ctx['qty'])
+        gap, gap_pct, tier = override_tier(D(price), D(rec.floor_price), profit['net_profit'] if profit else D(-1))
+        return {'gap_amount': float(max(gap, ZERO)), 'gap_pct': float(max(gap_pct, ZERO) * 100), 'cost_known': bool(profit), 'projected_margin_pct': float(profit['margin'] * 100) if profit else 0.0,
+                'projected_net_profit': float(profit['net_profit']) if profit else 0.0, 'approver_role_required': tier or rec.approver_role_required}
+
+    @api.onchange('ok_price')
+    def _onchange_ok_price(self):
+        if self.ok_price and self.line_id and self.can_decide:
+            impact = self._origin._impact(self.ok_price)
+            self.update({name: value for name, value in impact.items() if self.has_field_access(self._fields[name], 'read')})
 
     def unlink(self):
         raise AccessError(self.env._('Riwayat override harga tidak dapat dihapus.'))
@@ -113,7 +151,7 @@ class PriceOverride(models.Model):
         override = internal(self.sudo()).create({
             'line_id': line.id, 'inquiry_id': rec.inquiry_id.id, 'recommendation_id': rec.latest_recommendation_id.id,
             'product_tmpl_id': rec.product_tmpl_id.id, 'partner_id': ctx['partner'].id, 'company_id': ctx['company'].id,
-            'currency_id': ctx['currency'].id, 'qty': float(ctx['qty']), 'uom_id': ctx['uom'].id, 'requested_price': float(price),
+            'currency_id': ctx['currency'].id, 'qty': float(ctx['qty']), 'uom_id': ctx['uom'].id, 'requested_price': float(price), 'ok_price': float(price),
             'floor_price': float(res['floor_price']), 'gap_amount': float(gap), 'gap_pct': float(gap_pct * 100), 'cost_known': bool(profit),
             'projected_margin_pct': float(profit['margin'] * 100) if profit else 0.0,
             'projected_net_profit': float(profit['net_profit']) if profit else 0.0, 'reason_code': reason, 'reason_note': note or False,
@@ -147,7 +185,7 @@ class PriceOverride(models.Model):
         rec = self.sudo()
         floor = res['floor_price']
         return bool(price and rec.product_tmpl_id == ctx['product'] and rec.partner_id == ctx['partner'] and rec.uom_id == ctx['uom']
-                    and D(rec.qty) == ctx['qty'] and price >= D(rec.requested_price)
+                    and D(rec.qty) == ctx['qty'] and price >= D(rec._price())
                     and max(floor - price, ZERO) <= D(rec.gap_amount))
 
     def _sync(self, res, price, ctx):
@@ -203,18 +241,26 @@ class PriceOverride(models.Model):
             raise UserError(self.env._('Tulis alasan penolakan di "Catatan Keputusan", lalu klik "Tolak".'))
         own = state == 'approved' and actor == self.submitter_id
         internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now(), 'self_approved': own})
-        label = self.env._('diajukan dan disetujui sendiri') if own else self.env._('disetujui') if state == 'approved' else self.env._('ditolak')
+        changed = state == 'approved' and self.changed
+        label = self.env._('diajukan dan disetujui sendiri') if own else self.env._('ditolak') if state != 'approved' else self.env._('disetujui dengan perubahan') if changed else self.env._('disetujui')
         self.env['pi.decision']._log(
             'price_override', self, state, self.env._('Override %(n)s %(s)s', n=self.display_name, s=label), reason=self.decision_note,
             approval=request, user=actor, evidence={   # evidence_json hanya terbaca pemilik hak biaya
-                'requested_price': self.requested_price, 'floor_price': self.floor_price, 'gap_pct': self.gap_pct, 'tier': self.approver_role_required,
+                'requested_price': self.requested_price, 'ok_price': self._price(), 'floor_price': self.floor_price, 'gap_pct': self.gap_pct, 'tier': self.approver_role_required,
                 'self_approved': own,
                 'margin_pct': self.projected_margin_pct if self.cost_known else None,
                 'net_profit': self.projected_net_profit if self.cost_known else None})
         why = ' '.join(filter(None, [self.env._('Alasan: %s.', '. '.join(filter(None, [dict(REASONS)[self.reason_code], self.competitor_ref, self.reason_note]))),
                                      self.decision_note]))
+        money, line = self.line_id._pricing_money, self.line_id.sudo()
+        shown = money(self._price() if state == 'approved' else self.requested_price)
+        if changed:
+            shown = self.env._('%(b)s (diminta %(a)s)', a=money(self.requested_price), b=shown)
+            self.env['clickerp.approval.change']._log(self, [(self.env._('Harga'), money(self.requested_price), money(self.ok_price), 'up')], actor, self.submitter_id, self.decision_note)
+            if line.price_override_id == self and not line.sale_line_id:
+                line._pricing_store({'selected_unit_price': self.ok_price, 'price_source': 'manual'})
         self.inquiry_id.message_post(
-            body=self.env._('Harga %(p)s untuk "%(l)s" %(s)s oleh %(u)s. %(n)s', p=self.line_id._pricing_money(self.requested_price),
+            body=self.env._('Harga %(p)s untuk "%(l)s" %(s)s oleh %(u)s. %(n)s', p=shown,
                             l=self.line_id.name or self.product_tmpl_id.name, s=label, u=actor.name, n=why),
             partner_ids=self.submitter_id.partner_id.ids, message_type='comment', subtype_xmlid='mail.mt_note')
         if self.line_id.price_override_id == self:

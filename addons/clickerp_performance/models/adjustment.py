@@ -1,5 +1,6 @@
 """Koreksi resmi. Angka mentah tidak pernah ditimpa; nilai sebelum dan sesudah selalu tersimpan."""
 from odoo import api, fields, models
+from odoo.addons.clickerp_approvals.models.adjust import term
 from odoo.addons.clickerp_pi_core.models.util import internal, is_internal
 from odoo.exceptions import AccessError, UserError
 
@@ -10,8 +11,10 @@ from ..lib.text import duration, number
 class WorkAdjustment(models.Model):
     _name = 'clickerp.work.adjustment'
     _description = 'Klarifikasi dan Koreksi'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['clickerp.approval.adjust', 'mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
+
+    _adjust_quiet = True
 
     name = fields.Char(compute='_compute_name')
     instance_id = fields.Many2one('clickerp.sla.instance', 'Pekerjaan', index='btree_not_null', ondelete='restrict')
@@ -88,10 +91,18 @@ class WorkAdjustment(models.Model):
         for rec in records:
             (rec.instance_id or rec.snapshot_id).check_access('read')
             rec._check_request()
+            rec._adjust_freeze()
             rec._ask_decision()
         return records
 
     def write(self, vals):
+        if self.env.su and vals.keys() <= {'adjust_asked', 'adjust_note', 'adjust_waiting', 'adjust_accepted', 'adjust_by_id'}:
+            return super().write(vals)
+        numbers = {'excluded_hours', 'new_value'} & vals.keys()
+        if numbers and not is_internal(self.env) and vals.keys() <= {'excluded_hours', 'new_value', 'decision_note'} and all(rec._adjust_open() for rec in self):
+            result = super().write(vals)
+            self._adjust_check()
+            return result
         if not is_internal(self.env) and any(not k.startswith(('message_', 'activity_')) and k != 'decision_note' for k in vals):
             raise UserError(self.env._('Pengajuan tidak dapat diubah setelah disimpan. Ajukan yang baru bila perlu.'))
         if not is_internal(self.env) and 'decision_note' in vals and not all(r.can_decide for r in self):
@@ -145,9 +156,25 @@ class WorkAdjustment(models.Model):
             rec.activity_unlink(['clickerp_performance.activity_adjustment'])
             users = (rec.requester_id | rec.subject_id).filtered(lambda u: u.active and u != rec.decided_by_id)
             if users:
-                result = self.env._('disetujui') if rec.state == 'approved' else self.env._('ditolak')
+                result, changes = self.env._('disetujui') if rec.state == 'approved' else self.env._('ditolak'), rec._adjust_diff() if rec.state == 'approved' else []
                 body = self.env._('Pengajuan “%(n)s” %(h)s oleh %(u)s.', n=rec.name, h=result, u=rec.decided_by_id.name)
-                rec.message_notify(partner_ids=users.partner_id.ids, subject=self.env._('Klarifikasi kinerja %s', result), body=' '.join(filter(None, (body, rec.decision_note))))
+                rec.message_notify(partner_ids=users.partner_id.ids, subject=self.env._('Klarifikasi kinerja %s', result), body=' '.join(filter(None, (body, changes and self.env._('Yang disetujui: %s.', rec._adjust_text(changes)), rec.decision_note))))
+
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def _adjust_depends(self):
+        return ['excluded_hours', 'new_value', 'kind']
+
+    def _adjust_terms(self):
+        _, env = self.env._, self.env
+        if self.kind == 'time':
+            return {'hours': term(env, _('Waktu Dikeluarkan'), self.excluded_hours, 'hour')}
+        return {'value': term(env, _('Nilai Baru'), self.new_value, 'number')} if self.kind == 'snapshot' else {}
+
+    def _adjust_decider(self):
+        return self.can_decide
+
+    def _adjust_owner(self):
+        return self.sudo().requester_id.sudo(False)
 
     def _check_decision(self):
         for rec in self:
@@ -178,6 +205,7 @@ class WorkAdjustment(models.Model):
                 after = {k: result._value(k) for k in (rec.component, 'composite')}
             if rec.kind in ('exclude', 'time'):
                 self.env['clickerp.sla.lifecycle']._log(instance, 'adjust', now, f'adjustment:{rec.id}', self.env.uid, rec.reason, {'before': before, 'after': after})
+            self.browse(rec.id)._adjust_done()
             rec.write({'state': 'approved', 'decided_by_id': self.env.uid, 'decided_at': now, 'before': before, 'after': after, 'result_snapshot_id': result.id})
         self._tell_decision()
         return True

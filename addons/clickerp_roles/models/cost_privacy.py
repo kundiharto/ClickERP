@@ -126,6 +126,15 @@ class PurchaseOrderLine(models.Model):
     amount_to_invoice_at_date = fields.Float(groups=PURCHASE_PRICE)
 
 
+class ApprovalItem(models.Model):
+    _inherit = 'clickerp.approval.item'
+
+    asked_price = fields.Float(groups=PURCHASE_PRICE)
+    ok_price = fields.Float(groups=PURCHASE_PRICE)
+    discount = fields.Float(groups=PURCHASE_PRICE)
+    subtotal = fields.Monetary(groups=PURCHASE_PRICE)
+
+
 class AccountInvoiceReport(models.Model):
     _inherit = 'account.invoice.report'
 

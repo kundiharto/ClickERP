@@ -512,7 +512,8 @@ Portalnya tertutup sejak awal, dan hanya pelanggan yang diundang yang bisa masuk
 - **Penyetuju memutuskan dari satu layar:** uang yang diterima di bank, sisanya, rekening tujuan, risiko beserta sebabnya, dan siapa yang menyiapkannya.
 - **Yang menyiapkan tidak bisa menyetujui, dan yang menyetujui tidak bisa membayar.** Itu berlaku untuk yang meminta persetujuan, yang membuatkan pengajuan, dan pemeriksa rekeningnya, juga bila ia administrator. Pelaksana bayar harus orang lain lagi. Setujui paksa tidak tersedia. Bila orangnya terbatas, nyalakan **Pemeriksa rekening boleh menyetujui** di Pengaturan.
 - **Uangnya dipesan saat persetujuan diminta.** Faktur dan nota kreditnya dihitung sebagai uang yang sama, jadi tidak bisa dijanjikan dua kali.
-- **Isinya terkunci.** Mengubah nominal, walaupun turun, berarti persetujuannya diminta lagi. Klik **Tarik Kembali** untuk mengubahnya.
+- **Isinya terkunci untuk Keuangan.** Mengubah nominal, walaupun turun, berarti persetujuannya diminta lagi. Klik **Tarik Kembali** untuk mengubahnya.
+- **Penyetuju boleh mengurangi nominalnya** di permintaannya, lalu klik **Setujui dengan Perubahan**. Sisanya tetap uang pelanggan dan bisa diajukan lagi. Rekening tujuannya tidak bisa ia ubah.
 - **Penyetuju menolak?** Pengajuannya kembali ke Keuangan, bukan langsung ke pelanggan.
 - **Penyetuju terlambat** diingatkan setelah dua hari, lalu permintaannya diteruskan ke atasannya setelah empat hari.
 
@@ -672,6 +673,7 @@ Membayar beberapa tagihan sekaligus dari bank yang sama menghasilkan satu batch 
 
 - Pemohon tidak bisa menyetujui permintaannya sendiri, juga lewat persetujuan paksa.
 - Persetujuan pembayaran gugur bila nilainya naik, atau penerima, rekening tujuan, atau tagihannya berganti. Untuk jurnal, perubahan nilai, akun, mitra, atau jadwal pengulangannya menggugurkannya.
+- Penyetuju boleh menurunkan nominal satu pembayaran, sehingga tagihannya terbayar sebagian, atau menunda pembayaran tertentu dari batch. Yang ditunda kembali menunggu dan diajukan lagi saat akan dibayar. Penerima dan rekeningnya tidak bisa ia ubah. [Selengkapnya](produktivitas.md#setujui-dengan-perubahan).
 - Nomor rekening ikut dicocokkan. Bila nomor di kontak penerima diganti sesudah disetujui, pembayaran dan berkas banknya ditolak.
 - Pembayaran yang sudah tercatat keluar terkunci nilai, penerima, dan rekeningnya. Kembalikan ke draf dulu bila ada yang salah.
 - Jurnal pembayaran harus sama dengan nilai pembayarannya. Bila jurnalnya diubah sendiri, pembayarannya tidak bisa dikonfirmasi.

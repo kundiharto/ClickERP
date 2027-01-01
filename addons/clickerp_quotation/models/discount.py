@@ -220,6 +220,11 @@ class QuotationDiscount(models.Model):
             raise UserError(self.env._('Isinya sudah berubah, difakturkan, atau dikunci sejak diajukan. Minta pemohon mengajukan ulang.'))
         self.line_ids._check_ok()
         self._decide('approved', request, actor)
+        rows, money = [], lambda value: formatLang(self.env, value, currency_obj=self.currency_id)
+        for line in self.line_ids.filtered(lambda row: row._ok_changed()):
+            rows += [(self.env._('Harga %s', line.product_id.name), money(line.new_price), money(line.ok_price), 'up' if line.ok_price > line.new_price else 'down'),
+                     (self.env._('Jumlah minimal %s', line.product_id.name), formatLang(self.env, line.qty, digits=0), formatLang(self.env, line.ok_min_qty, digits=0), 'up' if line.ok_min_qty > line.qty else 'down')]
+        self.env['clickerp.approval.change']._log(self, rows, actor, self.submitter_id, self.decision_note)
         self._apply()
 
     def _on_refused(self, request, actor):

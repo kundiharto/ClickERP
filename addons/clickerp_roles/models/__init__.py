@@ -11,6 +11,7 @@ from . import account_move
 from . import lead_enrichment
 from . import purchase_match
 from . import purchase_raise
+from . import purchase_adjust
 from . import buyer_reorder
 from . import sale_supply
 from . import inventory_view

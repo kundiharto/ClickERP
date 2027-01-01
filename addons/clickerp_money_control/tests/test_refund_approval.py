@@ -313,3 +313,41 @@ class TestRefundApproval(ApprovalCommon):
         self.assertEqual(request._portal_state()[0], 'Disetujui')
         self.assertNotIn(self.boss.name, str(request._timeline()))
 
+
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def test_approver_returns_less(self):
+        request = self._review()
+        approval = self._ask(request)
+        mine = approval.with_user(self.boss)
+        mine.item_ids.ok_amount = 100_000
+        mine.adjust_note = 'Sisanya dipakai untuk pesanan berikutnya'
+        mine.action_approve()
+        self.assertEqual((request.state, request.approved_amount, request.requested_amount), ('approved', 100_000, 250_000))
+        self.assertEqual(sum(request.sudo().hold_ids.mapped('amount')), 100_000, 'sisanya tidak ikut dipesan')
+        self.assertEqual((approval.amount, request.approval_status), (100_000, 'approved'))
+        self.assertTrue(self.Event.search([('action', '=', 'amount_changed')], limit=1))
+        self.assertFalse(self.Event._verify(self.company))
+        change = self.env['clickerp.approval.change'].search([('res_model', '=', request._name), ('res_id', '=', request.id)])
+        self.assertEqual((change.move, change.user_id), ('down', self.boss))
+
+    def test_approver_cannot_touch_the_destination(self):
+        request = self._review()
+        mine = self._ask(request).with_user(self.boss)
+        for vals in ({'ok_amount': 300_000}, {'ok_amount': -1}, {'asked_amount': 1}, {'currency_id': self.env.ref('base.USD').id}, {'source_id': 1}):
+            with self.subTest(vals=vals), self.assertRaises(UserError), self.cr.savepoint():
+                mine.item_ids.write(vals)
+        mine.item_ids.ok_amount = 0
+        with self.assertRaisesRegex(UserError, 'lebih dari nol'), self.cr.savepoint():
+            mine.action_approve()
+        for field in ('dest_holder', 'dest_bank', 'approved_amount'):
+            with self.assertRaises(UserError), self.cr.savepoint():
+                request.with_user(self.boss).write({field: 'x' if field != 'approved_amount' else 1})
+
+    def test_two_approvers_and_a_lower_amount(self):
+        approval = self._ask(self._big())
+        approval.with_user(self.boss).item_ids.ok_amount = 50_000_000
+        approval.with_user(self.boss).action_approve()
+        self.assertEqual(approval.state, 'pending')
+        approval.with_user(self.chief).item_ids.ok_amount = 40_000_000
+        approval.with_user(self.chief).action_approve()
+        self.assertEqual((approval.state, approval._refund().approved_amount), ('approved', 40_000_000))

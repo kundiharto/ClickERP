@@ -4,7 +4,7 @@ from odoo.addons.clickerp_guide.action_info import describe
 describe('hcm.attendance.correction', 'action_submit', 'medium', 'Mengajukan koreksi absen ini untuk diputuskan.',
          effects=['Penyetujunya mendapat tugas, bila sudah ditentukan.'],
          undo='Klik “Tarik ke Draf” selama belum disetujui.')
-describe('hcm.attendance.correction', 'action_approve', 'medium', 'Menyetujui koreksi dan mengganti absensi hari itu dengan jam yang diajukan.',
+describe('hcm.attendance.correction', 'action_approve', 'medium', 'Menyetujui koreksi dan mengganti absensi hari itu dengan jam yang disetujui.',
          effects=['Catatan absensi hari itu menjadi satu.', 'Slip draf yang terdampak ditandai perlu dihitung ulang.'],
          undo='Tidak bisa dibatalkan. Ajukan koreksi baru bila jamnya keliru.')
 describe('hcm.attendance.correction', 'action_refuse', 'medium', 'Menolak koreksi absen ini dengan alasan yang sudah ditulis.',

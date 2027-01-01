@@ -147,6 +147,24 @@ Penyetuju memilih penggantinya saat mengajukan cuti; bila kosong, atasannya. Per
 - Jenis cuti yang ditambahkan belakangan selalu tampil sampai Manajer SDM mematikannya.
 - Daftar libur nasional tidak terisi sendiri, karena keputusannya terbit setiap tahun.
 
+### Setujui dengan Perubahan
+
+Atasan atau penyetuju membetulkan angkanya, lalu menyetujui, tanpa menolak dan menunggu diajukan ulang. Yang diminta tetap tercatat, dan karyawannya dikabari apa yang berubah.
+
+| Pengajuan | Yang bisa diubah penyetuju | Setelah diubah |
+|---|---|---|
+| Cuti | Jenis dan tanggalnya | **Menunggu karyawan** mengklik **Terima Perubahan** |
+| Lembur | Tanggal dan jamnya | Langsung berlaku |
+| Koreksi absen | Jam masuk dan keluar, tanpa memperpanjang lamanya | Langsung berlaku |
+| Kasbon | Jumlah, lama cicilan, dan bulan mulai dipotong | Langsung berlaku |
+| Pengeluaran | Kategori, nilai, dan tanggalnya | Langsung berlaku |
+| Tambahan orang | Jumlah orang, jabatan, biaya, dan tanggal mulai | Langsung berlaku |
+
+- Siapa yang menunggu karyawannya dulu diatur di **Kebijakan SDM**, per jenis pengajuan. Cuti menunggu sejak awal, karena tanggal yang digeser bisa jadi tidak cocok lagi bagi karyawannya.
+- **Penyetuju Boleh Mengubah** di tab **Absensi** berlaku untuk koreksi absen, kasbon, dan tambahan orang: tidak, hanya mengurangi (bawaan), atau juga menambah dengan alasan. Cuti, lembur, dan pengeluaran sejak dulu bebas dibetulkan penyetujunya; yang baru adalah catatan dan kabarnya.
+- Batas kasbon, sisa cuti, dan hari yang sudah masuk slip gaji diperiksa lagi dengan angka barunya.
+- Yang dibetulkan pemohonnya sendiri sebelum diputuskan tidak dihitung sebagai perubahan penyetuju.
+
 ## Payroll
 
 `clickerp_payroll` — Struktur gaji, slip gaji, pay run, dan jurnal.

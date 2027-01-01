@@ -14,6 +14,11 @@
                             <field name="day_cutoff" widget="float_time" options="{'numeric': true}"/>
                             <field name="punch_gap"/>
                         </group>
+                        <group string="Bila Penyetuju Mengubah Isinya" name="adjust">
+                            <field name="adjust_mode" widget="radio"/>
+                            <field name="adjust_confirm_correction" invisible="adjust_mode == 'no'"/>
+                            <field name="adjust_confirm_overtime"/>
+                        </group>
                         <group string="Yang Dipantau" name="watch">
                             <field name="open_hours"/>
                             <field name="late_repeat_count"/>
@@ -44,6 +49,7 @@
                         <group string="Persetujuan" name="approval">
                             <field name="substitute_mode" widget="radio"/>
                             <field name="leave_self_approve"/>
+                            <field name="adjust_confirm_leave"/>
                             <field name="team_leave_rule" widget="radio"/>
                             <field name="team_leave_percent" invisible="team_leave_rule == 'off'"/>
                             <field name="team_leave_min" invisible="team_leave_rule == 'off'"/>

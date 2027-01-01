@@ -6,8 +6,7 @@ from odoo.tests import Form, new_test_user, tagged
 from .common import JULY, JUNE, PayCase
 
 
-@tagged('post_install', '-at_install')
-class TestAdvance(PayCase):
+class AdvanceCase(PayCase):
 
     @classmethod
     def setUpClass(cls):
@@ -27,6 +26,10 @@ class TestAdvance(PayCase):
         advance.with_user(self.checker).action_approve()
         advance.sudo().payment_ids.action_post()
         return advance.sudo()
+
+
+@tagged('post_install', '-at_install')
+class TestAdvance(AdvanceCase):
 
     def test_few_fields(self):
         with Form(self.env['hcm.cash.advance'].with_user(self.staff_user)) as form:

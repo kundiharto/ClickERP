@@ -391,3 +391,63 @@ class TestPayment(ControlCommon):
         self.assertEqual(request.amount, 10 * J)
         self.assertIn('Pemasok Satu', request.reason)
         self.approve(payment)
+
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def test_50_approver_pays_part_of_the_bill(self):
+        bill = self.bill(20 * J)
+        payment = self.pay(bill)
+        request = payment._approval_requests()
+        mine = request.with_user(self.boss)
+        mine.item_ids.ok_amount = 12 * J
+        self.approve(payment)
+        self.assertEqual((payment.amount, payment.state, request.amount), (12 * J, 'draft', 12 * J))
+        payment.with_user(self.payer).action_post()
+        self.assertEqual((bill.amount_residual, bill.payment_state), (8 * J, 'partial'))
+        change = self.env['clickerp.approval.change'].search([('res_model', '=', 'account.payment'), ('res_id', '=', payment.id)])
+        self.assertEqual((change.move, change.owner_id), ('down', self.payer))
+
+    def test_51_never_more_and_never_elsewhere(self):
+        payment = self.pay(self.bill(20 * J))
+        item = payment._approval_requests().with_user(self.boss).item_ids
+        for vals in ({'ok_amount': 21 * J}, {'source_id': 1}, {'currency_id': self.env.ref('base.USD').id}, {'name': 'x'}):
+            with self.subTest(vals=vals), self.assertRaises(UserError), self.cr.savepoint():
+                item.write(vals)
+        item.ok_amount = 15 * J
+        payment.partner_bank_id = self.account2        # rekeningnya diganti sesudah diajukan
+        with self.assertRaises(UserError), self.cr.savepoint():
+            payment._approval_requests().with_user(self.boss).action_approve()
+
+    def test_52_amount_changed_meanwhile(self):
+        payment = self.pay(self.bill(20 * J))
+        payment._approval_requests().with_user(self.boss).item_ids.ok_amount = 15 * J
+        payment.amount = 12 * J
+        with self.assertRaisesRegex(UserError, 'sudah berubah sejak diajukan'), self.cr.savepoint():
+            payment._approval_requests().with_user(self.boss).action_approve()
+
+    def test_53_write_off_is_all_or_nothing(self):
+        bill = self.bill(20 * J)
+        payment = self.pay(bill, amount=19 * J, payment_difference_handling='reconcile', writeoff_account_id=self.expense.id, writeoff_label='Potongan')
+        self.assertFalse(payment._approval_requests().item_ids)
+        self.assertFalse(payment._approval_requests().with_user(self.boss).can_adjust)
+        self.approve(payment)
+
+    def test_54_hold_back_one_payment_of_the_batch(self):
+        self.control.batch_on = True
+        first, second = self.bill(20 * J), self.bill(30 * J, self.other)
+        batch = self.env['account.batch.payment'].browse(self.register(first | second).action_create_payments()['res_id'])
+        request = batch._approval_requests()
+        mine = request.with_user(self.boss)
+        self.assertEqual(set(mine.item_ids.mapped('kind')), {'pick'})
+        mine.item_ids.write({'keep': False})
+        with self.assertRaisesRegex(UserError, 'Semua pembayarannya'), self.cr.savepoint():
+            mine.action_approve()
+        mine.item_ids[0].keep = True
+        held = self.env['account.payment'].browse(mine.item_ids[1].source_id)
+        self.approve(batch)
+        self.assertEqual((batch.payment_count, batch.approval_status, request.amount), (1, 'approved', batch.payment_ids.amount))
+        batch.with_user(self.payer).validate_batch()
+        self.assertEqual(batch.state, 'sent')
+        self.assertEqual((held.state, held.batch_payment_id.id, held.approval_status), ('draft', False, 'none'))
+        with self.assertRaisesRegex(UserError, 'memerlukan persetujuan'):
+            held.action_post()
+        self.assertTrue(held.message_ids.filtered(lambda m: 'Ditunda dari batch' in (m.body or '')))

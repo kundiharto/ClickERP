@@ -39,6 +39,6 @@ Klik “Verifikasi”, atau tulis catatannya lalu minta bukti tambahan.</field>
         <field name="domain">[('state', '=', 'pending')]</field><field name="level">info</field>
         <field name="title">Pergantian PJ menunggu keputusan</field>
         <field name="body">Diputuskan Manajer Penjualan yang bukan PJ lama, calon PJ, atau pengajunya. Penemu proyeknya tidak berubah.</field>
-        <field name="steps">Penyetujunya memutuskan dari aplikasi Persetujuan.</field>
+        <field name="steps">Penyetujunya boleh mengganti PJ yang Ditetapkan, lalu klik Setujui.</field>
     </record>
 </odoo>

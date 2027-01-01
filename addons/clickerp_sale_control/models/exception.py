@@ -268,6 +268,7 @@ class SaleException(models.Model):
         terms_set, details = self._terms_changed(), self._ok_texts()
         internal(self).write({'terms_set': terms_set, 'changed': bool(details), 'ok_amount': max(self.ok_amount, self._amount_with_minimum())})
         self._decide('approved', request, actor)
+        self.env['clickerp.approval.change']._log(self, [(self.env._('Syarat'), '-', text, 'other') for text in details], actor, self.submitter_id, self.decision_note)
         if terms_set or self.after_confirm:
             order.write({'payment_term_id': self.ok_term_id.id, **({'prepayment_percent': self.ok_dp_percent} if terms_set else {})})
         note = ' ' + self.env._('Yang diubah penyetuju: %s.', '; '.join(details)) if details else ''

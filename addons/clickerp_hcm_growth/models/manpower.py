@@ -3,6 +3,7 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_approvals.models.adjust import term
 from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_hcm.lib.text import plain
 
@@ -13,8 +14,10 @@ PRIVATE = 3         # biaya rata-rata hanya ditampilkan bila berasal dari sediki
 class HcmManpowerRequest(models.Model):
     _name = 'hcm.manpower.request'
     _description = 'Permintaan Tambahan Orang'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['hcm.adjust', 'mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
+
+    _adjust_names = ('job_id', 'count', 'needed_on', 'budget')
 
     job_id = fields.Many2one('hr.job', 'Jabatan', required=True, tracking=True)
     department_id = fields.Many2one('hr.department', 'Departemen', required=True, tracking=True, default=lambda s: s.env.user.sudo().employee_id.department_id)
@@ -81,7 +84,8 @@ class HcmManpowerRequest(models.Model):
         if not self.env.su:
             if {'state', 'snapshot', 'approver_ids', 'decided_by_id', 'user_id'} & set(vals):
                 raise UserError(self.env._('Status permintaan berubah lewat tombolnya.'))
-            if {'job_id', 'department_id', 'count', 'budget', 'reason', 'kind', 'company_id'} & set(vals) and self.filtered(lambda r: r.state != 'draft'):
+            locked = {'job_id', 'department_id', 'count', 'budget', 'needed_on', 'reason', 'kind', 'company_id'} & set(vals)
+            if locked and self.filtered(lambda r: r.state != 'draft' and not (locked <= set(r._adjust_names) and r._adjust_open())):
                 raise UserError(self.env._('Permintaan yang sudah diajukan tidak bisa diubah. Tarik dulu.'))
         return super().write(vals)
 
@@ -98,6 +102,7 @@ class HcmManpowerRequest(models.Model):
                 raise guide_error(self.env, self.env._('Belum ada orang lain yang berhak menyetujui. Atur di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.'),
                                   'clickerp_hcm.action_policy', self.env._('Buka Kebijakan SDM'))
             request.sudo().write({'state': 'submitted', 'snapshot': request._facts(), 'approver_ids': [(6, 0, people.ids)]})
+            request._adjust_freeze()
             for user in people:
                 request.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=self.env._('Putuskan permintaan %s', request.display_name))
         return True
@@ -121,10 +126,26 @@ class HcmManpowerRequest(models.Model):
 
     def action_approve(self):
         """Menambah target lowongan di jabatan yang sudah ada. Lowongannya tidak langsung diumumkan."""
+        self._adjust_check(final=True)
         self._decide('approved')
         for request in self.sudo():
             request.job_id.no_of_recruitment += request.count
+        for request in self:
+            request._adjust_done()
         return True
+
+    def _adjust_terms(self):
+        _, env = self.env._, self.env
+        return {'job': term(env, _('Jabatan'), self.job_id.id, text=self.job_id.sudo().name), 'count': term(env, _('Jumlah Orang'), self.count, 'number'),
+                'needed_on': term(env, _('Dibutuhkan Mulai'), self.needed_on, 'date'),
+                # biaya yang semula kosong baru diisi penyetuju, bukan dinaikkan
+                'budget': term(env, _('Biaya Sebulan per Orang'), self.budget, 'amount' if self.budget else 'choice', currency=self.currency_id)}
+
+    def _adjust_decider(self):
+        return self.can_decide
+
+    def _adjust_owner(self):
+        return self.sudo().user_id.sudo(False)
 
     def action_reject(self):
         if any(not (r.reject_reason or '').strip() for r in self):

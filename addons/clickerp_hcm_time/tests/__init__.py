@@ -8,3 +8,4 @@ from . import test_leave_types
 from . import test_leave_document
 from . import test_shift_card
 from . import test_company
+from . import test_adjust

@@ -384,6 +384,21 @@ class TestMarket(TransactionCase):
         self.assertEqual((project.user_id, project.first_touch_user_id), (self.budi, self.ani))
         self.assertIn(self.ani, project.member_ids)
 
+    def test_manager_names_another_owner(self):
+        project = self.verified()
+        self.env['clickerp.market.reason'].with_user(self.ani).create({'project_id': project.id, 'kind': 'owner', 'new_owner_id': self.budi.id, 'reason': 'Pindah wilayah'}).action_confirm()
+        row = self.env['clickerp.market.handover'].search([('project_id', '=', project.id), ('state', '=', 'pending')])
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            row.with_user(self.ani).ok_id = self.citra
+        row.with_user(self.maya).ok_id = self.maya
+        with self.assertRaises(UserError), self.cr.savepoint():
+            row.with_user(self.maya).action_approve()       # menunjuk dirinya sendiri
+        row.with_user(self.maya).ok_id = self.citra
+        row.with_user(self.maya).action_approve()
+        self.assertEqual((row.state, project.user_id, project.first_touch_user_id), ('approved', self.citra, self.ani))
+        change = self.env['clickerp.approval.change'].search([('res_model', '=', row._name), ('res_id', '=', row.id)])
+        self.assertEqual((change.asked, change.approved), (self.budi.name, self.citra.name))
+
     def test_verified_project_opens_the_customer_of_another_seller(self):
         self.contractor.user_id = self.citra
         control = self.env['clickerp.sale.control']._for(self.company) or self.env['clickerp.sale.control'].create({'company_id': self.company.id})

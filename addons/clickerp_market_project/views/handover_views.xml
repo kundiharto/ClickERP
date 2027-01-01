@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_handover_form" model="ir.ui.view">
+        <field name="name">clickerp.market.handover.form</field>
+        <field name="model">clickerp.market.handover</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="can_decide" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide or ok_id != new_id"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or ok_id == new_id"/>
+                    <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="old_id" widget="many2one_avatar_user"/>
+                            <field name="new_id" widget="many2one_avatar_user"/>
+                            <field name="ok_id" widget="many2one_avatar_user" readonly="not can_decide" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="submitter_id" widget="many2one_avatar_user"/>
+                            <field name="approved_by" widget="many2one_avatar_user" invisible="not approved_by"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="reason" readonly="1"/>
+                    <group><field name="decision_note" readonly="not can_decide" placeholder="Boleh kosong bila disetujui"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

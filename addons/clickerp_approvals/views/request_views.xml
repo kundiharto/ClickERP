@@ -56,8 +56,17 @@
                     <button name="action_open_linked" string="Buka Rekaman" type="object" invisible="not res_id"/>
                     <button name="action_confirm" string="Kirim" type="object" class="btn-primary"
                             invisible="state != 'new'"/>
+                    <field name="can_adjust" invisible="1"/>
+                    <field name="adjust_changed" invisible="1"/>
+                    <field name="adjust_mine" invisible="1"/>
+                    <field name="adjust_waiting" invisible="1"/>
+                    <field name="item_kind" invisible="1"/>
+                    <button name="action_adjust_accept" string="Terima Perubahan" type="object" class="btn-primary"
+                            invisible="not adjust_mine"/>
                     <button name="action_approve" string="Setujui" type="object" class="btn-primary"
-                            invisible="not can_approve"/>
+                            invisible="not can_approve or adjust_changed"/>
+                    <button name="action_approve" string="Setujui dengan Perubahan" type="object" class="btn-primary"
+                            invisible="not can_approve or not adjust_changed"/>
                     <button name="action_refuse" string="Tolak" type="object"
                             invisible="not can_approve"/>
                     <button name="%(action_approval_delegate)d" string="Delegasikan" type="action"
@@ -75,6 +84,10 @@
                 <div class="alert alert-danger mb-0" role="alert" invisible="state != 'refused' or not refuse_reason">
                     Ditolak: <field name="refuse_reason" nolabel="1" class="d-inline"/>
                 </div>
+                <div class="alert alert-info mb-0" role="status" invisible="not adjust_waiting">
+                    <span invisible="adjust_mine">Disetujui dengan perubahan, menunggu pemohon menerimanya.</span>
+                    <span invisible="not adjust_mine">Disetujui dengan perubahan. Periksa bedanya, lalu klik “Terima Perubahan”. Tidak cocok? Klik “Batalkan”.</span>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_attachments" type="object" class="oe_stat_button" icon="description">
@@ -85,6 +98,14 @@
                         <label for="name"/>
                         <h1><field name="name" placeholder="Subjek persetujuan" readonly="state != 'new' or res_id"/></h1>
                     </div>
+                    <div name="adjust" class="mb-3" invisible="not adjust_changed and not (can_adjust and adjust_note)">
+                        <field name="adjust_html" nolabel="1" readonly="1"/>
+                        <div class="d-flex gap-2 align-items-baseline mt-2">
+                            <label for="adjust_note" class="text-nowrap"/>
+                            <field name="adjust_note" class="flex-grow-1" readonly="not can_adjust" placeholder="Boleh kosong. Misalnya: sisanya minggu depan"/>
+                        </div>
+                    </div>
+                    <p class="text-muted" invisible="not can_adjust or adjust_changed">Angkanya kurang pas? Ubah langsung di sini, lalu setujui. Pemohon dikabari apa yang berubah.</p>
                     <group>
                         <group name="main">
                             <field name="category_id" readonly="state != 'new' or res_id" options="{'no_create': True}"/>
@@ -92,23 +113,23 @@
                             <field name="partner_id" invisible="has_partner == 'no'"
                                    readonly="state != 'new' or res_id"/>
                             <field name="date" invisible="has_date == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' and not can_adjust"/>
                             <label for="date_start" string="Periode" invisible="has_period == 'no'"/>
                             <div class="o_row" invisible="has_period == 'no'">
-                                <field name="date_start" readonly="state != 'new'"/>
+                                <field name="date_start" readonly="state != 'new' and not can_adjust"/>
                                 <span>→</span>
-                                <field name="date_end" readonly="state != 'new'"/>
+                                <field name="date_end" readonly="state != 'new' and not can_adjust"/>
                             </div>
                         </group>
                         <group name="extra">
                             <field name="quantity" invisible="has_quantity == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' and not can_adjust"/>
                             <field name="amount" invisible="has_amount == 'no'"
-                                   readonly="state != 'new' or res_id"/>
+                                   readonly="res_id or (state != 'new' and not can_adjust)"/>
                             <field name="reference" invisible="has_reference == 'no'"
                                    readonly="state != 'new' or res_id"/>
                             <field name="location" invisible="has_location == 'no'"
-                                   readonly="state != 'new'"/>
+                                   readonly="state != 'new' and not can_adjust"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'new' or res_id"/>
                             <field name="rfq_id" invisible="not rfq_id"/>
                             <field name="forced" invisible="not forced"/>
@@ -120,9 +141,31 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Yang Disetujui" name="items" invisible="not item_kind">
+                            <p class="text-muted mb-2" invisible="item_kind != 'line' or not can_adjust">Isi kolom Disetujui. Angka 0 mengeluarkan barangnya dari order.</p>
+                            <p class="text-muted mb-2" invisible="item_kind != 'pick' or not can_adjust">Kosongkan centangnya untuk menunda sebuah pembayaran. Yang ditunda kembali menunggu, tidak dibatalkan.</p>
+                            <field name="item_ids" readonly="not can_adjust">
+                                <list editable="bottom" create="0" delete="0" no_open="1" decoration-muted="not keep or (kind == 'line' and not ok_qty)">
+                                    <field name="kind" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="asked_qty" string="Diminta" column_invisible="parent.item_kind != 'line'"/>
+                                    <field name="ok_qty" string="Disetujui" column_invisible="parent.item_kind != 'line'" decoration-bf="ok_qty != asked_qty"/>
+                                    <field name="uom_id" column_invisible="parent.item_kind != 'line'" groups="uom.group_uom"/>
+                                    <field name="asked_price" string="Harga Diminta" column_invisible="parent.item_kind != 'line'"/>
+                                    <field name="ok_price" string="Harga Disetujui" column_invisible="parent.item_kind != 'line'" decoration-bf="ok_price != asked_price"/>
+                                    <field name="ok_date" string="Tiba" column_invisible="parent.item_kind != 'line'" optional="show"/>
+                                    <field name="subtotal" string="Subtotal" column_invisible="parent.item_kind != 'line'" sum="Jumlah"/>
+                                    <field name="asked_amount" string="Diminta" column_invisible="parent.item_kind == 'line'"/>
+                                    <field name="ok_amount" string="Disetujui" column_invisible="parent.item_kind != 'amount'"/>
+                                    <field name="keep" column_invisible="parent.item_kind != 'pick'"/>
+                                    <field name="hint" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Produk" name="products" invisible="has_item == 'no'">
-                            <field name="product_line_ids" readonly="state != 'new' or res_id">
-                                <list editable="bottom">
+                            <field name="product_line_ids" readonly="res_id or (state != 'new' and not can_adjust)">
+                                <list editable="bottom" create="parent.state == 'new'" delete="parent.state == 'new'">
                                     <field name="product_id"/>
                                     <field name="description"/>
                                     <field name="quantity"/>
@@ -132,7 +175,7 @@
                         </page>
                         <page string="Deskripsi" name="description">
                             <field name="reason" placeholder="Jelaskan permintaan Anda…" readonly="state != 'new'"/>
-                            <field name="request_properties" nolabel="0" columns="2" readonly="state != 'new'"/>
+                            <field name="request_properties" nolabel="0" columns="2" readonly="state != 'new' and not can_adjust"/>
                         </page>
                         <page string="Approver" name="approvers">
                             <div class="text-muted mb-2">
@@ -269,5 +312,53 @@
         <field name="res_model">clickerp.approval.request</field>
         <field name="view_mode">pivot,graph,list</field>
         <field name="search_view_id" ref="view_request_search"/>
+    </record>
+
+    <record id="view_approval_change_list" model="ir.ui.view">
+        <field name="name">clickerp.approval.change.list</field>
+        <field name="model">clickerp.approval.change</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date" string="Waktu"/>
+                <field name="kind"/>
+                <field name="document"/>
+                <field name="label"/>
+                <field name="asked"/>
+                <field name="approved"/>
+                <field name="move" widget="badge" decoration-success="move == 'down'" decoration-warning="move == 'up'" decoration-info="move == 'other'"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_open_document" type="object" string="Buka" icon="open_in_new"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_approval_change_search" model="ir.ui.view">
+        <field name="name">clickerp.approval.change.search</field>
+        <field name="model">clickerp.approval.change</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="document"/><field name="label"/><field name="user_id"/><field name="owner_id"/>
+                <filter name="up" string="Dinaikkan" domain="[('move', '=', 'up')]"/>
+                <filter name="down" string="Dikurangi" domain="[('move', '=', 'down')]"/>
+                <separator/>
+                <filter name="date" string="Waktu" date="create_date"/>
+                <group>
+                    <filter name="group_model" string="Jenis Dokumen" context="{'group_by': 'res_model'}"/>
+                    <filter name="group_user" string="Penyetuju" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_owner" string="Pemohon" context="{'group_by': 'owner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_approval_change" model="ir.actions.act_window">
+        <field name="name">Perubahan Penyetuju</field>
+        <field name="res_model">clickerp.approval.change</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada persetujuan dengan perubahan</p>
+            <p>Saat penyetuju mengubah angkanya sebelum menyetujui, yang diminta dan yang disetujui tercatat di sini.</p>
+        </field>
     </record>
 </odoo>

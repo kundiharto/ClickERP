@@ -6,18 +6,18 @@ Dibuat oleh `scripts/check_action_explanations.py --audit` dari katalog `action_
 
 | | Sebelum | Sesudah |
 |---|---:|---:|
-| Tindakan yang punya penjelasan | 53 | 1162 |
-| Tindakan yang ditanyakan lebih dulu | 145 | 265 |
+| Tindakan yang punya penjelasan | 53 | 1172 |
+| Tindakan yang ditanyakan lebih dulu | 145 | 266 |
 | … di antaranya hanya pada keadaan tertentu | 0 | 21 |
-| … di antaranya menyebut angka dokumennya | 0 | 123 |
+| … di antaranya menyebut angka dokumennya | 0 | 124 |
 
-Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada database berisi semua modul. 418 tombol di tampilan ClickERP hanya membuka layar, mencari, atau menghitung; namanya sudah cukup, jadi tidak diberi penjelasan tambahan.
+Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada database berisi semua modul. 419 tombol di tampilan ClickERP hanya membuka layar, mencari, atau menghitung; namanya sudah cukup, jadi tidak diberi penjelasan tambahan.
 
 | Risiko | Artinya | Jumlah |
 |---|---|---:|
 | Kritis | Tidak bisa dibatalkan. Dialognya menaruh fokus di “Batal”; untuk banyak data harus dicentang dulu. | 35 |
-| Tinggi | Berdampak ke stok, uang, pesan keluar, atau orang lain. Ditanyakan lebih dulu. | 274 |
-| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 788 |
+| Tinggi | Berdampak ke stok, uang, pesan keluar, atau orang lain. Ditanyakan lebih dulu. | 275 |
+| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 797 |
 | Rendah | Membuka, mencari, atau menyiapkan. Dijelaskan bila namanya kurang jelas. | 65 |
 
 Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: jumlah datanya, data lain yang ikut terhapus, dan apakah bisa dikembalikan.
@@ -95,7 +95,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
-| [Setujui · `clickerp.approval.request` `action_approve`](../../addons/clickerp_approvals/views/request_views.xml) | Tinggi | Menyetujui permintaan ini atas nama Anda. | Bila persetujuan yang dibutuhkan sudah lengkap, dokumennya dinyatakan disetujui dan bisa dilanjutkan. Sebagian jenis permintaan langsung menerapkan perubahannya. Selama masih menunggu penyetuju lain, klik “Tarik Keputusan”. Sesudah disetujui penuh, “Batalkan” tidak membalik yang sudah diterapkan. | dialog konfirmasi: “Ya, Setujui Permintaan”, bila perlu |
+| [Setujui / Setujui dengan Perubahan · `clickerp.approval.request` `action_approve`](../../addons/clickerp_approvals/views/request_views.xml) | Tinggi | Menyetujui permintaan ini atas nama Anda. | Bila persetujuan yang dibutuhkan sudah lengkap, dokumennya dinyatakan disetujui dan bisa dilanjutkan. Sebagian jenis permintaan langsung menerapkan perubahannya. Selama masih menunggu penyetuju lain, klik “Tarik Keputusan”. Sesudah disetujui penuh, “Batalkan” tidak membalik yang sudah diterapkan. | dialog konfirmasi: “Ya, Setujui Permintaan”, bila perlu |
 | [Batalkan · `clickerp.approval.request` `action_cancel`](../../addons/clickerp_approvals/views/request_views.xml) | Tinggi | Membatalkan permintaan persetujuan ini. | Semua keputusan dan tugas meninjaunya dibatalkan. Yang sudah terlanjur diterapkan dari persetujuannya tidak dibalik. Permintaan biasa bisa dibuka lagi dengan “Kembali ke Draft”; yang dari dokumen diajukan ulang dari dokumennya. | dialog konfirmasi: “Ya, Batalkan Permintaan”, bila perlu |
 | [Setujui Paksa · `clickerp.approval.request` `action_force_approve`](../../addons/clickerp_approvals/views/request_views.xml) | Tinggi | Menyetujui permintaan ini tanpa menunggu penyetuju lain. | Semua keputusan yang masih menunggu diisi “setuju”. Persetujuan paksa dicatat beserta nama Anda. “Batalkan” tidak membalik yang sudah diterapkan. | dialog konfirmasi: “Ya, Setujui Paksa” |
 | [Tolak · `clickerp.approval.request` `action_refuse`](../../addons/clickerp_approvals/views/request_views.xml) | Tinggi | Menolak permintaan ini atas nama Anda. | Permintaannya berstatus Ditolak, tanpa menunggu penyetuju lain. Pemohon diberi tahu, dan dokumen terkaitnya ikut dinyatakan ditolak. “Tarik Keputusan” membuka lagi permintaan biasa; sebagian jenis penolakan harus diajukan ulang. | dialog konfirmasi: “Ya, Tolak Permintaan”, bila perlu |
@@ -187,7 +187,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
-| [Setujui · `hcm.manpower.request` `action_approve`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Tinggi | Menyetujui permintaan dan menambah target rekrutmen pada jabatannya. | Lowongannya tidak langsung diumumkan. Tidak bisa dibatalkan. Target rekrutmen bisa diubah di data jabatan. | dialog konfirmasi: “Ya, Setujui Tambahan Orang” |
+| [Setujui / Setujui dengan Perubahan · `hcm.manpower.request` `action_approve`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Tinggi | Menyetujui permintaan dan menambah target rekrutmen pada jabatannya. | Lowongannya tidak langsung diumumkan. Tidak bisa dibatalkan. Target rekrutmen bisa diubah di data jabatan. | dialog konfirmasi: “Ya, Setujui Tambahan Orang” |
 
 ### clickerp_hcm_insight
 
@@ -199,7 +199,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
-| [Setujui · `hcm.cash.advance` `action_approve`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Tinggi | Menyetujui kasbon ini supaya bisa dibayarkan. | Bila kas dan akun kasbon sudah diatur, draf pembayarannya dibuat. Uang belum keluar. Klik “Batalkan” selama uangnya belum dibayarkan. | dialog konfirmasi: “Ya, Setujui Kasbon” |
+| [Setujui / Setujui dengan Perubahan · `hcm.cash.advance` `action_approve`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Tinggi | Menyetujui kasbon ini supaya bisa dibayarkan. | Bila kas dan akun kasbon sudah diatur, draf pembayarannya dibuat. Uang belum keluar. Klik “Batalkan” selama uangnya belum dibayarkan. | dialog konfirmasi: “Ya, Setujui Kasbon” |
 | [Batalkan · `hcm.cash.advance` `action_cancel`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Tinggi | Membatalkan kasbon yang uangnya belum keluar. | Draf pembayarannya ikut dibatalkan. Tidak bisa dibatalkan. Ajukan kasbon baru. | dialog konfirmasi: “Ya, Batalkan Kasbon” |
 | [Setujui Gaji · `hr.payslip` `action_approve_pay`](../../addons/clickerp_hcm_payroll/views/payslip_views.xml) | Tinggi | Menyetujui gaji yang sedang diperiksa. | Bila Kebijakan SDM mengunci saat disetujui, slip langsung disahkan dan tidak bisa dibuka lagi. Selama belum dikunci, klik “Tarik untuk Diperbaiki”. | dialog konfirmasi: “Ya, Setujui Gaji” |
 | [Kunci · `hr.payslip` `action_lock_pay`](../../addons/clickerp_hcm_payroll/views/payslip_views.xml) | Tinggi | Mengunci gaji yang sudah disetujui dan mengesahkan slipnya. | Slip mendapat nomor, dan draf jurnal gaji dibuat bila aturannya punya akun. Data slip dipotret sebagai bukti. Tidak bisa dibuka lagi. Koreksi lewat “Perbarui Slip Gaji”, yang membuat slip koreksi. | dialog konfirmasi: “Ya, Kunci Gaji” |
@@ -258,6 +258,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
+| [Setujui / Setujui dengan Perubahan · `clickerp.market.handover` `action_approve`](../../addons/clickerp_market_project/views/handover_views.xml) | Tinggi | Menyetujui pergantian PJ proyek dan langsung menerapkannya. | PJ proyeknya menjadi orang di “PJ yang Ditetapkan”. PJ lama tetap menjadi anggota proyek, dan semua pihak dikabari. Ganti lagi lewat “Ganti PJ” di proyeknya. | dialog konfirmasi: “Ya, Ganti PJ Proyek” |
 | [Termasuk / Termasuk Proyek Ini · `clickerp.market.match` `action_link`](../../addons/clickerp_market_project/views/project_views.xml) | Kritis | Menautkan ke proyek ini, atau menggabungkan dua proyek bila keduanya diduga ganda. | Pada dugaan ganda, satu proyek dipertahankan dan yang lain ditutup sebagai digabung. PJ pelanggan tidak berubah. Penggabungan proyek tidak bisa dibatalkan. Tautan permintaan bisa diubah di isian “Proyek Pasar”. | dialog konfirmasi: “Ya, Tautkan ke Proyek”, bila perlu |
 | [Tutup · `clickerp.market.project` `action_close`](../../addons/clickerp_market_project/views/project_views.xml) | Tinggi | Menutup proyek untuk seterusnya. | Tidak bisa dibuka lagi. | dialog konfirmasi: “Ya, Tutup Proyek” |
 | [Verifikasi · `clickerp.market.project` `action_verify`](../../addons/clickerp_market_project/views/project_views.xml) | Tinggi | Menyatakan proyek terverifikasi dan layak dikerjakan. | Pendaftar dan pihak terkait diberi tahu. Tidak ada tombol menarik verifikasi; proyek yang dibatalkan lalu dibuka lagi diperiksa ulang. | dialog konfirmasi: “Ya, Verifikasi Proyek” |
@@ -361,7 +362,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [Setujui dan Berlakukan · `clickerp.kpi.profile.version` `action_approve`](../../addons/clickerp_performance/views/kpi_views.xml) | Tinggi | Menyetujui bobot dan batas ini dan memberlakukannya mulai hari ini. | Versi lama dipensiunkan. Periode berjalan tetap memakai versi awal periodenya. Tidak bisa dibatalkan. Buat versi baru untuk mengoreksinya. | dialog konfirmasi: “Ya, Berlakukan Profil” |
 | [Setujui · `clickerp.kpi.target` `action_approve`](../../addons/clickerp_performance/views/kpi_views.xml) | Tinggi | Menyetujui target ini dan memberlakukannya. | Target lama untuk sasaran yang sama digantikan, tanpa berlaku mundur. Tidak bisa dibatalkan. Usulkan target baru untuk mengoreksinya. | dialog konfirmasi: “Ya, Berlakukan Target” |
 | [Aktifkan · `clickerp.sla.policy.version` `action_activate`](../../addons/clickerp_performance/views/policy_views.xml) | Tinggi | Memberlakukan versi ini sekarang dan memensiunkan versi yang berlaku. | Pekerjaan baru memakai aturan ini; yang sudah berjalan tetap memakai versi lama. Tidak bisa dibatalkan. Buat versi baru untuk mengoreksinya. | dialog konfirmasi: “Ya, Aktifkan Versi Ini” |
-| [Setujui · `clickerp.work.adjustment` `action_approve`](../../addons/clickerp_performance/views/sla_views.xml) | Tinggi | Menyetujui koreksi ini dan menerapkannya pada angka kinerja. | Angka mentahnya tetap tersimpan. Pihak terkait diberi tahu keputusannya. Keputusannya tidak dapat dibatalkan. | dialog konfirmasi: “Ya, Setujui Koreksi” |
+| [Setujui / Setujui dengan Perubahan · `clickerp.work.adjustment` `action_approve`](../../addons/clickerp_performance/views/sla_views.xml) | Tinggi | Menyetujui koreksi ini dan menerapkannya pada angka kinerja. | Angka mentahnya tetap tersimpan. Pihak terkait diberi tahu keputusannya. Keputusannya tidak dapat dibatalkan. | dialog konfirmasi: “Ya, Setujui Koreksi” |
 
 ### clickerp_petty_cash
 
@@ -413,7 +414,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
-| [Setujui · `pi.price.override` `action_approve`](../../addons/clickerp_pi_pricing/views/override_views.xml) | Tinggi | Menyetujui harga khusus yang diajukan untuk baris inquiry ini. | Harga di baris inquiry dihitung ulang dengan keputusan ini. Keputusan Anda dicatat dan pemohon diberi tahu. Tidak bisa dibatalkan. Bila keliru, ubah harga di baris inquiry lalu ajukan ulang. | dialog konfirmasi: “Ya, Setujui Harga Khusus” |
+| [Setujui / Setujui dengan Perubahan · `pi.price.override` `action_approve`](../../addons/clickerp_pi_pricing/views/override_views.xml) | Tinggi | Menyetujui harga khusus yang diajukan untuk baris inquiry ini. | Harga di baris inquiry dihitung ulang dengan keputusan ini. Keputusan Anda dicatat dan pemohon diberi tahu. Tidak bisa dibatalkan. Bila keliru, ubah harga di baris inquiry lalu ajukan ulang. | dialog konfirmasi: “Ya, Setujui Harga Khusus” |
 
 ### clickerp_pi_sourcing
 
@@ -788,11 +789,13 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
 | [`account.batch.payment` `action_request_approval`](../../addons/clickerp_approvals/action_info.py) | Sedang | Mengajukan dokumen ini ke penyetuju sebelum bisa dilanjutkan. | Lampiran dokumennya ikut disalin ke permintaan. Permintaan lama yang masih menunggu digantikan yang baru. Klik “Batalkan” di halaman permintaannya. | tooltip |
+| [`clickerp.approval.adjust` `action_adjust_accept`](../../addons/clickerp_approvals/action_info.py) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
 | [Delegasikan · `clickerp.approval.delegate` `action_delegate`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Menyerahkan giliran menyetujui Anda kepada orang lain. | Penggantinya menerima tugas meninjau, dan tugas Anda dihapus. Delegasi beserta alasannya dicatat di riwayat. Hanya penggantinya yang bisa menyerahkannya kembali, lewat “Delegasikan”. | tooltip |
 | [Batalkan · `clickerp.approval.delegation` `action_cancel`](../../addons/clickerp_approvals/views/delegation_views.xml) | Sedang | Menghentikan penggantian ini. | Permintaan yang masih menunggu kembali ke orang yang digantikan. Tidak bisa diaktifkan lagi. Buat penggantian baru. | dialog konfirmasi: “Ya, Hentikan Penggantian” |
 | [`clickerp.approval.mixin` `action_request_approval`](../../addons/clickerp_approvals/action_info.py) | Sedang | Mengajukan dokumen ini ke penyetuju sebelum bisa dilanjutkan. | Lampiran dokumennya ikut disalin ke permintaan. Permintaan lama yang masih menunggu digantikan yang baru. Klik “Batalkan” di halaman permintaannya. | tooltip |
 | [Tolak · `clickerp.approval.refuse` `action_refuse`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Menolak permintaan dengan alasan yang dipilih atau ditulis. | Permintaannya berstatus Ditolak dan pemohon diberi tahu alasannya. “Tarik Keputusan” membuka lagi permintaan biasa; sebagian jenis penolakan harus diajukan ulang. | tooltip |
-| [Kirim · `clickerp.approval.request` `action_confirm`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Mengirim permintaan ini ke penyetuju untuk diputuskan. | Penyetuju yang mendapat giliran menerima tugas meninjau. Isinya tidak bisa diubah selama sudah dikirim. Klik “Batalkan”, lalu “Kembali ke Draft”. | tooltip |
+| [Terima Perubahan · `clickerp.approval.request` `action_adjust_accept`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
+| [Kirim · `clickerp.approval.request` `action_confirm`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Mengirim permintaan ini ke penyetuju untuk diputuskan. | Penyetuju yang mendapat giliran menerima tugas meninjau. Sesudah dikirim, hanya penyetuju yang bisa membetulkan angkanya, dan Anda dikabari. Klik “Batalkan”, lalu “Kembali ke Draft”. | tooltip |
 | [Kembali ke Draft · `clickerp.approval.request` `action_draft`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Mengembalikan permintaan ke draf supaya bisa diperbaiki. | Keputusan penyetuju sebelumnya dikosongkan. Klik “Kirim” lagi. | tooltip |
 | [Tarik Keputusan · `clickerp.approval.request` `action_withdraw`](../../addons/clickerp_approvals/views/request_views.xml) | Sedang | Menarik keputusan Anda, sehingga permintaan ini kembali menunggu Anda. | Anda mendapat tugas meninjau lagi. Klik “Setujui” atau “Tolak” lagi. | tooltip |
 | [`clickerp.bad.debt` `action_request_approval`](../../addons/clickerp_approvals/action_info.py) | Sedang | Mengajukan dokumen ini ke penyetuju sebelum bisa dilanjutkan. | Lampiran dokumennya ikut disalin ke permintaan. Permintaan lama yang masih menunggu digantikan yang baru. Klik “Batalkan” di halaman permintaannya. | tooltip |
@@ -957,6 +960,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
+| [Terima Perubahan · `hcm.manpower.request` `action_adjust_accept`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
 | [Tolak · `hcm.manpower.request` `action_reject`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Sedang | Menolak permintaan ini dengan alasan yang sudah ditulis. | Tidak bisa dibuka lagi. Buat permintaan baru. | tooltip |
 | [Ajukan · `hcm.manpower.request` `action_submit`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Sedang | Mengajukan permintaan tambahan orang ini. | Yang berhak menyetujui mendapat tugas. Pengaju bisa klik “Tarik Kembali” selama belum diputuskan. | tooltip |
 | [Tarik Kembali · `hcm.manpower.request` `action_withdraw`](../../addons/clickerp_hcm_growth/views/manpower_views.xml) | Sedang | Menarik permintaan kembali ke draf. | Klik “Ajukan” lagi. | tooltip |
@@ -987,6 +991,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
 | [Simpan dan Bayarkan · `hcm.advance.account` `action_apply`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Sedang | Menyimpan kas dan akun kasbon untuk seterusnya, lalu membuka pembayarannya. | Bila akunnya dikosongkan, akun Piutang Kasbon Karyawan baru dibuat. Draf pembayaran dibuat. Kas dan akunnya bisa diganti di Kebijakan SDM. | tooltip |
+| [Terima Perubahan · `hcm.cash.advance` `action_adjust_accept`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
 | [Potong Semua Sisanya · `hcm.cash.advance` `action_deduct_all`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Sedang | Memajukan semua cicilan yang belum terpotong supaya ikut slip gaji berikutnya. | Tidak ada tombol untuk membagi ulang cicilannya. | dialog konfirmasi: “Ya, Potong Semua Sisanya” |
 | [Bayarkan · `hcm.cash.advance` `action_pay`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Sedang | Membuka pembayaran kasbon, atau isian kas dan akunnya bila belum diatur. | Draf pembayaran dibuat bila belum ada. Uang baru tercatat keluar setelah pembayarannya dikonfirmasi. Batalkan draf pembayarannya. | tooltip |
 | [Tolak · `hcm.cash.advance` `action_reject`](../../addons/clickerp_hcm_payroll/views/advance_views.xml) | Sedang | Menolak kasbon ini dengan alasan yang sudah ditulis. | Karyawan yang punya akun dikirimi alasannya. Tidak bisa dibuka lagi. Ajukan kasbon baru. | tooltip |
@@ -997,6 +1002,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [Batalkan Tanda Setor · `hcm.deposit` `action_unmark`](../../addons/clickerp_hcm_payroll/views/deposit_views.xml) | Sedang | Mencabut tanda setor manual; setoran dihitung lagi dari pembukuan. | Bila pembayarannya tidak dibukukan, setoran kembali dianggap belum disetor. Klik “Sudah Disetor” lagi. | dialog konfirmasi: “Ya, Batalkan Tanda Setor” |
 | [Terima / Terima Penjelasannya · `hcm.payroll.finding` `action_accept`](../../addons/clickerp_hcm_payroll/views/finding_views.xml) | Sedang | Menerima penjelasan atas kejanggalan ini. | Klik “Buka Lagi” selama slipnya belum dikunci. | tooltip |
 | [Buka Lagi · `hcm.payroll.finding` `action_reopen`](../../addons/clickerp_hcm_payroll/views/finding_views.xml) | Sedang | Membuka lagi kejanggalan yang penjelasannya sudah diterima. | Klik “Terima” lagi. | tooltip |
+| [Terima Perubahan · `hr.expense` `action_adjust_accept`](../../addons/clickerp_hcm_payroll/views/expense_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
 | [Cari Kejanggalan · `hr.payslip` `action_find`](../../addons/clickerp_hcm_payroll/views/payslip_views.xml) | Rendah | Memeriksa ulang slip draf dan memperbarui daftar kejanggalannya. | Tidak mengubah data lain. | tooltip |
 | [Kirim untuk Diperiksa · `hr.payslip` `action_send_review`](../../addons/clickerp_hcm_payroll/views/payslip_views.xml) | Sedang | Menghitung yang belum dihitung, mencari kejanggalan, lalu mengirim gaji untuk diperiksa. | Bila masih ada yang menghalangi, gajinya tidak dikirim dan daftar masalahnya dibuka. Yang berhak menyetujui mendapat tugas memeriksa. Klik “Tarik untuk Diperbaiki” sebelum dikunci. | tooltip |
 | [Tarik untuk Diperbaiki · `hr.payslip` `action_withdraw`](../../addons/clickerp_hcm_payroll/views/payslip_views.xml) | Sedang | Menarik gaji dari pemeriksaan supaya bisa diperbaiki. | Persetujuan yang sudah diberikan dihapus. Klik “Kirim untuk Diperiksa” lagi. | tooltip |
@@ -1028,7 +1034,8 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
-| [Setujui · `hcm.attendance.correction` `action_approve`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Menyetujui koreksi dan mengganti absensi hari itu dengan jam yang diajukan. | Catatan absensi hari itu menjadi satu. Slip draf yang terdampak ditandai perlu dihitung ulang. Tidak bisa dibatalkan. Ajukan koreksi baru bila jamnya keliru. | tooltip |
+| [Terima Perubahan · `hcm.attendance.correction` `action_adjust_accept`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
+| [Setujui / Setujui dengan Perubahan · `hcm.attendance.correction` `action_approve`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Menyetujui koreksi dan mengganti absensi hari itu dengan jam yang disetujui. | Catatan absensi hari itu menjadi satu. Slip draf yang terdampak ditandai perlu dihitung ulang. Tidak bisa dibatalkan. Ajukan koreksi baru bila jamnya keliru. | tooltip |
 | [Tolak · `hcm.attendance.correction` `action_refuse`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Menolak koreksi absen ini dengan alasan yang sudah ditulis. | Absensinya tidak berubah. Pengaju bisa klik “Tarik ke Draf”, lalu mengajukan lagi. | tooltip |
 | [Tarik ke Draf · `hcm.attendance.correction` `action_reset`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Menarik koreksi kembali ke draf supaya bisa diubah. | Klik “Ajukan” lagi. | tooltip |
 | [Ajukan · `hcm.attendance.correction` `action_submit`](../../addons/clickerp_hcm_time/views/correction_views.xml) | Sedang | Mengajukan koreksi absen ini untuk diputuskan. | Penyetujunya mendapat tugas, bila sudah ditentukan. Klik “Tarik ke Draf” selama belum disetujui. | tooltip |
@@ -1038,7 +1045,11 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [Buka Lagi · `hcm.attendance.issue` `action_reopen`](../../addons/clickerp_hcm_time/views/issue_views.xml) | Sedang | Membuka lagi masalah absensi yang sebelumnya dibiarkan. | Klik “Biarkan”. | tooltip |
 | [Simpan · `hcm.leave.document` `action_save`](../../addons/clickerp_hcm_time/views/leave_document_views.xml) | Sedang | Menambahkan berkas ini ke pengajuan cuti. | Tidak ada tombol untuk menariknya dari jendela ini. | tooltip |
 | [Beri Hak Cuti Tahun Ini · `hcm.policy` `action_give_annual`](../../addons/clickerp_hcm_time/views/policy_views.xml) | Sedang | Memberi hak cuti tahun ini kepada karyawan yang berhak dan belum mendapatnya. | Karyawan tanpa tanggal mulai kontrak dilewati. Yang sudah mendapatnya tidak diberi dua kali. Tidak ada tombol untuk menariknya sekaligus. Hak cuti diatur per karyawan. | tooltip |
+| [Terima Perubahan · `hr.leave` `action_adjust_accept`](../../addons/clickerp_hcm_time/views/adjust_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
+| [Setujui dengan Perubahan · `hr.leave` `action_approve`](../../addons/clickerp_hcm_time/views/adjust_views.xml) | Sedang | Menyetujui permintaan cuti. | Bila jenis cutinya butuh dua persetujuan, persetujuan pertama belum mengesahkannya. Saat disahkan, waktunya tercatat tidak bekerja. Klik “Tolak” atau “Kembali ke Persetujuan” bila Anda berhak. | tooltip |
 | [Berkas Tidak Diperlukan · `hr.leave` `action_hcm_waive_document`](../../addons/clickerp_hcm_time/views/leave_document_views.xml) | Sedang | Menandai cuti ini tidak perlu berkas pendukung. | Tidak ada tombol untuk membatalkan tanda ini. | tooltip |
+| [Terima Perubahan · `hr.overtime.request` `action_adjust_accept`](../../addons/clickerp_hcm_time/views/adjust_views.xml) | Sedang | Menerima perubahan dari penyetuju, sehingga pengajuan ini disetujui. | Yang berlaku adalah isi yang disetujui, bukan yang semula Anda minta. Sesudah diterima, pengajuannya disetujui dan tidak bisa ditolak lagi dari sini. Ajukan yang baru bila perlu. | tooltip |
+| [Setujui dengan Perubahan / Setujui · `hr.overtime.request` `action_approve`](../../addons/clickerp_hcm_time/views/adjust_views.xml) | Sedang | Menyetujui lembur ini supaya bisa dihitung dalam gaji. | Karyawan yang punya akun diberi tahu. Slip draf yang terdampak ditandai perlu dihitung ulang. Klik “Kembalikan ke Draf” selama lemburnya belum masuk slip gaji. | tooltip |
 
 ### clickerp_helpdesk
 
@@ -1126,6 +1137,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
+| [Tolak · `clickerp.market.handover` `action_reject`](../../addons/clickerp_market_project/views/handover_views.xml) | Sedang | Menolak pergantian PJ proyek ini. | PJ-nya tetap, dan pengajunya dikabari. Ajukan lagi lewat “Ganti PJ” di proyeknya. | tooltip |
 | [Bukan · `clickerp.market.match` `action_other`](../../addons/clickerp_market_project/views/project_views.xml) | Sedang | Menandai dugaan kecocokan ini bukan proyek yang sama. | Tidak bisa dibuka lagi. | tooltip |
 | [Mulai Pengembangan · `clickerp.market.project` `action_develop`](../../addons/clickerp_market_project/views/project_views.xml) | Sedang | Memajukan proyek ke tahap Pengembangan. | Tidak ada tombol untuk mundur ke tahap sebelumnya. | tooltip |
 | [Mulai Pelaksanaan · `clickerp.market.project` `action_execute`](../../addons/clickerp_market_project/views/project_views.xml) | Sedang | Memajukan proyek ke tahap Pelaksanaan. | Tidak ada tombol untuk mundur ke tahap sebelumnya. | tooltip |
@@ -1263,7 +1275,6 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [Dinas Luar · `hr.attendance.exception` `action_duty`](../../addons/clickerp_payroll_policy/views/attendance_exception_views.xml) | Sedang | Mencatat ketidakhadiran ini sebagai dinas luar. | Slip draf yang memuat hari itu langsung dihitung ulang. Pilih keputusan lain. | tooltip |
 | [Tidak Dipotong · `hr.attendance.exception` `action_excuse`](../../addons/clickerp_payroll_policy/views/attendance_exception_views.xml) | Sedang | Memutuskan kejadian ini tidak dipotong dari gaji. | Slip draf yang memuat hari itu langsung dihitung ulang. Pilih keputusan lain. | tooltip |
 | [Lupa Absen · `hr.attendance.exception` `action_forgot`](../../addons/clickerp_payroll_policy/views/attendance_exception_views.xml) | Sedang | Mencatat ketidakhadiran ini sebagai lupa absen. | Slip draf yang memuat hari itu langsung dihitung ulang. Pilih keputusan lain. | tooltip |
-| [Setujui · `hr.overtime.request` `action_approve`](../../addons/clickerp_payroll_policy/views/overtime_views.xml) | Sedang | Menyetujui lembur ini supaya bisa dihitung dalam gaji. | Karyawan yang punya akun diberi tahu. Slip draf yang terdampak ditandai perlu dihitung ulang. Klik “Kembalikan ke Draf” selama lemburnya belum masuk slip gaji. | tooltip |
 | [Tolak · `hr.overtime.request` `action_refuse`](../../addons/clickerp_payroll_policy/views/overtime_views.xml) | Sedang | Menolak lembur ini sehingga tidak dibayar. | Karyawan yang punya akun diberi tahu. Atasan atau petugas penggajian bisa klik “Kembalikan ke Draf”. | tooltip |
 | [Kembalikan ke Draf · `hr.overtime.request` `action_reset`](../../addons/clickerp_payroll_policy/views/overtime_views.xml) | Sedang | Mengembalikan lembur ke draf supaya bisa diubah atau diputuskan ulang. | Keputusan sebelumnya dihapus. Slip draf yang terdampak ditandai perlu dihitung ulang. Klik “Ajukan” lagi. | tooltip |
 | [Ajukan · `hr.overtime.request` `action_submit`](../../addons/clickerp_payroll_policy/views/overtime_views.xml) | Sedang | Mengajukan lembur ini untuk diputuskan. | Bila penyetujunya sudah terisi, ia mendapat tugas untuk memutuskannya. Klik “Kembalikan ke Draf” selama belum diputuskan. | tooltip |
@@ -1683,7 +1694,6 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [`hr.expense` `action_reset`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Mengembalikan pengeluaran ke draf. | Draf dokumen pembukuannya dihapus atau dibalik. Ajukan dan setujui lagi. | tooltip |
 | [`hr.expense` `action_submit`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Mengajukan pengeluaran ini ke penyetujunya. | Bila belum ada penyetuju, penyetuju bawaannya diisikan. Pengeluaran yang tidak memerlukan penyetuju langsung disetujui. Klik “Reset ke Draft” selama belum disetujui. | tooltip |
 | [`hr.expense.split.wizard` `action_split_expense`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Memecah pengeluaran menjadi beberapa baris sesuai isian. | Lampirannya disalin ke tiap pecahan. Tidak ada tombol gabung. Betulkan atau hapus pecahan yang masih draf. | tooltip |
-| [`hr.leave` `action_approve`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Menyetujui permintaan cuti. | Bila jenis cutinya butuh dua persetujuan, persetujuan pertama belum mengesahkannya. Saat disahkan, waktunya tercatat tidak bekerja. Klik “Tolak” atau “Kembali ke Persetujuan” bila Anda berhak. | tooltip |
 | [`hr.leave` `action_back_to_approval`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Mengembalikan cuti ke antrean persetujuan. | Acara kalender dan jadwal tidak bekerjanya dicabut. Setujui atau tolak lagi. | tooltip |
 | [`hr.leave` `action_refuse`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Menolak permintaan cuti, termasuk yang sudah disetujui. | Karyawan yang punya akun dikabari. Acara cutinya di kalender diarsipkan. Petugas Cuti bisa klik “Kembali ke Persetujuan”. | tooltip |
 | [`hr.leave.allocation` `action_approve`](../../addons/clickerp_roles/action_info/inti_lain.py) | Sedang | Menyetujui jatah cuti untuk karyawan. | Bila butuh dua persetujuan, persetujuan pertama belum menambah jatah. Klik “Tolak” bila Anda berhak. | tooltip |

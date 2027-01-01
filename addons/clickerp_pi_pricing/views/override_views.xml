@@ -8,7 +8,9 @@
                 <header>
                     <field name="can_decide" invisible="1"/>
                     <field name="self_warning" invisible="1"/>
-                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide or self_warning"/>
+                    <field name="changed" invisible="1"/>
+                    <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not can_decide or self_warning or changed"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="oe_highlight" invisible="not can_decide or self_warning or not changed"/>
                     <button name="action_approve" type="object" string="Setujui" class="oe_highlight" invisible="not self_warning"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_open_line" type="object" string="Buka Inquiry" invisible="not inquiry_id"
@@ -24,7 +26,9 @@
                             <field name="submitter_id"/><field name="reason_code"/><field name="competitor_ref" invisible="not competitor_ref"/>
                         </group>
                         <group string="Dampak">
-                            <field name="requested_price"/><field name="floor_price"/><field name="gap_amount"/><field name="gap_pct"/>
+                            <field name="requested_price"/><field name="line_id" invisible="1"/>
+                            <field name="ok_price" readonly="not can_decide or not line_id" invisible="not ok_price"/>
+                            <field name="floor_price"/><field name="gap_amount"/><field name="gap_pct"/>
                             <field name="cost_known" invisible="1" groups="clickerp_pi_core.group_pi_cost"/>
                             <field name="projected_margin_pct" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known"/>
                             <field name="projected_net_profit" groups="clickerp_pi_core.group_pi_cost" invisible="not cost_known" decoration-danger="projected_net_profit &lt; 0"/>

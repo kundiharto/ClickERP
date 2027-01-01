@@ -52,6 +52,21 @@ class RefundRequest(models.Model):
                   'source': self.env._('dokumen uangnya'), 'risk': self.env._('risikonya')}
         return [label for name, label in labels.items() if old.get(name) != new[name]]
 
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def _approval_adjust_items(self, content):
+        """Hanya nominalnya. Rekening tujuan, pemiliknya, dan dokumen uangnya tidak bisa diubah dari persetujuan."""
+        return [{'kind': 'amount', 'name': self.env._('Dikembalikan'), 'currency_id': self.currency_id.id, 'asked_amount': self.approved_amount, 'ok_amount': self.approved_amount}]
+
+    def _approval_adjust_apply(self, approval):
+        request, item = self.sudo(), approval.item_ids[:1]
+        if request.state != 'approval' or request.currency_id.compare_amounts(request.approved_amount, item.asked_amount):
+            raise UserError(self.env._('Pengajuan %s sudah berubah sejak diajukan. Tolak permintaan ini, lalu minta diajukan ulang.', request.name))
+        if request.currency_id.compare_amounts(item.ok_amount, 0) <= 0:
+            raise UserError(self.env._('Nominalnya harus lebih dari nol. Untuk tidak mengembalikannya, klik “Tolak”.'))
+        request.write({'approved_amount': item.ok_amount})
+        request._reserve()      # yang dipesan mengikuti nominal barunya; sisanya lepas dan tetap milik pelanggan
+        request._event('amount_changed', f'{request._money(item.asked_amount)} → {request._money(item.ok_amount)}', before=item.asked_amount, after=item.ok_amount, approval=approval.id)
+
     # ------------------------------------------------------------------ siapa yang tidak boleh memutuskan
     def _barred(self):
         """Orang yang ikut menyiapkan pengajuan ini. Berlaku untuk siapa pun, termasuk Administrator."""

@@ -314,6 +314,7 @@ class ApprovalMixin(models.AbstractModel):
         if reason:
             vals['reason'] = reason
         vals['record_snapshot'] = content
+        vals['item_ids'] = [(0, 0, item) for item in self.sudo()._approval_adjust_items(content)]
         # Tautan ke transaksi dan isinya hanya dicatat sistem; selebihnya berjalan dengan hak pengajunya.
         request = self.env['clickerp.approval.request'].sudo().create(vals).with_env(self.env)
         # lampiran transaksi ikut, supaya pemohon tidak mengunggah ulang dan penyetuju bisa membacanya
@@ -352,6 +353,22 @@ class ApprovalMixin(models.AbstractModel):
             message = ' '.join([message, _('Dilewati:'), *notes])
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'message': message, 'type': 'warning' if notes else 'success', 'sticky': bool(notes), 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}
+
+    # ------------------------------------------------------------------ disetujui dengan perubahan
+    def _approval_adjust_items(self, content):
+        """Isi yang boleh dibetulkan penyetuju: [isian `clickerp.approval.item`]. Kosong berarti hanya Setujui atau Tolak."""
+        return []
+
+    def _approval_adjust_apply(self, request):
+        """Terapkan `request.item_ids` ke transaksi ini. Dipanggil sekali, saat persetujuannya lengkap."""
+        raise NotImplementedError
+
+    def _approval_adjust_content(self, request, content):
+        """Isi yang dicatat sebagai yang disetujui, bila berbeda dari isi transaksinya sekarang."""
+        return content
+
+    def _approval_adjust_amount(self, request, gate):
+        return self._approval_amount(gate)
 
     def _clickerp_on_approval(self, request, state):
         changes = self._approval_changes() if state == 'approved' and request == self._approval_requests()[:1] else []

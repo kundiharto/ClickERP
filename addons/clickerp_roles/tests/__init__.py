@@ -45,6 +45,7 @@ from . import test_order_confirm_flow
 from . import test_hr_files
 from . import test_sign_results
 from . import test_purchase_raise
+from . import test_purchase_adjust
 from . import test_purchase_window
 from . import test_employee_self
 from . import test_buyer_reorder

@@ -85,7 +85,7 @@ class SaleOrderLine(models.Model):
             return False
         same = (override.product_tmpl_id == self.product_id.product_tmpl_id and override.partner_id == self.order_id.partner_id
                 and override.uom_id == self.product_uom_id and override._allows_qty(self.product_uom_qty))
-        requested = override.requested_price
+        requested = override._price()
         if override.currency_id != self.currency_id:
             requested = override.currency_id._convert(requested, self.currency_id, self.company_id, override.decided_at.date())
         return same and self.currency_id.compare_amounts(self.price_unit * (1 - (self.discount or 0.0) / 100), requested) >= 0
