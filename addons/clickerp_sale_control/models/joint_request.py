@@ -45,7 +45,8 @@ class RequestPair(models.AbstractModel):
 
     def _inverse_pair_decision_note(self):
         for rec in self:
-            rec._my_pair().decision_note = rec.pair_decision_note
+            if rec.pair_decision_note or rec._pair():     # layar mengirim isian kosong ini juga saat permintaan biasa disimpan
+                rec._my_pair().decision_note = rec.pair_decision_note
 
     def _my_pair(self):
         """Pasangannya dengan hak pengguna sendiri: yang bukan penyetujunya ditolak di sana."""

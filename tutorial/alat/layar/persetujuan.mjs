@@ -1,9 +1,10 @@
 // Bab "Persetujuan": Ratna menetapkan penyetuju, Fajar meminta pembelian alat, Ratna menyetujui. Mulai dari "awal".
 import { alur, pastikan, simpanForm, tenang } from './pustaka.mjs';
-import { bukaBaris, foto, isiKolom, kancing, menuLagi, sebagai, sepi, tab, tekan } from './bantu-jual.mjs';
+import { bukaBaris, foto, isiKolom, kancing, menuLagi, sebagai, sepi, tab, tekan, tekanModal } from './bantu-jual.mjs';
 
 await alur(async (hal) => {
   const f = hal.locator('.o_form_view');
+  if (process.env.BAGIAN !== 'perubahan') { // BAGIAN=perubahan: hanya gambar 06, setelah Ratna menjadi penyetuju Pengadaan
   await sebagai(hal, 'ratna', 'Persetujuan');
   await menuLagi(hal, 'Konfigurasi', 'Kategori Persetujuan');
   await bukaBaris(hal, 'Pengadaan');
@@ -44,6 +45,8 @@ await alur(async (hal) => {
   await pastikan(hal, '.o_form_view', ['Disetujui']);
   await foto(hal, 'persetujuan/05-disetujui');
 
+  }
+
   // Disetujui dengan perubahan: diminta 20 pasang, disetujui 12 pasang
   await sebagai(hal, 'fajar', 'Persetujuan');
   await hal.locator('.o_kanban_record', { hasText: 'Pengadaan' }).getByText('Permintaan Baru').click();
@@ -63,10 +66,11 @@ await alur(async (hal) => {
   await tenang(hal);
   await pastikan(hal, '.o_form_view', ['Diminta', 'Disetujui', 'Setujui dengan Perubahan']);
   await foto(hal, 'persetujuan/06-dengan-perubahan', { tanda: [[f.locator('[name=adjust_html] table'), 'kanan'], [f.locator('[name=adjust_note]').first(), 'kanan'], [kancing(hal, 'Setujui dengan Perubahan'), 'bawah']] });
-  await tekan(hal, 'Setujui dengan Perubahan');
+  await kancing(hal, 'Setujui dengan Perubahan').click();
+  await tekanModal(hal, 'Ya, Setujui Permintaan');
   await pastikan(hal, '.o_form_view', ['Disetujui', 'Sisanya bulan depan']);
-  console.log('RIWAYAT', (await hal.locator('.o-mail-Chatter, .o_form_view').last().innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 900));
 
+  if (process.env.BAGIAN === 'perubahan') return;
   await menuLagi(hal, 'Konfigurasi', 'Gerbang Persetujuan');
   await hal.locator('.o_list_button_add, .o-kanban-button-new').first().click();
   await tenang(hal);

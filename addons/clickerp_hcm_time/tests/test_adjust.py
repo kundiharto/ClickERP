@@ -36,7 +36,9 @@ class TestTimeAdjust(TimeCase):
         self.assertTrue(mine.adjust_changed)
         mine.action_approve()
         self.assertEqual((leave.state, leave.adjust_waiting), ('confirm', True))
-        self.assertTrue(self.told(leave))
+        self.assertEqual(len(self.told(leave)), 1)
+        mine.action_approve()
+        self.assertEqual(len(self.told(leave)), 1, 'diklik lagi: tidak dikabarkan dua kali')
         with self.assertRaises(UserError):
             mine.action_adjust_accept()
         leave.action_adjust_accept()
@@ -53,6 +55,16 @@ class TestTimeAdjust(TimeCase):
         self.assertFalse(leave.adjust_waiting, 'yang dilihat karyawan sudah tidak berlaku')
         with self.assertRaises(UserError):
             leave.action_adjust_accept()
+
+    def test_leave_counter_offer_by_the_employee(self):
+        leave = self.leave()
+        mine = leave.with_user(self.boss_user)
+        mine.request_date_to = '2026-06-17'
+        mine.action_approve()
+        leave.request_date_to = '2026-06-18'
+        self.assertEqual((leave.adjust_waiting, leave.adjust_changed), (False, False), 'pengajuan baru dari karyawannya')
+        mine.action_approve()
+        self.assertEqual(leave.state, 'validate')
 
     def test_leave_applies_at_once_when_set_so(self):
         self.policy.adjust_confirm_leave = False

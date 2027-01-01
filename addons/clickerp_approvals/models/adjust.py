@@ -121,7 +121,7 @@ class ApprovalAdjust(models.AbstractModel):
             else:
                 move = 'down' if before else 'up'
             some = before or after
-            changes.append({'key': key, 'label': some['label'], 'old': before['text'] if before else '-', 'new': after['text'] if after else self.env._('dikeluarkan'),
+            changes.append({'key': key, 'label': some['label'], 'old': before['text'] if before else '-', 'new': after['text'] if after else before.get('gone') or self.env._('dikeluarkan'),
                             'move': move, 'private': some['private']})
         return changes
 
@@ -199,6 +199,8 @@ class ApprovalAdjust(models.AbstractModel):
         changes = self._adjust_diff()
         if not changes:
             return False
+        if rec.adjust_waiting:      # sudah dikirim dan belum diubah lagi, jadi tidak dikabarkan dua kali
+            return True
         rec.write({'adjust_waiting': True, 'adjust_by_id': self.env.uid})
         self._adjust_tell(self.env._('%s menyetujui dengan perubahan. Klik “Terima Perubahan” bila Anda setuju.', self.env.user.name), changes)
         if hasattr(rec, 'activity_schedule'):
@@ -368,12 +370,12 @@ class ApprovalItem(models.Model):
         self.ensure_one()
         _, env, key, out = self.env._, self.env, f'item{self._origin.id or self.id}', {}
         if self.kind == 'pick':
-            return {key: term(env, self.name, True, text=formatLang(env, self.asked_amount, currency_obj=self.currency_id))} if self.keep else {}
+            return {key: {**term(env, self.name, True, text=formatLang(env, self.asked_amount, currency_obj=self.currency_id)), 'gone': _('ditunda')}} if self.keep else {}
         if self.kind == 'amount':
             return {key: term(env, self.name, self.ok_amount, 'amount', currency=self.currency_id)}
-        out[key] = term(env, self.name, self.ok_qty, 'number', unit=self.uom_id.name or '')
-        if self.ok_qty or not self.asked_qty:
-            out[key + 'p'] = term(env, _('Harga %s', self.name), self.ok_price, 'amount', currency=self.currency_id, private=True)
-            if self.asked_date or self.ok_date:
-                out[key + 'd'] = term(env, _('Tanggal %s', self.name), self.ok_date, 'date')
+        dropped = bool(self.asked_qty and not self.ok_qty)     # harga dan tanggal barang yang dikeluarkan tidak perlu disebut lagi
+        out[key] = term(env, self.name, self.ok_qty, 'number', text=_('dikeluarkan') if dropped else None, unit=self.uom_id.name or '')
+        out[key + 'p'] = term(env, _('Harga %s', self.name), self.asked_price if dropped else self.ok_price, 'amount', currency=self.currency_id, private=True)
+        if self.asked_date or self.ok_date:
+            out[key + 'd'] = term(env, _('Tanggal %s', self.name), self.asked_date if dropped else self.ok_date, 'date')
         return out

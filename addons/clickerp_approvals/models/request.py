@@ -113,6 +113,7 @@ class ApprovalRequest(models.Model):
 
     item_ids = fields.One2many('clickerp.approval.item', 'request_id', 'Yang Disetujui', copy=False)
     item_kind = fields.Char(compute='_compute_item_kind')
+    item_hint = fields.Boolean(compute='_compute_item_kind')
     can_adjust = fields.Boolean(compute='_compute_can_adjust')
 
     # ------------------------------------------------------------------ compute
@@ -163,10 +164,10 @@ class ApprovalRequest(models.Model):
             rec.attachment_count = counts.get(rec.id, 0)
 
     # ------------------------------------------------------------------ disetujui dengan perubahan
-    @api.depends('item_ids.kind')
+    @api.depends('item_ids.kind', 'item_ids.hint')
     def _compute_item_kind(self):
         for rec in self:
-            rec.item_kind = rec.item_ids[:1].kind or False
+            rec.item_kind, rec.item_hint = rec.item_ids[:1].kind or False, any(rec.item_ids.mapped('hint'))
 
     @api.depends_context('uid')
     @api.depends('approver_ids.status', 'state', 'category_id.adjust_mode', 'item_ids')

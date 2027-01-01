@@ -61,6 +61,7 @@
                     <field name="adjust_mine" invisible="1"/>
                     <field name="adjust_waiting" invisible="1"/>
                     <field name="item_kind" invisible="1"/>
+                    <field name="item_hint" invisible="1"/>
                     <button name="action_adjust_accept" string="Terima Perubahan" type="object" class="btn-primary"
                             invisible="not adjust_mine"/>
                     <button name="action_approve" string="Setujui" type="object" class="btn-primary"
@@ -96,7 +97,7 @@
                     </div>
                     <div name="adjust" class="mb-3" invisible="not adjust_changed and not (can_adjust and adjust_note)">
                         <field name="adjust_html" nolabel="1" readonly="1"/>
-                        <div class="d-flex gap-2 align-items-baseline mt-2">
+                        <div class="d-flex gap-2 align-items-baseline mt-2" invisible="not can_adjust and not adjust_note">
                             <label for="adjust_note" class="text-nowrap"/>
                             <field name="adjust_note" class="flex-grow-1" readonly="not can_adjust" placeholder="Boleh kosong. Misalnya: sisanya minggu depan"/>
                         </div>
@@ -147,14 +148,14 @@
                                     <field name="asked_qty" string="Diminta" column_invisible="parent.item_kind != 'line'"/>
                                     <field name="ok_qty" string="Disetujui" column_invisible="parent.item_kind != 'line'" decoration-bf="ok_qty != asked_qty"/>
                                     <field name="uom_id" column_invisible="parent.item_kind != 'line'" groups="uom.group_uom"/>
-                                    <field name="asked_price" string="Harga Diminta" column_invisible="parent.item_kind != 'line'"/>
-                                    <field name="ok_price" string="Harga Disetujui" column_invisible="parent.item_kind != 'line'" decoration-bf="ok_price != asked_price"/>
-                                    <field name="ok_date" string="Tiba" column_invisible="parent.item_kind != 'line'" optional="show"/>
-                                    <field name="subtotal" string="Subtotal" column_invisible="parent.item_kind != 'line'" sum="Jumlah"/>
-                                    <field name="asked_amount" string="Diminta" column_invisible="parent.item_kind == 'line'"/>
-                                    <field name="ok_amount" string="Disetujui" column_invisible="parent.item_kind != 'amount'"/>
+                                    <field name="asked_price" string="Harga Diminta" width="125px" column_invisible="parent.item_kind != 'line'"/>
+                                    <field name="ok_price" string="Harga Disetujui" width="135px" column_invisible="parent.item_kind != 'line'" decoration-bf="ok_price != asked_price"/>
+                                    <field name="ok_date" string="Tiba" width="90px" column_invisible="parent.item_kind != 'line'" optional="show"/>
+                                    <field name="subtotal" string="Subtotal" width="135px" column_invisible="parent.item_kind != 'line'" sum="Jumlah"/>
+                                    <field name="asked_amount" string="Diminta" width="160px" column_invisible="parent.item_kind == 'line'"/>
+                                    <field name="ok_amount" string="Disetujui" width="160px" column_invisible="parent.item_kind != 'amount'"/>
                                     <field name="keep" column_invisible="parent.item_kind != 'pick'"/>
-                                    <field name="hint" optional="show"/>
+                                    <field name="hint" column_invisible="not parent.item_hint"/>
                                 </list>
                             </field>
                         </page>

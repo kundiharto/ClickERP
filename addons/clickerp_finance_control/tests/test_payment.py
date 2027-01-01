@@ -450,4 +450,5 @@ class TestPayment(ControlCommon):
         self.assertEqual((held.state, held.batch_payment_id.id, held.approval_status), ('draft', False, 'none'))
         with self.assertRaisesRegex(UserError, 'memerlukan persetujuan'):
             held.action_post()
+        self.assertEqual(self.env['clickerp.approval.change'].search([('res_model', '=', batch._name), ('res_id', '=', batch.id)]).approved, 'ditunda')
         self.assertTrue(held.message_ids.filtered(lambda m: 'Ditunda dari batch' in (m.body or '')))

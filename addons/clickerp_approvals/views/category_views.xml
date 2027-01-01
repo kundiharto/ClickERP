@@ -59,12 +59,6 @@
                                 <field name="allow_delegation"/>
                                 <field name="substitute_absent"/>
                             </group>
-                            <group string="Perubahan oleh penyetuju" name="adjust">
-                                <field name="adjust_mode" widget="radio"/>
-                                <field name="adjust_effect" widget="radio" invisible="adjust_mode == 'no'"/>
-                                <p class="text-muted" colspan="2">Berlaku untuk permintaan umum, order pembelian, pengembalian dana, dan pembayaran.
-                                    Diskon, syarat khusus, harga khusus, PJ pelanggan, dan kontribusi selalu bisa diubah penyetujunya.</p>
-                            </group>
                             <div class="text-muted mb-2">
                                 Penyetuju yang mengajukan permintaannya sendiri digantikan atasannya menurut data karyawan.
                                 Bila tidak punya atasan, ia memutuskan sendiri dan itu tercatat di riwayat.
@@ -76,6 +70,12 @@
                                     <field name="required"/>
                                 </list>
                             </field>
+                            <group string="Perubahan oleh penyetuju" name="adjust">
+                                <field name="adjust_mode" widget="radio"/>
+                                <field name="adjust_effect" widget="radio" invisible="adjust_mode == 'no'"/>
+                                <p class="text-muted" colspan="2">Berlaku untuk permintaan umum, order pembelian, pengembalian dana, dan pembayaran.
+                                    Diskon, syarat khusus, harga khusus, PJ pelanggan, dan kontribusi selalu bisa diubah penyetujunya.</p>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>

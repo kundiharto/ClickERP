@@ -299,7 +299,7 @@ class ApprovalMixin(models.AbstractModel):
 
     def _approval_title(self):
         """Subjek yang dibaca penyetuju di daftarnya."""
-        return '%s — %s' % (self._description or self._name, self.display_name)
+        return '%s: %s' % (self.env['ir.model'].sudo()._get(self._name).name or self._description, self.display_name)
 
     def _approval_send(self, gate, content, amount, reason=False):
         """Buat dan kirim permintaan untuk `content`, yaitu isi yang dinilai penyetuju."""

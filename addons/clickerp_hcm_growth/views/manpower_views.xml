@@ -25,7 +25,7 @@
                     <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_adjust_accept" type="object" string="Terima Perubahan" class="btn-primary" invisible="not adjust_mine"/>
                     <button name="action_approve" type="object" string="Setujui" class="btn-primary" invisible="not can_decide or adjust_changed"/>
-                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or not adjust_changed"/>
+                    <button name="action_approve" type="object" string="Setujui dengan Perubahan" class="btn-primary" invisible="not can_decide or not adjust_changed or adjust_waiting"/>
                     <button name="action_reject" type="object" string="Tolak" invisible="not can_decide"/>
                     <button name="action_withdraw" type="object" string="Tarik Kembali" invisible="state != 'submitted' or user_id != uid"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
@@ -39,7 +39,7 @@
                     <p class="text-muted" invisible="not can_decide or adjust_changed">Kurang pas? Ubah langsung di sini, lalu setujui. Pemohon dikabari apa yang berubah.</p>
                     <div class="mb-3" invisible="not adjust_changed">
                         <field name="adjust_html" nolabel="1" readonly="1"/>
-                        <div class="d-flex gap-2 align-items-baseline mt-2">
+                        <div class="d-flex gap-2 align-items-baseline mt-2" invisible="not can_decide and not adjust_note">
                             <label for="adjust_note" class="text-nowrap"/>
                             <field name="adjust_note" class="flex-grow-1" readonly="not can_decide" placeholder="Boleh kosong"/>
                         </div>
