@@ -2,6 +2,20 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 MANAGER = 'sales_team.group_sale_manager'
+NUMBER, COMPANY = "{{ object.name or 'n/a' }}", '{{ object.company_id.name }}'
+REFERENCE = "{{ object.client_order_ref and ('(' + object.client_order_ref + ')') or '' }}"
+# Judul email umum berbahasa Indonesia: (judul bawaan yang masih memuat bahasa Inggris, penggantinya).
+SUBJECTS = {
+    'sale.email_template_edi_sale': (
+        ("%s {{ object.state in ('draft', 'sent') and 'Quotation' or 'Order' }} %s %s" % (COMPANY, NUMBER, REFERENCE),),
+        "{{ object.state in ('draft', 'sent') and 'Penawaran' or 'Pesanan' }} %s dari %s %s" % (NUMBER, COMPANY, REFERENCE)),
+    'sale.email_template_proforma': (
+        ("%s {{ object.state in ('draft', 'sent') and 'Pro Forma' or 'Order'}} (Ref %s)" % (COMPANY, NUMBER),),
+        "{{ object.state in ('draft', 'sent') and 'Faktur Proforma' or 'Pesanan' }} %s dari %s" % (NUMBER, COMPANY)),
+    'sale.mail_template_sale_confirmation': (
+        ('%s Order %s %s' % (COMPANY, NUMBER, REFERENCE), 'Order %s %s %s' % (COMPANY, NUMBER, REFERENCE)),
+        'Pesanan %s dari %s %s' % (NUMBER, COMPANY, REFERENCE)),
+}
 TOKENS = {'{bulan}': '%(month)s', '{tahun}': '%(year)s'}
 
 
@@ -12,6 +26,8 @@ class QuotationLayout(models.Model):
     _rec_name = 'company_id'
 
     company_id = fields.Many2one('res.company', 'Perusahaan', required=True, default=lambda s: s.env.company, ondelete='cascade')
+    language = fields.Selection([('customer', 'Mengikuti bahasa pelanggan'), ('id', 'Indonesia'), ('en', 'Inggris')], 'Bahasa Surat', required=True, default='customer',
+                                help='“Mengikuti bahasa pelanggan”: Indonesia untuk pelanggan yang bahasanya Indonesia atau belum diisi, selain itu Inggris.')
     logo = fields.Binary('Logo Atas', attachment=True, help='Tampil di kiri atas setiap penawaran, siapa pun salesperson-nya. Pakai gambar PNG yang lebar supaya tajam '
                                                             'saat dicetak. Kosong berarti memakai logo perusahaan.')
     tagline = fields.Char('Slogan', help='Tampil di kanan atas.')
@@ -22,11 +38,12 @@ class QuotationLayout(models.Model):
     footer_fax = fields.Char('Fax')
     footer_email = fields.Char('Email')
     footer_website = fields.Char('Website')
-    default_note = fields.Html('Keterangan Bawaan', help='Mengisi kotak Description pada penawaran baru. Dapat diubah di setiap penawaran.')
-    remark_ids = fields.One2many('clickerp.quotation.remark', 'layout_id', 'Remarks', copy=True)
+    default_note = fields.Html('Keterangan Bawaan', help='Mengisi kotak Keterangan pada penawaran baru. Dapat diubah di setiap penawaran.')
+    remark_ids = fields.One2many('clickerp.quotation.remark', 'layout_id', 'Catatan', copy=True, help='Baris tetap di kotak Catatan pada surat, misalnya lama pengiriman.')
     bank_heading = fields.Char('Judul Rekening', help='Misalnya nama pemilik rekening dan cabangnya.')
     bank_lines = fields.Text('Nomor Rekening', help='Satu rekening per baris.')
-    general_conditions = fields.Text('General Conditions', help='Satu ketentuan per baris.')
+    general_conditions = fields.Text('Syarat dan Ketentuan', help='Satu ketentuan per baris.')
+    general_conditions_en = fields.Text('Syarat dan Ketentuan (Inggris)', help='Dipakai di surat berbahasa Inggris. Kosong berarti memakai yang di atas.')
     hold_below_limit = fields.Boolean('Tahan Harga di Bawah Batas', default=True, help='Penawaran dengan harga di bawah batas tidak dapat dikirim atau dikonfirmasi sampai diskonnya disetujui. '
                                                                                    'Bila dimatikan, sales hanya diingatkan lewat aturan harga yang sudah ada.')
     stock_partial = fields.Boolean('Sebut Stok Sebagian', default=True, help='Pelanggan minta 5 dan stoknya 2: tertulis “Ready 2, sisanya Indent 45 hari”. '
@@ -129,6 +146,17 @@ class QuotationLayout(models.Model):
         return {'type': 'ir.actions.act_window', 'name': self.env._('Format Penawaran'), 'res_model': self._name, 'res_id': layout.id,
                 'view_mode': 'form', 'views': [(False, 'form')]}
 
+    @api.model
+    def _name_email_subjects(self):
+        """Dijalankan setiap modul dipasang atau diperbarui, karena templat bawaannya bertanda noupdate. Judul yang sudah diubah perusahaan tidak disentuh."""
+        if 'id_ID' in dict(self.env['res.lang'].get_installed()):
+            for xmlid, (core, subject) in SUBJECTS.items():
+                template = self.env.ref(xmlid, raise_if_not_found=False)
+                if template and template.with_context(lang='id_ID').subject in core:
+                    # Judul Inggrisnya ditulis ulang apa adanya; bila tidak, ia ikut tertimpa selama bahasa Inggris belum diaktifkan.
+                    template.update_field_translations('subject', {'en_US': template.with_context(lang='en_US').subject, 'id_ID': subject})
+        return True
+
     def action_preview(self):
         self.ensure_one()
         order = self.env['sale.order'].search([('company_id', '=', self.company_id.id), ('order_line', '!=', False)], order='id desc', limit=1)
@@ -139,7 +167,7 @@ class QuotationLayout(models.Model):
 
 class QuotationRemark(models.Model):
     _name = 'clickerp.quotation.remark'
-    _description = 'Baris Remarks Penawaran'
+    _description = 'Baris Catatan Penawaran'
     _order = 'sequence, id'
 
     layout_id = fields.Many2one('clickerp.quotation.layout', required=True, ondelete='cascade', index=True)
@@ -147,3 +175,5 @@ class QuotationRemark(models.Model):
     sequence = fields.Integer(default=10)
     name = fields.Char('Judul', required=True)
     text = fields.Text('Isi', required=True)
+    name_en = fields.Char('Judul (Inggris)', help='Dipakai di surat berbahasa Inggris. Kosong berarti memakai Judul.')
+    text_en = fields.Text('Isi (Inggris)', help='Dipakai di surat berbahasa Inggris. Kosong berarti memakai Isi.')

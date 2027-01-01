@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 1 Januari 2027, 10.37 WIB | **Surat penawaran mengikuti bahasa pelanggan.** Indonesia, atau Inggris untuk pelanggan asing, tanpa langkah tambahan bagi sales. [Panduan](docs/modul/penjualan-layanan.md#penawaran) |
 | 1 Januari 2027, 00.36 WIB | **Isi pengaturan sekaligus dari satu berkas profil.** Perubahannya dilihat dulu, diterapkan per bagian, dan bisa dikembalikan. Kata sandi ditolak dari berkasnya. [Panduan](docs/modul/fondasi.md#profil-perusahaan) |
 | 31 Desember 2026, 20.13 WIB | **Pemandu Persiapan menunjukkan apa yang belum siap.** ClickERP memeriksa datanya sendiri, menyebut siapa yang mengerjakannya, dan membuka halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan) |
 | 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 29 Desember 2026, 22.45 WIB | **Minta foto, brosur, atau halaman website dari dokumen mana pun.** Data produknya ikut terkirim, dan pemohon dikabari saat selesai. Kesiapan produk dan keadaannya di tiap website terlihat di ClickPublish. [Panduan](docs/modul/clickpublish.md) |
 | 29 Desember 2026, 22.45 WIB | **Yang disetujui tetap yang tayang.** Website, kata kunci, dan versi aset ikut disetujui. Produk yang dilarang tampil benar-benar tertahan, dan alamat lama tersimpan. [Panduan](docs/product-intelligence-content.md) |
 | 29 Desember 2026, 21.20 WIB | **Komisi dibagi menurut siapa yang mengerjakan.** Penemu, penggarap, dan penutup tiap pesanan dibaca dari riwayatnya, dan pembagiannya disetujui orang yang tidak ikut menerima. [Panduan](docs/modul/penjualan-layanan.md#kontribusi-penjualan) |
-| 29 Desember 2026, 21.20 WIB | **Jaminan tender dan titip jual.** Uang jaminan diingatkan sampai kembali. Barang titipan pemasok dibayar setelah laku, dan barang di toko tetap tercatat. [Panduan](docs/modul/penjualan-layanan.md#jaminan-tender) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 
@@ -144,7 +144,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 
 | Modul | Fungsi | Dokumen |
 |:---|:---|:---:|
-| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, status stok yang mengikuti stok sebenarnya, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
+| **Penawaran**<br><sub><code>clickerp_quotation</code></sub> | Surat penawaran bermerek perusahaan dalam bahasa pelanggannya, dengan identitas dan templat pesan salesperson, dikirim beserta brosur produk, status stok yang mengikuti stok sebenarnya, pengajuan diskon, dan riwayat revisi | [Baca](docs/modul/penjualan-layanan.md#penawaran) |
 | **Permintaan dari Situs**<br><sub><code>clickerp_website_crm</code></sub> | Formulir kontak di situs langsung menjadi peluang di CRM dengan penanggung jawabnya | [Baca](docs/modul/penjualan-layanan.md#permintaan-dari-situs) |
 | **Kendali Penjualan**<br><sub><code>clickerp_sale_control</code></sub> | Termin, uang muka, minimum pesanan, tunggakan, dan batas kredit di luar standar menunggu persetujuan | [Baca](docs/modul/penjualan-layanan.md#kendali-penjualan) |
 | **Termin Bertahap**<br><sub><code>clickerp_payment_stage</code></sub> | Pembayaran menurut kejadian, misalnya lunas saat barang siap, beserta penahan kirim dan pengingat untuk Keuangan, Pembelian, dan pelanggan | [Baca](docs/modul/penjualan-layanan.md#termin-bertahap) |

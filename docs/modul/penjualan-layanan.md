@@ -114,9 +114,19 @@ Buka **Website ▸ Laporan ▸ Halaman yang Berujung Permintaan**. Tiap halaman 
 
 **Cara memakai**
 
-1. Manajer Penjualan membuka **Format Penawaran**: unggah logo atas dan bawah, lalu isi slogan, Remarks, rekening, dan General Conditions. Isi ini sama untuk semua orang.
+1. Manajer Penjualan membuka **Format Penawaran**: unggah logo atas dan bawah, lalu isi slogan, Catatan, rekening, serta Syarat dan Ketentuan. Isi ini sama untuk semua orang.
 2. Setiap sales mengisi **Profil Sales Saya**: nama, email, telepon, dan website yang tercetak di penawarannya.
 3. Buat penawaran seperti biasa. **Stock Status** dan **WTY** terisi sendiri dan dapat diubah per baris.
+
+**Bahasa surat**
+
+Judul, label, tanggal, dan terbilangnya mengikuti **Bahasa** di kontak pelanggan: Indonesia, atau Inggris untuk bahasa lain. Sales tidak perlu memilih apa pun.
+
+- Pelanggan yang bahasanya belum diisi mendapat surat berbahasa Indonesia. Bahasa Inggris tampil sebagai pilihan di kontak setelah diaktifkan di **Pengaturan**, bagian **Bahasa**.
+- Ingin satu bahasa untuk semua? Pilih di **Format Penawaran ▸ Bahasa Surat**.
+- **Syarat dan Ketentuan** punya isian Inggris sendiri. Untuk **Catatan**, tampilkan kolom **Judul (Inggris)** dan **Isi (Inggris)** lewat pilihan kolom. Yang kosong memakai teks Indonesianya.
+- **Stock Status** dan **WTY** tercetak sebagai "Status Stok" dan "Garansi" di surat Indonesia. Di surat Inggris, `Indent 45 hari` menjadi "Indent 45 days" dan `12 bln` menjadi "12 months". Kalimat yang diketik sales sendiri tidak diterjemahkan, begitu juga nama barang dan **Keterangan**.
+- Judul email umum ikut berbahasa Indonesia, misalnya "Penawaran S00012 dari PT Contoh". Judul yang sudah Anda ubah sendiri tidak disentuh.
 
 **Stock Status**
 

@@ -15,6 +15,7 @@
 
     <template id="report_document">
         <t t-set="q" t-value="doc._quotation_data(proforma=is_proforma)"/>
+        <t t-set="t" t-value="q['t']"/>
         <div class="header ck_quote ck_quote_head">
             <table style="border-bottom: 1px solid #000;">
                 <tr>
@@ -32,7 +33,7 @@
                 <tr>
                     <td style="width: 39.5%;">
                         <div class="ck_box ck_address">
-                            <div style="margin-bottom: 10px;">Invoice address:</div>
+                            <div style="margin-bottom: 10px;" t-out="t['address']"/>
                             <strong t-out="q['partner_name']"/>
                             <div t-if="q['contact_name']"><strong t-out="q['contact_name']"/></div>
                             <div t-foreach="q['partner_address']" t-as="part" t-out="part"/>
@@ -47,12 +48,12 @@
                                 <td><t t-out="q['number_label']"/><br/><strong t-out="doc.name"/><t t-if="doc.quote_revision"> Rev. <t t-out="doc.quote_revision"/></t></td>
                             </tr>
                             <tr t-if="q['valid_until'] or doc.client_order_ref">
-                                <td><t t-if="q['valid_until']">Valid Until<br/><strong t-out="q['valid_until']"/></t></td>
-                                <td><t t-if="doc.client_order_ref">Your Reference<br/><strong t-out="doc.client_order_ref"/></t></td>
+                                <td><t t-if="q['valid_until']"><t t-out="t['valid_until']"/><br/><strong t-out="q['valid_until']"/></t></td>
+                                <td><t t-if="doc.client_order_ref"><t t-out="t['reference']"/><br/><strong t-out="doc.client_order_ref"/></t></td>
                             </tr>
                             <tr t-if="q['sales']['name'] or q['sales']['phone']">
-                                <td><t t-if="q['sales']['name']">Salesperson<br/><strong t-out="q['sales']['name']"/></t></td>
-                                <td><t t-if="q['sales']['phone']">Phone<br/><strong t-out="q['sales']['phone']"/></t></td>
+                                <td><t t-if="q['sales']['name']"><t t-out="t['salesperson']"/><br/><strong t-out="q['sales']['name']"/></t></td>
+                                <td><t t-if="q['sales']['phone']"><t t-out="t['phone']"/><br/><strong t-out="q['sales']['phone']"/></t></td>
                             </tr>
                             <tr>
                                 <td><t t-if="q['sales']['email']">Email<br/><strong t-out="q['sales']['email']"/></t></td>
@@ -67,15 +68,15 @@
             <div class="ck_inset"><table class="ck_lines">
                 <thead>
                     <tr>
-                        <th>Item</th>
-                        <th>Description</th>
-                        <th t-if="q['show_stock']">Stock Status</th>
-                        <th class="ck_num">Qty</th>
-                        <th t-if="q['show_warranty']" style="padding-left: 10px;">WTY</th>
-                        <th class="ck_num">Unit Price</th>
-                        <th t-if="q['show_discount']" class="ck_num">Disc.%</th>
-                        <th class="ck_num">Taxes</th>
-                        <th class="ck_num">Amount</th>
+                        <th t-out="t['code']"/>
+                        <th t-out="t['description']"/>
+                        <th t-if="q['show_stock']" t-out="t['stock']"/>
+                        <th class="ck_num" t-out="t['qty']"/>
+                        <th t-if="q['show_warranty']" style="padding-left: 10px;" t-out="t['warranty']"/>
+                        <th class="ck_num" t-out="t['price']"/>
+                        <th t-if="q['show_discount']" class="ck_num" t-out="t['discount']"/>
+                        <th class="ck_num" t-out="t['taxes']"/>
+                        <th class="ck_num" t-out="t['amount']"/>
                     </tr>
                 </thead>
                 <tbody>
@@ -89,7 +90,7 @@
                             <td class="ck_num"><t t-if="show_total" t-out="'{:,.2f}'.format(line._get_section_totals('price_subtotal'))"/></td>
                         </tr>
                         <tr t-else="">
-                            <t t-set="row" t-value="line._quotation_row(q['digits'])"/>
+                            <t t-set="row" t-value="line._quotation_row(q['digits'], q['lang'])"/>
                             <td style="white-space: nowrap; padding-right: 14px;" t-out="row['code']"/>
                             <td t-out="row['text']"/>
                             <td t-if="q['show_stock']" style="white-space: pre;" t-out="row['stock']"/>
@@ -107,25 +108,25 @@
             <table style="page-break-inside: avoid;">
                 <tr>
                     <td style="width: 66.5%; padding-top: 6px;">
-                        <div class="ck_box" style="min-height: 46px;"><strong>Terbilang:</strong> <t t-out="q['words']"/></div>
-                        <div t-if="q['note']" class="ck_box"><strong>Description</strong><div style="margin-top: 12px;" t-out="q['note']"/></div>
+                        <div t-if="q['words']" class="ck_box" style="min-height: 46px;"><strong t-out="t['words']"/> <t t-out="q['words']"/></div>
+                        <div t-if="q['note']" class="ck_box"><strong t-out="t['note']"/><div style="margin-top: 12px;" t-out="q['note']"/></div>
                     </td>
                     <td style="width: 1.7%;"/>
                     <td style="padding-right: 16px;">
                         <table class="ck_totals">
-                            <tr><td>Total Without Taxes</td><td t-out="q['symbol']"/><td class="ck_num" style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_untaxed)"/></tr>
-                            <tr><td>Taxes</td><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_tax)"/></tr>
-                            <tr><td>Total</td><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_total)"/></tr>
+                            <tr><td t-out="t['untaxed']"/><td t-out="q['symbol']"/><td class="ck_num" style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_untaxed)"/></tr>
+                            <tr><td t-out="t['taxes']"/><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_tax)"/></tr>
+                            <tr><td t-out="t['total']"/><td t-out="q['symbol']"/><td style="text-align: right;" t-out="'{:,.2f}'.format(doc.amount_total)"/></tr>
                         </table>
                     </td>
                 </tr>
             </table>
 
             <div t-if="q['remarks'] or q['payment_note'] or q['down_payment']" class="ck_box">
-                <strong>Remarks</strong>
+                <strong t-out="t['remarks']"/>
                 <table>
-                    <tr t-if="q['payment_note']"><td style="width: 108px;">Payment</td><td style="width: 7px;">:</td><td t-out="q['payment_note']"/></tr>
-                    <tr t-if="q['down_payment']"><td style="width: 108px;">Down Payment</td><td style="width: 7px;">:</td><td t-out="q['down_payment']"/></tr>
+                    <tr t-if="q['payment_note']"><td style="width: 108px;" t-out="t['payment']"/><td style="width: 7px;">:</td><td t-out="q['payment_note']"/></tr>
+                    <tr t-if="q['down_payment']"><td style="width: 108px;" t-out="t['down_payment']"/><td style="width: 7px;">:</td><td t-out="q['down_payment']"/></tr>
                     <tr t-foreach="q['remarks']" t-as="remark">
                         <td style="width: 108px; padding-right: 8px;" t-out="remark[0]"/>
                         <td style="width: 7px;">:</td>
@@ -134,16 +135,16 @@
                 </table>
             </div>
             <div t-if="q['bank_lines']" class="ck_box" style="width: 50%; min-height: 110px;">
-                <strong>Bank Information</strong>
+                <strong t-out="t['bank']"/>
                 <div t-if="q['bank_heading']" t-out="q['bank_heading']"/>
                 <ul><li t-foreach="q['bank_lines']" t-as="text" t-out="text"/></ul>
             </div>
             <div t-if="q['conditions']" class="ck_box" style="padding-bottom: 16px;">
-                <strong>General Conditions</strong>
+                <strong t-out="t['conditions']"/>
                 <ul><li t-foreach="q['conditions']" t-as="text" t-out="text"/></ul>
             </div>
             <div t-if="doc.signature and doc.env.context.get('sale_include_signature')" style="width: 35%; margin-left: 65%; page-break-inside: avoid;">
-                <strong>Signature</strong><br/>
+                <strong t-out="t['signature']"/><br/>
                 <img t-att-src="image_data_uri(doc.signature)" style="max-height: 4cm; max-width: 100%;"/>
                 <div t-out="doc.signed_by"/>
             </div>
@@ -160,12 +161,12 @@
                         <div t-foreach="q['footer_address']" t-as="part" t-out="part"/>
                     </td>
                     <td style="text-align: right; padding-top: 10px;">
-                        <div><t t-if="q['footer_phone']">Phone: <t t-out="q['footer_phone']"/></t><t t-if="q['footer_fax']"> | Fax: <t t-out="q['footer_fax']"/></t></div>
+                        <div><t t-if="q['footer_phone']"><t t-out="t['phone']"/>: <t t-out="q['footer_phone']"/></t><t t-if="q['footer_fax']"> | Fax: <t t-out="q['footer_fax']"/></t></div>
                         <div>
                             <t t-if="q['footer_email']">Email: <a t-attf-href="mailto:{{q['footer_email']}}" t-out="q['footer_email']"/></t>
                             <t t-if="q['footer_website']"><t t-if="q['footer_email']"> | </t>Web: <a t-att-href="q['footer_website']" t-out="q['footer_website']"/></t>
                         </div>
-                        <div t-if="report_type == 'pdf'" style="color: #777; margin-top: 14px;">Page: <span class="page"/> / <span class="topage"/></div>
+                        <div t-if="report_type == 'pdf'" style="color: #777; margin-top: 14px;"><t t-out="t['page']"/>: <span class="page"/> / <span class="topage"/></div>
                     </td>
                 </tr>
             </table>
@@ -174,12 +175,12 @@
 
     <template id="report_saleorder_raw" inherit_id="sale.report_saleorder_raw">
         <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="replace">
-            <t t-call="clickerp_quotation.report_document" t-lang="doc.partner_id.lang" is_proforma="doc.env.context.get('proforma', False)"/>
+            <t t-call="clickerp_quotation.report_document" t-lang="doc._letter_locale()" is_proforma="doc.env.context.get('proforma', False)"/>
         </xpath>
     </template>
     <template id="report_saleorder_pro_forma" inherit_id="sale.report_saleorder_pro_forma">
         <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="replace">
-            <t t-call="clickerp_quotation.report_document" t-lang="doc.partner_id.lang" is_proforma="True"/>
+            <t t-call="clickerp_quotation.report_document" t-lang="doc._letter_locale()" is_proforma="True"/>
         </xpath>
     </template>
 

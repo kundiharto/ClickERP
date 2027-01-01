@@ -32,7 +32,9 @@ Palet dan logo final (logo sekarang placeholder orisinal), daftar string "Odoo" 
 - `brand-assets/` + `tools/gen_brand_assets.py`: logo/ikon/avatar bot ditimpa saat build image.
 - `tools/rebrand_po.py`: terjemahan Indonesia ("Odoo" → "ClickERP") saat build; msgid tidak diubah, jadi aman saat inti diperbarui; idempoten.
 - **Sengaja dipertahankan:** pemberitahuan hak cipta "Odoo S.A. GNU LGPL" (syarat lisensi) dan entri berkonteks hukum/komersial (Odoo S.A., Odoo.sh, Enterprise, Online, Apps, Studio).
-- **Belum:** UI berbahasa Inggris masih menampilkan "Odoo" pada string tanpa terjemahan; blok promosi "Odoo Mobile" di email digest.
+- **Email Ringkasan Berkala** (2027-01-01): blok promosi aplikasi ponsel, ikon dari server luar, dan judul bawaan diganti di `clickerp_brand/models/digest.py`; tips bawaan yang menyebut perangkat lunak asal diarsipkan otomatis.
+- **Ikon aplikasi** (2027-01-01): manifest, halaman luring, dan iOS memakai berkas di `clickerp_brand/static/img/ikon-*`, tidak lagi bergantung pada berkas yang ditimpa saat build.
+- **Belum:** UI berbahasa Inggris masih menampilkan "Odoo" pada string tanpa terjemahan.
 
 ## Tahap 3 — AI inti (`clickerp_ai`), selesai 2026-12-19
 - **Kotak perintah:** tombol "Tanya AI" di navbar → dialog chat. Pesan → `clickerp.ai.conversation.send_message` → loop agen (maks 8 langkah, 6 alat/langkah, 60 panggilan/jam/pengguna).

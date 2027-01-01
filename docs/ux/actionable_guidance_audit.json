@@ -3493,7 +3493,7 @@
   {
    "module": "clickerp_warranty",
    "file": "addons/clickerp_warranty/models/sale.py",
-   "line": 22,
+   "line": 27,
    "surface_type": "UserError",
    "current_text": "Penawaran ini menyebut %(a)g alat, tetapi jumlah perpanjangannya %(b)g. Bila pelanggan hanya mau sebagian, batalkan penawaran ini, lalu pilih alatnya di Helpdesk ▸ Kartu Garansi dan tawarkan lagi.",
    "target_menu_label": "Helpdesk ▸ Kartu Garansi",

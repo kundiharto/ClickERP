@@ -18,13 +18,13 @@ def png(color):
     return base64.b64encode(out.getvalue()).decode()
 
 
-@tagged('post_install', '-at_install', 'clickerp_quotation')
-class TestQuotation(TransactionCase):
+class QuotationCase(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context={**cls.env.context, 'tracking_disable': True, 'no_reset_password': True})
+        cls.env['res.lang']._activate_lang('id_ID')
         cls.company = cls.env.company
         Layout = cls.env['clickerp.quotation.layout']
         Layout.search([]).unlink()
@@ -38,7 +38,7 @@ class TestQuotation(TransactionCase):
         cls.picker = new_test_user(cls.env, 'quo_picker', name='Admin Sales',
                                    groups='base.group_user,sales_team.group_sale_salesman_all_leads,clickerp_quotation.group_pick_salesperson')
         cls.manager = new_test_user(cls.env, 'quo_manager', groups='base.group_user,sales_team.group_sale_manager', name='Manajer Uji')
-        cls.partner = cls.env['res.partner'].create({'name': 'PT Pelanggan Uji', 'is_company': True, 'street': 'Jl. Uji 2', 'user_id': cls.other.id})
+        cls.partner = cls.env['res.partner'].create({'name': 'PT Pelanggan Uji', 'is_company': True, 'street': 'Jl. Uji 2', 'user_id': cls.other.id, 'lang': 'id_ID'})
         cls.product = cls.env['product.product'].create({
             'name': 'Alat Ukur Uji', 'default_code': 'AUU-1', 'type': 'consu', 'is_storable': True, 'list_price': 1000000, 'taxes_id': [(5,)],
             'sale_delay': 60, 'quote_warranty_months': 12})
@@ -50,6 +50,10 @@ class TestQuotation(TransactionCase):
 
     def _html(self, order, report='sale.report_saleorder'):
         return self.env['ir.actions.report']._render_qweb_html(report, order.ids)[0].decode()
+
+
+@tagged('post_install', '-at_install', 'clickerp_quotation')
+class TestQuotation(QuotationCase):
 
     # ------------------------------------------------------------------ terbilang
     def test_01_terbilang(self):
@@ -207,26 +211,26 @@ class TestQuotation(TransactionCase):
     def test_50_document_content(self):
         order = self._order(self.sales, date_order='2026-12-23 03:00:00')
         html = self._html(order)
-        for text in ('Sales Quotation', '23 Des 2026', 'AUU-1', 'Alat Ukur Uji', '1,000,000.00', '2,000,000.00', 'Payment Term', '50% di muka',
+        for text in ('Penawaran Harga', '23 Des 2026', 'AUU-1', 'Alat Ukur Uji', '1,000,000.00', '2,000,000.00', 'Payment Term', '50% di muka',
                      'Bank Contoh 000-111', 'Ketentuan dua', 'PT Kaki Uji', 'Kota Contoh', 'PT Pelanggan Uji', 'Indent 60 hari', '12 bln', 'Belum termasuk'):
             self.assertIn(text, html)
         self.assertNotIn('[AUU-1]', html)
-        self.assertNotIn('Disc.%', html)
+        self.assertNotIn('Diskon %', html)
         if order.currency_id.name == 'IDR':
             self.assertIn('dua juta rupiah', html)
         order.order_line.discount = 10
-        self.assertIn('Disc.%', self._html(order))
+        self.assertIn('Diskon %', self._html(order))
 
     def test_51_other_titles_and_empty_layout(self):
         order = self._order(self.sales)
-        self.assertIn('Pro Forma Invoice', self._html(order, 'sale.report_saleorder_pro_forma'))
-        self.assertIn('Sales Quotation', self._html(order, 'sale.report_saleorder_raw'))
+        self.assertIn('Faktur Proforma', self._html(order, 'sale.report_saleorder_pro_forma'))
+        self.assertIn('Penawaran Harga', self._html(order, 'sale.report_saleorder_raw'))
         order.sudo().action_confirm()
-        self.assertIn('Sales Order', self._html(order))
+        self.assertIn('Pesanan Penjualan', self._html(order))
         self.layout.unlink()
         html = self._html(order)
         self.assertIn(self.company.name, html)
-        for text in ('Bank Information', 'General Conditions', 'Remarks'):
+        for text in ('Informasi Rekening', 'Syarat dan Ketentuan'):
             self.assertNotIn(text, html)
 
     def test_52_sections_notes_and_service(self):
@@ -238,7 +242,7 @@ class TestQuotation(TransactionCase):
         html = self._html(order)
         for text in ('Bagian Satu', 'Jasa Uji', 'Catatan baris'):
             self.assertIn(text, html)
-        self.assertNotIn('Stock Status', html, 'kolom disembunyikan bila tidak ada isinya')
+        self.assertNotIn('Status Stok', html, 'kolom disembunyikan bila tidak ada isinya')
         self.assertFalse(order.order_line.filtered('product_id').quote_stock_status)
 
     def test_53_customer_text_is_escaped(self):

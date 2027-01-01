@@ -3,7 +3,7 @@
     <template id="report_document" inherit_id="clickerp_quotation.report_document">
         <xpath expr="//div[@t-if=&quot;q['conditions']&quot;]" position="before">
             <div t-if="q['warranty_terms']" class="ck_box ck_warranty_terms">
-                <strong>Ketentuan Garansi</strong>
+                <strong t-out="t['warranty_terms']"/>
                 <t t-foreach="q['warranty_terms']" t-as="block">
                     <div t-if="block['products']" style="margin-top: 4px;"><em t-out="block['products']"/></div>
                     <t t-foreach="block['parts']" t-as="part">

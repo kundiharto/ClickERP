@@ -417,6 +417,8 @@ Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Peru
 
 - Warna, huruf, dan ikon yang seragam
 - Halaman masuk bertema
+- Ikon dan warna ClickERP saat aplikasinya dipasang di layar utama ponsel (Android dan iOS) atau di komputer, juga di halaman saat internet terputus
+- Email **Ringkasan Berkala** memakai nama perusahaan dan ClickERP, tanpa promosi aplikasi lain dan tanpa gambar dari server luar. Tips bawaannya tidak dikirim; tips yang Anda tulis sendiri tetap dikirim
 - Channel di **Diskusi** yang bisa dibaca semua orang ditandai **Terbuka untuk semua karyawan**. Saat membuat channel, pilih siapa yang boleh bergabung. Channel lama tidak diubah
 - Kotak pesan yang terlipat menampilkan jumlah pesan, aktivitas, dan lampiran. Angka aktivitasnya merah bila ada yang terlambat. Catatan otomatis dari sistem tidak ikut dihitung.
 - Pilihan buka atau lipat diingat per jenis dokumen. Tiket pelanggan terbuka sejak awal, dan tautan dari notifikasi selalu membuka pesannya.
@@ -425,4 +427,5 @@ Administrator menambah atau mengurangi daftarnya di **Pengaturan ▸ User & Peru
 **Batasan saat ini**
 
 - Pilihan buka atau lipat tersimpan di peramban itu saja. Di layar sempit percakapannya tetap di bawah formulir.
+- Ponsel yang sudah memasang ClickERP bisa masih menampilkan warna lama. Hapus, lalu pasang lagi dari peramban.
 - Sebagian layar Product Intelligence dan Spreadsheet belum disesuaikan untuk tema gelap.

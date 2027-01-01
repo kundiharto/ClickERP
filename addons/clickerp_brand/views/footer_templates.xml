@@ -15,16 +15,31 @@
         </xpath>
     </template>
 
-    <!-- Email digest: dua footer ("Sent by", "Powered by") -->
+    <!-- Email Ringkasan Berkala: dua kaki email ("Sent by", "Powered by"), dan promosi aplikasi ponsel yang bukan milik ClickERP -->
     <template id="digest_mail_main" inherit_id="digest.digest_mail_main">
         <xpath expr="//div[hasclass('by_odoo')]/a[contains(@href, 'odoo.com')]" position="replace"><span>ClickERP</span></xpath>
         <xpath expr="//p[@id='powered']/a[contains(@href, 'odoo.com')]" position="replace"><span>ClickERP</span></xpath>
+        <xpath expr="//tr[@t-if='display_mobile_banner']" position="replace"/>
+    </template>
+    <!-- Ungu bawaan perangkat lunak asal diganti warna ClickERP; warna yang dipilih perusahaan tetap dipakai -->
+    <template id="digest_mail_layout" inherit_id="digest.digest_mail_layout">
+        <xpath expr="//*[@t-set='color_company']" position="attributes">
+            <attribute name="t-value">company.email_secondary_color if (company.email_secondary_color or '').upper() not in ('', '#875A7B', '#714B67') else '#6552c8'</attribute>
+        </xpath>
     </template>
 
-    <!-- Halaman luring -->
+    <!-- Halaman luring. Warnanya sama dengan BRAND di controllers/webmanifest.py -->
     <template id="webclient_offline" inherit_id="web.webclient_offline">
+        <xpath expr="//style" position="inside">
+                .card img { filter: none; }
+                .card button { background-color: #6552c8; border-color: #6552c8; }
+        </xpath>
         <xpath expr="//div[hasclass('card')]/img" position="attributes">
             <attribute name="alt">ClickERP logo</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card')]/p" position="replace">
+            <p t-if="(env.lang or '').startswith('id')">Periksa koneksi jaringan Anda, lalu kembali ke sini. ClickERP akan dimuat begitu Anda kembali online.</p>
+            <p t-else="">Check your network connection and come back here. ClickERP will load as soon as you're back online.</p>
         </xpath>
     </template>
 </odoo>

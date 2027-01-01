@@ -54,8 +54,16 @@ class TestStagedTerm(StageCase):
 
     def test_06_printed_on_the_quotation(self):
         order = self.staged(confirm=False)
+        order.partner_id.lang = 'id_ID'
         self.assertEqual(order.pay_stage_plan, '50% saat pesanan dikonfirmasi; 50% saat barang siap')
         self.assertEqual(order._quotation_data()['payment_note'], order.pay_stage_plan)
+        order.partner_id.lang = 'en_US'
+        self.assertEqual(order._quotation_data()['payment_note'], '50% on order confirmation; 50% when the goods are ready')
+        order.payment_term_id = self.term('Tiga Inggris', (30, 'order', 0), (40, 'ship', 0), (20, 'delivered', 30), (10, 'handover', 7))
+        self.assertEqual(order._quotation_data()['payment_note'],
+                         '30% on order confirmation; 40% before shipping; 20% after delivery, due in 30 days; 10% after the handover report, due in 7 days')
+        order.write({'payment_term_id': self.half.id, 'partner_id': order.partner_id.id})
+        order.partner_id.lang = 'id_ID'
         self.assertFalse(order.pay_stage_next, 'belum ada tahap yang ditagih di penawaran')
         order.action_quotation_sent()
         self.assertIn('saat barang siap', self.env['ir.actions.report']._render_qweb_html('sale.report_saleorder', order.ids)[0].decode())

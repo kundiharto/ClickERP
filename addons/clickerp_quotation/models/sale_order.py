@@ -2,9 +2,9 @@ from markupsafe import Markup
 
 from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError
-from odoo.tools import format_date, is_html_empty
+from odoo.tools import is_html_empty
 
-from ..lib.terbilang import terbilang
+from ..lib.letter import LOCALE, WORDS, amount_in_words, in_english, letter_date
 
 PICK = 'clickerp_quotation.group_pick_salesperson'
 SALESMAN = 'sales_team.group_sale_salesman'
@@ -84,12 +84,25 @@ class SaleOrder(models.Model):
                 order.note = default
 
     # ------------------------------------------------------------------ isi surat
-    def _quotation_data(self, proforma=False):
-        """Semua yang tercetak di penawaran, sudah berupa teks siap tampil."""
+    def _letter_language(self):
+        """“id” atau “en”: mengikuti pelanggannya, kecuali perusahaan menetapkan satu bahasa di Format Penawaran."""
         self.ensure_one()
         order = self.sudo()
+        fixed = self.env['clickerp.quotation.layout']._for(order.company_id).language
+        return fixed if fixed in WORDS else 'id' if (order.partner_id.lang or 'id_ID').startswith('id') else 'en'
+
+    def _letter_locale(self):
+        return LOCALE[self._letter_language()]
+
+    def _quotation_data(self, proforma=False):
+        """Semua yang tercetak di penawaran, sudah berupa teks siap tampil. `t` berisi labelnya dalam bahasa surat (`lang`)."""
+        self.ensure_one()
+        lang = self._letter_language()
+        words = WORDS[lang]
+        order = self.sudo().with_context(lang=LOCALE[lang])
         company = order.company_id
         layout = self.env['clickerp.quotation.layout']._for(company)
+        english = lambda record, name: (lang == 'en' and record[name + '_en']) or record[name]
         quoting = order.state != 'sale'
         partner = order.partner_invoice_id or order.partner_id
         contact = order.partner_id if order.partner_id.parent_id else partner
@@ -99,12 +112,12 @@ class SaleOrder(models.Model):
         products = lines.filtered(lambda l: not l.display_type)
         currency = order.currency_id
         rupiah = currency.name == 'IDR'
-        day = lambda value: format_date(self.env, value, lang_code='id_ID', date_format='dd MMM y') if value else ''
+        day = lambda value: letter_date(value, lang)
         address = split_lines(layout.footer_address) or [t for t in (
             company.street, company.street2, ' '.join(filter(None, (company.city, company.state_id.name, company.zip))), company.country_id.name) if t]
         return {
-            'title': 'Pro Forma Invoice' if proforma else 'Sales Quotation' if quoting else 'Sales Order',
-            'date_label': 'Quote Date' if quoting else 'Order Date', 'number_label': 'Quote No.' if quoting else 'Order No.',
+            'lang': lang, 't': words, 'title': words['proforma' if proforma else 'quote' if quoting else 'order'],
+            'date_label': words['quote_date' if quoting else 'order_date'], 'number_label': words['quote_number' if quoting else 'order_number'],
             'date': day(fields.Datetime.context_timestamp(order, order.date_order).date() if order.date_order else False),
             'valid_until': day(order.validity_date) if quoting else '',
             'logo': layout.logo or company.logo, 'tagline': layout.tagline or '',
@@ -115,12 +128,12 @@ class SaleOrder(models.Model):
             'lines': lines, 'symbol': currency.symbol, 'digits': currency.decimal_places if not rupiah else 2,
             'show_discount': any(l.discount for l in products), 'show_stock': any(l.quote_stock_status for l in products),
             'show_warranty': any(l.quote_warranty for l in products),
-            'words': terbilang(order.amount_total, 'rupiah' if rupiah else (currency.full_name or currency.name).lower()),
+            'words': amount_in_words(order.amount_total, lang, 'rupiah' if rupiah else (currency.full_name or currency.name).lower()),
             'note': order.note if not is_html_empty(order.note) else False,
             'payment_note': order.payment_term_id.note if not is_html_empty(order.payment_term_id.note) else False,
             'down_payment': f'{order.prepayment_percent * 100:.2f}'.rstrip('0').rstrip('.') + '%' if order.prepayment_percent > 0 else False,
-            'remarks': [(r.name, split_lines(r.text)) for r in layout.remark_ids],
-            'bank_heading': layout.bank_heading, 'bank_lines': split_lines(layout.bank_lines), 'conditions': split_lines(layout.general_conditions),
+            'remarks': [(english(r, 'name'), split_lines(english(r, 'text'))) for r in layout.remark_ids],
+            'bank_heading': layout.bank_heading, 'bank_lines': split_lines(layout.bank_lines), 'conditions': split_lines(english(layout, 'general_conditions')),
             'footer_logo': layout.footer_logo, 'footer_name': layout.footer_name or company.name, 'footer_address': address,
             'footer_phone': layout.footer_phone or company.phone, 'footer_fax': layout.footer_fax, 'footer_email': layout.footer_email or company.email,
             'footer_website': layout.footer_website or company.website,
@@ -149,9 +162,10 @@ class SaleOrderLine(models.Model):
             months = line._quote_version().warranty_months or line.product_id.sudo().quote_warranty_months
             line.quote_warranty = f'{months} bln' if months else False
 
-    def _quotation_row(self, digits):
+    def _quotation_row(self, digits, lang='id'):
         """Teks satu baris produk untuk surat penawaran."""
         self.ensure_one()
+        shown = in_english if lang == 'en' else lambda text: text or ''
         order = self.order_id
         hidden = self.parent_id.collapse_prices or self.parent_id.parent_id.collapse_prices
         text = (self.label or self.name or '').strip().splitlines()
@@ -159,8 +173,9 @@ class SaleOrderLine(models.Model):
         if code and text and text[0].startswith(f'[{code}] '):
             text[0] = text[0][len(code) + 3:]
         qty = self.product_uom_qty
-        return {'code': code, 'text': Markup('<br/>').join(text), 'stock': (self.quote_stock_status or '').replace(', sisanya ', ',\nsisanya '), 'warranty': self.quote_warranty or '',
+        return {'code': code, 'text': Markup('<br/>').join(text), 'warranty': shown(self.quote_warranty),
+                'stock': shown(self.quote_stock_status).replace(', sisanya ', ',\nsisanya ').replace(', balance ', ',\nbalance '),
                 'qty': f'{qty:,.2f}'.rstrip('0').rstrip('.'), 'price': '' if hidden else number(self.price_unit, digits),
                 'discount': '' if hidden or not self.discount else f'{self.discount:.1f}',
-                'taxes': ', '.join(t.invoice_label or t.name for t in self.tax_ids),
+                'taxes': ', '.join(t.invoice_label or t.name for t in self.with_context(lang=LOCALE[lang]).tax_ids),
                 'amount': '' if hidden else number(self.price_total if order.company_price_include == 'tax_included' else self.price_subtotal, digits)}

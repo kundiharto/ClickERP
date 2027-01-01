@@ -1,7 +1,7 @@
 {
     'name': 'ClickERP — Penawaran',
     'summary': 'Surat penawaran bermerek perusahaan dengan identitas dan templat pesan salesperson, nomor yang dapat diatur, hak memilih salesperson, pengiriman beserta brosur, pengajuan diskon, dan riwayat revisi',
-    'version': '20.0.0.13.2',
+    'version': '20.0.0.14.0',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',
@@ -16,6 +16,7 @@
         'views/profile_views.xml',
         'views/brochure_views.xml',
         'data/discount_data.xml',
+        'data/letter_data.xml',
         'views/discount_views.xml',
         'views/version_views.xml',
         'views/portal_templates.xml',

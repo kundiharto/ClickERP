@@ -13,7 +13,7 @@ await alur(async (hal) => {
   await menuLagi(hal, 'Konfigurasi', 'Format Penawaran');
   await isiKolom(hal, 'tagline', 'Udara bersih, ruang kerja nyaman');
   await tekan(hal, 'Tambahkan baris');
-  await hal.locator('.o_selected_row [name=name] input').fill('Delivery');
+  await hal.locator('.o_selected_row [name=name] input').fill('Pengiriman');
   await hal.locator('.o_selected_row [name=text] textarea').fill('7 hari setelah pesanan disetujui');
   await hal.locator('.o_form_view .oe_title').first().click(); // menutup baris; bila tidak, ketikan berikutnya masuk ke baris ini
   await tenang(hal);
@@ -22,7 +22,10 @@ await alur(async (hal) => {
   await isiKolom(hal, 'general_conditions', 'Harga berlaku 14 hari sejak tanggal penawaran.\nBiaya pemasangan belum termasuk pipa tambahan.');
   await simpanForm(hal);
   await isi(hal, 'FORMAT');
+  await hal.setViewportSize({ width: 1280, height: 1080 }); // slogan dan baris Catatan berjauhan; layar biasa tidak memuat keduanya
+  await tenang(hal);
   await foto(hal, 'format-penawaran/01-format', { tanda: [[hal.locator('[name=tagline]').first(), 'kiri'], [hal.locator('.o_field_x2many .o_data_row').first(), 'kiri'], [kancing(hal, 'Lihat Contoh PDF'), 'kanan']] });
+  await hal.setViewportSize({ width: 1280, height: 800 });
 
   // 2. Profil dan templat milik Dimas
   await sebagai(hal, 'dimas', 'Penjualan');
@@ -40,7 +43,7 @@ await alur(async (hal) => {
   // 3. Surat yang diterima pelanggan
   const panggil = (method, args) => hal.evaluate(async ([method, args]) => (await (await fetch(`/web/dataset/call_kw/sale.order/${method}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: { model: 'sale.order', method, args, kwargs: {} } }) })).json()).result, [method, args]);
   const [pesanan] = await panggil('search', [[['name', '=', 'S00002']]]);
-  const [id] = [await panggil('copy', [[pesanan]])].flat(); // salinannya masih penawaran, jadi judul suratnya "Quotation"
+  const [id] = [await panggil('copy', [[pesanan]])].flat(); // salinannya masih penawaran, jadi judul suratnya "Penawaran Harga"
   const pdf = await hal.context().request.get(`${ALAMAT}/report/pdf/sale.report_saleorder/${id}`, { timeout: 90000 });
   const dir = process.env.KERJA ?? '/tmp';
   await writeFile(`${dir}/surat.pdf`, await pdf.body());

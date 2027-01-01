@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="digest.digest" name="_clickerp_default_name"/>
+</odoo>

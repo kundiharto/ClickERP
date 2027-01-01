@@ -219,9 +219,10 @@ class TestRevision(RevisionCommon):
         self.assertEqual((self.order.version_ids.amount_total, self.order.version_ids.sent_at), (40 * M, False))
 
     def test_12_letter_shows_down_payment(self):
+        self.order.partner_id.lang = 'id_ID'
         self.order.prepayment_percent = 0.3
         html = self.env['ir.actions.report']._render_qweb_html('sale.report_saleorder', self.order.ids)[0].decode()
-        self.assertIn('Down Payment', html)
+        self.assertIn('Uang Muka', html)
         self.assertIn('30%', html)
 
 

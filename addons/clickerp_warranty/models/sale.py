@@ -6,6 +6,11 @@ from odoo.addons.clickerp_guide.navigation import guide_error
 from .policy import MANAGER
 from .term import Terms
 
+WARRANTY_WORDS = {
+    'id': {'warranty_terms': 'Ketentuan Garansi', 'covered': 'Ditanggung', 'excluded': 'Tidak ditanggung'},
+    'en': {'warranty_terms': 'Warranty Terms', 'covered': 'Covered', 'excluded': 'Not covered'},
+}
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -26,7 +31,7 @@ class SaleOrder(models.Model):
     # ------------------------------------------------------------------ ketentuan di surat
     def _quotation_data(self, proforma=False):
         data = super()._quotation_data(proforma=proforma)
-        return {**data, 'warranty_terms': self.sudo()._warranty_terms_blocks(data['lines'])}
+        return {**data, 't': {**data['t'], **WARRANTY_WORDS[data['lang']]}, 'warranty_terms': self.sudo()._warranty_terms_blocks(data['lines'], WARRANTY_WORDS[data['lang']])}
 
     def write(self, vals):
         """Ketentuan yang dibaca pelanggan disimpan saat penawarannya dikirim atau dikonfirmasi. Revisi mulai dari draf, jadi mengambil yang terbaru."""
@@ -45,7 +50,7 @@ class SaleOrder(models.Model):
             return None
         return {'mode': policy.quote_terms, 'terms': {str(product.id): [list(part) for part in policy._terms_for(product)] for product in self.order_line.filtered('quote_warranty').product_id}}
 
-    def _warranty_terms_blocks(self, lines):
+    def _warranty_terms_blocks(self, lines, words):
         """Barang dengan ketentuan yang sama ditulis sekali. Kosong selama pengaturannya tidak dinyalakan, juga untuk penawaran yang dulu dikirim tanpa ketentuan."""
         self.ensure_one()
         policy, groups = self.env['clickerp.warranty.policy']._for(self.company_id), {}
@@ -59,7 +64,7 @@ class SaleOrder(models.Model):
             groups.setdefault(terms, []).append(line.product_id.name)
         short, blocks = kept['mode'] == 'short', []
         for terms, names in groups.items():
-            parts = [(False, terms.text), (self.env._('Ditanggung'), () if short else terms.covered), (self.env._('Tidak ditanggung'), terms.excluded)]
+            parts = [(False, terms.text), (words['covered'], () if short else terms.covered), (words['excluded'], terms.excluded)]
             parts = [part for part in parts if part[1]]
             if parts:
                 blocks.append({'products': ', '.join(dict.fromkeys(names)) if len(groups) > 1 else False, 'parts': parts, 'short': short})
