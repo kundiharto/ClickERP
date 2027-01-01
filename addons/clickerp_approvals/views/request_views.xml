@@ -84,10 +84,6 @@
                 <div class="alert alert-danger mb-0" role="alert" invisible="state != 'refused' or not refuse_reason">
                     Ditolak: <field name="refuse_reason" nolabel="1" class="d-inline"/>
                 </div>
-                <div class="alert alert-info mb-0" role="status" invisible="not adjust_waiting">
-                    <span invisible="adjust_mine">Disetujui dengan perubahan, menunggu pemohon menerimanya.</span>
-                    <span invisible="not adjust_mine">Disetujui dengan perubahan. Periksa bedanya, lalu klik “Terima Perubahan”. Tidak cocok? Klik “Batalkan”.</span>
-                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_attachments" type="object" class="oe_stat_button" icon="description">
@@ -105,7 +101,6 @@
                             <field name="adjust_note" class="flex-grow-1" readonly="not can_adjust" placeholder="Boleh kosong. Misalnya: sisanya minggu depan"/>
                         </div>
                     </div>
-                    <p class="text-muted" invisible="not can_adjust or adjust_changed">Angkanya kurang pas? Ubah langsung di sini, lalu setujui. Pemohon dikabari apa yang berubah.</p>
                     <group>
                         <group name="main">
                             <field name="category_id" readonly="state != 'new' or res_id" options="{'no_create': True}"/>

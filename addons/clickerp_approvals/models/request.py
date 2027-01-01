@@ -268,6 +268,10 @@ class ApprovalRequest(models.Model):
     def _adjust_apply(self, record):
         """Terapkan yang disetujui ke transaksinya, lalu catat isi barunya sebagai yang disetujui."""
         self.ensure_one()
+        # Diperiksa sebelum diterapkan: isi baru dicatat sebagai yang disetujui, jadi pemasok, rekening, atau barang yang diganti sementara itu tidak boleh ikut lolos.
+        since = record._approval_diff(self.record_snapshot, record._approval_content()) if self.record_snapshot and hasattr(record, '_approval_diff') else []
+        if since:
+            raise UserError(self.env._('%(rec)s berubah sejak diajukan: %(c)s. Tolak permintaan ini, lalu minta diajukan ulang.', rec=record.display_name, c='; '.join(since)))
         record._approval_adjust_apply(self)
         content = record._approval_content() if hasattr(record, '_approval_content') else None
         if content is not None and self.record_snapshot:

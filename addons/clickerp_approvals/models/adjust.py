@@ -149,6 +149,10 @@ class ApprovalAdjust(models.AbstractModel):
                 raise AccessError(self.env._('Catatan untuk pemohon hanya ditulis penyetuju yang sedang ditunggu.'))
         return super().write(vals)
 
+    def _ai_write_denied(self, values):
+        """Angka yang sedang diputuskan pengguna ini hanya diubah tangannya sendiri, bukan lewat usulan AI."""
+        return self.env._('AI tidak mengubah angka yang sedang Anda putuskan. Ubah sendiri di layarnya, lalu setujui.') if any(rec._adjust_decider() for rec in self) else False
+
     def _adjust_freeze(self):
         """Bekukan isinya sebagai yang diminta. Dipanggil saat diajukan; permintaan lama dibekukan saat penyetuju pertama kali mengubahnya."""
         for rec in self:

@@ -43,6 +43,30 @@ await alur(async (hal) => {
   await tab(hal, 'Approver');
   await pastikan(hal, '.o_form_view', ['Disetujui']);
   await foto(hal, 'persetujuan/05-disetujui');
+
+  // Disetujui dengan perubahan: diminta 20 pasang, disetujui 12 pasang
+  await sebagai(hal, 'fajar', 'Persetujuan');
+  await hal.locator('.o_kanban_record', { hasText: 'Pengadaan' }).getByText('Permintaan Baru').click();
+  await hal.waitForSelector('.o_form_view');
+  await sepi(hal); await tenang(hal);
+  await isiKolom(hal, 'name', 'Sarung tangan kerja');
+  await isiKolom(hal, 'quantity', '20');
+  await isiKolom(hal, 'amount', '900000');
+  await simpanForm(hal);
+  await tekan(hal, 'Kirim');
+  await sebagai(hal, 'ratna', 'Persetujuan');
+  await menuLagi(hal, 'Manajer', 'Persetujuan untuk Ditinjau');
+  await bukaBaris(hal, 'Sarung tangan');
+  await isiKolom(hal, 'quantity', '12');
+  await isiKolom(hal, 'amount', '540000');
+  await f.locator('[name=adjust_note] input').first().fill('Sisanya bulan depan');
+  await tenang(hal);
+  await pastikan(hal, '.o_form_view', ['Diminta', 'Disetujui', 'Setujui dengan Perubahan']);
+  await foto(hal, 'persetujuan/06-dengan-perubahan', { tanda: [[f.locator('[name=adjust_html] table'), 'kanan'], [f.locator('[name=adjust_note]').first(), 'kanan'], [kancing(hal, 'Setujui dengan Perubahan'), 'bawah']] });
+  await tekan(hal, 'Setujui dengan Perubahan');
+  await pastikan(hal, '.o_form_view', ['Disetujui', 'Sisanya bulan depan']);
+  console.log('RIWAYAT', (await hal.locator('.o-mail-Chatter, .o_form_view').last().innerText()).replace(/\s*\n+\s*/g, ' | ').slice(0, 900));
+
   await menuLagi(hal, 'Konfigurasi', 'Gerbang Persetujuan');
   await hal.locator('.o_list_button_add, .o-kanban-button-new').first().click();
   await tenang(hal);

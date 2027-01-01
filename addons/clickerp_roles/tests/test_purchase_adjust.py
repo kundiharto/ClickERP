@@ -3,6 +3,8 @@ from datetime import timedelta
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
 
+from odoo.addons.clickerp_ai.models.ai_tools import execute_step
+
 from .test_purchase_raise import PurchaseGate
 
 
@@ -86,6 +88,19 @@ class TestPurchaseAdjust(PurchaseGate):
         with self.assertRaisesRegex(UserError, 'sudah diubah sejak diajukan'), self.cr.savepoint():
             mine.action_approve()
 
+    def test_35b_vendor_or_item_swapped_meanwhile(self):
+        """Mengurangi jumlah tidak boleh ikut mengesahkan pemasok atau barang yang diganti sesudah diajukan."""
+        for name, change in {
+            'pemasok': lambda po: po.write({'partner_id': self.env['res.partner'].create({'name': 'Pemasok Lain'}).id}),
+            'barang': lambda po: po.write({'order_line': [(0, 0, {'product_id': self.env['product.product'].create({'name': 'Selundupan', 'type': 'consu'}).id, 'product_qty': 1, 'price_unit': 1, 'tax_ids': [(5,)]})]}),
+        }.items():
+            with self.subTest(name):
+                po, _request, mine = self._asked()
+                change(po)
+                mine.item_ids[0].ok_qty = 5
+                with self.assertRaisesRegex(UserError, 'berubah sejak diajukan'), self.cr.savepoint():
+                    mine.action_approve()
+
     def test_36_arrival_date(self):
         po, _request, mine = self._asked()
         line, item = po.order_line[0], mine.item_ids[0]
@@ -147,3 +162,16 @@ class TestPurchaseAdjust(PurchaseGate):
         mine.item_ids[0].ok_qty = 5
         mine.action_approve()
         self.assertTrue(po.message_ids.filtered(lambda m: 'Kirim lagi ke pemasok' in (m.body or '')))
+
+    def test_42_ai_never_changes_what_is_being_decided(self):
+        po, request, mine = self._asked()
+        for step in ({'kind': 'write', 'model': 'clickerp.approval.item', 'res_ids': mine.item_ids[:1].ids, 'values': {'ok_qty': 1}},):
+            with self.assertRaisesRegex(UserError, 'AI tidak'):
+                execute_step(mine.env, step)
+        category = self.env['clickerp.approval.category'].create({'name': 'Umum AI', 'has_amount': 'optional', 'approver_ids': [(0, 0, {'user_id': self.approver.id})]})
+        plain = self.env['clickerp.approval.request'].with_user(self.buyer).create({'category_id': category.id, 'amount': 500})
+        execute_step(plain.env, {'kind': 'write', 'model': plain._name, 'res_ids': plain.ids, 'values': {'amount': 600}})
+        plain.action_confirm()
+        with self.assertRaisesRegex(UserError, 'AI tidak'):
+            execute_step(plain.with_user(self.approver).env, {'kind': 'write', 'model': plain._name, 'res_ids': plain.ids, 'values': {'amount': 1}})
+        self.assertEqual(plain.amount, 600)

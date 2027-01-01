@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, new_test_user, tagged
@@ -194,7 +196,7 @@ class TestEntry(ControlCommon):
     def test_20_app_flows_keep_running(self):
         """Fitur yang membuat jurnal sendiri tidak tertahan walau batasnya nol."""
         self.control.write({'entry_min': 0})
-        asset = self.env['account.asset'].create({'name': 'Mesin Uji', 'original_value': 48 * J, 'acquisition_date': self.today.replace(month=1, day=1), 'method_number': 12, 'method_period': '1',
+        asset = self.env['account.asset'].create({'name': 'Mesin Uji', 'original_value': 48 * J, 'acquisition_date': (self.today - timedelta(days=62)).replace(day=1), 'method_number': 12, 'method_period': '1',
                                                   'account_asset_id': self.expense.id, 'account_depreciation_id': self.expense.id, 'account_depreciation_expense_id': self.expense.id, 'journal_id': self.general.id})
         asset.with_user(self.payer).validate()
         due = self.env['account.move'].search([('asset_id', '=', asset.id), ('date', '<=', self.today)])

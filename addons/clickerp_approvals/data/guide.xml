@@ -18,12 +18,13 @@ Klik “Kirim”.</field>
         <field name="code">guide_appr_pending_me</field>
         <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'pending'), ('approver_ids.user_id', '=', uid)]</field>
+        <field name="domain">[('state', '=', 'pending'), ('adjust_waiting', '=', False), ('approver_ids.user_id', '=', uid)]</field>
         <field name="level">action</field>
         <field name="sequence">10</field>
         <field name="title">Menunggu persetujuan Anda</field>
         <field name="body">Anda terdaftar sebagai penyetuju permintaan ini.</field>
         <field name="steps">Periksa isi dan lampiran (tombol “Buka Rekaman” menunjukkan dokumen asalnya).
+Angkanya kurang pas? Ubah langsung di sini. Pemohon dikabari apa yang berubah.
 Klik “Setujui” atau “Tolak”. Saat menolak, pilih atau tulis alasannya.
 Sedang berhalangan dan tombol “Delegasikan” tampil? Klik agar rekan memutuskan; nama Anda tetap tercatat.</field>
         <field name="highlight_buttons">action_approve,action_refuse,action_open_linked</field>
@@ -32,12 +33,25 @@ Sedang berhalangan dan tombol “Delegasikan” tampil? Klik agar rekan memutusk
         <field name="code">guide_appr_pending_other</field>
         <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
         <field name="scope">record</field>
-        <field name="domain">[('state', '=', 'pending'), ('approver_ids.user_id', '!=', uid)]</field>
+        <field name="domain">[('state', '=', 'pending'), ('adjust_waiting', '=', False), ('approver_ids.user_id', '!=', uid)]</field>
         <field name="level">info</field>
         <field name="sequence">10</field>
         <field name="title">Menunggu penyetuju</field>
         <field name="body">Permintaan sedang ditinjau penyetuju. Bila kategorinya berurutan, penyetuju berikutnya baru diminta setelah yang sebelumnya setuju.</field>
         <field name="steps">Terlalu lama? Ingatkan penyetuju atau “Batalkan” lalu ajukan ulang.</field>
+    </record>
+    <record id="guide_appr_accept" model="clickerp.guide.rule">
+        <field name="code">guide_appr_accept</field>
+        <field name="model_id" search="[('model', '=', 'clickerp.approval.request')]"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pending'), ('adjust_waiting', '=', True), ('request_owner_id', '=', uid)]</field>
+        <field name="level">action</field>
+        <field name="sequence">5</field>
+        <field name="title">Disetujui dengan perubahan</field>
+        <field name="body">Penyetuju mengubah isinya. Baru berlaku setelah Anda menerimanya.</field>
+        <field name="steps">Bandingkan yang diminta dengan yang disetujui.
+Cocok? Klik “Terima Perubahan”. Tidak cocok? Klik “Batalkan”, lalu “Kembali ke Draft” untuk mengajukan lagi.</field>
+        <field name="highlight_buttons">action_adjust_accept,action_cancel</field>
     </record>
     <record id="guide_appr_approved" model="clickerp.guide.rule">
         <field name="code">guide_appr_approved</field>

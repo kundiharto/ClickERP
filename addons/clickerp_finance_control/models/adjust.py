@@ -6,15 +6,18 @@ from odoo.exceptions import UserError
 class AccountPayment(models.Model):
     _inherit = 'account.payment'
 
+    def _has_write_off(self):
+        """Selisih yang dihapus membuat angka jurnalnya saling terikat, jadi pembayarannya hanya disetujui atau ditolak."""
+        return bool(self.move_id and self._seek_for_lines()[2])
+
     def _approval_adjust_items(self, content):
-        # Pembayaran dengan selisih yang dihapus sudah punya jurnal yang angkanya saling terikat, jadi hanya disetujui atau ditolak.
-        if self.move_id:
+        if self._has_write_off():
             return []
         return [{'kind': 'amount', 'name': self.env._('Dibayar'), 'currency_id': self.currency_id.id, 'asked_amount': self.amount, 'ok_amount': self.amount}]
 
     def _approval_adjust_apply(self, request):
         payment, item = self.sudo(), request.item_ids[:1]
-        if payment.state != 'draft' or payment.move_id or payment.currency_id != item.currency_id or payment.currency_id.compare_amounts(payment.amount, item.asked_amount):
+        if payment.state != 'draft' or payment._has_write_off() or payment.currency_id != item.currency_id or payment.currency_id.compare_amounts(payment.amount, item.asked_amount):
             raise UserError(self.env._('Pembayaran ini sudah berubah sejak diajukan. Tolak permintaan ini, lalu minta diajukan ulang.'))
         if payment.currency_id.compare_amounts(item.ok_amount, 0) <= 0:
             raise UserError(self.env._('Nominalnya harus lebih dari nol. Untuk tidak membayarnya, klik “Tolak”.'))

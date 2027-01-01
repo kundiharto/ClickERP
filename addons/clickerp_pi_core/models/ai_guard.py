@@ -5,6 +5,7 @@ WRITE_DENIED_MODELS.update({
     'pi.offer', 'pi.offer.version', 'pi.offer.version.tier', 'pi.validity', 'pi.eligibility.policy', 'pi.eligibility.log',
     'pi.decision', 'pi.verification', 'pi.product.document.type', 'clickerp.domain.event', 'clickerp.domain.event.handled',
     'clickerp.approval.approver', 'clickerp.approval.category', 'clickerp.approval.category.approver', 'clickerp.approval.gate',
+    'clickerp.approval.item', 'clickerp.approval.change',
 })
 for _model, _fields in {
     'product.template': {'pi_state', 'pi_blocked', 'pi_block_reason', 'pi_eligibility_status', 'pi_eligibility_checked_at'},

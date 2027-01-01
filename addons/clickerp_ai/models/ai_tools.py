@@ -349,6 +349,10 @@ def execute_step(env, step):
     if not ids or len(recs) != len(ids):
         raise UserError(env._('Sebagian rekaman sudah tidak ada.'))
     if kind == 'write':
+        # Model bisa menolak menurut keadaan rekamannya, misalnya angka yang sedang menunggu keputusan pengguna ini.
+        refuse = getattr(recs, '_ai_write_denied', None)
+        if refuse and (reason := refuse(step.get('values') or {})):
+            raise UserError(reason)
         recs.write(step.get('values') or {})
         return env._('Diubah: %s', ', '.join(recs.mapped('display_name')[:3]))
     if kind == 'method':
