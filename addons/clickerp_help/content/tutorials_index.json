@@ -1112,7 +1112,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pelanggan perusahaan mana pun yang sudah ada di Kontak, dan satu produk yang kelayakannya Siap Ditawarkan.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
     "Penjualan ▸ Order ▸ Penawaran"
@@ -1522,7 +1522,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1599,7 +1599,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk di data latihan belum punya minimum pesanan. Minta Manajer Pembelian & Gudang mengisi Minimum Pesanan di satu produk untuk mencobanya.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1677,7 +1677,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda yang sudah berisi produk dan harga.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Diskon"
@@ -2509,7 +2509,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar harga bawaan dan satu kategori produk.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Penjualan ▸ Produk ▸ Daftar Harga",
     "Penjualan ▸ Produk ▸ Produk"
@@ -4572,7 +4572,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Layar Kas Kecil: saldo dan mutasinya bulan ini.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Kas Kecil",
     "Keuangan & Akuntansi ▸ Akuntansi ▸ Transaksi ▸ Rekonsiliasi",
@@ -9516,7 +9516,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Daftar Pengguna & Peran. Buka satu akun staf dan baca Peran ClickERP-nya.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Pengaturan ▸ ClickERP ▸ Pengguna & Peran"
@@ -9588,7 +9588,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kalender minggu ini milik Anda sendiri.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kalender ▸ Kalender",
     "Knowledge ▸ Artikel"
@@ -9668,7 +9668,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Channel umum yang sudah Anda ikuti.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Diskusi ▸ Diskusi",
     "Diskusi ▸ Channel"
@@ -10086,7 +10086,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengaturan ▸ User & Perusahaan ▸ User. Buka satu akun karyawan dan baca Peran ClickERP serta data karyawannya.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User"
    ],
@@ -11026,7 +11026,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Pengaturan ▸ User & Perusahaan ▸ User",
     "Pengaturan ▸ User & Perusahaan ▸ Keamanan Masuk"
@@ -12257,7 +12257,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kartu Absensi di halaman Kepegawaian Saya.",
-   "last_verified_at": "2026-12-28",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kepegawaian Saya",
     "Absensi ▸ Koreksi Absensi",
@@ -12297,7 +12297,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l1 05 jam absen yang salah dibetulkan tanpa menghapus catatannya mesin mati karyawannya terhitung terlambat dan potongannya baru ketahuan di slip gaji karyawan mengajukan benar atasannya memutuskan sebelumnya tetap tersimpan hr ga manajer direksi absensi lupa koreksi kepegawaian saya manajemen masalah clickerp hcm time attendance sdm terpadu waktu kerja dikerjakan oleh absennya dibantu untuk dipakai saat atau jamnya tercatat keliru harus sudah ada akun atasan data hasil akhir mengikuti disetujui lamanya bisa dilihat pagi itu datang pukul 08 00 tetapi sehingga ia mengirim pesan ke bagian pesannya tenggelam keluar 1 buka lihat kartu 2 klik lalu pilih tanggalnya sekarang langsung terisi dari tutup menyimpan bila hanya berlatih membuka mengklik betulkan masuk keluarnya tulis alasannya 3 ajukan 4 pengajuannya menunggu keputusan 5 bandingkan dengan setujui menolak isi alasan ditolak lebih dulu tolak estafet penggajian begitu berubah menghitung tidak menyetujui sendiri termasuk dihapus memuat batas harinya diatur kebijakan tab melihat janggal hari punya satu kali lainnya lengkap tombol perbaiki terjadi penyebab dilakukan sedang cuti keputusannya tertahan pengganti dipilih lewat minta membuatkan koreksinya mengetik setelah diajukan masih tarik draf lagi gajinya disahkan ikut beri tahu supaya dikoreksi berikutnya status sama sampai"
+   "searchable_text": "hrg l1 05 jam absen yang salah dibetulkan tanpa menghapus catatannya mesin mati karyawannya terhitung terlambat dan potongannya baru ketahuan di slip gaji karyawan mengajukan benar atasannya memutuskan sebelumnya tetap tersimpan hr ga manajer direksi absensi lupa koreksi kepegawaian saya manajemen masalah clickerp hcm time attendance sdm terpadu waktu kerja dikerjakan oleh absennya dibantu untuk dipakai saat atau jamnya tercatat keliru harus sudah ada akun atasan data hasil akhir mengikuti disetujui lamanya bisa dilihat pagi itu datang pukul 08 00 tetapi sehingga ia mengirim pesan ke bagian pesannya tenggelam keluar 1 buka lihat kartu 2 klik lalu pilih tanggalnya sekarang langsung terisi dari tutup menyimpan bila hanya berlatih membuka mengklik betulkan masuk keluarnya tulis alasannya 3 ajukan 4 pengajuannya menunggu keputusan 5 bandingkan dengan setujui sedikit layar perubahan menolak isi alasan ditolak lebih dulu tolak estafet penggajian begitu berubah menghitung tidak menyetujui sendiri termasuk dihapus memuat batas harinya diatur kebijakan tab melihat janggal hari punya satu kali lainnya lengkap tombol perbaiki terjadi penyebab dilakukan sedang cuti keputusannya tertahan pengganti dipilih lewat minta membuatkan koreksinya mengetik setelah diajukan masih tarik draf lagi gajinya disahkan ikut beri tahu supaya dikoreksi berikutnya status sama sampai"
   },
   {
    "id": "HRG-L1-06",
@@ -12648,7 +12648,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kasbon di Payroll ▸ Slip Gaji ▸ Kasbon.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kepegawaian Saya",
     "Payroll ▸ Slip Gaji ▸ Kasbon"
@@ -12686,7 +12686,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l2 03 kasbon karyawan dicicil lewat potongan gaji beberapa bulan lalu tidak ada yang tahu sisa utangnya saat bertanya atau keluar mengajukan sendiri keuangan membayar dan cicilannya masuk ke slip tanpa dicatat ulang hr ga finance ar ap tax cicilan kepegawaian saya payroll clickerp hcm kendali penggajian dikerjakan oleh meminjam dibantu penyetuju petugas dipakai membutuhkan uang sebelum hari gajian harus sudah menyala di kebijakan sdm hasil akhir diterima terpotong sampai lunas buku tiga kemudian karyawannya yakin angkanya lain kerja kasbonnya baru ketahuan setelah terakhirnya dibayar 1 buka klik ajukan kartu penggantian biaya 2 isi jumlah lama lihat per berubah tutup menyimpan bila hanya berlatih mengklik mengisi keperluan membuka dari pemberitahuan pita kuning menyebut kontraknya habis jatahnya terlampaui 3 setujui untuk menolak alasan ditolak tolak 4 bayarkan memeriksa pembayarannya konfirmasi 5 cukup menghitung pay run estafet dibuat dikonfirmasi jadi belum pengaju bisa menyetujui pertama menanyakan kas akun piutangnya kepada manajer pilihannya disimpan seterusnya berstatus batas diatur terjadi penyebab dilakukan tombol meminta pernah dipilih itu sekali melunasi dengan tunai menunggu catat pelunasan akan sisanya masih potong semua terakhir dihitung status berjalan sama dibayarkan memuat potongannya"
+   "searchable_text": "hrg l2 03 kasbon karyawan dicicil lewat potongan gaji beberapa bulan lalu tidak ada yang tahu sisa utangnya saat bertanya atau keluar mengajukan sendiri keuangan membayar dan cicilannya masuk ke slip tanpa dicatat ulang hr ga finance ar ap tax cicilan kepegawaian saya payroll clickerp hcm kendali penggajian dikerjakan oleh meminjam dibantu penyetuju petugas dipakai membutuhkan uang sebelum hari gajian harus sudah menyala di kebijakan sdm hasil akhir diterima terpotong sampai lunas buku tiga kemudian karyawannya yakin angkanya lain kerja kasbonnya baru ketahuan setelah terakhirnya dibayar 1 buka klik ajukan kartu penggantian biaya 2 isi jumlah lama lihat per berubah tutup menyimpan bila hanya berlatih mengklik mengisi keperluan membuka dari pemberitahuan pita kuning menyebut kontraknya habis jatahnya terlampaui 3 setujui ingin memberi lebih sedikit ganti dengan perubahan untuk menolak alasan ditolak tolak 4 bayarkan memeriksa pembayarannya konfirmasi 5 cukup menghitung pay run estafet dibuat dikonfirmasi jadi belum pengaju bisa menyetujui pertama menanyakan kas akun piutangnya kepada manajer pilihannya disimpan seterusnya berstatus batas diatur terjadi penyebab dilakukan tombol meminta pernah dipilih itu sekali melunasi tunai menunggu catat pelunasan akan sisanya masih potong semua terakhir dihitung status berjalan sama dibayarkan memuat potongannya"
   },
   {
    "id": "HRG-L2-04",
@@ -13558,7 +13558,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengajuan cuti yang lamanya lebih dari dua minggu.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Cuti ▸ Manajemen ▸ Cuti",
     "Karyawan ▸ Manajemen"
@@ -13595,7 +13595,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "hrg l2 15 cuti melahirkan atau sakit panjang tanpa mengganggu gaji dan pekerjaan orangnya tiga bulan tetapi gajinya terpotong pekerjaannya berhenti di mejanya catat yang berbulan dengan jenis benar siapkan penggantinya periksa sebelum dikunci hr ga manajer direksi hamil rawat inap pengganti manajemen karyawan holidays clickerp hcm time waktu kerja dikerjakan oleh staf sdm dibantu atasan karyawannya mengatur dipakai saat akan dirawat harus istirahat lama sudah ada surat dokter tanggal mulai diperkirakan hasil akhir cutinya tercatat berpindah tangan seorang admin selama dicatat sebagai izin biasa karena jenisnya tidak ketemu pertama pelanggannya mengirim pertanyaan ke emailnya membalas 1 dari kepegawaian saya klik ajukan lalu buka daftar cari ibu ayah 2 buang untuk keluar mengajukan membuatkannya pilih isi seluruh rentang tanggalnya sekaligus lampirkan dokternya bila suratnya menyusul aplikasi mengingatkan 3 persetujuan pengajuannya juga menyetujui orang lain itu panduan mengalihkan keputusan help mgt 01 4 memeriksa cukup disetujui menunggu atasannya estafet sebutkan perkiraan masuk kembali minta dipindahkan minggu ini 5 pindahkan pelanggan tiket tugasnya hari 6 pada penggajian berikutnya slipnya pastikan potongan keliru 7 seminggu hubungi bergeser perbaiki rentangnya menentukan memotong sedangkan mengurangi jatah tahunan besar upah diatur undang bisa berubah menurut lamanya menurunkan upahnya sendiri angkanya lewat penyesuaian slip termasuk data pribadi bukan grup chat terjadi penyebab dilakukan masih perusahaan hanya misalnya lembur disembunyikan membuka kebijakan atur diajukan mematikan muncul lebih cepat belum dibuat setelahnya terlambat ikuti setelah disahkan l3 sakitnya menjadi awalnya buat pengajuan lanjutan baru jangan mengubah tugas diperiksa"
+   "searchable_text": "hrg l2 15 cuti melahirkan atau sakit panjang tanpa mengganggu gaji dan pekerjaan orangnya tiga bulan tetapi gajinya terpotong pekerjaannya berhenti di mejanya catat yang berbulan dengan jenis benar siapkan penggantinya periksa sebelum dikunci hr ga manajer direksi hamil rawat inap pengganti manajemen karyawan holidays clickerp hcm time waktu kerja dikerjakan oleh staf sdm dibantu atasan karyawannya mengatur dipakai saat akan dirawat harus istirahat lama sudah ada surat dokter tanggal mulai diperkirakan hasil akhir cutinya tercatat berpindah tangan seorang admin selama dicatat sebagai izin biasa karena jenisnya tidak ketemu pertama pelanggannya mengirim pertanyaan ke emailnya membalas 1 dari kepegawaian saya klik ajukan lalu buka daftar cari ibu ayah 2 buang untuk keluar mengajukan membuatkannya pilih isi seluruh rentang tanggalnya sekaligus lampirkan dokternya bila suratnya menyusul aplikasi mengingatkan 3 persetujuan pengajuannya juga menyetujui orang lain itu panduan mengalihkan keputusan help mgt 01 4 memeriksa dibetulkan berlaku setelah mengklik terima perubahan cukup disetujui menunggu atasannya estafet sebutkan perkiraan masuk kembali minta dipindahkan minggu ini 5 pindahkan pelanggan tiket tugasnya hari 6 pada penggajian berikutnya slipnya pastikan potongan keliru 7 seminggu hubungi bergeser perbaiki rentangnya menentukan memotong sedangkan mengurangi jatah tahunan besar upah diatur undang bisa berubah menurut lamanya menurunkan upahnya sendiri angkanya lewat penyesuaian slip termasuk data pribadi bukan grup chat terjadi penyebab dilakukan masih perusahaan hanya misalnya lembur disembunyikan membuka kebijakan atur diajukan mematikan muncul lebih cepat belum dibuat setelahnya terlambat ikuti disahkan l3 sakitnya menjadi awalnya buat pengajuan lanjutan baru jangan mengubah tugas diperiksa"
   },
   {
    "id": "HRG-L2-16",
@@ -13697,7 +13697,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Jabatan yang sudah punya lamaran.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kinerja ▸ Tim ▸ Tambahan Orang",
     "Perekrutan ▸ Lamaran ▸ Berdasarkan Jabatan Kerja",
@@ -13746,7 +13746,7 @@
     "automation_potential": "none",
     "friction_refs": []
    },
-   "searchable_text": "hrg l2 17 membuka lowongan sampai lamaran pertama masuk tersebar di email whatsapp dan meja resepsionis yang bagus sudah diterima perusahaan lain kebutuhannya disetujui dulu lalu lowongannya tayang situs lamarannya terkumpul satu tempat hr ga manajer direksi it digital markom rekrutmen karir pelamar iklan kerja tambah orang kinerja tim tambahan perekrutan berdasarkan jabatan semua aplikasi recruitment clickerp hcm recruit growth terarah keahlian beban dikerjakan oleh staf sdm dibantu atasan membutuhkan pimpinan menyetujui dipakai saat ada posisi baru atau pengganti keluar harus alasan rentang gaji hasil akhir setiap punya status seorang meminta teknisi lewat obrolan memasang media sosial tiga puluh ke dua minggu kemudian ternyata anggarannya belum pernah 1 buka lihat jumlah tiap 2 tab perincian ringkasan info jangan menyalakan terpublikasi latihan isi alasannya klik ajukan estafet permintaannya diputuskan bukan pengajunya setelah setujui target bertambah 3 perekrut departemen para pewawancara 4 tulis ringkasannya tugas sehari hari syarat wajib lokasi cara melamar bedakan dari nilai 5 nyalakan pergi website baca halamannya seperti 6 bagikan alamat halaman itu menerima chat arahkan 7 pantau lanjutkan menilai help 13 hanya bisa membuat menayangkan mengajukan langsung dilamar otomatis bila perusahaannya tersambung selama minta memakai menulis tidak berhubungan dengan pekerjaannya misalnya menikah terjadi penyebab dilakukan dibuka situsnya kantor coba hp internet syaratnya terlalu banyak sisakan sebutkan kisaran gajinya tetap datang kebiasaan balas memasukkannya sendiri posisinya terisi masih matikan beri kabar sebelum terbuka luar tahap penanggung jawab"
+   "searchable_text": "hrg l2 17 membuka lowongan sampai lamaran pertama masuk tersebar di email whatsapp dan meja resepsionis yang bagus sudah diterima perusahaan lain kebutuhannya disetujui dulu lalu lowongannya tayang situs lamarannya terkumpul satu tempat hr ga manajer direksi it digital markom rekrutmen karir pelamar iklan kerja tambah orang kinerja tim tambahan perekrutan berdasarkan jabatan semua aplikasi recruitment clickerp hcm recruit growth terarah keahlian beban dikerjakan oleh staf sdm dibantu atasan membutuhkan pimpinan menyetujui dipakai saat ada posisi baru atau pengganti keluar harus alasan rentang gaji hasil akhir setiap punya status seorang meminta teknisi lewat obrolan memasang media sosial tiga puluh ke dua minggu kemudian ternyata anggarannya belum pernah 1 buka lihat jumlah tiap 2 tab perincian ringkasan info jangan menyalakan terpublikasi latihan isi alasannya klik ajukan estafet permintaannya diputuskan bukan pengajunya biayanya bisa ia kurangi sebelum setelah setujui target bertambah 3 perekrut departemen para pewawancara 4 tulis ringkasannya tugas sehari hari syarat wajib lokasi cara melamar bedakan dari nilai 5 nyalakan pergi website baca halamannya seperti 6 bagikan alamat halaman itu menerima chat arahkan 7 pantau lanjutkan menilai help 13 hanya membuat menayangkan mengajukan langsung dilamar otomatis bila perusahaannya tersambung selama minta memakai menulis tidak berhubungan dengan pekerjaannya misalnya menikah terjadi penyebab dilakukan dibuka situsnya kantor coba hp internet syaratnya terlalu banyak sisakan sebutkan kisaran gajinya tetap datang kebiasaan balas memasukkannya sendiri posisinya terisi masih matikan beri kabar terbuka luar tahap penanggung jawab"
   },
   {
    "id": "HRG-L2-18",
@@ -13783,7 +13783,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": null,
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Absensi ▸ Mode Kios",
     "Absensi ▸ Konfigurasi ▸ Pengaturan",
@@ -14548,7 +14548,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Kebijakan perusahaan aktif di Karyawan ▸ Konfigurasi ▸ Kebijakan SDM.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Karyawan ▸ Konfigurasi ▸ Panduan Pengaturan",
     "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM"
@@ -14770,7 +14770,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Pekerjaan Saya",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -14807,7 +14807,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke 5 menolak tulis jendela tampil pengajuan diskon syarat khusus isi catatan keputusan dulu estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun lain setuju tanpa tersimpan tertulis orang keluar naik atasannya itu muncul daftar riwayat diputuskan ia juga penyetujunya riwayatnya menandainya berubah perlu lama terbawa nilai kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari terlanjur tarik menyetujui kabar segera hubungi pengajunya selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang kosong tiba minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
+   "searchable_text": "mgt l1 01 memutuskan persetujuan yang menunggu setiap pagi order dan pembayaran tertahan karena penyetuju tidak tahu ada permintaan menunggunya buka satu halaman periksa dokumen di balik permintaannya lalu setujui atau tolak dengan alasan manajer direksi purchasing sourcing finance ar ap tax hr ga putuskan delegasi atasan pekerjaan saya untuk ditinjau clickerp project approvals proyek tugas dikerjakan oleh ditunjuk sebagai dibantu pengaju bila dokumennya kurang jelas dipakai saat memulai hari sekali lagi sebelum pulang harus sudah dikirim kepada anda hasil akhir semalaman pembelian izin besar kemarin siang tetapi direkturnya mengira belum masuk pemasok mengirim barang dikonfirmasi dua hilang hanya membuka halamannya 1 pilih tab 2 klik pada salah baris rekaman melihat cukup sampai sana langsung berlaku angkanya menunjukkan berapa paling atas 3 isinya pihaknya nilainya alasannya 4 kembali ke setuju pas ubah itu perubahan pengajunya dikabari jadi perlu ditolak diajukan ulang 5 menolak tulis jendela tampil pengajuan diskon syarat khusus isi catatan keputusan dulu estafet setelah disetujui melanjutkan sendiri tombol konfirmasi baru bisa penolakan seluruh walaupun lain tanpa tersimpan tertulis orang keluar naik atasannya muncul daftar riwayat diputuskan ia juga penyetujunya riwayatnya menandainya berubah lama terbawa nilai kelompok ini lewat kerja sejak giliran barisnya pindah terlambat sabtu minggu dihitung libur nasional masih cuti sini manajemen terjadi penyebab dilakukan bertanda padahal lihat lebih dari terlanjur tarik menyetujui kabar segera hubungi selama berjalan akan berhalangan beberapa tetap nama delegasikan pengganti tombolnya kategori mengizinkan bilang kosong tiba minta approver punya ditindaklanjuti bernilai dibuka bukan dibaca judulnya"
   },
   {
    "id": "MGT-L2-01",
@@ -14843,7 +14843,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju. Buka formulirnya, lalu tutup tanpa menyimpan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
     "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau"
@@ -14914,7 +14914,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pekerjaan selesai yang dinilai terlambat di periode yang belum dikunci.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kinerja ▸ Kinerja Saya",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi"
@@ -14959,7 +14959,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l3 01 karyawan keberatan karena pekerjaannya dihitung terlambat pekerjaan lewat target menunggu pemasok tetapi nilai karyawannya yang turun ajukan klarifikasi untuk dinilai bukan anda lalu putuskan dengan alasan tersimpan manajer direksi hr ga kinerja penilaian saya dan koreksi clickerp performance kerja diajukan oleh diputuskan direktur sdm atau orang diberi hak dipakai saat hal di luar kendali harus sudah ada bukti penyebabnya misalnya jawaban hasil akhir adil sebelum sesudahnya seorang staf menyelesaikan pesanan tiga hari dua setengah antaranya nilainya ia mengeluh secara lisan manajernya setuju angkanya tidak pernah diperbaiki pada tahun terbaca hanya 1 buka pilih 2 klik lihat garis waktu melihat berapa lama tiap tahapnya 3 satu latihan pengajuannya bisa diubah dihapus jadi tulis bahwa itu cari jeda bagian catat lamanya permintaannya mengeluarkan sebagian sama sekali 4 alasannya beserta buktinya siapa ditunggu sejak kapan nomor dokumennya kirim estafet ke pemutus atasan mendapat aktivitas bila berhak memutuskan aktivitasnya masuk semua 5 dari baca bandingkan 6 isi catatan keputusan setujui tolak pengaju terkait kabar keputusannya sendiri produksi pembelian memegang ini awal disimpan periode dikunci ulang diam bulan dibuat periodenya terjadi penyebab dilakukan dijawab pemutusnya sedang tempat ingatkan layar kunci juga menyebut jumlah belum salah pengajuan minta menolaknya baru banyak mengajukan sebab targetnya mungkin realistis tinjau jangan mengoreksi per setiap sana dokumen tanggal punya baik disetujui maupun ditolak mengetahui hasilnya"
+   "searchable_text": "mgt l3 01 karyawan keberatan karena pekerjaannya dihitung terlambat pekerjaan lewat target menunggu pemasok tetapi nilai karyawannya yang turun ajukan klarifikasi untuk dinilai bukan anda lalu putuskan dengan alasan tersimpan manajer direksi hr ga kinerja penilaian saya dan koreksi clickerp performance kerja diajukan oleh diputuskan direktur sdm atau orang diberi hak dipakai saat hal di luar kendali harus sudah ada bukti penyebabnya misalnya jawaban hasil akhir adil sebelum sesudahnya seorang staf menyelesaikan pesanan tiga hari dua setengah antaranya nilainya ia mengeluh secara lisan manajernya setuju angkanya tidak pernah diperbaiki pada tahun terbaca hanya 1 buka pilih 2 klik lihat garis waktu melihat berapa lama tiap tahapnya 3 satu latihan pengajuannya bisa diubah dihapus jadi tulis bahwa itu cari jeda bagian catat lamanya permintaannya mengeluarkan sebagian sama sekali 4 alasannya beserta buktinya siapa ditunggu sejak kapan nomor dokumennya kirim estafet ke pemutus atasan mendapat aktivitas bila berhak memutuskan aktivitasnya masuk semua 5 dari baca bandingkan diminta terlalu banyak kurangi sana menyetujui 6 isi catatan keputusan setujui tolak pengaju terkait kabar keputusannya sendiri produksi pembelian memegang ini awal disimpan periode dikunci ulang diam bulan dibuat periodenya terjadi penyebab dilakukan dijawab pemutusnya sedang tempat ingatkan layar kunci juga menyebut jumlah belum salah pengajuan minta menolaknya baru mengajukan sebab targetnya mungkin realistis tinjau jangan mengoreksi per setiap dokumen tanggal punya baik disetujui maupun ditolak mengetahui hasilnya"
   },
   {
    "id": "MGT-L4-01",
@@ -15255,7 +15255,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Gerbang untuk Order Pembelian di Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
     "Persetujuan ▸ Konfigurasi ▸ Gerbang Persetujuan",
@@ -15302,7 +15302,7 @@
     "automation_potential": "partial",
     "friction_refs": []
    },
-   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya 0 per dilihat kali berlaku sendiri disebut permintaan lain dinaikkan sesudah ordernya dihitung tetap setelah melewati ditolak disimpan mengajukannya lewat pada tertingginya barang dalamnya boleh disesuaikan jadi baca alasannya menyetujui ikut digabung sana mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah walaupun namanya daftar hanya diubah lama pengubahnya tercatat riwayat para dikabari terjadi penyebab dilakukan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu memutuskannya tiba keterangan kuning menaikkan harga barunya belum mengklik terlalu rendah panjang perpendek sering biasanya dibaca kapan riwayatnya perubahan 28 desember 2026 berhenti dicoba tanpa kedua"
+   "searchable_text": "mgt l4 04 pembelian di atas batas nilai wajib disetujui dulu order besar terlanjur dikonfirmasi sebelum manajemen melihat nilainya tentukan tunjuk penyetujunya lalu coba dipakai semua orang manajer direksi purchasing sourcing it digital markom persetujuan penyetuju konfigurasi kategori gerbang untuk ditinjau clickerp approvals purchase roles peran integrasi lintas modul diputuskan oleh dipasang administrator dijalankan sebagai pengaju saat awal pemakaian atau batasnya sudah tidak sesuai dengan belanja sekarang hasil akhir bisa bernilai dikirim ke pemasok baru mendengarnya membatalkannya berarti kehilangan uang muka dan ada yang tahu siapa mengizinkan 1 akun staf buat tepat klik konfirmasi pesannya menyebut diperlukan 2 turunkan jumlahnya sampai bawah lagi 3 naikkan itu simpan menawarkan ajukan kenaikan tutup buang perubahannya lihat beberapa bulan terakhir pilih menangkap bukan hampir semuanya sedikitnya dua berapa harus setuju buka tab approver isi orangnya minimum 4 baris kategorinya nominal gabungkan hari misalnya nyalakan aktif 5 satu atasnya memakai juga kecil sama 6 sebulan sekali periksa apakah jumlah harinya masih estafet umumkan kena menampilkan minta melihatnya dibandingkan adalah total termasuk pajaknya dijumlahkan bila diisi dalam rentang dinilai bersama permintaannya lainnya 0 per dilihat kali berlaku sendiri disebut permintaan lain dinaikkan sesudah ordernya dihitung tetap setelah melewati ditolak disimpan mengajukannya lewat boleh membetulkan ia mengurangi menurunkan harga mengeluarkan barang mengisi ikut berubah pembelinya dikabari menambah diatur pada tertingginya dalamnya disesuaikan jadi baca alasannya menyetujui digabung sana mata asing rupiah lebih naik membatalkan persetujuannya perlu diajukan turun sah walaupun namanya daftar hanya diubah lama pengubahnya tercatat riwayat para terjadi penyebab dilakukan menunggu berhari cuti penggantinya dari alihkan menurut panduan pengalihan help l2 01 membuat menyetujuinya aturannya memang begitu memutuskannya tiba keterangan kuning menaikkan barunya belum mengklik terlalu rendah panjang perpendek sering biasanya dibaca kapan riwayatnya perubahan 28 desember 2026 berhenti dicoba tanpa kedua"
   },
   {
    "id": "MGT-L4-05",
@@ -15430,7 +15430,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Bulan yang sudah berakhir di 2026 bisa dibuka di Periode dan Riwayat Hasil.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Kinerja ▸ Konfigurasi ▸ Periode",
     "Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi",
@@ -16110,7 +16110,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu pelamar berstatus Wawancara di Semua Aplikasi, lalu pay run untuk bulan yang belum pernah dibuat.",
-   "last_verified_at": "2026-12-30",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Perekrutan ▸ Lamaran ▸ Semua Aplikasi",
     "Karyawan ▸ Manajemen",
@@ -16252,7 +16252,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2026-12-31",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -16991,7 +16991,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Satu sales dengan beberapa kontak, peluang terbuka, penawaran, dan faktur yang belum lunas.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-01",
    "menu_paths": [
     "Karyawan ▸ Manajemen",
     "Kontak ▸ Kontak",

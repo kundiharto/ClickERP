@@ -33,7 +33,7 @@ Nilainya turun. Ia mengeluh secara lisan, manajernya setuju, tetapi angkanya tid
 
 **Direktur atau Manajer SDM**
 
-5. Buka pengajuannya dari aktivitas Anda, atau dari **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Baca alasannya dan bandingkan dengan garis waktu dokumennya.
+5. Buka pengajuannya dari aktivitas Anda, atau dari **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Baca alasannya dan bandingkan dengan garis waktu dokumennya. Bila waktu yang diminta terlalu banyak, kurangi angkanya di sana sebelum menyetujui.
 6. Isi catatan keputusan, lalu klik **Setujui** atau **Tolak**.
 
 > **Estafet ke karyawan:** pengaju dan karyawan terkait mendapat kabar keputusannya beserta catatan Anda.

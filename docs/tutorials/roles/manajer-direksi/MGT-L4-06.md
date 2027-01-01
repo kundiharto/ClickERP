@@ -27,7 +27,7 @@ required_permissions: [clickerp_performance.group_kpi_org]
 visibility: management_only
 status: verified
 sandbox_anchor: "Bulan yang sudah berakhir di 2026 bisa dibuka di Periode dan Riwayat Hasil."
-last_verified_at: "2026-12-31"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 8
 automation_potential: partial

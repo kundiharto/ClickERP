@@ -24,7 +24,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Kartu Absensi di halaman Kepegawaian Saya."
-last_verified_at: "2026-12-28"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 5
 automation_potential: none
@@ -65,7 +65,7 @@ Tutup tanpa menyimpan bila hanya berlatih.
 2. Pilih tanggalnya. Betulkan jam masuk atau keluarnya, lalu tulis alasannya.
 3. Klik **Ajukan**.
 4. **Atasan** membuka **Kepegawaian Saya**. Pengajuannya ada di kartu **Menunggu Keputusan Saya**.
-5. Bandingkan dengan jam yang tercatat, lalu klik **Setujui**. Untuk menolak, isi **Alasan Ditolak** lebih dulu, lalu klik **Tolak**.
+5. Bandingkan dengan jam yang tercatat, lalu klik **Setujui**. Jamnya sedikit keliru? Betulkan di layar itu, lalu klik **Setujui dengan Perubahan**. Untuk menolak, isi **Alasan Ditolak** lebih dulu, lalu klik **Tolak**.
 
 > **Estafet ke Penggajian:** begitu disetujui, jam di Absensi langsung berubah. Penggajian menghitung dari jam itu.
 

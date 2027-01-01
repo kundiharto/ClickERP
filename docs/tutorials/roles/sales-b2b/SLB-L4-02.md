@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_manager]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Daftar harga bawaan dan satu kategori produk."
-last_verified_at: "2026-12-30"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

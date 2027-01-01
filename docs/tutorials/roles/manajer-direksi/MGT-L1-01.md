@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Permintaan berstatus Terkirim di Persetujuan untuk Ditinjau. Kosong bila Anda bukan penyetujunya."
-last_verified_at: "2026-12-31"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial
@@ -63,7 +63,7 @@ Cukup sampai di sana. **Setujui** dan **Tolak** langsung berlaku pada dokumennya
 1. Buka **Pekerjaan Saya** dan pilih tab **Persetujuan**. Angkanya menunjukkan berapa yang menunggu Anda.
 2. Klik **Putuskan** pada baris paling atas.
 3. Klik **Buka Rekaman** dan periksa isinya: pihaknya, nilainya, dan alasannya.
-4. Kembali ke permintaannya, lalu klik **Setujui** atau **Tolak**.
+4. Kembali ke permintaannya, lalu klik **Setujui** atau **Tolak**. Setuju, tetapi angkanya kurang pas? Ubah angkanya di permintaan itu, lalu klik **Setujui dengan Perubahan**. Pengajunya dikabari, jadi tidak perlu ditolak dan diajukan ulang.
 5. Bila menolak, pilih atau tulis alasannya di jendela yang tampil, lalu klik **Tolak**. Pada pengajuan diskon dan syarat khusus, isi **Catatan Keputusan** dulu.
 
 > **Estafet ke Pengaju:** setelah disetujui, pengaju melanjutkan dokumennya sendiri. Pada order pembelian, tombol **Konfirmasi Order** baru bisa dipakai setelah keputusan Anda.

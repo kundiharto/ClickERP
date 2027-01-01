@@ -27,7 +27,7 @@ required_permissions: [hr_attendance.group_hr_attendance_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: null
-last_verified_at: "2026-12-29"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial

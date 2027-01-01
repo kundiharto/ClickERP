@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Kalender minggu ini milik Anda sendiri."
-last_verified_at: "2026-12-28"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 6
 automation_potential: none

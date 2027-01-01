@@ -35,6 +35,7 @@ Order bernilai besar sudah dikirim ke pemasok saat Direksi baru mendengarnya. Me
 - **Order kecil ke pemasok yang sama bisa dijumlahkan.** Bila jumlah harinya diisi, order yang dikonfirmasi dalam rentang itu dinilai bersama, dan permintaannya menyebut order lainnya. 0 berarti dinilai satu per satu.
 - **Yang sudah dilihat penyetuju tidak dinilai dua kali.** Itu berlaku untuk order yang disetujui sendiri dan yang disebut di permintaan order lain. Bila nilainya dinaikkan sesudah itu, ordernya dihitung lagi.
 - **Batasnya tetap berlaku setelah order dikonfirmasi.** Kenaikan yang melewati batas, atau melewati nilai yang disetujui, ditolak saat disimpan. Pembelian mengajukannya lewat **Ajukan Kenaikan**.
+- **Penyetuju boleh membetulkan ordernya.** Di tab **Yang Disetujui**, ia mengurangi jumlah, menurunkan harga, atau mengeluarkan barang dengan mengisi 0. Ordernya ikut berubah dan pembelinya dikabari. Apakah ia juga boleh menambah, diatur di tab **Approver** pada kategorinya.
 - **Yang disetujui pada kenaikan adalah nilai tertingginya.** Barang di dalamnya boleh disesuaikan sampai nilai itu, jadi baca alasannya sebelum menyetujui. Order lain yang ikut digabung disebut di sana.
 - **Mata uang asing dihitung ke rupiah lebih dulu.**
 - **Nilai yang naik sebelum dikonfirmasi membatalkan persetujuannya.** Order itu perlu diajukan lagi. Nilai yang turun tetap sah.

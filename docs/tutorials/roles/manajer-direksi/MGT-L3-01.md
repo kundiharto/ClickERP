@@ -23,7 +23,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: "Pekerjaan selesai yang dinilai terlambat di periode yang belum dikunci."
-last_verified_at: "2026-12-29"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
@@ -69,7 +69,7 @@ Nilainya turun. Ia mengeluh secara lisan, manajernya setuju, tetapi angkanya tid
 
 **Direktur atau Manajer SDM**
 
-5. Buka pengajuannya dari aktivitas Anda, atau dari **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Baca alasannya dan bandingkan dengan garis waktu dokumennya.
+5. Buka pengajuannya dari aktivitas Anda, atau dari **Kinerja ▸ Pekerjaan ▸ Klarifikasi dan Koreksi**. Baca alasannya dan bandingkan dengan garis waktu dokumennya. Bila waktu yang diminta terlalu banyak, kurangi angkanya di sana sebelum menyetujui.
 6. Isi catatan keputusan, lalu klik **Setujui** atau **Tolak**.
 
 > **Estafet ke karyawan:** pengaju dan karyawan terkait mendapat kabar keputusannya beserta catatan Anda.

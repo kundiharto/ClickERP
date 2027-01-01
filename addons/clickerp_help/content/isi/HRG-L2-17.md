@@ -23,7 +23,7 @@ Tiga puluh lamaran masuk ke WhatsApp. Dua minggu kemudian, ternyata anggarannya 
 
 1. **Atasan:** buka **Kinerja ▸ Tim ▸ Tambahan Orang ▸ Baru**. Isi jabatan, jumlah, dan alasannya, lalu klik **Ajukan**.
 
-> **Estafet ke pimpinan:** permintaannya diputuskan orang lain, bukan pengajunya. Setelah **Setujui**, target lowongannya bertambah.
+> **Estafet ke pimpinan:** permintaannya diputuskan orang lain, bukan pengajunya. Jumlah orang atau biayanya bisa ia kurangi sebelum menyetujui. Setelah **Setujui**, target lowongannya bertambah.
 
 2. **SDM:** buka **Perekrutan ▸ Berdasarkan Jabatan Kerja ▸ Baru**, atau buka jabatan yang sudah ada.
 3. Isi target, perekrut, departemen, dan **Para pewawancara**.

@@ -865,7 +865,7 @@
   }
  },
  "E2E-L2-01": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -1062,11 +1062,11 @@
    "addons/clickerp_hcm_recruit/models/applicant.py": "c6139f4b7894a8f9",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_sign/models/request.py": "6fe7d56d64504262",
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "E2E-L3-01": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "account.menu_action_account_payments_receivable": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran",
@@ -1345,7 +1345,7 @@
    "addons/clickerp_order_supply/models/need.py": "d2dbb60b1bcdd67b",
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
-   "addons/clickerp_sale_control/models/exception.py": "7562e68612f1dec4",
+   "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
    "docs/modul/penjualan-layanan.md": "cd85bb80576fac85"
   }
  },
@@ -2326,7 +2326,7 @@
   }
  },
  "E2E-L3-06": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -2492,7 +2492,7 @@
    "addons/clickerp_ownership/models/history.py": "43087f5d91528e73",
    "addons/clickerp_payroll/models/payslip_run.py": "10bd7140cf1936e2",
    "addons/clickerp_roles/models/hcm_bridge.py": "32bb28573a4354dd",
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "E2E-L4-01": {
@@ -3346,7 +3346,7 @@
   }
  },
  "FIN-L1-06": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "account.menu_board_journal_1": {
     "menu_path": "Keuangan & Akuntansi ▸ Dashboard",
@@ -3422,7 +3422,7 @@
   },
   "files": {
    "addons/clickerp_petty_cash/models/journal.py": "b81b5090b036ec6f",
-   "docs/modul/keuangan.md": "d4a186f777393856"
+   "docs/modul/keuangan.md": "e0023ce303cc2a3c"
   }
  },
  "FIN-L2-01": {
@@ -6158,7 +6158,7 @@
   }
  },
  "HRG-L1-05": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_hcm.menu_my_space": {
     "menu_path": "Kepegawaian Saya",
@@ -6228,7 +6228,7 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm_time/models/correction.py": "71115e73be704542",
+   "addons/clickerp_hcm_time/models/correction.py": "0a0e6789c5e1366d",
    "addons/clickerp_hcm_time/models/issue.py": "301c93132a892295",
    "addons/clickerp_hcm_time/models/my_space.py": "c5f613fcbb0ec231"
   }
@@ -6501,7 +6501,7 @@
   }
  },
  "HRG-L2-03": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_hcm.menu_my_space": {
     "menu_path": "Kepegawaian Saya",
@@ -6561,7 +6561,7 @@
    }
   },
   "files": {
-   "addons/clickerp_hcm_payroll/models/advance.py": "d9523d36a1a71c10"
+   "addons/clickerp_hcm_payroll/models/advance.py": "c82ac7c6caea5e9b"
   }
  },
  "HRG-L2-04": {
@@ -7277,7 +7277,7 @@
   }
  },
  "HRG-L2-15": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "hr.menu_hr_employee_payroll": {
     "menu_path": "Karyawan ▸ Manajemen",
@@ -7323,7 +7323,7 @@
   },
   "files": {
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4",
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "HRG-L2-16": {
@@ -7354,7 +7354,7 @@
   }
  },
  "HRG-L2-17": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_hcm_growth.menu_manpower": {
     "menu_path": "Kinerja ▸ Tim ▸ Tambahan Orang",
@@ -7417,11 +7417,11 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "HRG-L2-18": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "hr.menu_hr_employee_payroll": {
     "menu_path": "Karyawan ▸ Manajemen",
@@ -7472,7 +7472,7 @@
    }
   },
   "files": {
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "HRG-L3-01": {
@@ -7991,7 +7991,7 @@
   }
  },
  "HRG-L4-02": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_hcm.menu_policy": {
     "menu_path": "Karyawan ▸ Konfigurasi ▸ Kebijakan SDM",
@@ -8022,7 +8022,7 @@
   "files": {
    "addons/clickerp_hcm/models/policy.py": "9c519c18a36e7273",
    "addons/clickerp_hcm/views/policy_views.xml": "976ff3f5a855f606",
-   "addons/clickerp_hcm_time/views/policy_views.xml": "804dc2421225f5d8"
+   "addons/clickerp_hcm_time/views/policy_views.xml": "9977ef645f034a78"
   }
  },
  "HRG-L4-03": {
@@ -8230,7 +8230,7 @@
   }
  },
  "ITM-L1-02": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -8268,11 +8268,11 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "0eb1d1992b73ef12"
+   "docs/IZIN_DAN_PERAN.md": "def3742f83a84bc4"
   }
  },
  "ITM-L1-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2027-01-01",
   "screens": {
    "calendar.calendar_event_menu": {
     "menu_path": "Kalender ▸ Kalender",
@@ -8416,11 +8416,11 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "a29bcd5c961ac732"
+   "docs/modul/produktivitas.md": "54d4063ec3e25d9a"
   }
  },
  "ITM-L1-04": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2027-01-01",
   "screens": {
    "mail.main_menu_discuss": {
     "menu_path": "Diskusi ▸ Diskusi",
@@ -8510,7 +8510,7 @@
    }
   },
   "files": {
-   "docs/modul/produktivitas.md": "a29bcd5c961ac732"
+   "docs/modul/produktivitas.md": "54d4063ec3e25d9a"
   }
  },
  "ITM-L1-05": {
@@ -9188,7 +9188,7 @@
   }
  },
  "ITM-L2-03": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "0eb1d1992b73ef12"
+   "docs/IZIN_DAN_PERAN.md": "def3742f83a84bc4"
   }
  },
  "ITM-L2-04": {
@@ -10282,7 +10282,7 @@
   }
  },
  "ITM-L3-05": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -10320,7 +10320,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "151aca1d1e9983d2",
-   "addons/clickerp_roles/__manifest__.py": "2e4e8edbec3a33f3"
+   "addons/clickerp_roles/__manifest__.py": "eebc8e9fc16c921e"
   }
  },
  "ITM-L3-06": {
@@ -11267,7 +11267,7 @@
   }
  },
  "MGT-L1-01": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_approvals.menu_review": {
     "menu_path": "Persetujuan ▸ Manajer ▸ Persetujuan untuk Ditinjau",
@@ -11346,13 +11346,13 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/request.py": "1782470ea46f0b42",
-   "addons/clickerp_approvals/views/request_views.xml": "8b8115f88b5118b8",
+   "addons/clickerp_approvals/models/request.py": "152505e81eab47fc",
+   "addons/clickerp_approvals/views/request_views.xml": "9ec7a53d7ab6fd77",
    "addons/clickerp_project/models/my_work.py": "6257b6c2b7ab81af"
   }
  },
  "MGT-L2-01": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_approvals.menu_delegation": {
     "menu_path": "Persetujuan ▸ Persetujuan Saya ▸ Pengganti Penyetuju",
@@ -11426,14 +11426,14 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/category.py": "f0223ede07b19b6d",
+   "addons/clickerp_approvals/models/category.py": "ad3a00f898702cd4",
    "addons/clickerp_approvals/models/delegation.py": "c211dd9c0181b6d7",
-   "addons/clickerp_approvals/models/request.py": "1782470ea46f0b42",
+   "addons/clickerp_approvals/models/request.py": "152505e81eab47fc",
    "addons/clickerp_hcm_time/models/leave.py": "7c8e70acf11f52f4"
   }
  },
  "MGT-L3-01": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_performance.menu_my": {
     "menu_path": "Kinerja ▸ Kinerja Saya",
@@ -11501,8 +11501,8 @@
    }
   },
   "files": {
-   "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
-   "docs/modul/sdm.md": "b23b822ac3a10049"
+   "addons/clickerp_performance/models/adjustment.py": "7eef4d29de68438e",
+   "docs/modul/sdm.md": "890e6c317a835907"
   }
  },
  "MGT-L4-01": {
@@ -11762,7 +11762,7 @@
   }
  },
  "MGT-L4-04": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_approvals.menu_category": {
     "menu_path": "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",
@@ -11847,8 +11847,8 @@
    }
   },
   "files": {
-   "addons/clickerp_approvals/models/gate.py": "0baf5e9ced65430f",
-   "addons/clickerp_approvals/views/category_views.xml": "855cdab36ba5c52c",
+   "addons/clickerp_approvals/models/gate.py": "b14f5ef588282102",
+   "addons/clickerp_approvals/views/category_views.xml": "bd39d40fcb614f99",
    "addons/clickerp_roles/models/purchase_raise.py": "f85e76356c029cbb"
   }
  },
@@ -11951,7 +11951,7 @@
   }
  },
  "MGT-L4-06": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_performance.menu_config_period": {
     "menu_path": "Kinerja ▸ Konfigurasi ▸ Periode",
@@ -12037,7 +12037,7 @@
    }
   },
   "files": {
-   "addons/clickerp_performance/models/adjustment.py": "3184bc1af94e49be",
+   "addons/clickerp_performance/models/adjustment.py": "7eef4d29de68438e",
    "addons/clickerp_performance/models/scorecard.py": "a32c5d5b1828ce3c",
    "addons/clickerp_performance/views/kpi_views.xml": "b61103c094e107af"
   }
@@ -14428,7 +14428,7 @@
   }
  },
  "SLB-L1-02": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_pi_inquiry.menu_pi_workspace": {
     "menu_path": "Produk Intelijen ▸ Inquiry ▸ Ruang Kerja Inquiry",
@@ -14514,7 +14514,7 @@
   "files": {
    "addons/clickerp_pi_inquiry/models/line.py": "9b1b281275dc3dcc",
    "addons/clickerp_pi_inquiry/models/quote.py": "18f9b123ddc6bde9",
-   "addons/clickerp_pi_pricing/models/quote.py": "d7f447cc760bb8f9"
+   "addons/clickerp_pi_pricing/models/quote.py": "61dbfc180514e578"
   }
  },
  "SLB-L1-03": {
@@ -14910,7 +14910,7 @@
   }
  },
  "SLB-L2-02": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -14987,12 +14987,12 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/control.py": "3e75513d66b38f2e",
-   "addons/clickerp_sale_control/models/exception.py": "7562e68612f1dec4",
+   "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
    "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L2-03": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -15068,13 +15068,13 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/exception.py": "7562e68612f1dec4",
+   "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
    "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
    "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L2-04": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-01",
   "screens": {
    "clickerp_quotation.menu_discount": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Diskon",
@@ -15151,7 +15151,7 @@
   },
   "files": {
    "addons/clickerp_quotation/models/composer.py": "376fb64d43a0e368",
-   "addons/clickerp_quotation/models/discount.py": "20384d30271a1734",
+   "addons/clickerp_quotation/models/discount.py": "ca24c4537cc4b1b1",
    "addons/clickerp_quotation/models/discount_wizard.py": "22934a438c5250dd"
   }
  },
@@ -15878,7 +15878,7 @@
   }
  },
  "SLB-L4-02": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-01",
   "screens": {
    "sale.menu_product_pricelist_main": {
     "menu_path": "Penjualan ▸ Produk ▸ Daftar Harga",
@@ -15931,7 +15931,7 @@
    }
   },
   "files": {
-   "docs/product-intelligence-pricing.md": "732aa8b50c4b3c2a"
+   "docs/product-intelligence-pricing.md": "abe94da1dbcc9c2d"
   }
  },
  "SLP-L1-01": {

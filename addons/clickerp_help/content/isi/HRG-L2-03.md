@@ -25,7 +25,7 @@ Tutup tanpa menyimpan bila hanya berlatih.
 
 1. **Karyawan** mengklik **Ajukan Kasbon**, mengisi jumlah, keperluan, dan lama cicilan, lalu mengklik **Ajukan**.
 2. **Penyetuju** membuka kasbonnya dari pemberitahuan. Pita kuning menyebut bila kontraknya habis sebelum lunas atau jatahnya terlampaui.
-3. Klik **Setujui**. Untuk menolak, isi **Alasan Ditolak**, lalu klik **Tolak**.
+3. Klik **Setujui**. Ingin memberi lebih sedikit? Ganti **Jumlah** atau lama cicilannya, lalu klik **Setujui dengan Perubahan**. Untuk menolak, isi **Alasan Ditolak**, lalu klik **Tolak**.
 4. **Keuangan** mengklik **Bayarkan**, memeriksa pembayarannya, lalu mengklik **Konfirmasi**.
 5. **Petugas gaji** cukup menghitung pay run. Cicilannya sudah ada di slip.
 

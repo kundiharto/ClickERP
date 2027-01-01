@@ -328,7 +328,7 @@
   {
    "module": "clickerp_approvals",
    "file": "addons/clickerp_approvals/models/request.py",
-   "line": 379,
+   "line": 384,
    "surface_type": "UserError",
    "current_text": "Atasan %s belum diisi atau akunnya sudah tidak aktif, padahal kategori ini wajib disetujui atasan. Isi di data karyawannya, lalu kirim lagi.",
    "target_menu_label": "Karyawan ▸ Manajemen",
@@ -341,7 +341,7 @@
   {
    "module": "clickerp_approvals",
    "file": "addons/clickerp_approvals/models/request.py",
-   "line": 387,
+   "line": 392,
    "surface_type": "UserError",
    "current_text": "%(who)s sudah tidak aktif dan belum ada penggantinya. Ganti di kategori persetujuan “%(category)s”, lalu kirim lagi. , name",
    "target_menu_label": "Persetujuan ▸ Konfigurasi ▸ Kategori Persetujuan",

@@ -24,7 +24,7 @@ Bulan pertama gajinya terpotong. Pelanggannya mengirim pertanyaan ke emailnya, d
 1. Karyawan mengajukan dari **Kepegawaian Saya**, atau SDM membuatkannya. Pilih **Cuti Hamil Ibu** untuk melahirkan, atau **Sakit** untuk sakit panjang.
 2. Isi seluruh rentang tanggalnya sekaligus, lalu lampirkan surat dokternya. Bila suratnya menyusul, aplikasi yang mengingatkan.
 3. Isi **Pengganti Persetujuan** di pengajuannya bila orangnya juga menyetujui pekerjaan orang lain. Untuk itu ada [panduan mengalihkan keputusan](/help/MGT-L2-01).
-4. SDM memeriksa jenis dan tanggalnya, lalu menyetujui. Cuti melahirkan cukup disetujui SDM. Sakit juga menunggu atasannya.
+4. SDM memeriksa jenis dan tanggalnya, lalu menyetujui. Bila tanggalnya dibetulkan SDM, cutinya berlaku setelah karyawan mengklik **Terima Perubahan**. Cuti melahirkan cukup disetujui SDM. Sakit juga menunggu atasannya.
 
 > **Estafet ke atasan:** sebutkan tanggal perkiraan masuk kembali, dan minta daftar pekerjaan yang harus dipindahkan minggu ini.
 

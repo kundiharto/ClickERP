@@ -23,7 +23,7 @@ required_permissions: [clickerp_pi_core.group_pi_sales]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Pelanggan perusahaan mana pun yang sudah ada di Kontak, dan satu produk yang kelayakannya Siap Ditawarkan."
-last_verified_at: "2026-12-29"
+last_verified_at: "2027-01-01"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial
