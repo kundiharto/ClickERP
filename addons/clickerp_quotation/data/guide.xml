@@ -119,7 +119,7 @@ Untuk mengubah angkanya, klik “Tarik Pengajuan”, lalu ajukan lagi dari penaw
         <field name="title">Unggah logo untuk kepala surat</field>
         <field name="body">Logo dan isi halaman ini dipakai semua penawaran, siapa pun salesperson-nya.</field>
         <field name="steps">Unggah Logo Atas dan Logo Bawah (PNG lebar).
-Isi Remarks, rekening, dan General Conditions.
+Isi Catatan, rekening, serta Syarat dan Ketentuan. Label suratnya mengikuti bahasa pelanggan.
 Klik “Lihat Contoh PDF” untuk memeriksa hasilnya.</field>
         <field name="highlight_buttons">action_preview</field>
         <field name="reader_title">Kepala surat belum memakai logo</field>

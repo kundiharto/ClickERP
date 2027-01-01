@@ -8,11 +8,15 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `10.37 WIB` · **Surat penawaran mengikuti bahasa pelanggan.** Judul, label, tanggal, dan terbilangnya berbahasa Indonesia, atau Inggris untuk pelanggan asing. Sales tidak memilih apa pun. Syarat dan Ketentuan serta Catatan punya isian Inggris sendiri. [Panduan](docs/modul/penjualan-layanan.md#penawaran)
 - `00.36 WIB` · **Profil perusahaan: isi pengaturan sekaligus dari satu berkas.** Perubahannya tampil dulu sebagai sekarang dan menjadi, lalu diterapkan per bagian dengan hak Anda sendiri. Setiap bagian bisa dikembalikan. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
 - `00.36 WIB` · **Pengaturan yang sudah jadi bisa disimpan sebagai profil.** Tanpa logo, kata sandi, dan penggajian. Ada juga contoh untuk distributor alat ukur. [Panduan](docs/modul/fondasi.md#profil-perusahaan)
 
 **Perbaikan**
 
+- `10.37 WIB` · **Judul email penawaran berbahasa Indonesia.** Misalnya "Penawaran S00012 dari PT Contoh", sebelumnya masih memuat kata "Quotation". Judul yang sudah Anda ubah sendiri tetap.
+- `10.37 WIB` · **Email Ringkasan Berkala sepenuhnya beridentitas ClickERP dan perusahaan Anda.** Promosi aplikasi ponsel, gambar dari server luar, dan tips bawaannya dihilangkan. [Panduan](docs/modul/fondasi.md#merek-dan-tema)
+- `10.37 WIB` · **Ikon dan warna ClickERP tampil saat aplikasinya dipasang di ponsel.** Berlaku juga di halaman saat internet terputus. [Panduan](docs/modul/fondasi.md#merek-dan-tema)
 - `00.36 WIB` · **Pemandu Persiapan menghitung pelanggan tanpa NPWP.** Sebelumnya hanya yang ber-NPWP.
 
 ## 31 Desember 2026

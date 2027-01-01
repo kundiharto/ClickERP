@@ -18,6 +18,7 @@
                         <group string="Kepala Surat">
                             <field name="logo" widget="image" options="{'size': [260, 80]}"/>
                             <field name="tagline" placeholder="Slogan perusahaan"/>
+                            <field name="language"/>
                         </group>
                         <group string="Nomor Penawaran">
                             <field name="number_format" placeholder="Q.{nomor}/QUO/{bulan}/{tahun}"/>
@@ -39,13 +40,16 @@
                                 <field name="remark_ids">
                                     <list editable="bottom">
                                         <field name="sequence" widget="handle"/>
-                                        <field name="name" placeholder="Payment Term"/>
+                                        <field name="name" placeholder="Pengiriman"/>
                                         <field name="text"/>
+                                        <field name="name_en" placeholder="Delivery" optional="hide"/>
+                                        <field name="text_en" optional="hide"/>
                                     </list>
                                 </field>
                                 <field name="bank_heading" placeholder="PT Contoh KCU Kota a/n:"/>
                                 <field name="bank_lines" placeholder="Satu rekening per baris"/>
                                 <field name="general_conditions" placeholder="Satu ketentuan per baris"/>
+                                <field name="general_conditions_en" placeholder="Satu ketentuan per baris" invisible="language == 'id'"/>
                             </group>
                         </page>
                         <page string="Kaki Halaman" name="footer">

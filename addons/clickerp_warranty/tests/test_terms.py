@@ -53,6 +53,7 @@ class TestWarrantyTerms(WarrantyCommon):
 
     def test_quotation_is_unchanged_until_switched_on(self):
         order = self.quotation(self.device, self.plain)
+        order.partner_id.lang = 'id_ID'
         self.assertNotIn('Ketentuan Garansi', str(self.printed(order)))
         self.policy.quote_terms = 'short'
         page = str(self.printed(order))
@@ -61,6 +62,12 @@ class TestWarrantyTerms(WarrantyCommon):
         self.policy.quote_terms = 'full'
         self.assertIn('Cacat produksi', str(self.printed(order)))
         self.assertEqual(len(order._quotation_data()['warranty_terms']), 1, 'ketentuan yang sama ditulis sekali')
+        order.partner_id.lang = 'en_US'
+        page = str(self.printed(order))
+        for label in ('Warranty Terms', 'Covered', 'Not covered'):
+            self.assertIn(label, page)
+        self.assertNotIn('Ketentuan Garansi', page)
+        self.assertNotIn('ditanggung', page.lower())
         order.order_line.quote_warranty = False
         self.assertFalse(order._quotation_data()['warranty_terms'], 'barang tanpa garansi tidak dicetak ketentuannya')
 

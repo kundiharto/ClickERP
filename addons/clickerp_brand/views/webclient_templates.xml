@@ -7,6 +7,16 @@
         </xpath>
     </template>
 
+    <!-- Ikon dan warna saat dipasang di layar utama ponsel; manifestnya di controllers/webmanifest.py -->
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="content">#6552c8</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute name="href">/clickerp_brand/static/img/ikon-ios-180x180.png</attribute>
+        </xpath>
+    </template>
+
     <!-- "Powered by Odoo" di halaman portal/publik -->
     <template id="brand_promotion_message" inherit_id="web.brand_promotion_message">
         <xpath expr="//t[@t-set='odoo_logo']" position="replace">

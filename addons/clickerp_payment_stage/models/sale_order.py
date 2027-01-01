@@ -33,6 +33,12 @@ class SaleOrder(models.Model):
         name = {'order': self.env._('saat pesanan dikonfirmasi'), 'ready': self.env._('saat barang siap'), 'ship': self.env._('sebelum barang dikirim')}.get(event, name)
         return self.env._('%(share)s %(when)s, tempo %(days)s hari', share=percent(share), when=name, days=days) if days else f'{percent(share)} {name}'
 
+    @api.model
+    def _stage_label_english(self, event, share, days):
+        """Untuk surat berbahasa Inggris; teks di layar tetap lewat `_stage_label`."""
+        when = {'order': 'on order confirmation', 'ready': 'when the goods are ready', 'ship': 'before shipping', 'delivered': 'after delivery', 'handover': 'after the handover report'}[event]
+        return f'{percent(share)} {when}' + (f', due in {days} day{"" if days == 1 else "s"}' if days else '')
+
     def _stage_plan(self):
         """Rencana tahap menurut termin dan DP yang sekarang; kosong bila terminnya tidak bertahap."""
         self.ensure_one()
@@ -265,8 +271,11 @@ class SaleOrder(models.Model):
     # ------------------------------------------------------------------ surat penawaran
     def _quotation_data(self, proforma=False):
         data, order = super()._quotation_data(proforma=proforma), self.sudo()
+        english = data['lang'] == 'en'
         if order.pay_stage_plan and not data['payment_note']:
-            data['payment_note'] = order.pay_stage_plan[:1].upper() + order.pay_stage_plan[1:]
+            plan = '; '.join(order._stage_label_english(*row) for row in order._stage_plan()) if english else order.pay_stage_plan
+            data['payment_note'] = plan[:1].upper() + plan[1:]
         if self._lead_from_dp() and any('indent' in (line.quote_stock_status or '').lower() for line in order.order_line):
-            data['remarks'] = [*data['remarks'], ('Lead Time', [self.env._('Hari indent dihitung sejak uang muka diterima.')])]
+            data['remarks'] = [*data['remarks'], ('Lead Time', ['Indent days are counted from the receipt of the down payment.']) if english else
+                               ('Waktu Tunggu', ['Hari indent dihitung sejak uang muka diterima.'])]
         return data

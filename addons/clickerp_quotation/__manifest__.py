@@ -16,6 +16,7 @@
         'views/profile_views.xml',
         'views/brochure_views.xml',
         'data/discount_data.xml',
+        'data/letter_data.xml',
         'views/discount_views.xml',
         'views/version_views.xml',
         'views/portal_templates.xml',

@@ -101,7 +101,10 @@ class TestReminder(StageCase):
     def test_12_told_on_the_quotation(self):
         self.control.lead_from = 'dp'
         order = self.staged(confirm=False)
-        self.assertIn('Lead Time', [name for name, _lines in order._quotation_data()['remarks']])
+        order.partner_id.lang = 'id_ID'
+        self.assertIn(('Waktu Tunggu', ['Hari indent dihitung sejak uang muka diterima.']), order._quotation_data()['remarks'])
+        order.partner_id.lang = 'en_US'
+        self.assertIn(('Lead Time', ['Indent days are counted from the receipt of the down payment.']), order._quotation_data()['remarks'])
         order.write({'payment_term_id': False, 'prepayment_percent': 0})
         self.assertNotIn('Lead Time', [name for name, _lines in order._quotation_data()['remarks']])
 
