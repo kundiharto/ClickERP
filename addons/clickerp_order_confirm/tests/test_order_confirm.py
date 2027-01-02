@@ -555,3 +555,20 @@ class TestExpeditionInWarehouse(ConfirmSetup, WaCase):
         self.assertEqual(picking.do_print_picking()['report_name'], 'stock.report_deliveryslip')
         receipt = self.env['stock.picking'].create({'picking_type_id': self.env['stock.picking.type'].search([('code', '=', 'incoming'), ('company_id', '=', self.company.id)], limit=1).id})
         self.assertEqual(receipt.do_print_picking()['report_name'], 'stock.report_picking')
+
+    def test_the_courier_list_is_kept_by_managers(self):
+        Courier = self.env['clickerp.expedition']
+        for user in (self.sales_a, self.keu):
+            with self.assertRaises(AccessError):
+                Courier.with_user(user).create({'name': 'Kurir Karangan'})
+        self.assertTrue(Courier.with_user(self.manager).create({'name': 'Kurir Resmi Uji'}))
+
+    def test_known_couriers_get_their_code(self):
+        guess = self.env['clickerp.expedition']._guess
+        for name, expected in {
+                'JNE - Oke': ('courier', 'jne', 'OKE'), 'JNE - COD': ('courier', 'jne', False), 'Lion Parcel': ('courier', 'lion', False), 'TIKI': ('courier', 'tiki', False), 'JNT - CARGO': ('courier', 'jnt', 'CARGO'), 'Sicepat Ekspres': ('courier', 'sicepat', False), 'UPS Express': ('courier', 'ups', False),
+                'POS INDONESIA': ('courier', 'pos', False), 'KAI-LOGISTIK': ('courier', 'kai', False), 'Antaraja': ('courier', 'anteraja', False), 'Cargo (Sea Freight)': ('cargo', False, False), 'pick up': ('pickup', False, False),
+                'COD': ('other', False, False), 'Postur Uji': ('courier', False, False)}.items():
+            self.assertEqual(guess(name), expected, name)
+        mine = self.env['clickerp.expedition'].create({'name': 'JNE - Uji', 'code': 'jne_khusus'})
+        self.assertEqual((mine.code, mine.service), ('jne_khusus', 'UJI'), 'yang diisi orang tidak diganti')

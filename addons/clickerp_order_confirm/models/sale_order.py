@@ -292,9 +292,8 @@ class SaleOrder(models.Model):
         notes = [_('sudah termasuk biaya kirim')] if shipping else []
         notes.append(_('sudah termasuk pajak') if order.currency_id.compare_amounts(order.amount_tax, 0) > 0 else _('non-PPN'))
         address = order.partner_shipping_id or order.partner_id
-        city = ' '.join(filter(None, (address.city, address.state_id.name, address.zip)))
         head = [address.commercial_partner_id.name, address.name if address.name != address.commercial_partner_id.name else '']
-        where = [address.street, address.street2, city, _('Telp. %s', address.phone) if address.phone else '']
+        where = [address._display_address(without_name=True), _('Telp. %s', address.phone) if address.phone else '']
         return {
             'salam': greeting, 'rincian': '\n'.join(rows), 'ekspedisi': order.expedition_id.name or '',
             'total_lengkap': f"{format_amount(self.env, order.amount_total, order.currency_id)} ({_(' dan ').join(notes)})".replace('\xa0', ' '),

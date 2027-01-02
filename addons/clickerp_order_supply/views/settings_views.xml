@@ -54,5 +54,6 @@
         <field name="code">action = model.action_open()</field>
         <field name="group_ids" eval="[(6, 0, [ref('clickerp_roles.role_admin')])]"/>
     </record>
+    <menuitem id="menu_expedition_buy" name="Kurir dan Ekspedisi" parent="purchase.menu_purchase_config" action="clickerp_order_confirm.action_expedition" sequence="14" groups="purchase.group_purchase_manager"/>
     <menuitem id="menu_supply_backfill" name="Kaitkan PO Berjalan" parent="purchase.menu_purchase_config" action="server_supply_backfill" sequence="90" groups="clickerp_roles.role_admin"/>
 </odoo>

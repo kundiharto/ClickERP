@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Satu format alamat dan daftar kurir
+
+- **Cetakan:** `res.partner._display_address` memakai format mesin alamat (`clickerp_address` 20.0.0.3.0). Penawaran, order pembelian, konfirmasi order, katalog, dan layanan lapangan tidak lagi merakit alamatnya sendiri.
+- **Isian:** asal barang pemasok (`clickerp_order_supply` 20.0.0.5.0) memakai isian alamat yang sama; kota di Inquiry dan proyek dipilih dari daftar kota, dan nama tempat di luar daftar tetap bisa diketik.
+- **Data lama:** alamat asal yang dulu satu teks dipindahkan. Pada migrasi yang sedang berjalan, bagian-bagiannya dibaca lagi dari data aslinya; yang sudah diubah orang tidak ditimpa.
+- **Kurir:** `clickerp.expedition` punya jenis, kode, dan layanan. Hanya Manajer Penjualan, Manajer Pembelian, dan Administrator yang mengubah daftarnya.
+- **Belum selesai:** alamat yang diisi pelanggan di portal masih memakai formulir bawaan. Sambungan cek ongkir belum ada.
+- **Pemasangan:** `git pull`, lalu `./tools/perbarui.sh`.
+
 # PR_TERAKHIR — Syarat khusus dari pimpinan
 
 - **Sebabnya:** pemohon syarat khusus (termin, DP, minimum, tunggakan, batas kredit) dulu tidak pernah boleh memutuskan sendiri, jadi pengajuan pimpinan jatuh ke bawahannya yang juga penyetuju. Diskon sudah mengikuti jenjang jabatan.

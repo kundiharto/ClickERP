@@ -342,10 +342,7 @@ class AddressService(models.AbstractModel):
                 or addrs.filtered(lambda a: a.type == 'contact' and a.is_default)[:1] or addrs[:1])
         if pick:
             return self.snapshot_dict_from_address(pick, role)
-        vals = {'street': partner.street, 'street2': partner.street2, 'zip': partner.zip, 'city': partner.city,
-                'city_id': partner.city_id.id, 'state_id': partner.state_id.id, 'country_id': partner.country_id.id,
-                'rt': partner.clickerp_rt, 'rw': partner.clickerp_rw, 'district_id': partner.clickerp_district_id.id,
-                'subdistrict_id': partner.clickerp_subdistrict_id.id}
+        vals = partner._clickerp_address_vals()
         return {'role': role or address_type, 'partner_id': partner.id, 'partner_name': partner.display_name, 'address_id': False,
                 'type': address_type, 'street': partner.street or '', 'street2': partner.street2 or '', 'rt': partner.clickerp_rt or '',
                 'rw': partner.clickerp_rw or '', 'subdistrict': partner.clickerp_subdistrict_id.name or '',

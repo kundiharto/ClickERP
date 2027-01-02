@@ -107,14 +107,12 @@ class SaleOrder(models.Model):
         partner = order.partner_invoice_id or order.partner_id
         contact = order.partner_id if order.partner_id.parent_id else partner
         contact_name = contact.name if contact.parent_id and contact.type in ('contact', 'other') and not contact.is_company else ''
-        city = ' '.join(filter(None, (partner.city, partner.state_id.name, partner.zip)))
         lines = order._get_order_lines_to_report()
         products = lines.filtered(lambda l: not l.display_type)
         currency = order.currency_id
         rupiah = currency.name == 'IDR'
         day = lambda value: letter_date(value, lang)
-        address = split_lines(layout.footer_address) or [t for t in (
-            company.street, company.street2, ' '.join(filter(None, (company.city, company.state_id.name, company.zip))), company.country_id.name) if t]
+        address = split_lines(layout.footer_address) or split_lines(company.partner_id._display_address(without_name=True))
         return {
             'lang': lang, 't': words, 'title': words['proforma' if proforma else 'quote' if quoting else 'order'],
             'date_label': words['quote_date' if quoting else 'order_date'], 'number_label': words['quote_number' if quoting else 'order_number'],
@@ -122,7 +120,7 @@ class SaleOrder(models.Model):
             'valid_until': day(order.validity_date) if quoting else '',
             'logo': layout.logo or company.logo, 'tagline': layout.tagline or '',
             'partner_name': partner.commercial_partner_id.name or partner.name, 'contact_name': contact_name,
-            'partner_address': [t for t in (partner.street, partner.street2, city, partner.country_id.name) if t],
+            'partner_address': split_lines(partner._display_address(without_name=True)),
             'partner_phone': contact.phone or partner.phone or '',
             'sales': self.env['clickerp.sales.profile']._identity(order.user_id, company),
             'lines': lines, 'symbol': currency.symbol, 'digits': currency.decimal_places if not rupiah else 2,

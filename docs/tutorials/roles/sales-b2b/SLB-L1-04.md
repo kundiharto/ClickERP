@@ -24,7 +24,7 @@ required_permissions: [sales_team.group_sale_salesman, account.group_account_inv
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran Terkirim milik sendiri. Pengaturan Konfirmasi Order menyala untuk semua pesanan."
-last_verified_at: "2026-12-30"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 7
 automation_potential: partial
@@ -98,6 +98,7 @@ Jangan klik **Kirim** di jendela konfirmasi. Pesannya bisa benar-benar terkirim 
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
+| Kurir yang diminta tidak ada di pilihan **Ekspedisi** | Daftarnya dijaga supaya namanya seragam | Minta Manajer Penjualan menambahkannya di **Konfigurasi ▸ Kurir dan Ekspedisi** |
 | Petugas tidak bisa memilih WhatsApp | Akunnya belum dipasangkan dengan nomor WhatsApp | Pakai email atau **Disampaikan sendiri**, lalu hubungi Pengelola WhatsApp |
 | Email tidak bisa dipilih | Email pelanggan kosong atau salah tulis | Lengkapi di kontaknya, lalu buka jendelanya lagi |
 | "Konfirmasi Order untuk pesanan ini sudah diminta" | Tombolnya sudah pernah diklik | Tunggu petugas, atau hubungi langsung |

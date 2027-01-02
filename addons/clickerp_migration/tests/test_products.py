@@ -169,7 +169,7 @@ class TestProducts(MigrationCase):
         with self.source():
             mine = self.loaded()
             price, local = self.here(mine, 1, 'supplier'), self.here(mine, 2, 'supplier')
-            self.assertEqual((price.ship_cost, price.ship_currency_id.name, price.ship_by_id.name, price.origin_country_id.code, price.origin_address), (120, 'THB', 'DHL Uji', 'ID', 'Jalan Satu 5\nGuangzhou 510000'))
+            self.assertEqual((price.ship_cost, price.ship_currency_id.name, price.ship_by_id.name, price.origin_country_id.code, price.origin_street, price.origin_city, price.origin_zip), (120, 'THB', 'DHL Uji', 'ID', 'Jalan Satu 5', 'Guangzhou', '510000'))
             self.assertEqual((price.warranty_label, price.replace_period, price.buy_note), ('servis 12 bulan', 0, 'Minimal dua unit'), 'garansi ganti yang tidak dicentang tidak ada')
             self.assertEqual((local.ship_cost, local.ship_currency_id, local.ship_by_id), (50000, self.company.currency_id, price.ship_by_id), 'ongkir lokal dalam rupiah, dan kurirnya tidak kembar')
             self.assertEqual([(proof.name, proof.mimetype, proof.file.content) for proof in price.evidence_ids], [('Bukti penawaran 1.png', 'image/png', base64.b64decode(PIXEL)), ('daftar harga.pdf', 'application/pdf', b'%PDF')])

@@ -41,6 +41,7 @@ export class AddressInput extends Component {
         ...standardFieldProps,
         map: t.object().optional({}),
         partial: t.boolean().optional(false),
+        cityOnly: t.boolean().optional(false),
     });
 
     setup() {
@@ -53,9 +54,11 @@ export class AddressInput extends Component {
             open: "", query: "", hits: [],
         });
         onWillStart(async () => {
-            this.state.countries = await loadCountries(this.orm);
-            await this.loadConfig();
-            await this.refreshPreview();
+            this.state.countries = this.props.cityOnly ? [] : await loadCountries(this.orm);
+            if (!this.props.cityOnly) {
+                await this.loadConfig();
+                await this.refreshPreview();
+            }
         });
     }
 
@@ -106,6 +109,7 @@ export class AddressInput extends Component {
         return (this.state.cfg && this.state.cfg.labels) || { state: "Provinsi", city: "Kota", district: "Kecamatan", subdistrict: "Kelurahan", zip: "Kode Pos" };
     }
     get levels() {
+        if (this.props.cityOnly) { return [{ key: "city", label: "", idKey: "city_id", textKey: "city" }]; }
         const cfg = this.state.cfg || {};
         return LEVELS.filter((lv) => {
             if (lv === "district") {
@@ -150,7 +154,7 @@ export class AddressInput extends Component {
         return lv.key === "city" ? this.val("city") : (this.state.manual[lv.key] || (this.has(lv.textKey) ? this.val(lv.textKey) : ""));
     }
     isManual(lv) {
-        return !this.m2o(lv.idKey) && Boolean(this.displayOf(lv));
+        return !this.props.cityOnly && !this.m2o(lv.idKey) && Boolean(this.displayOf(lv));
     }
     onFocusLevel(lv) {
         this.state.open = lv.key;
@@ -171,7 +175,11 @@ export class AddressInput extends Component {
         }
     }
     onBlurLevel(lv) {
-        setTimeout(() => { if (this.state.open === lv.key) { this.state.open = ""; } }, 180);
+        setTimeout(() => {
+            if (this.state.open !== lv.key) { return; }
+            if (this.props.cityOnly && this.state.query.trim()) { this.fillManual(lv); return; }     // yang diketik tidak hilang walau tidak dipilih dari daftar
+            this.state.open = "";
+        }, 180);
     }
     async pick(lv, hit) {
         const vals = { [lv.idKey]: { id: hit.id, display_name: hit.name } };
@@ -243,6 +251,7 @@ export class AddressInput extends Component {
     }
     scheduleRefresh() {
         clearTimeout(this.timer);
+        if (this.props.cityOnly) { return; }
         this.timer = setTimeout(() => this.refreshPreview(true), 400);
     }
     async refreshPreview(writeStatus = false) {
@@ -274,7 +283,7 @@ export class AddressInput extends Component {
     get statusClass() { return STATUS_CLASS[this.status] || "text-bg-light border"; }
     get previewText() { return this.state.preview || ""; }
     get readonlyText() {
-        return this.state.preview || this.val("street") || "";
+        return this.props.cityOnly ? this.val("city") : this.state.preview || this.val("street") || "";
     }
 
     // ----------------------------------------------------------------- Smart Paste
@@ -393,6 +402,6 @@ export const addressInputField = {
             status: "selection", raw: "text" };
         return Object.entries(types).filter(([k]) => map[k]).map(([k, type]) => ({ name: map[k], type }));
     },
-    extractProps: ({ options }) => ({ map: options.map || {}, partial: Boolean(options.partial) }),
+    extractProps: ({ options }) => ({ map: options.map || {}, partial: Boolean(options.partial), cityOnly: Boolean(options.city_only) }),
 };
 registry.category("fields").add("clickerp_address_input", addressInputField);

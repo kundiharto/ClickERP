@@ -24,7 +24,7 @@ class CatalogPdf(models.Model):
         """Nama, alamat, kontak, logo, dan warna di PDF. Modul Penawaran menggantinya dengan Format Penawaran, supaya sama dengan surat penawarannya."""
         self.ensure_one()
         company = self.company_id.sudo()
-        address = [text for text in (company.street, company.street2, ' '.join(filter(None, (company.city, company.state_id.name, company.zip))), company.country_id.name) if text]
+        address = [text for text in company.partner_id._display_address(without_name=True).split('\n') if text]
         return {'name': company.name or '', 'tagline': '', 'address': address, 'contacts': [text for text in (company.phone, company.email, company.website) if text],
                 'logo': company.logo.content if company.logo and not company.uses_default_logo else b'', 'color': company.primary_color or ''}
 

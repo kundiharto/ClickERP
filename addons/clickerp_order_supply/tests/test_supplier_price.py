@@ -41,8 +41,8 @@ class TestSupplierPrice(SupplyCase):
         with Form(self.price.with_user(self.supply)) as form:
             form.ship_cost = 150
             form.ship_by_id = self.env['clickerp.expedition'].create({'name': 'Kurir Uji Pemasok'})
-            form.origin_country_id = self.env.ref('base.cn')
             form.service_period = 12
+        self.price.with_user(self.supply).write({'origin_street': 'Jalan Uji 1', 'origin_country_id': self.env.ref('base.cn').id})
         self.price.with_user(self.supply).evidence_ids = [(0, 0, {'name': 'daftar.png', 'mimetype': 'image/png', 'file': BinaryBytes(PIXEL, 'daftar.png')})]
         self.assertEqual((self.price.ship_cost, self.price.ship_by_id.name, self.price.evidence_count), (150, 'Kurir Uji Pemasok', 1))
 

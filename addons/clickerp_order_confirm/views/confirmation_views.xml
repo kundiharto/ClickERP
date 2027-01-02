@@ -89,24 +89,27 @@
         <field name="name">clickerp.expedition.list</field>
         <field name="model">clickerp.expedition</field>
         <field name="arch" type="xml">
-            <list string="Ekspedisi" editable="bottom">
-                <field name="name"/>
+            <list string="Kurir dan Ekspedisi" editable="bottom">
+                <field name="name" placeholder="Misalnya: JNE - REG"/>
+                <field name="kind"/>
+                <field name="code" placeholder="jne"/>
+                <field name="service" placeholder="REG"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
         </field>
     </record>
     <record id="action_expedition" model="ir.actions.act_window">
-        <field name="name">Ekspedisi</field>
+        <field name="name">Kurir dan Ekspedisi</field>
         <field name="res_model">clickerp.expedition</field>
         <field name="view_mode">list</field>
         <field name="context">{'active_test': False}</field>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">Belum ada ekspedisi</p>
-            <p>Daftar ini terisi sendiri saat nama ekspedisi baru diketik di penawaran.</p>
+            <p class="o_view_nocontent_smiling_face">Belum ada kurir</p>
+            <p>Penawaran, harga pemasok, dan packing list hanya bisa memilih dari daftar ini. Kode dan layanannya terisi sendiri untuk kurir yang dikenal.</p>
         </field>
     </record>
     <menuitem id="menu_confirmation_sale" name="Konfirmasi Order" parent="sale.sale_order_menu" action="action_confirmation" sequence="25"/>
     <menuitem id="menu_confirmation_account" name="Konfirmasi Order" parent="account.menu_finance_receivables" action="action_confirmation" sequence="0"
               groups="account.group_account_invoice"/>
-    <menuitem id="menu_expedition" name="Ekspedisi" parent="sale.menu_sale_config" action="action_expedition" sequence="14" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_expedition" name="Kurir dan Ekspedisi" parent="sale.menu_sale_config" action="action_expedition" sequence="14" groups="sales_team.group_sale_manager,base.group_system"/>
 </odoo>

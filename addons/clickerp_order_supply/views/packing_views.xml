@@ -60,7 +60,7 @@
                     </div>
                     <group>
                         <group>
-                            <field name="forwarder_id" readonly="not list_can_plan" options="{'no_create_edit': True}" placeholder="Misalnya: DHL, atau nama forwarder"/>
+                            <field name="forwarder_id" readonly="not list_can_plan" options="{'no_create': True}" placeholder="Pilih dari daftar"/>
                             <field name="waybill_ref" readonly="not list_can_plan"/>
                             <field name="list_vendor_ids" widget="many2many_tags"/>
                             <field name="company_id" groups="base.group_multi_company"/>

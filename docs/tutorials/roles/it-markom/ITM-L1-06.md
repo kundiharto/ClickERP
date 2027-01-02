@@ -24,7 +24,7 @@ required_permissions: [clickerp_pi_core.group_pi_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Buka satu produk yang sudah berfoto, lalu lihat tab Foto. Jangan mengunggah foto saat berlatih."
-last_verified_at: "2026-12-30"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

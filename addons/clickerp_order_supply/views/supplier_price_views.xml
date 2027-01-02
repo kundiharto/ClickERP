@@ -51,13 +51,12 @@
                             <group>
                                 <label for="ship_cost"/>
                                 <div class="o_row"><field name="ship_cost" class="oe_inline"/><field name="ship_currency_id" class="oe_inline" options="{'no_open': True, 'no_create': True}"/></div>
-                                <field name="ship_by_id" options="{'no_open': True}" placeholder="Misalnya DHL"/>
+                                <field name="ship_by_id" options="{'no_open': True, 'no_create': True}" placeholder="Pilih dari daftar"/>
                                 <label for="delay"/>
                                 <div><field name="delay" class="oe_inline"/> hari</div>
                             </group>
-                            <group>
-                                <field name="origin_country_id" options="{'no_open': True, 'no_create': True}"/>
-                                <field name="origin_address" placeholder="Jalan, kota, kode pos"/>
+                            <group string="Asal Barang">
+                                <field name="origin_street" widget="clickerp_address_input" nolabel="1" colspan="2" options="{'partial': True, 'map': {'street': 'origin_street', 'street2': 'origin_street2', 'zip': 'origin_zip', 'city': 'origin_city', 'country_id': 'origin_country_id', 'state_id': 'origin_state_id', 'city_id': 'origin_city_id', 'district_id': 'origin_district_id', 'subdistrict_id': 'origin_subdistrict_id', 'rt': 'origin_rt', 'rw': 'origin_rw', 'status': '', 'raw': ''}}"/>
                             </group>
                         </group>
                     </page>

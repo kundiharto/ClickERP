@@ -260,15 +260,24 @@ class SupplierWorker(models.AbstractModel):
     def _basis(self, part, old, currency, couriers, countries):
         """Dasar pembelian di luar harganya: ongkir, asal barang, garansi, dan pajaknya."""
         own, cost = part.migration_id.company_id.currency_id, old.get('shipping_cost') or 0.0
-        place = [old.get('street'), old.get('street2'), ' '.join(filter(None, [old.get('city'), (old.get('state_id') or [0, ''])[1], old.get('zip')]))]
         notes = [self.env._('Pajak di sistem lama: %s', ', '.join(filter(None, (part.facts['tax'].get(str(number)) for number in old['tax_ids']))))] if old.get('tax_ids') else []
         notes += [f'{label}: {old[name]:,.0f}'.replace(',', '.') for name, label in (('warranty_replace_cost', self.env._('Biaya garansi ganti')), ('warranty_renewal_cost', self.env._('Biaya perpanjangan garansi'))) if old.get(name)]
         return {
             # ekspedisi lokal dicatat dalam rupiah walau barangnya dibeli dalam mata uang lain
             'ship_cost': max(cost, 0.0), 'ship_currency_id': own.id if cost >= rules.LOCAL_FREIGHT else currency, 'ship_by_id': couriers.get(courier_name(old)) or False,
-            'origin_country_id': countries.get(part.facts['country'].get(str(ref(old.get('country_id'))))) or False, 'origin_address': '\n'.join(filter(None, (line and ' '.join(line.split()) for line in place))) or False,
+            'origin_country_id': countries.get(part.facts['country'].get(str(ref(old.get('country_id'))))) or False, **self._origin(old),
             'service_period': (old.get('warranty_period') or 0) if old.get('under_warranty') else 0, 'service_unit': old.get('warranty_period_type') or 'months',
             'replace_period': (old.get('warranty_replace_period') or 0) if old.get('allow_replace') else 0, 'replace_unit': old.get('warranty_replace_period_type') or 'months', 'buy_note': '\n'.join(notes) or False}
+
+    def _origin(self, old):
+        """Alamat asal barang per bagian. Provinsi yang tidak dikenali tetap tertulis sesudah kotanya."""
+        tidy = lambda value: ' '.join((value or '').split())
+        state, city = re.sub(r'\s*\([A-Z]{2}\)$', '', tidy((old.get('state_id') or [0, ''])[1])), tidy(old.get('city'))
+        found = self.env['res.country.state'].search([('name', '=ilike', state)], limit=2) if state else []
+        if state and len(found) != 1 and state.casefold() not in city.casefold():
+            city = ', '.join(filter(None, (city, state)))
+        return {'origin_street': tidy(old.get('street')) or False, 'origin_street2': tidy(old.get('street2')) or False, 'origin_zip': tidy(old.get('zip')) or False,
+                'origin_city': city or False, 'origin_state_id': found.id if len(found) == 1 else False}
 
     def _couriers(self, items):
         """{nama: nomor di sini}. Ejaan besar kecil dianggap sama, karena namanya tidak boleh kembar; yang dipakai ejaan yang paling sering."""

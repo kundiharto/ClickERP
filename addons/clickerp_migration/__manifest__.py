@@ -3,7 +3,7 @@
     'summary': 'Memandu perpindahan dari sistem lama: pengguna, pelanggan, vendor, produk, stok, dan riwayat transaksinya, dengan Meja Konfirmasi untuk data yang meragukan',
     'description': 'Sistem lama hanya dibaca. Setiap data mengingat asalnya, jadi mengulang migrasi memperbarui dan tidak menggandakan. '
                    'Yang meragukan tidak ditebak: menjadi pertanyaan untuk orang yang paling tahu. Isian yang sudah diubah orang di ClickERP tidak ditimpa.',
-    'version': '20.0.0.5.0',
+    'version': '20.0.0.6.0',
     'category': 'Hidden/Tools',
     'author': 'ClickERP',
     'license': 'LGPL-3',

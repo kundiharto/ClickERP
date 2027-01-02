@@ -2,14 +2,14 @@
 <templates xml:space="preserve">
     <t t-name="clickerp_address.AddressInput">
         <div class="o_clickerp_addr">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge" t-att-class="this.statusClass" t-out="this.statusLabel"/>
+            <div t-if="!this.props.cityOnly" class="d-flex align-items-center gap-2 mb-2">
+                <span t-if="this.has('status')" class="badge" t-att-class="this.statusClass" t-out="this.statusLabel"/>
                 <button t-if="!this.readonly" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.togglePaste()">
                     <i class="oi me-1" data-icon="content_paste"/>Tempel alamat
                 </button>
             </div>
             <t t-if="this.readonly">
-                <pre class="o_clickerp_addr_preview" t-out="this.readonlyText"/>
+                <span t-if="this.props.cityOnly" t-out="this.readonlyText"/><pre t-else="" class="o_clickerp_addr_preview" t-out="this.readonlyText"/>
             </t>
             <t t-else="">
                 <div t-if="this.state.pasteOpen" class="border rounded p-2 mb-2 bg-light">
@@ -40,7 +40,7 @@
                     </div>
                 </div>
                 <div t-if="this.state.undo" class="mb-2 small">Alamat diisi dari teks tempelan. <button type="button" class="btn btn-sm btn-link p-0" t-on-click="() => this.undoParsed()">Urungkan</button></div>
-                <div class="mb-2">
+                <div t-if="!this.props.cityOnly" class="mb-2">
                     <label class="form-label mb-0">Negara</label>
                     <select class="form-select form-select-sm" t-on-change="(ev) => this.onCountryChange(ev)">
                         <option value="">—</option>
@@ -59,12 +59,12 @@
                     <div class="col-6"><input class="form-control form-control-sm" placeholder="RT" t-att-value="this.val('rt')" t-on-change="(ev) => this.onText('rt', ev)"/></div>
                     <div class="col-6"><input class="form-control form-control-sm" placeholder="RW" t-att-value="this.val('rw')" t-on-change="(ev) => this.onText('rw', ev)"/></div>
                 </div>
-                <div t-foreach="this.levels" t-as="lv" t-key="lv.key" class="mb-2 position-relative">
-                    <label class="form-label mb-0" t-out="lv.label"/>
+                <div t-foreach="this.levels" t-as="lv" t-key="lv.key" class="position-relative" t-att-class="{'mb-2': !this.props.cityOnly}">
+                    <label t-if="lv.label" class="form-label mb-0" t-out="lv.label"/>
                     <div class="input-group input-group-sm">
                         <input class="form-control" t-att-class="{'is-invalid': this.isUnmatched(lv), 'border-warning': this.isManual(lv)}"
                                t-att-value="this.state.open === lv.key ? this.state.query : this.displayOf(lv)"
-                               placeholder="Ketik untuk mencari (alias dan salah ketik dikenali)…"
+                               t-att-placeholder="this.props.cityOnly ? 'Misalnya: Malang' : 'Ketik untuk mencari (alias dan salah ketik dikenali)…'"
                                t-on-focus="() => this.onFocusLevel(lv)" t-on-input="(ev) => this.onInputLevel(lv, ev)" t-on-blur="() => this.onBlurLevel(lv)"/>
                         <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.clearLevel(lv)" title="Kosongkan" aria-label="Kosongkan">×</button>
                     </div>
@@ -80,7 +80,7 @@
                         </li>
                         <li t-if="this.state.query" class="list-group-item list-group-item-action py-1 text-primary"
                             t-on-mousedown.prevent="() => this.fillManual(lv)">
-                            Isi manual: “<t t-out="this.state.query"/>” (perlu ditinjau)
+                            <t t-if="this.props.cityOnly">Pakai “<t t-out="this.state.query"/>”</t><t t-else="">Isi manual: “<t t-out="this.state.query"/>” (perlu ditinjau)</t>
                         </li>
                     </ul>
                 </div>
@@ -93,8 +93,10 @@
                     Kemungkinan duplikat:
                     <span t-foreach="this.state.duplicates" t-as="d" t-key="d.address_id"><t t-out="d.partner_name"/> (<t t-out="Math.round(d.similarity * 100)"/>%) </span>
                 </div>
-                <div class="small text-muted">Pratinjau cetak:</div>
-                <pre class="o_clickerp_addr_preview border rounded p-2 bg-white mb-0" t-out="this.previewText"/>
+                <t t-if="!this.props.cityOnly">
+                    <div class="small text-muted">Pratinjau cetak:</div>
+                    <pre class="o_clickerp_addr_preview border rounded p-2 bg-white mb-0" t-out="this.previewText"/>
+                </t>
             </t>
         </div>
     </t>

@@ -34,9 +34,8 @@ class PurchaseOrder(models.Model):
         return self._letter_address(partner)
 
     def _letter_address(self, partner):
-        city = ' '.join(filter(None, (partner.city, partner.state_id.name, partner.zip)))
         name = partner.name or partner.parent_id.name or partner.commercial_partner_id.name
-        return {'name': name, 'lines': [t for t in (partner.street, partner.street2, city, partner.country_id.name) if t], 'phone': partner.phone or ''}
+        return {'name': name, 'lines': [line for line in partner._display_address(without_name=True).split('\n') if line], 'phone': partner.phone or ''}
 
     def _letter_approver(self, layout):
         """Nama tetap dari pengaturan, atau yang menyetujui order ini lewat Persetujuan."""

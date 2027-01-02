@@ -33,6 +33,24 @@ class ResPartner(models.Model):
     clickerp_address_ids = fields.One2many('clickerp.partner.address', 'partner_id', string='Alamat',
                                            domain=[('scope', '=', 'general')])
 
+    def _clickerp_address_vals(self):
+        self.ensure_one()
+        return {'street': self.street, 'street2': self.street2, 'zip': self.zip, 'city': self.city, 'city_id': self.city_id.id, 'state_id': self.state_id.id, 'country_id': self.country_id.id,
+                'rt': self.clickerp_rt, 'rw': self.clickerp_rw, 'district_id': self.clickerp_district_id.id, 'subdistrict_id': self.clickerp_subdistrict_id.id}
+
+    def _display_address(self, without_name=False, separator='\n'):
+        """Faktur, surat jalan, penawaran, PO, portal, dan kartu kontak memakai format mesin alamat, jadi RT/RW, kelurahan, dan kecamatan ikut tercetak.
+        Negara yang belum punya format ClickERP tetap memakai format bawaannya."""
+        if not self.country_id.clickerp_address_format:
+            return super()._display_address(without_name=without_name, separator=separator)
+        partner = self.sudo()
+        lines = [] if without_name or not partner.parent_id else [partner.commercial_company_name]
+        lines += partner.env['clickerp.address.service'].format_address(partner._clickerp_address_vals()).split('\n')
+        return separator.join(filter(None, lines))
+
+    def _display_address_depends(self):
+        return [*super()._display_address_depends(), 'city_id', 'clickerp_rt', 'clickerp_rw', 'clickerp_district_id', 'clickerp_subdistrict_id']
+
     def _clickerp_main_type(self):
         self.ensure_one()
         return self.type if self.type in ('contact', 'invoice', 'delivery', 'other') else 'other'

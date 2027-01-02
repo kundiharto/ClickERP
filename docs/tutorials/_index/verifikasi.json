@@ -244,7 +244,7 @@
   }
  },
  "ADS-L2-01": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-02",
   "screens": {
    "contacts.res_partner_menu_contacts": {
     "menu_path": "Kontak ▸ Kontak",
@@ -326,7 +326,7 @@
    }
   },
   "files": {
-   "addons/clickerp_address/models/hosts.py": "c1632932fb902fa2",
+   "addons/clickerp_address/models/hosts.py": "e0b9a2e73ac166f8",
    "addons/clickerp_address/models/partner_address.py": "59660addec853a34",
    "addons/clickerp_address/models/sale_order.py": "8cd4df5e0bfc4761",
    "addons/clickerp_address/models/snapshot.py": "37ac6c6312585e8a"
@@ -406,7 +406,7 @@
   }
  },
  "ADS-L2-03": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_field_service.menu_fsm_root": {
     "menu_path": "Layanan Lapangan",
@@ -487,7 +487,7 @@
    }
   },
   "files": {
-   "addons/clickerp_field_service/models/task.py": "634f61ac3c7eaf0a",
+   "addons/clickerp_field_service/models/task.py": "db2a025a3ac0133b",
    "addons/clickerp_field_service/models/ticket.py": "28ac6d6367d5a0fc",
    "addons/clickerp_field_service/models/worksheet.py": "56d5955cfb12063a",
    "addons/clickerp_helpdesk/models/ticket.py": "944a177608411f6a"
@@ -1346,7 +1346,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "d2d5e511bcbb5706",
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "E2E-L3-02": {
@@ -1813,7 +1813,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "E2E-L3-04": {
@@ -2978,7 +2978,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "833e1a25d659a949",
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "FIN-L1-01": {
@@ -5684,7 +5684,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "GDG-L3-05": {
@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "ec3d8e51abd18b3f"
+   "docs/IZIN_DAN_PERAN.md": "d1413fb48a317659"
   }
  },
  "ITM-L1-03": {
@@ -8639,7 +8639,7 @@
   }
  },
  "ITM-L1-06": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_pi_creative.menu_pi_asset": {
     "menu_path": "Produk Intelijen ▸ Kreatif ▸ Pustaka Aset",
@@ -8761,7 +8761,7 @@
    }
   },
   "files": {
-   "addons/clickerp_pi_creative/models/catalog_pdf.py": "c53d0f8887f78b67",
+   "addons/clickerp_pi_creative/models/catalog_pdf.py": "1e0c0cd139545478",
    "addons/clickerp_pi_creative/models/photo.py": "55419eed5fca019a"
   }
  },
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "ec3d8e51abd18b3f"
+   "docs/IZIN_DAN_PERAN.md": "d1413fb48a317659"
   }
  },
  "ITM-L2-04": {
@@ -9630,7 +9630,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "ITM-L2-08": {
@@ -9869,7 +9869,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "ITM-L2-09": {
@@ -13913,7 +13913,7 @@
   }
  },
  "QCK-L2-02": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_field_service.menu_fsm_root": {
     "menu_path": "Layanan Lapangan",
@@ -13978,7 +13978,7 @@
    }
   },
   "files": {
-   "addons/clickerp_field_service/models/task.py": "634f61ac3c7eaf0a",
+   "addons/clickerp_field_service/models/task.py": "db2a025a3ac0133b",
    "docs/kelola-kerja/README.md": "599856a9449d298b"
   }
  },
@@ -14606,7 +14606,7 @@
   }
  },
  "SLB-L1-04": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_order_confirm.menu_confirmation_account": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Konfirmasi Order",
@@ -14719,8 +14719,8 @@
    }
   },
   "files": {
-   "addons/clickerp_order_confirm/models/sale_order.py": "0c54d1b5d1bae56e",
-   "addons/clickerp_order_confirm/views/sale_views.xml": "cb9aaeb94d3b22f0",
+   "addons/clickerp_order_confirm/models/sale_order.py": "59806011f26f6ba9",
+   "addons/clickerp_order_confirm/views/sale_views.xml": "5872d731c77ba26e",
    "addons/clickerp_order_confirm/wizard/confirm_send.py": "6e4776af4b88f4ea"
   }
  },
@@ -14905,7 +14905,7 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/sale_order.py": "6bf46dfe1eca5a94",
+   "addons/clickerp_quotation/models/sale_order.py": "2a56dbf91824db03",
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2"
   }
  },
@@ -15670,7 +15670,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "138a66f1ca9b0054"
+   "docs/modul/penjualan-layanan.md": "8386b68c06a0ac57"
   }
  },
  "SLB-L3-04": {
@@ -16642,7 +16642,7 @@
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
    "addons/clickerp_roles/models/my_work_documents.py": "482f753597d81299",
-   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "d0e5d011d06c5182"
+   "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "fdf46bc118bccc8d"
   }
  }
 }

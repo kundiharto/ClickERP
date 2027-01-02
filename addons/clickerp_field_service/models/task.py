@@ -89,12 +89,11 @@ class Task(models.Model):
     fsm_ticket_ids = fields.One2many('clickerp.helpdesk.ticket', 'fsm_task_id', 'Tiket')
 
     # ------------------------------------------------------------------ compute
-    @api.depends('partner_id.street', 'partner_id.city', 'partner_id.zip', 'partner_id.partner_latitude', 'partner_id.partner_longitude')
+    @api.depends('partner_id.address_inline', 'partner_id.partner_latitude', 'partner_id.partner_longitude')
     def _compute_fsm_address(self):
         for rec in self:
             p = rec.partner_id
-            parts = [x for x in (p.street, p.street2, p.city, p.zip, p.country_id.name) if x]
-            rec.fsm_address = ', '.join(parts)
+            rec.fsm_address = p._display_address(without_name=True, separator=', ') if p else False
             if p.partner_latitude and p.partner_longitude:
                 dest = '%s,%s' % (p.partner_latitude, p.partner_longitude)
             else:

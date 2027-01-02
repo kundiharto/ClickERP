@@ -60,6 +60,7 @@ Jangan klik **Kirim** di jendela konfirmasi. Pesannya bisa benar-benar terkirim 
 
 | Yang terjadi | Penyebab | Yang dilakukan |
 |---|---|---|
+| Kurir yang diminta tidak ada di pilihan **Ekspedisi** | Daftarnya dijaga supaya namanya seragam | Minta Manajer Penjualan menambahkannya di **Konfigurasi ▸ Kurir dan Ekspedisi** |
 | Petugas tidak bisa memilih WhatsApp | Akunnya belum dipasangkan dengan nomor WhatsApp | Pakai email atau **Disampaikan sendiri**, lalu hubungi Pengelola WhatsApp |
 | Email tidak bisa dipilih | Email pelanggan kosong atau salah tulis | Lengkapi di kontaknya, lalu buka jendelanya lagi |
 | "Konfirmasi Order untuk pesanan ini sudah diminta" | Tombolnya sudah pernah diklik | Tunggu petugas, atau hubungi langsung |

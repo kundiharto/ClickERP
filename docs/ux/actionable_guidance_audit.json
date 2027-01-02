@@ -210,7 +210,7 @@
   {
    "module": "clickerp_address",
    "file": "addons/clickerp_address/models/service.py",
-   "line": 528,
+   "line": 525,
    "surface_type": "python_text",
    "current_text": "Pengurai AI belum aktif. Nyalakan di Pengaturan ▸ Mesin Alamat ▸ Pengaturan Alamat, lalu isi kunci AI.",
    "target_menu_label": "Pengaturan ▸ Mesin Alamat ▸ Pengaturan Alamat",
@@ -751,7 +751,7 @@
   {
    "module": "clickerp_field_service",
    "file": "addons/clickerp_field_service/models/task.py",
-   "line": 182,
+   "line": 181,
    "surface_type": "UserError",
    "current_text": "Pelanggan belum punya alamat. Isi di kontaknya.",
    "target_menu_label": "CRM ▸ Penjualan ▸ Pelanggan",

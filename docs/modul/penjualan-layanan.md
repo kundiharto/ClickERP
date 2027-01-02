@@ -465,6 +465,13 @@ Pelanggan yang tidak memerlukannya dikecualikan lewat **Tanpa Konfirmasi Order**
 
 Pelanggan yang menandatangani di portal tidak perlu dicatat lagi: pesanannya langsung terkonfirmasi.
 
+**Daftar kurir dan ekspedisi**
+
+Penawaran, harga pemasok, dan packing list hanya bisa memilih kurir dari satu daftar, supaya namanya seragam. Daftarnya di **Penjualan ▸ Konfigurasi ▸ Kurir dan Ekspedisi** dan **Pembelian ▸ Konfigurasi ▸ Kurir dan Ekspedisi**. Yang boleh menambah atau mengubahnya hanya Manajer Penjualan, Manajer Pembelian, dan Administrator.
+
+- **Kode Kurir** dan **Layanan** terisi sendiri untuk kurir yang dikenal, misalnya "JNE - REG" menjadi `jne` dan `REG`. Kode ini disiapkan untuk sambungan cek ongkir; sambungannya sendiri belum ada.
+- Kurir yang tidak dipakai lagi cukup dimatikan. Dokumen lamanya tidak berubah.
+
 **Ekspedisi sampai ke Gudang**
 
 Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang mengisi **Nomor Resi**, dan sales membacanya di pesanan. Tombol **Cetak** pada pengiriman langsung mencetak surat jalan.
@@ -492,7 +499,7 @@ Klik satu baris vendor untuk membuka seluruh dasar pembeliannya, yang biasanya m
 | Tab | Isi |
 |---|---|
 | Atas | Nama dan kode barang di pemasok, harga, jumlah, masa berlaku, dan keadaannya |
-| **Pengiriman** | Ongkos kirim beserta mata uangnya sendiri, kurir, lama kirim, serta negara dan alamat asal |
+| **Pengiriman** | Ongkos kirim beserta mata uangnya sendiri, kurir dari daftar, lama kirim, serta alamat asal dengan isian yang sama seperti di kontak |
 | **Garansi** | Garansi servis dan garansi ganti baru dari pemasok |
 | **Bukti Penawaran** | Tangkapan layar, PDF, atau Excel dari pemasok, dan catatannya |
 | **Riwayat Pembelian** | Sampai 15 pembelian terakhir barang itu dari pemasok yang sama |

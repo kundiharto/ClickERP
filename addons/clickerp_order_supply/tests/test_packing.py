@@ -56,7 +56,9 @@ class TestPackingContent(PackingCase):
         purchase = self.buy({self.goods: 9})
         packing = self.pack(purchase, {self.goods: 9})
         today = self.env.company._clickerp_local_day()
-        forwarder = self.env['clickerp.expedition'].with_user(self.buyer).create({'name': 'Forwarder Uji'})
+        with self.assertRaises(AccessError):
+            self.env['clickerp.expedition'].with_user(self.buyer).create({'name': 'Forwarder Uji'})     # daftarnya dijaga manajernya
+        forwarder = self.env['clickerp.expedition'].create({'name': 'Forwarder Uji'})
         packing.with_user(self.buyer).write({'forwarder_id': forwarder.id, 'etd': today, 'eta': today})
         self.assertEqual(packing.list_stage, 'shipped')
         packing.with_user(self.buyer).transit_step = 'customs'

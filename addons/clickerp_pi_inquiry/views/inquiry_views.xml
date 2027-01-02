@@ -164,7 +164,7 @@
                             <field name="deadline"/>
                             <field name="budget"/>
                             <field name="currency_id" invisible="1"/>
-                            <field name="location"/>
+                            <field name="location" widget="clickerp_address_input" options="{'city_only': True, 'map': {'city': 'location', 'street': '', 'street2': '', 'zip': '', 'rt': '', 'rw': '', 'status': '', 'raw': '', 'country_id': '', 'state_id': '', 'city_id': '', 'district_id': '', 'subdistrict_id': ''}}"/>
                             <field name="ready_count" invisible="1"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>

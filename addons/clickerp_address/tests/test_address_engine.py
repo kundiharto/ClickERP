@@ -346,3 +346,25 @@ class TestAddressEngine(TransactionCase):
             r = self.svc.parse_raw_address(raw)
             self.assertEqual(r['text_fields']['state'], 'Jawa Barat', raw)
             self.assertEqual((r['values']['state_id'], r['values']['city_id']), (jabar.id, self._city('Kota Bandung').id), raw)
+
+    # ------------------------------------------------------------ satu format di semua cetakan
+    def test_80_every_printed_address_uses_the_same_format(self):
+        """Kartu kontak, faktur, surat jalan, dan portal membaca `_display_address`: RT/RW, kelurahan, dan kecamatan tidak boleh hilang."""
+        village = self.env['clickerp.address.subdistrict'].search([('district_id.city_id', '=', self._city('Kota Bandung').id)], limit=1)
+        district, city = village.district_id, village.district_id.city_id
+        company = self.env['res.partner'].create({'name': 'PT Uji Format', 'is_company': True})
+        person = self.env['res.partner'].create({
+            'name': 'Budi Uji', 'parent_id': company.id, 'type': 'delivery', 'street': 'Jl. Uji No. 1', 'clickerp_rt': '01', 'clickerp_rw': '02', 'clickerp_subdistrict_id': village.id,
+            'clickerp_district_id': district.id, 'city_id': city.id, 'city': city.name, 'state_id': city.state_id.id, 'zip': '40114', 'country_id': self.ID.id})
+        body = ['Jl. Uji No. 1, RT 01/RW 02', f'Kel. {village.name}, Kec. {district.name}', f'{city.name}, {city.state_id.name} 40114', self.ID.name]
+        self.assertEqual(person.address.split('\n'), body)
+        self.assertEqual(person.contact_address.split('\n'), ['PT Uji Format', *body])
+        self.assertEqual(person.address_inline, ', '.join(body))
+        person.clickerp_rt = '09'
+        self.assertIn('RT 09/RW 02', person.address, 'ikut berubah')
+
+    def test_81_country_without_a_format_keeps_its_own(self):
+        land = self.env.ref('base.fr')
+        land.clickerp_address_format = False
+        partner = self.env['res.partner'].create({'name': 'Uji Prancis', 'street': '1 rue Uji', 'zip': '75001', 'city': 'Paris', 'country_id': land.id})
+        self.assertIn('75001 Paris', partner.address)

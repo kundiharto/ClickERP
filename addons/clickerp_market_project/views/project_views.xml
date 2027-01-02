@@ -32,7 +32,7 @@
                         <group>
                             <field name="end_user_id" options="{'no_quick_create': True}"/>
                             <field name="end_user_name" invisible="end_user_id" placeholder="Bila belum ada di Kontak"/>
-                            <field name="city"/>
+                            <field name="city" widget="clickerp_address_input" options="{'city_only': True, 'map': {'city': 'city', 'street': '', 'street2': '', 'zip': '', 'rt': '', 'rw': '', 'status': '', 'raw': '', 'country_id': '', 'state_id': '', 'city_id': '', 'district_id': '', 'subdistrict_id': ''}}"/>
                             <field name="need" placeholder="Alat apa, berapa, dan syarat pentingnya"/>
                             <field name="fiscal_year"/>
                         </group>

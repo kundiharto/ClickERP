@@ -8,6 +8,8 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `22.20 WIB` · **Kurir dipilih dari satu daftar resmi.** Nama sembarangan tidak bisa lagi ditulis di penawaran atau harga pemasok. Kode dan layanan tiap kurir terisi sendiri, siap untuk cek ongkir nanti. [Panduan](docs/modul/penjualan-layanan.md#konfirmasi-order)
+- `22.20 WIB` · **Asal barang pemasok memakai isian alamat yang sama seperti kontak.** Kota di Inquiry dan proyek juga dipilih dari daftar kota. Alamat lama ikut pindah. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
 - `20.00 WIB` · **Klik satu baris vendor untuk melihat seluruh dasar pembeliannya.** Harga, ongkir, kurir, asal barang, garansi, bukti penawaran, dan riwayat pembelian ada di satu jendela. Harga yang sudah lewat langsung terlihat. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
 - `20.00 WIB` · **Bukti penawaran pemasok cukup ditempel.** Tangkapan layar masuk dengan Ctrl+V; PDF dan Excel bisa diseret. Hanya yang berhak melihat harga beli yang bisa membukanya. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
 - `20.00 WIB` · **Templat email tiap sales ikut pindah dari sistem lama.** Penawaran terkirim dengan teks, tanda tangan, dan alamat email PJ-nya sendiri, juga bila rekannya yang menekan Kirim. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
@@ -25,6 +27,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `22.20 WIB` · **RT/RW, kelurahan, dan kecamatan ikut tercetak** di penawaran, order pembelian, faktur, surat jalan, konfirmasi order, dan portal. Sebelumnya hilang di cetakan walau sudah diisi.
 - `21.30 WIB` · **Syarat khusus dari pimpinan tidak lagi dikirim ke bawahannya.** Penyetuju yang tidak punya atasan penyetuju mengklik **Ajukan & Setujui** untuk termin, DP, minimum pesanan, dan diskonnya sekaligus. Yang punya atasan tetap diputuskan atasannya. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - `20.00 WIB` · **Staf Pembelian bisa mengisi dan mengubah harga pemasok.** Sebelumnya perubahannya ditolak saat disimpan.
 - `18.11 WIB` · **PPN tidak hilang dari penawaran baru** bila negara di alamat kirim pelanggan belum diisi. Sebelumnya pelanggan seperti itu dianggap pembeli luar negeri.
