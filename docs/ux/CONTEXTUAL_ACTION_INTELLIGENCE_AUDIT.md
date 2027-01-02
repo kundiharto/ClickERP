@@ -6,8 +6,8 @@ Dibuat oleh `scripts/check_action_explanations.py --audit` dari katalog `action_
 
 | | Sebelum | Sesudah |
 |---|---:|---:|
-| Tindakan yang punya penjelasan | 53 | 1176 |
-| Tindakan yang ditanyakan lebih dulu | 145 | 267 |
+| Tindakan yang punya penjelasan | 53 | 1187 |
+| Tindakan yang ditanyakan lebih dulu | 145 | 268 |
 | … di antaranya hanya pada keadaan tertentu | 0 | 21 |
 | … di antaranya menyebut angka dokumennya | 0 | 124 |
 
@@ -16,9 +16,9 @@ Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada 
 | Risiko | Artinya | Jumlah |
 |---|---|---:|
 | Kritis | Tidak bisa dibatalkan. Dialognya menaruh fokus di “Batal”; untuk banyak data harus dicentang dulu. | 35 |
-| Tinggi | Berdampak ke stok, uang, pesan keluar, atau orang lain. Ditanyakan lebih dulu. | 275 |
-| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 799 |
-| Rendah | Membuka, mencari, atau menyiapkan. Dijelaskan bila namanya kurang jelas. | 67 |
+| Tinggi | Berdampak ke stok, uang, pesan keluar, atau orang lain. Ditanyakan lebih dulu. | 276 |
+| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 807 |
+| Rendah | Membuka, mencari, atau menyiapkan. Dijelaskan bila namanya kurang jelas. | 69 |
 
 Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: jumlah datanya, data lain yang ikut terhapus, dan apakah bisa dikembalikan.
 
@@ -313,6 +313,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
+| [Tetapkan Harga Jual / Tetapkan · `clickerp.price.check` `action_set_price`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Tinggi | Menetapkan harga jual baru untuk produk ini. | Harga di produk berganti dan produknya bisa ditawarkan. Draf penawaran yang bertanya ikut memakai harga baru bila harganya belum diubah orang. Semua yang bertanya dikabari. Ganti harganya lagi di produk. | dialog konfirmasi: “Ya, Tetapkan Harga” |
 | [Terima Barang · `stock.picking.batch` `action_done`](../../addons/clickerp_order_supply/views/packing_views.xml) | Tinggi | Memvalidasi transfer di batch ini sekaligus dan mencatatnya di stok. | Transfer yang belum ada jumlahnya dilepas dari batch, tidak ikut divalidasi. Tidak bisa dibatalkan. Untuk mengembalikan barangnya, klik “Retur” di transfernya. | dialog konfirmasi: “Ya, Validasi Batch” |
 
 ### clickerp_partner_dedupe
@@ -1211,10 +1212,21 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | Tindakan | Risiko | Tujuan | Akibat dan cara mengoreksi | Cara dijelaskan |
 |---|---|---|---|---|
 | [Simpan · `clickerp.packing.build` `action_apply`](../../addons/clickerp_order_supply/views/packing_views.xml) | Sedang | Menyimpan packing list berisi barang dan jumlah yang dikirim pemasok. | Perubahan jumlah dicatat di riwayatnya. Ubah lewat “Ubah Isi” atau batalkan lewat “Batalkan” selama belum diterima. | tooltip |
+| [Harga Berubah / Berubah · `clickerp.price.check` `action_changed`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Mencatat harga beli baru dari pemasok. | Harga lama tetap tersimpan sebagai riwayat. Harga jualnya menunggu ditetapkan. Ubah barisnya di tab Pembelian produk. | tooltip |
+| [Tidak Bisa · `clickerp.price.check` `action_refuse`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Rendah | Mengisi alasan barang ini tidak bisa ditawarkan. | Tidak mengubah data lain. | tooltip |
+| [Harga Tetap / Tetap · `clickerp.price.check` `action_same`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menjawab bahwa harganya tetap dan memperpanjang masa berlakunya. | Produknya bisa ditawarkan lagi. Semua yang bertanya dikabari. Ganti tanggal “Harga Berlaku Sampai” di produknya. | tooltip |
+| [Menunggu Pemasok · `clickerp.price.check` `action_wait`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Rendah | Mengisi sampai kapan jawaban pemasok ditunggu. | Tidak mengubah data lain. | tooltip |
+| [Tarik Pertanyaan · `clickerp.price.check` `action_withdraw`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menarik pertanyaan Anda; pertanyaan orang lain tetap berjalan. | Tanyakan lagi lewat “Cek Harga”. | tooltip |
+| [Simpan · `clickerp.price.check.answer` `action_apply`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menyimpan jawabannya dan mengabari semua yang bertanya. | Yang menunggu pemasok bisa dijawab kapan saja. Yang tidak bisa harus ditanyakan ulang. | tooltip |
 | [Kaitkan · `clickerp.supply.backfill` `action_apply`](../../addons/clickerp_order_supply/views/settings_views.xml) | Sedang | Mengaitkan PO yang sedang berjalan ke pesanan pelanggan yang dicentang. | Perkiraan siap pesanannya dihitung ulang. Tidak ada tombol untuk melepas kaitan; kaitan lepas bila PO-nya dibatalkan. | tooltip |
 | [Buat Permintaan Pembelian / Buat Permintaan · `clickerp.supply.need` `action_create_rfq`](../../addons/clickerp_order_supply/views/need_views.xml) | Sedang | Membuat draf permintaan pembelian per pemasok untuk barang yang kurang. | Barang yang sama digabung dalam satu baris. Barang tanpa pemasok ditanyakan dulu sebelum ada yang dibuat. Klik “Batal” di draf pembeliannya; barangnya kembali ke Kebutuhan Pesanan. | tooltip |
 | [Ambil dari Stok · `clickerp.supply.release` `action_take_from_stock`](../../addons/clickerp_order_supply/views/need_views.xml) | Sedang | Memakai stok yang ada sekarang untuk pesanan ini, sehingga tidak perlu menunggu PO. | Kaitan ke PO dilepas; barang dari PO nanti menjadi stok biasa. Reservasinya bisa dilepas dari dokumen pengiriman, tetapi kaitan ke PO tidak dipasang kembali otomatis. | tooltip |
 | [Buat Permintaan Pembelian · `clickerp.supply.vendor` `action_apply`](../../addons/clickerp_order_supply/views/need_views.xml) | Sedang | Membuat draf permintaan pembelian ke pemasok yang Anda pilih. | Data produk tidak diubah. Klik “Batal” di draf pembeliannya. | tooltip |
+| [Cek Harga · `pi.inquiry` `action_price_check`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menanyakan harga terbaru barang yang harganya lewat masa berlaku ke Pembelian. | Barang yang sudah ditanyakan orang lain digabung, tidak ditanyakan dua kali. Anda dikabari begitu dijawab. Buka Cek Harga, lalu klik “Tarik Pertanyaan”. | tooltip |
+| [`product.product` `action_price_check`](../../addons/clickerp_order_supply/action_info.py) | Sedang | Menanyakan harga terbaru barang yang harganya lewat masa berlaku ke Pembelian. | Barang yang sudah ditanyakan orang lain digabung, tidak ditanyakan dua kali. Anda dikabari begitu dijawab. Buka Cek Harga, lalu klik “Tarik Pertanyaan”. | tooltip |
+| [Perpanjang · `product.template` `action_extend_price`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Rendah | Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya. | Tidak mengubah data lain. | tooltip |
+| [Cek Harga · `product.template` `action_price_check`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menanyakan harga terbaru barang yang harganya lewat masa berlaku ke Pembelian. | Barang yang sudah ditanyakan orang lain digabung, tidak ditanyakan dua kali. Anda dikabari begitu dijawab. Buka Cek Harga, lalu klik “Tarik Pertanyaan”. | tooltip |
+| [Cek Harga · `sale.order` `action_price_check`](../../addons/clickerp_order_supply/views/price_check_views.xml) | Sedang | Menanyakan harga terbaru barang yang harganya lewat masa berlaku ke Pembelian. | Barang yang sudah ditanyakan orang lain digabung, tidak ditanyakan dua kali. Anda dikabari begitu dijawab. Buka Cek Harga, lalu klik “Tarik Pertanyaan”. | tooltip |
 | [Batalkan · `stock.picking.batch` `action_packing_cancel`](../../addons/clickerp_order_supply/views/packing_views.xml) | Sedang | Membatalkan packing list; barangnya kembali menunggu di PO masing-masing. | Jadwalnya kembali mengikuti PO. Tidak bisa dibuka lagi. Buat packing list baru dengan “Buat Packing List”. | dialog konfirmasi: “Ya, Batalkan Packing List” |
 
 ### clickerp_ownership
@@ -1884,7 +1896,6 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [Ajukan / Ajukan Saja · `clickerp.sale.exception.wizard` `action_submit`](../../addons/clickerp_sale_control/views/exception_views.xml) | Sedang | Mengirim permintaan persetujuan syarat khusus ke penyetuju. | Selama menunggu, buka pengajuannya lalu klik “Tarik Pengajuan”. | tooltip |
 | [Ajukan & Setujui · `clickerp.sale.exception.wizard` `action_submit_approve`](../../addons/clickerp_sale_control/views/exception_views.xml) | Sedang | Mengajukan syarat khusus sekaligus menyetujuinya sendiri. | Penawaran atau pesanannya langsung memakai syarat ini. Riwayatnya ditandai disetujui sendiri. Persetujuan tidak bisa ditarik. Bila keliru, ubah lagi terminnya di penawaran atau pesanan. | tooltip |
 | [`product.product` `action_extend_price`](../../addons/clickerp_sale_control/action_info.py) | Rendah | Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya. | Tidak mengubah data lain. | tooltip |
-| [Perpanjang · `product.template` `action_extend_price`](../../addons/clickerp_sale_control/views/product_views.xml) | Rendah | Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya. | Tidak mengubah data lain. | tooltip |
 | [Buat Nota Kredit · `sale.order` `action_dp_credit_note`](../../addons/clickerp_sale_control/views/down_payment_views.xml) | Sedang | Membuat nota kredit draf untuk faktur terbit dari pesanan yang batal, lalu membukanya. | Nota kredit yang sudah ada hanya dibuka lagi. Selama masih draf, nota kreditnya bisa dibatalkan di halaman nota. | tooltip |
 
 ### clickerp_sales_allocation

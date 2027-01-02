@@ -19,6 +19,12 @@
                     <setting id="supply_stock_allocates" company_dependent="1" help="Staf Gudang ikut membagi barang yang datang ke pesanan. Bila mati, Gudang hanya melihat pembagiannya.">
                         <field name="supply_stock_allocates"/>
                     </setting>
+                    <setting id="price_check_direct" company_dependent="1" help="Bila Pembelian menjawab “Harga Tetap”, produknya langsung bisa ditawarkan lagi. Bila mati, harga jualnya selalu ditinjau dulu oleh Manajer Penjualan atau Admin Produk.">
+                        <field name="price_check_direct"/>
+                    </setting>
+                    <setting id="price_check_days" string="Tenggat Cek Harga" company_dependent="1" help="Dipakai bila Inquiry-nya tidak punya tenggat.">
+                        <field name="price_check_days" class="oe_inline"/> hari
+                    </setting>
                 </block>
             </xpath>
         </field>

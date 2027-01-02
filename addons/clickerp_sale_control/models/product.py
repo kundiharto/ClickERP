@@ -39,6 +39,12 @@ class ProductTemplate(models.Model):
         past = Domain('price_valid_until', '<', self.env.company._clickerp_local_day())
         return Domain.OR(past if wanted else ~past for wanted in value)
 
+    def _catalog_price_ready(self):
+        """Produk tanpa versi penawaran tetap bisa ditawarkan dengan harga katalog, selama masa berlakunya diisi dan belum lewat."""
+        self.ensure_one()
+        return bool(self.price_valid_until and not self.price_expired and self.sale_ok and self.list_price and self.pi_state == 'active' and not self.pi_blocked
+                    and self.env['pi.commercial.service']._enforcement_mode() != 'enforce')
+
     def _no_longer_supplied(self):
         """Barang yang tidak bisa dibeli lagi, tidak dibuat sendiri, dan stoknya habis. Jasa tidak termasuk."""
         goods = self.filtered(lambda product: product.type == 'consu' and not product.purchase_ok)
@@ -144,13 +150,17 @@ class SaleOrder(models.Model):
                 stopped = order.order_line.product_id.product_tmpl_id.filtered(lambda product: product.price_expired and not product.sale_ok)
                 if stopped:
                     names = ', '.join(stopped[:5].mapped('name'))
-                    raise guide_error(self.env, self.env._('Harga %s sudah lewat masa berlakunya. Perpanjang dulu, atau ganti barangnya.', names), 'clickerp_sale_control.action_products_expired',
+                    raise guide_error(self.env, self.env._('Harga %s sudah lewat masa berlakunya. Klik “Cek Harga” di penawaran ini, atau ganti barangnya.', names), 'clickerp_sale_control.action_products_expired',
                                       self.env._('Perpanjang Harganya'), domain=[('id', 'in', stopped.ids)], record=order)
         return super()._quote_check_hold(states=states)
 
 
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
+
+    def _domain_product_id(self):
+        """Yang berhenti dijual karena harganya lewat tetap bisa dipilih di draf; pengirimannya yang menunggu harganya dicek."""
+        return Domain(super()._domain_product_id()) | Domain('price_expired', '=', True)
 
     def _quote_limit(self, price=None, qty=None):
         """Batas dari biaya selalu didahulukan. Selama itu belum ada, Harga Terendah di produk menggantikan harga jual."""

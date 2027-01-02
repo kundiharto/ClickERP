@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_price_check_list" model="ir.ui.view">
+        <field name="name">clickerp.price.check.list</field>
+        <field name="model">clickerp.price.check</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" editable="bottom" open_form_view="1" expand="1" decoration-danger="deadline and deadline &lt; current_date and state in ('waiting', 'pricing')" decoration-muted="state in ('done', 'refused', 'cancelled')">
+                <header>
+                    <button name="action_same" type="object" string="Harga Tetap" class="btn-primary" groups="purchase.group_purchase_user" help="Masa berlakunya diperpanjang sampai tanggal di “Berlaku Sampai”."/>
+                    <button name="action_changed" type="object" string="Harga Berubah" groups="purchase.group_purchase_user" help="Isi “Harga Beli Baru” di barisnya dulu."/>
+                    <button name="action_wait" type="object" string="Menunggu Pemasok" groups="purchase.group_purchase_user"/>
+                    <button name="action_refuse" type="object" string="Tidak Bisa" groups="purchase.group_purchase_user"/>
+                </header>
+                <field name="company_currency_id" column_invisible="1"/><field name="can_buy" column_invisible="1"/><field name="can_price" column_invisible="1"/>
+                <field name="product_tmpl_id"/>
+                <field name="brand" optional="hide"/>
+                <field name="vendor_id" readonly="not can_buy" options="{'no_create': True}" optional="show"/>
+                <field name="old_buy_price" string="Beli Lama" optional="show" width="115px"/>
+                <field name="buy_price" string="Beli Baru" readonly="not can_buy" decoration-bf="1" width="115px"/>
+                <field name="buy_currency_id" string=" " width="55px" readonly="not can_buy" options="{'no_create': True, 'no_open': True}" optional="show"/>
+                <field name="old_buy_until" optional="hide"/>
+                <field name="old_sale_price" string="Jual" optional="show" width="115px"/>
+                <field name="valid_until" width="100px" readonly="not can_buy and not can_price"/>
+                <field name="asker_ids" widget="many2many_avatar_user" optional="show" readonly="1" width="90px"/>
+                <field name="ask_note" optional="hide"/>
+                <field name="deadline" widget="remaining_days" width="85px"/>
+                <field name="wait_until" optional="hide"/>
+                <field name="state" widget="badge" optional="hide" decoration-warning="state in ('waiting', 'pricing')" decoration-info="state == 'supplier'" decoration-success="state == 'done'" decoration-danger="state == 'refused'"/>
+                <button name="action_same" type="object" string="Tetap" class="btn-link" invisible="not can_buy" groups="purchase.group_purchase_user"/>
+                <button name="action_changed" type="object" string="Berubah" class="btn-link" invisible="not can_buy or not buy_price" groups="purchase.group_purchase_user"/>
+                <field name="answer_hours" widget="float_time" optional="hide" avg="Rata-rata"/>
+                <field name="total_hours" widget="float_time" optional="hide" avg="Rata-rata"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_price_check_pricing_list" model="ir.ui.view">
+        <field name="name">clickerp.price.check.pricing.list</field>
+        <field name="model">clickerp.price.check</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" editable="bottom" open_form_view="1" expand="1">
+                <header>
+                    <button name="action_set_price" type="object" string="Tetapkan Harga Jual" class="btn-primary" help="Produknya langsung bisa ditawarkan dengan harga di barisnya."/>
+                </header>
+                <field name="company_currency_id" column_invisible="1"/><field name="can_price" column_invisible="1"/><field name="state" column_invisible="1"/>
+                <field name="product_tmpl_id"/>
+                <field name="brand" optional="hide"/>
+                <field name="vendor_id" readonly="1" optional="hide"/>
+                <field name="old_buy_price" string="Beli Lama" optional="show" width="115px"/><field name="buy_price" string="Beli Baru" readonly="1" optional="show" width="115px"/><field name="buy_currency_id" string=" " width="55px" readonly="1" optional="show"/>
+                <field name="old_sale_price" string="Jual Lama" width="115px"/>
+                <field name="sale_price" string="Jual Baru" width="115px" decoration-bf="1" readonly="not can_price"/>
+                <field name="sale_floor" string="Terendah" width="115px" readonly="not can_price"/>
+                <field name="valid_until" width="100px" readonly="not can_price"/>
+                <field name="asker_ids" widget="many2many_avatar_user" optional="hide" readonly="1" width="90px"/>
+                <field name="deadline" widget="remaining_days" width="85px"/>
+                <button name="action_set_price" type="object" string="Tetapkan" class="btn-link" invisible="not can_price"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_price_check_form" model="ir.ui.view">
+        <field name="name">clickerp.price.check.form</field>
+        <field name="model">clickerp.price.check</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <field name="can_buy" invisible="1"/><field name="can_price" invisible="1"/><field name="company_currency_id" invisible="1"/>
+                    <button name="action_same" type="object" string="Harga Tetap" class="btn-primary" invisible="not can_buy or buy_price"/>
+                    <button name="action_changed" type="object" string="Harga Berubah" class="btn-primary" invisible="not can_buy or not buy_price"/>
+                    <button name="action_set_price" type="object" string="Tetapkan Harga Jual" class="btn-primary" invisible="not can_price or state != 'pricing'"/>
+                    <button name="action_wait" type="object" string="Menunggu Pemasok" invisible="not can_buy"/>
+                    <button name="action_refuse" type="object" string="Tidak Bisa" invisible="not can_buy and not can_price"/>
+                    <button name="action_withdraw" type="object" string="Tarik Pertanyaan" invisible="state not in ('waiting', 'supplier', 'pricing') or uid not in asker_ids"/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,pricing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="product_tmpl_id"/></h1><field name="brand" class="text-muted"/></div>
+                    <group>
+                        <group string="Pembelian" groups="clickerp_pi_core.group_pi_cost,purchase.group_purchase_user,product.group_product_manager">
+                            <field name="vendor_id" readonly="not can_buy" options="{'no_create': True}"/>
+                            <field name="old_buy_price"/><field name="old_buy_until"/>
+                            <label for="buy_price"/>
+                            <div class="o_row"><field name="buy_price" class="oe_inline" readonly="not can_buy"/><field name="buy_currency_id" class="oe_inline" readonly="not can_buy" options="{'no_create': True, 'no_open': True}"/></div>
+                            <field name="buy_until" readonly="not can_buy"/><field name="buy_min_qty" readonly="not can_buy"/><field name="buy_delay" readonly="not can_buy"/>
+                        </group>
+                        <group string="Penjualan">
+                            <field name="old_sale_price"/>
+                            <field name="sale_price" readonly="not can_price"/>
+                            <field name="sale_floor" readonly="not can_price"/>
+                            <field name="valid_until" readonly="not can_buy and not can_price"/>
+                            <field name="outcome" invisible="not outcome"/>
+                            <field name="wait_until" invisible="state != 'supplier'"/>
+                            <field name="refuse_reason" invisible="not refuse_reason"/><field name="replacement_id" invisible="not replacement_id"/>
+                            <field name="answered_by" invisible="not answered_by"/><field name="answered_at" invisible="not answered_at"/>
+                        </group>
+                    </group>
+                    <field name="answer_note" placeholder="Keterangan untuk yang bertanya, misalnya stok pemasok atau lama indent" readonly="not can_buy and not can_price"/>
+                    <notebook>
+                        <page string="Bukti Penawaran" name="evidence" groups="clickerp_pi_core.group_pi_cost,purchase.group_purchase_user,product.group_product_manager">
+                            <field name="evidence_ids" widget="supplier_evidence" readonly="not can_buy"/>
+                        </page>
+                        <page string="Yang Bertanya" name="asks">
+                            <field name="asker_ids" invisible="1"/>
+                            <field name="ask_ids" readonly="1"><list create="0" delete="0" no_open="1"><field name="user_id" widget="many2one_avatar_user"/><field name="source"/><field name="partner_id"/><field name="note"/><field name="deadline"/><field name="create_date" string="Ditanyakan"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_price_check_search" model="ir.ui.view">
+        <field name="name">clickerp.price.check.search</field>
+        <field name="model">clickerp.price.check</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/><field name="brand"/><field name="vendor_id"/><field name="asker_ids"/>
+                <filter name="to_answer" string="Menunggu Pembelian" domain="[('state', '=', 'waiting')]"/>
+                <filter name="at_vendor" string="Menunggu Pemasok" domain="[('state', '=', 'supplier')]"/>
+                <filter name="to_price" string="Menunggu Harga Jual" domain="[('state', '=', 'pricing')]"/>
+                <filter name="closed" string="Sudah Dijawab" domain="[('state', 'in', ('done', 'refused'))]"/>
+                <separator/>
+                <filter name="mine" string="Pertanyaan Saya" domain="[('asker_ids', 'in', uid)]"/>
+                <filter name="late" string="Lewat Tenggat" domain="[('deadline', '&lt;', 'today'), ('state', 'in', ('waiting', 'supplier', 'pricing'))]"/>
+                <filter name="created" string="Ditanyakan" date="create_date"/>
+                <group>
+                    <filter name="by_brand" string="Merek" context="{'group_by': 'brand'}"/>
+                    <filter name="by_vendor" string="Pemasok" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_reason" string="Alasan Tidak Bisa" context="{'group_by': 'refuse_reason'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_price_check" model="ir.actions.act_window">
+        <field name="name">Cek Harga</field>
+        <field name="res_model">clickerp.price.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_answer': 1, 'search_default_by_brand': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tidak ada harga yang perlu dicek</p><p>Pertanyaan masuk dari tombol “Cek Harga” di Inquiry, penawaran, dan produk. Barang yang sama hanya muncul sekali walau ditanyakan beberapa orang. Centang yang harganya tetap, lalu klik “Harga Tetap”.</p></field>
+    </record>
+    <record id="action_price_check_pricing" model="ir.actions.act_window">
+        <field name="name">Harga Jual yang Perlu Ditetapkan</field>
+        <field name="res_model">clickerp.price.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_price_check_pricing_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_price_check_form')})]"/>
+        <field name="domain">[('state', '=', 'pricing')]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Semua harga jual sudah ditetapkan</p><p>Barang muncul di sini setelah Pembelian mencatat harga beli yang berubah. Harga jualnya sudah diusulkan dengan perbandingan yang sama seperti sebelumnya.</p></field>
+    </record>
+    <record id="action_price_check_mine" model="ir.actions.act_window">
+        <field name="name">Cek Harga</field>
+        <field name="res_model">clickerp.price.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_mine': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Belum ada yang Anda tanyakan</p><p>Klik “Cek Harga” di Inquiry, penawaran, atau produk yang harganya sudah lewat.</p></field>
+    </record>
+    <menuitem id="menu_price_check" name="Cek Harga" parent="purchase.menu_procurement_management" action="action_price_check" sequence="6" groups="purchase.group_purchase_user,clickerp_roles.role_director"/>
+    <menuitem id="menu_price_check_sale" name="Cek Harga" parent="sale.sale_order_menu" action="action_price_check_mine" sequence="26" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_price_check_pricing" name="Harga Jual yang Perlu Ditetapkan" parent="sale.sale_order_menu" action="action_price_check_pricing" sequence="27" groups="sales_team.group_sale_manager,product.group_product_manager,clickerp_pi_core.group_pi_product_admin"/>
+
+    <record id="view_price_check_answer" model="ir.ui.view">
+        <field name="name">clickerp.price.check.answer.form</field>
+        <field name="model">clickerp.price.check.answer</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="mode" invisible="1"/>
+                <p><field name="count" class="oe_inline fw-bold"/> barang. Semua yang bertanya akan dikabari.</p>
+                <group>
+                    <field name="until" invisible="mode != 'wait'" required="mode == 'wait'"/>
+                    <field name="reason" invisible="mode != 'refuse'" required="mode == 'refuse'"/>
+                    <field name="replacement_id" invisible="mode != 'refuse' or count != 1" options="{'no_create': True}"/>
+                    <field name="note" required="reason == 'other'" placeholder="Misalnya: pemasok libur sampai Senin"/>
+                </group>
+                <footer><button name="action_apply" type="object" string="Simpan" class="btn-primary" data-hotkey="q"/><button string="Batal" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tempat bertanya -->
+    <record id="view_product_form_price_check" model="ir.ui.view">
+        <field name="name">product.template.form.price.check</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_product_form_price"/>
+        <field name="arch" type="xml">
+            <button name="action_extend_price" position="after">
+                <field name="price_check_state" widget="badge" class="oe_inline" invisible="not price_check_state"/>
+                <button name="action_price_check" type="object" string="Cek Harga" class="btn-link py-0" invisible="not id or price_check_state or not price_expired" groups="sales_team.group_sale_salesman,purchase.group_purchase_user"/>
+            </button>
+        </field>
+    </record>
+    <record id="action_ask_price" model="ir.actions.server">
+        <field name="name">Cek Harga</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_salesman'), ref('purchase.group_purchase_user')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_price_check()</field>
+    </record>
+    <record id="view_inquiry_form_price_check" model="ir.ui.view">
+        <field name="name">pi.inquiry.form.price.check</field>
+        <field name="model">pi.inquiry</field>
+        <field name="inherit_id" ref="clickerp_pi_inquiry.view_pi_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_quick_quote']" position="before">
+                <field name="price_check_ready" invisible="1"/>
+                <button name="action_price_check" type="object" string="Cek Harga" class="oe_highlight" invisible="not price_check_ready"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info" role="status" invisible="not price_check_text">
+                    <strong>Harganya lewat masa berlaku</strong><field name="price_check_text" nolabel="1" class="d-block mb-0"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_form_price_check" model="ir.ui.view">
+        <field name="name">sale.order.form.price.check</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="clickerp_sale_control.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_request_discount']" position="before">
+                <field name="price_check_ready" invisible="1"/>
+                <button name="action_price_check" type="object" string="Cek Harga" class="btn-primary" groups="sales_team.group_sale_salesman" invisible="not id or not price_check_ready"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" invisible="not price_check_text">
+                    <strong>Harganya lewat masa berlaku, jadi penawaran belum bisa dikirim</strong><field name="price_check_text" nolabel="1" class="d-block mb-0"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="ir_cron_price_check" model="ir.cron">
+        <field name="name">Cek Harga: kembalikan yang janji pemasoknya sudah lewat ke antrean</field>
+        <field name="model_id" ref="model_clickerp_price_check"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_back_to_queue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

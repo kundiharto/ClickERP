@@ -50,7 +50,8 @@ Latihan ini membuat satu inquiry dan satu penawaran draf. Setelah selesai, batal
 | "Belum ada baris yang siap ditawarkan" | Semua baris sudah pernah ditawarkan, atau belum ada yang dipilih | Klik tombol penawaran di bagian atas inquiry untuk membuka yang sudah ada |
 | "… pilih variannya dulu" | Produknya punya pilihan, misalnya ukuran atau rentang, dan permintaannya tidak menyebut yang mana | Buka barisnya, isi **Varian**, lalu klik **Penawaran Cepat** lagi |
 | "… kebutuhan belum ikut di penawaran ini" | Baris itu belum siap. Baris lain tetap ditawarkan | Selesaikan **Langkah Berikutnya** di baris yang disebut |
-| Baris tetap tidak siap setelah dipilih | Data atau harga produknya belum lengkap | Klik **Minta Revalidasi**, lalu tunggu Pembelian atau penyetuju harga |
+| Baris tidak siap karena harganya lewat masa berlaku | Harganya perlu dipastikan ke pemasok | Klik **Cek Harga**. Anda dikabari begitu Pembelian menjawab |
+| Baris tetap tidak siap setelah dipilih | Data produknya belum lengkap | Klik **Minta Revalidasi**, lalu tunggu Pembelian atau penyetuju harga |
 
 ## 7. Checklist Selesai dengan Benar
 

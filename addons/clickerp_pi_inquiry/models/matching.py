@@ -20,6 +20,10 @@ class ProductTemplate(models.Model):
 
     pi_search_text = fields.Char(compute='_compute_pi_search_text', store=True, index='trigram')
 
+    def _catalog_price_ready(self):
+        """True bila harga katalognya saja cukup untuk menawarkan produk yang tidak punya versi penawaran. Diisi modul yang mengatur masa berlaku harga."""
+        return False
+
     @api.depends('name', 'pi_brand', 'pi_model', 'pi_part_number', 'default_code', 'pi_manufacturer_id.name')
     def _compute_pi_search_text(self):
         for rec in self:

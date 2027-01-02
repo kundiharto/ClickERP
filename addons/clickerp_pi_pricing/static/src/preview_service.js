@@ -11,7 +11,7 @@ export const STATUS = {
     approved_override: { label: "Override Disetujui", cls: "text-bg-info", icon: "check" },
     config_error: { label: "Periksa Aturan Harga", cls: "text-bg-danger", icon: "error" },
 };
-export const SOURCES = { recommended: "Rekomendasi", list: "Daftar", floor: "Lantai", manual: "Manual", approved: "Harga Disetujui" };
+export const SOURCES = { catalog: "Katalog", recommended: "Rekomendasi", list: "Daftar", floor: "Lantai", manual: "Manual", approved: "Harga Disetujui" };
 export const CONFIDENCE = {
     high: { label: "Yakin", cls: "text-bg-success" },
     medium: { label: "Cukup yakin", cls: "text-bg-warning" },

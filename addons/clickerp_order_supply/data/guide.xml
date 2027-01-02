@@ -23,4 +23,30 @@ Isi “Perkiraan Tiba”, lalu perbarui bila jadwalnya mundur.</field>
         <field name="highlight_buttons">action_done</field>
         <field name="group_ids" eval="[(6, 0, [ref('stock.group_stock_user')])]"/>
     </record>
+    <record id="guide_price_check_answer" model="clickerp.guide.rule">
+        <field name="code">guide_price_check_answer</field>
+        <field name="model_id" ref="model_clickerp_price_check"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'waiting')]</field>
+        <field name="level">action</field>
+        <field name="title">Tanyakan harganya ke pemasok, lalu jawab di sini</field>
+        <field name="body">Semua yang bertanya dikabari begitu dijawab, dan produknya langsung bisa ditawarkan.</field>
+        <field name="steps">Harganya sama: klik “Harga Tetap”.
+Harganya lain: isi “Harga Beli Baru”, tempel buktinya dengan Ctrl+V, lalu klik “Harga Berubah”.
+Belum dijawab pemasok: klik “Menunggu Pemasok”. Tidak tersedia lagi: klik “Tidak Bisa”.</field>
+        <field name="group_ids" eval="[(6, 0, [ref('purchase.group_purchase_user')])]"/>
+    </record>
+    <record id="guide_price_check_pricing" model="clickerp.guide.rule">
+        <field name="code">guide_price_check_pricing</field>
+        <field name="model_id" ref="model_clickerp_price_check"/>
+        <field name="scope">record</field>
+        <field name="domain">[('state', '=', 'pricing')]</field>
+        <field name="level">action</field>
+        <field name="title">Harga belinya berubah, tetapkan harga jualnya</field>
+        <field name="body">Usulannya memakai perbandingan harga jual dan harga beli yang sama seperti sebelumnya.</field>
+        <field name="steps">Periksa “Harga Jual Baru” dan “Harga Terendah”.
+Klik “Tetapkan Harga Jual”.</field>
+        <field name="highlight_buttons">action_set_price</field>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager'), ref('product.group_product_manager'), ref('clickerp_pi_core.group_pi_product_admin')])]"/>
+    </record>
 </odoo>

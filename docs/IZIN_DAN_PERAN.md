@@ -224,6 +224,11 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - **Staf Pembelian** boleh menambah, mengubah, dan menghapus harga pemasok. Sebelumnya hanya Manajer Pembelian dan Admin Produk.
 - **Ongkir, bukti penawaran, dan catatannya** mengikuti hak melihat harga beli. Berkas buktinya juga tertutup bila alamatnya dibuka langsung.
 
+**Cek Harga** (`clickerp_order_supply`):
+
+- **Bertanya:** semua sales dan Pembelian. **Menjawab:** Pembelian. **Menetapkan harga jual:** Manajer Penjualan, Manajer Produk, dan Admin Produk.
+- **Harga beli, pemasok, dan buktinya** hanya terbaca yang berhak melihat harga beli. Penanya melihat status, harga jual, dan keterangannya.
+
 **Migrasi Pintar** (`clickerp_migration`):
 
 - **Seluruh pemandunya hanya untuk administrator.** Server menolak yang lain, juga bila dipanggil langsung.

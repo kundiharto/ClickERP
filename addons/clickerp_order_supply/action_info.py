@@ -18,6 +18,20 @@ describe('stock.picking.batch', 'action_packing_cancel', 'medium', 'Membatalkan 
          effects=['Jadwalnya kembali mengikuti PO.'], undo='Tidak bisa dibuka lagi. Buat packing list baru dengan “Buat Packing List”.',
          confirm='Ya, Batalkan Packing List')
 
+describe('clickerp.price.check', 'action_same', 'medium', 'Menjawab bahwa harganya tetap dan memperpanjang masa berlakunya.',
+         effects=['Produknya bisa ditawarkan lagi.', 'Semua yang bertanya dikabari.'], undo='Ganti tanggal “Harga Berlaku Sampai” di produknya.', check='“Berlaku Sampai” sudah sesuai jawaban pemasok.')
+describe('clickerp.price.check', 'action_changed', 'medium', 'Mencatat harga beli baru dari pemasok.',
+         effects=['Harga lama tetap tersimpan sebagai riwayat.', 'Harga jualnya menunggu ditetapkan.'], undo='Ubah barisnya di tab Pembelian produk.', check='Harga, mata uang, dan pemasoknya sudah benar.')
+describe('clickerp.price.check', 'action_set_price', 'high', 'Menetapkan harga jual baru untuk produk ini.',
+         effects=['Harga di produk berganti dan produknya bisa ditawarkan.', 'Draf penawaran yang bertanya ikut memakai harga baru bila harganya belum diubah orang.', 'Semua yang bertanya dikabari.'],
+         undo='Ganti harganya lagi di produk.', check='Harga Jual Baru dan Harga Terendah sudah benar.', confirm='Ya, Tetapkan Harga')
+describe('clickerp.price.check', 'action_wait', 'low', 'Mengisi sampai kapan jawaban pemasok ditunggu.')
+describe('clickerp.price.check', 'action_refuse', 'low', 'Mengisi alasan barang ini tidak bisa ditawarkan.')
+describe('clickerp.price.check', 'action_withdraw', 'medium', 'Menarik pertanyaan Anda; pertanyaan orang lain tetap berjalan.', undo='Tanyakan lagi lewat “Cek Harga”.')
+describe('clickerp.price.check.answer', 'action_apply', 'medium', 'Menyimpan jawabannya dan mengabari semua yang bertanya.', undo='Yang menunggu pemasok bisa dijawab kapan saja. Yang tidak bisa harus ditanyakan ulang.')
+describe(['product.template', 'product.product', 'pi.inquiry', 'sale.order'], 'action_price_check', 'medium', 'Menanyakan harga terbaru barang yang harganya lewat masa berlaku ke Pembelian.',
+         effects=['Barang yang sudah ditanyakan orang lain digabung, tidak ditanyakan dua kali.', 'Anda dikabari begitu dijawab.'], undo='Buka Cek Harga, lalu klik “Tarik Pertanyaan”.')
+
 
 # ---------------------------------------------------------------------- akibat tambahan pada tombol bawaan
 @facts('purchase.order', 'button_cancel')

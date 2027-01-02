@@ -2997,7 +2997,7 @@
   {
    "module": "clickerp_sale_control",
    "file": "addons/clickerp_sale_control/models/product.py",
-   "line": 147,
+   "line": 153,
    "surface_type": "UserError",
    "current_text": "Harga %s sudah lewat masa berlakunya. Perpanjang dulu, atau ganti barangnya.",
    "target_menu_label": "",

@@ -8,6 +8,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `23.48 WIB` · **Cek Harga: sales bertanya sekali, Pembelian menjawab banyak barang sekaligus.** Pertanyaan yang sama digabung, jawabannya langsung memperbarui produk, dan semua yang bertanya dikabari. [Panduan](docs/modul/penjualan-layanan.md#cek-harga)
 - `22.55 WIB` · **Pencarian produk tidak harus sama persis.** Tanda hubung, spasi, urutan kata, sebutan Indonesia atau Inggris, dan salah ketik ringan tetap ketemu, dan seri yang persis tampil paling atas. [Panduan](docs/modul/penjualan-layanan.md#mencari-produk)
 - `22.20 WIB` · **Kurir dipilih dari satu daftar resmi.** Nama sembarangan tidak bisa lagi ditulis di penawaran atau harga pemasok. Kode dan layanan tiap kurir terisi sendiri, siap untuk cek ongkir nanti. [Panduan](docs/modul/penjualan-layanan.md#konfirmasi-order)
 - `22.20 WIB` · **Asal barang pemasok memakai isian alamat yang sama seperti kontak.** Kota di Inquiry dan proyek juga dipilih dari daftar kota. Alamat lama ikut pindah. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
@@ -28,6 +29,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `23.48 WIB` · **Penawaran Cepat jalan untuk barang yang hanya punya harga katalog**, selama masa berlakunya belum lewat. Sebelumnya barisnya tidak pernah siap.
 - `22.55 WIB` · **Produk yang harganya lewat masa berlaku tetap terlihat di daftar Produk**, dengan tandanya. Sebelumnya tersembunyi, jadi mudah dikira belum ada.
 - `22.20 WIB` · **RT/RW, kelurahan, dan kecamatan ikut tercetak** di penawaran, order pembelian, faktur, surat jalan, konfirmasi order, dan portal. Sebelumnya hilang di cetakan walau sudah diisi.
 - `21.30 WIB` · **Syarat khusus dari pimpinan tidak lagi dikirim ke bawahannya.** Penyetuju yang tidak punya atasan penyetuju mengklik **Ajukan & Setujui** untuk termin, DP, minimum pesanan, dan diskonnya sekaligus. Yang punya atasan tetap diputuskan atasannya. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)

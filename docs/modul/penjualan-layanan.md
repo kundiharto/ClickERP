@@ -505,8 +505,41 @@ Penulisannya tidak perlu sama persis:
 
 - **Yang ikut dicari:** nama, merek dan nama lainnya, model, nomor part, kode, barcode, keterangan penjualan, dan tag.
 - **Menambah sebutan:** di **Sebutan Pencarian**, tulis sebutan yang artinya sama dalam satu baris, dipisahkan koma. Empat puluh sebutan alat ukur sudah terisi. Yang boleh mengubahnya Admin Produk dan Administrator.
-- **Barang yang harganya lewat masa berlaku** tetap tampil di daftar Produk dengan tanda **Harga lewat masa berlaku**. Di penawaran ia baru bisa dipilih setelah harganya diperpanjang.
+- **Barang yang harganya lewat masa berlaku** tetap tampil di daftar Produk dengan tanda **Harga lewat masa berlaku**. Di draf penawaran ia bisa dipilih, tetapi penawarannya baru bisa dikirim setelah harganya dicek.
 - Mencari dokumen lewat barangnya, misalnya pesanan yang memuat suatu alat, memakai cara yang sama, kecuali salah ketik.
+
+## Cek Harga
+
+**Letak:** tombol **Cek Harga** di Inquiry, penawaran, dan produk · Pembelian ▸ Order ▸ Cek Harga · Penjualan ▸ Order ▸ Cek Harga · Penjualan ▸ Order ▸ Harga Jual yang Perlu Ditetapkan
+
+Untuk barang yang harganya lewat masa berlaku. Barang yang sama hanya ditanyakan sekali walau beberapa sales membutuhkannya, dan semuanya dikabari begitu dijawab.
+
+**Sales**
+
+1. Klik **Cek Harga** di Inquiry atau penawaran. Semua barang yang harganya lewat ikut ditanyakan. Dari daftar Produk, centang barangnya, lalu pilih **Cek Harga** di menu tindakan.
+2. Lanjutkan pekerjaan lain. Sampai mana pertanyaannya terlihat di dokumen itu juga.
+3. Setelah dijawab, buat **Penawaran Cepat** dari Inquiry, atau kirim drafnya.
+
+**Pembelian** membuka **Cek Harga**, yang sudah dikelompokkan per merek, lalu mencentang satu atau banyak barang sekaligus:
+
+| Jawaban | Yang terjadi |
+|---|---|
+| **Harga Tetap** | Masa berlakunya diperpanjang dan barangnya langsung bisa ditawarkan |
+| **Harga Berubah**, setelah **Beli Baru** diisi | Harga beli baru tersimpan, yang lama menjadi riwayat, dan harga jualnya menunggu ditetapkan |
+| **Menunggu Pemasok** | Sales tahu sampai kapan. Lewat tanggalnya, barang kembali ke antrean |
+| **Tidak Bisa** | Alasannya dipilih, dan penggantinya bisa disebutkan |
+
+Bukti dari pemasok cukup ditempel dengan Ctrl+V di dalam barangnya.
+
+**Manajer Penjualan atau Admin Produk** menetapkan harga jual yang berubah. Usulannya memakai perbandingan harga jual dan harga beli yang sama seperti sebelumnya, dan boleh diganti.
+
+**Aturannya**
+
+- Harga di draf penawaran yang bertanya ikut berubah hanya bila belum diubah orang dan tidak didiskon. Penawaran yang sudah terkirim tidak berubah.
+- Harga yang diperpanjang dari layar lain, misalnya **Perpanjang Masa Berlaku Harga**, sekaligus menjawab pertanyaannya.
+- Harga beli dan buktinya tidak terlihat oleh sales.
+- **Harga Tetap Langsung Selesai** dan **Tenggat Cek Harga** (bawaannya 3 hari) diatur di Pembelian ▸ Konfigurasi ▸ Pengaturan.
+- Lamanya menjawab tercatat: tampilkan kolom **Jam Sampai Dijawab** dan **Jam Sampai Selesai**.
 
 ## Harga dan Bukti Pemasok
 

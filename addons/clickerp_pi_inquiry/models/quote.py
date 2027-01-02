@@ -84,7 +84,8 @@ class QuoteBuilder(models.AbstractModel):
             line_qty = qty
             qty = uom._compute_quantity(line_qty, product.uom_id) if uom != product.uom_id else line_qty
             result = Service.check_offer_eligibility(product, context='quotation', qty=qty)[product.id]
-            if result['status'] not in ALLOWED:
+            catalog = result['status'] == 'no_offer' and product._catalog_price_ready()
+            if result['status'] not in ALLOWED and not catalog:
                 rejected.append(f"{product.name}: " + ' '.join(r['message'] for r in result['reasons']))
                 continue
             variants = product.product_variant_ids
@@ -93,10 +94,13 @@ class QuoteBuilder(models.AbstractModel):
                 rejected.append(self.env._('%s: pilih variannya dulu.', product.name) if variants else
                                 self.env._('%s belum punya varian; tambahkan lewat penawaran biasa.', product.name))
                 continue
-            version = Service.get_offer_version(product)
-            price = version.sudo()._unit_price_for(qty)
-            if version.currency_id != order_currency:
-                price = version.currency_id._convert(price, order_currency, company, now.date())
+            if catalog:
+                price = product.currency_id._convert(product.list_price, order_currency, company, now.date())
+            else:
+                version = Service.get_offer_version(product)
+                price = version.sudo()._unit_price_for(qty)
+                if version.currency_id != order_currency:
+                    price = version.currency_id._convert(price, order_currency, company, now.date())
             if result['customer_quotation_max_valid_until']:
                 limits.append(result['customer_quotation_max_valid_until'])
             clauses += result['clauses']
@@ -189,7 +193,7 @@ class SaleOrder(models.Model):
             if not lines:
                 continue
             for line in lines:
-                if line.sale_line_id._pi_evaluate('confirm')['status'] in ALLOWED:
+                if line.sale_line_id._pi_evaluate('confirm')['status'] in ALLOWED or line.product_tmpl_id._catalog_price_ready():
                     line.quoted = True
             for inquiry in lines.inquiry_id:
                 if inquiry.state not in ('lost', 'cancelled', 'won') and lines.filtered(

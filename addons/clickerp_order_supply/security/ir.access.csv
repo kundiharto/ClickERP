@@ -22,3 +22,12 @@ access_supplier_evidence_group_account_invoice,supplier.evidence.group_account_i
 access_supplier_evidence_group_account_readonly,supplier.evidence.group_account_readonly,clickerp.supplier.evidence,account.group_account_readonly,r,
 access_supplier_evidence_company,supplier.evidence.company,clickerp.supplier.evidence,,crud,"['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]"
 access_supplierinfo_buyer,supplierinfo.buyer,product.supplierinfo,purchase.group_purchase_user,crud,
+access_price_check_user,price.check.user,clickerp.price.check,base.group_user,r,
+access_price_check_buyer,price.check.buyer,clickerp.price.check,purchase.group_purchase_user,ru,
+access_price_check_sale_manager,price.check.sale_manager,clickerp.price.check,sales_team.group_sale_manager,ru,
+access_price_check_product_manager,price.check.product_manager,clickerp.price.check,product.group_product_manager,ru,
+access_price_check_product_admin,price.check.product_admin,clickerp.price.check,clickerp_pi_core.group_pi_product_admin,ru,
+access_price_check_company,price.check.company,clickerp.price.check,,crud,"[('company_id', 'in', company_ids)]"
+access_price_check_ask_user,price.check.ask.user,clickerp.price.check.ask,base.group_user,r,
+access_price_check_ask_company,price.check.ask.company,clickerp.price.check.ask,,crud,"[('company_id', 'in', company_ids)]"
+access_price_check_answer,price.check.answer,clickerp.price.check.answer,base.group_user,cru,"[('create_uid', '=', user.id)]"

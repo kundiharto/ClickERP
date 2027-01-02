@@ -1,3 +1,13 @@
+# PR_TERAKHIR — Cek Harga
+
+- **`clickerp.price.check`** di `clickerp_order_supply` 20.0.0.6.0: satu cek harga terbuka per produk dan perusahaan; tiap penanya dan dokumen asalnya dicatat di `clickerp.price.check.ask`.
+- **Jawabannya menjadi data produk:** baris harga pemasok baru beserta buktinya, harga jual, harga terendah, dan masa berlaku. Tidak ada salinan kedua.
+- **`clickerp_sale_control` 20.0.0.16.0:** barang yang harganya lewat bisa dipilih di draf penawaran dan tetap tertahan saat dikirim. Baris Inquiry tanpa versi penawaran komersial dinilai dari harga katalognya, kecuali bila penegakannya `enforce`.
+- **`clickerp_pi_inquiry` 20.0.0.9.1:** kait `_catalog_price_ready` untuk Penawaran Cepat.
+- **Pengaturan:** Harga Tetap Langsung Selesai, dan Tenggat Cek Harga.
+- **Belum selesai:** ongkir belum dihitung ke usulan harga jual.
+- **Pemasangan:** `git pull`, lalu `./tools/perbarui.sh`.
+
 # PR_TERAKHIR — Pencarian produk
 
 - **`clickerp_pi_inquiry` 20.0.0.9.0:** `find_key` di produk menyimpan nama, merek, model, kode, barcode, keterangan, dan tag dalam bentuk kata dan bentuk rapat, dengan indeks trigram. `name_search`, kotak pencarian, katalog, dan pencarian dokumen lewat barangnya memakainya.
