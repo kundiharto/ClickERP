@@ -251,6 +251,7 @@ class Migration(models.Model):
                 # langsung ke kolomnya: dokumennya terkunci, dan pajak di barisnya memang tidak boleh berubah
                 self.env.cr.execute('UPDATE sale_order SET fiscal_position_id = %s WHERE id = %s', [position.id or None, order.id])
         orders.invalidate_recordset(['fiscal_position_id'])
+        self._plan()      # sekalian mengambil perubahan terbaru: mata uang pemasok dan nomor lanjutannya ikut terisi
         self._wake()
 
     def _wake(self):

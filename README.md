@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 2 Januari 2027, 17.53 WIB | **Memperbarui ClickERP cukup satu perintah.** Dicadangkan dulu, datanya tetap, dan tidak perlu dipasang ulang. [Panduan](docs/INSTALASI.md#memperbarui) |
 | 2 Januari 2027, 15.38 WIB | **Pindah dari sistem lama tanpa kehilangan riwayat.** Pelanggan, produk, dan semua transaksinya ikut, beserta sales yang melayaninya. Yang meragukan ditanyakan ke orangnya. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama) |
 | 2 Januari 2027, 15.38 WIB | **Harga produk punya masa berlaku.** Yang sudah lewat diperpanjang banyak sekaligus dalam satu langkah. [Panduan](docs/modul/penjualan-layanan.md#masa-berlaku-harga) |
 | 1 Januari 2027, 10.47 WIB | **Setujui dengan Perubahan.** Penyetuju membetulkan jumlah atau nominalnya lalu langsung menyetujui, tanpa menolak dan menunggu diajukan ulang. Yang diminta tetap tercatat. [Panduan](docs/modul/produktivitas.md#setujui-dengan-perubahan) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
 | 31 Desember 2026, 14.39 WIB | **Akibat sebuah tombol terbaca sebelum ditekan.** Tindakan yang menyentuh stok, uang, atau pesan keluar bertanya dulu, dengan angka dokumennya. Yang mudah dikoreksi tetap langsung berjalan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol) |
 | 30 Desember 2026, 08.15 WIB | **Petunjuk kini bisa diklik.** Pesan yang menyuruh ke layar lain membawa Anda langsung ke sana, sesuai hak akses. Yang tidak berhak bisa meminta bantuan rekan yang berwenang dengan satu klik. [Panduan](docs/modul/fondasi.md#petunjuk-yang-bisa-diklik) |
-| 30 Desember 2026, 03.19 WIB | **Foto yang disetujui langsung menjadi foto produk, dan brosurnya jadi dalam satu klik.** Brosur dan katalog kini berfoto dan memakai logo perusahaan. Tenggat materi dan rencana terbit terlihat di satu kalender. [Panduan](docs/modul/clickpublish.md#foto-produk) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

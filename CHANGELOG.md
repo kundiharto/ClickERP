@@ -8,6 +8,9 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
+- `17.53 WIB` · **ClickERP yang sudah terpasang diperbarui dengan satu perintah.** Dicadangkan dulu, hanya modul yang tertinggal yang diperbarui, dan datanya tetap. Tidak perlu dipasang ulang. [Panduan](docs/INSTALASI.md#memperbarui)
+- `17.53 WIB` · **Administrator bisa menjawab Meja Konfirmasi milik siapa pun.** Klik jumlah pertanyaannya di halaman kemajuan, atau pilih orangnya di Meja Konfirmasi. Nama penjawabnya tetap tercatat. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `17.53 WIB` · **Pemasok terakhir diusulkan walau harganya sudah lewat.** Permintaan pembelian tidak lagi berhenti untuk memilih pemasok yang itu-itu juga. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
 - `15.38 WIB` · **Pindah dari sistem lama lewat pemandu di dalam ClickERP.** Database baru langsung menyambut dengan pilihan pindah atau mulai dari kosong. Pengguna, pelanggan, vendor, dan produk diambil di belakang layar, dan sistem lamanya hanya dibaca. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
 - `15.38 WIB` · **Riwayat transaksi ikut pindah sebagai dokumen sungguhan.** Membuka satu pelanggan memperlihatkan semua penawaran, pesanan, kiriman, faktur, garansi, dan perbaikannya, beserta sales yang pernah melayaninya. Stok dan pembukuan tidak berubah karenanya. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
 - `15.38 WIB` · **Yang meragukan ditanyakan ke orang yang paling tahu.** Meja Konfirmasi mengirim pertanyaan ke sales atau pembelinya, satu per satu, dengan bukti dan usulan jawaban. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
@@ -16,6 +19,11 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `17.53 WIB` · **PPN tidak hilang dari penawaran baru** bila negara di alamat kirim pelanggan belum diisi. Sebelumnya pelanggan seperti itu dianggap pembeli luar negeri.
+- `17.53 WIB` · **Barang yang harganya lewat masa berlaku tidak bisa lagi terkirim** lewat pesanan lama yang digandakan.
+- `17.53 WIB` · **Pindah dari sistem lama mengikuti profil perusahaan.** Peran, nama gudang, dan format nomor yang sudah ditetapkan tidak tertimpa, dan nomor penawaran serta pembelian menyambung yang lama.
+- `17.53 WIB` · **Pengambilan data tidak lagi membuat server memulai ulang dirinya** saat data yang diambil banyak.
+- `17.53 WIB` · **Riwayat lama tidak memenuhi Pekerjaan Saya,** dan penawaran lama yang masih berlaku bisa langsung disetujui pelanggan.
 - `15.38 WIB` · **Nama kontak tetap tercetak di surat penawaran** walau alamatnya berbeda dari perusahaannya.
 
 ## 1 Januari 2027
