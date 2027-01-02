@@ -35,7 +35,15 @@ class TestPartners(MigrationCase):
             self.assertEqual((vendor.property_purchase_currency_id.name, vendor.property_purchase_currency_id.active, bool(local.property_purchase_currency_id)), ('JPY', True, False))
             vendor.property_purchase_currency_id = self.env.ref('base.EUR')
             self.work(mine)
-        self.assertEqual(vendor.property_purchase_currency_id.name, 'EUR', 'yang dipilih orang tidak ditimpa')
+            self.assertEqual(vendor.property_purchase_currency_id.name, 'EUR', 'yang dipilih orang tidak ditimpa')
+            # harga yang sudah ada tetap dengan mata uangnya: Rp11 juta tidak boleh menjadi 11 juta yen
+            vendor.property_purchase_currency_id = False
+            price = self.env['product.supplierinfo'].with_company(self.company).create({'partner_id': vendor.id, 'product_tmpl_id': self.env['product.template'].create({'name': 'Barang Campur'}).id, 'price': 11193086, 'currency_id': self.env.ref('base.THB').id, 'company_id': self.company.id})
+            self.env.flush_all()
+            mine._again('partner')
+            self.work(mine)
+            self.env.invalidate_all()
+        self.assertEqual((vendor.property_purchase_currency_id.name, price.currency_id.name), ('JPY', 'THB'))
 
     def test_who_served_the_customer_is_kept(self):
         with self.source():

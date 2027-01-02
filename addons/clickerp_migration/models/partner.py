@@ -369,7 +369,11 @@ class PartnerWorker(models.AbstractModel):
             currency = self.env['res.currency'].with_context(active_test=False).search([('name', '=', name)], limit=1)
             if currency and (bare := vendors.filtered(lambda vendor: not vendor.property_purchase_currency_id)):
                 currency.active = True
+                # inti ikut mengganti mata uang semua harga pemasok itu; harga yang sudah ada dikembalikan ke mata uangnya sendiri
+                before = self.env['product.supplierinfo'].with_context(active_test=False).search([('partner_id', 'in', bare.ids)]).grouped('currency_id')
                 bare.property_purchase_currency_id = currency
+                for own, prices in before.items():
+                    prices.currency_id = own
         return super()._extra(part, source)
 
     def _may_picture(self, part, record):
