@@ -80,12 +80,13 @@
         <field name="model">clickerp.supply.vendor</field>
         <field name="arch" type="xml">
             <form string="Pilih Pemasok">
-                <p class="text-muted">Barang ini belum punya pemasok di data produknya. Pilihan Anda dipakai untuk permintaan ini saja.</p>
+                <p class="text-muted">Barang ini belum punya harga pemasok yang berlaku. Pemasok terakhirnya sudah terisi bila diketahui. Pilihan Anda dipakai untuk permintaan ini saja.</p>
                 <field name="line_ids" nolabel="1">
                     <list editable="bottom" create="0" delete="0">
                         <field name="product_id" force_save="1"/>
                         <field name="qty"/>
                         <field name="vendor_id" required="1" context="{'res_partner_search_mode': 'supplier'}" options="{'no_create': True}"/>
+                        <field name="note"/>
                     </list>
                 </field>
                 <footer>

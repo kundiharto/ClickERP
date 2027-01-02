@@ -3,7 +3,7 @@
 Satu baris per pengiriman, jadi komponen paket tampil sendiri-sendiri. Harga jual tidak ikut dibaca."""
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import SQL
+from odoo.tools import SQL, format_amount, format_date
 
 
 class SupplyRow(models.AbstractModel):
@@ -72,8 +72,17 @@ class SupplyNeed(models.Model):
         loose = moves.filtered(lambda m: not vendors[m.id])
         if not loose:
             return self._create_rfq(moves, vendors)
-        wizard = self.env['clickerp.supply.vendor'].create({'move_ids': moves.ids, 'line_ids': [Command.create({'product_id': product.id, 'qty': sum(group.mapped('supply_open_qty'))}) for product, group in loose.grouped('product_id').items()]})
+        wizard = self.env['clickerp.supply.vendor'].create({'move_ids': moves.ids, 'line_ids': [Command.create({'product_id': product.id, 'qty': sum(group.mapped('supply_open_qty')), **self._last_vendor(product, group.company_id[:1])}) for product, group in loose.grouped('product_id').items()]})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Pilih Pemasok'), 'res_model': wizard._name, 'res_id': wizard.id, 'views': [(False, 'form')], 'target': 'new'}
+
+    @api.model
+    def _last_vendor(self, product, company):
+        """Pemasok terakhirnya masih diketahui walau harganya sudah lewat masa berlaku. Diusulkan, bukan dipilihkan diam-diam."""
+        last = self.env['product.supplierinfo'].sudo().search([
+            ('product_tmpl_id', '=', product.product_tmpl_id.id), ('product_id', 'in', (product.id, False)), ('company_id', 'in', (company.id, False)), ('partner_id.active', '=', True), ('date_end', '!=', False)], order='date_end desc, id desc', limit=1)
+        if not last:
+            return {}
+        return {'vendor_id': last.partner_id.id, 'note': self.env._('Harga terakhir %(p)s, berlaku sampai %(d)s.', p=format_amount(self.env, last.price, last.currency_id), d=format_date(self.env, last.date_end))}
 
     @api.model
     def _still_open(self, move_ids):

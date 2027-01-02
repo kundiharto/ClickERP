@@ -3,7 +3,7 @@
     'summary': 'Status tiap barang di pesanan, pembelian dari kebutuhan pesanan, dan packing list yang memuat beberapa PO',
     'description': 'Memakai kaitan stok bawaan antara penerimaan dan pengiriman, tanpa catatan stok kedua. '
                    'Sales melihat status dan tanggalnya saja; pemasok, nomor PO, dan harga beli tidak ikut.',
-    'version': '20.0.0.3.0',
+    'version': '20.0.0.3.1',
     'category': 'Sales/Sales',
     'author': 'ClickERP',
     'license': 'LGPL-3',

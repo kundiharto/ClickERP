@@ -52,6 +52,9 @@ class TestRules(BaseCase):
         self.assertEqual(rules.place_key('Sumatera Utara'), rules.place_key('Sumatra Utara'))
         self.assertNotEqual(rules.place_key('Jawa Barat'), rules.place_key('Jawa Tengah'))
 
+    def test_a_name_is_ready_to_print(self):
+        self.assertEqual([rules.person_name(text) for text in ('Ibu  Husnul,', ' PT. Maju Jaya, Tbk. ', None, 'dr. Sari (Lab)')], ['Ibu Husnul', 'PT. Maju Jaya, Tbk.', '', 'dr. Sari (Lab)'])
+
     def test_the_next_number_continues(self):
         old = ['P/25/00333', 'P/26/00541', 'P/26/00542', 'P00295', 'New', None]
         self.assertEqual(rules.last_number('P/%(y)s/', False, old), 542)

@@ -47,6 +47,11 @@ def emails(*texts):
     return [value for value in values if EMAIL.match(value)], [value for value in values if not EMAIL.match(value)]
 
 
+def person_name(text):
+    """Nama tanpa spasi ganda dan tanpa koma yang tertinggal di ujungnya, karena ikut tercetak di sapaan surat."""
+    return ' '.join(str(text or '').split()).strip(' ,;')
+
+
 def phone_key(text):
     digits = re.sub(r'\D', '', str(text or ''))
     if digits.startswith('0'):

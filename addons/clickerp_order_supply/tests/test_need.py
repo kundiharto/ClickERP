@@ -1,3 +1,6 @@
+from datetime import timedelta
+
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
 
@@ -45,6 +48,18 @@ class TestSupplyNeed(SupplyCase):
         order = self.sell({self.goods: 5})
         self.needs(order).action_create_rfq()
         self.assertEqual(self.state(order), 'preparing')
+
+    def test_last_known_vendor_is_proposed(self):
+        """Harganya sudah lewat, tetapi pemasoknya masih orang yang sama."""
+        loose = self.item('Barang Harga Pemasok Lewat', vendor=False)
+        today = fields.Date.today()
+        self.env['product.supplierinfo'].create([{'partner_id': self.vendor.id, 'product_tmpl_id': loose.product_tmpl_id.id, 'price': 103, 'date_end': today - timedelta(days=30)}])
+        order = self.sell({loose: 1})
+        wizard = self.env['clickerp.supply.vendor'].with_user(self.supply).browse(self.needs(order).action_create_rfq()['res_id'])
+        self.assertEqual(wizard.line_ids.vendor_id, self.vendor)
+        self.assertIn('103', wizard.line_ids.note)
+        wizard.action_apply()
+        self.assertEqual(self.drafts(order).partner_id, self.vendor)
 
     def test_missing_vendor_is_asked(self):
         loose = self.item('Barang Tanpa Pemasok', vendor=False)

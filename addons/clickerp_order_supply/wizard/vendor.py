@@ -31,3 +31,4 @@ class SupplyVendorLine(models.TransientModel):
     product_id = fields.Many2one('product.product', 'Produk', readonly=True, required=True)
     qty = fields.Float('Jumlah', digits='Product Unit', readonly=True)
     vendor_id = fields.Many2one('res.partner', 'Pemasok')
+    note = fields.Char('Keterangan', readonly=True)

@@ -267,7 +267,7 @@ class PartnerWorker(models.AbstractModel):
         emails, strange = rules.emails(*(old.get(name) for name in sorted(old) if name.startswith('email')))
         numbers = rules.phones(*(old.get(name) for name in ('phone', 'mobile')), *(old.get(name) for name in sorted(old) if EXTRA.fullmatch(name) and not name.startswith('email')))
         weight = item.weight or NOTHING
-        name = (old.get('name') or '').strip()
+        name = rules.person_name(old.get('name'))
         name = name if re.search(r'\w', name) else ''       # “-” atau titik saja bukan nama
         values = {
             'name': name or (False if old.get('parent_id') and old.get('type') != 'contact' else (emails or numbers or [self.env._('Tanpa nama %s', item.source_id)])[0]),
