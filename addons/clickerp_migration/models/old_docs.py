@@ -2,6 +2,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.clickerp_pi_core.models.util import internal
+
 from .quiet import loading
 
 PAID = [('paid', 'Lunas'), ('partial', 'Sebagian'), ('open', 'Belum dibayar')]
@@ -18,6 +20,14 @@ class OldDocument(models.AbstractModel):
         """Riwayat yang sudah selesai. Selama migrasinya berjalan, pemuatnya sendiri tetap boleh mengubah."""
         return self.browse() if loading(self.env) else self.filtered(lambda doc: doc.old_system and not doc.old_live)
 
+    def _old_copied(self, pairs, default):
+        """Pajak lama hanya untuk riwayat. Salinannya memakai pajak yang berlaku sekarang; yang dulu tanpa pajak tetap tanpa pajak."""
+        for old, new in pairs:
+            tax = (new.company_id or self.env.company)[default]
+            if old.old_system and tax:
+                new.order_line.filtered(lambda line: line.tax_ids and not any(line.tax_ids.mapped('active'))).tax_ids = tax
+        return True
+
     def _old_refuse(self, text):
         if closed := self._old_closed():
             raise UserError(self.env._('%(d)s berasal dari sistem lama dan sudah selesai. %(t)s', d=', '.join(closed[:3].mapped('display_name')), t=text))
@@ -33,6 +43,18 @@ class SaleOrder(models.Model):
 
     def _quote_check_hold(self, *args, **kwargs):
         return None if loading(self.env) else super()._quote_check_hold(*args, **kwargs)
+
+    def copy(self, default=None):
+        orders = super().copy(default)
+        self._old_copied(zip(self, orders), 'account_sale_tax_id')
+        return orders
+
+    def _old_as_sent(self):
+        """Penawaran lama yang masih berlaku sudah di tangan pelanggan: disimpan sebagai versi terkirim, jadi tidak dinilai ulang dan perubahannya lewat revisi."""
+        for order in self.filtered(lambda order: order.old_live and order.state == 'sent'):
+            order._quote_store_version(sent_at=order.date_order)
+            for line in order.order_line.filtered('product_id'):
+                internal(line).write({'quote_cleared_price': line._quote_net_price()})
 
     def action_unlock(self):
         self.filtered(lambda order: order.state == 'sale')._old_refuse(self.env._('Buat pesanan baru bila pelanggannya memesan lagi.'))
@@ -71,6 +93,11 @@ class PurchaseOrder(models.Model):
     def _get_invoiced(self):
         super()._get_invoiced()
         self.filtered(lambda order: order.old_shut and order.state == 'purchase').invoice_status = 'invoiced'
+
+    def copy(self, default=None):
+        orders = super().copy(default)
+        self._old_copied(zip(self, orders), 'account_purchase_tax_id')
+        return orders
 
     def button_unlock(self):
         self._old_refuse(self.env._('Buat order baru bila barangnya dibeli lagi.'))

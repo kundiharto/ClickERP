@@ -93,7 +93,9 @@ class RestWorker(models.AbstractModel):
                     getattr(self, f'_rest_{choice}')(migration, order)
         for model, (kind, *_rest) in DOCS.items():      # yang masih berlaku dan yang masih berjalan dikerjakan seperti dokumen biasa
             if model == 'sale.order':
-                self.env[model].search([('old_system', '=', True), ('company_id', '=', migration.company_id.id), ('state', 'in', ('draft', 'sent')), ('validity_date', '>=', fields.Date.context_today(self))]).old_live = True
+                quotes = self.env[model].search([('old_system', '=', True), ('company_id', '=', migration.company_id.id), ('state', 'in', ('draft', 'sent')), ('validity_date', '>=', fields.Date.context_today(self))])
+                quotes.old_live = True
+                quotes.with_context(migration_loading=False)._old_as_sent()
 
     def _shut(self, order):
         """Tidak ada lagi yang ditagih."""

@@ -322,6 +322,25 @@ class TestTrade(TestProducts):
         self.assertEqual((order.order_line.qty_delivered, order.invoice_status, bought.order_line.qty_received), (3, 'invoiced', 5))
         self.assertFalse((order.picking_ids | bought.picking_ids).filtered(lambda picking: picking.state not in ('done', 'cancel')))
 
+    def test_a_quotation_already_sent_is_not_judged_again(self):
+        """Pelanggan sudah memegang suratnya. Syaratnya tidak diminta disetujui lagi, tetapi mengubahnya tetap lewat revisi."""
+        with self.source():
+            mine = self.loaded()
+            quote = self.here(mine, 3, 'sale')
+            self.assertFalse(quote.version_ids)
+            self.closed(mine, 'done')
+        version = quote._quote_sent_version()
+        self.assertEqual((quote.state, len(quote.version_ids), version.sent_at, quote.order_line.mapped('quote_cleared_price')), ('sent', 1, quote.date_order, [900.0]))
+
+    def test_a_copy_uses_the_tax_of_today(self):
+        with self.source():
+            mine = self.loaded()
+        order, bought = self.here(mine, 1, 'sale'), self.here(mine, 1, 'purchase')
+        self.assertFalse(order.order_line.tax_ids.filtered('active'))
+        again = order.copy()
+        self.assertEqual((again.order_line.filtered('product_id').tax_ids, again.old_system, again.amount_untaxed), (self.company.account_sale_tax_id, False, order.amount_untaxed))
+        self.assertFalse(bought.copy().order_line.tax_ids, 'yang dulu tanpa pajak tetap tanpa pajak')
+
     def test_cancelled_rest_is_taken_off(self):
         with self.source():
             mine = self.loaded()
