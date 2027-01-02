@@ -11,7 +11,7 @@ OPS = {'=': lambda a, b: a == b, '!=': lambda a, b: a != b, '>': lambda a, b: a 
 
 
 MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment', 'term': 'account.payment.term', 'lead': 'crm.lead', 'inquiry': 'pi.inquiry', 'sale': 'sale.order', 'purchase': 'purchase.order', 'picking': 'stock.picking',
-          'invoice': 'account.move', 'warranty': 'clickerp.customer.unit', 'talk': 'mail.message', 'brochure': 'clickerp.documents.document', 'paper': 'ir.attachment'}
+          'invoice': 'account.move', 'warranty': 'clickerp.customer.unit', 'repair': 'repair.order', 'talk': 'mail.message', 'brochure': 'clickerp.documents.document', 'paper': 'ir.attachment'}
 
 
 def plain(value):

@@ -69,6 +69,9 @@ class TestTrade(TestProducts):
             'account.move.line': [bline(1, 1, 105, 5, sale_line_ids=[1]), bline(2, 1, 102, 1, sale_line_ids=[2]), bline(3, 2, 105, 1, sale_line_ids=[3]), bline(4, 3, 105, 1), bline(5, 4, 105, 5, purchase_line_id=[1, 'x'], price_unit=20.0, discount=0.0, tax_ids=[]),
                                   bline(6, 7, 105, 2, purchase_line_id=[2, 'x'], price_unit=20.0, discount=0.0, tax_ids=[])],
             'product.warranty': [{'id': 1, 'partner_id': [20, 'x'], 'product_id': [100, 'x'], 'product_serial_id': [3, '2301-C'], 'serial_no': '2301-C', 'warranty_create_date': '2023-05-10', 'warranty_end_date': '2026-05-09', 'renew_no': 0, 'state': 'in_progress', **WHEN}],
+            'repair.order': [{'id': number, 'name': f'RMA/{number}', 'state': state, 'description': 'Layar mati', 'internal_notes': False, 'quotation_notes': False, 'product_id': [100, 'x'], 'product_qty': 1.0, 'product_uom': [1, 'Units'], 'lot_id': [3, '2301-C'], 'partner_id': [20, 'x'],
+                              'user_id': [7, 'Dimas'], 'schedule_date': False, 'priority': '0', 'amount_total': 50.0, 'create_date': '2024-02-02 00:00:00', **WHEN} for number, state in ((1, 'done'), (2, 'under_repair'))],
+            'repair.fee': [{'id': 1, 'repair_id': [1, 'x'], 'name': 'Ganti layar', 'product_id': [102, 'x'], 'product_uom_qty': 1.0, 'price_subtotal': 50.0}],
             'product.template': [{'id': 1105, 'brochure_filename': 'Brosur Massal', 'active': True}],
         })
         cls.tables['hr.employee'] = [{'id': 1, 'user_id': [7, 'Dimas'], 'job_title': 'Sales Staff', 'job_id': False}]
@@ -220,6 +223,15 @@ class TestTrade(TestProducts):
             mine = self.loaded()
         card = self.here(mine, 1, 'warranty')
         self.assertEqual((card.serial, card.partner_id, card.warranty_end), ('2301-C', self.here(mine, 20), date(2026, 5, 10)))
+
+    def test_repairs_follow_the_tool(self):
+        with self.source():
+            mine = self.loaded()
+        done, running = self.here(mine, 1, 'repair'), self.here(mine, 2, 'repair')
+        self.assertEqual((done.name, done.state, done.lot_id.name, str(done.create_date)[:10], running.state), ('RMA/1', 'done', '2301-C', '2024-02-02', 'confirmed'))
+        self.assertIn('Layar mati', done.internal_notes)
+        self.assertIn('Ganti layar', done.internal_notes)
+        self.assertFalse(done.move_id)
 
     def test_talk_only_on_running_documents(self):
         with self.source():

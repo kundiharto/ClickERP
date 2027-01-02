@@ -116,7 +116,7 @@ class MigrationPart(models.Model):
 
     @api.model
     def _kinds(self):
-        return ['partner', 'owner', 'brand', 'product', 'supplier', 'place', 'lot', 'stock', 'term', 'rate', 'lead', 'inquiry', 'sale', 'purchase', 'picking', 'invoice', 'shift', 'warranty', 'rest', 'talk', 'file', 'brochure', 'paper']
+        return ['partner', 'owner', 'brand', 'product', 'supplier', 'place', 'lot', 'stock', 'term', 'rate', 'lead', 'inquiry', 'sale', 'purchase', 'picking', 'invoice', 'shift', 'warranty', 'repair', 'rest', 'talk', 'file', 'brochure', 'paper']
 
     def _worker(self):
         """Pengolah jenis data ini, sebagai sistem dan tanpa suara."""

@@ -147,6 +147,7 @@ Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi
 - **Retur tetap bisa** dari kiriman lama. Barangnya masuk ke gudang atau keluar dari gudang seperti biasa.
 - **Peluang yang lebih dari 12 bulan** diarsipkan tanpa dianggap kalah. Penawaran lama yang masa berlakunya lewat disaring dari daftar; lepas saringannya untuk melihat semuanya.
 - **Brosur produk** masuk ke Pustaka Aset dengan keadaan disetujui, jadi ikut terlampir saat penawaran dikirim.
+- **Perbaikan** masuk beserta nomor seri dan catatan pekerjaannya. Yang belum selesai dilanjutkan di ClickERP.
 - **Nomor berikutnya** untuk kiriman dan order pembelian menyambung nomor lama.
 
 **Pekerjaan yang belum selesai** ditanyakan di **Meja Konfirmasi** ke sales atau pembelinya:
