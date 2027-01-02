@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "0e179b1664376e24"
+   "docs/IZIN_DAN_PERAN.md": "0c19689a93a612b5"
   }
  },
  "ITM-L1-03": {
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "0e179b1664376e24"
+   "docs/IZIN_DAN_PERAN.md": "0c19689a93a612b5"
   }
  },
  "ITM-L2-04": {
