@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ketiganya dikerjakan di halamannya sendiri. Panduan ini tampil bila catatannya dibuka langsung. -->
+    <record id="guide_migration" model="clickerp.guide.rule">
+        <field name="code">guide_migration</field>
+        <field name="model_id" ref="model_clickerp_migration"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Perpindahan dari sistem lama</field>
+        <field name="body">Langkah dan kemajuannya ada di halaman Mulai memakai ClickERP.</field>
+    </record>
+    <record id="guide_migration_item" model="clickerp.guide.rule">
+        <field name="code">guide_migration_item</field>
+        <field name="model_id" ref="model_clickerp_migration_item"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Satu data dari sistem lama</field>
+        <field name="body">Diolah sendiri oleh sistem. Yang meragukan ditanyakan di Meja Konfirmasi.</field>
+    </record>
+    <record id="guide_migration_question" model="clickerp.guide.rule">
+        <field name="code">guide_migration_question</field>
+        <field name="model_id" ref="model_clickerp_migration_question"/>
+        <field name="scope">record</field>
+        <field name="level">info</field>
+        <field name="title">Pertanyaan tentang data lama</field>
+        <field name="body">Dijawab di Meja Konfirmasi, lengkap dengan bukti dan usulannya.</field>
+    </record>
+</odoo>
