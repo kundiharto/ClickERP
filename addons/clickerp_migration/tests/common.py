@@ -73,7 +73,7 @@ class FakeSource:
 def partner(number, name, **kw):
     return {'id': number, 'name': name, 'is_company': True, 'type': 'contact', 'parent_id': False, 'commercial_partner_id': [number, name], 'active': True, 'write_date': '2026-01-01 00:00:00',
             'create_date': '2022-03-04 05:06:07', 'email': False, 'email2': False, 'phone': False, 'mobile': False, 'vat': False, 'comment': False, 'user_id': False, 'lang': 'id_ID', 'street': False,
-            'city': False, 'country_id': False, 'state_id': False, 'customer_rank': 0, 'supplier_rank': 0, 'image_1920': False, 'create_uid': [7, 'Dimas'], **kw}
+            'city': False, 'country_id': False, 'state_id': False, 'customer_rank': 0, 'supplier_rank': 0, 'image_1920': False, 'create_uid': [7, 'Dimas'], 'property_purchase_currency_id': False, **kw}
 
 
 PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
@@ -115,7 +115,7 @@ class MigrationCase(TransactionCase):
                 partner(1, 'OdooBot', is_company=False), partner(2, 'PT Lama Jaya'), partner(70, 'Dimas', is_company=False), partner(80, 'Sari', is_company=False),
                 partner(10, 'PT Klinik Sehat', email='halo@klinik.example.com; tagihan@klinik.example.com', phone='022-5550417', mobile='0812 3456 7890', user_id=[8, 'Sari'], country_id=[100, 'Indonesia'], state_id=[621, 'Jawa Barat'], comment='<p><br></p>'),
                 partner(11, 'Laras', is_company=False, parent_id=[10, 'PT Klinik Sehat'], commercial_partner_id=[10, 'PT Klinik Sehat'], email='laras@klinik.example.com'),
-                partner(20, 'CV Kopi Sudut', email='kopi@sudut.example.com', phone='0227771234'),
+                partner(20, 'CV Kopi Sudut', property_purchase_currency_id=[3, 'JPY'], email='kopi@sudut.example.com', phone='0227771234'),
                 partner(30, 'Rumah Dimas', is_company=False, type='private'),
             ],
             'ir.model.fields': [{'id': 55, 'model': 'res.partner', 'name': 'user_id'}],

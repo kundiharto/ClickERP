@@ -26,6 +26,16 @@ class TestPartners(MigrationCase):
         row = self.report(mine)
         self.assertEqual((row['total'], row['loaded'], row['skipped'], row['gap'], row['settled']), (8, 6, 2, 0, True), row)
 
+    def test_a_foreign_vendor_is_paid_in_its_own_currency(self):
+        with self.source():
+            mine = self.ready()
+            self.work(mine)
+            vendor, local = (self.here(mine, number).with_company(self.company) for number in (20, 10))
+            self.assertEqual((vendor.property_purchase_currency_id.name, vendor.property_purchase_currency_id.active, bool(local.property_purchase_currency_id)), ('JPY', True, False))
+            vendor.property_purchase_currency_id = self.env.ref('base.EUR')
+            self.work(mine)
+        self.assertEqual(vendor.property_purchase_currency_id.name, 'EUR', 'yang dipilih orang tidak ditimpa')
+
     def test_who_served_the_customer_is_kept(self):
         with self.source():
             mine = self.ready()

@@ -124,6 +124,8 @@ class PartnerWorker(models.AbstractModel):
             'asked': source.tally('crm.lead', [('partner_id', '!=', False)], 'partner_id'), 'billed': source.tally('account.move', [('move_type', 'in', ['out_invoice', 'out_refund', 'in_invoice', 'in_refund'])], 'partner_id'),
             'system': [ref(user['partner_id']) for user in users if (user.get('login') or '').lower() in bare],
             'staff': {ref(user['partner_id']): user['id'] for user in users if not user.get('share') and (user.get('login') or '').lower() not in bare},
+            'pays_in': {row['id']: row['property_purchase_currency_id'][1] for row in source.rows(self._model, [('property_purchase_currency_id', '!=', False)], ['property_purchase_currency_id'])
+                        if row['property_purchase_currency_id'] and row['property_purchase_currency_id'][1] != part.migration_id.company_id.currency_id.name} if 'property_purchase_currency_id' in source.names(self._model) else {},
             'own': [ref(company['partner_id']) for company in source.rows('res.company', [], ['partner_id'])],
             'country': {row['id']: row['code'] for row in source.rows('res.country', [], ['code'])},
             'state': {row['id']: [row['code'], row['name'], ref(row['country_id'])] for row in source.rows('res.country.state', [], ['code', 'name', 'country_id'])},
@@ -357,6 +359,18 @@ class PartnerWorker(models.AbstractModel):
         if old.get('name') and rules.name_key(old['name']) != rules.name_key(keep.name):
             self._other_ways(keep, [], [], [], names=[old['name']])
         item.res_id = keep.id
+
+    def _extra(self, part, source):
+        """Pemasok luar negeri dibeli dengan mata uangnya sendiri. Yang sudah dipilih di sini tidak diganti."""
+        paid = part.facts.get('pays_in') or {}
+        here = self.env['clickerp.migration.item']._map(part.migration_id, 'partner', [int(number) for number in paid])
+        for name in set(paid.values()):
+            vendors = self.env['res.partner'].with_company(part.migration_id.company_id).browse([here[int(number)] for number, other in paid.items() if other == name and here.get(int(number))]).exists()
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name', '=', name)], limit=1)
+            if currency and (bare := vendors.filtered(lambda vendor: not vendor.property_purchase_currency_id)):
+                currency.active = True
+                bare.property_purchase_currency_id = currency
+        return super()._extra(part, source)
 
     def _may_picture(self, part, record):
         return record != part.migration_id.company_id.partner_id
