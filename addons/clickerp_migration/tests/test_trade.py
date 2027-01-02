@@ -173,6 +173,7 @@ class TestTrade(TestProducts):
         first, second = self.here(mine, 1, 'inquiry'), self.here(mine, 2, 'inquiry')
         self.assertEqual((first.name, first.state, first.lead_id, first.line_ids.product_tmpl_id, second.state, second.lead_id.id), ('INQ-LAMA-1', 'won', fresh, self.here(mine, 100, 'product').product_tmpl_id, 'lost', False))
         self.assertIn('0-90 brix', first.line_ids.notes)
+        self.assertEqual(first.sale_order_ids, self.here(mine, 1, 'sale'), 'penawarannya terbaca dari Inquiry')
 
     def test_who_handled_the_order_is_kept(self):
         with self.source():

@@ -261,7 +261,7 @@ Diambil dari [Tutorial ClickERP](https://kundiharto.github.io/ClickERP/); angka 
 | **Tautan Dokumen**<br><sub><code>clickerp_doc_links</code></sub> | Nomor dokumen di layar langsung membuka dokumennya | [Baca](docs/modul/fondasi.md#tautan-dokumen) |
 | **Pusat Panduan**<br><sub><code>clickerp_help</code></sub> | Studi kasus per peran, tombol **?** di setiap layar, dan daftar bagian yang masih ribet | [Baca](docs/modul/fondasi.md#pusat-panduan) |
 | **Pemandu Persiapan**<br><sub><code>clickerp_setup</code></sub> | Memeriksa sendiri apa yang belum siap sebelum ClickERP dipakai, dan mengisi pengaturannya dari satu berkas profil | [Baca](docs/modul/fondasi.md#pemandu-persiapan) |
-| **Migrasi Pintar**<br><sub><code>clickerp_migration</code></sub> | Pindah dari sistem lama: pengguna, pelanggan, vendor, produk, dan stok. Yang meragukan ditanyakan ke orangnya | [Baca](docs/modul/fondasi.md#pindah-dari-sistem-lama) |
+| **Migrasi Pintar**<br><sub><code>clickerp_migration</code></sub> | Pindah dari sistem lama: pengguna, pelanggan, vendor, produk, stok, dan riwayat transaksinya. Yang meragukan ditanyakan ke orangnya | [Baca](docs/modul/fondasi.md#pindah-dari-sistem-lama) |
 | **Isian Cepat**<br><sub><code>clickerp_smartfill</code></sub> | Tempel, seret, dan preset | [Baca](docs/modul/fondasi.md#isian-cepat) |
 | **Cegah Data Ganda**<br><sub><code>clickerp_duplicate_guard</code></sub> | Peringatan dan tautan ke data yang sudah ada saat mengetik, di tagihan, penawaran, lead, Inquiry, karyawan, rekening, dan aset | [Baca](docs/pencegahan-data-ganda.md) |
 | **Peran & Integrasi**<br><sub><code>clickerp_roles</code></sub> | Enam belas templat peran dengan batas boleh dan tidak | [Baca](docs/modul/fondasi.md#peran-dan-integrasi) |

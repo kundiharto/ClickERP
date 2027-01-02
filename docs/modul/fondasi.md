@@ -117,7 +117,7 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 | 3. Perusahaan | Identitasnya dibandingkan. Anda mencentang yang dipakai |
 | 4. Pengguna | Peran diusulkan dari pekerjaan setahun terakhir, bukan dari hak lamanya. Anda mengesahkan |
 | 5. Aturan dasar | Pilihan yang sulit diganti setelah ada data, disahkan dulu |
-| 6. Ambil data | Pelanggan, vendor, riwayat sales, produk, harga pemasok, gudang, dan nomor seri diambil di belakang layar. Stoknya menjadi Lembar Hitung |
+| 6. Ambil data | Pelanggan, vendor, riwayat sales, produk, harga pemasok, gudang, nomor seri, peluang, Inquiry, penawaran, pesanan, pembelian, kiriman, faktur, dan garansi diambil di belakang layar. Stoknya menjadi Lembar Hitung |
 
 - **Sistem lama hanya dibaca.** Alatnya tidak punya perintah untuk menulis ke sana.
 - **Aman diulang.** Setiap data mengingat asalnya, jadi **Ambil perubahan terbaru** memperbarui dan tidak menggandakan. Isian yang sudah diubah orang di ClickERP tidak ditimpa.
@@ -140,10 +140,30 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 
 Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi. Setelah dipasang, stok lama tidak diambil lagi. Barang yang ditemukan tetapi tidak ada di daftar ditambahkan di **Inventaris Fisik**.
 
+**Riwayat transaksi** masuk sebagai dokumen sungguhan dengan nomor, tanggal, harga, pajak, dan sales aslinya, jadi membuka satu pelanggan memperlihatkan semuanya.
+
+- **Tidak mengubah stok dan pembukuan.** Kiriman lama lewat lokasi riwayat. Faktur lama hanya untuk dilihat; keadaan bayarnya ikut tertulis, dan pelunasannya dicatat di sistem lama sampai saldonya dipindahkan.
+- **Tidak bisa diubah.** Pesanan dan pembelian lama yang sudah selesai tidak bisa dibuka, dibatalkan, atau dihapus. Gandakan bila pelanggannya memesan lagi.
+- **Retur tetap bisa** dari kiriman lama. Barangnya masuk ke gudang atau keluar dari gudang seperti biasa.
+- **Peluang yang lebih dari 12 bulan** diarsipkan tanpa dianggap kalah. Penawaran lama yang masa berlakunya lewat disaring dari daftar; lepas saringannya untuk melihat semuanya.
+- **Brosur produk** masuk ke Pustaka Aset dengan keadaan disetujui, jadi ikut terlampir saat penawaran dikirim.
+- **Nomor berikutnya** untuk kiriman dan order pembelian menyambung nomor lama.
+
+**Pekerjaan yang belum selesai** ditanyakan di **Meja Konfirmasi** ke sales atau pembelinya:
+
+| Jawaban | Yang terjadi saat migrasi disahkan |
+|---|---|
+| **Sudah selesai** atau **Sudah diterima** | Sisanya dicatat sudah dikirim atau diterima, dan tidak ditagih lagi |
+| **Sisanya batal** | Jumlahnya disamakan dengan yang sudah terjadi |
+| **Masih berjalan** atau **Masih ditunggu** | Kiriman atau penerimaannya dibuat di ClickERP untuk sisanya |
+
+Dokumen yang usulannya sama digabung menjadi satu pertanyaan; klik **Periksa satu per satu** bila ada yang berbeda.
+
 **Batasan saat ini**
 
-- Pesanan, pembelian, faktur, kiriman, dan garansi lama menyusul.
-- Brosur PDF, berkas di atas 20 MB, dan lampiran penawaran pemasok tidak dibawa.
+- Lampiran penawaran yang tidak jadi pesanan, lampiran penawaran pemasok, dan berkas di atas 20 MB tidak dibawa.
+- Perpindahan barang di dalam gudang tidak dibawa; yang terlihat pelanggan dan pemasok dibawa semuanya.
+- Saldo awal, piutang, dan utang diisi terpisah.
 - Varian produk menjadi produk sendiri-sendiri.
 - Huruf yang rusak di nama dan keterangan produk, misalnya “0.2Î¼M”, dipulihkan menjadi “0.2μM”.
 - Alamat pribadi karyawan dan rekening bank mitra tidak dibawa.

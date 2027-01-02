@@ -251,6 +251,18 @@ class SaleWorker(models.AbstractModel):
             item._remember(order, [name for name in self._values(part, item, look)])
         self._dated(self._table, [(item.payload.get('create_date') or item.payload.get('date_order'), item.res_id) for item in kept])
         orders.invalidate_recordset(['create_date'])
+        self._after_load(part, kept)
+
+    def _after_load(self, part, items):
+        """Inquiry yang melahirkan penawaran ini dihubungkan lagi, lewat barang yang sama atau satu-satunya permintaan."""
+        inquiries = self.env['clickerp.migration.item']._map(part.migration_id, 'inquiry', [ref(item.payload.get('inquiry_id')) for item in items])
+        for item in items:
+            asked = self.env['pi.inquiry'].browse(inquiries.get(ref(item.payload.get('inquiry_id')), 0)).line_ids.filtered(lambda line: not line.sale_line_id)
+            sold = self.env['sale.order'].browse(item.res_id).order_line.filtered('product_id')
+            for line in asked:
+                match = sold.filtered(lambda row: row.product_id.product_tmpl_id == line.product_tmpl_id)[:1] or (sold[:1] if len(asked) == 1 else sold.browse())
+                if match:
+                    line.write({'sale_line_id': match.id, 'quoted': True})
 
     _lines, _table = 'order_line', 'sale_order'
 
@@ -303,6 +315,9 @@ class PurchaseWorker(models.AbstractModel):
     def _look(self, part, items):
         look = self._maps(part.migration_id, items, partner=(('partner_id',), ()), user=(('user_id',), ()), term=(('payment_term_id',), ()), product=((), ('product_id',)))
         return {**look, 'unit': self._unit_map(part.migration_id, [line for item in items for line in item.payload['lines']], 'product_uom')}
+
+    def _after_load(self, part, items):
+        return None
 
     def _model_here(self, part):
         return self.env['purchase.order'].with_context(skip_procurement=True, bypass_move_update=True).with_company(part.migration_id.company_id)
