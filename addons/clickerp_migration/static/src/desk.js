@@ -14,7 +14,7 @@ export class ConfirmationDesk extends Component {
 
     setup() {
         this.orm = useService("orm");
-        this.state = proxy({ choices: {}, one: false, desk: null, error: "", told: "", busy: false, same: {}, passing: false, person: 0, later: [] });
+        this.state = proxy({ choices: {}, one: false, desk: null, error: "", told: "", busy: false, same: {}, passing: false, person: 0, later: [], whose: Number(this.props.action?.context?.desk_for) || 0 });
         onMounted(() => this.run("desk", []));
     }
 
@@ -22,7 +22,7 @@ export class ConfirmationDesk extends Component {
         this.state.busy = true;
         this.state.told = "";
         try {
-            this.show(await this.orm.call(MODEL, method, args));
+            this.show(await this.orm.call(MODEL, method, args, this.state.whose ? { context: { desk_for: this.state.whose } } : {}));
             return true;
         } catch (e) {
             if (e?.exceptionName?.endsWith("RedirectWarning")) {
@@ -34,6 +34,15 @@ export class ConfirmationDesk extends Component {
         } finally {
             this.state.busy = false;
         }
+    }
+    /** Administrator berpindah ke meja orang lain. */
+    open(person) {
+        this.state.whose = Number(person);
+        this.state.later = [];
+        return this.run("desk", []);
+    }
+    get borrowed() {
+        return this.state.desk.for && this.state.desk.for.id !== this.state.desk.me;
     }
     show(desk) {
         this.state.desk = desk;

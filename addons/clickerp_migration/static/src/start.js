@@ -133,6 +133,9 @@ export class MigrationStart extends Component {
     openSetup() {
         return this.action.doAction("clickerp_setup.action_setup");
     }
+    openDesk(person) {
+        return this.action.doAction("clickerp_migration.action_desk", person ? { additionalContext: { desk_for: person } } : {});
+    }
     openCount() {
         return this.action.doAction("clickerp_migration.action_count");
     }

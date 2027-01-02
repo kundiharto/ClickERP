@@ -9,6 +9,7 @@ from odoo.tools import config
 
 from odoo.addons.clickerp_vault.lib.cipher import Cipher, VaultError
 from ..lib.source import OdooSource, SourceError
+from .quiet import QUIET
 
 _logger = logging.getLogger(__name__)
 BOX = Cipher('CLICKERP_MIGRATION_KEY', 'mig:')
@@ -238,6 +239,19 @@ class Migration(models.Model):
         self.env.cr.execute("UPDATE clickerp_migration_item SET status = 'ready' WHERE migration_id = %s AND kind = %s AND status = 'loaded' AND written IS NOT NULL", [self.id, kind])
         self.env['clickerp.migration.item'].invalidate_model(['status'])
         self.part_ids.filtered(lambda part: part.kind == kind).write({'phase': 'load', 'cursor': 0})
+
+    def _repair_loaded(self):
+        """Yang telanjur masuk sebelum aturannya dibetulkan: nama kontak, dan posisi pajak yang salah karena negara alamat kirimnya kosong."""
+        self.ensure_one()
+        self._again('partner')
+        orders = self.env['sale.order'].with_company(self.company_id).with_context(**QUIET).search([('old_system', '=', True), ('company_id', '=', self.company_id.id), ('fiscal_position_id', '!=', False), ('partner_shipping_id.country_id', '=', False)])
+        for order in orders:
+            position = self.env['account.fiscal.position'].with_company(self.company_id)._get_fiscal_position(order.partner_id, order.partner_shipping_id)
+            if order.fiscal_position_id != position:
+                # langsung ke kolomnya: dokumennya terkunci, dan pajak di barisnya memang tidak boleh berubah
+                self.env.cr.execute('UPDATE sale_order SET fiscal_position_id = %s WHERE id = %s', [position.id or None, order.id])
+        orders.invalidate_recordset(['fiscal_position_id'])
+        self._wake()
 
     def _wake(self):
         self.env.ref('clickerp_migration.cron_work').sudo()._trigger()

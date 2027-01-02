@@ -332,6 +332,23 @@ class TestTrade(TestProducts):
         version = quote._quote_sent_version()
         self.assertEqual((quote.state, len(quote.version_ids), version.sent_at, quote.order_line.mapped('quote_cleared_price')), ('sent', 1, quote.date_order, [900.0]))
 
+    def test_an_update_repairs_what_was_already_loaded(self):
+        """Orang yang sudah memasang versi lama cukup memperbarui; datanya dibetulkan di tempat."""
+        with self.source():
+            mine = self.loaded()
+            order, kopi = self.here(mine, 1, 'sale'), self.here(mine, 20)
+            wrong = self.env['account.fiscal.position'].create({'name': 'Luar Negeri Keliru', 'company_id': self.company.id})
+            order.partner_shipping_id.country_id = False
+            self.env.cr.execute("UPDATE sale_order SET fiscal_position_id = %s WHERE id = %s; UPDATE res_partner SET name = %s WHERE id = %s", [wrong.id, order.id, kopi.name + ',', kopi.id])
+            item = self.env['clickerp.migration.item'].search([('migration_id', '=', mine.id), ('kind', '=', 'partner'), ('res_id', '=', kopi.id)], limit=1)
+            item.written = {**item.written, 'name': kopi.name + ','}
+            self.env.invalidate_all()
+            taxes, total = order.order_line.tax_ids, order.amount_total
+            mine._repair_loaded()
+            self.work(mine)
+        self.assertEqual((order.fiscal_position_id, order.order_line.tax_ids, order.amount_total), (self.env['account.fiscal.position'].browse(), taxes, total))
+        self.assertEqual(kopi.name, 'CV Kopi Sudut')
+
     def test_history_is_not_todays_work(self):
         """Ribuan draf lama pernah memenuhi Pekerjaan Saya dan menutupi yang baru."""
         with self.source():

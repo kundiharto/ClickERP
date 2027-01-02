@@ -7,8 +7,12 @@
                 <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.run('desk', [])">Coba lagi</button></div></div>
                 <div t-elif="!this.state.desk" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/></div></div>
                 <t t-else="">
+                    <div t-if="this.state.desk.team?.length" class="mg-form mg-whose"><label>Pertanyaan milik<select class="o_input" t-att-disabled="this.state.busy" t-on-change="(ev) => this.open(ev.target.value)">
+                        <option t-if="!this.state.desk.team.some((row) => row.id === this.state.desk.for.id)" t-att-value="this.state.desk.for.id" selected="selected" t-out="this.state.desk.for.name"/>
+                        <option t-foreach="this.state.desk.team" t-as="row" t-key="row.id" t-att-value="row.id" t-att-selected="row.id === this.state.desk.for.id" t-out="row.name + (row.open ? ' · ' + row.open + ' belum dijawab' : ' · selesai')"/></select></label>
+                        <p t-if="this.borrowed" class="ck-muted">Anda menjawab untuk <t t-out="this.state.desk.for.name"/>. Nama Anda yang tercatat.</p></div>
                     <div t-if="this.state.desk.total" class="mg-line mg-score"><span><t t-out="this.state.desk.done"/> dari <t t-out="this.state.desk.total"/> sudah dijawab</span><div class="mg-bar"><i t-attf-style="width: {{this.state.desk.done / this.state.desk.total * 100}}%"/></div></div>
-                    <div t-if="!this.question" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p>Tidak ada yang perlu Anda jawab sekarang.</p></div></div>
+                    <div t-if="!this.question" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p t-out="this.borrowed ? 'Pertanyaannya sudah dijawab semua.' : 'Tidak ada yang perlu Anda jawab sekarang.'"/></div></div>
                     <section t-else="" class="ck-card mg-panel" t-key="this.question.id">
                         <t t-if="this.unfinished">
                             <h2><t t-if="this.question.rows.length === 1"><t t-out="this.question.rows[0].name"/> tercatat belum selesai</t><t t-else=""><t t-out="this.question.rows.length"/> <t t-out="this.words.doc"/> tercatat belum selesai</t></h2>

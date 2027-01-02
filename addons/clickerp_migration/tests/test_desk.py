@@ -115,6 +115,25 @@ class TestDesk(MigrationCase):
             with self.assertRaisesRegex((UserError, RedirectWarning), 'sudah masuk'):
                 question.reopen()
 
+    def test_an_administrator_answers_for_someone_else(self):
+        """Orangnya cuti atau belum bisa masuk: administrator membuka mejanya, dan tercatat siapa yang menjawab."""
+        with self.source():
+            mine = self.ready()
+            self.work(mine)
+            question = self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id), ('state', '=', 'open')], limit=1)
+            owner = question.user_id
+            desk = lambda user, whose: self.env['clickerp.migration.question'].with_user(user).with_context(allowed_company_ids=self.company.ids, desk_for=whose.id)
+            other = self.env['res.users'].create({'name': 'Rekan Lain', 'login': 'rekan.lain@example.com', 'company_id': self.company.id, 'company_ids': [(6, 0, self.company.ids)]})
+            question.user_id = other
+            page = desk(self.admin, other).desk()
+            self.assertEqual(([row['id'] for row in page['waiting']], page['for']), ([question.id], {'id': other.id, 'name': 'Rekan Lain'}))
+            self.assertIn((other.id, 1), [(row['id'], row['open']) for row in page['team']])
+            after = desk(self.admin, other).browse(question.id).answer_same([])
+            self.assertEqual((after['waiting'], after['done'], question.answered_by), ([], 1, self.admin))
+            # karyawan biasa tidak bisa mengintip meja orang lain
+            peek = desk(other, owner).desk()
+            self.assertEqual((peek['for']['id'], peek['team']), (other.id, []))
+
     def test_outsiders_see_nothing(self):
         portal = new_test_user(self.env, 'pindah_portal', 'base.group_portal')
         with self.assertRaises(AccessError):

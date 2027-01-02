@@ -134,13 +134,16 @@
                     <div class="mg-line"><strong t-out="row.title"/><span t-att-class="row.settled ? 'mg-good' : row.failed or row.gap ? 'mg-bad' : 'ck-muted'" t-out="this.phase(row)"/></div>
                     <div class="mg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percent(row)" t-att-aria-label="row.title"><i t-attf-style="width: {{this.percent(row)}}%"/></div>
                     <p class="ck-muted"><t t-out="this.number(row.total)"/> di Odoo 15: <t t-out="this.number(row.loaded)"/> masuk<t t-if="row.merged">, <t t-out="this.number(row.merged)"/> digabung</t><t t-if="row.asking">, <t t-out="this.number(row.asking)"/> menunggu jawaban</t><t t-foreach="row.reasons" t-as="why" t-key="why.label">, <t t-out="this.number(why.count)"/> tidak dibawa (<t t-out="why.label"/>)</t></p>
+                    <button t-if="row.phase === 'done' and row.kind !== 'stock' and (row.asking or row.waiting)" class="mg-link" t-on-click="() => this.openDesk()">Jawab di Meja Konfirmasi</button>
                     <button t-if="row.kind === 'stock' and row.phase === 'done' and row.waiting" class="mg-link" t-on-click="() => this.openCount()">Buka Lembar Hitung</button>
                 </li>
             </ul>
             <t t-if="this.state.page.questions.people.length">
                 <h3>Meja Konfirmasi</h3>
                 <p class="ck-muted"><t t-out="this.number(this.state.page.questions.answered)"/> dari <t t-out="this.number(this.state.page.questions.answered + this.state.page.questions.open)"/> pertanyaan sudah dijawab.</p>
-                <table class="mg-table"><tbody><tr t-foreach="this.state.page.questions.people" t-as="row" t-key="row.id"><th scope="row" t-out="row.name"/><td t-out="row.open ? row.open + ' belum dijawab' : 'Selesai'"/></tr></tbody></table>
+                <table class="mg-table"><tbody><tr t-foreach="this.state.page.questions.people" t-as="row" t-key="row.id"><th scope="row" t-out="row.name"/><td><button t-if="row.open" class="mg-link" t-attf-aria-label="Buka pertanyaan {{row.name}}" t-on-click="() => this.openDesk(row.id)"><t t-out="row.open"/> belum dijawab</button><t t-else="">Selesai</t></td></tr></tbody></table>
+                <p class="ck-muted">Setiap orang menjawab lewat menu Meja Konfirmasi di akunnya sendiri. Data yang “menunggu datanya dijawab” masuk sendiri setelah pelanggan atau produknya dijawab.</p>
+                <div class="mg-do"><button class="ck-btn" t-att-class="{ 'ck-btn-primary': this.state.page.questions.open }" t-on-click="() => this.openDesk()">Buka Meja Konfirmasi</button></div>
             </t>
             <div t-if="this.state.asking" class="mg-confirm" role="group" aria-label="Konfirmasi">
                 <p t-if="this.state.asking === 'invite'">Setiap pengguna yang belum pernah masuk menerima email untuk membuat kata sandi.</p>

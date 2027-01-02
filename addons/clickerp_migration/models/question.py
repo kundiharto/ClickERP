@@ -72,14 +72,18 @@ class MigrationQuestion(models.Model):
 
     @api.model
     def desk(self):
-        """Pertanyaan untuk orang ini, yang paling berpengaruh lebih dulu."""
+        """Pertanyaan untuk orang ini, yang paling berpengaruh lebih dulu. Administrator bisa membuka meja orang lain lewat konteks `desk_for`."""
         if self.env.user.share:
             raise AccessError(self.env._('Halaman ini untuk karyawan.'))
-        every = self.sudo().search([('user_id', '=', self.env.uid), ('migration_id.state', '=', 'running'), ('migration_id.company_id', 'in', self.env.companies.ids)])
+        running = [('migration_id.state', '=', 'running'), ('migration_id.company_id', 'in', self.env.companies.ids)]
+        chosen = self.env['res.users'].sudo().browse(self.env.context.get('desk_for') or 0).exists() if self._admin() else self.env['res.users']
+        whose = chosen or self.env.user
+        every = self.sudo().search([('user_id', '=', whose.id), *running])
         waiting = every.filtered(lambda question: question.state == 'open')
-        people = self.env['res.users'].sudo().search([('share', '=', False), ('id', '!=', self.env.uid), ('company_ids', 'in', self.env.companies.ids)], order='name')
+        people = self.env['res.users'].sudo().search([('share', '=', False), ('id', '!=', whose.id), ('company_ids', 'in', self.env.companies.ids)], order='name')
         return {'waiting': [question._show() for question in waiting], 'answered': [question._show() for question in (every - waiting).sorted('answered_at', reverse=True)[:30]], 'total': len(every), 'done': len(every - waiting),
-                'people': [{'id': user.id, 'name': user.name} for user in people]}
+                'people': [{'id': user.id, 'name': user.name} for user in people], 'for': {'id': whose.id, 'name': whose.name}, 'me': self.env.uid,
+                'team': self._board(self.sudo().search(running, limit=1).migration_id)['people'] if self._admin() else []}
 
     @api.model
     def _board(self, migration):

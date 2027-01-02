@@ -4,7 +4,7 @@ import { MigrationStart } from "@clickerp_migration/start";
 import { CountSheet } from "@clickerp_migration/count";
 import { ConfirmationDesk } from "@clickerp_migration/desk";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
-import { contains, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
+import { contains, mockService, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
 
 defineMailModels();
 
@@ -116,6 +116,33 @@ test("meja konfirmasi: usulannya menjadi tombol utama, dan jawabannya terkirim",
     await animationFrame();
     expect.verifySteps([[[1], [21]]]);
     expect(".mg-do .ck-btn-primary").toHaveText("Tidak, berbeda");
+});
+
+test("meja konfirmasi: administrator menjawab untuk orang lain", async () => {
+    const tim = { me: 5, team: [{ id: 9, name: "Rani", open: 1, answered: 0 }, { id: 5, name: "Maya", open: 0, answered: 0 }] };
+    onRpc("clickerp.migration.question", "desk", ({ kwargs }) =>
+        kwargs.context.desk_for === 9 ? meja([tanya(3, [baris(10, "PT Klinik", false), baris(21, "B", false)])], { ...tim, for: { id: 9, name: "Rani" } }) : meja([], { ...tim, for: { id: 5, name: "Maya" } })
+    );
+    onRpc("clickerp.migration.question", "answer_same", ({ args, kwargs }) => {
+        expect.step([args, kwargs.context.desk_for]);
+        return meja([], { ...tim, for: { id: 9, name: "Rani" } });
+    });
+    await buka(null, ConfirmationDesk);
+    expect(".ck-state").toHaveText(/Tidak ada yang perlu Anda jawab/);
+    await contains(".mg-whose select").select("9");
+    await animationFrame();
+    expect(".mg-whose").toHaveText(/Anda menjawab untuk Rani/);
+    await contains(".mg-do .ck-btn-primary").click();
+    await animationFrame();
+    expect.verifySteps([[[[3], []], 9]]);
+});
+
+test("dari kemajuan data, pertanyaannya bisa langsung dibuka", async () => {
+    mockService("action", { doAction: (tujuan, pilihan) => expect.step([tujuan, pilihan?.additionalContext?.desk_for || 0]) });
+    await buka(halaman("data", { state: "running", progress: [bagian({ kind: "lead", waiting: 4, settled: false })], questions: { people: [{ id: 9, name: "Rani", open: 3, answered: 0 }], open: 3, answered: 0 } }));
+    await contains(".mg-parts .mg-link").click();
+    await contains(".mg-table .mg-link").click();
+    expect.verifySteps([["clickerp_migration.action_desk", 0], ["clickerp_migration.action_desk", 9]]);
 });
 
 test("meja konfirmasi: yang dilewati pindah ke belakang, dan bisa diteruskan", async () => {
