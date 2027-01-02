@@ -1,6 +1,7 @@
 """Satu perpindahan dari sistem lama: sambungannya, enam langkahnya, dan pekerjaan di belakang layar."""
 import logging
 import os
+import time
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -14,6 +15,7 @@ BOX = Cipher('CLICKERP_MIGRATION_KEY', 'mig:')
 STEPS = [('admin', 'Administrator'), ('link', 'Sambungkan'), ('company', 'Perusahaan'), ('people', 'Pengguna'), ('basics', 'Aturan dasar'), ('data', 'Ambil data')]
 STATES = [('open', 'Belum tersambung'), ('linked', 'Tersambung'), ('running', 'Mengambil data'), ('done', 'Selesai')]
 BATCH, TRIES = 500, 5
+SPARE = 45      # detik yang disisakan di tiap giliran. Server memulai ulang dirinya bila satu tugas melewati dua menit
 
 
 def file_keys(create=False):
@@ -243,6 +245,9 @@ class Migration(models.Model):
     @api.model
     def _cron_work(self):
         for mine in self.sudo().search([('state', '=', 'running')]):
+            if self.env.context.get('cron_end_time', float('inf')) - time.monotonic() <= SPARE:      # dipanggil lagi dalam giliran yang sama
+                self.env['ir.cron']._commit_progress(0, remaining=1)
+                return
             mine._work()
 
     def _breathe(self, count=0):
@@ -250,7 +255,7 @@ class Migration(models.Model):
         if not self.env.context.get('ir_cron_progress_id'):
             self.env.flush_all()
             return True
-        return self.env['ir.cron']._commit_progress(count, remaining=1) > 0
+        return self.env['ir.cron']._commit_progress(count, remaining=1) > SPARE
 
     def _work(self):
         """Lanjut dari titik terakhir. Kendala sambungan dicoba lagi beberapa kali, lalu menunggu orang."""

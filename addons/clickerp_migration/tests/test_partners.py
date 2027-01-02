@@ -1,3 +1,4 @@
+import time
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
@@ -46,6 +47,19 @@ class TestPartners(MigrationCase):
         self.assertEqual([(line.summary, str(line.changed_at)[:10], line.changed_by_user_id.name) for line in lines], [('kosong → Dimas', '2023-02-01', 'Dimas'), ('Dimas → Sari', '2024-05-06', 'Sari')])
         row = self.report(mine, 'owner')
         self.assertEqual((row['total'], row['loaded'], row['skipped'], row['settled']), (3, 2, 1, True))
+
+    def test_a_turn_ends_well_before_the_servers_limit(self):
+        """Giliran yang melewati dua menit membuat server memulai ulang, dan semua orang terputus."""
+        Cron = type(self.env['ir.cron'])
+        with self.source():
+            mine = self.ready()
+            steps = []
+            with patch.object(Cron, '_commit_progress', lambda cron, processed=0, **kw: steps.append(processed) or 40):
+                progress = mine.with_context(ir_cron_progress_id=1, cron_end_time=time.monotonic() + 120)
+                progress._cron_work()
+                self.assertEqual(len(steps), 1, 'berhenti begitu sisanya tinggal sedikit')
+                with patch.object(type(mine), '_work', lambda mine: self.fail('gilirannya sudah habis')):
+                    mine.with_context(ir_cron_progress_id=1, cron_end_time=time.monotonic() + 40)._cron_work()
 
     def test_running_again_changes_nothing(self):
         with self.source():
