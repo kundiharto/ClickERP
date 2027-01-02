@@ -50,10 +50,11 @@ class TestPriceValidity(TransactionCase):
     def test_a_copied_quotation_cannot_bring_back_the_old_price(self):
         """Menggandakan pesanan lama ikut membawa barang yang penjualannya sudah dihentikan karena harganya lewat."""
         customer = self.env['res.partner'].create({'name': 'Pelanggan Uji Harga Lama'})
-        order = self.env['sale.order'].create({'partner_id': customer.id, 'user_id': self.seller.id, 'order_line': [(0, 0, {'product_id': self.old.product_variant_id.id, 'price_unit': 100.0})]}).with_user(self.seller)
+        order = self.env['sale.order'].with_user(self.seller).create({'partner_id': customer.id, 'order_line': [(0, 0, {'product_id': self.old.product_variant_id.id, 'price_unit': 100.0})]})      # membuatnya boleh, mengirimnya tidak
         for act in (order.action_quotation_send, order.action_confirm):
             with self.assertRaisesRegex(UserError, 'Alat Harga Lama'):
                 act()
+        self.assertTrue(order.copy())
         order.sudo().state = 'sent'
         order._quote_check_hold()      # yang sudah terkirim tetap boleh disetujui pelanggannya
         order.sudo().state = 'draft'

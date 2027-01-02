@@ -137,16 +137,16 @@ class PriceExtend(models.TransientModel):
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
-    def _quote_check_hold(self, *args, **kwargs):
+    def _quote_check_hold(self, states=('draft', 'sent')):
         """Barang yang dihentikan karena harganya lewat masa berlaku bisa kembali lewat dokumen lama yang digandakan. Yang sudah terkirim tidak ditahan."""
-        if not self.env.su and self.env.user._is_internal():
+        if 'draft' in states and not self.env.su and self.env.user._is_internal():
             for order in self.filtered(lambda order: order.state == 'draft'):
                 stopped = order.order_line.product_id.product_tmpl_id.filtered(lambda product: product.price_expired and not product.sale_ok)
                 if stopped:
                     names = ', '.join(stopped[:5].mapped('name'))
                     raise guide_error(self.env, self.env._('Harga %s sudah lewat masa berlakunya. Perpanjang dulu, atau ganti barangnya.', names), 'clickerp_sale_control.action_products_expired',
                                       self.env._('Perpanjang Harganya'), domain=[('id', 'in', stopped.ids)], record=order)
-        return super()._quote_check_hold(*args, **kwargs)
+        return super()._quote_check_hold(states=states)
 
 
 class SaleOrderLine(models.Model):
