@@ -1,9 +1,11 @@
+import base64
 from datetime import date
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
+from odoo.tools import BinaryBytes
 
-from .common import MigrationCase, partner, product
+from .common import PIXEL, MigrationCase, partner, product
 
 
 @tagged('-at_install', 'post_install', 'clickerp_migration')
@@ -153,6 +155,33 @@ class TestProducts(MigrationCase):
         self.assertEqual((first.currency_id.active, str(rate.name), rate.rate), (True, '2026-01-01', 0.00002))
         row = self.report(mine, 'supplier')
         self.assertEqual((row['loaded'], row['skipped'], row['settled']), (2, 1, True), row)
+
+    def test_the_buying_basis_comes_along(self):
+        """Ongkir, asal barang, garansi, dan bukti penawaran: dasar orang menetapkan harga jual."""
+        first, second = self.tables['product.supplierinfo'][:2]
+        before = dict(first), dict(second), list(self.tables['ir.attachment'])
+        self.addCleanup(lambda: (first.clear(), first.update(before[0]), second.clear(), second.update(before[1]), self.tables['ir.attachment'].__setitem__(slice(None), before[2])))
+        first.update(shipping_cost=120.0, delivery_courier_id=[4, 'DHL  Uji'], street='Jalan Satu 5', street2=False, city='Guangzhou', state_id=False, zip='510000', country_id=[100, 'Indonesia'], under_warranty=True, warranty_period=12, warranty_period_type='months',
+                     allow_replace=False, warranty_replace_period=12, warranty_replace_period_type='months', supplier_offering=[77],
+                     supplier_offering_description=f'<p><img class="x" src="data:image/png;base64,{PIXEL}"></p><p>Minimal dua unit</p>')
+        second.update(currency_id=[3, 'THB'], shipping_cost=50000.0, delivery_courier_id=[5, 'dhl uji'], supplier_offering=[], supplier_offering_description='<p><br></p>')
+        self.tables['ir.attachment'].append({'id': 77, 'name': 'daftar harga.pdf', 'mimetype': 'application/pdf', 'file_size': 4, 'type': 'binary', 'url': False, 'res_model': 'product.supplierinfo', 'res_id': 1, 'res_field': False, 'datas': 'JVBERg==', 'write_date': '2026-01-01 00:00:00'})
+        with self.source():
+            mine = self.loaded()
+            price, local = self.here(mine, 1, 'supplier'), self.here(mine, 2, 'supplier')
+            self.assertEqual((price.ship_cost, price.ship_currency_id.name, price.ship_by_id.name, price.origin_country_id.code, price.origin_address), (120, 'THB', 'DHL Uji', 'ID', 'Jalan Satu 5\nGuangzhou 510000'))
+            self.assertEqual((price.warranty_label, price.replace_period, price.buy_note), ('servis 12 bulan', 0, 'Minimal dua unit'), 'garansi ganti yang tidak dicentang tidak ada')
+            self.assertEqual((local.ship_cost, local.ship_currency_id, local.ship_by_id), (50000, self.company.currency_id, price.ship_by_id), 'ongkir lokal dalam rupiah, dan kurirnya tidak kembar')
+            self.assertEqual([(proof.name, proof.mimetype, proof.file.content) for proof in price.evidence_ids], [('Bukti penawaran 1.png', 'image/png', base64.b64decode(PIXEL)), ('daftar harga.pdf', 'application/pdf', b'%PDF')])
+            row = self.report(mine, 'offer')
+            self.assertEqual((row['loaded'], row['skipped'], row['settled']), (1, 1, True), row)
+            # diambil ulang: tidak berganda, dan yang sudah diubah orang tetap
+            price.write({'ship_cost': 99, 'evidence_ids': [(0, 0, {'name': 'baru.txt', 'mimetype': 'text/plain', 'file': BinaryBytes(b'x', 'baru.txt')})]})
+            first.update(supplier_offering=[], delay=50, write_date='2026-02-02 00:00:00')
+            mine._fetch_again('supplier')
+            self.env['clickerp.migration'].with_user(self.admin).with_company(self.company).start(self.admin.id, self.admin.id)
+            self.work(mine)
+        self.assertEqual((price.ship_cost, price.delay, sorted(price.evidence_ids.mapped('name'))), (99, 50, ['Bukti penawaran 1.png', 'baru.txt']))
 
     def test_files_come_along_unless_too_large(self):
         with self.source():

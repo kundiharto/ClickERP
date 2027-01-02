@@ -227,12 +227,18 @@ class ProductWorker(models.AbstractModel):
             products.product_tmpl_id.invalidate_recordset(['create_date'])
 
 
+def courier_name(old):
+    return ' '.join(((old.get('delivery_courier_id') or [0, ''])[1] or '').split())
+
+
 class SupplierWorker(models.AbstractModel):
     _name = 'clickerp.migration.supplier'
     _inherit = 'clickerp.migration.worker'
     _description = 'Migrasi Harga Pemasok'
     _title, _model, _after = 'Harga pemasok', 'product.supplierinfo', {'parent_ref': 'product', 'group_ref': 'partner'}
-    _wanted = ('name', 'partner_id', 'product_tmpl_id', 'product_id', 'price', 'currency_id', 'discount', 'discount_type', 'min_qty', 'delay', 'product_code', 'product_name', 'date_start', 'date_end', 'sequence')
+    _wanted = ('name', 'partner_id', 'product_tmpl_id', 'product_id', 'price', 'currency_id', 'discount', 'discount_type', 'min_qty', 'delay', 'product_code', 'product_name', 'date_start', 'date_end', 'sequence',
+               'shipping_cost', 'delivery_courier_id', 'street', 'street2', 'city', 'state_id', 'zip', 'country_id', 'under_warranty', 'warranty_period', 'warranty_period_type',
+               'allow_replace', 'warranty_replace_period', 'warranty_replace_period_type', 'warranty_replace_cost', 'warranty_renewal_cost', 'tax_ids')
 
     def _reasons(self):
         return {'nobody': self.env._('Pemasoknya tidak dibawa'), 'nothing': self.env._('Produknya tidak ada')}
@@ -249,7 +255,28 @@ class SupplierWorker(models.AbstractModel):
             name = row['currency_id'][1]
             if str(row['name']) > rates.get(name, ['', 0])[0]:
                 rates[name] = [str(row['name'])[:10], row['rate']]
-        return {'rate': rates}
+        return {'rate': rates, 'country': {row['id']: row['code'] for row in source.rows('res.country', [], ['code'])}, 'tax': {row['id']: row['name'] for row in source.rows('account.tax', [('active', 'in', [True, False])], ['name'])}}
+
+    def _basis(self, part, old, currency, couriers, countries):
+        """Dasar pembelian di luar harganya: ongkir, asal barang, garansi, dan pajaknya."""
+        own, cost = part.migration_id.company_id.currency_id, old.get('shipping_cost') or 0.0
+        place = [old.get('street'), old.get('street2'), ' '.join(filter(None, [old.get('city'), (old.get('state_id') or [0, ''])[1], old.get('zip')]))]
+        notes = [self.env._('Pajak di sistem lama: %s', ', '.join(filter(None, (part.facts['tax'].get(str(number)) for number in old['tax_ids']))))] if old.get('tax_ids') else []
+        notes += [f'{label}: {old[name]:,.0f}'.replace(',', '.') for name, label in (('warranty_replace_cost', self.env._('Biaya garansi ganti')), ('warranty_renewal_cost', self.env._('Biaya perpanjangan garansi'))) if old.get(name)]
+        return {
+            # ekspedisi lokal dicatat dalam rupiah walau barangnya dibeli dalam mata uang lain
+            'ship_cost': max(cost, 0.0), 'ship_currency_id': own.id if cost >= rules.LOCAL_FREIGHT else currency, 'ship_by_id': couriers.get(courier_name(old)) or False,
+            'origin_country_id': countries.get(part.facts['country'].get(str(ref(old.get('country_id'))))) or False, 'origin_address': '\n'.join(filter(None, (line and ' '.join(line.split()) for line in place))) or False,
+            'service_period': (old.get('warranty_period') or 0) if old.get('under_warranty') else 0, 'service_unit': old.get('warranty_period_type') or 'months',
+            'replace_period': (old.get('warranty_replace_period') or 0) if old.get('allow_replace') else 0, 'replace_unit': old.get('warranty_replace_period_type') or 'months', 'buy_note': '\n'.join(notes) or False}
+
+    def _couriers(self, items):
+        """{nama: nomor di sini}. Ejaan besar kecil dianggap sama, karena namanya tidak boleh kembar."""
+        Expedition = self.env['clickerp.expedition'].with_context(active_test=False)
+        have, found = {row.name.lower(): row.id for row in Expedition.search([])}, {}
+        for name in {courier_name(item.payload) for item in items} - {''}:
+            found[name] = have.get(name.lower()) or have.setdefault(name.lower(), Expedition.create({'name': name}).id)
+        return found
 
     def _currency(self, part, name):
         currency = self.env['res.currency'].with_context(active_test=False).search([('name', '=', name)], limit=1)
@@ -265,6 +292,7 @@ class SupplierWorker(models.AbstractModel):
         Item, Info, migration = self.env['clickerp.migration.item'], self.env['product.supplierinfo'], part.migration_id
         partners, products = Item._map(migration, 'partner', items.mapped('group_ref')), Item._map(migration, 'product', items.mapped('parent_ref'))
         currencies = {name: self._currency(part, name) for name in {(item.payload.get('currency_id') or [0, ''])[1] for item in items} - {''}}
+        couriers, countries = self._couriers(items), {land.code: land.id for land in self.env['res.country'].search([])}
         rows, kept = [], Item
         for item in items:
             old, partner, product = item.payload, partners.get(item.group_ref), self.env['product.product'].browse(products.get(item.parent_ref, 0))
@@ -279,6 +307,7 @@ class SupplierWorker(models.AbstractModel):
                       'date_start': old.get('date_start') or False, 'date_end': old.get('date_end') or False, 'sequence': old.get('sequence') or 1, 'company_id': migration.company_id.id}
             if values['date_start'] and values['date_end'] and values['date_start'] > values['date_end']:      # terbalik di sana; yang menentukan berlakunya tanggal akhirnya
                 values['date_start'] = False
+            values.update(self._basis(part, old, values['currency_id'], couriers, countries))
             if line := Info.browse(item.res_id).exists():
                 item._settle(line, values)
             else:

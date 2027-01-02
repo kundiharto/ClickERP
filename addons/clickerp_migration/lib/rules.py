@@ -7,6 +7,8 @@ EMPTY_HTML = re.compile(r'<[^>]*>|&nbsp;|\s')
 LEGAL = re.compile(r'\b(pt|cv|ud|pd|tbk|persero|perum|koperasi|yayasan|toko|fa)\b')
 SHARED_BY_MANY = 5      # lebih dari ini berarti alamat umum (info@…, nomor asal-asalan), bukan tanda perusahaan yang sama
 MIN_WORK, SHARE = 10, .2
+LOCAL_FREIGHT = 5000        # ongkir setinggi ini tidak mungkin dolar atau euro untuk satu barang; itu rupiah
+PASTED = re.compile(r'<img[^>]+src=["\'](?:data:(image/[\w.+-]+);base64,([^"\']+)|/web/(?:image|content)/(\d+))', re.I)
 
 # model, isian orang, isian tanggal, syarat, peran, sebutan
 SIGNALS = (
@@ -140,3 +142,8 @@ def last_number(prefix, suffix, names):
             number = values.pop(seat - 1)
             found.append((values, number))
     return max(found)[1] if found else 0
+
+
+def pasted(html):
+    """Gambar yang ditempel di uraian: (jenis, isi base64, nomor lampiran). Salah satu dari isi dan nomornya kosong."""
+    return [(kind or '', re.sub(r'\s', '', content or ''), int(number or 0)) for kind, content, number in PASTED.findall(str(html or ''))]

@@ -254,6 +254,10 @@ class Migration(models.Model):
         self._plan()      # sekalian mengambil perubahan terbaru: mata uang pemasok dan nomor lanjutannya ikut terisi
         self._wake()
 
+    def _fetch_again(self, kind):
+        """Ambil ulang seluruh isi satu bagian, karena sekarang lebih banyak isiannya yang dibawa. Yang diubah orang tetap tidak ditimpa."""
+        self.part_ids.filtered(lambda part: part.kind == kind).write({'synced_at': False, 'newest': False})
+
     def _wake(self):
         self.env.ref('clickerp_migration.cron_work').sudo()._trigger()
 
