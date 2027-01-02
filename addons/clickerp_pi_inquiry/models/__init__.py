@@ -1,4 +1,5 @@
 from . import matching
+from . import search
 from . import inquiry
 from . import line
 from . import variant

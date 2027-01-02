@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Sebutan awal alat ukur. Boleh diubah di Produk Intelijen ▸ Konfigurasi ▸ Sebutan Pencarian. -->
+    <record id="synonym_timbangan" model="clickerp.search.synonym"><field name="name">timbangan, neraca, balance, scale</field></record>
+    <record id="synonym_jangka_sorong" model="clickerp.search.synonym"><field name="name">jangka sorong, caliper, calliper</field></record>
+    <record id="synonym_termometer" model="clickerp.search.synonym"><field name="name">termometer, thermometer, pengukur suhu</field></record>
+    <record id="synonym_higrometer" model="clickerp.search.synonym"><field name="name">higrometer, hygrometer, pengukur kelembaban</field></record>
+    <record id="synonym_refraktometer" model="clickerp.search.synonym"><field name="name">refraktometer, refractometer</field></record>
+    <record id="synonym_kadar_air" model="clickerp.search.synonym"><field name="name">kadar air, moisture</field></record>
+    <record id="synonym_anemometer" model="clickerp.search.synonym"><field name="name">anemometer, pengukur kecepatan angin, wind speed</field></record>
+    <record id="synonym_tachometer" model="clickerp.search.synonym"><field name="name">tachometer, takometer, rpm meter</field></record>
+    <record id="synonym_luxmeter" model="clickerp.search.synonym"><field name="name">luxmeter, lux meter, light meter, pengukur cahaya</field></record>
+    <record id="synonym_sound_level_meter" model="clickerp.search.synonym"><field name="name">sound level meter, pengukur kebisingan, desibel meter, decibel meter</field></record>
+    <record id="synonym_pengukur_ketebalan" model="clickerp.search.synonym"><field name="name">pengukur ketebalan, thickness gauge, thickness meter</field></record>
+    <record id="synonym_uji_kekerasan" model="clickerp.search.synonym"><field name="name">uji kekerasan, pengukur kekerasan, hardness tester, durometer</field></record>
+    <record id="synonym_pengukur_getaran" model="clickerp.search.synonym"><field name="name">pengukur getaran, vibration meter, vibrometer</field></record>
+    <record id="synonym_manometer" model="clickerp.search.synonym"><field name="name">manometer, pengukur tekanan, pressure gauge, pressure meter</field></record>
+    <record id="synonym_konduktivitas" model="clickerp.search.synonym"><field name="name">konduktivitas, conductivity</field></record>
+    <record id="synonym_kekeruhan" model="clickerp.search.synonym"><field name="name">kekeruhan, turbidity, turbidimeter</field></record>
+    <record id="synonym_oksigen_terlarut" model="clickerp.search.synonym"><field name="name">oksigen terlarut, dissolved oxygen</field></record>
+    <record id="synonym_detektor_gas" model="clickerp.search.synonym"><field name="name">detektor gas, gas detector, gas analyzer</field></record>
+    <record id="synonym_kamera_termal" model="clickerp.search.synonym"><field name="name">kamera termal, thermal camera, thermal imager, infrared camera</field></record>
+    <record id="synonym_spektrofotometer" model="clickerp.search.synonym"><field name="name">spektrofotometer, spectrophotometer</field></record>
+    <record id="synonym_fotometer" model="clickerp.search.synonym"><field name="name">fotometer, photometer</field></record>
+    <record id="synonym_mikroskop" model="clickerp.search.synonym"><field name="name">mikroskop, microscope</field></record>
+    <record id="synonym_sentrifus" model="clickerp.search.synonym"><field name="name">sentrifus, sentrifuge, centrifuge</field></record>
+    <record id="synonym_inkubator" model="clickerp.search.synonym"><field name="name">inkubator, incubator</field></record>
+    <record id="synonym_tungku" model="clickerp.search.synonym"><field name="name">tungku, tanur, furnace, muffle</field></record>
+    <record id="synonym_pengaduk" model="clickerp.search.synonym"><field name="name">pengaduk, stirrer, mixer</field></record>
+    <record id="synonym_pompa" model="clickerp.search.synonym"><field name="name">pompa, pump</field></record>
+    <record id="synonym_mikrometer" model="clickerp.search.synonym"><field name="name">mikrometer, micrometer</field></record>
+    <record id="synonym_multimeter" model="clickerp.search.synonym"><field name="name">multimeter, multitester, avometer</field></record>
+    <record id="synonym_tang_ampere" model="clickerp.search.synonym"><field name="name">tang ampere, clamp meter</field></record>
+    <record id="synonym_pengukur_jarak" model="clickerp.search.synonym"><field name="name">pengukur jarak, distance meter, laser distance</field></record>
+    <record id="synonym_kalibrasi" model="clickerp.search.synonym"><field name="name">kalibrasi, calibration</field></record>
+    <record id="synonym_larutan" model="clickerp.search.synonym"><field name="name">larutan, solution</field></record>
+    <record id="synonym_elektroda" model="clickerp.search.synonym"><field name="name">elektroda, electrode</field></record>
+    <record id="synonym_sensor" model="clickerp.search.synonym"><field name="name">sensor, probe</field></record>
+    <record id="synonym_pelembab" model="clickerp.search.synonym"><field name="name">pelembab, humidifier</field></record>
+    <record id="synonym_pengering" model="clickerp.search.synonym"><field name="name">pengering, dryer, oven</field></record>
+    <record id="synonym_pemutih" model="clickerp.search.synonym"><field name="name">pemutih, whiteness</field></record>
+    <record id="synonym_kekasaran" model="clickerp.search.synonym"><field name="name">kekasaran, roughness</field></record>
+    <record id="synonym_viskometer" model="clickerp.search.synonym"><field name="name">viskometer, viscometer, kekentalan, viscosity</field></record>
+</odoo>

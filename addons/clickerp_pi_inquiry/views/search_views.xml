@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_search_synonym_list" model="ir.ui.view">
+        <field name="name">clickerp.search.synonym.list</field>
+        <field name="model">clickerp.search.synonym</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name" placeholder="Misalnya: timbangan, neraca, balance, scale"/><field name="active" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_search_synonym" model="ir.actions.act_window">
+        <field name="name">Sebutan Pencarian</field>
+        <field name="res_model">clickerp.search.synonym</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada sebutan</p>
+            <p>Satu baris berisi sebutan yang artinya sama, dipisahkan koma. Mencari salah satunya menemukan semuanya, juga yang nama barangnya berbahasa Inggris.</p>
+        </field>
+    </record>
+
+    <!-- Kotak pencarian produk: daftar produk, varian, dan pemilih produk di penawaran -->
+    <record id="view_product_template_search_smart" model="ir.ui.view">
+        <field name="name">product.template.search.clickerp.smart</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes"><attribute name="filter_domain">['|', '|', ('name', 'ilike', self), ('product_variant_ids.default_code', 'ilike', self), ('find_text', 'ilike', self)]</attribute></field>
+        </field>
+    </record>
+    <record id="view_product_product_search_smart" model="ir.ui.view">
+        <field name="name">product.product.search.clickerp.smart</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes"><attribute name="filter_domain">['|', '|', ('name', 'ilike', self), ('default_code', 'ilike', self), ('product_tmpl_id.find_text', 'ilike', self)]</attribute></field>
+        </field>
+    </record>
+    <record id="view_product_catalog_search_smart" model="ir.ui.view">
+        <field name="name">product.view.search.catalog.clickerp.smart</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_view_search_catalog"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes"><attribute name="filter_domain">['|', '|', ('name', 'ilike', self), ('default_code', 'ilike', self), ('product_tmpl_id.find_text', 'ilike', self)]</attribute></field>
+        </field>
+    </record>
+</odoo>

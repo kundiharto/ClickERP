@@ -22,6 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
+| 2 Januari 2027, 22.55 WIB | **Cari produk tanpa harus mengetik persis.** `AB1234` menemukan AB-1234, dan "timbangan" menemukan *balance*. [Panduan](docs/modul/penjualan-layanan.md#mencari-produk) |
 | 2 Januari 2027, 20.00 WIB | **Satu klik membuka semua dasar harga dari pemasok.** Ongkir, garansi, asal barang, bukti penawaran, dan riwayat pembeliannya jadi satu. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok) |
 | 2 Januari 2027, 18.11 WIB | **Memperbarui ClickERP cukup satu perintah.** Dicadangkan dulu, datanya tetap, dan tidak perlu dipasang ulang. [Panduan](docs/INSTALASI.md#memperbarui) |
 | 2 Januari 2027, 15.38 WIB | **Pindah dari sistem lama tanpa kehilangan riwayat.** Pelanggan, produk, dan semua transaksinya ikut, beserta sales yang melayaninya. Yang meragukan ditanyakan ke orangnya. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama) |
@@ -31,7 +32,6 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 | 1 Januari 2027, 00.36 WIB | **Isi pengaturan sekaligus dari satu berkas profil.** Perubahannya dilihat dulu, diterapkan per bagian, dan bisa dikembalikan. Kata sandi ditolak dari berkasnya. [Panduan](docs/modul/fondasi.md#profil-perusahaan) |
 | 31 Desember 2026, 20.13 WIB | **Pemandu Persiapan menunjukkan apa yang belum siap.** ClickERP memeriksa datanya sendiri, menyebut siapa yang mengerjakannya, dan membuka halamannya. [Panduan](docs/modul/fondasi.md#pemandu-persiapan) |
 | 31 Desember 2026, 15.45 WIB | **Database baru langsung siap untuk perusahaan Indonesia.** Rupiah, bagan akun, pajak, dan cara menilai persediaannya terisi sejak pemasangan. Urutan persiapannya sudah dicoba dari kosong sampai uang masuk. [Panduan](docs/INSTALASI.md#4-siapkan-perusahaan) |
-| 31 Desember 2026, 14.39 WIB | **Akibat sebuah tombol terbaca sebelum ditekan.** Tindakan yang menyentuh stok, uang, atau pesan keluar bertanya dulu, dengan angka dokumennya. Yang mudah dikoreksi tetap langsung berjalan. [Panduan](docs/modul/fondasi.md#penjelasan-sebelum-menekan-tombol) |
 
 **[Lihat semua pembaruan →](CHANGELOG.md)**
 

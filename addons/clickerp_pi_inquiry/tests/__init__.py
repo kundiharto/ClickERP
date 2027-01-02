@@ -8,3 +8,4 @@ from . import test_discovery_result
 from . import test_lead_merge
 from . import test_close_deal
 from . import test_channel
+from . import test_search

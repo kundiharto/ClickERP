@@ -35,12 +35,25 @@
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_search_view"/>
         <field name="arch" type="xml">
+            <!-- Yang berhenti dijual karena harganya lewat tetap terlihat di daftar penjualan, supaya tidak dikira belum ada lalu dibuat lagi -->
+            <filter name="filter_to_sell" position="attributes"><attribute name="domain">['|', ('sale_ok', '=', True), ('price_expired', '=', True)]</attribute></filter>
             <filter name="inactive" position="before">
                 <filter name="price_expired" string="Harga Lewat Masa Berlaku" domain="[('price_expired', '=', True)]"/>
                 <filter name="not_purchasable" string="Tidak Bisa Dibeli Lagi" domain="[('purchase_ok', '=', False), ('type', '=', 'consu')]"/>
                 <filter name="price_ending" string="Harga Habis dalam 30 Hari" domain="[('price_valid_until', '&gt;=', 'today'), ('price_valid_until', '&lt;=', 'today +30d')]"/>
                 <separator/>
             </filter>
+        </field>
+    </record>
+    <record id="view_product_kanban" model="ir.ui.view">
+        <field name="name">product.template.kanban.price.validity</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <field name="product_properties" position="before">
+                <field name="price_expired" invisible="1"/>
+                <span class="badge text-bg-warning align-self-start" invisible="not price_expired">Harga lewat masa berlaku</span>
+            </field>
         </field>
     </record>
     <record id="action_products_expired" model="ir.actions.act_window">

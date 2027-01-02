@@ -490,6 +490,24 @@ Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang 
 - Belum dicoba dengan nomor WhatsApp dan server email sungguhan.
 - Pesanan yang dikonfirmasi sistem, misalnya dari langganan atau toko online, tidak ditahan.
 
+## Mencari Produk
+
+**Letak:** kotak pencarian daftar Produk, pemilih produk di penawaran dan pembelian, katalog, pencarian di Ringkasan, dan Tanya AI · Produk Intelijen ▸ Konfigurasi ▸ Sebutan Pencarian
+
+Penulisannya tidak perlu sama persis:
+
+| Yang diketik | Yang ditemukan |
+|---|---|
+| `ab1234g`, `ab 1234 g`, atau `AB-1234G` | AB-1234G paling atas, lalu serinya yang lain |
+| `moisture testo` atau `testo moisture` | Semua moisture meter merek itu, walau nama barangnya hanya nomor seri |
+| `timbangan digital` | Juga yang bernama *balance* atau *scale* |
+| `thermometr` | Thermometer, bila tidak ada yang cocok persis |
+
+- **Yang ikut dicari:** nama, merek dan nama lainnya, model, nomor part, kode, barcode, keterangan penjualan, dan tag.
+- **Menambah sebutan:** di **Sebutan Pencarian**, tulis sebutan yang artinya sama dalam satu baris, dipisahkan koma. Empat puluh sebutan alat ukur sudah terisi. Yang boleh mengubahnya Admin Produk dan Administrator.
+- **Barang yang harganya lewat masa berlaku** tetap tampil di daftar Produk dengan tanda **Harga lewat masa berlaku**. Di penawaran ia baru bisa dipilih setelah harganya diperpanjang.
+- Mencari dokumen lewat barangnya, misalnya pesanan yang memuat suatu alat, memakai cara yang sama, kecuali salah ketik.
+
 ## Harga dan Bukti Pemasok
 
 **Letak:** Produk ▸ tab Pembelian · Pembelian ▸ Konfigurasi ▸ Daftar Harga Vendor

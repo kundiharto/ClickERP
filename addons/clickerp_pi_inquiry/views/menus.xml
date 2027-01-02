@@ -5,4 +5,5 @@
     <menuitem id="menu_pi_inquiry_all" parent="menu_pi_inquiry_root" action="action_pi_inquiry" sequence="20"/>
     <menuitem id="menu_pi_unmet" parent="menu_pi_inquiry_root" action="action_pi_unmet" sequence="30"/>
     <menuitem id="menu_pi_channel" parent="clickerp_pi_core.menu_pi_config" action="action_pi_channel" sequence="15"/>
+    <menuitem id="menu_search_synonym" name="Sebutan Pencarian" parent="clickerp_pi_core.menu_pi_config" action="action_search_synonym" sequence="25"/>
 </odoo>

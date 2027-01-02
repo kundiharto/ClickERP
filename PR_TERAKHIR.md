@@ -1,3 +1,12 @@
+# PR_TERAKHIR — Pencarian produk
+
+- **`clickerp_pi_inquiry` 20.0.0.9.0:** `find_key` di produk menyimpan nama, merek, model, kode, barcode, keterangan, dan tag dalam bentuk kata dan bentuk rapat, dengan indeks trigram. `name_search`, kotak pencarian, katalog, dan pencarian dokumen lewat barangnya memakainya.
+- **Sebutan Pencarian** (`clickerp.search.synonym`): sebutan yang artinya sama. Nama lain dari master Merek ikut dipakai.
+- **Salah ketik** hanya dicoba bila tidak ada yang cocok, dan perlu `pg_trgm`.
+- **`clickerp_sale_control` 20.0.0.15.1:** saringan Penjualan di daftar Produk memuat juga yang harganya lewat masa berlaku, dengan tandanya.
+- **Diukur pada katalog hampir 19 ribu produk:** dari 300 produk bertanda hubung yang dicari tanpa tanda baca, cara lama menemukan 0 dan cara baru 300, 292 di antaranya paling atas. Waktu cari tengah 15 milidetik.
+- **Pemasangan:** `git pull`, lalu `./tools/perbarui.sh`. Katalog besar menambah sekitar satu menit saat diperbarui.
+
 # PR_TERAKHIR — Satu format alamat dan daftar kurir
 
 - **Cetakan:** `res.partner._display_address` memakai format mesin alamat (`clickerp_address` 20.0.0.3.0). Penawaran, order pembelian, konfirmasi order, katalog, dan layanan lapangan tidak lagi merakit alamatnya sendiri.
