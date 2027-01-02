@@ -20,7 +20,7 @@ required_permissions: [base.group_user]
 visibility: all_internal
 status: verified
 sandbox_anchor: null
-last_verified_at: "2027-01-01"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Pembaruan tanpa memasang ulang, dan temuan gladi penuh
+
+- **`tools/perbarui.sh`:** mencadangkan, memperbarui hanya modul yang tertinggal, lalu menyalakan servernya lagi.
+- **`clickerp_migration` 20.0.0.4.0:** administrator bisa menjawab Meja Konfirmasi milik siapa pun; kemajuan data punya tombol ke sana; mengikuti profil perusahaan; nomor lanjutan bertahun; mata uang pemasok; nama kontak dirapikan; tiap giliran berhenti sebelum batas waktu server. Migrasi yang sedang berjalan ikut dibetulkan saat diperbarui.
+- **`clickerp_l10n_id_tax` 20.0.0.9.2:** PPN tidak hilang bila negara alamat kirim kosong.
+- **`clickerp_sale_control` 20.0.0.14.1:** harga yang lewat masa berlaku tidak terkirim lewat dokumen yang digandakan.
+- **`clickerp_order_supply` 20.0.0.3.1:** pemasok terakhir diusulkan beserta harga terakhirnya.
+- **`clickerp_roles` 20.0.0.47.1:** riwayat dari sistem lama tidak masuk Pekerjaan Saya.
+- **`clickerp_setup` 20.0.0.2.1:** masa berlaku penawaran ikut profil perusahaan, dan akun baru tidak dikirimi peringatan email.
+- **Pengujian:** gladi penuh dari database kosong sampai disahkan, dikerjakan server sendiri dan sempat dimatikan paksa dua kali; satu hari kerja dijalani di atasnya. Pembaruannya dicoba pada migrasi yang setengah jalan.
+- **Pemasangan:** `git pull`, lalu `./tools/perbarui.sh`.
+
 # PR_TERAKHIR — Profil perusahaan: masa berlaku penawaran, dan peringatan email
 
 - **`clickerp_setup` 20.0.0.2.1:** masa berlaku penawaran ikut profil. Sebelumnya database baru selalu memakai 30 hari.

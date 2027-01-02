@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "0c19689a93a612b5"
+   "docs/IZIN_DAN_PERAN.md": "71fd7f7d96af8c36"
   }
  },
  "ITM-L1-03": {
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "0c19689a93a612b5"
+   "docs/IZIN_DAN_PERAN.md": "71fd7f7d96af8c36"
   }
  },
  "ITM-L2-04": {
@@ -10282,7 +10282,7 @@
   }
  },
  "ITM-L3-05": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "base.menu_action_res_users": {
     "menu_path": "Pengaturan ▸ User & Perusahaan ▸ User",
@@ -10320,7 +10320,7 @@
   },
   "files": {
    "addons/clickerp_login_security/models/policy.py": "151aca1d1e9983d2",
-   "addons/clickerp_roles/__manifest__.py": "eebc8e9fc16c921e"
+   "addons/clickerp_roles/__manifest__.py": "3010ebd585c5fbcb"
   }
  },
  "ITM-L3-06": {
@@ -10436,7 +10436,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "d844aa62e3c3e0b4"
+   "docs/INSTALASI.md": "77efe024df7b4dcf"
   }
  },
  "ITM-L3-07": {
@@ -11263,7 +11263,7 @@
   },
   "files": {
    "addons/clickerp_backup/models/backup.py": "c6e7eea6fa9afb39",
-   "docs/INSTALASI.md": "d844aa62e3c3e0b4"
+   "docs/INSTALASI.md": "77efe024df7b4dcf"
   }
  },
  "MGT-L1-01": {
@@ -14518,7 +14518,7 @@
   }
  },
  "SLB-L1-03": {
-  "verified_at": "2026-12-28",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -14602,7 +14602,7 @@
   "files": {
    "addons/clickerp_insights/static/src/workspace/workspace.js": "3abad4e96cc49b03",
    "addons/clickerp_project/models/my_work.py": "6257b6c2b7ab81af",
-   "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216"
+   "addons/clickerp_roles/models/my_work_documents.py": "482f753597d81299"
   }
  },
  "SLB-L1-04": {
@@ -16546,7 +16546,7 @@
   }
  },
  "SLP-L4-01": {
-  "verified_at": "2026-12-31",
+  "verified_at": "2027-01-02",
   "screens": {
    "crm.crm_menu_config": {
     "menu_path": "CRM ▸ Konfigurasi",
@@ -16641,7 +16641,7 @@
    "addons/clickerp_pi_inquiry/models/crm_lead.py": "eb66263f9cfa8498",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest.py": "dd686ba2d42823b5",
    "addons/clickerp_pi_inquiry/wizard/forecast_suggest_views.xml": "88722a0f24a8d6c8",
-   "addons/clickerp_roles/models/my_work_documents.py": "70406a0952994216",
+   "addons/clickerp_roles/models/my_work_documents.py": "482f753597d81299",
    "docs/tutorials/_audit/ACTUAL_MENU_MAP.md": "d0e5d011d06c5182"
   }
  }
