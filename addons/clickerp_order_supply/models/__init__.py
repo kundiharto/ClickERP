@@ -5,5 +5,6 @@ from . import allocation
 from . import sale
 from . import purchase
 from . import need
+from . import supplier_price
 from . import packing
 from . import barcode

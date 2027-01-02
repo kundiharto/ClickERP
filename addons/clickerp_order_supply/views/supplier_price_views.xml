@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tab Pembelian di produk: barisnya diklik untuk membuka rinciannya, bukan diketik di tempat. -->
+    <record id="supplier_price_list" model="ir.ui.view">
+        <field name="name">product.supplierinfo.list.clickerp</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="purchase.product_supplierinfo_tree_view2"/>
+        <field name="priority">2000</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes"><attribute name="editable"/><attribute name="decoration-muted">price_state == 'past'</attribute></xpath>
+            <xpath expr="//field[@name='price']" position="after">
+                <field name="ship_currency_id" column_invisible="1"/>
+                <field name="ship_cost" widget="monetary" options="{'currency_field': 'ship_currency_id', 'field_digits': True}" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="replace"/>
+            <xpath expr="//field[@name='delay']" position="after">
+                <field name="warranty_label" optional="show"/>
+                <field name="evidence_count" optional="show"/>
+                <field name="date_end" string="Berlaku Sampai" optional="show"/>
+                <field name="price_state" widget="badge" decoration-success="price_state in ('valid', 'open')" decoration-warning="price_state in ('soon', 'later')" decoration-danger="price_state == 'past'" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='product_code']" position="attributes"><attribute name="string">Kode Barang Pemasok</attribute></xpath>
+        </field>
+    </record>
+
+    <record id="supplier_price_form" model="ir.ui.view">
+        <field name="name">product.supplierinfo.form.clickerp</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="pi_quotation_line_id" invisible="1"/>
+                <div class="alert alert-info mb-0 d-flex flex-wrap align-items-center gap-2" role="status" invisible="not pi_quotation_line_id">
+                    <span>Harga ini berasal dari Kutipan Pemasok. Harga, jumlah, dan masa berlakunya diubah di sana.</span>
+                    <button name="action_open_quotation" type="object" string="Buka Kutipan" class="btn-link p-0"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='vendor']/label[@for='delay']" position="replace"/>
+            <xpath expr="//group[@name='vendor']/div" position="replace"/>
+            <xpath expr="//field[@name='product_name']" position="attributes"><attribute name="string">Nama Barang di Pemasok</attribute></xpath>
+            <xpath expr="//field[@name='product_code']" position="attributes"><attribute name="string">Kode Barang di Pemasok</attribute></xpath>
+            <xpath expr="//field[@name='date_end']/.." position="after">
+                <field name="price_state" widget="badge" decoration-success="price_state in ('valid', 'open')" decoration-warning="price_state in ('soon', 'later')" decoration-danger="price_state == 'past'"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="Pengiriman" name="shipping">
+                        <group>
+                            <group>
+                                <label for="ship_cost"/>
+                                <div class="o_row"><field name="ship_cost" class="oe_inline"/><field name="ship_currency_id" class="oe_inline" options="{'no_open': True, 'no_create': True}"/></div>
+                                <field name="ship_by_id" options="{'no_open': True}" placeholder="Misalnya DHL"/>
+                                <label for="delay"/>
+                                <div><field name="delay" class="oe_inline"/> hari</div>
+                            </group>
+                            <group>
+                                <field name="origin_country_id" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="origin_address" placeholder="Jalan, kota, kode pos"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Garansi" name="warranty">
+                        <group>
+                            <label for="service_period"/>
+                            <div class="o_row"><field name="service_period" class="oe_inline"/><field name="service_unit" class="oe_inline"/></div>
+                            <label for="replace_period"/>
+                            <div class="o_row"><field name="replace_period" class="oe_inline"/><field name="replace_unit" class="oe_inline"/></div>
+                        </group>
+                    </page>
+                    <page string="Bukti Penawaran" name="evidence">
+                        <field name="evidence_ids" widget="supplier_evidence"/>
+                        <field name="buy_note" placeholder="Hal lain dari penawarannya, misalnya syarat bayar atau minimum pembelian"/>
+                    </page>
+                    <page string="Riwayat Pembelian" name="history">
+                        <field name="order_line_ids" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="order_id"/>
+                                <field name="date_approve" widget="date" string="Tanggal"/>
+                                <field name="product_qty"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="price_unit" widget="monetary"/>
+                            </list>
+                        </field>
+                        <p class="text-muted" invisible="order_line_ids">Belum pernah dibeli dari pemasok ini.</p>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

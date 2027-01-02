@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_order_supply.SupplierEvidence">
+        <div class="o_supplier_evidence" t-att-class="{ 'o_dragging': this.state.dragging }" t-on-dragover.prevent="() => { this.state.dragging = !this.props.readonly; }" t-on-dragleave="() => { this.state.dragging = false; }" t-on-drop.prevent="(ev) => this.onDrop(ev)">
+            <ul t-if="this.files.length">
+                <li t-foreach="this.files" t-as="file" t-key="file.key">
+                    <button type="button" class="o_evidence_open" t-attf-aria-label="Buka {{file.name}}" t-on-click="() => this.open(file)">
+                        <img t-if="file.image" t-att-src="file.source" t-att-alt="file.name" loading="lazy"/>
+                        <span t-else="" class="o_evidence_kind" t-out="file.kind"/>
+                        <span class="o_evidence_name" t-out="file.name"/>
+                    </button>
+                    <button t-if="!this.props.readonly" type="button" class="btn btn-sm btn-link o_evidence_remove" t-attf-aria-label="Hapus {{file.name}}" title="Hapus" t-on-click="() => this.remove(file)"><i class="oi" data-icon="delete"/></button>
+                </li>
+            </ul>
+            <p t-if="this.props.readonly and !this.files.length" class="text-muted">Belum ada bukti penawaran.</p>
+            <div t-if="!this.props.readonly" class="o_evidence_add">
+                <label class="btn btn-secondary mb-0">Pilih Berkas<input type="file" class="visually-hidden" multiple="multiple" accept="image/*,.pdf,.xls,.xlsx,.doc,.docx,.csv,.eml,.msg" t-att-disabled="this.state.busy" t-on-change="(ev) => this.onPick(ev)"/></label>
+                <span class="text-muted" t-out="this.state.busy ? 'Membaca berkas…' : 'atau tempel tangkapan layar (Ctrl+V), atau seret berkasnya ke sini'"/>
+            </div>
+        </div>
+    </t>
+</templates>

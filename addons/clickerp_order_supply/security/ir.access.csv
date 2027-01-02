@@ -13,3 +13,12 @@ access_packing_build,packing.build,clickerp.packing.build,purchase.group_purchas
 access_packing_build_line,packing.build.line,clickerp.packing.build.line,purchase.group_purchase_user,crud,"[('create_uid', '=', user.id)]"
 access_packing_list_buyer,packing.list.buyer,stock.picking.batch,purchase.group_purchase_user,ru,"[('packing_list', '=', True)]"
 access_expedition_buyer,expedition.buyer,clickerp.expedition,purchase.group_purchase_user,cru,
+access_supplier_evidence_group_pi_cost,supplier.evidence.group_pi_cost,clickerp.supplier.evidence,clickerp_pi_core.group_pi_cost,r,
+access_supplier_evidence_group_product_manager,supplier.evidence.group_product_manager,clickerp.supplier.evidence,product.group_product_manager,crud,
+access_supplier_evidence_group_purchase_user,supplier.evidence.group_purchase_user,clickerp.supplier.evidence,purchase.group_purchase_user,crud,
+access_supplier_evidence_group_stock_manager,supplier.evidence.group_stock_manager,clickerp.supplier.evidence,stock.group_stock_manager,r,
+access_supplier_evidence_group_mrp_user,supplier.evidence.group_mrp_user,clickerp.supplier.evidence,mrp.group_mrp_user,r,
+access_supplier_evidence_group_account_invoice,supplier.evidence.group_account_invoice,clickerp.supplier.evidence,account.group_account_invoice,r,
+access_supplier_evidence_group_account_readonly,supplier.evidence.group_account_readonly,clickerp.supplier.evidence,account.group_account_readonly,r,
+access_supplier_evidence_company,supplier.evidence.company,clickerp.supplier.evidence,,crud,"['|', ('company_id', '=', False), ('company_id', 'parent_of', company_ids)]"
+access_supplierinfo_buyer,supplierinfo.buyer,product.supplierinfo,purchase.group_purchase_user,crud,
