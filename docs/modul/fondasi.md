@@ -130,7 +130,7 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 
 **Meja Konfirmasi** menampung hal yang tidak bisa dipastikan sistem, misalnya dua perusahaan yang memakai email yang sama. Pertanyaannya dikirim ke sales yang melayaninya, atau ke penjawab cadangan bila orangnya sudah tidak bekerja. Satu layar berisi satu pertanyaan, beserta bukti dan usulan jawabannya. Yang tidak tahu bisa meneruskannya ke rekan. Menunya hanya tampil bagi yang punya pertanyaan.
 
-**Produk disalin apa adanya,** termasuk tanda bisa dijual, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
+**Produk disalin apa adanya,** termasuk tanda bisa dijual, tanda bisa dibeli, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
 
 **Lembar Hitung Stok** berisi barang yang tercatat di gudang sistem lama. Tidak ada yang menjadi stok sebelum dihitung orang:
 

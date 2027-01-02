@@ -37,6 +37,7 @@
         <field name="arch" type="xml">
             <filter name="inactive" position="before">
                 <filter name="price_expired" string="Harga Lewat Masa Berlaku" domain="[('price_expired', '=', True)]"/>
+                <filter name="not_purchasable" string="Tidak Bisa Dibeli Lagi" domain="[('purchase_ok', '=', False), ('type', '=', 'consu')]"/>
                 <filter name="price_ending" string="Harga Habis dalam 30 Hari" domain="[('price_valid_until', '&gt;=', 'today'), ('price_valid_until', '&lt;=', 'today +30d')]"/>
                 <separator/>
             </filter>
@@ -58,6 +59,10 @@
                 <p><field name="count" class="oe_inline fw-bold"/> produk bisa ditawarkan sampai tanggal ini. Harga jualnya tidak berubah.</p>
                 <group><field name="valid_until"/></group>
                 <p class="text-muted" invisible="not stopped"><field name="stopped" class="oe_inline"/> di antaranya sekarang berhenti dijual, dan akan bisa dijual lagi.</p>
+                <div class="alert alert-warning" role="alert" invisible="not unsupplied">
+                    <field name="unsupplied" class="oe_inline fw-bold"/> barang tidak bisa dibeli lagi dan stoknya habis, jadi tidak ikut diperpanjang.
+                    <div><field name="with_unsupplied" class="oe_inline"/> <label for="with_unsupplied"/></div>
+                </div>
                 <p class="text-muted" invisible="not refused"><field name="refused" class="oe_inline"/> dilewati karena diarsipkan, diblokir, atau masih ditinjau.</p>
                 <footer><button name="action_apply" type="object" string="Perpanjang" class="btn-primary" data-hotkey="q"/><button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/></footer>
             </form>

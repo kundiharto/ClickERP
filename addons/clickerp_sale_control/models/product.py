@@ -38,6 +38,23 @@ class ProductTemplate(models.Model):
         past = Domain('price_valid_until', '<', self.env.company._clickerp_local_day())
         return Domain.OR(past if wanted else ~past for wanted in value)
 
+    def _no_longer_supplied(self):
+        """Barang yang tidak bisa dibeli lagi, tidak dibuat sendiri, dan stoknya habis. Jasa tidak termasuk."""
+        goods = self.filtered(lambda product: product.type == 'consu' and not product.purchase_ok)
+        if not goods:
+            return goods
+        stock = self.env['stock.quant'].sudo()._read_group([('product_id.product_tmpl_id', 'in', goods.ids), ('location_id.usage', '=', 'internal'), ('company_id', 'in', self.env.companies.ids)], ['product_id'], ['quantity:sum'])
+        kept = self.browse({product.product_tmpl_id.id for product, quantity in stock if quantity > 0})
+        if 'mrp.bom' in self.env:
+            kept |= self.env['mrp.bom'].sudo().search([('product_tmpl_id', 'in', goods.ids)]).product_tmpl_id
+        return goods - kept
+
+    def _clickerp_guide(self):
+        if not self._no_longer_supplied():
+            return []
+        return [{'code': 'guide_product_not_purchasable', 'level': 'warning', 'title': self.env._('Barang ini tidak bisa dibeli lagi'),
+                 'body': self.env._('“Pembelian” tidak dicentang dan stoknya habis. Pastikan dulu ke pemasoknya sebelum ditawarkan.')}]
+
     def action_extend_price(self):
         """Perpanjang masa berlaku harga, untuk satu produk atau semua yang dipilih di daftar."""
         self.check_access('write')
@@ -80,6 +97,8 @@ class PriceExtend(models.TransientModel):
     count = fields.Integer('Produk', compute='_compute_counts')
     stopped = fields.Integer('Dijual Lagi', compute='_compute_counts')
     refused = fields.Integer('Dilewati', compute='_compute_counts')
+    unsupplied = fields.Integer('Tidak Bisa Dibeli Lagi', compute='_compute_counts')
+    with_unsupplied = fields.Boolean('Ikutkan yang tidak bisa dibeli lagi')
 
     @api.model
     def _default_until(self):
@@ -87,20 +106,26 @@ class PriceExtend(models.TransientModel):
         return company._clickerp_local_day() + timedelta(days=self.env['clickerp.sale.control']._for(company).price_days or 90)
 
     def _allowed(self):
-        return self.product_ids.filtered_domain(EXTENDABLE)
+        """(yang diperpanjang, yang tidak bisa dibeli lagi)"""
+        allowed = self.product_ids._origin.filtered_domain(EXTENDABLE)
+        gone = allowed._no_longer_supplied()
+        return allowed if self.with_unsupplied else allowed - gone, gone
 
-    @api.depends('product_ids')
+    @api.depends('product_ids', 'with_unsupplied')
     def _compute_counts(self):
         for rec in self:
-            allowed = rec._allowed()
-            rec.count, rec.stopped, rec.refused = len(allowed), len(allowed.filtered(lambda p: not p.sale_ok)), len(rec.product_ids) - len(allowed)
+            allowed, gone = rec._allowed()
+            rec.count, rec.stopped, rec.unsupplied = len(allowed), len(allowed.filtered(lambda p: not p.sale_ok)), len(gone)
+            rec.refused = len(rec.product_ids - allowed - gone)
 
     def action_apply(self):
         self.ensure_one()
-        products = self._allowed()
+        products, gone = self._allowed()
         products.check_access('write')
         if self.valid_until < self.env.company._clickerp_local_day():
             raise UserError(self.env._('Tanggalnya sudah lewat. Pilih hari ini atau sesudahnya.'))
+        if not products and gone:
+            raise UserError(self.env._('Barangnya tidak bisa dibeli lagi dan stoknya habis. Centang “Ikutkan yang tidak bisa dibeli lagi” bila memang tetap ditawarkan.'))
         if not products:
             raise UserError(self.env._('Tidak ada yang bisa diperpanjang: produknya diarsipkan, diblokir, atau masih ditinjau.'))
         products.write({'price_valid_until': self.valid_until, 'sale_ok': True})

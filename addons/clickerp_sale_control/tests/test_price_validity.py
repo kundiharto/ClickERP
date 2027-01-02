@@ -47,6 +47,33 @@ class TestPriceValidity(TransactionCase):
         with self.assertRaises(UserError):
             wizard.action_apply()
 
+    def test_what_cannot_be_bought_anymore_is_left_out(self):
+        """Tanpa centang “Pembelian” berarti barangnya tidak bisa dibeli lagi: tidak ikut, kecuali diminta, masih ada stoknya, atau memang jasa."""
+        gone, stocked, service = self.env['product.template'].create([
+            {'name': 'Alat Berhenti Produksi', 'type': 'consu', 'is_storable': True, 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past},
+            {'name': 'Alat Sisa Stok', 'type': 'consu', 'is_storable': True, 'tracking': False, 'serial_rule': 'none', 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past},
+            {'name': 'Jasa Setel', 'type': 'service', 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past}] if 'serial_rule' in self.env['product.template']._fields else [
+            {'name': 'Alat Berhenti Produksi', 'type': 'consu', 'is_storable': True, 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past},
+            {'name': 'Alat Sisa Stok', 'type': 'consu', 'is_storable': True, 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past},
+            {'name': 'Jasa Setel', 'type': 'service', 'purchase_ok': False, 'sale_ok': False, 'price_valid_until': self.past}])
+        self.env['stock.quant']._update_available_quantity(stocked.product_variant_id, self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1).lot_stock_id, 2)
+        self.assertEqual((gone | stocked | service | self.old)._no_longer_supplied(), gone)
+        codes = lambda product: [guide['code'] for guide in self.env['clickerp.guide.service'].with_user(self.manager).for_record('product.template', product.id)]
+        self.assertIn('guide_product_not_purchasable', codes(gone))
+        self.assertNotIn('guide_product_not_purchasable', codes(stocked))
+        wizard = self.extend(gone | stocked | service | self.old)
+        self.assertEqual((wizard.count, wizard.unsupplied, wizard.refused), (3, 1, 0))
+        wizard.action_apply()
+        self.assertEqual([product.sale_ok for product in (gone, stocked, service, self.old)], [False, True, True, True])
+        self.assertFalse(gone.purchase_ok, 'centangnya tidak disentuh')
+        alone = self.extend(gone)
+        with self.assertRaisesRegex(UserError, 'tidak bisa dibeli lagi'):
+            alone.action_apply()
+        alone.with_unsupplied = True
+        self.assertEqual((alone.count, alone.unsupplied), (1, 1))
+        alone.action_apply()
+        self.assertTrue(gone.sale_ok)
+
     def test_a_seller_cannot_extend(self):
         with self.assertRaises(AccessError):
             self.old.with_user(self.seller).action_extend_price()

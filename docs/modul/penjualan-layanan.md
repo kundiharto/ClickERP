@@ -369,7 +369,9 @@ Setiap produk boleh punya tanggal **Harga Berlaku Sampai**. Kosong berarti tidak
 2. Saring merek atau pemasoknya, lalu centang produknya.
 3. Pilih **Perpanjang Masa Berlaku Harga** di menu tindakan, periksa tanggalnya, lalu klik **Perpanjang**.
 
-Yang tadinya berhenti dijual langsung bisa ditawarkan lagi. Harga jualnya tidak berubah, jadi sesuaikan dulu bila modalnya naik. Produk yang diarsipkan, diblokir, atau masih ditinjau dilewati. Satu produk bisa diperpanjang dari formulirnya.
+Yang tadinya berhenti dijual langsung bisa ditawarkan lagi. Harga jualnya tidak berubah, jadi sesuaikan dulu bila modalnya naik. Produk yang diarsipkan, diblokir, atau masih ditinjau dilewati.
+
+Barang yang **Pembelian**-nya tidak dicentang dianggap tidak bisa dibeli lagi. Bila stoknya juga habis, barang itu tidak ikut diperpanjang dan jumlahnya disebutkan. Centang **Ikutkan yang tidak bisa dibeli lagi** bila memang tetap ditawarkan. Saringan **Tidak Bisa Dibeli Lagi** ada di daftar Produk. Satu produk bisa diperpanjang dari formulirnya.
 
 - **Berhenti dijual saat habis** di **Kendali Penjualan** membuat produk tidak bisa ditawarkan begitu tanggalnya lewat. Bawaannya mati: hanya ditandai.
 - **Lama Perpanjangan** mengisi usulan tanggalnya, bawaannya 90 hari.
