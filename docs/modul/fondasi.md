@@ -129,7 +129,9 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 - **Email ke pelanggan dan vendor ditahan** sampai migrasi disahkan, karena sistem lama masih melayani mereka. Undangan untuk karyawan tetap terkirim.
 - **Setelah disahkan,** pengambilan dikunci, kunci API dihapus, dan data pribadi di ruang antara dihapus.
 
-**Meja Konfirmasi** menampung hal yang tidak bisa dipastikan sistem, misalnya dua perusahaan yang memakai email yang sama. Pertanyaannya dikirim ke sales yang melayaninya, atau ke penjawab cadangan bila orangnya sudah tidak bekerja. Satu layar berisi satu pertanyaan, beserta bukti dan usulan jawabannya. Yang tidak tahu bisa meneruskannya ke rekan. Menunya hanya tampil bagi yang punya pertanyaan.
+**Meja Konfirmasi** menampung hal yang tidak bisa dipastikan sistem, misalnya dua perusahaan yang memakai email yang sama. Pertanyaannya dikirim ke sales yang melayaninya, atau ke penjawab cadangan bila orangnya sudah tidak bekerja. Satu layar berisi satu pertanyaan, beserta bukti dan usulan jawabannya. Yang tidak tahu bisa meneruskannya ke rekan. Menunya hanya tampil bagi yang punya pertanyaan. Administrator bisa membuka pertanyaan siapa pun lewat **Pertanyaan milik**, atau dengan mengklik jumlahnya di langkah 6; yang tercatat tetap nama penjawabnya.
+
+**“Menunggu datanya dijawab”** tidak perlu dijawab sendiri. Peluang, Inquiry, atau pesanan itu masuk begitu pelanggan atau produknya dijawab.
 
 **Produk disalin apa adanya,** termasuk tanda bisa dijual, tanda bisa dibeli, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
 

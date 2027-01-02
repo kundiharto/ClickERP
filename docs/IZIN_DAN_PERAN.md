@@ -220,7 +220,7 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 **Migrasi Pintar** (`clickerp_migration`):
 
 - **Seluruh pemandunya hanya untuk administrator.** Server menolak yang lain, juga bila dipanggil langsung.
-- **Meja Konfirmasi:** setiap karyawan hanya melihat dan menjawab pertanyaan untuknya sendiri. Administrator bisa menjawab semuanya. Menunya hilang bila tidak ada pertanyaan.
+- **Meja Konfirmasi:** setiap karyawan hanya melihat dan menjawab pertanyaan untuknya sendiri. Administrator bisa membuka dan menjawab milik siapa pun; namanya yang tercatat. Menunya hilang bila tidak ada pertanyaan.
 - **Dokumen dari sistem lama** mengikuti hak dokumennya sendiri. Tidak ada peran yang bisa memposting, membatalkan, atau menghapus faktur lama.
 - **Lembar Hitung Stok:** diisi petugas gudang dan administrator. Memasangnya sebagai stok awal hanya oleh Manajer Gudang.
 - **Kunci sistem lama** disandikan di database, pembukanya berkas di folder data server, dan tidak terbaca dari layar maupun API.

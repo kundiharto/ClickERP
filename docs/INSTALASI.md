@@ -217,6 +217,25 @@ tools/mulai_sendiri.sh periksa
 - Pakai UPS, supaya databasenya sempat ditutup dengan benar.
 - Di Mac atau Windows untuk pengembangan, jalankan Dockernya sendiri; layanannya menyusul.
 
+## Memperbarui
+
+ClickERP yang sudah terpasang tidak perlu dipasang ulang. Dari folder ClickERP di server:
+
+```bash
+git pull
+```
+
+```bash
+./tools/perbarui.sh
+```
+
+Alat itu mencadangkan dulu, memperbarui hanya modul yang versinya tertinggal, lalu menyalakan servernya lagi. Data dan pengaturannya tetap. Selama beberapa menit ClickERP tidak bisa dibuka, jadi kabari yang lain dulu. Sesudahnya, muat ulang halaman di peramban.
+
+- **Hanya ingin melihat** apa yang tertinggal: `./tools/perbarui.sh periksa`.
+- **Nama databasenya bukan `clickerp`?** Tuliskan: `./tools/perbarui.sh jalankan nama_database`.
+- **Cadangannya gagal?** Pembaruannya dibatalkan dan tidak ada yang berubah.
+- **Migrasi data sedang berjalan?** Tetap aman. Yang sudah diambil, jawaban di Meja Konfirmasi, dan stok yang sudah dihitung tidak hilang, lalu pengambilannya berlanjut sendiri.
+
 ## Memperbarui inti
 
 Inti ERP adalah Odoo 20.0 Community dan tidak disunting langsung; semua perubahan ClickERP ada di `addons/` dan `brand-assets/`. Commit-nya dikunci agar hasil pemasangan selalu sama. **Jangan jalankan `git submodule update --remote`.** Naikkan versinya dengan sengaja, lalu jalankan regresi penuh sebelum menggabungkannya.
