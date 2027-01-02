@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_start" model="ir.actions.client">
+        <field name="name">Mulai Memakai ClickERP</field>
+        <field name="tag">clickerp_migration.start</field>
+        <field name="path">mulai</field>
+    </record>
+    <record id="action_desk" model="ir.actions.client">
+        <field name="name">Meja Konfirmasi</field>
+        <field name="tag">clickerp_migration.desk</field>
+        <field name="path">meja-konfirmasi</field>
+    </record>
+    <!-- Hanya tampil bila ada yang perlu dijawab (models/question.py) -->
+    <menuitem id="menu_desk" name="Meja Konfirmasi" action="action_desk" sequence="246" web_icon="clickerp_migration,static/description/icon.png" groups="base.group_user"/>
+
+    <record id="view_partner_search_never_used" model="ir.ui.view">
+        <field name="name">res.partner.search.never.used</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter name="hide_never_used" string="Pernah Ditawari atau Memesan" domain="[('never_used', '=', False)]"/>
+                <filter name="never_used" string="Belum Pernah Dipakai" domain="[('never_used', '=', True)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+</odoo>

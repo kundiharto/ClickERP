@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_migration.Start">
+        <div class="o_action ck-dashboard mg-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page mg-body">
+                <div class="ck-toolbar mg-toolbar"><div class="mg-title">
+                    <h1>Mulai memakai ClickERP</h1>
+                    <p class="ck-muted">Pindah dari sistem lama tanpa mengetik ulang. Sistem lamanya hanya dibaca, tidak diubah.</p>
+                </div></div>
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="!this.state.page" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/></div></div>
+                <div t-elif="this.state.page.busy and !this.state.page.started" class="ck-card mg-panel">
+                    <h2>Database ini sudah dipakai</h2>
+                    <p t-out="this.state.page.busy"/>
+                    <p class="ck-muted">Pasang ClickERP di database baru, lalu buka halaman ini di sana.</p>
+                    <div class="mg-do"><button class="ck-btn" t-on-click="() => this.openSetup()">Buka Pemandu Persiapan</button></div>
+                </div>
+                <div t-elif="this.state.choosing" class="mg-choice">
+                    <button class="ck-card" t-on-click="() => this.choose('old')">
+                        <LucideIcon name="'refresh-cw'" size="26"/><strong>Pindah dari Odoo 15</strong>
+                        <span>Pengguna, pelanggan, dan vendor diambil sendiri, beserta riwayat siapa yang melayaninya. Yang meragukan ditanyakan ke orangnya.</span>
+                    </button>
+                    <button class="ck-card" t-on-click="() => this.choose('empty')">
+                        <LucideIcon name="'building-2'" size="26"/><strong>Mulai dari kosong</strong>
+                        <span>Isi sendiri dengan bantuan Pemandu Persiapan. Migrasinya masih bisa dibuka lagi selama belum ada transaksi.</span>
+                    </button>
+                </div>
+                <t t-else="">
+                    <ol class="mg-steps" aria-label="Langkah">
+                        <li t-foreach="this.state.page.steps" t-as="step" t-key="step.key" t-attf-class="mg-{{step.state}}" t-att-class="{ 'mg-open': step.key === this.state.step }">
+                            <button t-att-disabled="step.state === 'locked' or this.state.busy" t-att-aria-current="step.key === this.state.step ? 'step' : undefined" t-on-click="() => this.go(step.key)">
+                                <span class="mg-no"><LucideIcon t-if="step.state === 'done'" name="'circle-check'" size="15"/><LucideIcon t-elif="step.state === 'locked'" name="'lock'" size="13"/><t t-else="" t-out="step_index + 1"/></span>
+                                <span t-out="step.title"/>
+                            </button>
+                        </li>
+                    </ol>
+                    <p t-if="this.state.told" t-attf-class="mg-told mg-told-{{this.state.told.kind}}" t-att-role="this.state.told.kind === 'bad' ? 'alert' : 'status'" t-out="this.state.told.text"/>
+                    <section class="ck-card mg-panel">
+                        <t t-if="this.state.step === 'admin'" t-call="clickerp_migration.Admin"/>
+                        <t t-elif="this.state.step === 'link'" t-call="clickerp_migration.Link"/>
+                        <t t-elif="this.state.step === 'company'" t-call="clickerp_migration.Company"/>
+                        <t t-elif="this.state.step === 'people'" t-call="clickerp_migration.People"/>
+                        <t t-elif="this.state.step === 'basics'" t-call="clickerp_migration.Basics"/>
+                        <t t-else="" t-call="clickerp_migration.Data"/>
+                    </section>
+                </t>
+            </div></div>
+        </div>
+    </t>
+
+    <t t-name="clickerp_migration.Admin">
+        <h2>Amankan akun administrator</h2>
+        <t t-if="this.step.state === 'done'"><p>Kata sandi bawaannya sudah diganti.</p></t>
+        <t t-else="">
+            <p>Akun administrator masih memakai kata sandi bawaan. Ganti dulu, karena setelah ini data perusahaan mulai masuk.</p>
+            <div class="mg-do"><button class="ck-btn ck-btn-primary" t-on-click="() => this.openPassword()">Ganti kata sandi</button><button class="ck-btn" t-att-disabled="this.state.busy" t-on-click="() => this.load()">Sudah saya ganti</button></div>
+        </t>
+    </t>
+
+    <t t-name="clickerp_migration.Link">
+        <h2>Sambungkan ke Odoo 15</h2>
+        <p t-if="this.step.state === 'done'">Tersambung ke <strong t-out="this.state.page.url"/>. Isi lagi hanya bila kuncinya diganti.</p>
+        <p t-else="">Pakai akun yang boleh melihat semua data. Kuncinya dibuat di Odoo 15: klik nama Anda, <em>Profil Saya</em>, <em>Keamanan Akun</em>, lalu <em>Kunci API Baru</em>.</p>
+        <form class="mg-form" t-on-submit.prevent="() => this.connect()">
+            <label>Alamat Odoo 15<input class="o_input" required="1" autocomplete="off" placeholder="https://erp.perusahaan.id" t-att-value="this.state.link.url" t-on-input="(ev) => { this.state.link.url = ev.target.value; }"/></label>
+            <label>Nama database<input class="o_input" required="1" autocomplete="off" t-att-value="this.state.link.database" t-on-input="(ev) => { this.state.link.database = ev.target.value; }"/></label>
+            <label>Email masuk<input class="o_input" required="1" autocomplete="off" t-att-value="this.state.link.login" t-on-input="(ev) => { this.state.link.login = ev.target.value; }"/></label>
+            <label>Kunci API<input class="o_input" type="password" required="1" autocomplete="new-password" t-att-value="this.state.link.key" t-on-input="(ev) => { this.state.link.key = ev.target.value; }"/></label>
+            <p class="ck-muted">Kuncinya disimpan tersandi, hanya untuk membaca, dan dihapus setelah migrasi disahkan.</p>
+            <div class="mg-do"><button type="submit" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy"><t t-out="this.state.busy ? 'Mencoba…' : 'Sambungkan'"/></button></div>
+        </form>
+    </t>
+
+    <t t-name="clickerp_migration.Company">
+        <h2>Identitas perusahaan</h2>
+        <p t-if="!this.state.company" class="ck-muted" t-out="this.state.busy ? 'Membaca dari Odoo 15…' : 'Belum terbaca.'"/>
+        <t t-elif="!this.state.company.length"><p>Identitasnya sudah sama dengan Odoo 15.</p><div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.applyCompany(false)">Lanjutkan</button></div></t>
+        <t t-else="">
+            <p>Centang yang ingin dipakai. Semuanya masih bisa diubah nanti.</p>
+            <table class="mg-table"><thead><tr><th class="mg-tick"><span class="visually-hidden">Pakai</span></th><th>Isian</th><th>Sekarang</th><th>Dari Odoo 15</th></tr></thead>
+                <tbody><tr t-foreach="this.state.company" t-as="row" t-key="row.key">
+                    <td class="mg-tick"><input type="checkbox" class="form-check-input" t-att-checked="row.take" t-attf-aria-label="Pakai {{row.label}}" t-on-change="(ev) => { row.take = ev.target.checked; }"/></td>
+                    <th scope="row" t-out="row.label"/><td class="ck-muted" t-out="row.before or 'Kosong'"/>
+                    <td><img t-if="row.image" class="mg-logo" t-attf-src="data:image/png;base64,{{row.image}}" alt="Logo dari Odoo 15"/><strong t-else="" t-out="row.after"/></td>
+                </tr></tbody></table>
+            <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy or !this.state.company.some((row) => row.take)" t-on-click="() => this.applyCompany(true)">Pakai yang dicentang</button><button class="ck-btn" t-att-disabled="this.state.busy" t-on-click="() => this.applyCompany(false)">Biarkan yang sekarang</button></div>
+        </t>
+    </t>
+
+    <t t-name="clickerp_migration.People">
+        <h2>Siapa yang memakai ClickERP</h2>
+        <p t-if="!this.state.people" class="ck-muted" t-out="this.state.busy ? 'Membaca pengguna dan pekerjaannya setahun terakhir…' : 'Belum terbaca.'"/>
+        <t t-else="">
+            <p>Perannya diusulkan dari yang mereka kerjakan setahun terakhir, bukan dari hak lamanya. Periksa, lalu sahkan. Yang tidak dicentang dibuat sebagai akun terarsip, supaya namanya tetap terbaca di riwayat.</p>
+            <ul class="mg-people">
+                <li t-foreach="this.shownPeople" t-as="row" t-key="row.id" t-att-class="{ 'mg-off': !row.take }">
+                    <label class="mg-person"><input type="checkbox" class="form-check-input" t-att-checked="row.take" t-on-change="(ev) => { row.take = ev.target.checked; }"/>
+                        <span><strong t-out="row.name"/><small class="ck-muted"><t t-out="row.login"/> · <t t-out="row.last ? 'terakhir masuk ' + this.day(row.last) : 'belum pernah masuk'"/></small>
+                            <small t-if="row.job" t-out="row.job"/><small t-if="row.work.length" t-out="row.work.join(', ')"/><small t-else="" class="ck-muted">Tidak ada pekerjaan yang tercatat setahun terakhir</small>
+                            <small t-if="row.was_admin" class="mg-note">Dulu administrator penuh. Hak itu tidak ikut dibawa.</small></span></label>
+                    <div t-if="row.take" class="mg-roles">
+                        <span t-foreach="row.roles" t-as="id" t-key="id" class="mg-role"><t t-out="this.roleName(id)"/><button type="button" t-attf-aria-label="Lepas peran {{this.roleName(id)}} dari {{row.name}}" t-on-click="() => this.dropRole(row, id)"><LucideIcon name="'x'" size="13"/></button></span>
+                        <select class="o_input" t-attf-aria-label="Tambah peran untuk {{row.name}}" t-on-change="(ev) => this.addRole(row, ev)"><option value=""><t t-out="row.roles.length ? 'Tambah peran' : 'Pilih peran'"/></option><option t-foreach="this.state.roles" t-as="role" t-key="role.id" t-att-value="role.id" t-out="role.name"/></select>
+                    </div>
+                </li>
+            </ul>
+            <button t-if="this.hiddenPeople" class="mg-link" t-on-click="() => { this.state.old = true; }">Tampilkan <t t-out="this.hiddenPeople"/> akun yang lebih dari 90 hari tidak masuk</button>
+            <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.confirmPeople()"><t t-out="this.state.busy ? 'Menyimpan…' : 'Sahkan ' + this.state.people.filter((row) => row.take).length + ' pengguna'"/></button>
+                <span class="ck-muted">Undangannya belum dikirim.</span></div>
+        </t>
+    </t>
+
+    <t t-name="clickerp_migration.Basics">
+        <h2>Aturan dasar</h2>
+        <p>Pilihan ini sulit diganti setelah ada data. Pastikan dulu, terutama cara menghitung harga pokok: tanyakan ke akuntan Anda.</p>
+        <table class="mg-table"><tbody><tr t-foreach="this.state.page.basics" t-as="row" t-key="row.label"><th scope="row" t-out="row.label"/><td><strong t-out="row.value"/></td></tr></tbody></table>
+        <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.forward('confirm_basics', [])">Sudah benar, lanjutkan</button><button class="ck-btn" t-on-click="() => this.openSetup()">Ubah di Pemandu Persiapan</button></div>
+    </t>
+
+    <t t-name="clickerp_migration.Data">
+        <h2 t-out="this.state.page.state === 'done' ? 'Migrasi sudah disahkan' : 'Ambil data'"/>
+        <t t-if="this.state.page.state === 'linked'">
+            <p>Pertanyaan tentang data yang meragukan dikirim ke orang yang melayaninya. Bila orangnya sudah tidak bekerja, siapa yang menjawab?</p>
+            <div class="mg-form mg-two">
+                <label>Untuk penjualan<select class="o_input" t-on-change="(ev) => { this.state.sales = ev.target.value; }"><option value="0">Pilih orangnya</option><option t-foreach="this.state.page.people" t-as="user" t-key="user.id" t-att-value="user.id" t-att-selected="user.id == this.state.sales" t-out="user.name"/></select></label>
+                <label>Untuk pembelian<select class="o_input" t-on-change="(ev) => { this.state.purchase = ev.target.value; }"><option value="0">Pilih orangnya</option><option t-foreach="this.state.page.people" t-as="user" t-key="user.id" t-att-value="user.id" t-att-selected="user.id == this.state.purchase" t-out="user.name"/></select></label>
+            </div>
+            <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy or !this.covered" t-on-click="() => this.start()">Mulai ambil data</button><span class="ck-muted">Berjalan di belakang layar. Halaman ini boleh ditutup.</span></div>
+        </t>
+        <t t-else="">
+            <p t-if="this.state.page.error" class="mg-told mg-told-bad" role="alert">Berhenti sementara: <t t-out="this.state.page.error"/> Yang sudah masuk tetap aman.</p>
+            <ul class="mg-parts">
+                <li t-foreach="this.state.page.progress" t-as="row" t-key="row.kind">
+                    <div class="mg-line"><strong t-out="row.title"/><span t-att-class="row.settled ? 'mg-good' : row.failed or row.gap ? 'mg-bad' : 'ck-muted'" t-out="this.phase(row)"/></div>
+                    <div class="mg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percent(row)" t-att-aria-label="row.title"><i t-attf-style="width: {{this.percent(row)}}%"/></div>
+                    <p class="ck-muted"><t t-out="this.number(row.total)"/> di Odoo 15: <t t-out="this.number(row.loaded)"/> masuk<t t-if="row.merged">, <t t-out="this.number(row.merged)"/> digabung</t><t t-if="row.asking">, <t t-out="this.number(row.asking)"/> menunggu jawaban</t><t t-foreach="row.reasons" t-as="why" t-key="why.label">, <t t-out="this.number(why.count)"/> tidak dibawa (<t t-out="why.label"/>)</t></p>
+                </li>
+            </ul>
+            <t t-if="this.state.page.questions.people.length">
+                <h3>Meja Konfirmasi</h3>
+                <p class="ck-muted"><t t-out="this.number(this.state.page.questions.answered)"/> dari <t t-out="this.number(this.state.page.questions.answered + this.state.page.questions.open)"/> pertanyaan sudah dijawab.</p>
+                <table class="mg-table"><tbody><tr t-foreach="this.state.page.questions.people" t-as="row" t-key="row.id"><th scope="row" t-out="row.name"/><td t-out="row.open ? row.open + ' belum dijawab' : 'Selesai'"/></tr></tbody></table>
+            </t>
+            <div t-if="this.state.asking" class="mg-confirm" role="group" aria-label="Konfirmasi">
+                <p t-if="this.state.asking === 'invite'">Setiap pengguna yang belum pernah masuk menerima email untuk membuat kata sandi.</p>
+                <p t-else="">Pengambilan data dikunci dan kunci Odoo 15 dihapus. Setelah ini perubahan di Odoo 15 tidak ikut lagi.</p>
+                <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.state.asking === 'invite' ? this.invite() : this.finish()" t-out="this.state.asking === 'invite' ? 'Kirim undangan' : 'Sahkan migrasi'"/><button class="ck-btn" t-on-click="() => { this.state.asking = ''; }">Batal</button></div>
+            </div>
+            <div t-elif="this.state.page.state === 'running'" class="mg-do">
+                <button t-if="this.settled" class="ck-btn ck-btn-primary" t-on-click="() => { this.state.asking = 'finish'; }">Sahkan migrasi…</button>
+                <button class="ck-btn" t-att-disabled="this.state.busy or (this.moving and !this.state.page.error)" t-on-click="() => this.start()" t-out="this.state.page.error ? 'Lanjutkan sekarang' : 'Ambil perubahan terbaru'"/>
+                <button class="ck-btn" t-on-click="() => { this.state.asking = 'invite'; }">Undang pengguna…</button>
+            </div>
+        </t>
+    </t>
+</templates>

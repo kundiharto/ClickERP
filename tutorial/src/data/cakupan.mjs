@@ -57,6 +57,7 @@ export const CLICKERP = {
   clickerp_cash_forecast: ['Prakiraan arus kas', 'aplikasi/laporan-dan-tutup-buku'],
   clickerp_backup: ['Pencadangan', 'aplikasi/administrasi'],
   clickerp_setup: ['Pemandu Persiapan dan profil perusahaan', 'aplikasi/administrasi'],
+  clickerp_migration: ['Pindah dari sistem lama dan Meja Konfirmasi', 'aplikasi/administrasi'],
   clickerp_change_log: ['Log perubahan data penting', 'aplikasi/administrasi'],
   clickerp_partner_privacy: ['Privasi rekening dan NPWP', 'aplikasi/administrasi'],
   clickerp_login_security: ['Keamanan masuk', 'mulai/pengguna-dan-peran'],

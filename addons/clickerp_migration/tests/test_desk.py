@@ -1,0 +1,100 @@
+from odoo.exceptions import AccessError, RedirectWarning, UserError
+from odoo.tests import new_test_user, tagged
+
+from .common import MigrationCase, partner
+
+
+@tagged('-at_install', 'post_install', 'clickerp_migration')
+class TestDesk(MigrationCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.tables['res.partner'] += [
+            partner(21, 'Klinik Sehat, PT', email='halo@klinik.example.com', city='Cimahi'),
+            partner(22, 'Budi', is_company=False, parent_id=[21, 'x'], commercial_partner_id=[21, 'x'], email='budi@klinik.example.com'),
+            partner(23, 'Toko Angin', phone='0813 9999 0001'), partner(24, 'Toko Lain', phone='0813-9999-0001'),
+        ]
+
+    def started(self):
+        mine = self.ready()
+        self.work(mine)
+        return mine
+
+    def desk(self, user=None):
+        return self.api(user, 'clickerp.migration.question')
+
+    def test_asks_once_and_only_when_it_matters(self):
+        with self.source():
+            mine = self.started()
+            [question] = self.desk().desk()['waiting']
+            self.assertEqual([(row['id'], row['same']) for row in question['rows']], [(10, True), (21, True)], 'yang bertransaksi lebih dulu')
+            self.assertEqual(question['same'], ['halo@klinik.example.com'])
+            self.assertTrue(self.here(mine, 23) and self.here(mine, 24), 'tanpa transaksi masuk apa adanya')
+            self.assertFalse(self.here(mine, 10) or self.here(mine, 11), 'yang ditanyakan dan kontaknya menunggu')
+            row = self.report(mine)
+            self.assertEqual((row['asking'], row['settled']), (4, False))
+
+    def test_the_same_company_becomes_one(self):
+        with self.source():
+            mine = self.started()
+            question = self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id)])
+            question.with_user(self.admin).with_company(self.company).answer_same([21])
+            self.work(mine)
+            klinik = self.here(mine, 10)
+            self.assertEqual(self.here(mine, 21), klinik)
+            self.assertEqual(self.here(mine, 22).parent_id, klinik, 'kontaknya ikut pindah')
+            self.assertEqual(self.report(mine)['merged'], 1)
+            self.assertTrue(self.report(mine)['settled'])
+            self.assertEqual(len(self.env['clickerp.ownership.history'].search([('res_model', '=', 'res.partner'), ('res_id', '=', klinik.id)])), 2, 'riwayat salesnya menyusul setelah dijawab')
+            self.api().start(self.admin.id, self.admin.id)
+            self.work(mine)
+            self.assertFalse(self.desk().desk()['waiting'], 'tidak ditanyakan lagi')
+
+    def test_different_companies_stay_apart(self):
+        with self.source():
+            mine = self.started()
+            self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id)]).with_user(self.admin).with_company(self.company).answer_same([])
+            self.work(mine)
+        self.assertNotEqual(self.here(mine, 10), self.here(mine, 21))
+        self.assertTrue(self.here(mine, 21))
+
+    def test_goes_to_whoever_served_them(self):
+        row = next(row for row in self.tables['res.partner'] if row['id'] == 10)
+        self.addCleanup(row.update, dict(row))
+        row['user_id'] = [7, 'Dimas']
+        with self.source():
+            mine = self.started()
+        question = self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id)])
+        dimas = self.here(mine, 7, 'user')
+        self.assertEqual(question.user_id, dimas)
+        self.assertEqual(len(self.desk(dimas).desk()['waiting']), 1)
+        self.assertEqual(self.desk(self.staff).desk()['waiting'], [])
+        with self.assertRaises(AccessError):
+            question.with_user(self.staff).with_company(self.company).answer_same([])
+        question.with_user(dimas).with_company(self.company).pass_on(self.staff.id)
+        self.assertEqual(question.user_id, self.staff)
+        self.assertEqual(self.desk(self.staff).desk()['waiting'][0]['passed_by'], 'Dimas')
+        self.assertIn(self.env.ref('clickerp_migration.menu_desk').id, self.env['ir.ui.menu'].with_user(dimas).with_company(self.company)._load_menus_blacklist())
+        self.assertNotIn(self.env.ref('clickerp_migration.menu_desk').id, self.env['ir.ui.menu'].with_user(self.staff).with_company(self.company)._load_menus_blacklist())
+
+    def test_an_answer_can_change_until_the_data_is_in(self):
+        with self.source():
+            mine = self.started()
+            question = self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id)]).with_user(self.admin).with_company(self.company)
+            with self.assertRaisesRegex(UserError, 'tidak dikenali'):
+                question.answer_same([999])
+            question.answer_same([21])
+            with self.assertRaisesRegex(UserError, 'sudah dijawab'):
+                question.answer_same([])
+            question.reopen()
+            question.answer_same([])
+            self.work(mine)
+            self.assertNotEqual(self.here(mine, 10), self.here(mine, 21))
+            with self.assertRaisesRegex((UserError, RedirectWarning), 'sudah masuk'):
+                question.reopen()
+
+    def test_outsiders_see_nothing(self):
+        portal = new_test_user(self.env, 'pindah_portal', 'base.group_portal')
+        with self.assertRaises(AccessError):
+            self.env['clickerp.migration.question'].with_user(portal).desk()

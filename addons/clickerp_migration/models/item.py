@@ -1,0 +1,221 @@
+"""Ruang antara: satu baris per data di sistem lama, beserta nasibnya. Bagian (part) menjalankan satu jenis data dari awal sampai cocok."""
+import hashlib
+import json
+import logging
+
+from odoo import api, fields, models
+
+from .quiet import QUIET
+from .migration import BATCH
+
+_logger = logging.getLogger(__name__)
+STATUS = [('new', 'Baru diambil'), ('ready', 'Siap dimasukkan'), ('asking', 'Menunggu jawaban'), ('loaded', 'Masuk'), ('merged', 'Digabung'), ('skipped', 'Tidak dibawa'), ('failed', 'Gagal')]
+PHASES = ['fetch', 'judge', 'load', 'extra', 'done']
+CHUNK = 100
+
+
+def fingerprint(payload):
+    return hashlib.sha1(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+
+
+class MigrationItem(models.Model):
+    _name = 'clickerp.migration.item'
+    _description = 'Data di Ruang Antara'
+    _order = 'id'
+
+    migration_id = fields.Many2one('clickerp.migration', required=True, ondelete='cascade')
+    kind = fields.Char(required=True)
+    source_id = fields.Integer(required=True)
+    status = fields.Selection(STATUS, required=True, default='new')
+    reason = fields.Char(help='Sebab tidak dibawa atau gagal')
+    payload = fields.Json()
+    print = fields.Char('Sidik isi')
+    parent_ref = fields.Integer()
+    group_ref = fields.Integer(help='Perusahaan utamanya di sistem lama')
+    keys = fields.Json()
+    written = fields.Json(help='Nilai yang pernah ditulis, untuk mengenali isian yang kemudian diubah orang')
+    kept = fields.Integer('Isian yang dipertahankan karena sudah diubah orang')
+    merged_ref = fields.Integer(help='Digabung ke data asal nomor ini')
+    weight = fields.Json(help='Banyak pesanan, pembelian, penawaran, dan peluang perusahaannya di sistem lama')
+    res_id = fields.Integer()
+
+    _source_unique = models.Constraint('unique(migration_id, kind, source_id)', 'Data ini sudah diambil.')
+    _status_idx = models.Index('(migration_id, kind, status)')
+
+    @api.model
+    def _find(self, migration, kind, *domain):
+        return self.search([('migration_id', '=', migration.id), ('kind', '=', kind), *domain])
+
+    @api.model
+    def _take(self, migration, kind, rows):
+        """rows: [(nomor asal, isi, kolom tambahan)]. Yang isinya sama persis tidak disentuh."""
+        have = {item.source_id: item for item in self._find(migration, kind, ('source_id', 'in', [row[0] for row in rows]))}
+        fresh = []
+        for source_id, payload, extra in rows:
+            mark = fingerprint(payload)
+            item = have.get(source_id)
+            if not item:
+                fresh.append({'migration_id': migration.id, 'kind': kind, 'source_id': source_id, 'payload': payload, 'print': mark, **extra})
+            elif item.print != mark:
+                item.write({'payload': payload, 'print': mark, 'status': 'new' if item.status != 'asking' else 'asking', **extra})
+        self.create(fresh)
+
+    @api.model
+    def _map(self, migration, kind, source_ids):
+        """{nomor asal: nomor di sini} untuk yang sudah ada tujuannya. Yang digabung menunjuk ke penggantinya."""
+        return {item.source_id: item.res_id for item in self._find(migration, kind, ('source_id', 'in', list({ref for ref in source_ids if ref})), ('res_id', '!=', 0))}
+
+    def _settle(self, record, values):
+        """Tulis nilai ke record, kecuali isian yang sudah diubah orang sejak terakhir ditulis."""
+        self.ensure_one()
+        written, changed, kept = dict(self.written or {}), {}, 0
+        for name, value in values.items():
+            now = self._plain(record, name)
+            if name in written and written[name] != now:
+                kept += 1
+            elif now != value:
+                changed[name] = value
+        if changed:
+            record.write(changed)
+        self._remember(record, [name for name in values if name not in written or name in changed], kept=kept)
+
+    def _remember(self, record, names, **extra):
+        self.write({'status': 'loaded', 'reason': False, 'res_id': record.id, 'written': {**(self.written or {}), **{name: self._plain(record, name) for name in names}}, **extra})
+
+    @staticmethod
+    def _plain(record, name):
+        value = record[name]
+        if isinstance(value, models.BaseModel):
+            return value.id or False
+        return str(value) if value and record._fields[name].type in ('html', 'date', 'datetime') else value or False
+
+    def _forget_content(self):
+        """Setelah disahkan, yang tersisa hanya pasangan nomornya. Data pribadinya dihapus dari ruang antara."""
+        self.write({'payload': False, 'keys': False, 'written': False})
+
+
+class MigrationPart(models.Model):
+    _name = 'clickerp.migration.part'
+    _description = 'Bagian Migrasi'
+    _order = 'sequence, id'
+
+    migration_id = fields.Many2one('clickerp.migration', required=True, ondelete='cascade')
+    kind = fields.Char(required=True)
+    sequence = fields.Integer()
+    phase = fields.Selection([(phase, phase) for phase in PHASES], required=True, default='fetch')
+    cursor = fields.Integer()
+    synced_at = fields.Char(help='Waktu ubah terakhir yang sudah diambil, menurut jam sistem lama')
+    newest = fields.Char()
+    total = fields.Integer('Jumlah di sistem lama')
+    facts = fields.Json()
+
+    _kind_unique = models.Constraint('unique(migration_id, kind)', 'Bagian ini sudah ada.')
+
+    @api.model
+    def _kinds(self):
+        return ['partner', 'owner']
+
+    def _worker(self):
+        """Pengolah jenis data ini, sebagai sistem dan tanpa suara."""
+        return self.env[f'clickerp.migration.{self.kind}'].sudo().with_context(**QUIET, active_test=False, allowed_company_ids=self.migration_id.company_id.ids, lang=self.env.user.lang)
+
+    def _advance(self, source):
+        """Benar bila bagian ini selesai sejauh yang bisa; salah bila waktunya habis dan perlu dilanjutkan."""
+        self.ensure_one()
+        worker, item = self._worker(), self.env['clickerp.migration.item']
+        while self.phase != 'done':
+            if self.phase == 'fetch':
+                rows = worker._pull(self, source)
+                if rows:
+                    item._take(self.migration_id, self.kind, worker._shape(self, rows))
+                    self.cursor = max(row['id'] for row in rows)
+                    self.newest = max([self.newest or '', *(row.get('write_date') or row.get('create_date') or '' for row in rows)])
+                else:
+                    self.write({'phase': 'judge', 'cursor': 0, 'synced_at': self.newest or self.synced_at, 'total': worker._total(self, source)})
+                done = len(rows)
+            elif self.phase == 'judge':
+                self.facts = {**(self.facts or {}), **worker._facts(self, source)}
+                worker._judge(self)
+                self.phase, done = 'load', 1
+            elif self.phase == 'load':
+                done = worker._load_some(self)
+                if not done:
+                    self.write({'phase': 'extra', 'cursor': 0})
+            else:
+                done = worker._extra(self, source)
+                if not done:
+                    self.write({'phase': 'done', 'cursor': 0})
+            if not self.migration_id._breathe(done):
+                return False
+        return True
+
+    def _report(self):
+        """Hitungan yang harus seimbang: yang ada di sana = masuk + digabung + tidak dibawa + menunggu + gagal."""
+        worker = self._worker()
+        counts = {status: count for status, count in self.env['clickerp.migration.item']._read_group([('migration_id', '=', self.migration_id.id), ('kind', '=', self.kind)], ['status'], ['__count'])}
+        reasons = self.env['clickerp.migration.item']._read_group([('migration_id', '=', self.migration_id.id), ('kind', '=', self.kind), ('status', 'in', ('skipped', 'failed'))], ['reason'], ['__count'])
+        taken = sum(counts.values())
+        waiting = counts.get('new', 0) + counts.get('ready', 0)
+        return {
+            'kind': self.kind, 'title': worker._title, 'phase': self.phase, 'total': self.total, 'taken': taken, 'loaded': counts.get('loaded', 0), 'merged': counts.get('merged', 0),
+            'skipped': counts.get('skipped', 0), 'asking': counts.get('asking', 0), 'failed': counts.get('failed', 0), 'waiting': waiting,
+            'reasons': sorted(({'label': worker._reasons()[reason], 'count': count} for reason, count in reasons if reason in worker._reasons()), key=lambda row: -row['count']),
+            'gap': self.total - taken if self.phase in ('load', 'extra', 'done') else 0,
+            'settled': self.phase == 'done' and not waiting and not counts.get('asking') and not counts.get('failed') and self.total == taken,
+        }
+
+
+class MigrationWorker(models.AbstractModel):
+    """Yang harus disediakan tiap jenis data."""
+    _name = 'clickerp.migration.worker'
+    _description = 'Pengolah Data Migrasi'
+    _title, _model, _wanted = '', '', ()
+
+    def _reasons(self):
+        return {}
+
+    def _domain(self, part):
+        """Dari awal bila belum pernah; sesudahnya hanya yang berubah."""
+        return [('id', '>', part.cursor), *([('write_date', '>=', part.synced_at)] if part.synced_at else [])]
+
+    def _pull(self, part, source):
+        return source.rows(self._model, self._domain(part), ['write_date', *self._wanted], limit=BATCH, order='id')
+
+    def _total(self, part, source):
+        return source.count(self._model)
+
+    def _shape(self, part, rows):
+        return [(row['id'], {name: value for name, value in row.items() if name not in ('id', 'write_date')}, {}) for row in rows]
+
+    def _facts(self, part, source):
+        return {}
+
+    def _judge(self, part):
+        self.env['clickerp.migration.item']._find(part.migration_id, part.kind, ('status', '=', 'new')).status = 'ready'
+
+    def _load_some(self, part):
+        """Masukkan sebagian; kembalikan jumlah yang diproses, 0 bila tidak ada lagi yang bisa."""
+        items = self._next(part)
+        if items:
+            try:
+                with self.env.cr.savepoint():
+                    self._load(part, items)
+            except Exception:  # noqa: BLE001
+                for item in items:      # satu yang rusak tidak menahan yang lain
+                    self.env.invalidate_all()
+                    try:
+                        with self.env.cr.savepoint():
+                            self._load(part, item)
+                    except Exception as error:  # noqa: BLE001
+                        _logger.warning('Migrasi: %s %s gagal masuk', item.kind, item.source_id, exc_info=True)
+                        item.write({'status': 'failed', 'reason': ' '.join(str(error).split())[:200] or type(error).__name__})
+        return len(items)
+
+    def _next(self, part):
+        return self.env['clickerp.migration.item'].search([('migration_id', '=', part.migration_id.id), ('kind', '=', part.kind), ('status', '=', 'ready')], limit=CHUNK)
+
+    def _load(self, part, items):
+        raise NotImplementedError
+
+    def _extra(self, part, source):
+        return 0

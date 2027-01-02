@@ -217,6 +217,14 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - **Berkas profil** hanya dimuat, disimpan, dan dibuang administrator. Menerapkan satu bagian memerlukan hak tulis atas datanya, dan penulisannya memakai hak orang itu. Administrator teknis tanpa hak akuntansi, misalnya, tidak bisa menerapkan termin; layarnya menyebut bagian mana yang menunggu orang lain.
 - **Riwayat penerapan** (siapa, kapan, nilai sebelumnya) hanya terbaca administrator dan tidak bisa diubah dari layar.
 
+**Migrasi Pintar** (`clickerp_migration`):
+
+- **Seluruh pemandunya hanya untuk administrator.** Server menolak yang lain, juga bila dipanggil langsung.
+- **Meja Konfirmasi:** setiap karyawan hanya melihat dan menjawab pertanyaan untuknya sendiri. Administrator bisa menjawab semuanya. Menunya hilang bila tidak ada pertanyaan.
+- **Kunci sistem lama** disandikan di database, pembukanya berkas di folder data server, dan tidak terbaca dari layar maupun API.
+- **Ruang antara** berisi data pribadi. Hanya administrator yang membacanya, tidak bisa diubah dari layar, dan isinya dihapus saat migrasi disahkan.
+- **Pengguna hasil migrasi** hanya mendapat peran yang disahkan administrator. Hak lama, termasuk administrator penuh, tidak ikut.
+
 **ClickPublish** (`clickerp_publish`):
 
 - **Permintaan layanan:** setiap karyawan membaca permintaannya sendiri dan membuatnya lewat **Minta Layanan**, tanpa grup Product Intelligence. Papan lengkapnya tetap untuk PI — Pengguna Dasar ke atas. Tidak ada grup baru.

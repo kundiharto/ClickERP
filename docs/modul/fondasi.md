@@ -106,6 +106,36 @@ Satu berkas berisi pilihan sebuah perusahaan: identitas, pengguna dan perannya, 
 
 Bentuknya JSON. Contoh lengkapnya, dengan perusahaan fiktif, ada di `clickerp_setup/profiles/`. Rujukan ditulis dengan nama yang dikenal orang: login pengguna, kode akun, atau nama tim. Bagian baru didaftarkan di `clickerp_setup/profile/parts.py`; isian halaman aturan terbaca sendiri dari modelnya.
 
+### Pindah dari sistem lama
+
+Di database baru, administrator langsung disambut halaman **Mulai memakai ClickERP**. Pilih pindah dari sistem lama, atau mulai dari kosong. Halaman yang sama ada di **Pemandu Persiapan ▸ Sambungan dan keamanan**.
+
+| Langkah | Yang terjadi |
+|---|---|
+| 1. Administrator | Kata sandi bawaan harus diganti dulu. Langkah lain terkunci sampai selesai |
+| 2. Sambungkan | Alamat, nama database, email, dan kunci API sistem lama dicoba. Yang gagal tidak disimpan |
+| 3. Perusahaan | Identitasnya dibandingkan. Anda mencentang yang dipakai |
+| 4. Pengguna | Peran diusulkan dari pekerjaan setahun terakhir, bukan dari hak lamanya. Anda mengesahkan |
+| 5. Aturan dasar | Pilihan yang sulit diganti setelah ada data, disahkan dulu |
+| 6. Ambil data | Pelanggan, vendor, dan riwayat pergantian sales diambil di belakang layar |
+
+- **Sistem lama hanya dibaca.** Alatnya tidak punya perintah untuk menulis ke sana.
+- **Aman diulang.** Setiap data mengingat asalnya, jadi **Ambil perubahan terbaru** memperbarui dan tidak menggandakan. Isian yang sudah diubah orang di ClickERP tidak ditimpa.
+- **Terputus di tengah?** Dilanjutkan dari titik terakhir.
+- **Jumlahnya harus cocok.** Setiap bagian menyebut berapa yang ada di sana, yang masuk, yang digabung, dan yang tidak dibawa beserta sebabnya. Migrasi baru bisa disahkan setelah semuanya cocok.
+- **Orang yang sudah keluar** dibuat sebagai akun terarsip, supaya namanya tetap terbaca di riwayat. Riwayat pergantian sales tampil di kontaknya, di tab **Riwayat PJ**, dengan tanggal aslinya.
+- **Kontak yang belum pernah ditawari atau memesan** tetap masuk, tetapi disaring dari daftar utama. Lepas saringannya untuk melihat semuanya.
+- **Email ke pelanggan dan vendor ditahan** sampai migrasi disahkan, karena sistem lama masih melayani mereka. Undangan untuk karyawan tetap terkirim.
+- **Setelah disahkan,** pengambilan dikunci, kunci API dihapus, dan data pribadi di ruang antara dihapus.
+
+**Meja Konfirmasi** menampung hal yang tidak bisa dipastikan sistem, misalnya dua perusahaan yang memakai email yang sama. Pertanyaannya dikirim ke sales yang melayaninya, atau ke penjawab cadangan bila orangnya sudah tidak bekerja. Satu layar berisi satu pertanyaan, beserta bukti dan usulan jawabannya. Yang tidak tahu bisa meneruskannya ke rekan. Menunya hanya tampil bagi yang punya pertanyaan.
+
+**Batasan saat ini**
+
+- Yang diambil baru perusahaan, pengguna, pelanggan, vendor, dan riwayat salesnya. Produk, stok, dan transaksi menyusul.
+- Alamat pribadi karyawan dan rekening bank mitra tidak dibawa.
+- Hanya untuk database yang belum punya transaksi.
+
 ## Panduan pengguna
 
 `clickerp_guide` — Petunjuk di layar: apa keadaan dokumen ini dan apa langkah berikutnya.

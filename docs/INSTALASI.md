@@ -42,7 +42,9 @@ Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi 
 
 ## 4. Siapkan perusahaan
 
-Buka **Pemandu Persiapan** di menu kiri. Halaman itu memeriksa sendiri apa yang belum siap. Punya [profil perusahaan](modul/fondasi.md#profil-perusahaan)? Muat di sana, dan sebagian besar langkah di bawah terisi sekaligus. Urutan yang disarankan, sebelum transaksi pertama:
+Masuk sebagai administrator. Di database baru, yang terbuka lebih dulu adalah **Mulai memakai ClickERP**: pilih [pindah dari sistem lama](modul/fondasi.md#pindah-dari-sistem-lama) atau mulai dari kosong.
+
+Bila mulai dari kosong, buka **Pemandu Persiapan** di menu kiri. Halaman itu memeriksa sendiri apa yang belum siap. Punya [profil perusahaan](modul/fondasi.md#profil-perusahaan)? Muat di sana, dan sebagian besar langkah di bawah terisi sekaligus. Urutan yang disarankan, sebelum transaksi pertama:
 
 | Langkah | Dikerjakan oleh | Yang terjadi bila dilewati |
 |---|---|---|

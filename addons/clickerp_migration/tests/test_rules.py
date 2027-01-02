@@ -1,0 +1,47 @@
+from odoo.tests import BaseCase, tagged
+
+from odoo.addons.clickerp_migration.lib import rules
+
+
+@tagged('-at_install', 'post_install', 'clickerp_migration')
+class TestRules(BaseCase):
+
+    def test_several_values_in_one_field(self):
+        self.assertEqual(rules.emails('a@x.example.com; B@y.example.com', 'a@x.example.com', 'belum ada'), (['a@x.example.com', 'B@y.example.com'], ['belum ada']))
+        self.assertEqual(rules.phones('022-5550417', '+62 22 5550417', '0812 3456 7890 / 0813 9999 0001'), ['022-5550417', '0812 3456 7890', '0813 9999 0001'])
+
+    def test_a_dummy_number_identifies_nobody(self):
+        for text in ('0000000000', '-', '123', '081111111111', False):
+            self.assertFalse(rules.phone_key(text), text)
+        self.assertEqual(rules.phone_key('0812-3456-7890'), rules.phone_key('+62 812 3456 7890'))
+
+    def test_company_names_compare_without_their_legal_form(self):
+        self.assertEqual(rules.name_key('PT. Klinik Sehat, Tbk'), rules.name_key('klinik sehat'))
+        self.assertNotEqual(rules.name_key('Klinik Sehat'), rules.name_key('Klinik Sehati'))
+
+    def test_roles_follow_the_work(self):
+        sales, clerk = 'clickerp_roles.role_sales', 'clickerp_roles.role_accountant'
+        self.assertEqual(rules.propose_roles({sales: 200, clerk: 12}), [sales], 'yang sesekali tidak dihitung')
+        self.assertEqual(rules.propose_roles({sales: 200, clerk: 90}), [clerk, sales])
+        self.assertEqual(rules.propose_roles({sales: 200}, leads=True), ['clickerp_roles.role_sales_manager'])
+        self.assertEqual(rules.propose_roles({sales: 3}), [])
+        self.assertEqual(rules.propose_roles({}), [])
+        self.assertEqual(rules.propose_roles({}, job='Staff Gudang & Logistik'), ['clickerp_roles.role_warehouse'])
+        self.assertEqual(rules.propose_roles({sales: 50}, job='Accounting'), [sales], 'pekerjaannya lebih dipercaya daripada jabatannya')
+        self.assertEqual(rules.propose_roles({}, job='Direktur'), [], 'wewenang besar tidak pernah diusulkan sistem')
+
+    def test_only_suspicious_groups_with_transactions(self):
+        people = [(1, 1, {'e:a'}), (2, 2, {'e:a', 't:9'}), (3, 3, {'t:9'}), (4, 1, {'e:b'}), (5, 1, {'e:b'}), (6, 6, {'e:c'}), (7, 7, {'e:c'})]
+        self.assertEqual(rules.same_groups(people, {1}), [((1, 2), {'e:a'})], 'satu perusahaan boleh berbagi email; tanpa transaksi tidak ditanyakan')
+        crowd = [(number, number, {'e:info'}) for number in range(1, 9)]
+        self.assertEqual(rules.same_groups(crowd, {1}), [], 'alamat umum bukan tanda perusahaan yang sama')
+
+    def test_provinces_by_their_common_name(self):
+        self.assertEqual(rules.place_key('DKI Jakarta'), rules.place_key('Jakarta'))
+        self.assertEqual(rules.place_key('Daerah Istimewa Yogyakarta'), rules.place_key('Yogyakarta'))
+        self.assertEqual(rules.place_key('Sumatera Utara'), rules.place_key('Sumatra Utara'))
+        self.assertNotEqual(rules.place_key('Jawa Barat'), rules.place_key('Jawa Tengah'))
+
+    def test_empty_html(self):
+        self.assertEqual(rules.html_or_empty('<p><br></p>&nbsp;'), '')
+        self.assertEqual(rules.html_or_empty('<p>Kirim pagi</p>'), '<p>Kirim pagi</p>')

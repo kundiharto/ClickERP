@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_migration_admin,migration.admin,clickerp.migration,base.group_system,r,
+access_migration_company,migration.company,clickerp.migration,,crud,"[('company_id', 'in', company_ids)]"
+access_migration_part_admin,migration.part.admin,clickerp.migration.part,base.group_system,r,
+access_migration_part_company,migration.part.company,clickerp.migration.part,,crud,"[('migration_id.company_id', 'in', company_ids)]"
+access_migration_item_admin,migration.item.admin,clickerp.migration.item,base.group_system,r,
+access_migration_item_company,migration.item.company,clickerp.migration.item,,crud,"[('migration_id.company_id', 'in', company_ids)]"
+access_migration_question_admin,migration.question.admin,clickerp.migration.question,base.group_system,r,
+access_migration_question_company,migration.question.company,clickerp.migration.question,,crud,"[('migration_id.company_id', 'in', company_ids)]"

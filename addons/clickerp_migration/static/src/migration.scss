@@ -1,0 +1,44 @@
+// Pemandu pindah dan Meja Konfirmasi. Warna, radius, dan bayangan memakai token --ck-* dari clickerp_theme.
+.mg-page {
+    .mg-body { max-width: 980px; }
+    .mg-narrow { max-width: 720px; }
+    .mg-toolbar { margin-bottom: 14px; padding-top: 10px; }
+    .mg-title { min-width: 0; h1 { margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -.02em; color: var(--ck-text); } p { margin: 2px 0 0; } }
+    .mg-panel { padding: 18px 20px; & + .mg-panel { margin-top: 16px; } h2 { margin: 0 0 6px; font-size: 18px; font-weight: 700; } h3 { margin: 18px 0 4px; font-size: 15px; font-weight: 600; } > h3:first-child { margin-top: 0; } p { max-width: 68ch; margin: 0 0 12px; line-height: 1.5; overflow-wrap: anywhere; } }
+    .mg-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+        button { display: grid; align-content: start; gap: 8px; padding: 22px; border: 1px solid transparent; text-align: left; color: var(--ck-text); &:hover, &:focus-visible { border-color: var(--ck-primary); } }
+        svg { color: var(--ck-primary); } strong { font-size: 17px; } span { color: var(--ck-text-2); line-height: 1.5; } }
+    .mg-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; padding: 0; list-style: none;
+        button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--ck-border); border-radius: var(--ck-radius-md); background: var(--ck-surface); color: var(--ck-text); font-size: 13.5px; text-align: left; line-height: 1.25; }
+        .mg-locked button { color: var(--ck-text-2); background: none; }
+        .mg-open button { border-color: var(--ck-primary); box-shadow: inset 0 0 0 1px var(--ck-primary); font-weight: 600; } }
+    .mg-no { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ck-surface-2); font-size: 12.5px; font-weight: 700; }
+    .mg-done .mg-no { background: var(--ck-mint-soft); color: var(--ck-mint-ink); }
+    .mg-now .mg-no { background: var(--ck-primary); color: #fff; }
+    .mg-form { display: grid; gap: 12px; max-width: 520px; label { display: grid; gap: 4px; margin: 0; font-size: 13.5px; font-weight: 600; } .o_input { min-height: 38px; font-weight: 400; } p { margin: 0; } }
+    .mg-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+    .mg-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; }
+    .mg-table { width: 100%; font-size: 14px; th, td { padding: 8px 12px 8px 0; border-top: 1px solid var(--ck-border); vertical-align: top; overflow-wrap: anywhere; } th { font-weight: 500; color: var(--ck-text-2); } thead th { border: 0; font-size: 12.5px; } .mg-tick { width: 30px; } }
+    .mg-logo { max-width: 160px; max-height: 60px; object-fit: contain; }
+    .mg-people, .mg-parts, .mg-past, .mg-twins { margin: 0; padding: 0; list-style: none; }
+    .mg-people li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--ck-border); }
+    .mg-off strong { color: var(--ck-text-2); }
+    .mg-person { display: flex; gap: 10px; margin: 0; span { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; } }
+    small { display: block; font-size: 13px; }
+    .mg-note { color: var(--ck-amber-ink); }
+    .mg-roles { display: flex; flex-wrap: wrap; align-content: start; gap: 6px; select { width: auto; max-width: 100%; min-height: 32px; } }
+    .mg-role { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 99px; background: var(--ck-surface-2); font-size: 13px; font-weight: 600; button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; color: inherit; } }
+    .mg-link { min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--ck-primary); font-size: 13.5px; font-weight: 600; &:hover { text-decoration: underline; } }
+    .mg-parts li { padding: 12px 0; & + li { border-top: 1px solid var(--ck-border); } p { margin: 6px 0 0; font-size: 13.5px; } }
+    .mg-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+    .mg-score { align-items: center; margin-bottom: 12px; font-size: 13.5px; .mg-bar { flex: 1 1 160px; margin: 0; } }
+    .mg-bar { height: 8px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: var(--ck-surface-2); i { display: block; height: 100%; border-radius: inherit; background: var(--ck-mint-ink); transition: width .4s; } }
+    .mg-good { color: var(--ck-mint-ink); font-weight: 600; } .mg-bad { color: var(--ck-rose-ink); font-weight: 600; }
+    .mg-told { overflow-wrap: anywhere; } .mg-told-good { color: var(--ck-mint-ink); } .mg-told-bad { color: var(--ck-rose-ink); }
+    .mg-confirm { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px; margin-top: 14px; padding: 12px 14px; border-radius: var(--ck-radius-md); background: var(--ck-surface-2); p { flex: 1 1 300px; margin: 0; align-self: center; } label { display: grid; flex: 1 1 220px; gap: 4px; margin: 0; font-weight: 600; } .mg-do { margin: 0; } }
+    .mg-twins { display: grid; gap: 8px; li { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid var(--ck-border); border-radius: var(--ck-radius-md); } label { display: grid; gap: 2px; margin: 0; min-width: 0; overflow-wrap: anywhere; } .mg-main { border-color: var(--ck-primary); } }
+    .mg-past li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; & + li { border-top: 1px solid var(--ck-border); } span { min-width: 0; overflow-wrap: anywhere; } }
+}
+@container ckpage (max-width: 760px) {
+    .mg-page { .mg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mg-choice, .mg-two, .mg-people li { grid-template-columns: minmax(0, 1fr); } .mg-roles { padding-left: 30px; } }
+}

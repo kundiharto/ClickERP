@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_migration.Desk">
+        <div class="o_action ck-dashboard mg-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page mg-body mg-narrow">
+                <div class="ck-toolbar mg-toolbar"><div class="mg-title"><h1>Meja Konfirmasi</h1><p class="ck-muted">Hal yang tidak bisa dipastikan sistem saat pindah dari Odoo 15. Anda yang paling tahu jawabannya.</p></div></div>
+                <div t-if="this.state.error" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.run('desk', [])">Coba lagi</button></div></div>
+                <div t-elif="!this.state.desk" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/></div></div>
+                <t t-else="">
+                    <div t-if="this.state.desk.total" class="mg-line mg-score"><span><t t-out="this.state.desk.done"/> dari <t t-out="this.state.desk.total"/> sudah dijawab</span><div class="mg-bar"><i t-attf-style="width: {{this.state.desk.done / this.state.desk.total * 100}}%"/></div></div>
+                    <div t-if="!this.question" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p>Tidak ada yang perlu Anda jawab sekarang.</p></div></div>
+                    <section t-else="" class="ck-card mg-panel" t-key="this.question.id">
+                        <h2><t t-out="this.pair ? 'Apakah ini perusahaan yang sama?' : 'Mana yang perusahaannya sama?'"/></h2>
+                        <p><t t-out="this.pair ? 'Keduanya' : 'Semuanya'"/> memakai <strong t-out="this.question.same.join(' dan ')"/>. <t t-out="this.proposal"/></p>
+                        <p t-if="this.question.passed_by" class="ck-muted">Diteruskan oleh <t t-out="this.question.passed_by"/>.</p>
+                        <ul class="mg-twins">
+                            <li t-foreach="this.question.rows" t-as="row" t-key="row.id" t-att-class="{ 'mg-main': row_first }">
+                                <input t-if="!this.pair and !row_first" type="checkbox" class="form-check-input" t-attf-id="mg-same-{{row.id}}" t-att-checked="this.state.same[row.id]" t-on-change="(ev) => { this.state.same[row.id] = ev.target.checked; }"/>
+                                <label t-attf-for="mg-same-{{row.id}}"><strong t-out="row.name"/><small class="ck-muted"><t t-if="row.city"><t t-out="row.city"/> · </t><t t-out="this.used(row)"/><t t-if="row.owner"> · sales <t t-out="row.owner"/></t></small><small t-if="row_first and !this.pair">Yang dicentang digabung ke sini</small></label>
+                            </li>
+                        </ul>
+                        <p t-if="this.state.told" class="mg-told mg-told-bad" role="alert" t-out="this.state.told"/>
+                        <div class="mg-do">
+                            <t t-if="this.pair">
+                                <button class="ck-btn" t-att-class="{ 'ck-btn-primary': this.picked.length }" t-att-disabled="this.state.busy" t-on-click="() => this.answer([this.question.rows[1].id])">Ya, sama. Gabungkan</button>
+                                <button class="ck-btn" t-att-class="{ 'ck-btn-primary': !this.picked.length }" t-att-disabled="this.state.busy" t-on-click="() => this.answer([])">Tidak, berbeda</button>
+                            </t>
+                            <button t-else="" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.answer(this.picked)" t-out="this.picked.length ? 'Gabungkan ' + this.picked.length + ' yang dicentang' : 'Semuanya berbeda'"/>
+                            <button t-if="this.state.desk.waiting.length > 1" class="ck-btn" t-on-click="() => this.later()">Nanti dulu</button>
+                            <button t-if="!this.state.passing" class="ck-btn" t-on-click="() => { this.state.passing = true; }">Bukan saya yang tahu…</button>
+                        </div>
+                        <form t-if="this.state.passing" class="mg-confirm" t-on-submit.prevent="() => this.pass()">
+                            <label>Siapa yang tahu?<select class="o_input" t-on-change="(ev) => { this.state.person = ev.target.value; }"><option value="0">Pilih rekan</option><option t-foreach="this.state.desk.people" t-as="user" t-key="user.id" t-att-value="user.id" t-out="user.name"/></select></label>
+                            <div class="mg-do"><button type="submit" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy or !this.chosen">Teruskan</button><button type="button" class="ck-btn" t-on-click="() => { this.state.passing = false; }">Batal</button></div>
+                        </form>
+                    </section>
+                    <section t-if="this.state.desk.answered.length" class="ck-card mg-panel">
+                        <h3>Yang sudah dijawab</h3>
+                        <ul class="mg-past"><li t-foreach="this.state.desk.answered" t-as="row" t-key="row.id"><span><strong t-out="row.rows.map((one) => one.name).join(' dan ')"/><small class="ck-muted" t-out="row.answer.length ? 'Digabung' : 'Berbeda'"/></span><button class="mg-link" t-att-disabled="this.state.busy" t-on-click="() => this.reopen(row)">Ubah</button></li></ul>
+                    </section>
+                </t>
+            </div></div>
+        </div>
+    </t>
+</templates>

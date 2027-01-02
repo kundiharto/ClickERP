@@ -1,0 +1,107 @@
+"""Aturan yang hanya menghitung: merapikan isian, mengusulkan peran, dan mengelompokkan yang mungkin sama."""
+import re
+from collections import defaultdict
+
+EMAIL = re.compile(r'^[^@\s,;<>]+@[^@\s,;<>]+\.[A-Za-z0-9-]{2,}$')
+EMPTY_HTML = re.compile(r'<[^>]*>|&nbsp;|\s')
+LEGAL = re.compile(r'\b(pt|cv|ud|pd|tbk|persero|perum|koperasi|yayasan|toko|fa)\b')
+SHARED_BY_MANY = 5      # lebih dari ini berarti alamat umum (info@…, nomor asal-asalan), bukan tanda perusahaan yang sama
+MIN_WORK, SHARE = 10, .2
+
+# model, isian orang, isian tanggal, syarat, peran, sebutan
+SIGNALS = (
+    ('sale.order', 'user_id', 'date_order', (), 'clickerp_roles.role_sales', 'penawaran dan pesanan'),
+    ('crm.lead', 'user_id', 'create_date', (), 'clickerp_roles.role_sales', 'peluang'),
+    ('purchase.order', 'user_id', 'date_order', (), 'clickerp_roles.role_supply', 'pembelian'),
+    ('stock.picking', 'write_uid', 'date_done', (('state', '=', 'done'),), 'clickerp_roles.role_warehouse', 'kiriman'),
+    ('account.move', 'create_uid', 'create_date', (('move_type', '!=', 'entry'), ('state', '=', 'posted')), 'clickerp_roles.role_accountant', 'faktur dan tagihan'),
+    ('helpdesk.ticket', 'user_id', 'create_date', (), 'clickerp_roles.role_service', 'tiket'),
+    ('repair.order', 'create_uid', 'create_date', (), 'clickerp_roles.role_service', 'perbaikan'),
+    ('mrp.production', 'user_id', 'create_date', (), 'clickerp_roles.role_production', 'order produksi'),
+)
+# Kata di jabatan, dari yang paling khusus. Dipakai hanya bila pekerjaannya tidak tercatat.
+JOBS = (
+    (r'human|personalia|hr|hrd|sdm|payroll', 'clickerp_roles.role_hr'), (r'financ|account|akunt|keuangan|pajak|tax|kasir', 'clickerp_roles.role_accountant'),
+    (r'purchas|procure|pembelian|import', 'clickerp_roles.role_supply'), (r'gudang|warehouse|logisti|driver|kurir|ekspedisi', 'clickerp_roles.role_warehouse'),
+    (r'teknisi|technician|service|servis|support|helpdesk|customer care|kalibrasi', 'clickerp_roles.role_service'), (r'produksi|production|operator', 'clickerp_roles.role_production'),
+    (r'sales|marketing|pemasaran|penjualan|telemarket|content|desain|design|seo', 'clickerp_roles.role_sales'),
+)
+LEADS = {'clickerp_roles.role_sales': 'clickerp_roles.role_sales_manager'}
+
+
+def split_values(*texts):
+    """Beberapa nilai yang ditulis dalam satu isian dipisah; urutannya tetap dan tanpa pengulangan."""
+    found = []
+    for text in texts:
+        for part in re.split(r'[;,\n]|\s/\s', str(text or '')):
+            part = ' '.join(part.split())
+            if part and part.lower() not in {value.lower() for value in found}:
+                found.append(part)
+    return found
+
+
+def emails(*texts):
+    """(yang benar bentuknya, sisanya)"""
+    values = split_values(*texts)
+    return [value for value in values if EMAIL.match(value)], [value for value in values if not EMAIL.match(value)]
+
+
+def phone_key(text):
+    digits = re.sub(r'\D', '', str(text or ''))
+    if digits.startswith('0'):
+        digits = '62' + digits[1:]
+    return digits if 9 <= len(digits) <= 15 and len(set(digits[2:])) > 2 else ''
+
+
+def phones(*texts):
+    """Nomor yang ditulis berbeda tetapi sama hanya disimpan sekali."""
+    seen, found = set(), []
+    for value in split_values(*texts):
+        key = phone_key(value) or re.sub(r'\D', '', value)
+        if key and key not in seen:
+            seen.add(key)
+            found.append(value)
+    return found
+
+
+def name_key(text):
+    return re.sub(r'[^a-z0-9]', '', LEGAL.sub(' ', re.sub(r'[.,]', ' ', str(text or '').lower())))
+
+
+def place_key(text):
+    """“DKI Jakarta” dan “Daerah Istimewa Yogyakarta” sama dengan “Jakarta” dan “Yogyakarta”."""
+    text = re.sub(r'\b(dki|di|daerah (khusus|istimewa)( ibukota)?|provinsi|propinsi)\b', ' ', str(text or '').lower()).replace('sumatera', 'sumatra')
+    return re.sub(r'[^a-z0-9]', '', text)
+
+
+def html_or_empty(text):
+    return text if text and EMPTY_HTML.sub('', text) else ''
+
+
+def job_role(title):
+    text = str(title or '').lower()
+    return next((role for words, role in JOBS if re.search(words, text)), None)
+
+
+def propose_roles(work, leads=False, job=''):
+    """work: {peran: jumlah pekerjaan}. Yang hanya sesekali dikerjakan tidak dihitung sebagai perannya."""
+    most = max(work.values(), default=0)
+    roles = {role for role, count in work.items() if count >= MIN_WORK and count >= most * SHARE}
+    if not roles and (hint := job_role(job)):
+        roles = {hint}
+    return sorted({LEADS.get(role, role) if leads else role for role in roles})
+
+
+def same_groups(people, important):
+    """Kelompok perusahaan berbeda yang memakai email atau nomor yang sama, dan sedikitnya satu pernah bertransaksi.
+
+    people: [(id, id perusahaannya, {kunci})]. Hasilnya [(tuple id perusahaan, {kunci yang sama})]; satu kelompok hanya muncul sekali."""
+    owners = defaultdict(set)
+    for _person, company, keys in people:
+        for key in keys:
+            owners[key].add(company)
+    groups = defaultdict(set)
+    for key, companies in owners.items():
+        if 1 < len(companies) <= SHARED_BY_MANY and companies & important:
+            groups[tuple(sorted(companies))].add(key)
+    return sorted(groups.items())
