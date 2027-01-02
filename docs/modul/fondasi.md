@@ -145,6 +145,7 @@ Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi
 - Pesanan, pembelian, faktur, kiriman, dan garansi lama menyusul.
 - Brosur PDF, berkas di atas 20 MB, dan lampiran penawaran pemasok tidak dibawa.
 - Varian produk menjadi produk sendiri-sendiri.
+- Huruf yang rusak di nama dan keterangan produk, misalnya “0.2Î¼M”, dipulihkan menjadi “0.2μM”.
 - Alamat pribadi karyawan dan rekening bank mitra tidak dibawa.
 - Hanya untuk database yang belum punya transaksi.
 

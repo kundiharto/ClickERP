@@ -34,6 +34,12 @@ class TestRules(BaseCase):
         said = {title: (rules.job_role(title) or '').rpartition('_')[2] for title in ('IT Staff - Operator Komputer', 'IT Staff - Internet Marketer', 'Operator Produksi', 'HR Manager', 'Programmer Staff', 'Three D Artist', 'Purchasing Staff', 'Tax Officer', 'SEO Analyst')}
         self.assertEqual(said, {'IT Staff - Operator Komputer': '', 'IT Staff - Internet Marketer': 'sales', 'Operator Produksi': 'production', 'HR Manager': 'hr', 'Programmer Staff': '', 'Three D Artist': '', 'Purchasing Staff': 'supply', 'Tax Officer': 'accountant', 'SEO Analyst': 'sales'})
 
+    def test_scrambled_letters_are_repaired_only_when_certain(self):
+        for broken, good in (('0.2Î¼M', '0.2μM'), ('Â±71.5', '±71.5'), ('F-5 â€“ 0-5000', 'F-5 – 0-5000'), ('+170Â°C', '+170°C'), ('ZÃ¼rich', 'Zürich')):
+            self.assertEqual(rules.repaired(broken), good)
+        for fine in ('5°C', 'Ø 20 mm ±2', 'Crème brûlée', '温度計', 'â°C', '', False):
+            self.assertEqual(rules.repaired(fine), fine)
+
     def test_only_suspicious_groups_with_transactions(self):
         people = [(1, 1, {'e:a'}), (2, 2, {'e:a', 't:9'}), (3, 3, {'t:9'}), (4, 1, {'e:b'}), (5, 1, {'e:b'}), (6, 6, {'e:c'}), (7, 7, {'e:c'})]
         self.assertEqual(rules.same_groups(people, {1}), [((1, 2), {'e:a'})], 'satu perusahaan boleh berbagi email; tanpa transaksi tidak ditanyakan')

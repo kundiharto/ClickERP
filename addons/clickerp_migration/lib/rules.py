@@ -79,6 +79,18 @@ def html_or_empty(text):
     return text if text and EMPTY_HTML.sub('', text) else ''
 
 
+def _unscramble(match):
+    try:
+        return b''.join(char.encode('cp1252') if char not in '\x81\x8d\x8f\x90\x9d' and ord(char) not in range(0x80, 0xa0) else bytes([ord(char)]) for char in match[0]).decode('utf-8')
+    except (UnicodeError, ValueError):
+        return match[0]
+
+
+def repaired(text):
+    """“0.2Î¼m” menjadi “0.2μm”: huruf yang dulu rusak saat diimpor. Hanya diganti bila hasilnya pasti."""
+    return re.sub(r'[\u0080-\uffff]{2,}', _unscramble, text) if text else text
+
+
 def job_role(title):
     text = str(title or '').lower()
     jobs = JOBS[-1:] if re.search(COMPUTERS, text) else JOBS

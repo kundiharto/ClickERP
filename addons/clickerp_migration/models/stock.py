@@ -190,7 +190,11 @@ class MigrationCount(models.AbstractModel):
         part = self._part()
         rows = self._rows(part, self._items(part)) if part else []
         posted = (part.facts or {}).get('posted') or {} if part else {}
-        return {'rows': rows, 'busy': bool(part and part.phase in ('fetch', 'judge')), 'posted': posted, 'can_post': self.env.user.has_group(KEEPER)}
+        keeper, free = self.env.user.has_group(KEEPER), []
+        if part and keeper and self.env['product.product'].has_field_access(self.env['product.product']._fields['standard_price'], 'read'):      # nilainya nol bila harga pokoknya kosong
+            products = self.env['product.product'].browse(set(self._refs(part, self._items(part))['product'].values())).sudo().with_company(part.migration_id.company_id)
+            free = products.filtered(lambda product: not product.standard_price).ids
+        return {'rows': rows, 'free': free, 'busy': bool(part and part.phase in ('fetch', 'judge')), 'posted': posted, 'can_post': keeper}
 
     @api.model
     def count(self, item_id, qty):

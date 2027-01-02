@@ -10,14 +10,24 @@
                 <div class="d-flex gap-2" invisible="not sale_ok">
                     <field name="sale_moq" class="oe_inline"/><field name="uom_name" class="oe_inline"/>
                 </div>
-                <field name="price_expired" invisible="1"/>
                 <field name="sale_price_floor" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="not sale_ok and not sale_price_floor"/>
+            </field>
+        </field>
+    </record>
+    <!-- Di bawah Harga Jual, karena tab Penjualan tersembunyi pada produk yang berhenti dijual. Dipakai juga oleh formulir varian. -->
+    <record id="view_product_form_price" model="ir.ui.view">
+        <field name="name">product.template.common.form.price.validity</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='standard_price']" position="before">
+                <field name="price_expired" invisible="1"/>
                 <label for="price_valid_until"/>
                 <div class="d-flex gap-2">
                     <field name="price_valid_until" class="oe_inline" placeholder="Tidak dibatasi" decoration-danger="price_expired"/>
                     <button name="action_extend_price" type="object" string="Perpanjang" class="btn-link py-0" invisible="not price_valid_until"/>
                 </div>
-            </field>
+            </xpath>
         </field>
     </record>
     <record id="view_product_search" model="ir.ui.view">

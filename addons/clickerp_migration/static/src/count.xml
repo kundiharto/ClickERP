@@ -30,6 +30,7 @@
                     </section>
                     <section t-if="this.done === this.rows.length" class="ck-card mg-panel">
                         <h2>Semua sudah dihitung</h2>
+                        <p t-if="this.state.sheet.free.length" class="mg-note"><t t-out="this.state.sheet.free.length"/> barang belum punya harga pokok, jadi nilai stoknya nol. <button class="mg-link" t-on-click="() => this.openFree()">Lihat barangnya</button></p>
                         <p t-if="!this.state.sheet.can_post">Minta Manajer Gudang memasangnya sebagai stok awal.</p>
                         <t t-elif="this.state.asking"><p>Jumlah ini menjadi stok awal. Setelah dipasang, stok di sistem lama tidak diambil lagi.</p>
                             <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.post()">Ya, pasang stok awal</button><button class="ck-btn" t-on-click="() => { this.state.asking = false; }">Batal</button></div></t>

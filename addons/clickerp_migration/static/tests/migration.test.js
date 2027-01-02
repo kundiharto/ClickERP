@@ -139,7 +139,7 @@ test("meja konfirmasi: yang dilewati pindah ke belakang, dan bisa diteruskan", a
 });
 
 const barang = (id, lain) => ({ id, product: "Refraktometer", brand: "Kvartal", code: "", serial: "2301-A", numbered: true, place: "PSL/Stok", expected: 1, counted: false, qty: 0, who: "", ready: true, ...lain });
-const lembar = (rows, lain) => ({ rows, busy: false, posted: {}, can_post: true, ...lain });
+const lembar = (rows, lain) => ({ rows, free: [], busy: false, posted: {}, can_post: true, ...lain });
 
 test("lembar hitung: nomor seri yang dipindai langsung dicatat ada, yang tidak dikenal tidak diam-diam diterima", async () => {
     onRpc("clickerp.migration.count", "sheet", () => lembar([barang(1), barang(2, { serial: "2301-B" })]));

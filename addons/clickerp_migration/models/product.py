@@ -68,6 +68,7 @@ class ProductWorker(models.AbstractModel):
         for row in rows:
             payload = {name: value for name, value in row.items() if name not in ('id', 'write_date')}
             payload['description'] = rules.html_or_empty(payload.get('description'))
+            payload.update({name: rules.repaired(payload.get(name)) for name in ('name', 'description', 'description_sale', 'description_purchase') if payload.get(name)})
             shaped.append((row['id'], payload, {'group_ref': ref(row.get('product_tmpl_id')) or row['id']}))
         return shaped
 

@@ -182,6 +182,9 @@ class TestProducts(MigrationCase):
             self.assertFalse(self.report(mine, 'stock')['settled'])
             rows = self.sheet().sheet()['rows']
             self.assertEqual(len(rows), 4)
+            self.here(mine, 101, 'product').with_company(self.company).standard_price = 0
+            self.assertEqual(self.sheet().sheet()['free'], self.here(mine, 101, 'product').ids, 'tanpa harga pokok, nilainya nol')
+            self.assertFalse(self.sheet(self.picker).sheet()['free'])
             with self.assertRaisesRegex(UserError, 'belum dihitung'):
                 self.sheet().post()
             self.count_all(**{'2301-B': 0, 'Karantina': 2})

@@ -97,6 +97,9 @@ export class CountSheet extends Component {
             this.state.sheet = sheet;
         }
     }
+    openFree() {
+        return this.action.doAction({ type: "ir.actions.act_window", name: "Belum Ada Harga Pokok", res_model: "product.product", views: [[false, "list"], [false, "form"]], domain: [["id", "in", [...this.state.sheet.free]]] });
+    }
     openStock() {
         return this.action.doAction("stock.action_view_inventory_tree");
     }
