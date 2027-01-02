@@ -169,13 +169,13 @@ class TestTrade(TestProducts):
         for act in ('button_draft', 'action_post', 'button_cancel', 'unlink'):
             with self.assertRaisesRegex(UserError, 'sistem lama'):
                 getattr(invoice, act)()
-        self.assertEqual(invoice._old_title(), 'Faktur')
+        self.assertEqual((invoice._old_title(), invoice.show_reset_to_draft_button), ('Faktur', False))
 
     def test_finished_orders_stay_closed_and_returns_go_to_the_warehouse(self):
         with self.source():
             mine = self.loaded()
         order, bought = self.here(mine, 1, 'sale'), self.here(mine, 2, 'purchase')
-        for act in (order.action_unlock, order._action_cancel, order.unlink, bought.button_unlock, bought.button_cancel, bought.unlink):
+        for act in (order.action_unlock, order.action_reopen_order, order._action_cancel, order.unlink, bought.button_unlock, bought.button_cancel, bought.unlink):
             with self.assertRaisesRegex(UserError, 'sistem lama'):
                 act()
         stock = self.here(mine, 8, 'place')
@@ -232,6 +232,22 @@ class TestTrade(TestProducts):
         self.assertIn('Layar mati', done.internal_notes)
         self.assertIn('Ganti layar', done.internal_notes)
         self.assertFalse(done.move_id)
+
+    def test_a_customer_shows_every_order(self):
+        """Daftar umum menyembunyikan penawaran lama yang lewat; dari halaman pelanggan semuanya harus tampil."""
+        with self.source():
+            self.loaded()
+        actions = self.env['ir.actions.act_window'].with_user(self.admin)
+        self.assertIn('old_hidden', actions._for_xml_id('sale.action_quotations')['context'])
+        self.assertNotIn('old_hidden', actions._for_xml_id('sale.act_res_partner_2_sale_order')['context'])
+
+    def test_old_orders_are_not_todays_tasks(self):
+        with self.source():
+            order = self.here(self.loaded(), 1, 'sale')
+        from ..models.quiet import HUSHED
+        self.env.cr.cache[HUSHED] = True
+        self.addCleanup(self.env.cr.cache.pop, HUSHED, None)
+        self.assertFalse(order.activity_schedule('mail.mail_activity_data_todo', summary='Tawarkan lagi'))
 
     def test_talk_only_on_running_documents(self):
         with self.source():

@@ -40,6 +40,16 @@ class MailThread(models.AbstractModel):
         return self.env['mail.message'] if loading(self.env) else super().message_post(**kwargs)
 
 
+class ActivityMixin(models.AbstractModel):
+    _inherit = 'mail.activity.mixin'
+
+    def activity_schedule(self, *args, **kwargs):
+        """Pesanan bertahun lalu tidak menjadi tugas hari ini."""
+        if loading(self.env) or self.env.cr.cache.get(HUSHED):
+            return self.env['mail.activity']
+        return super().activity_schedule(*args, **kwargs)
+
+
 class DomainEvent(models.Model):
     _inherit = 'clickerp.domain.event'
 

@@ -10,6 +10,10 @@
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="attributes"><attribute name="invisible" add="old_system" separator=" or "/></xpath>
+            <xpath expr="//widget[@name='web_ribbon'][@text='Invoicing App Legacy']" position="attributes"><attribute name="invisible" add="old_system" separator=" or "/></xpath>
+            <xpath expr="//widget[@name='web_ribbon'][@text='Invoicing App Legacy']" position="after"><widget name="web_ribbon" text="Sistem Lama" bg_color="text-bg-info" invisible="not old_system"/></xpath>
+            <xpath expr="//div[contains(@class, 'alert')][contains(@invisible, 'invoicing_legacy')]" position="attributes"><attribute name="invisible" add="old_system" separator=" or "/></xpath>
             <xpath expr="//sheet" position="before">
                 <field name="old_system" invisible="1"/>
                 <div class="alert alert-info mb-0" role="status" invisible="not old_system">
@@ -23,6 +27,7 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_reopen_order']" position="attributes"><attribute name="invisible" add="(old_system and not old_live)" separator=" or "/></xpath>
             <xpath expr="//sheet" position="before">
                 <field name="old_system" invisible="1"/><field name="old_live" invisible="1"/>
                 <div class="alert alert-info mb-0" role="status" invisible="not old_system or old_live">Riwayat dari sistem lama. Untuk memesan lagi, gandakan dokumen ini atau buat penawaran baru.</div>

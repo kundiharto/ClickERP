@@ -80,10 +80,11 @@ class ActWindow(models.Model):
     _inherit = 'ir.actions.act_window'
 
     def _get_action_dict(self):
-        """Daftar kontak menyaring yang belum pernah dipakai, dan daftar penawaran menyaring yang lama dan sudah lewat. Saringannya terlihat dan bisa dilepas."""
+        """Daftar kontak menyaring yang belum pernah dipakai, dan daftar penawaran menyaring yang lama dan sudah lewat. Saringannya terlihat dan bisa dilepas.
+        Dari halaman pelanggan, semua penawarannya tetap tampil."""
         result = super()._get_action_dict()
         flag, name = QUIETER.get(self.res_model, ('', ''))
-        if flag and isinstance(result.get('context'), str) and result['context'].strip().startswith('{') and self.env[self.res_model].sudo().search_count([(flag, '=', True)], limit=1):
+        if flag and 'active_id' not in str(result.get('domain') or '') and isinstance(result.get('context'), str) and result['context'].strip().startswith('{') and self.env[self.res_model].sudo().search_count([(flag, '=', True)], limit=1):
             inside = result['context'].strip()[1:].strip()
             result['context'] = "{'search_default_%s': 1" % name + (', ' + inside if inside != '}' else '}')
         return result

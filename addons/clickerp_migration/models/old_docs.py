@@ -38,6 +38,10 @@ class SaleOrder(models.Model):
         self.filtered(lambda order: order.state == 'sale')._old_refuse(self.env._('Buat pesanan baru bila pelanggannya memesan lagi.'))
         return super().action_unlock()
 
+    def action_reopen_order(self):
+        self._old_refuse(self.env._('Tagihannya dicatat di sana.'))
+        return super().action_reopen_order()
+
     def _action_cancel(self):
         self.filtered(lambda order: order.state == 'sale')._old_refuse(self.env._('Pesanannya tidak bisa dibatalkan.'))
         return super()._action_cancel()
@@ -143,6 +147,11 @@ class AccountMove(models.Model):
     def _old_refuse(self):
         if not loading(self.env) and (old := self.filtered('old_system')):
             raise UserError(self.env._('%s berasal dari sistem lama dan hanya untuk dilihat. Pembayaran dan koreksinya dicatat di sana sampai saldonya dipindahkan.', ', '.join(old[:3].mapped('name'))))
+
+    @api.depends('old_system')
+    def _compute_show_reset_to_draft_button(self):
+        super()._compute_show_reset_to_draft_button()
+        self.filtered('old_system').show_reset_to_draft_button = False
 
     def button_draft(self):
         self._old_refuse()
