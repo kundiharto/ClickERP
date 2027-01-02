@@ -47,6 +47,19 @@ class TestPriceValidity(TransactionCase):
         with self.assertRaises(UserError):
             wizard.action_apply()
 
+    def test_a_copied_quotation_cannot_bring_back_the_old_price(self):
+        """Menggandakan pesanan lama ikut membawa barang yang penjualannya sudah dihentikan karena harganya lewat."""
+        customer = self.env['res.partner'].create({'name': 'Pelanggan Uji Harga Lama'})
+        order = self.env['sale.order'].create({'partner_id': customer.id, 'user_id': self.seller.id, 'order_line': [(0, 0, {'product_id': self.old.product_variant_id.id, 'price_unit': 100.0})]}).with_user(self.seller)
+        for act in (order.action_quotation_send, order.action_confirm):
+            with self.assertRaisesRegex(UserError, 'Alat Harga Lama'):
+                act()
+        order.sudo().state = 'sent'
+        order._quote_check_hold()      # yang sudah terkirim tetap boleh disetujui pelanggannya
+        order.sudo().state = 'draft'
+        self.extend(self.old).action_apply()
+        order.action_quotation_send()
+
     def test_what_cannot_be_bought_anymore_is_left_out(self):
         """Tanpa centang “Pembelian” berarti barangnya tidak bisa dibeli lagi: tidak ikut, kecuali diminta, masih ada stoknya, atau memang jasa."""
         gone, stocked, service = self.env['product.template'].create([

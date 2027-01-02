@@ -6,6 +6,7 @@ from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools import format_date
 
+from odoo.addons.clickerp_guide.navigation import guide_error
 from odoo.addons.clickerp_pi_core.models.product import BLOCKED_STATES
 
 EXTENDABLE = Domain('pi_state', 'not in', BLOCKED_STATES) & Domain('pi_blocked', '=', False) & Domain('active', '=', True)
@@ -131,6 +132,21 @@ class PriceExtend(models.TransientModel):
         products.write({'price_valid_until': self.valid_until, 'sale_ok': True})
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
             'type': 'success', 'message': self.env._('%(n)s produk bisa ditawarkan sampai %(d)s.', n=len(products), d=format_date(self.env, self.valid_until)), 'next': {'type': 'ir.actions.act_window_close'}}}
+
+
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    def _quote_check_hold(self, *args, **kwargs):
+        """Barang yang dihentikan karena harganya lewat masa berlaku bisa kembali lewat dokumen lama yang digandakan. Yang sudah terkirim tidak ditahan."""
+        if not self.env.su and self.env.user._is_internal():
+            for order in self.filtered(lambda order: order.state == 'draft'):
+                stopped = order.order_line.product_id.product_tmpl_id.filtered(lambda product: product.price_expired and not product.sale_ok)
+                if stopped:
+                    names = ', '.join(stopped[:5].mapped('name'))
+                    raise guide_error(self.env, self.env._('Harga %s sudah lewat masa berlakunya. Perpanjang dulu, atau ganti barangnya.', names), 'clickerp_sale_control.action_products_expired',
+                                      self.env._('Perpanjang Harganya'), domain=[('id', 'in', stopped.ids)], record=order)
+        return super()._quote_check_hold(*args, **kwargs)
 
 
 class SaleOrderLine(models.Model):
