@@ -21,11 +21,12 @@ SIGNALS = (
 )
 # Kata di jabatan, dari yang paling khusus. Dipakai hanya bila pekerjaannya tidak tercatat.
 JOBS = (
-    (r'human|personalia|hr|hrd|sdm|payroll', 'clickerp_roles.role_hr'), (r'financ|account|akunt|keuangan|pajak|tax|kasir', 'clickerp_roles.role_accountant'),
+    (r'human|personalia|\bhrd?\b|sdm|payroll', 'clickerp_roles.role_hr'), (r'financ|account|akunt|keuangan|pajak|\btax\b|kasir', 'clickerp_roles.role_accountant'),
     (r'purchas|procure|pembelian|import', 'clickerp_roles.role_supply'), (r'gudang|warehouse|logisti|driver|kurir|ekspedisi', 'clickerp_roles.role_warehouse'),
     (r'teknisi|technician|service|servis|support|helpdesk|customer care|kalibrasi', 'clickerp_roles.role_service'), (r'produksi|production|operator', 'clickerp_roles.role_production'),
-    (r'sales|marketing|pemasaran|penjualan|telemarket|content|desain|design|seo', 'clickerp_roles.role_sales'),
+    (r'sales|market|marcom|sosmed|social media|pemasaran|penjualan|content|desain|design|\bseo\b', 'clickerp_roles.role_sales'),
 )
+COMPUTERS = r'\bit\b|programmer|software|web engineer|developer|komputer'      # “operator komputer” bukan operator produksi; perannya dipilih administrator
 LEADS = {'clickerp_roles.role_sales': 'clickerp_roles.role_sales_manager'}
 
 
@@ -80,7 +81,8 @@ def html_or_empty(text):
 
 def job_role(title):
     text = str(title or '').lower()
-    return next((role for words, role in JOBS if re.search(words, text)), None)
+    jobs = JOBS[-1:] if re.search(COMPUTERS, text) else JOBS
+    return next((role for words, role in jobs if re.search(words, text)), None)
 
 
 def propose_roles(work, leads=False, job=''):

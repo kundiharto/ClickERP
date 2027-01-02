@@ -30,6 +30,10 @@ class TestRules(BaseCase):
         self.assertEqual(rules.propose_roles({sales: 50}, job='Accounting'), [sales], 'pekerjaannya lebih dipercaya daripada jabatannya')
         self.assertEqual(rules.propose_roles({}, job='Direktur'), [], 'wewenang besar tidak pernah diusulkan sistem')
 
+    def test_a_job_title_is_only_a_hint(self):
+        said = {title: (rules.job_role(title) or '').rpartition('_')[2] for title in ('IT Staff - Operator Komputer', 'IT Staff - Internet Marketer', 'Operator Produksi', 'HR Manager', 'Programmer Staff', 'Three D Artist', 'Purchasing Staff', 'Tax Officer', 'SEO Analyst')}
+        self.assertEqual(said, {'IT Staff - Operator Komputer': '', 'IT Staff - Internet Marketer': 'sales', 'Operator Produksi': 'production', 'HR Manager': 'hr', 'Programmer Staff': '', 'Three D Artist': '', 'Purchasing Staff': 'supply', 'Tax Officer': 'accountant', 'SEO Analyst': 'sales'})
+
     def test_only_suspicious_groups_with_transactions(self):
         people = [(1, 1, {'e:a'}), (2, 2, {'e:a', 't:9'}), (3, 3, {'t:9'}), (4, 1, {'e:b'}), (5, 1, {'e:b'}), (6, 6, {'e:c'}), (7, 7, {'e:c'})]
         self.assertEqual(rules.same_groups(people, {1}), [((1, 2), {'e:a'})], 'satu perusahaan boleh berbagi email; tanpa transaksi tidak ditanyakan')

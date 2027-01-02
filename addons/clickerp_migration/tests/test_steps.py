@@ -72,6 +72,8 @@ class TestSteps(MigrationCase):
             rows = {row['key']: row['after'] for row in self.api().company_compare()}
             self.assertEqual((rows['name'], rows['city']), ('PT Lama Jaya', 'Bandung'))
             self.assertNotIn('website', rows, 'yang kosong di sana tidak diusulkan')
+            mine.company_id.phone = '+62 22-5550-1234'
+            self.assertNotIn('phone', {row['key'] for row in self.api().company_compare()}, 'beda penulisan saja')
             self.api().company_apply(['city', 'state_id'])
         self.assertEqual((mine.company_id.name, mine.company_id.city, mine.company_id.state_id.name), ('PT Tujuan Migrasi', 'Bandung', 'Jawa Barat'))
 

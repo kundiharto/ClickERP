@@ -1,10 +1,14 @@
 """Langkah Perusahaan: identitas di sistem lama dibandingkan dengan yang di sini, lalu dipilih."""
+import re
+
 from odoo import api, models
 from odoo.exceptions import UserError
 
+from ..lib import rules
 from .partner import ref
 
 FIELDS = ('name', 'street', 'street2', 'city', 'state_id', 'zip', 'country_id', 'phone', 'email', 'website', 'vat', 'logo')
+PLAIN = {'vat': lambda text: re.sub(r'\D', '', text or ''), 'phone': rules.phone_key}      # titik dan spasi saja bukan perbedaan
 
 
 class Migration(models.Model):
@@ -32,12 +36,13 @@ class Migration(models.Model):
             now, new = company[key], there[key]
             if key == 'logo':
                 if new:
-                    rows.append({'key': key, 'label': self.env._('Logo'), 'before': '', 'after': '', 'image': new if isinstance(new, str) else '', 'take': True})
+                    rows.append({'key': key, 'label': self.env._('Logo'), 'before': '' if company.uses_default_logo else self.env._('Sudah ada'), 'after': '', 'image': new if isinstance(new, str) else '', 'take': True})
                 continue
             if isinstance(now, models.BaseModel):
                 new = now.browse(new or 0)
                 now, new = now.display_name or '', new.display_name or '' if new else ''
-            if new and (now or '') != new:
+            plain = PLAIN.get(key, str)
+            if new and (now or '') != new and not (now and plain(now) and plain(now) == plain(new)):
                 rows.append({'key': key, 'label': company._fields[key].get_description(self.env, ['string'])['string'], 'before': now or '', 'after': new, 'image': '', 'take': True})
         return rows
 
