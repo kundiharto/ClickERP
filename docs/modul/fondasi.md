@@ -135,6 +135,8 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 
 **Produk disalin apa adanya,** termasuk tanda bisa dijual, tanda bisa dibeli, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
 
+**Templat email tiap sales** yang namanya seperti “Sales Order: Dimas” masuk ke **Profil Sales** orangnya, jadi penawarannya terkirim dengan teks dan tanda tangannya sendiri. Yang isinya hanya tanda tangan diberi pembuka baku. Templat pengingat, templat yang susunannya rumit, dan templat WhatsApp ditulis ulang di Profil Sales.
+
 **Harga pemasok** ikut beserta ongkir, kurir, alamat asal, garansi, dan bukti penawarannya, termasuk gambar yang ditempel di uraiannya. Ongkir di atas 5.000 pada harga bermata uang asing dianggap rupiah. [Cara memakainya](penjualan-layanan.md#harga-dan-bukti-pemasok).
 
 **Lembar Hitung Stok** berisi barang yang tercatat di gudang sistem lama. Tidak ada yang menjadi stok sebelum dihitung orang:

@@ -1,6 +1,6 @@
 {
  "ADS-L1-01": {
-  "verified_at": "2026-12-30",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_quotation.menu_profile_mine": {
     "menu_path": "Penjualan ▸ Order ▸ Profil Sales Saya",
@@ -68,7 +68,7 @@
   },
   "files": {
    "addons/clickerp_quotation/views/menus.xml": "eccba53caa442606",
-   "addons/clickerp_quotation/views/sale_views.xml": "5ce88cc158d83a30"
+   "addons/clickerp_quotation/views/sale_views.xml": "d86ccec193a3af96"
   }
  },
  "ADS-L1-02": {
@@ -1346,7 +1346,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "E2E-L3-02": {
@@ -1813,7 +1813,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "E2E-L3-04": {
@@ -2978,7 +2978,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "833e1a25d659a949",
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "FIN-L1-01": {
@@ -5684,7 +5684,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "GDG-L3-05": {
@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "71fd7f7d96af8c36"
+   "docs/IZIN_DAN_PERAN.md": "4ea5686eabf5c6cb"
   }
  },
  "ITM-L1-03": {
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "71fd7f7d96af8c36"
+   "docs/IZIN_DAN_PERAN.md": "4ea5686eabf5c6cb"
   }
  },
  "ITM-L2-04": {
@@ -9630,7 +9630,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "ITM-L2-08": {
@@ -9869,7 +9869,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "ITM-L2-09": {
@@ -10436,7 +10436,7 @@
    }
   },
   "files": {
-   "docs/INSTALASI.md": "77efe024df7b4dcf"
+   "docs/INSTALASI.md": "61af223d34a4f49f"
   }
  },
  "ITM-L3-07": {
@@ -11263,7 +11263,7 @@
   },
   "files": {
    "addons/clickerp_backup/models/backup.py": "c6e7eea6fa9afb39",
-   "docs/INSTALASI.md": "77efe024df7b4dcf"
+   "docs/INSTALASI.md": "61af223d34a4f49f"
   }
  },
  "MGT-L1-01": {
@@ -15670,7 +15670,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
+   "docs/modul/penjualan-layanan.md": "d4aeb72f1b244e65"
   }
  },
  "SLB-L3-04": {
