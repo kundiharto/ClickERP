@@ -189,3 +189,16 @@ Penyetuju membetulkan angkanya lalu menyetujui, tanpa menolak dan menunggu diaju
 
 1. Batas wewenang per nominal untuk tiap penyetuju, sehingga kenaikan nilai bisa naik ke penyetuju berikutnya.
 2. Syarat jumlah minimum pada harga khusus Inquiry, seperti di pengajuan diskon.
+
+## 2027-01-02 — Migrasi Pintar
+
+Pindah dari sistem lama tanpa kehilangan riwayat, dan tanpa menebak hal yang meragukan. Ini mengisi tahap 4 Pemandu Persiapan.
+
+| Tahap | Isi | Keadaan |
+|---|---|---|
+| 0 | Uji teknis dengan data tiruan | Selesai |
+| 1 | Pemandu, pengguna, pelanggan, vendor, Meja Konfirmasi | Selesai |
+| 2 | Produk, harga pemasok, nomor seri, Lembar Hitung Stok, masa berlaku harga | Selesai |
+| 3 | Pembelian, penjualan, kiriman, faktur, peluang, garansi, perbaikan, brosur, dan lampiran | Selesai |
+| 4 | Gladi penuh bersama orangnya, lalu hari pindah | Berikutnya |
+| Nanti | Saldo awal, piutang, dan utang | Dirancang terpisah |

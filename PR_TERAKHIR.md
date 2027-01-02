@@ -1,3 +1,15 @@
+# PR_TERAKHIR — Migrasi Pintar
+
+- **Modul baru `clickerp_migration` 20.0.0.3.0:** pemandu pindah dari sistem lama di database baru. Mengambil pengguna, pelanggan, vendor, produk, harga pemasok, nomor seri, peluang, Inquiry, penawaran, pesanan, pembelian, kiriman, faktur, garansi, perbaikan, brosur, dan lampirannya.
+- **Meja Konfirmasi** untuk hal yang meragukan, dan **Lembar Hitung Stok** untuk stok awal.
+- **`clickerp_sale_control` 20.0.0.14.0:** masa berlaku harga, harga terendah per produk, dan perpanjangan massal.
+- **`clickerp_quotation`:** nama kontak tetap tercetak walau alamatnya berbeda.
+- **Pengaman:** sistem lama hanya dibaca; aman diulang; email ke pelanggan ditahan sampai disahkan; kunci dan data antara dihapus sesudahnya. Dokumen lama tidak menyentuh stok dan jurnal, serta tidak bisa dibuka lagi atau dibatalkan.
+- **Hak akses:** pemandunya hanya administrator. Karyawan hanya melihat pertanyaannya sendiri.
+- **Pengujian:** 845 uji di sembilan modul terkait dan 12 uji layar lulus. Dicoba dengan data perusahaan sungguhan di database percobaan sampai disahkan; jumlah dan nilainya dicocokkan baris demi baris.
+- **Belum selesai:** saldo awal, piutang, dan utang diisi terpisah. Jawaban Meja Konfirmasi saat percobaan masih simulasi, dan pengambilan seluruh brosur serta lampiran sekaligus belum dicoba.
+- **Pemasangan:** cadangkan database, lalu `-i clickerp_migration -u clickerp_sale_control,clickerp_quotation,clickerp_help`, dan mulai ulang server.
+
 # PR_TERAKHIR — Setujui dengan Perubahan
 
 - **`clickerp_approvals` 20.0.0.12.0:** mesin bersama. Yang diminta dibekukan saat diajukan, perubahan penyetuju dibandingkan, diperiksa arahnya, dicatat, dan dikabarkan. Aturannya per kategori: boleh mengubah atau tidak, dan langsung berlaku atau menunggu pemohon.

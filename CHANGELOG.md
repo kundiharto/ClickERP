@@ -4,6 +4,20 @@
 
 Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak dicatat di sini; rinciannya ada di [riwayat commit](https://github.com/kundiharto/ClickERP/commits/master). Jam ditulis dalam WIB dan diambil dari commit-nya.
 
+## 2 Januari 2027
+
+**Baru**
+
+- `15.38 WIB` · **Pindah dari sistem lama lewat pemandu di dalam ClickERP.** Database baru langsung menyambut dengan pilihan pindah atau mulai dari kosong. Pengguna, pelanggan, vendor, dan produk diambil di belakang layar, dan sistem lamanya hanya dibaca. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `15.38 WIB` · **Riwayat transaksi ikut pindah sebagai dokumen sungguhan.** Membuka satu pelanggan memperlihatkan semua penawaran, pesanan, kiriman, faktur, garansi, dan perbaikannya, beserta sales yang pernah melayaninya. Stok dan pembukuan tidak berubah karenanya. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `15.38 WIB` · **Yang meragukan ditanyakan ke orang yang paling tahu.** Meja Konfirmasi mengirim pertanyaan ke sales atau pembelinya, satu per satu, dengan bukti dan usulan jawaban. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `15.38 WIB` · **Stok awal dihitung dulu, baru dipasang.** Lembar Hitung Stok diisi petugas gudang dengan memindai nomor seri atau mengetik nama barang. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `15.38 WIB` · **Harga produk punya masa berlaku, dan bisa diperpanjang banyak sekaligus.** Barang yang tidak bisa dibeli lagi dan stoknya habis tidak ikut diperpanjang. [Panduan](docs/modul/penjualan-layanan.md#masa-berlaku-harga)
+
+**Perbaikan**
+
+- `15.38 WIB` · **Nama kontak tetap tercetak di surat penawaran** walau alamatnya berbeda dari perusahaannya.
+
 ## 1 Januari 2027
 
 **Baru**

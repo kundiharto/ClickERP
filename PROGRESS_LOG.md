@@ -618,3 +618,12 @@ Langkah **Kirim WhatsApp** menumpang mesin kampanye dan antrean yang sudah ada; 
 - **Memotret layar menemukan cacat lama:** permintaan persetujuan biasa tidak bisa disimpan dari formulirnya, karena layar mengirim isian kosong milik pengajuan bersama. 92 uji modulnya lolos karena semuanya membuat permintaan tanpa lewat layar.
 - **Uji lama yang gagal setiap 1 Januari** di Kendali Keuangan dibetulkan: aset contohnya mulai di bulan yang sama, sehingga belum ada penyusutan yang jatuh tempo.
 - **Pelajaran:** pengaturan baru di formulir lama bisa mendorong yang lebih penting ke luar layar. Ketahuan karena alat potretnya menolak unsur yang tidak terlihat.
+
+## 2027-01-02 — Migrasi Pintar, branch `feat/migrasi-pintar`
+
+- **Riwayat dibuat sebagai dokumen sungguhan, tanpa akibatnya.** Kiriman lama lewat lokasi riwayat dan faktur lama tidak dijurnal, jadi stok dan pembukuan tetap nol sampai diisi dengan sengaja.
+- **Cocokkan semua baris, bukan contohnya.** Pajak yang tercantum tetapi tidak dihitung, alamat yang berpindah, dan huruf rusak baru ketahuan setelah setiap baris dibandingkan.
+- **Urutan datang tidak bisa diandalkan.** Kiriman sempat masuk lebih dulu karena pesanannya menunggu jawaban soal produk lain, sehingga hubungannya putus. Kini kiriman dan faktur menunggu pesanannya.
+- **Riwayat harus diam.** Pemberitahuan, aktivitas, peristiwa, dan versi dokumen dimatikan selama pemuatan. Pengingat “tawarkan lagi” untuk pesanan bertahun lalu sempat lolos dan baru terlihat dari antrean email.
+- **Memotret layar menemukan yang lolos dari uji:** tombol membuka ulang faktur di pesanan lama, dan daftar di halaman pelanggan yang menyembunyikan penawaran lewat.
+- **Pelajaran:** pertanyaan yang sudah dijawab tidak boleh muncul lagi dalam potongan lain. Jawabannya kini disimpan per kontak, bukan per kelompok.
