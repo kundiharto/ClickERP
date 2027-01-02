@@ -36,7 +36,7 @@ class MyWork(models.AbstractModel):
         for model, (owner, domain, label, step) in DOCUMENTS.items():
             if not self.env[model].has_access('read'):
                 continue
-            records = self.env[model].search([(owner, '=', self.env.uid), ('write_date', '>=', since), *domain], order='write_date desc, id desc', limit=LIMIT)
+            records = self.env[model].search([(owner, '=', self.env.uid), ('write_date', '>=', since), *domain, *self._document_domain(model)], order='write_date desc, id desc', limit=LIMIT)
             records = records.filtered(lambda r: (r._name, r.id) not in taken)
             waiting, due = self._measured(records)
             for record in records:
@@ -48,6 +48,10 @@ class MyWork(models.AbstractModel):
                 out.append(self._item('document', f'{model}-{record.id}', self._document_title(record), self._as_day(state.get('deadline')) or due.get(record.id),
                                       sub=self._next_step(record, step), chip='', origin=label if model != 'account.move' or record.is_sale_document(include_receipts=True) else 'Tagihan', model=model, res_id=record.id))
         return out + self._overdue_leads(taken)
+
+    def _document_domain(self, model):
+        """Syarat tambahan dari modul lain, disaring sebelum jumlahnya dibatasi."""
+        return []
 
     def _half_asked(self, record):
         """Harga dan syarat penawaran diputuskan terpisah. Yang satu menunggu, tetapi yang lain belum diajukan atau ditolak: masih pekerjaan salesnya."""

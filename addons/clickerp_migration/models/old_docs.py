@@ -236,3 +236,13 @@ class InquiryLine(models.Model):
 
     def _pricing_autorun(self):
         return None if loading(self.env) else super()._pricing_autorun()
+
+
+class MyWork(models.AbstractModel):
+    _inherit = 'clickerp.my.work'
+
+    def _document_domain(self, model):
+        """Riwayat bukan pekerjaan hari ini; yang masih dilanjutkan tetap tampil."""
+        fields_here = self.env[model]._fields
+        running = ['|', ('old_system', '=', False), ('old_live', '=', True)] if 'old_live' in fields_here else []
+        return [*super()._document_domain(model), *running]

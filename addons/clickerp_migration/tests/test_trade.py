@@ -332,6 +332,18 @@ class TestTrade(TestProducts):
         version = quote._quote_sent_version()
         self.assertEqual((quote.state, len(quote.version_ids), version.sent_at, quote.order_line.mapped('quote_cleared_price')), ('sent', 1, quote.date_order, [900.0]))
 
+    def test_history_is_not_todays_work(self):
+        """Ribuan draf lama pernah memenuhi Pekerjaan Saya dan menutupi yang baru."""
+        with self.source():
+            mine = self.loaded()
+        old, seller = self.here(mine, 4, 'sale'), self.here(mine, 7, 'user')
+        old.with_context(tracking_disable=True).write({'state': 'draft', 'user_id': seller.id})
+        fresh = self.env['sale.order'].create({'partner_id': old.partner_id.id, 'user_id': seller.id, 'company_id': self.company.id})
+        mine_now = lambda: {item['res_id'] for item in self.env['clickerp.my.work'].with_user(seller).with_company(self.company).get_items()['items'] if item['model'] == 'sale.order'}
+        self.assertEqual(mine_now(), {fresh.id})
+        old.old_live = True
+        self.assertEqual(mine_now(), {fresh.id, old.id})
+
     def test_a_copy_uses_the_tax_of_today(self):
         with self.source():
             mine = self.loaded()
