@@ -5,6 +5,7 @@ from odoo.exceptions import AccessError, UserError
 from odoo.addons.clickerp_guide.navigation import guide_error
 
 STATES = [('open', 'Menunggu'), ('answered', 'Dijawab')]
+KINDS = [('partner', 'Kontak'), ('product', 'Produk')]
 AREAS = [('sales', 'Penjualan'), ('purchase', 'Pembelian')]
 
 
@@ -15,6 +16,7 @@ class MigrationQuestion(models.Model):
 
     migration_id = fields.Many2one('clickerp.migration', required=True, ondelete='cascade')
     code = fields.Char(required=True, help='Pengenal masalahnya, supaya tidak ditanyakan dua kali')
+    kind = fields.Selection(KINDS, required=True, default='partner')
     area = fields.Selection(AREAS, required=True)
     user_id = fields.Many2one('res.users', 'Ditanyakan ke', required=True, ondelete='restrict', index=True)
     state = fields.Selection(STATES, required=True, default='open', index=True)
@@ -29,13 +31,13 @@ class MigrationQuestion(models.Model):
     _code_unique = models.Constraint('unique(migration_id, code)', 'Pertanyaan ini sudah ada.')
 
     @api.model
-    def _raise(self, migration, code, area, rows, same, weight, owner):
+    def _raise(self, migration, code, area, rows, same, weight, owner, kind='partner'):
         """Orang yang melayaninya dulu; bila sudah tidak aktif, penjawab cadangannya."""
         found = self.env['clickerp.migration.item']._map(migration, 'user', [owner]).get(owner)
         user = self.env['res.users'].sudo().browse(found or 0).exists()
         if not user or not user.active or user.share:
             user = migration.purchase_id if area == 'purchase' else migration.sales_id
-        return self.sudo().create({'migration_id': migration.id, 'code': code, 'area': area, 'rows': rows, 'same': same, 'weight': weight, 'user_id': user.id})
+        return self.sudo().create({'migration_id': migration.id, 'code': code, 'kind': kind, 'area': area, 'rows': rows, 'same': same, 'weight': weight, 'user_id': user.id})
 
     # ------------------------------------------------------------------ hak
     @api.model
@@ -59,7 +61,7 @@ class MigrationQuestion(models.Model):
 
     # ------------------------------------------------------------------ layar
     def _show(self):
-        return {'id': self.id, 'rows': self.rows, 'same': self.same, 'state': self.state, 'answer': (self.answer or {}).get('same', []), 'who': self.user_id.name, 'passed_by': self.passed_by.name or '',
+        return {'id': self.id, 'kind': self.kind, 'rows': self.rows, 'same': self.same, 'state': self.state, 'answer': (self.answer or {}).get('same', []), 'who': self.user_id.name, 'passed_by': self.passed_by.name or '',
                 'by': self.answered_by.name or '', 'area': dict(AREAS)[self.area]}
 
     @api.model
@@ -92,10 +94,14 @@ class MigrationQuestion(models.Model):
         if not isinstance(same, list) or set(same) - set(known):
             raise UserError(self.env._('Pilihannya tidak dikenali. Muat ulang halamannya.'))
         question.write({'answer': {'same': same}, 'state': 'answered', 'answered_by': self.env.uid, 'answered_at': fields.Datetime.now()})
-        self.env['clickerp.migration.partner'].sudo()._answer_same(question)
+        question._keeper()._answer_same(question)
         question.migration_id.part_ids.filtered(lambda part: part.phase in ('extra', 'done')).write({'phase': 'load', 'cursor': 0})
         question.migration_id._wake()
         return self.desk()
+
+    def _keeper(self):
+        """Pengolah jenis datanya."""
+        return self.env[f'clickerp.migration.{self.kind}'].sudo()
 
     def pass_on(self, user_id):
         question = self._mine()
@@ -108,10 +114,10 @@ class MigrationQuestion(models.Model):
     def reopen(self):
         """Jawaban boleh diubah selama datanya belum masuk. Sesudahnya lewat penggabungan kontak."""
         question = self._mine()
-        numbers = [row['id'] for row in question.rows]
-        items = self.env['clickerp.migration.item'].sudo()._find(question.migration_id, 'partner', ('group_ref', 'in', numbers))
+        items = question._keeper()._asked(question)
         if question.state != 'answered' or any(item.res_id for item in items):
-            raise guide_error(self.env, self.env._('Datanya sudah masuk, jadi jawabannya tidak bisa diubah lagi. Dua kontak yang sama bisa digabungkan dari daftar duplikat.'), 'clickerp_partner_dedupe.action_candidates', self.env._('Buka Duplikat Kontak'), operation='read')
+            raise guide_error(self.env, self.env._('Datanya sudah masuk, jadi jawabannya tidak bisa diubah lagi. Dua data yang sama bisa digabungkan dari daftar duplikat.'),
+                              *(('clickerp_product_dedupe.action_product_pairs', self.env._('Buka Duplikat Produk')) if question.kind == 'product' else ('clickerp_partner_dedupe.action_candidates', self.env._('Buka Duplikat Kontak'))), operation='read')
         items.filtered(lambda item: item.source_id in question.answer['same']).write({'merged_ref': 0})
         items.write({'status': 'asking'})
         question.write({'state': 'open', 'answer': False, 'answered_by': False, 'answered_at': False})

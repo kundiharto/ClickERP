@@ -10,6 +10,9 @@ from odoo.addons.clickerp_migration.models.migration import Migration
 OPS = {'=': lambda a, b: a == b, '!=': lambda a, b: a != b, '>': lambda a, b: a > b, '>=': lambda a, b: (a or '') >= b, 'in': lambda a, b: a in b, 'ilike': lambda a, b: b.lower() in str(a or '').lower()}
 
 
+MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment'}
+
+
 def plain(value):
     return value[0] if isinstance(value, (list, tuple)) and len(value) == 2 and isinstance(value[1], str) else value
 
@@ -27,7 +30,21 @@ class FakeSource:
             raise SourceError('unreachable')
 
     def _match(self, model, domain):
-        return [row for row in self.tables.get(model, []) if all(OPS[op](plain(row.get(name)) or (False if op != '>' else 0), value) for name, op, value in domain)]
+        def fits(row, leaf):
+            name, op, value = leaf
+            return OPS[op](plain(row.get(name)) or (False if op != '>' else 0), value)
+
+        def matches(row):
+            left, result = list(domain), True
+            while left:
+                leaf = left.pop(0)
+                if leaf == '|':
+                    first, second = left.pop(0), left.pop(0)
+                    result = result and (fits(row, first) or fits(row, second))
+                else:
+                    result = result and fits(row, leaf)
+            return result
+        return [row for row in self.tables.get(model, []) if matches(row)]
 
     def names(self, model):
         return {name for row in self.tables.get(model, []) for name in row}
@@ -54,6 +71,14 @@ def partner(number, name, **kw):
     return {'id': number, 'name': name, 'is_company': True, 'type': 'contact', 'parent_id': False, 'commercial_partner_id': [number, name], 'active': True, 'write_date': '2026-01-01 00:00:00',
             'create_date': '2022-03-04 05:06:07', 'email': False, 'email2': False, 'phone': False, 'mobile': False, 'vat': False, 'comment': False, 'user_id': False, 'lang': 'id_ID', 'street': False,
             'city': False, 'country_id': False, 'state_id': False, 'customer_rank': 0, 'supplier_rank': 0, 'image_1920': False, 'create_uid': [7, 'Dimas'], **kw}
+
+
+def product(number, name, **kw):
+    return {'id': number, 'name': name, 'default_code': False, 'barcode': False, 'detailed_type': 'product', 'categ_id': [2, 'Saleable'], 'uom_id': [1, 'Units'], 'list_price': 1000.0, 'minimum_price': 800.0, 'standard_price': 500.0,
+            'brand_id': [5, 'Kvartal'], 'description': '<p><br></p>', 'description_sale': 'Alat uji', 'description_purchase': False, 'sale_line_warn_msg': False, 'purchase_line_warn_msg': False, 'tag_ids': [9], 'moq': 1,
+            'weight': 1.5, 'volume': 0.0, 'sale_delay': 30.0, 'sale_ok': False, 'purchase_ok': True, 'active': True, 'validity_date': '2026-03-31', 'tracking': 'serial', 'under_warranty': True,
+            'warranty_period': 12, 'warranty_period_type': 'months', 'taxes_id': [1], 'supplier_taxes_id': [2], 'product_tmpl_id': [number + 1000, name], 'product_template_attribute_value_ids': [], 'image_1920': False,
+            'create_date': '2022-03-04 05:06:07', 'create_uid': [7, 'Dimas'], 'write_date': '2026-01-01 00:00:00', 'product_tmpl_id.write_date': '2026-01-01 00:00:00', **kw}
 
 
 class MigrationCase(TransactionCase):
@@ -127,7 +152,7 @@ class MigrationCase(TransactionCase):
 
     def here(self, mine, number, kind='partner'):
         item = self.env['clickerp.migration.item']._find(mine, kind, ('source_id', '=', number))
-        return self.env['res.partner' if kind == 'partner' else 'res.users'].with_context(active_test=False).browse(item.res_id)
+        return self.env[MODELS[kind]].with_context(active_test=False).browse(item.res_id)
 
     def report(self, mine, kind='partner'):
         return next(row for row in mine.sudo()._progress() if row['kind'] == kind)

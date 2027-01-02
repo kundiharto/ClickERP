@@ -14,7 +14,7 @@ STANDARD_FIELDS = {'property_payment_term_id', 'sale_dp_own', 'sale_dp_standard'
 WRITE_DENIED_MODELS.update({'clickerp.sale.control', 'clickerp.sale.exception', 'clickerp.sale.exception.line'})
 WRITE_DENIED_FIELDS.setdefault('res.partner', set()).update(STANDARD_FIELDS)
 for _model in ('product.template', 'product.product'):
-    WRITE_DENIED_FIELDS.setdefault(_model, set()).add('sale_moq')
+    WRITE_DENIED_FIELDS.setdefault(_model, set()).update({'sale_moq', 'sale_price_floor', 'price_valid_until'})
 
 
 class SaleControl(models.Model):
@@ -79,7 +79,7 @@ class SaleControl(models.Model):
         self.invalidate_recordset(['approver_ids'])
 
     def write(self, vals):
-        if {'payment_term_id', 'dp_percent', 'overdue_hold', 'overdue_days', 'overdue_amount'} & set(vals) and not (self.env.su or self.env.user.has_group(ADMIN) or self.env.user.has_group(APPROVER)):
+        if {'payment_term_id', 'dp_percent', 'overdue_hold', 'overdue_days', 'overdue_amount', 'price_expiry', 'price_days'} & set(vals) and not (self.env.su or self.env.user.has_group(ADMIN) or self.env.user.has_group(APPROVER)):
             raise AccessError(self.env._('Standar pembayaran hanya dapat diubah oleh penyetuju yang ditunjuk atau Administrator.'))
         return super().write(vals)
 

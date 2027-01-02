@@ -74,3 +74,8 @@ describe('clickerp.delivery.without.dp', 'action_confirm', 'medium', 'Melepas pe
 @facts('sale.order', 'action_draft')
 def _(orders):
     return [orders.env._('Keputusan uang muka saat pesanan ini dibatalkan ikut dihapus.')] if any(orders.mapped('dp_cancel_decision')) else []
+
+describe(['product.template', 'product.product'], 'action_extend_price', 'low', 'Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya.')
+describe('clickerp.price.extend', 'action_apply', 'medium', 'Memperpanjang masa berlaku harga semua produk yang dipilih.',
+         effects=['Produknya bisa ditawarkan lagi sampai tanggal itu.', 'Harga jualnya tidak berubah.'], undo='Ganti tanggalnya, atau matikan “Penjualan” di produknya.',
+         check='Harga jualnya masih sesuai dengan harga pemasok sekarang.', confirm='Ya, Perpanjang')

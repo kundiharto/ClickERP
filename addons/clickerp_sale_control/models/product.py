@@ -1,4 +1,14 @@
-from odoo import fields, models
+"""Batas di produk: minimum pesanan, harga terendah, dan sampai kapan harganya berlaku."""
+from datetime import timedelta
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.fields import Domain
+from odoo.tools import format_date
+
+from odoo.addons.clickerp_pi_core.models.product import BLOCKED_STATES
+
+EXTENDABLE = Domain('pi_state', 'not in', BLOCKED_STATES) & Domain('pi_blocked', '=', False) & Domain('active', '=', True)
 
 
 class ProductTemplate(models.Model):
@@ -7,5 +17,109 @@ class ProductTemplate(models.Model):
     sale_moq = fields.Float('Minimum Pesanan', digits='Product Unit', tracking=True,
                             help='Jumlah paling sedikit per pesanan, dalam satuan dasar produk. 0 berarti tidak ada minimum. '
                                  'Produk yang punya varian: berlaku untuk tiap varian.')
+    sale_price_floor = fields.Float('Harga Terendah', digits='Product Price', tracking=True,
+                                    help='Harga bersih paling rendah tanpa persetujuan, dalam rupiah perusahaan per satuan dasar. Dipakai hanya selama batas dari biayanya '
+                                         'belum bisa dihitung. 0 berarti mengikuti harga jual.')
+    price_valid_until = fields.Date('Harga Berlaku Sampai', tracking=True, index='btree_not_null', help='Kosong berarti tidak dibatasi.')
+    price_expired = fields.Boolean('Harga Lewat Masa Berlaku', compute='_compute_price_expired', search='_search_price_expired')
 
     _sale_moq_positive = models.Constraint('CHECK(sale_moq >= 0)', 'Minimum Pesanan tidak boleh minus.')
+    _sale_price_floor_positive = models.Constraint('CHECK(sale_price_floor >= 0)', 'Harga Terendah tidak boleh minus.')
+
+    @api.depends('price_valid_until')
+    def _compute_price_expired(self):
+        today = self.env.company._clickerp_local_day()
+        for rec in self:
+            rec.price_expired = bool(rec.price_valid_until and rec.price_valid_until < today)
+
+    def _search_price_expired(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        past = Domain('price_valid_until', '<', self.env.company._clickerp_local_day())
+        return Domain.OR(past if wanted else ~past for wanted in value)
+
+    def action_extend_price(self):
+        """Perpanjang masa berlaku harga, untuk satu produk atau semua yang dipilih di daftar."""
+        self.check_access('write')
+        if not self:
+            raise UserError(self.env._('Pilih produknya dulu.'))
+        wizard = self.env['clickerp.price.extend'].create({'product_ids': [(6, 0, self.ids)]})
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Perpanjang Masa Berlaku Harga'), 'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+
+    @api.model
+    def _cron_price_expiry(self):
+        """Hanya bila perusahaannya memilih begitu. Produk bersama mengikuti perusahaan mana pun yang memilihnya."""
+        for control in self.env['clickerp.sale.control'].sudo().search([('price_expiry', '=', True)]):
+            company = control.company_id
+            self.sudo().search([('price_valid_until', '<', company._clickerp_local_day()), ('sale_ok', '=', True), ('company_id', 'in', (False, company.id))]).write({'sale_ok': False})
+
+
+class ProductProduct(models.Model):
+    _inherit = 'product.product'
+
+    def action_extend_price(self):
+        return self.product_tmpl_id.action_extend_price()
+
+
+class SaleControl(models.Model):
+    _inherit = 'clickerp.sale.control'
+
+    price_expiry = fields.Boolean('Berhenti Dijual Saat Masa Berlaku Harga Habis', tracking=True,
+                                  help='Menyala: setiap malam, produk yang harganya lewat masa berlaku tidak bisa ditawarkan lagi sampai diperpanjang. Mati: hanya ditandai.')
+    price_days = fields.Integer('Lama Perpanjangan (hari)', default=90, tracking=True, help='Usulan saat harga diperpanjang. Tanggalnya tetap bisa diganti.')
+
+    _price_days_range = models.Constraint('CHECK(price_days > 0)', 'Lama perpanjangan paling sedikit 1 hari.')
+
+
+class PriceExtend(models.TransientModel):
+    _name = 'clickerp.price.extend'
+    _description = 'Perpanjang Masa Berlaku Harga'
+
+    product_ids = fields.Many2many('product.template', string='Produk', required=True, context={'active_test': False})
+    valid_until = fields.Date('Berlaku Sampai', required=True, default=lambda self: self._default_until())
+    count = fields.Integer('Produk', compute='_compute_counts')
+    stopped = fields.Integer('Dijual Lagi', compute='_compute_counts')
+    refused = fields.Integer('Dilewati', compute='_compute_counts')
+
+    @api.model
+    def _default_until(self):
+        company = self.env.company
+        return company._clickerp_local_day() + timedelta(days=self.env['clickerp.sale.control']._for(company).price_days or 90)
+
+    def _allowed(self):
+        return self.product_ids.filtered_domain(EXTENDABLE)
+
+    @api.depends('product_ids')
+    def _compute_counts(self):
+        for rec in self:
+            allowed = rec._allowed()
+            rec.count, rec.stopped, rec.refused = len(allowed), len(allowed.filtered(lambda p: not p.sale_ok)), len(rec.product_ids) - len(allowed)
+
+    def action_apply(self):
+        self.ensure_one()
+        products = self._allowed()
+        products.check_access('write')
+        if self.valid_until < self.env.company._clickerp_local_day():
+            raise UserError(self.env._('Tanggalnya sudah lewat. Pilih hari ini atau sesudahnya.'))
+        if not products:
+            raise UserError(self.env._('Tidak ada yang bisa diperpanjang: produknya diarsipkan, diblokir, atau masih ditinjau.'))
+        products.write({'price_valid_until': self.valid_until, 'sale_ok': True})
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+            'type': 'success', 'message': self.env._('%(n)s produk bisa ditawarkan sampai %(d)s.', n=len(products), d=format_date(self.env, self.valid_until)), 'next': {'type': 'ir.actions.act_window_close'}}}
+
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    def _quote_limit(self, price=None, qty=None):
+        """Batas dari biaya selalu didahulukan. Selama itu belum ada, Harga Terendah di produk menggantikan harga jual."""
+        res = super()._quote_limit(price=price, qty=qty)
+        floor = 0.0 if res['known'] else self.sudo().product_id.sale_price_floor
+        if not floor:
+            return res
+        line, company = self.sudo(), self.company_id or self.env.company
+        limit = line.product_id.uom_id._compute_price(company.currency_id._convert(floor, line.currency_id, company, fields.Date.context_today(self), round=False), line.product_uom_id)
+        limit = min(line.currency_id.round(limit), res['limit'] or limit)
+        price = line._quote_net_price() if price is None else price
+        below = line.currency_id.compare_amounts(price, limit) < 0
+        return {**res, 'limit': limit, 'below': below, 'gap': max(limit - price, 0.0) if below else 0.0, 'gap_pct': (limit - price) / limit * 100 if below and limit else 0.0, 'tier': 'l2' if below else False}

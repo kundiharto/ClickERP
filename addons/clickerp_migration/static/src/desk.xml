@@ -10,13 +10,13 @@
                     <div t-if="this.state.desk.total" class="mg-line mg-score"><span><t t-out="this.state.desk.done"/> dari <t t-out="this.state.desk.total"/> sudah dijawab</span><div class="mg-bar"><i t-attf-style="width: {{this.state.desk.done / this.state.desk.total * 100}}%"/></div></div>
                     <div t-if="!this.question" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p>Tidak ada yang perlu Anda jawab sekarang.</p></div></div>
                     <section t-else="" class="ck-card mg-panel" t-key="this.question.id">
-                        <h2><t t-out="this.pair ? 'Apakah ini perusahaan yang sama?' : 'Mana yang perusahaannya sama?'"/></h2>
-                        <p><t t-out="this.pair ? 'Keduanya' : 'Semuanya'"/> memakai <strong t-out="this.question.same.join(' dan ')"/>. <t t-out="this.proposal"/></p>
+                        <h2><t t-out="this.pair ? 'Apakah ini ' + this.thing + ' yang sama?' : 'Mana yang ' + this.thing + 'nya sama?'"/></h2>
+                        <p><t t-out="this.pair ? 'Keduanya' : 'Semuanya'"/> <t t-if="this.question.kind === 'product'">bernama sama<t t-if="this.question.same.length"> dan bermerek <strong t-out="this.question.same[0]"/></t></t><t t-else="">memakai <strong t-out="this.question.same.join(' dan ')"/></t>. <t t-out="this.proposal"/></p>
                         <p t-if="this.question.passed_by" class="ck-muted">Diteruskan oleh <t t-out="this.question.passed_by"/>.</p>
                         <ul class="mg-twins">
                             <li t-foreach="this.question.rows" t-as="row" t-key="row.id" t-att-class="{ 'mg-main': row_first }">
                                 <input t-if="!this.pair and !row_first" type="checkbox" class="form-check-input" t-attf-id="mg-same-{{row.id}}" t-att-checked="this.state.same[row.id]" t-on-change="(ev) => { this.state.same[row.id] = ev.target.checked; }"/>
-                                <label t-attf-for="mg-same-{{row.id}}"><strong t-out="row.name"/><small class="ck-muted"><t t-if="row.city"><t t-out="row.city"/> · </t><t t-out="this.used(row)"/><t t-if="row.owner"> · sales <t t-out="row.owner"/></t></small><small t-if="row_first and !this.pair">Yang dicentang digabung ke sini</small></label>
+                                <label t-attf-for="mg-same-{{row.id}}"><strong t-out="row.name"/><small class="ck-muted"><t t-if="row.city"><t t-out="row.city"/> · </t><t t-if="row.code"><t t-out="row.code"/> · </t><t t-if="row.price"><t t-out="this.price(row)"/> · </t><t t-out="this.used(row)"/><t t-if="row.owner"> · sales <t t-out="row.owner"/></t><t t-if="row.off"> · sudah diarsipkan</t></small><small t-if="row_first and !this.pair">Yang dicentang digabung ke sini</small></label>
                             </li>
                         </ul>
                         <p t-if="this.state.told" class="mg-told mg-told-bad" role="alert" t-out="this.state.told"/>

@@ -5,6 +5,7 @@ import logging
 
 from odoo import api, fields, models
 
+from ..lib.source import SourceError
 from .quiet import QUIET
 from .migration import BATCH
 
@@ -38,6 +39,8 @@ class MigrationItem(models.Model):
     merged_ref = fields.Integer(help='Digabung ke data asal nomor ini')
     weight = fields.Json(help='Banyak pesanan, pembelian, penawaran, dan peluang perusahaannya di sistem lama')
     res_id = fields.Integer()
+    pictured = fields.Boolean('Gambarnya sudah diambil')
+    gone = fields.Boolean('Sudah dihapus di sistem lama')
 
     _source_unique = models.Constraint('unique(migration_id, kind, source_id)', 'Data ini sudah diambil.')
     _status_idx = models.Index('(migration_id, kind, status)')
@@ -57,7 +60,7 @@ class MigrationItem(models.Model):
             if not item:
                 fresh.append({'migration_id': migration.id, 'kind': kind, 'source_id': source_id, 'payload': payload, 'print': mark, **extra})
             elif item.print != mark:
-                item.write({'payload': payload, 'print': mark, 'status': 'new' if item.status != 'asking' else 'asking', **extra})
+                item.write({'payload': payload, 'print': mark, 'status': 'new' if item.status != 'asking' else 'asking', 'pictured': False, 'gone': False, **extra})
         self.create(fresh)
 
     @api.model
@@ -113,7 +116,7 @@ class MigrationPart(models.Model):
 
     @api.model
     def _kinds(self):
-        return ['partner', 'owner']
+        return ['partner', 'owner', 'brand', 'product', 'supplier', 'place', 'lot', 'stock', 'file']
 
     def _worker(self):
         """Pengolah jenis data ini, sebagai sistem dan tanpa suara."""
@@ -122,7 +125,7 @@ class MigrationPart(models.Model):
     def _advance(self, source):
         """Benar bila bagian ini selesai sejauh yang bisa; salah bila waktunya habis dan perlu dilanjutkan."""
         self.ensure_one()
-        worker, item = self._worker(), self.env['clickerp.migration.item']
+        worker, item = self._worker().with_context(migration_source=source), self.env['clickerp.migration.item']
         while self.phase != 'done':
             if self.phase == 'fetch':
                 rows = worker._pull(self, source)
@@ -132,6 +135,7 @@ class MigrationPart(models.Model):
                     self.newest = max([self.newest or '', *(row.get('write_date') or row.get('create_date') or '' for row in rows)])
                 else:
                     self.write({'phase': 'judge', 'cursor': 0, 'synced_at': self.newest or self.synced_at, 'total': worker._total(self, source)})
+                    worker._missing(self, source)
                 done = len(rows)
             elif self.phase == 'judge':
                 self.facts = {**(self.facts or {}), **worker._facts(self, source)}
@@ -152,8 +156,9 @@ class MigrationPart(models.Model):
     def _report(self):
         """Hitungan yang harus seimbang: yang ada di sana = masuk + digabung + tidak dibawa + menunggu + gagal."""
         worker = self._worker()
-        counts = {status: count for status, count in self.env['clickerp.migration.item']._read_group([('migration_id', '=', self.migration_id.id), ('kind', '=', self.kind)], ['status'], ['__count'])}
-        reasons = self.env['clickerp.migration.item']._read_group([('migration_id', '=', self.migration_id.id), ('kind', '=', self.kind), ('status', 'in', ('skipped', 'failed'))], ['reason'], ['__count'])
+        mine = [('migration_id', '=', self.migration_id.id), ('kind', '=', self.kind), ('gone', '=', False)]
+        counts = {status: count for status, count in self.env['clickerp.migration.item']._read_group(mine, ['status'], ['__count'])}
+        reasons = self.env['clickerp.migration.item']._read_group([*mine, ('status', 'in', ('skipped', 'failed'))], ['reason'], ['__count'])
         taken = sum(counts.values())
         waiting = counts.get('new', 0) + counts.get('ready', 0)
         return {
@@ -170,19 +175,36 @@ class MigrationWorker(models.AbstractModel):
     _name = 'clickerp.migration.worker'
     _description = 'Pengolah Data Migrasi'
     _title, _model, _wanted = '', '', ()
+    _picture = ''       # isian gambarnya di kedua sistem
+    _after = {}         # {kolom rujukan: jenis data yang harus masuk lebih dulu}
 
     def _reasons(self):
         return {}
 
-    def _domain(self, part):
+    def _domain(self, part, source):
         """Dari awal bila belum pernah; sesudahnya hanya yang berubah."""
-        return [('id', '>', part.cursor), *([('write_date', '>=', part.synced_at)] if part.synced_at else [])]
+        return [('id', '>', part.cursor), *([('write_date', '>=', part.synced_at)] if part.synced_at else []), *self._scope(source)]
+
+    def _scope(self, source):
+        """Syarat yang selalu berlaku, juga untuk menghitung jumlahnya di sana."""
+        return []
 
     def _pull(self, part, source):
-        return source.rows(self._model, self._domain(part), ['write_date', *self._wanted], limit=BATCH, order='id')
+        return source.rows(self._model, self._domain(part, source), ['write_date', *self._wanted], limit=BATCH, order='id')
 
     def _total(self, part, source):
-        return source.count(self._model)
+        return source.count(self._model, self._scope(source))
+
+    def _missing(self, part, source):
+        """Yang dihapus di sistem lama sejak terakhir diambil. Yang sudah masuk dibiarkan, yang belum tidak jadi dibawa."""
+        Item = self.env['clickerp.migration.item']
+        items = Item._find(part.migration_id, part.kind, ('gone', '=', False))
+        if len(items) <= part.total:
+            return
+        there = {row['id'] for row in source.rows(self._model, self._scope(source), ['write_date'])}
+        lost = items.filtered(lambda item: item.source_id not in there)
+        lost.gone = True
+        lost.filtered(lambda item: not item.res_id).write({'status': 'skipped', 'reason': False})
 
     def _shape(self, part, rows):
         return [(row['id'], {name: value for name, value in row.items() if name not in ('id', 'write_date')}, {}) for row in rows]
@@ -200,22 +222,72 @@ class MigrationWorker(models.AbstractModel):
             try:
                 with self.env.cr.savepoint():
                     self._load(part, items)
+            except SourceError:
+                raise       # sambungannya yang bermasalah, bukan datanya
             except Exception:  # noqa: BLE001
                 for item in items:      # satu yang rusak tidak menahan yang lain
                     self.env.invalidate_all()
                     try:
                         with self.env.cr.savepoint():
                             self._load(part, item)
+                    except SourceError:
+                        raise
                     except Exception as error:  # noqa: BLE001
                         _logger.warning('Migrasi: %s %s gagal masuk', item.kind, item.source_id, exc_info=True)
                         item.write({'status': 'failed', 'reason': ' '.join(str(error).split())[:200] or type(error).__name__})
         return len(items)
 
-    def _next(self, part):
-        return self.env['clickerp.migration.item'].search([('migration_id', '=', part.migration_id.id), ('kind', '=', part.kind), ('status', '=', 'ready')], limit=CHUNK)
+    def _final(self, migration, number, kind='partner'):
+        """Nomor yang akhirnya dipertahankan, menelusuri penggabungan berantai."""
+        seen = set()
+        while number not in seen:
+            seen.add(number)
+            number = self.env['clickerp.migration.item'].sudo()._find(migration, kind, ('source_id', '=', number)).merged_ref or number
+        return number
+
+    def _next(self, part, limit=CHUNK):
+        """Yang siap. Bila rujukannya belum masuk, misalnya masih ditanyakan, datanya menunggu."""
+        self.env.flush_all()
+        joins, tests = '', ''
+        for index, (column, kind) in enumerate(self._after.items()):        # keduanya ditulis di kode, bukan datang dari luar
+            joins += f" LEFT JOIN clickerp_migration_item r{index} ON r{index}.migration_id = i.migration_id AND r{index}.kind = '{kind}' AND r{index}.source_id = i.{column}"
+            tests += f" AND (r{index}.id IS NULL OR r{index}.res_id > 0 OR r{index}.status IN ('skipped', 'failed'))"
+        self.env.cr.execute(f"SELECT i.id FROM clickerp_migration_item i{joins} WHERE i.migration_id = %s AND i.kind = %s AND i.status = 'ready'{tests} ORDER BY i.id LIMIT %s", [part.migration_id.id, part.kind, limit])
+        return self.env['clickerp.migration.item'].browse([row[0] for row in self.env.cr.fetchall()])
 
     def _load(self, part, items):
         raise NotImplementedError
 
+    def _pictured(self, source):
+        """Yang bergambar di sana; gambarnya sendiri diambil belakangan, sedikit demi sedikit."""
+        return {'pictured': [row['id'] for row in source.rows(self._model, [(self._picture, '!=', False)], ['write_date'])]}
+
     def _extra(self, part, source):
-        return 0
+        if not self._picture:
+            return 0
+        Item = self.env['clickerp.migration.item']
+        items = Item.search([('migration_id', '=', part.migration_id.id), ('kind', '=', part.kind), ('pictured', '=', False), ('res_id', '!=', 0), ('source_id', 'in', part.facts.get('pictured') or [])], limit=10, order='id')
+        pictures = {row['id']: row[self._picture] for row in source.rows(self._model, [('id', 'in', items.mapped('source_id'))], [self._picture])} if items else {}
+        for item in items:
+            record = self.env[self._target or self._model].browse(item.res_id).exists()
+            if record and not record[self._picture] and pictures.get(item.source_id) and self._may_picture(part, record):
+                try:
+                    with self.env.cr.savepoint():
+                        record[self._picture] = pictures[item.source_id]
+                        self.env.flush_all()
+                except Exception:  # noqa: BLE001 - gambar rusak tidak menahan datanya
+                    record.invalidate_recordset()
+        items.pictured = True
+        return len(items)
+
+    _target = ''
+
+    def _may_picture(self, part, record):
+        return True
+
+    def _variants(self, migration, templates):
+        """{nomor produk induk: nomor varian pertamanya} di sistem lama. Pemasok dan berkas menunjuk ke induknya."""
+        found = {}
+        for item in self.env['clickerp.migration.item']._find(migration, 'product', ('group_ref', 'in', list(set(templates)))).sorted('source_id', reverse=True):
+            found[item.group_ref] = item.source_id
+        return found

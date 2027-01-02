@@ -90,14 +90,14 @@ class PartnerWorker(models.AbstractModel):
     _name = 'clickerp.migration.partner'
     _inherit = 'clickerp.migration.worker'
     _description = 'Migrasi Kontak'
-    _title, _model = 'Pelanggan dan vendor', 'res.partner'
+    _title, _model, _picture = 'Pelanggan dan vendor', 'res.partner', 'image_1920'
 
     def _reasons(self):
         return {'private': self.env._('Alamat pribadi karyawan, ikut data SDM'), 'system': self.env._('Kontak bawaan sistem lama')}
 
     def _pull(self, part, source):
         names = [*BASE, *sorted(name for name in source.names(self._model) if EXTRA.fullmatch(name))]
-        return source.rows(self._model, self._domain(part), ['write_date', *names], limit=500, order='id')
+        return source.rows(self._model, self._domain(part, source), ['write_date', *names], limit=500, order='id')
 
     def _shape(self, part, rows):
         shaped = []
@@ -116,7 +116,7 @@ class PartnerWorker(models.AbstractModel):
         users = source.rows('res.users', [], ['partner_id', 'login', 'share'])
         bare = {'__system__', 'public', 'portaltemplate', 'default', 'template'}
         return {
-            'sold': sold, 'bought': source.tally('purchase.order', [('state', 'in', ('purchase', 'done'))], 'partner_id'), 'offered': source.tally('sale.order', [], 'partner_id'),
+            **self._pictured(source), 'sold': sold, 'bought': source.tally('purchase.order', [('state', 'in', ('purchase', 'done'))], 'partner_id'), 'offered': source.tally('sale.order', [], 'partner_id'),
             'asked': source.tally('crm.lead', [('partner_id', '!=', False)], 'partner_id'),
             'system': [ref(user['partner_id']) for user in users if (user.get('login') or '').lower() in bare],
             'staff': {ref(user['partner_id']): user['id'] for user in users if not user.get('share') and (user.get('login') or '').lower() not in bare},
@@ -188,19 +188,15 @@ class PartnerWorker(models.AbstractModel):
             if item and item.source_id != main and self._final(migration, number) != main:
                 item.write({'merged_ref': main, 'status': 'merged'})
         companies = [row['id'] for row in question.rows]
-        busy = {row['id'] for other in self.env['clickerp.migration.question'].sudo().search([('migration_id', '=', migration.id), ('state', '=', 'open')]) for row in other.rows}
+        busy = {row['id'] for other in self.env['clickerp.migration.question'].sudo().search([('migration_id', '=', migration.id), ('kind', '=', 'partner'), ('state', '=', 'open')]) for row in other.rows}
         free = [number for number in companies if number not in busy]
         Item._find(migration, 'partner', ('group_ref', 'in', free), ('status', '=', 'asking')).status = 'ready'
 
-    def _final(self, migration, number):
-        seen = set()
-        while number not in seen:
-            seen.add(number)
-            number = self.env['clickerp.migration.item'].sudo()._find(migration, 'partner', ('source_id', '=', number)).merged_ref or number
-        return number
+    def _asked(self, question):
+        return self.env['clickerp.migration.item'].sudo()._find(question.migration_id, 'partner', ('group_ref', 'in', [row['id'] for row in question.rows]))
 
     # ------------------------------------------------------------------ memasukkan
-    def _next(self, part):
+    def _next(self, part, limit=CHUNK):
         """Induk dulu. Yang induknya masih ditanyakan menunggu; yang induknya tidak dibawa berdiri sendiri."""
         self.env.flush_all()
         self.env.cr.execute("""
@@ -345,23 +341,8 @@ class PartnerWorker(models.AbstractModel):
             self._other_ways(keep, [], [], [], names=[old['name']])
         item.res_id = keep.id
 
-    # ------------------------------------------------------------------ gambar
-    def _extra(self, part, source):
-        rows = source.rows('res.partner', [('id', '>', part.cursor), ('image_1920', '!=', False)], ['image_1920'], limit=10, order='id')
-        if not rows:
-            return 0
-        here = self.env['clickerp.migration.item']._map(part.migration_id, 'partner', [row['id'] for row in rows])
-        for row in rows:
-            partner = self.env['res.partner'].browse(here.get(row['id'], 0))
-            if partner and not partner.image_1920 and partner != part.migration_id.company_id.partner_id:
-                try:
-                    with self.env.cr.savepoint():
-                        partner.image_1920 = row['image_1920']
-                        self.env.flush_all()
-                except Exception:  # noqa: BLE001 - gambar rusak tidak menahan kontaknya
-                    partner.invalidate_recordset()
-        part.cursor = rows[-1]['id']
-        return len(rows)
+    def _may_picture(self, part, record):
+        return record != part.migration_id.company_id.partner_id
 
 
 class OwnerWorker(models.AbstractModel):
@@ -369,7 +350,7 @@ class OwnerWorker(models.AbstractModel):
     _name = 'clickerp.migration.owner'
     _inherit = 'clickerp.migration.worker'
     _description = 'Migrasi Riwayat PJ'
-    _title, _model = 'Riwayat pergantian sales', 'mail.tracking.value'
+    _title, _model, _after = 'Riwayat pergantian sales', 'mail.tracking.value', {'parent_ref': 'partner'}
 
     def _reasons(self):
         return {'gone': self.env._('Kontaknya tidak dibawa atau sudah dihapus'), 'same': self.env._('Orangnya tidak berganti')}
@@ -378,7 +359,7 @@ class OwnerWorker(models.AbstractModel):
         return [row['id'] for row in source.rows('ir.model.fields', [('model', '=', 'res.partner'), ('name', '=', 'user_id')], ['name'])]
 
     def _pull(self, part, source):
-        rows = source.rows(self._model, [('id', '>', part.cursor), ('field', 'in', self._watched(source))],
+        rows = source.rows(self._model, [('id', '>', part.cursor), *self._scope(source)],
                            ['create_date', 'create_uid', 'old_value_integer', 'new_value_integer', 'old_value_char', 'new_value_char', 'mail_message_id'], limit=500, order='id')
         notes = {row['id']: row for row in source.rows('mail.message', [('id', 'in', [ref(row['mail_message_id']) for row in rows])], ['res_id', 'model'])} if rows else {}
         for row in rows:
@@ -386,19 +367,14 @@ class OwnerWorker(models.AbstractModel):
             row['partner'] = note.get('res_id') if note.get('model') == 'res.partner' else 0
         return rows
 
-    def _total(self, part, source):
-        return source.count(self._model, [('field', 'in', self._watched(source))])
+    def _scope(self, source):
+        return [('field', 'in', self._watched(source))]
 
     def _shape(self, part, rows):
         return [(number, payload, {'parent_ref': payload.get('partner') or 0}) for number, payload, _extra in super()._shape(part, rows)]
 
-    def _next(self, part):
-        """Yang pelanggannya masih ditanyakan menunggu jawabannya."""
-        self.env.flush_all()
-        self.env.cr.execute("""
-            SELECT i.id FROM clickerp_migration_item i LEFT JOIN clickerp_migration_item p ON p.migration_id = i.migration_id AND p.kind = 'partner' AND p.source_id = i.parent_ref
-             WHERE i.migration_id = %s AND i.kind = 'owner' AND i.status = 'ready' AND (p.id IS NULL OR p.res_id > 0 OR p.status IN ('skipped', 'failed')) ORDER BY i.id LIMIT %s""", [part.migration_id.id, CHUNK * 5])
-        return self.env['clickerp.migration.item'].browse([row[0] for row in self.env.cr.fetchall()])
+    def _next(self, part, limit=CHUNK * 5):
+        return super()._next(part, limit=limit)
 
     def _load(self, part, items):
         Item, History = self.env['clickerp.migration.item'], self.env['clickerp.ownership.history']

@@ -32,6 +32,13 @@
                             <div colspan="2" class="text-muted" invisible="credit_mode == 'off'">Batas khusus diisi di kontak pelanggan, tab Penagihan. 0 berarti tidak dibatasi.</div>
                         </group>
                     </group>
+                    <group string="Masa Berlaku Harga" name="price_validity">
+                        <group>
+                            <field name="price_expiry" string="Berhenti dijual saat habis" widget="boolean_toggle" readonly="not can_edit_standard"/>
+                            <field name="price_days" readonly="not can_edit_standard"/>
+                        </group>
+                        <div colspan="2" class="text-muted">Tanggalnya ada di produk. Perpanjang banyak sekaligus: pilih produknya di daftar, lalu Tindakan ▸ Perpanjang Masa Berlaku Harga.</div>
+                    </group>
                     <group string="Kode Pelanggan" name="customer_code">
                         <group>
                             <field name="code_mode" string="Diberikan" widget="radio" readonly="not can_edit_standard"/>

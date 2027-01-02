@@ -116,7 +116,10 @@ export class MigrationStart extends Component {
         if (row.phase !== "done") {
             return row.phase === "extra" ? "Mengambil gambar" : `Memasukkan, ${number(row.waiting)} lagi`;
         }
-        return row.asking ? `${number(row.asking)} menunggu jawaban` : row.waiting ? `${number(row.waiting)} menunggu pelanggannya` : row.failed ? `${number(row.failed)} gagal` : row.gap ? `Selisih ${number(Math.abs(row.gap))}` : "Cocok";
+        if (row.kind === "stock" && row.waiting) {
+            return "Menunggu dihitung gudang";
+        }
+        return row.asking ? `${number(row.asking)} menunggu jawaban` : row.waiting ? `${number(row.waiting)} menunggu datanya dijawab` : row.failed ? `${number(row.failed)} gagal` : row.gap ? `Selisih ${number(Math.abs(row.gap))}` : "Cocok";
     }
 
     // ------------------------------------------------------------------ tindakan
@@ -129,6 +132,9 @@ export class MigrationStart extends Component {
     }
     openSetup() {
         return this.action.doAction("clickerp_setup.action_setup");
+    }
+    openCount() {
+        return this.action.doAction("clickerp_migration.action_count");
     }
     async openPassword() {
         const action = await this.orm.call("res.users", "action_get", []);

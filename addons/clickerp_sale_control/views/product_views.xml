@@ -10,7 +10,63 @@
                 <div class="d-flex gap-2" invisible="not sale_ok">
                     <field name="sale_moq" class="oe_inline"/><field name="uom_name" class="oe_inline"/>
                 </div>
+                <field name="price_expired" invisible="1"/>
+                <field name="sale_price_floor" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="not sale_ok and not sale_price_floor"/>
+                <label for="price_valid_until"/>
+                <div class="d-flex gap-2">
+                    <field name="price_valid_until" class="oe_inline" placeholder="Tidak dibatasi" decoration-danger="price_expired"/>
+                    <button name="action_extend_price" type="object" string="Perpanjang" class="btn-link py-0" invisible="not price_valid_until"/>
+                </div>
             </field>
         </field>
+    </record>
+    <record id="view_product_search" model="ir.ui.view">
+        <field name="name">product.template.search.clickerp.sale.control</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter name="price_expired" string="Harga Lewat Masa Berlaku" domain="[('price_expired', '=', True)]"/>
+                <filter name="price_ending" string="Harga Habis dalam 30 Hari" domain="[('price_valid_until', '&gt;=', 'today'), ('price_valid_until', '&lt;=', 'today +30d')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+    <record id="view_price_extend_form" model="ir.ui.view">
+        <field name="name">clickerp.price.extend.form</field>
+        <field name="model">clickerp.price.extend</field>
+        <field name="arch" type="xml">
+            <form>
+                <p><field name="count" class="oe_inline fw-bold"/> produk bisa ditawarkan sampai tanggal ini. Harga jualnya tidak berubah.</p>
+                <group><field name="valid_until"/></group>
+                <p class="text-muted" invisible="not stopped"><field name="stopped" class="oe_inline"/> di antaranya sekarang berhenti dijual, dan akan bisa dijual lagi.</p>
+                <p class="text-muted" invisible="not refused"><field name="refused" class="oe_inline"/> dilewati karena diarsipkan, diblokir, atau masih ditinjau.</p>
+                <footer><button name="action_apply" type="object" string="Perpanjang" class="btn-primary" data-hotkey="q"/><button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_extend_price" model="ir.actions.server">
+        <field name="name">Perpanjang Masa Berlaku Harga</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager'), ref('product.group_product_manager'), ref('clickerp_pi_core.group_pi_product_admin')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_extend_price()</field>
+    </record>
+    <record id="action_extend_price_variant" model="ir.actions.server">
+        <field name="name">Perpanjang Masa Berlaku Harga</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="group_ids" eval="[(6, 0, [ref('sales_team.group_sale_manager'), ref('product.group_product_manager'), ref('clickerp_pi_core.group_pi_product_admin')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_extend_price()</field>
+    </record>
+    <record id="ir_cron_price_expiry" model="ir.cron">
+        <field name="name">Kendali Penjualan: hentikan produk yang harganya lewat masa berlaku</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_price_expiry()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
     </record>
 </odoo>

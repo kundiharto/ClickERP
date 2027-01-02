@@ -5,3 +5,5 @@ from . import question
 from . import company
 from . import people
 from . import partner
+from . import product
+from . import stock

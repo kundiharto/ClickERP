@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clickerp_migration.Count">
+        <div class="o_action ck-dashboard mg-page h-100 d-flex flex-column">
+            <div class="ck-scroll"><div class="ck-page mg-body">
+                <div class="ck-toolbar mg-toolbar"><div class="mg-title"><h1>Lembar Hitung Stok</h1><p class="ck-muted">Hitung barang yang benar-benar ada di rak. Angka sistem lama hanya pembanding.</p></div></div>
+                <div t-if="this.state.error and !this.state.sheet" class="ck-card" role="alert"><div class="ck-state"><p t-out="this.state.error"/><button class="ck-btn" t-on-click="() => this.load()">Coba lagi</button></div></div>
+                <div t-elif="!this.state.sheet" class="ck-card" aria-busy="true"><div class="ck-skeleton" aria-label="Memuat"><i/><i/><i/></div></div>
+                <div t-elif="this.state.sheet.posted.at" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p>Stok awal sudah dipasang oleh <t t-out="this.state.sheet.posted.by"/>: <t t-out="this.number(this.state.sheet.posted.units)"/> barang.</p><p class="ck-muted">Menemukan barang yang belum tercatat? Tambahkan di Inventaris Fisik.</p><button class="ck-btn" t-on-click="() => this.openStock()">Buka Inventaris Fisik</button></div></div>
+                <div t-elif="!this.rows.length" class="ck-card"><div class="ck-state"><p t-out="this.state.sheet.busy ? 'Stoknya masih dibaca dari sistem lama.' : 'Tidak ada stok yang perlu dihitung.'"/></div></div>
+                <t t-else="">
+                    <div class="mg-line mg-score"><span><t t-out="this.number(this.done)"/> dari <t t-out="this.number(this.rows.length)"/> baris sudah dihitung<t t-if="this.different.length">, <t t-out="this.number(this.different.length)"/> berbeda dari sistem lama</t></span><div class="mg-bar"><i t-attf-style="width: {{this.done / this.rows.length * 100}}%"/></div></div>
+                    <section class="ck-card mg-panel">
+                        <form class="mg-form mg-find" t-on-submit.prevent="() => this.scan()">
+                            <label>Cari atau pindai nomor seri<input class="o_input" type="search" t-att-value="this.state.find" t-on-input="(ev) => { this.state.find = ev.target.value; }" placeholder="Nomor seri, nama barang, atau merek"/></label>
+                            <label>Tempat<select class="o_input" t-on-change="(ev) => { this.state.place = ev.target.value; }"><option value="">Semua tempat</option><option t-foreach="this.places" t-as="place" t-key="place.name" t-att-value="place.name"><t t-out="place.name"/> (<t t-out="place.left"/> lagi)</option></select></label>
+                            <label class="mg-check"><input type="checkbox" class="form-check-input" t-att-checked="this.state.left" t-on-change="(ev) => { this.state.left = ev.target.checked; }"/> Hanya yang belum dihitung</label>
+                        </form>
+                        <p t-if="this.state.told" class="mg-told" t-attf-class="mg-told-{{this.state.told.kind}}" role="status" t-out="this.state.told.text"/>
+                        <p t-if="!this.matching.length" class="ck-muted" t-out="this.state.find ? 'Tidak ada yang cocok.' : 'Semua barang di sini sudah dihitung.'"/>
+                        <ul class="mg-count">
+                            <li t-foreach="this.matching.slice(0, this.state.shown)" t-as="row" t-key="row.id" t-att-class="{ 'mg-off': row.counted }">
+                                <span><strong t-out="row.product"/><small t-if="row.serial">No. seri <t t-out="row.serial"/></small><small class="ck-muted"><t t-if="row.brand"><t t-out="row.brand"/> · </t><t t-out="row.place"/> · tercatat <t t-out="this.number(row.expected)"/></small>
+                                    <small t-if="row.counted" t-att-class="row.qty === row.expected ? 'mg-good' : 'mg-note'"><t t-out="this.number(row.qty)"/> dihitung oleh <t t-out="row.who"/></small></span>
+                                <span t-if="this.single(row)" class="mg-do"><button class="ck-btn" t-att-class="{ 'ck-btn-primary': row.counted and row.qty }" t-att-aria-pressed="row.counted and row.qty > 0 ? 'true' : 'false'" t-att-disabled="this.state.busy" t-on-click="() => this.count(row, 1)">Ada</button><button class="ck-btn" t-att-class="{ 'ck-btn-primary': row.counted and !row.qty }" t-att-aria-pressed="row.counted and !row.qty ? 'true' : 'false'" t-att-disabled="this.state.busy" t-on-click="() => this.count(row, 0)">Tidak ada</button></span>
+                                <label t-else="" class="mg-qty">Jumlah<input class="o_input" type="text" inputmode="decimal" t-att-value="row.counted ? row.qty : ''" t-on-change="(ev) => this.type(row, ev)" t-attf-aria-label="Jumlah {{row.product}} di {{row.place}}"/></label>
+                            </li>
+                        </ul>
+                        <button t-if="this.matching.length > this.state.shown" class="mg-link" t-on-click="() => { this.state.shown += 60; }">Tampilkan <t t-out="this.number(this.matching.length - this.state.shown)"/> lagi</button>
+                    </section>
+                    <section t-if="this.done === this.rows.length" class="ck-card mg-panel">
+                        <h2>Semua sudah dihitung</h2>
+                        <p t-if="!this.state.sheet.can_post">Minta Manajer Gudang memasangnya sebagai stok awal.</p>
+                        <t t-elif="this.state.asking"><p>Jumlah ini menjadi stok awal. Setelah dipasang, stok di sistem lama tidak diambil lagi.</p>
+                            <div class="mg-do"><button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.post()">Ya, pasang stok awal</button><button class="ck-btn" t-on-click="() => { this.state.asking = false; }">Batal</button></div></t>
+                        <div t-else="" class="mg-do"><button class="ck-btn ck-btn-primary" t-on-click="() => { this.state.asking = true; }">Pasang stok awal…</button></div>
+                    </section>
+                </t>
+            </div></div>
+        </div>
+    </t>
+</templates>

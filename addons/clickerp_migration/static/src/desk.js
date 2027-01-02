@@ -58,7 +58,14 @@ export class ConfirmationDesk extends Component {
     get pair() {
         return this.question.rows.length === 2;
     }
+    /** Kata-katanya mengikuti jenis data yang ditanyakan. */
+    get thing() {
+        return this.question.kind === "product" ? "barang" : "perusahaan";
+    }
     get proposal() {
+        if (this.question.kind === "product") {
+            return this.pair ? "Usulannya: barang yang sama." : "Semuanya sudah dicentang sebagai barang yang sama.";
+        }
         const same = this.question.rows.slice(1).filter((row) => row.same).length;
         if (!same) {
             return "Namanya berbeda, jadi usulannya: perusahaan yang berbeda.";
@@ -71,6 +78,10 @@ export class ConfirmationDesk extends Component {
     used(row) {
         const parts = [[row.sold, "pesanan"], [row.bought, "pembelian"], [row.offered, "penawaran"]].filter(([count]) => count).map(([count, label]) => `${count} ${label}`);
         return parts.join(", ") || "Belum ada transaksi";
+    }
+
+    price(row) {
+        return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(row.price);
     }
 
     answer(same) {

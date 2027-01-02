@@ -134,6 +134,7 @@
                     <div class="mg-line"><strong t-out="row.title"/><span t-att-class="row.settled ? 'mg-good' : row.failed or row.gap ? 'mg-bad' : 'ck-muted'" t-out="this.phase(row)"/></div>
                     <div class="mg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="this.percent(row)" t-att-aria-label="row.title"><i t-attf-style="width: {{this.percent(row)}}%"/></div>
                     <p class="ck-muted"><t t-out="this.number(row.total)"/> di Odoo 15: <t t-out="this.number(row.loaded)"/> masuk<t t-if="row.merged">, <t t-out="this.number(row.merged)"/> digabung</t><t t-if="row.asking">, <t t-out="this.number(row.asking)"/> menunggu jawaban</t><t t-foreach="row.reasons" t-as="why" t-key="why.label">, <t t-out="this.number(why.count)"/> tidak dibawa (<t t-out="why.label"/>)</t></p>
+                    <button t-if="row.kind === 'stock' and row.phase === 'done' and row.waiting" class="mg-link" t-on-click="() => this.openCount()">Buka Lembar Hitung</button>
                 </li>
             </ul>
             <t t-if="this.state.page.questions.people.length">
