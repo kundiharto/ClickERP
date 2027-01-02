@@ -149,6 +149,7 @@ class PartnerWorker(models.AbstractModel):
              WHERE migration_id = %s AND kind = 'partner' AND status = 'new'""", [used, used, migration.id])
         Item.invalidate_model(['status', 'reason'])
         self._ask_same(part)
+        self._release(migration)
 
     def _weigh(self, part):
         """{perusahaan di sistem lama: [jual, beli, ditawari, ditanya]}, disimpan di tiap kontaknya supaya pemuatan tidak menghitungnya lagi."""
@@ -168,11 +169,15 @@ class PartnerWorker(models.AbstractModel):
     def _ask_same(self, part):
         """Email atau nomor yang sama di perusahaan berbeda hanya ditanyakan bila ada transaksinya. Sisanya masuk apa adanya."""
         Item, Question, migration = self.env['clickerp.migration.item'], self.env['clickerp.migration.question'], part.migration_id
-        people = [(item.source_id, item.group_ref, item.keys or []) for item in Item._find(migration, 'partner', ('status', 'in', ('ready', 'asking', 'loaded')))]
+        gone = {item.source_id: self._final(migration, item.source_id) for item in Item._find(migration, 'partner', ('merged_ref', '!=', 0))}      # orang di bawah perusahaan yang digabung ikut penggantinya
+        people = [(item.source_id, gone.get(item.group_ref, item.group_ref), item.keys or []) for item in Item._find(migration, 'partner', ('status', 'in', ('ready', 'asking', 'loaded')))]
         weights = self._weigh(part)
         important = {company for company, (sold, bought, _offered, _asked) in weights.items() if sold or bought}
+        told = Question._told(migration, 'partner')
         for companies, keys in rules.same_groups(people, important):
             code = 'same:' + ','.join(map(str, companies))
+            if any(set(companies) <= asked for asked in told):
+                continue
             members = Item._find(migration, 'partner', ('source_id', 'in', companies))
             if Question.search_count([('migration_id', '=', migration.id), ('code', '=', code)], limit=1) or len(members) < len(companies) or all(item.status in ('loaded', 'merged') for item in members):
                 continue
@@ -184,6 +189,11 @@ class PartnerWorker(models.AbstractModel):
             Question._raise(migration, code, area='purchase' if buys else 'sales', rows=rows, same=sorted(('+' if key[0] == 't' else '') + key[2:] for key in keys), weight=sum(sum(weights[item.source_id][:2]) for item in order),
                             owner=next((ref(item.payload.get('user_id')) for item in order if item.payload.get('user_id')), 0))
             Item._find(migration, 'partner', ('group_ref', 'in', companies), ('status', '=', 'ready'), ('res_id', '=', 0)).status = 'asking'
+
+    def _release(self, migration):
+        """Yang tidak lagi ditanyakan di mana pun tidak boleh tertahan."""
+        held = {row['id'] for question in self.env['clickerp.migration.question'].search([('migration_id', '=', migration.id), ('kind', '=', 'partner'), ('state', '=', 'open')]) for row in question.rows}
+        self.env['clickerp.migration.item']._find(migration, 'partner', ('status', '=', 'asking'), ('group_ref', 'not in', list(held))).status = 'ready'
 
     def _answer_same(self, question):
         """Yang dinyatakan sama digabung ke perusahaan pertama; kontak di bawahnya ikut pindah induk."""

@@ -29,6 +29,10 @@ class PaperWorker(models.AbstractModel):
             leaves.append(['&', ('res_model', '=', model), ('res_id', 'in', items.mapped('source_id'))])
         return [('res_field', '=', False), '|', '|', *leaves[0], *leaves[1], *leaves[2]]
 
+    def _domain(self, part, source):
+        """Selalu dari awal: pesanan yang baru jadi membawa lampiran lamanya."""
+        return [('id', '>', part.cursor), *self._scope(source)]
+
     def _shape(self, part, rows):
         return [(row['id'], {name: value for name, value in row.items() if name not in ('id', 'write_date')}, {'parent_ref': row['res_id']}) for row in rows]
 
@@ -69,6 +73,7 @@ class BrochureWorker(models.AbstractModel):
         Document, source, company = self.env['clickerp.documents.document'], self.env.context['migration_source'], part.migration_id.company_id
         products = self.env['clickerp.migration.item']._map(part.migration_id, 'product', items.mapped('parent_ref'))
         kind, folder = self.env['pi.asset.type'].search([('code', '=', 'brochure')], limit=1), self._folder()
+        contents = {row['id']: row['datas'] for row in source.rows(self._model, [('id', 'in', [item.source_id for item in items if (item.payload.get('file_size') or 0) <= 25 * 1024 * 1024]), ('res_field', '=', 'brochure_pdf')], ['datas'])}
         for item in items:
             old, product = item.payload, self.env['product.product'].browse(products.get(item.parent_ref, 0)).product_tmpl_id
             have = Document.browse(item.res_id).exists()
@@ -81,8 +86,7 @@ class BrochureWorker(models.AbstractModel):
             if have and (have.pi_creative_state != 'approved' or len(have.version_ids) > 1):
                 item.status = 'loaded'      # sudah diganti tim kreatif di sini
                 continue
-            found = source.rows(self._model, [('id', '=', item.source_id), ('res_field', '=', 'brochure_pdf')], ['datas'])
-            content = base64.b64decode(found[0]['datas'] or b'') if found else b''
+            content = base64.b64decode(contents.get(item.source_id) or b'')
             if not content:
                 item.write({'status': 'skipped', 'reason': 'empty'})
                 continue

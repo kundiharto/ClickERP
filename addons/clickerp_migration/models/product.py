@@ -118,12 +118,15 @@ class ProductWorker(models.AbstractModel):
         for item in Item._find(migration, 'product', ('status', 'in', ('ready', 'asking', 'loaded'))):
             if key := re.sub(r'[\W_]+', '', (item.payload.get('name') or '').lower()):
                 groups[key, self._final(migration, ref(item.payload.get('brand_id')), 'brand')] |= item
+        told = Question._told(migration, 'product')
         for members in groups.values():
             used = members.filtered(lambda item: count('sold', item) or count('bought', item))
             if len(used) < 2:
                 continue
             order = members.sorted(lambda item: (-count('sold', item) - count('bought', item), -count('offered', item), item.source_id))
             code = 'product:' + ','.join(map(str, sorted(members.mapped('source_id'))))
+            if any(set(members.mapped('source_id')) <= asked for asked in told):
+                continue
             if Question.search_count([('migration_id', '=', migration.id), ('code', '=', code)], limit=1) or all(item.status == 'loaded' for item in members):
                 continue
             rows = [{'id': item.source_id, 'name': item.payload.get('name') or '', 'code': item.payload.get('default_code') or '', 'price': item.payload.get('list_price') or 0, 'sold': count('sold', item),

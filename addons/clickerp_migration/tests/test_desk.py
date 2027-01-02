@@ -51,6 +51,27 @@ class TestDesk(MigrationCase):
             self.work(mine)
             self.assertFalse(self.desk().desk()['waiting'], 'tidak ditanyakan lagi')
 
+    def test_an_answered_group_is_never_asked_again_in_parts(self):
+        rows = self.tables['res.partner']
+        rows += [partner(27, 'Apotek Tetangga', phone='0813 7777 0009'), partner(28, 'Joko', is_company=False, parent_id=[21, 'x'], commercial_partner_id=[21, 'x'], phone='0813-7777-0009'),
+                 partner(25, 'Klinik Sehat Group', email='halo@klinik.example.com'), partner(26, 'Nina', is_company=False, parent_id=[21, 'x'], commercial_partner_id=[21, 'x'], email='halo@klinik.example.com')]
+        self.addCleanup(rows.__delitem__, slice(-4, None))
+        orders = self.tables['sale.order']
+        orders.append({**orders[0], 'id': 99, 'partner_id': [27, 'x']})
+        self.addCleanup(orders.pop)
+        with self.source():
+            mine = self.started()
+            question, other = self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id)])
+            self.assertEqual(({row['id'] for row in question.rows}, {row['id'] for row in other.rows}), ({10, 21, 25}, {21, 27}))
+            other.with_user(self.admin).with_company(self.company).answer_same([])
+            question.with_user(self.admin).with_company(self.company).answer_same([21])
+            self.work(mine)
+            self.api().start(self.admin.id, self.admin.id)
+            self.work(mine)
+        self.assertFalse(self.desk().desk()['waiting'])
+        self.assertTrue(self.report(mine)['settled'], self.report(mine))
+        self.assertEqual(self.here(mine, 26).parent_id, self.here(mine, 10))
+
     def test_different_companies_stay_apart(self):
         with self.source():
             mine = self.started()

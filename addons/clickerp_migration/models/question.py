@@ -39,6 +39,12 @@ class MigrationQuestion(models.Model):
             user = migration.purchase_id if area == 'purchase' else migration.sales_id
         return self.sudo().create({'migration_id': migration.id, 'code': code, 'kind': kind, 'area': area, 'rows': rows, 'same': same, 'weight': weight, 'user_id': user.id})
 
+    @api.model
+    def _told(self, migration, kind):
+        """Kelompok yang sudah dijawab, juga dengan nomor penggantinya bila ada yang digabung. Sebagian darinya tidak ditanyakan lagi."""
+        final = self.env['clickerp.migration.worker']._final
+        return [{number for row in question.rows for number in (row['id'], final(migration, row['id'], kind))} for question in self.sudo().search([('migration_id', '=', migration.id), ('kind', '=', kind), ('state', '=', 'answered')])]
+
     # ------------------------------------------------------------------ hak
     @api.model
     def _admin(self):

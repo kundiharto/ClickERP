@@ -233,6 +233,10 @@ class TalkWorker(models.AbstractModel):
         running = self._running(self.env['clickerp.migration'].browse(self.env.context['migration_id']))
         return [('message_type', 'in', ['comment', 'email']), '|', '&', ('model', '=', 'crm.lead'), ('res_id', 'in', running['crm.lead']), '&', ('model', '=', 'sale.order'), ('res_id', 'in', running['sale.order'])]
 
+    def _domain(self, part, source):
+        """Selalu dari awal: dokumen yang baru berjalan membawa percakapan lamanya."""
+        return [('id', '>', part.cursor), *self._scope(source)]
+
     def _shape(self, part, rows):
         return [(number, {**payload, 'body': rules.html_or_empty(payload.get('body'))}, {'parent_ref': payload.get('res_id') or 0}) for number, payload, _extra in super()._shape(part, rows)]
 

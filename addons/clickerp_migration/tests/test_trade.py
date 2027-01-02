@@ -111,6 +111,31 @@ class TestTrade(TestProducts):
         self.assertEqual((self.here(mine, 30).name, self.here(mine, 4, 'sale').partner_id), ('Rumah Dimas', self.here(mine, 30)))
         self.assertEqual(self.report(mine)['failed'], 0)
 
+    def test_a_tax_that_was_never_added_is_not_added_now(self):
+        """Di baris tertulis 10% dan 11%, tetapi totalnya dulu hanya memuat 11%."""
+        line = self.tables['sale.order.line'][4]
+        self.addCleanup(line.update, dict(line))
+        line['tax_id'] = [1, 7]
+        order = self.tables['sale.order'][3]
+        self.addCleanup(order.update, dict(order))
+        order.update(amount_tax=99.0, amount_total=999.0)
+        with self.source():
+            mine = self.loaded()
+        self.assertEqual(self.here(mine, 4, 'sale').amount_total, 999.0)
+
+    def test_deliveries_and_invoices_wait_for_their_order(self):
+        """Pesanannya tertahan karena produk lain di dalamnya masih ditanyakan; kirimannya tidak boleh masuk lebih dulu."""
+        for name, rows in (('product.product', [product(110, 'Kembar'), product(111, 'kembar')]), ('sale.order.line', [{**self.tables['sale.order.line'][0], 'id': 50, 'order_id': [1, 'x'], 'product_id': [110, 'x'], 'state': 'sale'}]),
+                           ('purchase.order.line', [{**self.tables['purchase.order.line'][0], 'id': 50, 'order_id': [99, 'x'], 'product_id': [111, 'x'], 'state': 'purchase'}])):
+            self.tables[name] += rows
+            self.addCleanup(self.tables[name].__delitem__, slice(-len(rows), None))
+        with self.source():
+            mine = self.loaded()
+            self.assertFalse(self.here(mine, 1, 'sale') or self.here(mine, 1, 'picking') or self.here(mine, 1, 'invoice'))
+            self.env['clickerp.migration.question'].search([('migration_id', '=', mine.id), ('kind', '=', 'product')]).with_user(self.admin).with_company(self.company).answer_same([])
+            self.work(mine)
+        self.assertEqual([(line.qty_delivered, line.qty_invoiced) for line in self.here(mine, 1, 'sale').order_line.filtered(lambda line: line.old_ref in (1, 2))], [(5, 5), (1, 1)])
+
     def test_purchases_keep_currency_and_receipts(self):
         with self.source():
             mine = self.loaded()

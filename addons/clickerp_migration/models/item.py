@@ -178,7 +178,7 @@ class MigrationWorker(models.AbstractModel):
     _picture = ''       # isian gambarnya di kedua sistem
     _picture_at = ''    # tempat gambarnya tersimpan di sana, bila isiannya hanya meminjam
     _after = {}         # {kolom rujukan: jenis data yang harus masuk lebih dulu}
-    _waits = False      # `keys` memuat “jenis:nomor” kontak dan produk yang dirujuk; yang masih ditanyakan ditunggu
+    _waits = False      # 'orders' bila juga menunggu pesanannya. `keys` memuat “jenis:nomor” kontak dan produk yang dirujuk; yang masih ditanyakan ditunggu
 
     def _reasons(self):
         return {}
@@ -260,7 +260,12 @@ class MigrationWorker(models.AbstractModel):
         values = [part.migration_id.id, part.kind]
         if self._waits:
             self.env.cr.execute("SELECT array_agg(kind || ':' || source_id) FROM clickerp_migration_item WHERE migration_id = %s AND kind IN ('partner', 'product') AND COALESCE(res_id, 0) = 0 AND status IN ('asking', 'ready', 'new')", [part.migration_id.id])
-            if held := self.env.cr.fetchone()[0]:
+            held = self.env.cr.fetchone()[0] or []
+            if self._waits == 'orders':     # kiriman dan faktur menunggu pesanannya, supaya hubungannya tidak putus
+                self.env.cr.execute("""SELECT array_agg(i.kind || '_line:' || (l->>'id')) FROM clickerp_migration_item i CROSS JOIN LATERAL jsonb_array_elements(i.payload->'lines') l
+                                        WHERE i.migration_id = %s AND i.kind IN ('sale', 'purchase') AND COALESCE(i.res_id, 0) = 0 AND i.status IN ('ready', 'new')""", [part.migration_id.id])
+                held += self.env.cr.fetchone()[0] or []
+            if held:
                 tests += ' AND NOT COALESCE(i.keys ?| %s, false)'
                 values.append(held)
         self.env.cr.execute(f"SELECT i.id FROM clickerp_migration_item i{joins} WHERE i.migration_id = %s AND i.kind = %s AND i.status = 'ready'{tests} ORDER BY i.id LIMIT %s", [*values, limit])

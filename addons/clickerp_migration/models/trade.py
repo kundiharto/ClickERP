@@ -27,7 +27,10 @@ class Trade(models.AbstractModel):
 
     def _keys(self, payload, heads=('partner_id',), line='product_id'):
         keys = {f"partner:{ref(payload.get(name))}" for name in heads if payload.get(name)}
-        return sorted(keys | {f"product:{ref(row[line])}" for row in payload.get('lines') or [] if row.get(line)})
+        for row in payload.get('lines') or []:
+            keys |= {f"product:{ref(row[line])}"} if row.get(line) else set()
+            keys |= {f'sale_line:{number}' for number in row.get('sale_line_ids') or [ref(row.get('sale_line_id'))] if number} | ({f"purchase_line:{ref(row['purchase_line_id'])}"} if row.get('purchase_line_id') else set())
+        return sorted(keys)
 
     def _with_lines(self, source, rows, model, field, names):
         """Baris ikut menjadi isi dokumennya, jadi perubahan di baris ikut terbaca."""
@@ -64,10 +67,16 @@ class Trade(models.AbstractModel):
             found |= tax or Tax.create({'name': label, 'tax_group_id': group.id, 'amount': amount, 'amount_type': 'percent', 'type_tax_use': use, 'company_id': company.id, 'active': False, 'price_include_override': 'tax_included' if included else 'tax_excluded'})
         return found.ids
 
-    @staticmethod
-    def _taxed(old):
-        """Di beberapa dokumen pajaknya tertulis di baris tetapi tidak pernah ditambahkan ke totalnya. Yang benar yang tercetak dulu."""
-        return abs(old.get('amount_tax') or 0) > 0.005
+    def _counted(self, part, old, field, quantity):
+        """Pajak yang benar-benar masuk ke totalnya. Di sana ada baris yang masih menyebut tarif lama yang sudah tidak dihitung; yang benar yang tercetak dulu."""
+        rates = {int(number): row[1] for number, row in part.facts['tax'].items()}
+        used = {number for line in old['lines'] for number in line.get(field) or []}
+        choices = [used, *({number for number in used if rates.get(number) != rate} for rate in sorted({rates.get(number, 0) for number in used})), set()]
+
+        def gap(allowed):
+            total = sum((line.get(quantity) or 0) * (line.get('price_unit') or 0) * (1 - (line.get('discount') or 0) / 100) * sum(rates.get(number, 0) for number in line.get(field) or [] if number in allowed) / 100 for line in old['lines'])
+            return abs(total - (old.get('amount_tax') or 0))
+        return min(choices, key=gap)
 
     def _unit_map(self, migration, lines, name):
         product = migration.part_ids.filtered(lambda part: part.kind == 'product')
@@ -203,7 +212,7 @@ class SaleWorker(models.AbstractModel):
         return old['state'] in ('draft', 'sent') and bool(old.get('validity_date')) and old['validity_date'] >= fields.Date.to_string(fields.Date.context_today(self))
 
     def _line_values(self, part, old, look):
-        live, rows = self._living(old), []
+        live, rows, counted = self._living(old), [], self._counted(part, old, 'tax_id', 'product_uom_qty')
         for line in old['lines']:
             values = {'old_ref': line['id'], 'sequence': line.get('sequence') or 10, 'name': line.get('name') or '-'}
             if line.get('display_type'):
@@ -211,7 +220,7 @@ class SaleWorker(models.AbstractModel):
                 continue
             product = self.env['product.product'].browse(look['product'].get(ref(line['product_id']), 0))
             values.update(product_id=product.id, product_uom_qty=line['product_uom_qty'], product_uom_id=look['unit'].get(ref(line.get('product_uom'))) or product.uom_id.id, price_unit=line['price_unit'], discount=line.get('discount') or 0.0,
-                          customer_lead=line.get('customer_lead') or 0.0, tax_ids=[Command.set(self._tax(part, self._taxed(old) and line.get('tax_id'), 'sale', live))], is_downpayment=bool(line.get('is_downpayment')), **({'is_delivery': True} if line.get('is_delivery') and 'is_delivery' in self.env['sale.order.line']._fields else {}))
+                          customer_lead=line.get('customer_lead') or 0.0, tax_ids=[Command.set(self._tax(part, [number for number in line.get('tax_id') or [] if number in counted], 'sale', live))], is_downpayment=bool(line.get('is_downpayment')), **({'is_delivery': True} if line.get('is_delivery') and 'is_delivery' in self.env['sale.order.line']._fields else {}))
             if product.type == 'service' and old['state'] in ('sale', 'done'):
                 values['qty_delivered'] = line.get('qty_delivered') or 0.0
             rows.append(values)
@@ -290,14 +299,14 @@ class PurchaseWorker(models.AbstractModel):
         return [(row['id'], {name: value for name, value in row.items() if name not in ('id', 'write_date')}, {}) for row in rows]
 
     def _line_values(self, part, old, look):
-        rows = []
+        rows, counted = [], self._counted(part, old, 'taxes_id', 'product_qty')
         for line in old['lines']:
             values = {'old_ref': line['id'], 'sequence': line.get('sequence') or 10, 'name': line.get('name') or '-'}
             if line.get('display_type'):
                 rows.append({**values, 'display_type': line['display_type'], 'product_qty': 0})
                 continue
             product = self.env['product.product'].browse(look['product'].get(ref(line['product_id']), 0))
-            values.update(product_id=product.id, product_qty=line['product_qty'], uom_id=look['unit'].get(ref(line.get('product_uom'))) or product.uom_id.id, price_unit=line['price_unit'], tax_ids=[Command.set(self._tax(part, self._taxed(old) and line.get('taxes_id'), 'purchase'))], discount=0.0,
+            values.update(product_id=product.id, product_qty=line['product_qty'], uom_id=look['unit'].get(ref(line.get('product_uom'))) or product.uom_id.id, price_unit=line['price_unit'], tax_ids=[Command.set(self._tax(part, [number for number in line.get('taxes_id') or [] if number in counted], 'purchase'))], discount=0.0,
                           date_planned=line.get('date_planned') or old.get('date_planned') or old['date_order'])
             if product.type == 'service':
                 values['qty_received'] = line.get('qty_received') or 0.0

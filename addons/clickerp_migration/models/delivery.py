@@ -11,7 +11,7 @@ class PickingWorker(models.AbstractModel):
     _name = 'clickerp.migration.picking'
     _inherit = 'clickerp.migration.trade'
     _description = 'Migrasi Kiriman'
-    _title, _model, _waits = 'Kiriman dan penerimaan', 'stock.picking', True
+    _title, _model, _waits = 'Kiriman dan penerimaan', 'stock.picking', 'orders'
     _heads = ('name', 'state', 'picking_type_id', 'partner_id', 'date_done', 'scheduled_date', 'origin', 'note', 'carrier_id', 'create_date')
 
     def _reasons(self):
@@ -36,7 +36,7 @@ class PickingWorker(models.AbstractModel):
             if unit['qty_done']:
                 moves[ref(unit['move_id'])]['units'].append([ref(unit['lot_id']), unit['qty_done']])
         for row in wanted:
-            row['lines'] = [line for line in row['lines'] if line['state'] == 'done' and {line['from'], line['to']} & set(OUTSIDE)]
+            row['lines'] = [line for line in row['lines'] if line['state'] == 'done' and {line['from'], line['to']} & set(OUTSIDE) and (sum(unit[1] for unit in line['units']) or line['product_uom_qty']) > 0]
         return rows
 
     def _shape(self, part, rows):
@@ -172,7 +172,7 @@ class InvoiceWorker(models.AbstractModel):
     _name = 'clickerp.migration.invoice'
     _inherit = 'clickerp.migration.trade'
     _description = 'Migrasi Faktur'
-    _title, _model, _waits = 'Faktur, tagihan, dan retur', 'account.move', True
+    _title, _model, _waits = 'Faktur, tagihan, dan retur', 'account.move', 'orders'
     _heads = ('name', 'move_type', 'state', 'payment_state', 'partner_id', 'currency_id', 'invoice_date', 'date', 'invoice_date_due', 'ref', 'payment_reference', 'invoice_origin', 'invoice_user_id', 'narration', 'amount_total', 'amount_untaxed', 'amount_residual',
               'reversed_entry_id', 'create_date')
 
