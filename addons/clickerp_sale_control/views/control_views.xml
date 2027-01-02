@@ -37,7 +37,7 @@
                             <field name="price_expiry" string="Berhenti dijual saat habis" widget="boolean_toggle" readonly="not can_edit_standard"/>
                             <field name="price_days" readonly="not can_edit_standard"/>
                         </group>
-                        <div colspan="2" class="text-muted">Tanggalnya ada di produk. Perpanjang banyak sekaligus: pilih produknya di daftar, lalu Tindakan ▸ Perpanjang Masa Berlaku Harga.</div>
+                        <div colspan="2"><button name="%(clickerp_sale_control.action_products_expired)d" type="action" string="Produk yang Harganya Lewat Masa Berlaku" class="btn-link px-0"/></div>
                     </group>
                     <group string="Kode Pelanggan" name="customer_code">
                         <group>

@@ -1,6 +1,7 @@
 import { expect, test } from "@odoo/hoot";
 import { animationFrame, queryAllTexts } from "@odoo/hoot-dom";
 import { MigrationStart } from "@clickerp_migration/start";
+import { CountSheet } from "@clickerp_migration/count";
 import { ConfirmationDesk } from "@clickerp_migration/desk";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
 import { contains, mountWithCleanup, onRpc } from "@web/../tests/web_test_helpers";
@@ -135,4 +136,56 @@ test("meja konfirmasi: yang dilewati pindah ke belakang, dan bisa diteruskan", a
     await animationFrame();
     expect.verifySteps([[[1], 9]]);
     expect(".ck-state").toHaveText(/Tidak ada yang perlu/);
+});
+
+const barang = (id, lain) => ({ id, product: "Refraktometer", brand: "Kvartal", code: "", serial: "2301-A", numbered: true, place: "PSL/Stok", expected: 1, counted: false, qty: 0, who: "", ready: true, ...lain });
+const lembar = (rows, lain) => ({ rows, busy: false, posted: {}, can_post: true, ...lain });
+
+test("lembar hitung: nomor seri yang dipindai langsung dicatat ada, yang tidak dikenal tidak diam-diam diterima", async () => {
+    onRpc("clickerp.migration.count", "sheet", () => lembar([barang(1), barang(2, { serial: "2301-B" })]));
+    onRpc("clickerp.migration.count", "count", ({ args }) => {
+        expect.step(args);
+        return barang(args[0], { serial: args[0] === 1 ? "2301-A" : "2301-B", counted: true, qty: args[1], who: "Bayu" });
+    });
+    await buka(null, CountSheet);
+    await contains(".mg-find input[type=search]").edit("2301b", { confirm: "enter" });
+    await animationFrame();
+    expect.verifySteps([[2, 1]]);
+    expect(".mg-count li").toHaveCount(1);
+    expect(".mg-told-good").toHaveCount(1);
+    await contains(".mg-find input[type=search]").edit("9999", { confirm: "enter" });
+    await animationFrame();
+    expect.verifySteps([]);
+    expect(".mg-told-bad").toHaveCount(1);
+    expect("button:contains(Pasang stok awal)").toHaveCount(0);
+});
+
+test("lembar hitung: dipasang setelah semuanya dihitung, dengan konfirmasi, dan hanya oleh yang berhak", async () => {
+    const tali = barang(3, { product: "Tali Ukur", serial: "", numbered: false, expected: 12 });
+    onRpc("clickerp.migration.count", "sheet", () => lembar([tali]));
+    onRpc("clickerp.migration.count", "count", ({ args }) => ({ ...tali, counted: true, qty: args[1], who: "Bayu" }));
+    onRpc("clickerp.migration.count", "post", () => {
+        expect.step("pasang");
+        return lembar([tali], { posted: { by: "Maya", at: "2027-01-02", rows: 1, units: 11 } });
+    });
+    await buka(null, CountSheet);
+    await contains(".mg-qty input").edit("11");
+    await animationFrame();
+    await animationFrame();
+    expect(".mg-score").toHaveText(/1 berbeda dari sistem lama/);
+    await contains("button:contains(Pasang stok awal…)").click();
+    expect.verifySteps([]);
+    await contains("button:contains(Ya, pasang stok awal)").click();
+    await animationFrame();
+    expect.verifySteps(["pasang"]);
+    expect(".ck-state p:first").toHaveText(/Stok awal sudah dipasang oleh Maya: 11 barang/);
+});
+
+test("meja konfirmasi: produk ditanyakan dengan kata-katanya sendiri", async () => {
+    const isi = (id, price) => ({ id, name: "Refraktometer", code: "", price, sold: 2, bought: 0, offered: 3, off: id === 11, same: true });
+    onRpc("clickerp.migration.question", "desk", () => ({ waiting: [{ id: 4, kind: "product", rows: [isi(10, 1000), isi(11, 900)], same: ["Kvartal"], state: "open", answer: [], who: "Maya", passed_by: "", by: "", area: "Penjualan" }], answered: [], total: 1, done: 0, people: [] }));
+    await buka(null, ConfirmationDesk);
+    expect(".mg-panel h2").toHaveText("Apakah ini barang yang sama?");
+    expect(".mg-panel p:first").toHaveText(/bernama sama dan bermerek Kvartal/);
+    expect(".mg-twins li:last").toHaveText(/900.*sudah diarsipkan/s);
 });

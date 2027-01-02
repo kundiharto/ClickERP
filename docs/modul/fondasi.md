@@ -117,7 +117,7 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 | 3. Perusahaan | Identitasnya dibandingkan. Anda mencentang yang dipakai |
 | 4. Pengguna | Peran diusulkan dari pekerjaan setahun terakhir, bukan dari hak lamanya. Anda mengesahkan |
 | 5. Aturan dasar | Pilihan yang sulit diganti setelah ada data, disahkan dulu |
-| 6. Ambil data | Pelanggan, vendor, dan riwayat pergantian sales diambil di belakang layar |
+| 6. Ambil data | Pelanggan, vendor, riwayat sales, produk, harga pemasok, gudang, dan nomor seri diambil di belakang layar. Stoknya menjadi Lembar Hitung |
 
 - **Sistem lama hanya dibaca.** Alatnya tidak punya perintah untuk menulis ke sana.
 - **Aman diulang.** Setiap data mengingat asalnya, jadi **Ambil perubahan terbaru** memperbarui dan tidak menggandakan. Isian yang sudah diubah orang di ClickERP tidak ditimpa.
@@ -130,9 +130,21 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 
 **Meja Konfirmasi** menampung hal yang tidak bisa dipastikan sistem, misalnya dua perusahaan yang memakai email yang sama. Pertanyaannya dikirim ke sales yang melayaninya, atau ke penjawab cadangan bila orangnya sudah tidak bekerja. Satu layar berisi satu pertanyaan, beserta bukti dan usulan jawabannya. Yang tidak tahu bisa meneruskannya ke rekan. Menunya hanya tampil bagi yang punya pertanyaan.
 
+**Produk disalin apa adanya,** termasuk tanda bisa dijual, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
+
+**Lembar Hitung Stok** berisi barang yang tercatat di gudang sistem lama. Tidak ada yang menjadi stok sebelum dihitung orang:
+
+1. Petugas gudang membuka **Lembar Hitung Stok**, lalu memindai nomor seri atau mengetik nama barangnya.
+2. Barang bernomor seri dijawab **Ada** atau **Tidak ada**. Selebihnya diisi jumlahnya.
+3. Setelah semua baris terisi, Manajer Gudang menekan **Pasang stok awal**.
+
+Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi. Setelah dipasang, stok lama tidak diambil lagi. Barang yang ditemukan tetapi tidak ada di daftar ditambahkan di **Inventaris Fisik**.
+
 **Batasan saat ini**
 
-- Yang diambil baru perusahaan, pengguna, pelanggan, vendor, dan riwayat salesnya. Produk, stok, dan transaksi menyusul.
+- Pesanan, pembelian, faktur, kiriman, dan garansi lama menyusul.
+- Brosur PDF, berkas di atas 20 MB, dan lampiran penawaran pemasok tidak dibawa.
+- Varian produk menjadi produk sendiri-sendiri.
 - Alamat pribadi karyawan dan rekening bank mitra tidak dibawa.
 - Hanya untuk database yang belum punya transaksi.
 

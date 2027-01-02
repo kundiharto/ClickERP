@@ -359,6 +359,23 @@ Tombol **Batal** menyebut uang yang sudah diterima, lalu sales memilih: dikembal
 - Tagihan pekerjaan lapangan yang sudah selesai, bagian paket, hadiah promo, dan ongkos kirim tidak diperiksa.
 - Daftar penyetuju berlaku di semua perusahaan yang dapat dibuka orang itu.
 
+### Masa berlaku harga
+
+Setiap produk boleh punya tanggal **Harga Berlaku Sampai**. Kosong berarti tidak dibatasi.
+
+**Memperpanjang banyak produk sekaligus**
+
+1. Buka **Kendali Penjualan**, lalu klik **Produk yang Harganya Lewat Masa Berlaku**. Saringan yang sama ada di daftar Produk.
+2. Saring merek atau pemasoknya, lalu centang produknya.
+3. Pilih **Perpanjang Masa Berlaku Harga** di menu tindakan, periksa tanggalnya, lalu klik **Perpanjang**.
+
+Yang tadinya berhenti dijual langsung bisa ditawarkan lagi. Harga jualnya tidak berubah, jadi sesuaikan dulu bila modalnya naik. Produk yang diarsipkan, diblokir, atau masih ditinjau dilewati. Satu produk bisa diperpanjang dari formulirnya.
+
+- **Berhenti dijual saat habis** di **Kendali Penjualan** membuat produk tidak bisa ditawarkan begitu tanggalnya lewat. Bawaannya mati: hanya ditandai.
+- **Lama Perpanjangan** mengisi usulan tanggalnya, bawaannya 90 hari.
+- **Harga Terendah** di produk menjadi batas harga penawaran selama batas dari biayanya belum bisa dihitung. Di bawah itu perlu persetujuan.
+- Yang boleh memperpanjang: Manajer Penjualan dan Admin Produk.
+
 ## Termin Bertahap
 
 `clickerp_payment_stage` — Pembayaran mengikuti kejadian di pesanan, misalnya 50% saat dikonfirmasi dan 50% saat barang siap.

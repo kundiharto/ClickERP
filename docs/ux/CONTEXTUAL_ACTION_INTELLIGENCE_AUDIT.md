@@ -6,8 +6,8 @@ Dibuat oleh `scripts/check_action_explanations.py --audit` dari katalog `action_
 
 | | Sebelum | Sesudah |
 |---|---:|---:|
-| Tindakan yang punya penjelasan | 53 | 1172 |
-| Tindakan yang ditanyakan lebih dulu | 145 | 266 |
+| Tindakan yang punya penjelasan | 53 | 1175 |
+| Tindakan yang ditanyakan lebih dulu | 145 | 267 |
 | … di antaranya hanya pada keadaan tertentu | 0 | 21 |
 | … di antaranya menyebut angka dokumennya | 0 | 124 |
 
@@ -17,8 +17,8 @@ Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada 
 |---|---|---:|
 | Kritis | Tidak bisa dibatalkan. Dialognya menaruh fokus di “Batal”; untuk banyak data harus dicentang dulu. | 35 |
 | Tinggi | Berdampak ke stok, uang, pesan keluar, atau orang lain. Ditanyakan lebih dulu. | 275 |
-| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 797 |
-| Rendah | Membuka, mencari, atau menyiapkan. Dijelaskan bila namanya kurang jelas. | 65 |
+| Sedang | Mengubah data, tetapi mudah dikoreksi. Dijelaskan saat ditunjuk. | 798 |
+| Rendah | Membuka, mencari, atau menyiapkan. Dijelaskan bila namanya kurang jelas. | 67 |
 
 Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: jumlah datanya, data lain yang ikut terhapus, dan apakah bisa dikembalikan.
 
@@ -1874,6 +1874,7 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 |---|---|---|---|---|
 | [Tolak Diskon / Tolak Syarat Khusus · `clickerp.approval.request` `action_pair_reject`](../../addons/clickerp_sale_control/views/joint_request_views.xml) | Sedang | Menolak pengajuan yang diajukan bersama ini, yaitu diskon atau syarat khususnya. | Sales dapat mengajukannya lagi. | tooltip |
 | [Boleh Dikirim · `clickerp.delivery.without.dp` `action_confirm`](../../addons/clickerp_sale_control/views/down_payment_views.xml) | Sedang | Melepas penahan pengiriman walau pembayaran pelanggan belum diterima. | Alasannya dicatat di pengiriman dan pesanan. Barang belum keluar; pengirimannya tetap divalidasi sendiri. Penahannya tidak bisa dipasang lagi dari sini. | tooltip |
+| [Perpanjang · `clickerp.price.extend` `action_apply`](../../addons/clickerp_sale_control/views/product_views.xml) | Sedang | Memperpanjang masa berlaku harga semua produk yang dipilih. | Produknya bisa ditawarkan lagi sampai tanggal itu. Harga jualnya tidak berubah. Ganti tanggalnya, atau matikan “Penjualan” di produknya. | dialog konfirmasi: “Ya, Perpanjang” |
 | [Pesan Sekarang · `clickerp.purchase.without.dp` `action_confirm`](../../addons/clickerp_sale_control/views/down_payment_views.xml) | Sedang | Mengonfirmasi pesanan pembelian tanpa menunggu uang muka pelanggan. | Alasan dan nama Anda dicatat di pesanan. Klik “Batal” di pesanan pembelian selama syarat pembatalannya masih terpenuhi. | tooltip |
 | [Tolak Syarat Khusus / Tolak Diskon · `clickerp.quotation.discount` `action_pair_reject`](../../addons/clickerp_sale_control/views/joint_request_views.xml) | Sedang | Menolak pengajuan yang diajukan bersama ini, yaitu diskon atau syarat khususnya. | Sales dapat mengajukannya lagi. | tooltip |
 | [Batalkan Pesanan · `clickerp.sale.cancel.dp` `action_confirm`](../../addons/clickerp_sale_control/views/down_payment_views.xml) | Sedang | Membatalkan pesanan yang sudah ditagih dan mencatat nasib uang mukanya. | Di pesanan batal, klik “Tetapkan jadi Penawaran” untuk memulai lagi. | tooltip |
@@ -1881,6 +1882,8 @@ Hapus dan Arsipkan di semua daftar dan formulir juga memakai dialog yang sama: j
 | [`clickerp.sale.exception` `action_pair_reject`](../../addons/clickerp_sale_control/action_info.py) | Sedang | Menolak pengajuan yang diajukan bersama ini, yaitu diskon atau syarat khususnya. | Sales dapat mengajukannya lagi. | tooltip |
 | [Tolak · `clickerp.sale.exception` `action_reject`](../../addons/clickerp_sale_control/views/exception_views.xml) | Sedang | Menolak syarat khusus yang diajukan. | Pemohon diberi tahu beserta alasannya. Sales dapat mengajukan persetujuan baru. | tooltip |
 | [Ajukan · `clickerp.sale.exception.wizard` `action_submit`](../../addons/clickerp_sale_control/views/exception_views.xml) | Sedang | Mengirim permintaan persetujuan syarat khusus ke penyetuju. | Selama menunggu, buka pengajuannya lalu klik “Tarik Pengajuan”. | tooltip |
+| [`product.product` `action_extend_price`](../../addons/clickerp_sale_control/action_info.py) | Rendah | Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya. | Tidak mengubah data lain. | tooltip |
+| [Perpanjang · `product.template` `action_extend_price`](../../addons/clickerp_sale_control/views/product_views.xml) | Rendah | Membuka pilihan tanggal untuk memperpanjang masa berlaku harganya. | Tidak mengubah data lain. | tooltip |
 | [Buat Nota Kredit · `sale.order` `action_dp_credit_note`](../../addons/clickerp_sale_control/views/down_payment_views.xml) | Sedang | Membuat nota kredit draf untuk faktur terbit dari pesanan yang batal, lalu membukanya. | Nota kredit yang sudah ada hanya dibuka lagi. Selama masih draf, nota kreditnya bisa dibatalkan di halaman nota. | tooltip |
 
 ### clickerp_sales_allocation

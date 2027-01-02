@@ -124,7 +124,7 @@
   "clickerp_website_crm"
  ],
  "summary": {
-  "converted": 244,
+  "converted": 243,
   "no_target_gap": 10,
   "already_clickable": 5
  },
@@ -1596,19 +1596,6 @@
    "target_action_xmlid_or_route": "base.action_ir_mail_server_list",
    "prefilter_context": "",
    "required_group_or_perm": "base.group_no_one",
-   "rbac_fallback_needed": true,
-   "status": "converted"
-  },
-  {
-   "module": "clickerp_migration",
-   "file": "addons/clickerp_migration/models/question.py",
-   "line": 114,
-   "surface_type": "UserError",
-   "current_text": "Datanya sudah masuk, jadi jawabannya tidak bisa diubah lagi. Dua kontak yang sama bisa digabungkan dari daftar duplikat.",
-   "target_menu_label": "Kontak ▸ Kebersihan Duplikat ▸ Kandidat Duplikat",
-   "target_action_xmlid_or_route": "clickerp_partner_dedupe.action_candidates",
-   "prefilter_context": "",
-   "required_group_or_perm": "clickerp_partner_dedupe.group_partner_dedupe_manager",
    "rbac_fallback_needed": true,
    "status": "converted"
   },
