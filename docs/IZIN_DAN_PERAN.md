@@ -217,6 +217,11 @@ Mencabut peran mencabut seluruh paketnya (diuji). Pengguna yang butuh hak tambah
 - **Berkas profil** hanya dimuat, disimpan, dan dibuang administrator. Menerapkan satu bagian memerlukan hak tulis atas datanya, dan penulisannya memakai hak orang itu. Administrator teknis tanpa hak akuntansi, misalnya, tidak bisa menerapkan termin; layarnya menyebut bagian mana yang menunggu orang lain.
 - **Riwayat penerapan** (siapa, kapan, nilai sebelumnya) hanya terbaca administrator dan tidak bisa diubah dari layar.
 
+**Harga dan bukti pemasok** (`clickerp_order_supply`):
+
+- **Staf Pembelian** boleh menambah, mengubah, dan menghapus harga pemasok. Sebelumnya hanya Manajer Pembelian dan Admin Produk.
+- **Ongkir, bukti penawaran, dan catatannya** mengikuti hak melihat harga beli. Berkas buktinya juga tertutup bila alamatnya dibuka langsung.
+
 **Migrasi Pintar** (`clickerp_migration`):
 
 - **Seluruh pemandunya hanya untuk administrator.** Server menolak yang lain, juga bila dipanggil langsung.

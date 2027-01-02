@@ -240,6 +240,30 @@ Alat itu mencadangkan dulu, memperbarui hanya modul yang versinya tertinggal, la
 
 Inti ERP adalah Odoo 20.0 Community dan tidak disunting langsung; semua perubahan ClickERP ada di `addons/` dan `brand-assets/`. Commit-nya dikunci agar hasil pemasangan selalu sama. **Jangan jalankan `git submodule update --remote`.** Naikkan versinya dengan sengaja, lalu jalankan regresi penuh sebelum menggabungkannya.
 
+## Memakai alamat web sendiri
+
+Arahkan semua jalur ke ClickERP yang sama, termasuk `/websocket` untuk pemberitahuan langsung. Contoh untuk nginx:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8069;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_read_timeout 720s;
+    client_max_body_size 64m;
+}
+location /websocket {
+    proxy_pass http://127.0.0.1:8069;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+}
+```
+
+**Selalu muncul “Sesi Kadaluwarsa” sesaat setelah masuk?** Biasanya `/websocket` diarahkan ke aplikasi lain di server yang sama, misalnya lewat port 8072. Aplikasi itu menimpa sesi ClickERP. Samakan tujuannya dengan `location /`.
+
 ## Menuju produksi
 
 Siapkan konfigurasi tersendiri: proxy HTTPS, tempat kedua untuk cadangan, dan server tanpa mode `--dev`.

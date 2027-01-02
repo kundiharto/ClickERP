@@ -135,6 +135,8 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 
 **Produk disalin apa adanya,** termasuk tanda bisa dijual, tanda bisa dibeli, masa berlaku harga, harga terendah, merek, foto, dan garansinya. Yang harganya lewat masa berlaku tetap tidak bisa ditawarkan sampai [diperpanjang](penjualan-layanan.md#masa-berlaku-harga).
 
+**Harga pemasok** ikut beserta ongkir, kurir, alamat asal, garansi, dan bukti penawarannya, termasuk gambar yang ditempel di uraiannya. Ongkir di atas 5.000 pada harga bermata uang asing dianggap rupiah. [Cara memakainya](penjualan-layanan.md#harga-dan-bukti-pemasok).
+
 **Lembar Hitung Stok** berisi barang yang tercatat di gudang sistem lama. Tidak ada yang menjadi stok sebelum dihitung orang:
 
 1. Petugas gudang membuka **Lembar Hitung Stok**, lalu memindai nomor seri atau mengetik nama barangnya.

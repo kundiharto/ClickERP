@@ -482,6 +482,28 @@ Ekspedisi yang disetujui pelanggan tampil di pengiriman dan surat jalan. Gudang 
 - Belum dicoba dengan nomor WhatsApp dan server email sungguhan.
 - Pesanan yang dikonfirmasi sistem, misalnya dari langganan atau toko online, tidak ditahan.
 
+## Harga dan Bukti Pemasok
+
+**Letak:** Produk ▸ tab Pembelian · Pembelian ▸ Konfigurasi ▸ Daftar Harga Vendor
+
+Klik satu baris vendor untuk membuka seluruh dasar pembeliannya, yang biasanya menjadi patokan harga jual:
+
+| Tab | Isi |
+|---|---|
+| Atas | Nama dan kode barang di pemasok, harga, jumlah, masa berlaku, dan keadaannya |
+| **Pengiriman** | Ongkos kirim beserta mata uangnya sendiri, kurir, lama kirim, serta negara dan alamat asal |
+| **Garansi** | Garansi servis dan garansi ganti baru dari pemasok |
+| **Bukti Penawaran** | Tangkapan layar, PDF, atau Excel dari pemasok, dan catatannya |
+| **Riwayat Pembelian** | Sampai 15 pembelian terakhir barang itu dari pemasok yang sama |
+
+- **Menambah bukti:** buka tab Bukti Penawaran, lalu tempel tangkapan layarnya dengan Ctrl+V. Berkas bisa dipilih atau diseret. Paling besar 25 MB per berkas.
+- **Keadaan** terisi sendiri dari tanggalnya: Berlaku, Segera berakhir (30 hari lagi), atau Lewat.
+- **Harga dari Kutipan Pemasok** ditandai. Harga, jumlah, dan masa berlakunya diubah di kutipannya; ongkir, garansi, dan bukti tambahannya bisa dilengkapi di sini.
+- **Siapa yang melihat:** harga, ongkir, bukti, dan catatannya hanya untuk yang berhak melihat harga beli. Sales hanya melihat bahwa buktinya ada.
+- **Siapa yang mengubah:** Pembelian dan Admin Produk. Perubahan harganya tercatat di Log Perubahan.
+
+**Batasan:** ongkir belum ikut dihitung ke modal pada rekomendasi harga jual.
+
 ## Pasokan Pesanan
 
 `clickerp_order_supply` — Status tiap barang di pesanan pelanggan, PO yang dibuat langsung dari kebutuhannya, dan packing list yang memuat beberapa PO.

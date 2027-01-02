@@ -2,7 +2,7 @@
 .o_supplier_evidence {
     padding: 12px; border: 1px dashed transparent; border-radius: 8px;
     &.o_dragging { border-color: $o-action; background: rgba($o-action, .06); }
-    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+    ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
     li { position: relative; border: 1px solid $border-color; border-radius: 8px; overflow: hidden; background: $o-view-background-color; }
     .o_evidence_open { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start;
         img { width: 100%; height: 160px; object-fit: contain; background: #fff; } }
