@@ -73,11 +73,14 @@ def partner(number, name, **kw):
             'city': False, 'country_id': False, 'state_id': False, 'customer_rank': 0, 'supplier_rank': 0, 'image_1920': False, 'create_uid': [7, 'Dimas'], **kw}
 
 
+PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+
+
 def product(number, name, **kw):
     return {'id': number, 'name': name, 'default_code': False, 'barcode': False, 'detailed_type': 'product', 'categ_id': [2, 'Saleable'], 'uom_id': [1, 'Units'], 'list_price': 1000.0, 'minimum_price': 800.0, 'standard_price': 500.0,
             'brand_id': [5, 'Kvartal'], 'description': '<p><br></p>', 'description_sale': 'Alat uji', 'description_purchase': False, 'sale_line_warn_msg': False, 'purchase_line_warn_msg': False, 'tag_ids': [9], 'moq': 1,
             'weight': 1.5, 'volume': 0.0, 'sale_delay': 30.0, 'sale_ok': False, 'purchase_ok': True, 'active': True, 'validity_date': '2026-03-31', 'tracking': 'serial', 'under_warranty': True,
-            'warranty_period': 12, 'warranty_period_type': 'months', 'taxes_id': [1], 'supplier_taxes_id': [2], 'product_tmpl_id': [number + 1000, name], 'product_template_attribute_value_ids': [], 'image_1920': False,
+            'warranty_period': 12, 'warranty_period_type': 'months', 'taxes_id': [1], 'supplier_taxes_id': [2], 'product_tmpl_id': [number + 1000, name], 'product_template_attribute_value_ids': [], 'image_1920': PIXEL if number == 100 else False, 'product_tmpl_id.image_1920': number == 100,
             'create_date': '2022-03-04 05:06:07', 'create_uid': [7, 'Dimas'], 'write_date': '2026-01-01 00:00:00', 'product_tmpl_id.write_date': '2026-01-01 00:00:00', **kw}
 
 

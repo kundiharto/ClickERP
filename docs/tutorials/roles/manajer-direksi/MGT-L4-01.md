@@ -23,7 +23,7 @@ required_permissions: [clickerp_sale_control.group_terms_approver, sales_team.gr
 visibility: management_only
 status: verified
 sandbox_anchor: "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya."
-last_verified_at: "2026-12-29"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 6
 automation_potential: partial

@@ -27,7 +27,7 @@ required_permissions: [mass_mailing.group_mass_mailing_user]
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Milis pelanggan yang sudah ada, dan surat yang pernah dikirim."
-last_verified_at: "2027-01-01"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 8
 automation_potential: none

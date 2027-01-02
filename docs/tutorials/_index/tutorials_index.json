@@ -1444,7 +1444,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun yang berisi satu barang bertuliskan Ready dan satu barang bertuliskan Indent di kolom Stock Status.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Order"
@@ -1522,7 +1522,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -1599,7 +1599,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Produk di data latihan belum punya minimum pesanan. Minta Manajer Pembelian & Gudang mengisi Minimum Pesanan di satu produk untuk mencobanya.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -2212,7 +2212,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pesanan yang stoknya belum cukup dan produknya sedang dipesan ke pemasok.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Order",
     "Insights ▸ Rekomendasi",
@@ -7869,7 +7869,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Pengiriman berstatus Selesai. Lihat tombol Retur di atasnya, tanpa mengkliknya.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman"
    ],
@@ -10400,7 +10400,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Milis pelanggan yang sudah ada, dan surat yang pernah dikirim.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Email Marketing ▸ Surat",
     "Email Marketing ▸ Penerima ▸ Milis",
@@ -10487,7 +10487,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Beranda dan Hubungi Kami.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Website ▸ Situs ▸ Beranda",
     "Website ▸ Situs ▸ Konten ▸ Halaman"
@@ -14996,7 +14996,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Halaman Kendali Penjualan sudah berisi termin standar dan penyetujunya.",
-   "last_verified_at": "2026-12-29",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus"
@@ -16252,7 +16252,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penawaran dengan satu barang bertanda Ready dan satu bertanda Indent, untuk pelanggan yang meminta tempo lebih panjang dari biasanya.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Penawaran",
     "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -16554,7 +16554,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Order pembelian dalam dolar yang belum diterima, dan pesanan pelanggan yang menunggu barangnya.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Pembelian ▸ Order ▸ Order Pembelian",
     "Inventaris ▸ Operasi ▸ Transfer ▸ Penerimaan",
@@ -17306,7 +17306,7 @@
    "review_state": "current",
    "review_reasons": [],
    "sandbox_anchor": "Penjualan ▸ Order ▸ Alat Pelanggan, setelah jarak kalibrasi kategorinya diatur. Produk jasa kalibrasi sudah ada di daftar produk.",
-   "last_verified_at": "2027-01-01",
+   "last_verified_at": "2027-01-02",
    "menu_paths": [
     "Penjualan ▸ Order ▸ Alat Pelanggan",
     "Penjualan ▸ Order ▸ Penawaran",

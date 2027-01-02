@@ -23,7 +23,7 @@ required_permissions: [sales_team.group_sale_salesman, clickerp_sale_control.gro
 visibility: role_restricted
 status: verified
 sandbox_anchor: "Penawaran draf mana pun milik Anda. Ubah termin pembayarannya menjadi 30 hari untuk melihat peringatannya, lalu kembalikan."
-last_verified_at: "2027-01-01"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 5
 automation_potential: partial

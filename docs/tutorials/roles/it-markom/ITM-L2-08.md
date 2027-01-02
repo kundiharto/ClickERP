@@ -23,7 +23,7 @@ required_permissions: [base.group_system]
 visibility: admin_only
 status: verified
 sandbox_anchor: "Halaman Beranda dan Hubungi Kami."
-last_verified_at: "2027-01-01"
+last_verified_at: "2027-01-02"
 friction_level: smooth
 current_step_count: 7
 automation_potential: none

@@ -75,6 +75,7 @@ class TestProducts(MigrationCase):
         self.assertEqual((zx.sale_moq, tali.sale_moq, tali.quote_warranty_months, tali.taxes_id.filtered(lambda tax: tax.company_id == self.company).ids), (0, 5, 0, []))
         self.assertFalse(zx.description)
         self.assertEqual(str(zx.create_date)[:10], '2022-03-04')
+        self.assertEqual((bool(zx.image_1920), bool(tali.image_1920)), (True, False))
         self.assertEqual((usang.active, usang.name), (False, 'Alat Usang (Merah)'))
         row = self.report(mine, 'product')
         self.assertEqual((row['total'], row['loaded'], row['failed'], row['settled']), (4, 4, 0, True), row)

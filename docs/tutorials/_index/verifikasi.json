@@ -1066,7 +1066,7 @@
   }
  },
  "E2E-L3-01": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "account.menu_action_account_payments_receivable": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Pembayaran",
@@ -1346,7 +1346,7 @@
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "E2E-L3-02": {
@@ -1594,7 +1594,7 @@
   }
  },
  "E2E-L3-03": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "account.menu_action_move_in_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Vendor ▸ Tagihan",
@@ -1813,7 +1813,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "E2E-L3-04": {
@@ -2793,7 +2793,7 @@
   }
  },
  "E2E-L4-02": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "account.menu_action_move_out_invoice_type": {
     "menu_path": "Keuangan & Akuntansi ▸ Pelanggan ▸ Faktur",
@@ -2978,7 +2978,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "833e1a25d659a949",
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "FIN-L1-01": {
@@ -5661,7 +5661,7 @@
   }
  },
  "GDG-L3-04": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "stock.out_picking": {
     "menu_path": "Inventaris ▸ Operasi ▸ Transfer ▸ Pengiriman",
@@ -5684,7 +5684,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "GDG-L3-05": {
@@ -8268,7 +8268,7 @@
   },
   "files": {
    "addons/clickerp_roles/views/settings_menu.xml": "4fc47008aa3e0da1",
-   "docs/IZIN_DAN_PERAN.md": "24fcf586de24cbda"
+   "docs/IZIN_DAN_PERAN.md": "0e179b1664376e24"
   }
  },
  "ITM-L1-03": {
@@ -9226,7 +9226,7 @@
   },
   "files": {
    "addons/clickerp_roles/security/roles.xml": "55b9cd5b61df3653",
-   "docs/IZIN_DAN_PERAN.md": "24fcf586de24cbda"
+   "docs/IZIN_DAN_PERAN.md": "0e179b1664376e24"
   }
  },
  "ITM-L2-04": {
@@ -9563,7 +9563,7 @@
   }
  },
  "ITM-L2-07": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "mass_mailing.mailing_menu_report_mailing": {
     "menu_path": "Email Marketing ▸ Laporan ▸ Analisis Mailing",
@@ -9630,11 +9630,11 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "ITM-L2-08": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "website.custom_menu_edit_menu": {
     "menu_path": "Website ▸ Situs ▸ Halaman ini ▸ Menu Edit",
@@ -9869,7 +9869,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "ITM-L2-09": {
@@ -11506,7 +11506,7 @@
   }
  },
  "MGT-L4-01": {
-  "verified_at": "2026-12-29",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_roles.menu_clickerp_settings_sale_control": {
     "menu_path": "Pengaturan ▸ ClickERP ▸ Kendali Penjualan",
@@ -11561,7 +11561,7 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "3e75513d66b38f2e",
+   "addons/clickerp_sale_control/models/control.py": "ab98243c8b288d6a",
    "addons/clickerp_sale_control/models/partner.py": "87f3c019dbbab4bf"
   }
  },
@@ -14805,7 +14805,7 @@
   }
  },
  "SLB-L2-01": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "sale.menu_sale_order": {
     "menu_path": "Penjualan ▸ Order ▸ Order",
@@ -14905,12 +14905,12 @@
    }
   },
   "files": {
-   "addons/clickerp_quotation/models/sale_order.py": "078555b4ecb377d3",
+   "addons/clickerp_quotation/models/sale_order.py": "6bf46dfe1eca5a94",
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2"
   }
  },
  "SLB-L2-02": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -14986,13 +14986,13 @@
    }
   },
   "files": {
-   "addons/clickerp_sale_control/models/control.py": "3e75513d66b38f2e",
+   "addons/clickerp_sale_control/models/control.py": "ab98243c8b288d6a",
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
    "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
  "SLB-L2-03": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_sale_control.menu_exception": {
     "menu_path": "Penjualan ▸ Order ▸ Pengajuan Syarat Khusus",
@@ -15069,7 +15069,7 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
-   "addons/clickerp_sale_control/models/product.py": "3c115b8864f52684",
+   "addons/clickerp_sale_control/models/product.py": "b169704f06c42955",
    "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
@@ -15537,7 +15537,7 @@
   }
  },
  "SLB-L3-03": {
-  "verified_at": "2027-01-01",
+  "verified_at": "2027-01-02",
   "screens": {
    "clickerp_insights.menu_inbox": {
     "menu_path": "Insights ▸ Rekomendasi",
@@ -15670,7 +15670,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "3ad3f73ddc248ed5"
+   "docs/modul/penjualan-layanan.md": "40a4cc4173923577"
   }
  },
  "SLB-L3-04": {

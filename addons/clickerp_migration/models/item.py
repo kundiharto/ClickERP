@@ -176,6 +176,7 @@ class MigrationWorker(models.AbstractModel):
     _description = 'Pengolah Data Migrasi'
     _title, _model, _wanted = '', '', ()
     _picture = ''       # isian gambarnya di kedua sistem
+    _picture_at = ''    # tempat gambarnya tersimpan di sana, bila isiannya hanya meminjam
     _after = {}         # {kolom rujukan: jenis data yang harus masuk lebih dulu}
 
     def _reasons(self):
@@ -260,7 +261,7 @@ class MigrationWorker(models.AbstractModel):
 
     def _pictured(self, source):
         """Yang bergambar di sana; gambarnya sendiri diambil belakangan, sedikit demi sedikit."""
-        return {'pictured': [row['id'] for row in source.rows(self._model, [(self._picture, '!=', False)], ['write_date'])]}
+        return {'pictured': [row['id'] for row in source.rows(self._model, [(self._picture_at or self._picture, '!=', False)], ['write_date'])]}
 
     def _extra(self, part, source):
         if not self._picture:

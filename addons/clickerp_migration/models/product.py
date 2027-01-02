@@ -54,7 +54,7 @@ class ProductWorker(models.AbstractModel):
     _name = 'clickerp.migration.product'
     _inherit = 'clickerp.migration.worker'
     _description = 'Migrasi Produk'
-    _title, _model, _picture = 'Produk', 'product.product', 'image_1920'
+    _title, _model, _picture, _picture_at = 'Produk', 'product.product', 'image_1920', 'product_tmpl_id.image_1920'
 
     def _domain(self, part, source):
         since = ['|', ('write_date', '>=', part.synced_at), ('product_tmpl_id.write_date', '>=', part.synced_at)] if part.synced_at else []
