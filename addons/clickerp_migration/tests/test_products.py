@@ -30,7 +30,7 @@ class TestProducts(MigrationCase):
                 {'id': 1, 'name': [20, 'CV Kopi Sudut'], 'product_tmpl_id': [1100, 'x'], 'product_id': False, 'price': 50.0, 'currency_id': [3, 'THB'], 'discount': 10.0, 'discount_type': 'percent', 'min_qty': 2.0, 'delay': 42, 'product_code': 'ZX-1',
                  'product_name': False, 'date_start': False, 'date_end': '2026-12-31', 'sequence': 1, **when},
                 {'id': 2, 'name': [20, 'CV Kopi Sudut'], 'product_tmpl_id': [1101, 'x'], 'product_id': False, 'price': 1000.0, 'currency_id': [13, 'IDR'], 'discount': 250.0, 'discount_type': 'nominal', 'min_qty': 0.0, 'delay': 1, 'product_code': False,
-                 'product_name': False, 'date_start': False, 'date_end': False, 'sequence': 2, **when},
+                 'product_name': False, 'date_start': '2026-05-01', 'date_end': '2026-04-01', 'sequence': 2, **when},
                 {'id': 3, 'name': [30, 'Rumah Dimas'], 'product_tmpl_id': [1100, 'x'], 'product_id': False, 'price': 1.0, 'currency_id': [13, 'IDR'], 'discount': 0.0, 'discount_type': 'percent', 'min_qty': 0.0, 'delay': 1, 'product_code': False,
                  'product_name': False, 'date_start': False, 'date_end': False, 'sequence': 1, **when},
             ],
@@ -148,6 +148,7 @@ class TestProducts(MigrationCase):
         self.assertEqual((first.partner_id, first.product_tmpl_id, first.price, first.discount, first.currency_id.name, first.delay, first.min_qty, first.product_code),
                          (self.here(mine, 20), self.here(mine, 100, 'product').product_tmpl_id, 50.0, 10.0, 'THB', 42, 2.0, 'ZX-1'))
         self.assertEqual((second.price, second.discount), (750.0, 0.0), 'potongan nominal menjadi harga bersih')
+        self.assertEqual((second.date_start, str(second.date_end)), (False, '2026-04-01'), 'tanggal yang terbalik tidak menggagalkannya')
         rate = first.currency_id.rate_ids.filtered(lambda rate: rate.company_id == self.company)
         self.assertEqual((first.currency_id.active, str(rate.name), rate.rate), (True, '2026-01-01', 0.00002))
         row = self.report(mine, 'supplier')

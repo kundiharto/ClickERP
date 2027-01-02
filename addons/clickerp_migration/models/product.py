@@ -273,6 +273,8 @@ class SupplierWorker(models.AbstractModel):
             values = {'partner_id': partner, 'product_tmpl_id': product.product_tmpl_id.id, 'price': price, 'discount': discount, 'currency_id': currencies.get((old.get('currency_id') or [0, ''])[1]) or migration.company_id.currency_id.id,
                       'min_qty': old.get('min_qty') or 0.0, 'delay': old.get('delay') or 0, 'product_code': old.get('product_code') or False, 'product_name': old.get('product_name') or False,
                       'date_start': old.get('date_start') or False, 'date_end': old.get('date_end') or False, 'sequence': old.get('sequence') or 1, 'company_id': migration.company_id.id}
+            if values['date_start'] and values['date_end'] and values['date_start'] > values['date_end']:      # terbalik di sana; yang menentukan berlakunya tanggal akhirnya
+                values['date_start'] = False
             if line := Info.browse(item.res_id).exists():
                 item._settle(line, values)
             else:
