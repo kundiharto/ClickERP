@@ -145,7 +145,7 @@ Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi
 - **Tidak mengubah stok dan pembukuan.** Kiriman lama lewat lokasi riwayat. Faktur lama hanya untuk dilihat; keadaan bayarnya ikut tertulis, dan pelunasannya dicatat di sistem lama sampai saldonya dipindahkan.
 - **Tidak bisa diubah.** Pesanan dan pembelian lama yang sudah selesai tidak bisa dibuka, dibatalkan, atau dihapus. Gandakan bila pelanggannya memesan lagi.
 - **Retur tetap bisa** dari kiriman lama. Barangnya masuk ke gudang atau keluar dari gudang seperti biasa.
-- **Peluang yang lebih dari 12 bulan** diarsipkan tanpa dianggap kalah. Penawaran lama yang masa berlakunya lewat disaring dari daftar; lepas saringannya untuk melihat semuanya.
+- **Peluang yang lebih dari 12 bulan** diarsipkan tanpa dianggap kalah. Penawaran lama yang masa berlakunya lewat disaring dari daftar umum; lepas saringannya untuk melihat semuanya. Dari halaman pelanggan, semuanya langsung tampil.
 - **Brosur produk** masuk ke Pustaka Aset dengan keadaan disetujui, jadi ikut terlampir saat penawaran dikirim.
 - **Perbaikan** masuk beserta nomor seri dan catatan pekerjaannya. Yang belum selesai dilanjutkan di ClickERP.
 - **Nomor berikutnya** untuk kiriman dan order pembelian menyambung nomor lama.
