@@ -119,6 +119,7 @@ Di database baru, administrator langsung disambut halaman **Mulai memakai ClickE
 | 5. Aturan dasar | Pilihan yang sulit diganti setelah ada data, disahkan dulu |
 | 6. Ambil data | Pelanggan, vendor, riwayat sales, produk, harga pemasok, gudang, nomor seri, peluang, Inquiry, penawaran, pesanan, pembelian, kiriman, faktur, dan garansi diambil di belakang layar. Stoknya menjadi Lembar Hitung |
 
+- **Terapkan [profil perusahaan](#profil-perusahaan) lebih dulu** bila ada. Peran, nama gudang, dan format nomor yang sudah ditetapkan tidak ditimpa.
 - **Sistem lama hanya dibaca.** Alatnya tidak punya perintah untuk menulis ke sana.
 - **Aman diulang.** Setiap data mengingat asalnya, jadi **Ambil perubahan terbaru** memperbarui dan tidak menggandakan. Isian yang sudah diubah orang di ClickERP tidak ditimpa.
 - **Terputus di tengah?** Dilanjutkan dari titik terakhir.
@@ -148,7 +149,10 @@ Bila stok di sistem lama berubah setelah dihitung, baris itu minta dihitung lagi
 - **Peluang yang lebih dari 12 bulan** diarsipkan tanpa dianggap kalah. Penawaran lama yang masa berlakunya lewat disaring dari daftar umum; lepas saringannya untuk melihat semuanya. Dari halaman pelanggan, semuanya langsung tampil.
 - **Brosur produk** masuk ke Pustaka Aset dengan keadaan disetujui, jadi ikut terlampir saat penawaran dikirim.
 - **Perbaikan** masuk beserta nomor seri dan catatan pekerjaannya. Yang belum selesai dilanjutkan di ClickERP.
-- **Nomor berikutnya** untuk kiriman dan order pembelian menyambung nomor lama.
+- **Nomor berikutnya** untuk penawaran, kiriman, dan order pembelian menyambung nomor lama bila formatnya dipertahankan, juga yang memuat bulan dan tahun.
+- **Penawaran yang masih berlaku** diperlakukan sebagai sudah terkirim: pelanggan bisa langsung menyetujuinya, dan mengubahnya lewat revisi.
+- **Uang muka yang sudah ditagih di sistem lama** dipotong otomatis saat sisanya ditagih di ClickERP.
+- **Menggandakan dokumen lama** memakai pajak yang berlaku sekarang.
 
 **Pekerjaan yang belum selesai** ditanyakan di **Meja Konfirmasi** ke sales atau pembelinya:
 

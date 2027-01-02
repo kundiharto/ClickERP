@@ -374,6 +374,7 @@ Yang tadinya berhenti dijual langsung bisa ditawarkan lagi. Harga jualnya tidak 
 Barang yang **Pembelian**-nya tidak dicentang dianggap tidak bisa dibeli lagi. Bila stoknya juga habis, barang itu tidak ikut diperpanjang dan jumlahnya disebutkan. Centang **Ikutkan yang tidak bisa dibeli lagi** bila memang tetap ditawarkan. Saringan **Tidak Bisa Dibeli Lagi** ada di daftar Produk. Satu produk bisa diperpanjang dari formulirnya.
 
 - **Berhenti dijual saat habis** di **Kendali Penjualan** membuat produk tidak bisa ditawarkan begitu tanggalnya lewat. Bawaannya mati: hanya ditandai.
+- **Barang yang sudah berhenti dijual karena harganya lewat** tidak bisa dikirim atau dikonfirmasi dari draf, juga bila masuk lewat pesanan lama yang digandakan. Penawaran yang sudah terkirim tidak ditahan.
 - **Lama Perpanjangan** mengisi usulan tanggalnya, bawaannya 90 hari.
 - **Harga Terendah** di produk menjadi batas harga penawaran selama batas dari biayanya belum bisa dihitung. Di bawah itu perlu persetujuan.
 - Yang boleh memperpanjang: Manajer Penjualan dan Admin Produk.
@@ -505,7 +506,7 @@ Kolom **Pasokan** di pesanan menyebut keadaan setiap barang, misalnya "4 siap, 6
 **Cara memakai (Pembelian)**
 
 1. Buka **Kebutuhan Pesanan** dan centang barangnya.
-2. Klik **Buat Permintaan Pembelian**. Sistem membuat satu draf per pemasok, dan barang yang sama digabung menjadi satu baris. Barang tanpa pemasok ditanyakan dulu.
+2. Klik **Buat Permintaan Pembelian**. Sistem membuat satu draf per pemasok, dan barang yang sama digabung menjadi satu baris. Barang tanpa harga pemasok yang berlaku ditanyakan dulu; pemasok terakhirnya sudah terisi beserta harga terakhirnya.
 3. Periksa draf itu, lalu konfirmasi seperti biasa. Kolom **Untuk Pesanan** menyebut pesanan yang dilayani tiap barisnya.
 4. Pembagiannya perlu diubah? Klik **Atur Alokasi** di PO.
 5. Buka **Stok Sudah Ada** untuk pesanan yang masih menunggu PO, padahal stok lain sudah cukup. Klik **Ambil dari Stok** supaya bisa dikirim sekarang.

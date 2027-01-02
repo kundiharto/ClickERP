@@ -1342,11 +1342,11 @@
    }
   },
   "files": {
-   "addons/clickerp_order_supply/models/need.py": "d2dbb60b1bcdd67b",
+   "addons/clickerp_order_supply/models/need.py": "894ba25babe2f2f4",
    "addons/clickerp_quotation/models/stock_status.py": "eeac8e8ffbd9eac2",
    "addons/clickerp_sale_control/models/down_payment.py": "e70ccc51fdf9990f",
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "E2E-L3-02": {
@@ -1813,7 +1813,7 @@
    "addons/clickerp_currency_rate/__manifest__.py": "123234f725a9c19b",
    "addons/clickerp_insights/models/insight_rules.py": "5258958173da86fb",
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "E2E-L3-04": {
@@ -2978,7 +2978,7 @@
    "addons/clickerp_customer_calibration/models/my_work.py": "2790ebf36b4250dd",
    "addons/clickerp_customer_calibration/models/result.py": "5b5ad5345ad50c08",
    "addons/clickerp_customer_calibration/models/unit.py": "833e1a25d659a949",
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "FIN-L1-01": {
@@ -5684,7 +5684,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "GDG-L3-05": {
@@ -9630,7 +9630,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "ITM-L2-08": {
@@ -9869,7 +9869,7 @@
    }
   },
   "files": {
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "ITM-L2-09": {
@@ -15069,7 +15069,7 @@
   },
   "files": {
    "addons/clickerp_sale_control/models/exception.py": "2901fc00d6394419",
-   "addons/clickerp_sale_control/models/product.py": "1f8ebae3155882bb",
+   "addons/clickerp_sale_control/models/product.py": "fb94dd4bc73b58aa",
    "addons/clickerp_sale_control/models/sale_order.py": "8bdfccde5f9d29b6"
   }
  },
@@ -15670,7 +15670,7 @@
   },
   "files": {
    "addons/clickerp_roles/models/sale_supply.py": "5bf81c448a7b52eb",
-   "docs/modul/penjualan-layanan.md": "e706743cef4ab95e"
+   "docs/modul/penjualan-layanan.md": "d9c67c904268f248"
   }
  },
  "SLB-L3-04": {

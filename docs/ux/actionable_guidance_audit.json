@@ -124,7 +124,7 @@
   "clickerp_website_crm"
  ],
  "summary": {
-  "converted": 243,
+  "converted": 244,
   "no_target_gap": 10,
   "already_clickable": 5
  },
@@ -2993,6 +2993,19 @@
    "rbac_fallback_needed": true,
    "status": "converted",
    "note": "Dialog galat menampilkan tombol dari jalur di pesannya (GuideLinks di WarningDialog)"
+  },
+  {
+   "module": "clickerp_sale_control",
+   "file": "addons/clickerp_sale_control/models/product.py",
+   "line": 147,
+   "surface_type": "UserError",
+   "current_text": "Harga %s sudah lewat masa berlakunya. Perpanjang dulu, atau ganti barangnya.",
+   "target_menu_label": "",
+   "target_action_xmlid_or_route": "clickerp_sale_control.action_products_expired",
+   "prefilter_context": "domain=[('id', 'in', stopped.ids)]",
+   "required_group_or_perm": "hak model tujuan",
+   "rbac_fallback_needed": true,
+   "status": "converted"
   },
   {
    "module": "clickerp_sale_control",
