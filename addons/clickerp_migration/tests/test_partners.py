@@ -96,10 +96,12 @@ class TestPartners(MigrationCase):
         self.addCleanup(rows.__delitem__, slice(-5, None))
         with self.source():
             mine = self.ready()
-            self.work(mine)
+            for _turn in range(2):
+                self.api().start(self.admin.id, self.admin.id)
+                self.work(mine)
         bare, rina, office, tono, wati = (self.here(mine, number) for number in range(46, 51))
         self.assertEqual((bare.street, rina.street, office.street, tono.street, wati.street), (False, 'Jl. Rumah Rina', 'Jl. Pusat 1', 'Jl. Rumah Tono', False))
-        self.assertEqual((rina.type, tono.type), ('contact', 'contact'), 'namanya tetap tercetak di penawaran')
+        self.assertEqual((rina.type, tono.type, wati.type), ('contact', 'other', 'contact'), 'alamat Tono berbeda: kalau tidak, menyuntingnya mengubah alamat perusahaan')
         self.assertTrue(bare.vat)
         self.assertEqual(rina.vat, bare.vat, 'NPWP perusahaan tetap berlaku untuk orangnya')
 

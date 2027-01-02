@@ -106,7 +106,7 @@ class SaleOrder(models.Model):
         quoting = order.state != 'sale'
         partner = order.partner_invoice_id or order.partner_id
         contact = order.partner_id if order.partner_id.parent_id else partner
-        contact_name = contact.name if contact.parent_id and contact.type == 'contact' and not contact.is_company else ''
+        contact_name = contact.name if contact.parent_id and contact.type in ('contact', 'other') and not contact.is_company else ''
         city = ' '.join(filter(None, (partner.city, partner.state_id.name, partner.zip)))
         lines = order._get_order_lines_to_report()
         products = lines.filtered(lambda l: not l.display_type)

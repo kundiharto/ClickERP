@@ -94,6 +94,13 @@ class TestQuotation(QuotationCase):
         foreign.write({'client_order_ref': 'PO-2'})
         self.assertEqual(foreign.user_id, self.other)
 
+    def test_the_person_is_named_even_at_another_address(self):
+        """Orang yang alamatnya berbeda dari perusahaannya berjenis “alamat lain”, tetapi tetap orang yang dituju."""
+        people = self.env['res.partner'].create([{'name': 'Bapak Tono Uji', 'parent_id': self.partner.id, 'street': 'Jl. Rumah 7'}, {'name': 'Gudang Kirim', 'parent_id': self.partner.id, 'type': 'delivery', 'street': 'Jl. Gudang 1'}])
+        self.assertEqual(people[0].type, 'other')
+        orders = self.env['sale.order'].create([{'partner_id': person.id} for person in people])
+        self.assertEqual([order._quotation_data()['contact_name'] for order in orders], ['Bapak Tono Uji', ''])
+
     def test_12_changing_customer_keeps_salesperson(self):
         order = self._order(self.sales)
         order.partner_id = self.env['res.partner'].create({'name': 'Pelanggan Kedua', 'user_id': self.other.id})

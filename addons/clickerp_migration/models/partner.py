@@ -9,6 +9,7 @@ from ..lib import rules
 from .item import CHUNK
 from .quiet import loading
 
+ADDRESS = ('street', 'street2', 'zip', 'city', 'state_id', 'country_id')
 BASE = ('name', 'is_company', 'type', 'parent_id', 'commercial_partner_id', 'active', 'street', 'street2', 'zip', 'city', 'state_id', 'country_id', 'website', 'function', 'comment', 'vat', 'lang',
         'user_id', 'customer_rank', 'supplier_rank', 'create_date', 'create_uid')
 EXTRA = re.compile(r'(?:phone|mobile|email)\d?')
@@ -26,8 +27,8 @@ class ResPartner(models.Model):
     never_used = fields.Boolean('Belum pernah ditawari atau memesan', copy=False, index='btree_not_null', help='Dari sistem lama. Tandanya hilang sendiri begitu ada penawaran atau order pertama.')
 
     def _fields_sync(self, values):
-        """Setiap kontak membawa alamat dan jenisnya sendiri. Tanpa ini, alamat orang pindah ke perusahaannya, alamat perusahaan
-        menimpa orangnya, dan orang yang alamatnya berbeda menjadi “alamat lain”. NPWP dan sejenisnya tetap turun dari perusahaan."""
+        """Setiap kontak membawa alamatnya sendiri. Tanpa ini, alamat orang pindah ke perusahaannya, dan alamat perusahaan
+        menimpa orangnya. NPWP dan sejenisnya tetap turun dari perusahaan."""
         if not loading(self.env):
             return super()._fields_sync(values)
         if values.get('parent_id'):
@@ -265,6 +266,9 @@ class PartnerWorker(models.AbstractModel):
         }
         if old.get('lang') in look['langs']:
             values['lang'] = old['lang']
+        home = self.env['res.partner'].browse(values['parent_id'] or ())
+        if values['type'] == 'contact' and (values['street'] or values['city']) and (home.street or home.city) and any((home._fields[name].convert_to_write(home[name], home) or False) != values[name] for name in ADDRESS):
+            values['type'] = 'other'        # aturan inti: “contact” berarti alamatnya sama, dan menyuntingnya mengubah alamat perusahaan
         return values, emails[1:], numbers[1:], strange
 
     def _load(self, part, items):
