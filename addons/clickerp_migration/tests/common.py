@@ -61,6 +61,7 @@ class MigrationCase(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env['clickerp.migration'].search([('state', '=', 'running')]).state = 'done'       # database gladi: migrasi aslinya masih berjalan
         cls.company = cls.env['res.company'].create({'name': 'PT Tujuan Migrasi', 'country_id': cls.env.ref('base.id').id, 'currency_id': cls.env.ref('base.IDR').id})
         cls.admin = new_test_user(cls.env, 'pindah_admin', 'base.group_user,base.group_system', company_id=cls.company.id, company_ids=[(6, 0, cls.company.ids)])
         cls.staff = new_test_user(cls.env, 'pindah_staf', 'base.group_user', company_id=cls.company.id, company_ids=[(6, 0, cls.company.ids)])

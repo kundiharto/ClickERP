@@ -25,9 +25,22 @@ class ResPartner(models.Model):
 
     never_used = fields.Boolean('Belum pernah ditawari atau memesan', copy=False, index='btree_not_null', help='Dari sistem lama. Tandanya hilang sendiri begitu ada penawaran atau order pertama.')
 
+    def _fields_sync(self, values):
+        """Setiap kontak membawa alamat dan jenisnya sendiri. Tanpa ini, alamat orang pindah ke perusahaannya, alamat perusahaan
+        menimpa orangnya, dan orang yang alamatnya berbeda menjadi “alamat lain”. NPWP dan sejenisnya tetap turun dari perusahaan."""
+        if not loading(self.env):
+            return super()._fields_sync(values)
+        if values.get('parent_id'):
+            self.sudo()._commercial_sync_from_company()
+        return self._children_sync(values)
+
     def _children_sync(self, values):
-        """Setiap kontak membawa alamatnya sendiri. Tanpa ini, memperbarui perusahaan menimpa alamat orang di bawahnya."""
-        return None if loading(self.env) else super()._children_sync(values)
+        if not loading(self.env):
+            return super()._children_sync(values)
+        names = values.keys() & set(self._commercial_fields())
+        if names and self.child_ids and self.commercial_partner_id == self:
+            self.sudo()._commercial_sync_to_descendants(names)
+        return None
 
     def _handle_first_contact_creation(self):
         return None if loading(self.env) else super()._handle_first_contact_creation()
@@ -268,9 +281,14 @@ class PartnerWorker(models.AbstractModel):
             item._remember(partner, list(values))
             self._other_ways(partner, emails, numbers, strange)
             self._tax_number(item, partner)
+        created = {row[0].id for row in fresh}
         for item, values, *_rest in rows:
-            if item.res_id and item.id not in {row[0].id for row in fresh}:
-                item._settle(Partner.browse(item.res_id), values)
+            if item.res_id and item.id not in created:
+                partner = Partner.browse(item.res_id)
+                item._settle(partner, values)
+                number, before = (item.payload.get('vat') or '').strip(), item.written.get('vat') or ['', False]
+                if number != before[0] and (partner.vat or False) == before[1]:      # yang sudah diganti orang dibiarkan
+                    self._tax_number(item, partner)
         self.env.flush_all()
         dates = [(item.payload['create_date'], item.res_id) for item, *_rest in fresh if item.payload.get('create_date')]
         if dates:       # "pelanggan sejak" mengikuti sistem lamanya
@@ -295,17 +313,21 @@ class PartnerWorker(models.AbstractModel):
         Alias.create(new)
 
     def _tax_number(self, item, partner):
-        number = (item.payload.get('vat') or '').strip()
-        if not number or partner.parent_id:
-            return
-        try:
-            with self.env.cr.savepoint():
-                partner.vat = number
-                self.env.flush_all()
-        except Exception:  # noqa: BLE001 - bentuknya ditolak: jangan hilang, jangan pula dipakai
-            partner.invalidate_recordset()
-            partner.comment = (partner.comment or '') + self.env._('NPWP di sistem lama (bentuknya tidak valid): %s', number)
-            item.written = {**item.written, 'comment': item._plain(partner, 'comment')}
+        """NPWP dan penanda perusahaan. Sistem ini menurunkan “perusahaan” dari NPWP, jadi penanda aslinya ditulis sesudahnya."""
+        number, notes = (item.payload.get('vat') or '').strip(), {}
+        if number and not partner.parent_id:
+            try:
+                with self.env.cr.savepoint():
+                    partner.vat = number
+                    self.env.flush_all()
+            except Exception:  # noqa: BLE001 - bentuknya ditolak: jangan hilang, jangan pula dipakai
+                partner.invalidate_recordset()
+                partner.comment = (partner.comment or '') + self.env._('NPWP di sistem lama (bentuknya tidak valid): %s', number)
+                notes['comment'] = item._plain(partner, 'comment')
+        company = bool(item.payload.get('is_company'))
+        if partner.is_company != company:
+            partner.is_company = company
+        item.written = {**item.written, **notes, 'vat': [number, partner.vat or False], 'is_company': company}
 
     def _load_merged(self, item, look):
         """Yang digabung meninggalkan nama, email, dan nomornya di kontak yang dipertahankan."""

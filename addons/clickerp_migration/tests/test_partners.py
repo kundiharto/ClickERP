@@ -75,6 +75,51 @@ class TestPartners(MigrationCase):
             self.work(mine)
         self.assertEqual((self.here(mine, 10).street, self.here(mine, 11).street), ('Jl. Pusat 99', 'Jl. Rumah Laras'))
 
+    def test_people_and_companies_stay_what_they_were(self):
+        rows = self.tables['res.partner']
+        rows += [partner(46, 'Toko Tanpa NPWP'), partner(47, 'Bapak Ber-NPWP', is_company=False, vat='0012345678901000'), partner(48, 'Cabang Toko', parent_id=[46, 'Toko Tanpa NPWP'])]
+        self.addCleanup(rows.__delitem__, slice(-3, None))
+        with self.source():
+            mine = self.ready()
+            self.work(mine)
+            self.env.flush_all()
+            self.assertEqual([self.here(mine, number).is_company for number in (46, 47, 48)], [True, False, True])
+            self.api().start(self.admin.id, self.admin.id)
+            self.work(mine)
+        self.assertEqual([self.here(mine, number).is_company for number in (46, 47, 48)], [True, False, True])
+
+    def test_addresses_do_not_travel_between_company_and_people(self):
+        rows = self.tables['res.partner']
+        rows += [partner(46, 'PT Tanpa Alamat', vat='0012345678901000'), partner(47, 'Rina', is_company=False, parent_id=[46, 'PT Tanpa Alamat'], street='Jl. Rumah Rina', city='Cimahi'),
+                 partner(48, 'PT Beralamat', street='Jl. Pusat 1', city='Bandung'), partner(49, 'Tono', is_company=False, parent_id=[48, 'PT Beralamat'], street='Jl. Rumah Tono', city='Garut'),
+                 partner(50, 'Wati', is_company=False, parent_id=[48, 'PT Beralamat'])]
+        self.addCleanup(rows.__delitem__, slice(-5, None))
+        with self.source():
+            mine = self.ready()
+            self.work(mine)
+        bare, rina, office, tono, wati = (self.here(mine, number) for number in range(46, 51))
+        self.assertEqual((bare.street, rina.street, office.street, tono.street, wati.street), (False, 'Jl. Rumah Rina', 'Jl. Pusat 1', 'Jl. Rumah Tono', False))
+        self.assertEqual((rina.type, tono.type), ('contact', 'contact'), 'namanya tetap tercetak di penawaran')
+        self.assertTrue(bare.vat)
+        self.assertEqual(rina.vat, bare.vat, 'NPWP perusahaan tetap berlaku untuk orangnya')
+
+    def test_a_new_tax_number_follows_later(self):
+        row = next(row for row in self.tables['res.partner'] if row['id'] == 20)
+        self.addCleanup(row.update, dict(row))
+        with self.source():
+            mine = self.ready()
+            self.work(mine)
+            row.update(vat='0012345678901000', write_date='2026-06-01 00:00:00')
+            self.api().start(self.admin.id, self.admin.id)
+            self.work(mine)
+            kopi = self.here(mine, 20)
+            self.assertIn('12345678901000', kopi.vat or '')
+            kopi.vat = '0098765432101000'
+            row.update(vat='0011111111111000', write_date='2026-07-01 00:00:00')
+            self.api().start(self.admin.id, self.admin.id)
+            self.work(mine)
+        self.assertEqual(kopi.vat, '0098765432101000', 'yang diganti orang tidak ditimpa')
+
     def test_a_lost_connection_continues_where_it_stopped(self):
         with self.source():
             mine = self.ready()
