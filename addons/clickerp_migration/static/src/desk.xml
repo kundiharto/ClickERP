@@ -10,6 +10,33 @@
                     <div t-if="this.state.desk.total" class="mg-line mg-score"><span><t t-out="this.state.desk.done"/> dari <t t-out="this.state.desk.total"/> sudah dijawab</span><div class="mg-bar"><i t-attf-style="width: {{this.state.desk.done / this.state.desk.total * 100}}%"/></div></div>
                     <div t-if="!this.question" class="ck-card"><div class="ck-state"><LucideIcon name="'circle-check'" size="28"/><p>Tidak ada yang perlu Anda jawab sekarang.</p></div></div>
                     <section t-else="" class="ck-card mg-panel" t-key="this.question.id">
+                        <t t-if="this.unfinished">
+                            <h2><t t-if="this.question.rows.length === 1"><t t-out="this.question.rows[0].name"/> tercatat belum selesai</t><t t-else=""><t t-out="this.question.rows.length"/> <t t-out="this.words.doc"/> tercatat belum selesai</t></h2>
+                            <p t-if="this.question.rows.length > 1">Usulannya: anggap sudah selesai, karena <t t-out="this.question.kind === 'purchase' ? 'sudah ditagih penuh atau sudah lebih dari setahun' : 'sudah lebih dari setahun'"/>.</p>
+                            <p t-if="this.question.passed_by" class="ck-muted">Diteruskan oleh <t t-out="this.question.passed_by"/>.</p>
+                            <ul class="mg-twins mg-rest">
+                                <li t-foreach="this.question.rows" t-as="row" t-key="row.id">
+                                    <div><strong><t t-if="this.question.rows.length > 1"><t t-out="row.name"/> · </t><t t-out="row.partner"/></strong>
+                                        <small class="ck-muted"><t t-out="this.day(row.date)"/> · <t t-out="this.money(row)"/></small>
+                                        <small t-if="row.goods.length"><t t-out="row.goods.join(', ')"/> <t t-out="this.words.left"/></small><small t-if="!row.billed" t-out="this.words.bill"/></div>
+                                    <select t-if="this.state.one" class="o_input" t-attf-aria-label="Keadaan {{row.name}}" t-on-change="(ev) => { this.state.choices[row.id] = ev.target.value; }"><option t-foreach="['done', 'cancel', 'open']" t-as="choice" t-key="choice" t-att-value="choice" t-att-selected="this.state.choices[row.id] === choice" t-out="this.words[choice]"/></select>
+                                </li>
+                            </ul>
+                            <p t-if="this.state.told" class="mg-told mg-told-bad" role="alert" t-out="this.state.told"/>
+                            <div class="mg-do">
+                                <t t-if="this.question.rows.length === 1">
+                                    <button t-foreach="['done', 'cancel', 'open']" t-as="choice" t-key="choice" class="ck-btn" t-att-class="{ 'ck-btn-primary': this.question.rows[0].choice === choice }" t-att-disabled="this.state.busy" t-on-click="() => this.settle(choice)" t-out="this.words[choice]"/>
+                                </t>
+                                <t t-else="">
+                                    <button class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.settle(this.state.one ? '' : 'done')" t-out="this.state.one ? 'Simpan jawaban' : 'Ya, semuanya selesai'"/>
+                                    <button t-if="!this.state.one" class="ck-btn" t-on-click="() => { this.state.one = true; }">Periksa satu per satu</button>
+                                </t>
+                            <button t-if="this.state.desk.waiting.length > 1" class="ck-btn" t-on-click="() => this.later()">Nanti dulu</button>
+                            <button t-if="!this.state.passing" class="ck-btn" t-on-click="() => { this.state.passing = true; }">Bukan saya yang tahu…</button>
+                            </div>
+                            <p class="ck-muted">Dijalankan saat migrasi disahkan, jadi masih bisa diubah.</p>
+                        </t>
+                        <t t-else="">
                         <h2><t t-out="this.pair ? 'Apakah ini ' + this.thing + ' yang sama?' : 'Mana yang ' + this.thing + 'nya sama?'"/></h2>
                         <p><t t-out="this.pair ? 'Keduanya' : 'Semuanya'"/> <t t-if="this.question.kind === 'product'">bernama sama<t t-if="this.question.same.length"> dan bermerek <strong t-out="this.question.same[0]"/></t></t><t t-else="">memakai <strong t-out="this.question.same.join(' dan ')"/></t>. <t t-out="this.proposal"/></p>
                         <p t-if="this.question.passed_by" class="ck-muted">Diteruskan oleh <t t-out="this.question.passed_by"/>.</p>
@@ -29,6 +56,7 @@
                             <button t-if="this.state.desk.waiting.length > 1" class="ck-btn" t-on-click="() => this.later()">Nanti dulu</button>
                             <button t-if="!this.state.passing" class="ck-btn" t-on-click="() => { this.state.passing = true; }">Bukan saya yang tahu…</button>
                         </div>
+                        </t>
                         <form t-if="this.state.passing" class="mg-confirm" t-on-submit.prevent="() => this.pass()">
                             <label>Siapa yang tahu?<select class="o_input" t-on-change="(ev) => { this.state.person = ev.target.value; }"><option value="0">Pilih rekan</option><option t-foreach="this.state.desk.people" t-as="user" t-key="user.id" t-att-value="user.id" t-out="user.name"/></select></label>
                             <div class="mg-do"><button type="submit" class="ck-btn ck-btn-primary" t-att-disabled="this.state.busy or !this.chosen">Teruskan</button><button type="button" class="ck-btn" t-on-click="() => { this.state.passing = false; }">Batal</button></div>
@@ -36,7 +64,7 @@
                     </section>
                     <section t-if="this.state.desk.answered.length" class="ck-card mg-panel">
                         <h3>Yang sudah dijawab</h3>
-                        <ul class="mg-past"><li t-foreach="this.state.desk.answered" t-as="row" t-key="row.id"><span><strong t-out="row.rows.map((one) => one.name).join(' dan ')"/><small class="ck-muted" t-out="row.answer.length ? 'Digabung' : 'Berbeda'"/></span><button class="mg-link" t-att-disabled="this.state.busy" t-on-click="() => this.reopen(row)">Ubah</button></li></ul>
+                        <ul class="mg-past"><li t-foreach="this.state.desk.answered" t-as="row" t-key="row.id"><span><strong t-out="row.rows.length > 3 ? row.rows[0].name + ' dan ' + (row.rows.length - 1) + ' lainnya' : row.rows.map((one) => one.name).join(', ')"/><small class="ck-muted" t-out="this.told(row)"/></span><button class="mg-link" t-att-disabled="this.state.busy" t-on-click="() => this.reopen(row)">Ubah</button></li></ul>
                     </section>
                 </t>
             </div></div>

@@ -73,16 +73,19 @@ class PurchaseOrder(models.Model):
         return orders
 
 
+QUIETER = {'res.partner': ('never_used', 'hide_never_used'), 'sale.order': ('old_system', 'old_hidden')}       # {model: (tanda di datanya, saringan bawaannya)}
+
+
 class ActWindow(models.Model):
     _inherit = 'ir.actions.act_window'
 
     def _get_action_dict(self):
-        """Daftar kontak menyaring yang belum pernah dipakai. Saringannya terlihat dan bisa dilepas."""
+        """Daftar kontak menyaring yang belum pernah dipakai, dan daftar penawaran menyaring yang lama dan sudah lewat. Saringannya terlihat dan bisa dilepas."""
         result = super()._get_action_dict()
-        if self.res_model == 'res.partner' and isinstance(result.get('context'), str) and result['context'].strip().startswith('{') \
-                and self.env['res.partner'].sudo().search_count([('never_used', '=', True)], limit=1):
+        flag, name = QUIETER.get(self.res_model, ('', ''))
+        if flag and isinstance(result.get('context'), str) and result['context'].strip().startswith('{') and self.env[self.res_model].sudo().search_count([(flag, '=', True)], limit=1):
             inside = result['context'].strip()[1:].strip()
-            result['context'] = "{'search_default_hide_never_used': 1" + (', ' + inside if inside != '}' else '}')
+            result['context'] = "{'search_default_%s': 1" % name + (', ' + inside if inside != '}' else '}')
         return result
 
 

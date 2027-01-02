@@ -149,7 +149,7 @@ class TestProducts(MigrationCase):
                          (self.here(mine, 20), self.here(mine, 100, 'product').product_tmpl_id, 50.0, 10.0, 'THB', 42, 2.0, 'ZX-1'))
         self.assertEqual((second.price, second.discount), (750.0, 0.0), 'potongan nominal menjadi harga bersih')
         self.assertEqual((second.date_start, str(second.date_end)), (False, '2026-04-01'), 'tanggal yang terbalik tidak menggagalkannya')
-        rate = first.currency_id.rate_ids.filtered(lambda rate: rate.company_id == self.company)
+        rate = first.currency_id.rate_ids.filtered(lambda rate: rate.company_id == self.company).sorted('name')[-1:]
         self.assertEqual((first.currency_id.active, str(rate.name), rate.rate), (True, '2026-01-01', 0.00002))
         row = self.report(mine, 'supplier')
         self.assertEqual((row['loaded'], row['skipped'], row['settled']), (2, 1, True), row)

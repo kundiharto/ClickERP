@@ -282,6 +282,7 @@ class Migration(models.Model):
             raise UserError(self.env._('Belum ada data yang diambil.'))
         if left := [row['title'] for row in mine._progress() if not row['settled']]:
             raise UserError(self.env._('Belum bisa disahkan. Yang belum beres: %s.', ', '.join(left)))
+        mine._before_finish()
         mine.write({'state': 'done', 'key_token': False})
         self.env['clickerp.migration.item'].sudo().search([('migration_id', '=', mine.id)])._forget_content()
         return self.page()

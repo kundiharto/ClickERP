@@ -10,7 +10,8 @@ from odoo.addons.clickerp_migration.models.migration import Migration
 OPS = {'=': lambda a, b: a == b, '!=': lambda a, b: a != b, '>': lambda a, b: a > b, '>=': lambda a, b: (a or '') >= b, 'in': lambda a, b: a in b, 'ilike': lambda a, b: b.lower() in str(a or '').lower()}
 
 
-MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment'}
+MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment', 'term': 'account.payment.term', 'lead': 'crm.lead', 'inquiry': 'pi.inquiry', 'sale': 'sale.order', 'purchase': 'purchase.order', 'picking': 'stock.picking',
+          'invoice': 'account.move', 'warranty': 'clickerp.customer.unit', 'talk': 'mail.message', 'brochure': 'clickerp.documents.document', 'paper': 'ir.attachment'}
 
 
 def plain(value):
@@ -34,15 +35,17 @@ class FakeSource:
             name, op, value = leaf
             return OPS[op](plain(row.get(name)) or (False if op != '>' else 0), value)
 
+        def take(row, left):
+            leaf = left.pop(0)
+            if leaf in ('|', '&'):
+                first, second = take(row, left), take(row, left)
+                return first or second if leaf == '|' else first and second
+            return fits(row, leaf)
+
         def matches(row):
             left, result = list(domain), True
             while left:
-                leaf = left.pop(0)
-                if leaf == '|':
-                    first, second = left.pop(0), left.pop(0)
-                    result = result and (fits(row, first) or fits(row, second))
-                else:
-                    result = result and fits(row, leaf)
+                result = take(row, left) and result
             return result
         return [row for row in self.tables.get(model, []) if matches(row)]
 
@@ -106,7 +109,7 @@ class MigrationCase(TransactionCase):
             'res.country': [{'id': 100, 'code': 'ID'}],
             'res.country.state': [{'id': 621, 'code': 'JB', 'name': 'Jawa Barat', 'country_id': [100, 'Indonesia']}],
             'crm.team': [], 'crm.lead': [],
-            'sale.order': [{'id': number, 'user_id': [7, 'Dimas'], 'partner_id': [10, 'PT Klinik Sehat'], 'date_order': recent, 'state': 'sale'} for number in range(1, 15)],
+            'sale.order': [{'id': number, 'name': f'S/{number}', 'user_id': [7, 'Dimas'], 'partner_id': [10, 'PT Klinik Sehat'], 'date_order': recent, 'state': 'sale', 'write_date': old, 'amount_total': 0.0, 'amount_tax': 0.0} for number in range(1, 15)],
             'purchase.order': [],
             'res.partner': [
                 partner(1, 'OdooBot', is_company=False), partner(2, 'PT Lama Jaya'), partner(70, 'Dimas', is_company=False), partner(80, 'Sari', is_company=False),

@@ -6,7 +6,7 @@ import logging
 from odoo import api, fields, models
 
 from ..lib.source import SourceError
-from .quiet import QUIET
+from .quiet import HUSHED, QUIET
 from .migration import BATCH
 
 _logger = logging.getLogger(__name__)
@@ -116,7 +116,7 @@ class MigrationPart(models.Model):
 
     @api.model
     def _kinds(self):
-        return ['partner', 'owner', 'brand', 'product', 'supplier', 'place', 'lot', 'stock', 'file']
+        return ['partner', 'owner', 'brand', 'product', 'supplier', 'place', 'lot', 'stock', 'term', 'rate', 'lead', 'inquiry', 'sale', 'purchase', 'picking', 'invoice', 'shift', 'warranty', 'rest', 'talk', 'file', 'brochure', 'paper']
 
     def _worker(self):
         """Pengolah jenis data ini, sebagai sistem dan tanpa suara."""
@@ -125,7 +125,7 @@ class MigrationPart(models.Model):
     def _advance(self, source):
         """Benar bila bagian ini selesai sejauh yang bisa; salah bila waktunya habis dan perlu dilanjutkan."""
         self.ensure_one()
-        worker, item = self._worker().with_context(migration_source=source), self.env['clickerp.migration.item']
+        worker, item = self._worker().with_context(migration_source=source, migration_id=self.migration_id.id), self.env['clickerp.migration.item']
         while self.phase != 'done':
             if self.phase == 'fetch':
                 rows = worker._pull(self, source)
@@ -178,6 +178,7 @@ class MigrationWorker(models.AbstractModel):
     _picture = ''       # isian gambarnya di kedua sistem
     _picture_at = ''    # tempat gambarnya tersimpan di sana, bila isiannya hanya meminjam
     _after = {}         # {kolom rujukan: jenis data yang harus masuk lebih dulu}
+    _waits = False      # `keys` memuat “jenis:nomor” kontak dan produk yang dirujuk; yang masih ditanyakan ditunggu
 
     def _reasons(self):
         return {}
@@ -220,6 +221,7 @@ class MigrationWorker(models.AbstractModel):
         """Masukkan sebagian; kembalikan jumlah yang diproses, 0 bila tidak ada lagi yang bisa."""
         items = self._next(part)
         if items:
+            self.env.cr.cache[HUSHED] = True
             try:
                 with self.env.cr.savepoint():
                     self._load(part, items)
@@ -236,6 +238,8 @@ class MigrationWorker(models.AbstractModel):
                     except Exception as error:  # noqa: BLE001
                         _logger.warning('Migrasi: %s %s gagal masuk', item.kind, item.source_id, exc_info=True)
                         item.write({'status': 'failed', 'reason': ' '.join(str(error).split())[:200] or type(error).__name__})
+            finally:
+                self.env.cr.cache.pop(HUSHED, None)
         return len(items)
 
     def _final(self, migration, number, kind='partner'):
@@ -253,7 +257,13 @@ class MigrationWorker(models.AbstractModel):
         for index, (column, kind) in enumerate(self._after.items()):        # keduanya ditulis di kode, bukan datang dari luar
             joins += f" LEFT JOIN clickerp_migration_item r{index} ON r{index}.migration_id = i.migration_id AND r{index}.kind = '{kind}' AND r{index}.source_id = i.{column}"
             tests += f" AND (r{index}.id IS NULL OR r{index}.res_id > 0 OR r{index}.status IN ('skipped', 'failed'))"
-        self.env.cr.execute(f"SELECT i.id FROM clickerp_migration_item i{joins} WHERE i.migration_id = %s AND i.kind = %s AND i.status = 'ready'{tests} ORDER BY i.id LIMIT %s", [part.migration_id.id, part.kind, limit])
+        values = [part.migration_id.id, part.kind]
+        if self._waits:
+            self.env.cr.execute("SELECT array_agg(kind || ':' || source_id) FROM clickerp_migration_item WHERE migration_id = %s AND kind IN ('partner', 'product') AND COALESCE(res_id, 0) = 0 AND status IN ('asking', 'ready', 'new')", [part.migration_id.id])
+            if held := self.env.cr.fetchone()[0]:
+                tests += ' AND NOT COALESCE(i.keys ?| %s, false)'
+                values.append(held)
+        self.env.cr.execute(f"SELECT i.id FROM clickerp_migration_item i{joins} WHERE i.migration_id = %s AND i.kind = %s AND i.status = 'ready'{tests} ORDER BY i.id LIMIT %s", [*values, limit])
         return self.env['clickerp.migration.item'].browse([row[0] for row in self.env.cr.fetchall()])
 
     def _load(self, part, items):

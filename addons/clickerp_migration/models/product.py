@@ -306,19 +306,24 @@ class FileWorker(models.AbstractModel):
     def _next(self, part, limit=5):
         return super()._next(part, limit=limit)
 
+    def _owner(self, part, items):
+        """{baris: (model, nomor di sini)}"""
+        products = self.env['clickerp.migration.item']._map(part.migration_id, 'product', items.mapped('parent_ref'))
+        return {item: ('product.template', self.env['product.product'].browse(products.get(item.parent_ref, 0)).product_tmpl_id.id) for item in items}
+
     def _load(self, part, items):
-        Item, File, source = self.env['clickerp.migration.item'], self.env['ir.attachment'], self.env.context['migration_source']
-        products = Item._map(part.migration_id, 'product', items.mapped('parent_ref'))
+        File, source = self.env['ir.attachment'], self.env.context['migration_source']
+        owners = self._owner(part, items)
         for item in items:
-            old, product = item.payload, self.env['product.product'].browse(products.get(item.parent_ref, 0))
+            old, (model, number) = item.payload, owners[item]
             if item.res_id:
                 item.status = 'loaded'
-            elif not product:
+            elif not number:
                 item.write({'status': 'skipped', 'reason': 'nothing'})
             elif (old.get('file_size') or 0) > LARGE:
                 item.write({'status': 'skipped', 'reason': 'large'})
             else:
-                values = {'name': old.get('name') or self.env._('Berkas'), 'res_model': 'product.template', 'res_id': product.product_tmpl_id.id}
+                values = {'name': old.get('name') or self.env._('Berkas'), 'res_model': model, 'res_id': number}
                 if old.get('type') == 'url':
                     values.update(type='url', url=old.get('url'))
                 else:

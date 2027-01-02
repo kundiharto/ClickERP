@@ -7,3 +7,9 @@ from . import people
 from . import partner
 from . import product
 from . import stock
+from . import old_docs
+from . import trade
+from . import delivery
+from . import prospect
+from . import rest
+from . import paper

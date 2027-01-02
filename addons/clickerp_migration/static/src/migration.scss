@@ -39,6 +39,7 @@
     .mg-twins { display: grid; gap: 8px; li { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid var(--ck-border); border-radius: var(--ck-radius-md); } label { display: grid; gap: 2px; margin: 0; min-width: 0; overflow-wrap: anywhere; } .mg-main { border-color: var(--ck-primary); } }
     .mg-find { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 10px 16px; .mg-check { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; font-weight: 500; } }
     .mg-count { margin: 12px 0 0; padding: 0; list-style: none; li { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--ck-border); > span:first-child { min-width: 0; overflow-wrap: anywhere; } } .mg-do { flex-wrap: nowrap; flex-shrink: 0; margin: 0; } .mg-qty { display: grid; flex-shrink: 0; gap: 2px; width: 92px; margin: 0; font-size: 13px; } }
+    .mg-rest li { flex-wrap: wrap; align-items: center; justify-content: space-between; > div { flex: 1 1 280px; min-width: 0; overflow-wrap: anywhere; } select { width: auto; } }
     .mg-past li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; & + li { border-top: 1px solid var(--ck-border); } span { min-width: 0; overflow-wrap: anywhere; } }
 }
 @container ckpage (max-width: 760px) {

@@ -189,3 +189,23 @@ test("meja konfirmasi: produk ditanyakan dengan kata-katanya sendiri", async () 
     expect(".mg-panel p:first").toHaveText(/bernama sama dan bermerek Kvartal/);
     expect(".mg-twins li:last").toHaveText(/900.*sudah diarsipkan/s);
 });
+
+test("meja konfirmasi: pesanan lama dijawab sekaligus, atau satu per satu", async () => {
+    const pesanan = (id) => ({ id, name: `SO/${id}`, partner: "PT Uji", date: "2023-05-06", total: 1000, currency: "IDR", billed: true, goods: ["2 Alat"], choice: "done", sure: true });
+    const isi = () => ({ waiting: [{ id: 7, kind: "sale", rows: [pesanan(1), pesanan(2)], same: [], state: "open", answer: [], choices: null, who: "Maya", passed_by: "", by: "", area: "Penjualan" }], answered: [], total: 1, done: 0, people: [] });
+    onRpc("clickerp.migration.question", "desk", isi);
+    onRpc("clickerp.migration.question", "answer_rest", ({ args }) => {
+        expect.step(args);
+        return isi();
+    });
+    await buka(null, ConfirmationDesk);
+    expect(".mg-panel h2").toHaveText(/2 pesanan tercatat belum selesai/);
+    await contains("button:contains(Ya, semuanya selesai)").click();
+    await animationFrame();
+    expect.verifySteps([[[7], { 1: "done", 2: "done" }]]);
+    await contains("button:contains(Periksa satu per satu)").click();
+    await contains(".mg-rest li:eq(1) select").select("open");
+    await contains("button:contains(Simpan jawaban)").click();
+    await animationFrame();
+    expect.verifySteps([[[7], { 1: "done", 2: "open" }]]);
+});

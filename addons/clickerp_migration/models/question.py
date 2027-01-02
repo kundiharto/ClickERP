@@ -61,7 +61,7 @@ class MigrationQuestion(models.Model):
 
     # ------------------------------------------------------------------ layar
     def _show(self):
-        return {'id': self.id, 'kind': self.kind, 'rows': self.rows, 'same': self.same, 'state': self.state, 'answer': (self.answer or {}).get('same', []), 'who': self.user_id.name, 'passed_by': self.passed_by.name or '',
+        return {'id': self.id, 'kind': self.kind, 'rows': self.rows, 'same': self.same, 'state': self.state, 'answer': (self.answer or {}).get('same', []), 'choices': (self.answer or {}).get('choices'), 'who': self.user_id.name, 'passed_by': self.passed_by.name or '',
                 'by': self.answered_by.name or '', 'area': dict(AREAS)[self.area]}
 
     @api.model
@@ -88,7 +88,9 @@ class MigrationQuestion(models.Model):
     def answer_same(self, same):
         """`same`: nomor asal yang ternyata perusahaan yang sama dengan yang pertama. Kosong berarti semuanya berbeda."""
         question = self._mine()
-        known = [row['id'] for row in question.rows[1:]]
+        known = [row['id'] for row in question.rows[1:]] if question.kind in ('partner', 'product') else []
+        if question.kind not in ('partner', 'product'):
+            raise UserError(self.env._('Pilihannya tidak dikenali. Muat ulang halamannya.'))
         if question.state != 'open':
             raise UserError(self.env._('Pertanyaan ini sudah dijawab %s.', question.answered_by.name))
         if not isinstance(same, list) or set(same) - set(known):

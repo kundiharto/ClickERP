@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Faktur lama berstatus batal di mesinnya supaya tidak dijurnal; di kertas ia tetap faktur. -->
+    <template id="report_invoice_title" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-if='not proforma']/span[1]" position="before"><span t-if="o.old_system" t-out="o._old_title()"/></xpath>
+        <xpath expr="//t[@t-if='not proforma']/span[2]" position="attributes"><attribute name="t-if"/><attribute name="t-elif">o.move_type == 'out_invoice' and o.state == 'posted'</attribute></xpath>
+    </template>
+    <record id="view_move_form_old" model="ir.ui.view">
+        <field name="name">account.move.form.old.system</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="old_system" invisible="1"/>
+                <div class="alert alert-info mb-0" role="status" invisible="not old_system">
+                    Dari sistem lama, hanya untuk dilihat. Pembayarannya di sana: <field name="old_paid" class="oe_inline fw-bold"/><span invisible="not old_residual">, sisa <field name="old_residual" class="oe_inline fw-bold"/></span>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_form_old" model="ir.ui.view">
+        <field name="name">sale.order.form.old.system</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="old_system" invisible="1"/><field name="old_live" invisible="1"/>
+                <div class="alert alert-info mb-0" role="status" invisible="not old_system or old_live">Riwayat dari sistem lama. Untuk memesan lagi, gandakan dokumen ini atau buat penawaran baru.</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_purchase_form_old" model="ir.ui.view">
+        <field name="name">purchase.order.form.old.system</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="old_system" invisible="1"/><field name="old_live" invisible="1"/>
+                <div class="alert alert-info mb-0" role="status" invisible="not old_system or old_live">Riwayat dari sistem lama. Untuk membeli lagi, gandakan dokumen ini atau buat order baru.</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_search_old" model="ir.ui.view">
+        <field name="name">sale.order.search.old.system</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <search position="inside">
+                <separator/>
+                <filter name="old_hidden" string="Tanpa Penawaran Lama yang Lewat" domain="['|', '|', ('old_system', '=', False), ('state', '=', 'sale'), ('validity_date', '&gt;=', 'today')]"/>
+                <filter name="old_system" string="Dari Sistem Lama" domain="[('old_system', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

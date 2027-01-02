@@ -14,7 +14,7 @@ export class ConfirmationDesk extends Component {
 
     setup() {
         this.orm = useService("orm");
-        this.state = proxy({ desk: null, error: "", told: "", busy: false, same: {}, passing: false, person: 0, later: [] });
+        this.state = proxy({ choices: {}, one: false, desk: null, error: "", told: "", busy: false, same: {}, passing: false, person: 0, later: [] });
         onMounted(() => this.run("desk", []));
     }
 
@@ -45,6 +45,33 @@ export class ConfirmationDesk extends Component {
     /** Centangnya mengikuti usulan: nama yang sama dianggap perusahaan yang sama. */
     offer() {
         this.state.same = Object.fromEntries((this.question?.rows || []).slice(1).map((row) => [row.id, row.same]));
+        this.state.choices = Object.fromEntries((this.question?.rows || []).map((row) => [row.id, row.choice]));
+        this.state.one = false;
+    }
+    /** Pesanan atau pembelian yang di sistem lama belum selesai. */
+    get unfinished() {
+        return ["sale", "purchase"].includes(this.question.kind);
+    }
+    get words() {
+        return this.question.kind === "purchase"
+            ? { doc: "order pembelian", done: "Sudah diterima", cancel: "Sisanya batal", open: "Masih ditunggu", left: "belum diterima", bill: "belum ditagih pemasok" }
+            : { doc: "pesanan", done: "Sudah selesai", cancel: "Sisanya batal", open: "Masih berjalan", left: "belum dikirim", bill: "belum ditagih penuh" };
+    }
+    money(row) {
+        return new Intl.NumberFormat("id-ID", { style: "currency", currency: row.currency || "IDR", maximumFractionDigits: 0 }).format(row.total);
+    }
+    day(text) {
+        return new Date(text + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+    settle(choice) {
+        const rows = this.question.rows.map((row) => [row.id, choice || this.state.choices[row.id]]);
+        return this.run("answer_rest", [[this.question.id], Object.fromEntries(rows)]);
+    }
+    told(row) {
+        if (!["sale", "purchase"].includes(row.kind)) {
+            return row.answer.length ? "Digabung" : "Berbeda";
+        }
+        return `${row.rows.length} dokumen dijawab`;
     }
 
     /** Yang dilewati tetap ada, hanya pindah ke belakang. */

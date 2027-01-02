@@ -10,6 +10,16 @@ def loading(env):
     return env.context.get('migration_loading') is LOADING
 
 
+HUSHED = 'clickerp_migration_hushed'      # di kursor: hitungan susulan berjalan tanpa konteks pemuatnya
+
+
+class TrackMixin(models.AbstractModel):
+    _inherit = 'mail.track.mixin'
+
+    def _track_disabled(self):
+        return self.env.cr.cache.get(HUSHED) or super()._track_disabled()
+
+
 class OwnershipMixin(models.AbstractModel):
     _inherit = 'clickerp.ownership.mixin'
 
@@ -23,6 +33,26 @@ class MailThread(models.AbstractModel):
 
     def _notify_thread(self, message, **kwargs):
         return [] if loading(self.env) else super()._notify_thread(message, **kwargs)
+
+
+    def message_post(self, **kwargs):
+        """“Baris ditambahkan” dan sejenisnya bukan kejadian hari ini."""
+        return self.env['mail.message'] if loading(self.env) else super().message_post(**kwargs)
+
+
+class DomainEvent(models.Model):
+    _inherit = 'clickerp.domain.event'
+
+    def _emit(self, code, record=None, payload=None, key=None):
+        """Riwayat bukan peristiwa: penghitung waktu, pemicu, dan pengingat tidak bekerja untuk dokumen lama."""
+        return self.browse() if loading(self.env) else super()._emit(code, record=record, payload=payload, key=key)
+
+
+class InsightProcess(models.AbstractModel):
+    _inherit = 'clickerp.insight.process'
+
+    def _note_move(self, record, before, after, at, user_id=False, exact=True):
+        return None if loading(self.env) else super()._note_move(record, before, after, at, user_id=user_id, exact=exact)
 
 
 class MailMail(models.Model):
