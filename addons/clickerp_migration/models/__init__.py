@@ -14,3 +14,4 @@ from . import prospect
 from . import rest
 from . import paper
 from . import repair
+from . import letter

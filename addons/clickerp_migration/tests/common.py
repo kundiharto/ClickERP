@@ -10,7 +10,7 @@ from odoo.addons.clickerp_migration.models.migration import Migration
 OPS = {'=': lambda a, b: a == b, '!=': lambda a, b: a != b, '>': lambda a, b: a > b, '>=': lambda a, b: (a or '') >= b, 'in': lambda a, b: a in b, 'ilike': lambda a, b: b.lower() in str(a or '').lower()}
 
 
-MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'offer': 'product.supplierinfo', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment', 'term': 'account.payment.term', 'lead': 'crm.lead', 'inquiry': 'pi.inquiry', 'sale': 'sale.order', 'purchase': 'purchase.order', 'picking': 'stock.picking',
+MODELS = {'partner': 'res.partner', 'user': 'res.users', 'brand': 'pi.brand', 'product': 'product.product', 'supplier': 'product.supplierinfo', 'offer': 'product.supplierinfo', 'letter': 'clickerp.sales.template', 'place': 'stock.location', 'lot': 'stock.lot', 'file': 'ir.attachment', 'term': 'account.payment.term', 'lead': 'crm.lead', 'inquiry': 'pi.inquiry', 'sale': 'sale.order', 'purchase': 'purchase.order', 'picking': 'stock.picking',
           'invoice': 'account.move', 'warranty': 'clickerp.customer.unit', 'repair': 'repair.order', 'talk': 'mail.message', 'brochure': 'clickerp.documents.document', 'paper': 'ir.attachment'}
 
 

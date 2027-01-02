@@ -2,7 +2,7 @@
     'name': 'ClickERP — Riwayat Penanggung Jawab',
     'summary': 'Riwayat pergantian PJ, pencatat pertama, dan sumber lead yang tidak dapat diubah; koreksi hanya oleh Manajer Penjualan dengan alasan',
     'description': 'Berlaku untuk prospek, kontak, dan penawaran. Setiap perubahan tercatat sendiri. Nilai lama selalu tetap terlihat.',
-    'version': '20.0.0.2.0',
+    'version': '20.0.0.2.1',
     'category': 'Sales/CRM',
     'author': 'ClickERP',
     'license': 'LGPL-3',

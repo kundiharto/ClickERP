@@ -349,6 +349,22 @@ class TestTrade(TestProducts):
         self.assertEqual((order.fiscal_position_id, order.order_line.tax_ids, order.amount_total), (self.env['account.fiscal.position'].browse(), taxes, total))
         self.assertEqual(kopi.name, 'CV Kopi Sudut')
 
+    def test_each_salesperson_keeps_their_own_letter(self):
+        letter = lambda number, name, body, **kw: {'id': number, 'name': name, 'model': 'sale.order', 'subject': False, 'body_html': body, 'create_uid': [1, 'x'], **WHEN, **kw}
+        self.tables['mail.template'] = [letter(1, 'Sales Order:Dimas', '<p>Best Regards,<br>Dimas, 0811</p>'), letter(2, 'Reminder (Mas Dimas)', '<p>x</p>'), letter(3, 'Sales Order: Sari', '<p>Dear Ibu,</p>'), letter(4, 'Quotation : Dimas', '<t t-foreach="object.order_line" t-as="l">x</t>')]
+        self.addCleanup(self.tables.pop, 'mail.template')
+        with self.source():
+            mine = self.loaded()
+        template, seller = self.here(mine, 1, 'letter'), self.here(mine, 7, 'user')
+        self.assertEqual((template.user_id, template.channel, template.subject), (seller, 'email', 'Penawaran {{nomor}} dari {{perusahaan}}'))
+        self.assertIn('Yth. {{nama}}', template.body_html)
+        self.assertIn('Dimas, 0811', template.body_html)
+        self.assertNotIn('Hormat kami', template.body_html, 'tanda tangannya sendiri yang dipakai')
+        row = self.report(mine, 'letter')
+        self.assertEqual((row['loaded'], row['skipped'], row['settled']), (1, 3, True), row)
+        quote = self.here(mine, 3, 'sale')
+        self.assertEqual(quote.with_user(seller)._sales_templates('email') if quote.user_id == seller else template, template)
+
     def test_history_is_not_todays_work(self):
         """Ribuan draf lama pernah memenuhi Pekerjaan Saya dan menutupi yang baru."""
         with self.source():

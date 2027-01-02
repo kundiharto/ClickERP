@@ -107,8 +107,9 @@ registry.category("fields").add("supplier_evidence", {
     supportedTypes: ["one2many"],
     isEmpty: () => false,
     relatedFields: [
-        { name: "name", type: "char" },
-        { name: "mimetype", type: "char" },
-        { name: "file", type: "binary" },
+        // tanpa ini isinya dianggap hanya untuk dibaca, lalu tidak ikut tersimpan
+        { name: "name", type: "char", readonly: false },
+        { name: "mimetype", type: "char", readonly: false },
+        { name: "file", type: "binary", readonly: false },
     ],
 });

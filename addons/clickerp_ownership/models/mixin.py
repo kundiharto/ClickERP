@@ -1,4 +1,4 @@
-from markupsafe import Markup, escape
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -36,8 +36,9 @@ class OwnershipMixin(models.AbstractModel):
                 kinds[line.kind], line.summary, format_datetime(self.env, line.changed_at, dt_format='d MMM yyyy HH.mm'),
                 self.env._('Sistem') if line.is_system and not line.changed_by_user_id else line.changed_by_user_id.name or self.env._('Sistem'),
                 (Markup(' · %s') % self.env._('Alasan: %s', line.change_reason)) if line.change_reason else '') for line in groups.get(rec._origin.id, [])]
-            rec.ownership_timeline = Markup('<ul class="list-unstyled mb-0">%s</ul>') % Markup('').join(rows) if rows else \
-                Markup('<p class="text-muted mb-0">%s</p>') % escape(self.env._('Belum ada perubahan yang tercatat.'))
+            owner = rec[self._ownership_owner_field]
+            now = Markup('<p class="mb-2">%s <b>%s</b></p>') % (self.env._('PJ sekarang:'), owner.name or self.env._('belum ada'))
+            rec.ownership_timeline = now + (Markup('<ul class="list-unstyled mb-0">%s</ul>') % Markup('').join(rows) if rows else Markup('<p class="text-muted mb-0">%s</p>') % self.env._('Belum pernah berganti sejak dicatat.'))
 
     # ------------------------------------------------------------------ potret dan catatan
     def _ownership_snapshot(self):

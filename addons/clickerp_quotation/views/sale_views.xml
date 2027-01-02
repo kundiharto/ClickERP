@@ -5,6 +5,10 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <!-- PJ terlihat tanpa membuka tab lain: dialah yang menghubungi pelanggan, dan templat pesannya yang dipakai saat mengirim. -->
+            <xpath expr="//group[@name='partner_details']" position="inside">
+                <field name="user_id" string="PJ" widget="many2one_avatar_user" readonly="not can_pick_salesperson"/>
+            </xpath>
             <xpath expr="//group[@name='sales_person']/field[@name='user_id']" position="before">
                 <field name="can_pick_salesperson" invisible="1"/>
             </xpath>

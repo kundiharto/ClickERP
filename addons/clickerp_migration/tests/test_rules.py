@@ -1,6 +1,6 @@
 from odoo.tests import BaseCase, tagged
 
-from odoo.addons.clickerp_migration.lib import rules
+from odoo.addons.clickerp_migration.lib import letters, rules
 
 
 @tagged('-at_install', 'post_install', 'clickerp_migration')
@@ -54,6 +54,16 @@ class TestRules(BaseCase):
 
     def test_a_name_is_ready_to_print(self):
         self.assertEqual([rules.person_name(text) for text in ('Ibu  Husnul,', ' PT. Maju Jaya, Tbk. ', None, 'dr. Sari (Lab)')], ['Ibu Husnul', 'PT. Maju Jaya, Tbk.', '', 'dr. Sari (Lab)'])
+
+    def test_old_letters_become_simple_ones(self):
+        old = ('<p><t t-set="doc_name" t-value="1"></t>Yth. NAMA CUSTOMER,</p><p>Penawaran <t t-if="ctx.get(\'proforma\')">Pro forma</t><t t-else=""><b t-out="object.name or \'\'">S1</b> senilai <t t-out="format_amount(object.amount_total, object.currency_id) or \'\'">$ 10</t></t> untuk '
+               '<t t-out="object.partner_id.name"></t>.</p><p>Salam,<br>Dimas &amp; tim</p>')
+        self.assertEqual(letters.letter(old), '<p>Yth. {{nama}},</p><p>Penawaran {{nomor}} senilai {{total}} untuk {{nama}}.</p><p>Salam,<br>Dimas &amp; tim</p>')
+        self.assertEqual(letters.plain("{{ object.company_id.name }} {{ object.state in ('draft', 'sent') and 'Q' or 'O' }} (Ref {{ object.name or 'n/a' }})"), '{{perusahaan}} Penawaran (Ref {{nomor}})')
+        self.assertEqual((letters.opens_politely('<p>Dear Bapak,</p>'), letters.opens_politely('<p>Best Regards,<br>Dimas</p>')), (True, False))
+        for strange in ('<t t-foreach="object.order_line" t-as="l">x</t>', '<t t-if="object.amount_total > 5">x</t>', '<t t-out="object.rahasia"/>'):
+            with self.assertRaises(letters.Unknown):
+                letters.letter(strange)
 
     def test_the_next_number_continues(self):
         old = ['P/25/00333', 'P/26/00541', 'P/26/00542', 'P00295', 'New', None]

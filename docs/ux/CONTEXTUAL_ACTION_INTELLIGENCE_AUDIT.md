@@ -11,7 +11,7 @@ Dibuat oleh `scripts/check_action_explanations.py --audit` dari katalog `action_
 | … di antaranya hanya pada keadaan tertentu | 0 | 21 |
 | … di antaranya menyebut angka dokumennya | 0 | 124 |
 
-Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada database berisi semua modul. 419 tombol di tampilan ClickERP hanya membuka layar, mencari, atau menghitung; namanya sudah cukup, jadi tidak diberi penjelasan tambahan.
+Sebelumnya diperiksa 2350 tombol berbeda dan 239 tindakan di menu Tindakan pada database berisi semua modul. 420 tombol di tampilan ClickERP hanya membuka layar, mencari, atau menghitung; namanya sudah cukup, jadi tidak diberi penjelasan tambahan.
 
 | Risiko | Artinya | Jumlah |
 |---|---|---:|
