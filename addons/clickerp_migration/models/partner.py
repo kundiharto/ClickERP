@@ -120,7 +120,7 @@ class PartnerWorker(models.AbstractModel):
         bare = {'__system__', 'public', 'portaltemplate', 'default', 'template'}
         return {
             **self._pictured(source), 'sold': sold, 'bought': source.tally('purchase.order', [('state', 'in', ('purchase', 'done'))], 'partner_id'), 'offered': source.tally('sale.order', [], 'partner_id'),
-            'asked': source.tally('crm.lead', [('partner_id', '!=', False)], 'partner_id'),
+            'asked': source.tally('crm.lead', [('partner_id', '!=', False)], 'partner_id'), 'billed': source.tally('account.move', [('move_type', 'in', ['out_invoice', 'out_refund', 'in_invoice', 'in_refund'])], 'partner_id'),
             'system': [ref(user['partner_id']) for user in users if (user.get('login') or '').lower() in bare],
             'staff': {ref(user['partner_id']): user['id'] for user in users if not user.get('share') and (user.get('login') or '').lower() not in bare},
             'own': [ref(company['partner_id']) for company in source.rows('res.company', [], ['partner_id'])],
@@ -139,11 +139,14 @@ class PartnerWorker(models.AbstractModel):
         for item in Item._find(migration, 'partner', fresh, ('source_id', 'in', list(here))):
             item.write({'status': 'loaded', 'res_id': here[item.source_id]})
         Item._find(migration, 'partner', fresh, ('source_id', 'in', list(system))).write({'status': 'skipped', 'reason': 'system'})
+        # Alamat pribadi hanya ikut bila ada transaksi atas namanya: dokumennya tetap harus punya pelanggan.
+        used = sorted({int(number) for name in ('sold', 'bought', 'offered', 'asked', 'billed') for number in facts.get(name) or {}} | {0})
+        Item._find(migration, 'partner', ('status', '=', 'skipped'), ('reason', '=', 'private'), ('source_id', 'in', used)).write({'status': 'new', 'reason': False})
         self.env.flush_all()
         self.env.cr.execute("""
-            UPDATE clickerp_migration_item SET status = CASE WHEN payload->>'type' = 'private' THEN 'skipped' WHEN merged_ref > 0 THEN 'merged' ELSE 'ready' END,
-                   reason = CASE WHEN payload->>'type' = 'private' THEN 'private' END
-             WHERE migration_id = %s AND kind = 'partner' AND status = 'new'""", [migration.id])
+            UPDATE clickerp_migration_item SET status = CASE WHEN payload->>'type' = 'private' AND NOT source_id = ANY(%s) THEN 'skipped' WHEN merged_ref > 0 THEN 'merged' ELSE 'ready' END,
+                   reason = CASE WHEN payload->>'type' = 'private' AND NOT source_id = ANY(%s) THEN 'private' END
+             WHERE migration_id = %s AND kind = 'partner' AND status = 'new'""", [used, used, migration.id])
         Item.invalidate_model(['status', 'reason'])
         self._ask_same(part)
 

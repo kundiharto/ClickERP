@@ -102,6 +102,15 @@ class TestTrade(TestProducts):
         row = self.report(mine, 'sale')
         self.assertEqual((row['loaded'], row['settled']), (4, True), row)
 
+    def test_a_private_address_with_an_order_still_has_its_customer(self):
+        order = self.tables['sale.order'][3]
+        self.addCleanup(order.update, dict(order))
+        order['partner_id'] = [30, 'Rumah Dimas']
+        with self.source():
+            mine = self.loaded()
+        self.assertEqual((self.here(mine, 30).name, self.here(mine, 4, 'sale').partner_id), ('Rumah Dimas', self.here(mine, 30)))
+        self.assertEqual(self.report(mine)['failed'], 0)
+
     def test_purchases_keep_currency_and_receipts(self):
         with self.source():
             mine = self.loaded()

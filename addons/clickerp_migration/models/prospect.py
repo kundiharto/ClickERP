@@ -48,7 +48,7 @@ class LeadWorker(models.AbstractModel):
         """(aktif, alasan kalah). Yang lama tidak disentuh diarsipkan tanpa dianggap kalah, supaya daftarnya berisi yang masih mungkin."""
         name, won, _sequence = part.facts['stage'].get(str(ref(old.get('stage_id')))) or ('', False, 0)
         if won:
-            return bool(old.get('active')), False
+            return True, False      # yang menang tidak bisa diarsipkan di sini, dan memang pantas terlihat
         if name.lower() == 'lost' or old.get('lost_reason'):
             return False, (old.get('lost_reason') or [0, self.env._('Kalah di sistem lama')])[1]
         fresh = (old.get('create_date') or '') >= fields.Datetime.to_string(fields.Datetime.now() - timedelta(days=RECENT))
