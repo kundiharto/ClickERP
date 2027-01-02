@@ -117,7 +117,7 @@ class PickingWorker(models.AbstractModel):
 
     def _extra(self, part, source):
         """Nomor kiriman berikutnya menyambung yang lama: dua kiriman tidak boleh bernomor sama."""
-        names = [item.payload['name'] for item in self.env['clickerp.migration.item']._find(part.migration_id, 'picking')]
+        names = self._names(part, 'picking')
         for kind in self.env['stock.picking.type'].with_context(active_test=False).search([('company_id', '=', part.migration_id.company_id.id)]):
             self._bump(kind.sequence_id, names)
         return 0

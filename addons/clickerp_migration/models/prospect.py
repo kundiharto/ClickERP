@@ -152,7 +152,7 @@ class InquiryWorker(models.AbstractModel):
 
     def _extra(self, part, source):
         sequence = self.env['ir.sequence'].search([('code', '=', 'pi.inquiry')], limit=1)
-        self._bump(sequence, [item.payload['name'] for item in self.env['clickerp.migration.item']._find(part.migration_id, 'inquiry')])
+        self._bump(sequence, self._names(part, 'inquiry'))
         return 0
 
 

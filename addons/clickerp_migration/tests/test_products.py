@@ -175,6 +175,14 @@ class TestProducts(MigrationCase):
         self.assertEqual((lot.name, lot.product_id, 'diservis' in (lot.note or ''), str(lot.create_date)[:10]), ('2301-A', self.here(mine, 100, 'product'), True, '2023-01-02'))
         self.assertTrue(self.report(mine, 'lot')['settled'])
 
+    def test_a_warehouse_already_named_keeps_its_name(self):
+        """Nama gudang dari profil perusahaan lebih baru daripada nama di sistem lama."""
+        house = self.env['stock.warehouse'].search([('company_id', '=', self.company.id)], limit=1)
+        house.write({'name': 'Gudang Utama Baru', 'code': 'PSL'})
+        with self.source():
+            self.loaded()
+        self.assertEqual((house.name, house.code), ('Gudang Utama Baru', 'PSL'))
+
     def test_nothing_is_in_stock_until_someone_counted_it(self):
         with self.source():
             mine = self.loaded()

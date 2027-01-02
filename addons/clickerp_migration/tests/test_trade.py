@@ -233,6 +233,20 @@ class TestTrade(TestProducts):
         self.assertIn('Ganti layar', done.internal_notes)
         self.assertFalse(done.move_id)
 
+    def test_new_documents_continue_the_old_numbers(self):
+        sequence = self.env['ir.sequence'].search([('code', '=', 'purchase.order'), ('company_id', 'in', (self.company.id, False))], order='company_id', limit=1)
+        sequence.write({'prefix': 'P%(y)s/', 'number_next_actual': 3})
+        layout = self.env['clickerp.quotation.layout'].search([('company_id', '=', self.company.id)], limit=1) or self.env['clickerp.quotation.layout'].create({'company_id': self.company.id})
+        layout.write({'number_format': 'SO/{tahun}/{nomor}', 'next_number': 2})
+        orders, buys = self.tables['sale.order'], self.tables['purchase.order']
+        before = orders[0]['name'], buys[0]['name']
+        self.addCleanup(lambda: (orders[0].update(name=before[0]), buys[0].update(name=before[1])))
+        orders[0]['name'], buys[0]['name'] = 'SO/2026/77', 'P26/00541'
+        with self.source():
+            self.loaded()
+        layout.invalidate_recordset()
+        self.assertEqual((sequence.number_next_actual, layout.next_number), (542, 78))
+
     def test_a_customer_shows_every_order(self):
         """Daftar umum menyembunyikan penawaran lama yang lewat; dari halaman pelanggan semuanya harus tampil."""
         with self.source():

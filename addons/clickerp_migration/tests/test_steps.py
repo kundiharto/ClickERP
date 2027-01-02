@@ -94,6 +94,21 @@ class TestSteps(MigrationCase):
         self.assertEqual((sari.name, sari.active, sari.partner_id.active), ('Sari', False, False))
         self.assertEqual(self.env['mail.mail'].search_count([]), mails, 'undangannya dikirim orang')
 
+    def test_accounts_made_before_keep_what_was_decided(self):
+        """Profil perusahaan sudah membuat akun dan perannya; layar memperlihatkan itu, bukan usulan baru."""
+        stock, sales = self.env.ref('clickerp_roles.role_warehouse'), self.env.ref('clickerp_roles.role_sales')
+        with self.source():
+            mine = self.linked()
+            self.api().company_apply([])
+            login = next(row['login'] for row in self.api().people()['rows'] if row['name'] == 'Dimas')
+            dimas = self.env['res.users'].create({'name': 'Dimas Baru', 'login': login, 'group_ids': [(4, stock.id)]})
+            rows = self.api().people()['rows']
+            self.assertEqual([(row['take'], row['roles'], row['made']) for row in rows if row['name'] == 'Dimas'], [(True, stock.ids, True)])
+            self.api().people_confirm([{'id': row['id'], 'take': row['take'], 'roles': row['roles']} for row in rows])
+            self.assertEqual((self.here(mine, 7, 'user'), dimas.name, dimas.has_group('clickerp_roles.role_sales')), (dimas, 'Dimas Baru', False))
+            self.api().people_confirm([{'id': row['id'], 'take': row['take'], 'roles': sales.ids if row['name'] == 'Dimas' else []} for row in rows])
+        self.assertTrue(dimas.has_group('clickerp_roles.role_sales'), 'yang diubah di layar berlaku')
+
     def test_an_active_person_needs_a_role(self):
         with self.source():
             self.linked()

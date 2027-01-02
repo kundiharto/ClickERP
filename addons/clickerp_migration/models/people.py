@@ -42,9 +42,9 @@ class Migration(models.Model):
         roles = mine._roles()
         ids = {role.get_external_id()[role.id]: role for role in roles}
         limit = fields.Datetime.to_string(fields.Datetime.subtract(fields.Datetime.now(), days=RECENT_DAYS))
-        rows = []
+        rows, have = [], {user.login.lower(): user for user in self.env['res.users'].sudo().with_context(active_test=False).search([])}
         for item in Item._find(mine, 'user'):
-            old, done = item.payload, self.env['res.users'].sudo().browse(item.res_id).exists()
+            old, done = item.payload, self.env['res.users'].sudo().browse(item.res_id).exists() or have.get(item.payload['login'].lower())     # yang dibuat sebelum migrasi sudah diputuskan perannya
             counts = {}
             for role, _label, count in old['work']:
                 counts[role] = counts.get(role, 0) + count
@@ -76,7 +76,7 @@ class Migration(models.Model):
                                      'company_ids': [(6, 0, mine.company_id.ids)], 'group_ids': [(6, 0, (base | wanted).ids)], **({'lang': old['lang']} if old.get('lang') in dict(self.env['res.lang'].get_installed()) else {})})
                 if not take:
                     user.partner_id.active = False
-            elif user != self.env.user and item.res_id:      # akun yang sudah ada sebelum migrasi tidak diubah
+            elif user != self.env.user:      # layar memperlihatkan keadaannya sekarang, jadi yang berbeda memang sengaja diubah
                 if take:
                     user.partner_id.active = True
                 user.write({'active': take, 'group_ids': [(3, role.id) for role in (roles & user.group_ids) - wanted] + [(4, role.id) for role in wanted - user.group_ids]})

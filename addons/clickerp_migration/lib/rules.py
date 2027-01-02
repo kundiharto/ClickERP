@@ -119,3 +119,19 @@ def same_groups(people, important):
         if 1 < len(companies) <= SHARED_BY_MANY and companies & important:
             groups[tuple(sorted(companies))].add(key)
     return sorted(groups.items())
+
+
+def last_number(prefix, suffix, names):
+    """Nomor terakhir dengan format itu, atau 0. Bila formatnya bertahun, hanya tahun terbaru yang dihitung, karena banyak nomor diulang tiap tahun."""
+    def pattern(text):
+        pieces = re.split(r'%\((\w+)\)s', text or '')
+        return ''.join(re.escape(piece) if place % 2 == 0 else r'(\d+)' if piece in ('year', 'y') else r'\d+' for place, piece in enumerate(pieces))
+    before, after = pattern(prefix), pattern(suffix)
+    shape, seat = re.compile(f'{before}(\\d+){after}' + (r'(?:\D.*)?' if suffix else '')), before.count('(\\d+)') + 1
+    found = []
+    for name in names:
+        if match := shape.fullmatch(name or ''):
+            values = [int(value) for value in match.groups()]
+            number = values.pop(seat - 1)
+            found.append((values, number))
+    return max(found)[1] if found else 0

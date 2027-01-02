@@ -53,8 +53,8 @@ class PlaceWorker(models.AbstractModel):
                 continue
             mine = House.search([('company_id', '=', company.id)], order='id')
             found = mine.filtered(lambda house: house.code == code[:5] or house.name.lower() == name.lower())[:1] or (mine - House.browse(made.values()))[:1].filtered(lambda house: not made and not self._busy(house))
-            if found:
-                found.write({'name': name, **({'code': code[:5]} if not self._busy(found) else {})})
+            if found and found.code != code[:5] and found.name.lower() != name.lower():      # gudang bawaan yang belum diberi nama
+                found.write({'name': name, 'code': code[:5]})
             made[str(number)] = (found or House.create({'name': name, 'code': code[:5], 'company_id': company.id})).id
         part.facts = {**part.facts, 'house': made}
 

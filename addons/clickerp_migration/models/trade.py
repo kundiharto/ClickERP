@@ -1,5 +1,4 @@
 """Termin, kurs, penawaran, pesanan, dan order pembelian dari sistem lama, dengan nomor, tanggal, harga, dan sales aslinya."""
-import re
 from contextlib import contextmanager
 
 from odoo import Command, fields, models
@@ -85,12 +84,13 @@ class Trade(models.AbstractModel):
 
     def _bump(self, sequence, names):
         """Nomor berikutnya menyambung nomor terakhir di sistem lama, supaya tidak ada yang bertabrakan."""
-        prefix = sequence.prefix or ''
-        if not sequence or '%' in prefix:
-            return
-        used = [int(found[1]) for name in names if (name or '').startswith(prefix) and (found := re.fullmatch(r'(\d+)', name[len(prefix):]))]
-        if used and max(used) >= sequence.number_next_actual:
-            sequence.number_next_actual = max(used) + 1
+        last = rules.last_number(sequence.prefix, sequence.suffix, names) if sequence else 0
+        if last and last >= sequence.number_next_actual:
+            sequence.number_next_actual = last + 1
+
+    def _names(self, part, kind):
+        self.env.cr.execute("SELECT payload->>'name' FROM clickerp_migration_item WHERE migration_id = %s AND kind = %s AND payload IS NOT NULL", [part.migration_id.id, kind])
+        return [name for name, in self.env.cr.fetchall()]
 
     @contextmanager
     def _unlocked(self, document):
@@ -262,6 +262,13 @@ class SaleWorker(models.AbstractModel):
         orders.invalidate_recordset(['create_date'])
         self._after_load(part, kept)
 
+    def _extra(self, part, source):
+        """Penawaran baru menyambung nomor lama bila format nomornya dipertahankan di tata letak suratnya."""
+        layout = self.env['clickerp.quotation.layout']._for(part.migration_id.company_id)
+        if layout.number_format:
+            self._bump(layout.sequence_id, self._names(part, 'sale'))
+        return 0
+
     def _after_load(self, part, items):
         """Inquiry yang melahirkan penawaran ini dihubungkan lagi, lewat barang yang sama atau satu-satunya permintaan."""
         inquiries = self.env['clickerp.migration.item']._map(part.migration_id, 'inquiry', [ref(item.payload.get('inquiry_id')) for item in items])
@@ -336,5 +343,5 @@ class PurchaseWorker(models.AbstractModel):
 
     def _extra(self, part, source):
         sequence = self.env['ir.sequence'].search([('code', '=', 'purchase.order'), ('company_id', 'in', (part.migration_id.company_id.id, False))], order='company_id', limit=1)
-        self._bump(sequence, [item.payload['name'] for item in self.env['clickerp.migration.item']._find(part.migration_id, 'purchase')])
+        self._bump(sequence, self._names(part, 'purchase'))
         return 0

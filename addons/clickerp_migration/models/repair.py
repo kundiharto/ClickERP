@@ -63,7 +63,7 @@ class RepairWorker(models.AbstractModel):
             repair.invalidate_recordset(['create_date'])
 
     def _extra(self, part, source):
-        names = [item.payload['name'] for item in self.env['clickerp.migration.item']._find(part.migration_id, 'repair')]
+        names = self._names(part, 'repair')
         for kind in self.env['stock.picking.type'].search([('code', '=', 'repair_operation'), ('company_id', '=', part.migration_id.company_id.id)]):
             self._bump(kind.sequence_id, names)
         return 0

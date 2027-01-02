@@ -52,6 +52,14 @@ class TestRules(BaseCase):
         self.assertEqual(rules.place_key('Sumatera Utara'), rules.place_key('Sumatra Utara'))
         self.assertNotEqual(rules.place_key('Jawa Barat'), rules.place_key('Jawa Tengah'))
 
+    def test_the_next_number_continues(self):
+        old = ['P/25/00333', 'P/26/00541', 'P/26/00542', 'P00295', 'New', None]
+        self.assertEqual(rules.last_number('P/%(y)s/', False, old), 542)
+        self.assertEqual(rules.last_number('P', '', old), 295)
+        quotes = ['SM.10189/QUO/12/2022', 'SM.5723/QUO/12/2026', 'SM.5721/QUO/12/2026-Rev.01', 'SM.0347/QUO/01/2026', 'SM.9999/INV/12/2026']
+        self.assertEqual(rules.last_number('SM.', '/QUO/%(month)s/%(year)s', quotes), 5723, 'hanya tahun terbaru')
+        self.assertEqual(rules.last_number('SM.', '/QUO/%(month)s/%(year)s', ['SO/1']), 0)
+
     def test_empty_html(self):
         self.assertEqual(rules.html_or_empty('<p><br></p>&nbsp;'), '')
         self.assertEqual(rules.html_or_empty('<p>Kirim pagi</p>'), '<p>Kirim pagi</p>')
