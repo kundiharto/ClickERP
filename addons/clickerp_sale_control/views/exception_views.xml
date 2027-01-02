@@ -5,15 +5,19 @@
         <field name="model">clickerp.sale.exception.wizard</field>
         <field name="arch" type="xml">
             <form string="Ajukan Persetujuan">
-                <field name="order_id" invisible="1"/><field name="after_confirm" invisible="1"/>
+                <field name="order_id" invisible="1"/><field name="after_confirm" invisible="1"/><field name="can_self_approve" invisible="1"/>
                 <group>
                     <field name="payment_term_id" invisible="not after_confirm" required="after_confirm" options="{'no_create': True, 'no_open': True}"
                            help="Pesanan langsung memakai termin ini begitu disetujui."/>
                     <field name="summary" invisible="not summary"/>
                     <field name="reason_note" required="1" placeholder="Misalnya: pelanggan lama, pembayarannya selalu lancar"/>
                 </group>
+                <p class="text-muted" invisible="not superior_name">Diputuskan atasan Anda: <field name="superior_name" nolabel="1" class="fw-bold"/>.</p>
                 <footer>
-                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary"/>
+                    <button name="action_submit_approve" type="object" string="Ajukan &amp; Setujui" class="btn-primary" invisible="not can_self_approve"
+                            title="Anda penyetujunya. Riwayatnya ditandai disetujui sendiri."/>
+                    <button name="action_submit" type="object" string="Ajukan" class="btn-primary" invisible="can_self_approve"/>
+                    <button name="action_submit" type="object" string="Ajukan Saja" invisible="not can_self_approve" title="Diputuskan nanti oleh Anda atau penyetuju lain."/>
                     <button special="cancel" string="Batal"/>
                 </footer>
             </form>
@@ -61,7 +65,7 @@
                     </field>
                     <group>
                         <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note" placeholder="Wajib diisi bila menolak"/>
-                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/><field name="changed" invisible="not changed"/>
+                        <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/><field name="self_approved" invisible="not self_approved"/><field name="changed" invisible="not changed"/>
                     </group>
                 </sheet>
                 <chatter/>
@@ -75,7 +79,7 @@
             <list create="0" delete="0">
                 <field name="currency_id" column_invisible="1"/>
                 <field name="create_date" string="Diajukan"/><field name="order_name"/><field name="partner_id"/><field name="summary"/><field name="amount_total" optional="show"/>
-                <field name="submitter_id" widget="many2one_avatar_user"/><field name="decided_by" optional="show"/>
+                <field name="submitter_id" widget="many2one_avatar_user"/><field name="decided_by" optional="show"/><field name="self_approved" optional="show"/>
                 <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'pending'" decoration-danger="state == 'rejected'"/>
             </list>
         </field>
@@ -89,6 +93,7 @@
                 <filter name="pending" string="Menunggu Keputusan" domain="[('state', '=', 'pending')]"/>
                 <filter name="to_review" string="Perlu Saya Putuskan" domain="[('state', '=', 'pending'), ('approval_request_id.approver_ids', 'any', [('user_id', '=', uid), ('status', '=', 'pending')])]"/>
                 <filter name="mine" string="Pengajuan Saya" domain="[('submitter_id', '=', uid)]"/>
+                <filter name="self_approved" string="Disetujui Sendiri" domain="[('self_approved', '=', True)]"/>
                 <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
             </search>
         </field>

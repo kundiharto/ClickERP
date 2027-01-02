@@ -1,3 +1,10 @@
+# PR_TERAKHIR — Syarat khusus dari pimpinan
+
+- **Sebabnya:** pemohon syarat khusus (termin, DP, minimum, tunggakan, batas kredit) dulu tidak pernah boleh memutuskan sendiri, jadi pengajuan pimpinan jatuh ke bawahannya yang juga penyetuju. Diskon sudah mengikuti jenjang jabatan.
+- **`clickerp_sale_control` 20.0.0.15.0:** aturannya kini sama. Atasan yang juga penyetuju memutuskan lebih dulu; tanpa atasan seperti itu, **Ajukan & Setujui** tampil dan riwayatnya ditandai Disetujui Sendiri. Jendela gabungan memutuskan diskon dan syaratnya sekaligus.
+- **Pengajuan yang sudah telanjur menunggu** tidak dipindahkan: tarik, lalu ajukan lagi.
+- **Pemasangan:** `git pull`, lalu `./tools/perbarui.sh`.
+
 # PR_TERAKHIR — Harga dan bukti pemasok
 
 - **`clickerp_order_supply` 20.0.0.4.0:** baris vendor di produk membuka jendela berisi ongkir beserta mata uangnya, kurir, asal barang, garansi, bukti penawaran, dan riwayat pembelian. Bukti bisa ditempel, diseret, atau dipilih.

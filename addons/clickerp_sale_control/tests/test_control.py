@@ -235,16 +235,53 @@ class TestSaleControl(PricingCommon):
         with self.assertRaises(ValidationError):
             self.control.with_user(self.admin).write({'approver_ids': [Command.link(portal.id)]})
 
-    def test_22_approver_cannot_approve_own_request(self):
-        self.control.approver_ids = self.seller
+    def _under(self, user, boss):
+        people = {who: self.env['hr.employee'].sudo().create({'name': who.name, 'user_id': who.id, 'company_id': self.company.id}) for who in (user, boss)}
+        people[user].parent_id = people[boss]
+
+    def _window(self):
+        wizard = self.env['clickerp.sale.exception.wizard'].with_user(self.seller).browse(self.order.with_user(self.seller).action_request_exception()['res_id'])
+        wizard.reason_note = 'Pelanggan lama'
+        return wizard
+
+    def test_22_the_leader_is_not_sent_to_subordinates(self):
+        """Penyetuju tanpa atasan memutuskan sendiri, walau bawahannya juga diberi hak ini."""
+        self._under(self.other, self.seller)
+        self.control.approver_ids = self.seller | self.other
         self.order.payment_term_id = self.term60
-        with self.assertRaisesRegex(UserError, 'Belum ada penyetuju selain Anda'):
-            self.ask()
-        self.control.approver_ids = self.seller | self.boss
-        request = self.ask()
+        wizard = self._window()
+        self.assertEqual((wizard.can_self_approve, wizard.superior_name), (True, False))
+        wizard.action_submit_approve()
+        request = self.order.exception_ids
+        self.assertEqual((request.state, request.decided_by, request.self_approved), ('approved', self.seller, True))
+        self.assertEqual(request.sudo().approval_request_id.approver_ids.user_id, self.seller, 'bawahannya tidak ikut ditanya')
+        self.assertFalse(self.order.control_note)
+
+    def test_22b_a_superior_who_may_decide_comes_first(self):
+        self._under(self.seller, self.boss)
+        self.control.approver_ids = self.seller | self.boss | self.other
+        self.order.payment_term_id = self.term60
+        wizard = self._window()
+        self.assertEqual((wizard.can_self_approve, wizard.superior_name), (False, self.boss.name))
+        with self.assertRaisesRegex(UserError, 'atasan Anda'), self.cr.savepoint():
+            wizard.action_submit_approve()
+        wizard.action_submit()
+        request = self.order.exception_ids
+        self.assertEqual(request.sudo().approval_request_id.approver_ids.user_id, self.boss)
         with self.assertRaisesRegex(UserError, 'orang lain'):
             request.with_user(self.seller).decide('approve')
         request.with_user(self.boss).decide('approve')
+        self.assertEqual((request.state, request.self_approved), ('approved', False))
+
+    def test_22c_others_still_may_not_decide(self):
+        self.order.payment_term_id = self.term60
+        wizard = self._window()
+        self.assertFalse(wizard.can_self_approve)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            wizard.action_submit_approve()
+        self.control.approver_ids = self.env['res.users']
+        with self.assertRaisesRegex(UserError, 'Belum ada penyetuju'):
+            self.ask()
 
     def test_23_records_are_protected(self):
         self.order.payment_term_id = self.term60

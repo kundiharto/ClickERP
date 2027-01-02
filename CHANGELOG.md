@@ -25,6 +25,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
+- `21.30 WIB` · **Syarat khusus dari pimpinan tidak lagi dikirim ke bawahannya.** Penyetuju yang tidak punya atasan penyetuju mengklik **Ajukan & Setujui** untuk termin, DP, minimum pesanan, dan diskonnya sekaligus. Yang punya atasan tetap diputuskan atasannya. [Panduan](docs/modul/penjualan-layanan.md#kendali-penjualan)
 - `20.00 WIB` · **Staf Pembelian bisa mengisi dan mengubah harga pemasok.** Sebelumnya perubahannya ditolak saat disimpan.
 - `18.11 WIB` · **PPN tidak hilang dari penawaran baru** bila negara di alamat kirim pelanggan belum diisi. Sebelumnya pelanggan seperti itu dianggap pembeli luar negeri.
 - `18.11 WIB` · **Barang yang harganya lewat masa berlaku tidak bisa lagi terkirim** lewat pesanan lama yang digandakan.

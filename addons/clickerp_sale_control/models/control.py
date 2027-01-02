@@ -27,7 +27,7 @@ class SaleControl(models.Model):
     approver_ids = fields.Many2many('res.users', string='Penyetuju', compute='_compute_approver_ids', inverse='_inverse_approver_ids',
                                     domain="[('share', '=', False)]",
                                     help='Pengguna yang boleh memutuskan termin, DP, dan pesanan di bawah minimum, serta mengubah standar pembayaran pelanggan. '
-                                         'Cukup satu yang menyetujui, dan pemohon tidak dapat menyetujui pengajuannya sendiri.')
+                                         'Cukup satu yang menyetujui. Pengajuan seorang penyetuju diputuskan atasannya; yang tidak punya atasan penyetuju memutuskan sendiri.')
     payment_term_id = fields.Many2one('account.payment.term', 'Termin Standar', tracking=True, ondelete='restrict',
                                       help='Dipakai untuk pelanggan yang belum punya termin sendiri. Selama kosong, termin dan DP pelanggan tersebut belum diperiksa. '
                                            'Untuk penjualan tunai, pilih termin pembayaran langsung.')

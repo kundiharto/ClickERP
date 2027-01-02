@@ -2983,9 +2983,9 @@
   {
    "module": "clickerp_sale_control",
    "file": "addons/clickerp_sale_control/models/exception.py",
-   "line": 261,
+   "line": 275,
    "surface_type": "python_text",
-   "current_text": "Belum ada penyetuju selain Anda. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.",
+   "current_text": "Belum ada penyetuju. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.",
    "target_menu_label": "Penjualan ▸ Konfigurasi ▸ Kendali Penjualan",
    "target_action_xmlid_or_route": "clickerp_sale_control.action_control_current",
    "prefilter_context": "",

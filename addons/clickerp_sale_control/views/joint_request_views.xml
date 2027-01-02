@@ -10,7 +10,9 @@
                 <div class="alert alert-info" role="alert" invisible="not terms_summary">
                     <strong>Syarat ini ikut diajukan dengan catatan yang sama:</strong>
                     <field name="terms_summary" nolabel="1" class="d-block mb-0"/>
-                    Diputuskan terpisah dari diskonnya, oleh penyetuju termin, DP, dan minimum pesanan.
+                    <field name="terms_self_approve" invisible="1"/>
+                    <span invisible="terms_self_approve">Diputuskan terpisah dari diskonnya, oleh penyetuju termin, DP, dan minimum pesanan.</span>
+                    <span invisible="not terms_self_approve">“Ajukan &amp; Setujui” memutuskan diskon dan syarat ini sekaligus.</span>
                 </div>
             </xpath>
             <xpath expr="//field[@name='reason_note']" position="attributes"><attribute name="required">reason_code == 'other' or terms_summary</attribute></xpath>

@@ -299,8 +299,9 @@ Penawaran baru langsung terisi termin dan DP standar, jadi penawaran biasa tidak
 
 **Aturannya**
 
-- Harganya juga tertahan? Jendelanya memuat harga dan syarat sekaligus dengan satu catatan. Penyetuju Diskon dan penyetuju syarat tetap memutuskan bagiannya sendiri, dan yang memegang kedua hak memutuskan dari satu layar.
-- Pemohon tidak dapat menyetujui pengajuannya sendiri. Persetujuan paksa juga tidak berlaku.
+- Harganya juga tertahan? Jendelanya memuat harga dan syarat sekaligus dengan satu catatan. Penyetuju Diskon dan penyetuju syarat tetap memutuskan bagiannya sendiri, dan yang memegang kedua hak memutuskan dari satu layar. Bila ia sendiri yang mengajukan, **Ajukan & Setujui** memutuskan keduanya sekaligus.
+- **Penyetuju yang mengajukan sendiri:** sama seperti diskon. Bila atasannya juga penyetuju, atasan itu yang memutuskan dan namanya tertulis di jendela pengajuan. Bila tidak, misalnya Direktur, ia mengklik **Ajukan & Setujui** dan tidak menunggu bawahannya. Riwayatnya ditandai **Disetujui Sendiri**. Atasan dibaca dari data karyawan.
+- Selain itu, pemohon tidak dapat menyetujui pengajuannya sendiri. Persetujuan paksa juga tidak berlaku.
 - Persetujuan gugur bila pelanggan berganti, total naik melewati **Berlaku Sampai Nilai**, atau syaratnya menjadi lebih berisiko. Total yang turun tetap sah.
 - Termin atau DP yang diubah penyetuju langsung masuk ke penawarannya dan mengikat seluruh persetujuan itu, juga bila yang diminta sebenarnya hal lain. Contoh: boleh di bawah minimum, asal DP 50%.
 - Syarat yang ditetapkan penyetuju tetap mengikat setelah pesanan dikonfirmasi, walau standarnya lebih longgar. Terminnya hanya berubah lewat **Ajukan Termin**, dan jumlah di bawah minimum hanya bisa dikurangi lagi oleh penyetuju.

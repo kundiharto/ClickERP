@@ -33,6 +33,7 @@ Pelanggan lama meminta barang lagi. Sales senang dan langsung mengirimnya. Dua b
 - **Penahannya lepas sendiri begitu tunggakannya dibayar.** Pengajuan yang masih menunggu ikut ditutup, dan salesnya diberi tahu.
 - **Persetujuan berlaku untuk satu penawaran itu.** Penawaran berikutnya diperiksa lagi.
 - **Standar khusus langsung mengenai penawaran draf yang sudah ada**, dan penawaran baru otomatis memakai terminnya. Penawaran yang sudah dikirim tidak ikut berubah, jadi bicarakan langsung dengan salesnya.
+- **Penawaran Anda sendiri tidak menunggu bawahan.** Bila Anda penyetuju dan tidak punya atasan yang juga penyetuju, klik **Ajukan & Setujui**. Riwayatnya ditandai **Disetujui Sendiri**.
 - **Hanya penyetuju yang melihat angka piutang** di pengajuan. Sales melihat statusnya, bukan jumlahnya.
 - **Sales tidak bisa mengubah standar pelanggan.** Kelonggaran untuk satu penawaran diajukan dari penawarannya.
 

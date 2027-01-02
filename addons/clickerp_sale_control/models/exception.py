@@ -65,6 +65,7 @@ class SaleException(models.Model):
     decision_note = fields.Text('Catatan Keputusan')
     decided_by = fields.Many2one('res.users', 'Diputuskan Oleh', readonly=True)
     decided_at = fields.Datetime('Diputuskan Pada', readonly=True)
+    self_approved = fields.Boolean('Disetujui Sendiri', readonly=True, help='Pemohon dan penyetujunya orang yang sama.')
     can_decide = fields.Boolean(compute='_compute_can_decide')
 
     @api.depends('order_id', 'partner_id')
@@ -77,7 +78,8 @@ class SaleException(models.Model):
     def _compute_can_decide(self):
         for rec in self:
             waiting = rec.sudo().approval_request_id.approver_ids.filtered(lambda a: a.status == 'pending').user_id
-            rec.can_decide = rec.state == 'pending' and self.env.user in waiting
+            rec.can_decide = rec.state == 'pending' and self.env.user in waiting and not (
+                rec.submitter_id == self.env.user and rec._approval_superior(self.env.user, rec.company_id))
 
     # ------------------------------------------------------------------ CRUD: hanya sistem
     @api.model_create_multi
@@ -101,8 +103,9 @@ class SaleException(models.Model):
 
     # ------------------------------------------------------------------ mengajukan
     @api.model
-    def _request(self, order, reason, term=None):
-        """`term`: termin baru yang diminta, hanya untuk pesanan yang sudah dikonfirmasi."""
+    def _request(self, order, reason, term=None, self_approve=False):
+        """`term`: termin baru yang diminta, hanya untuk pesanan yang sudah dikonfirmasi. `self_approve`: pemohon sekaligus memutuskan,
+        hanya bila ia penyetuju tanpa atasan yang berhak memutuskan."""
         order.ensure_one()
         order.check_access('write')
         self.env.cr.execute('SELECT id FROM sale_order WHERE id = %s FOR UPDATE', [order.id])
@@ -133,9 +136,17 @@ class SaleException(models.Model):
             'ok_term_id': (term if confirmed else order.payment_term_id).id, 'ok_dp_percent': terms.get('dp', 0.0), 'ok_amount': order.amount_total,
             'after_confirm': confirmed, 'new_term_id': term.id if confirmed else False, 'dp_percent': terms.get('dp', 0.0), 'partner_due': due, 'partner_overdue': overdue, 'line_ids': [(0, 0, {
                 'product_id': product.id, 'minimum': minimum, 'qty': qty, 'ok_minimum': qty}) for product, minimum, qty in issues['moq']]})
-        request.with_env(self.env)._submit_approval()
+        request.with_env(self.env)._submit_approval(only=self.env.user if self_approve else None)
         order.message_post(body=self.env._('Persetujuan diajukan: %s', '; '.join(order._control_texts(issues))))
+        if self_approve:
+            request.with_env(self.env).decide('approve')
         return request.with_env(self.env)
+
+    @api.model
+    def _deciders(self, company):
+        """(pengguna ini boleh memutuskan pengajuannya sendiri, nama atasan yang memutuskannya)"""
+        superior = self._approval_superior(self.env.user, company)
+        return bool(not superior and self.env.user.has_group(APPROVER)), superior.name or False
 
     @api.model
     def _receivable(self, order):
@@ -248,6 +259,9 @@ class SaleException(models.Model):
     def _approval_group(self):
         return APPROVER
 
+    def _approval_allow_self(self):
+        return True     # sama seperti diskon: atasannya lebih dulu, dan pimpinan tidak menunggu bawahannya
+
     def _approval_category(self):
         return 'clickerp_sale_control.category_exception'
 
@@ -258,7 +272,7 @@ class SaleException(models.Model):
         return 'pending'
 
     def _approval_missing_approver_message(self):
-        return self.env._('Belum ada penyetuju selain Anda. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
+        return self.env._('Belum ada penyetuju. Tunjuk orangnya di Penjualan ▸ Konfigurasi ▸ Kendali Penjualan.')
 
     def _on_approved(self, request, actor):
         if self._outdated():
@@ -326,11 +340,12 @@ class SaleException(models.Model):
         self.order_id.message_post(body=self.env._('Pengajuan syarat khusus ditarik.'))
 
     def _decide(self, state, request, actor):
-        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now()})
-        label = self.env._('ditolak') if state != 'approved' else self.env._('disetujui dengan perubahan') if self.changed else self.env._('disetujui')
+        own = state == 'approved' and actor == self.submitter_id
+        internal(self).write({'state': state, 'decided_by': actor.id, 'decided_at': self.env.cr.now(), 'self_approved': own})
+        label = self.env._('disetujui pemohonnya sendiri') if own else self.env._('ditolak') if state != 'approved' else self.env._('disetujui dengan perubahan') if self.changed else self.env._('disetujui')
         self.env['pi.decision']._log('commercial_exception', self, state, self.env._('Syarat khusus %(n)s %(s)s', n=self.display_name, s=label),
                                      reason=self.decision_note, approval=request, user=actor, evidence={
-                                         'term_days': self.term_days, 'dp': self.dp_percent, 'ok_term': self.ok_term_id.id, 'ok_dp': self.ok_dp_percent, 'ok_amount': self.ok_amount, 'standard_days': self.standard_days, 'standard_dp': self.standard_dp,
+                                         'self_approved': own, 'term_days': self.term_days, 'dp': self.dp_percent, 'ok_term': self.ok_term_id.id, 'ok_dp': self.ok_dp_percent, 'ok_amount': self.ok_amount, 'standard_days': self.standard_days, 'standard_dp': self.standard_dp,
                                          'amount_total': self.amount_total, 'overdue': self.overdue_needed and self.partner_overdue,
                                          'credit': self.credit_needed, 'moq': [{'product': l.product_id.id, 'minimum': l.minimum, 'qty': l.qty, 'ok': l.ok_minimum} for l in self.line_ids]})
 
@@ -343,7 +358,7 @@ class SaleException(models.Model):
             raise UserError(self.env._('Keputusan tidak dikenal.'))
         if self.state != 'pending':
             raise UserError(self.env._('Pengajuan ini sudah diputuskan atau tidak berlaku lagi.'))
-        if self.sudo().submitter_id == self.env.user:
+        if self.sudo().submitter_id == self.env.user and not self.can_decide:
             raise UserError(self.env._('Anda yang mengajukannya, jadi keputusannya harus diambil orang lain.'))
         if not self.can_decide:
             raise AccessError(self.env._('Anda bukan penyetuju yang ditunggu pada pengajuan ini.'))
@@ -405,6 +420,14 @@ class SaleExceptionWizard(models.TransientModel):
     payment_term_id = fields.Many2one('account.payment.term', 'Termin yang Diminta')
     summary = fields.Text('Yang Diminta', compute='_compute_summary')
     reason_note = fields.Text('Alasan')
+    can_self_approve = fields.Boolean(compute='_compute_deciders')
+    superior_name = fields.Char('Diputuskan Atasan Anda', compute='_compute_deciders')
+
+    @api.depends_context('uid')
+    @api.depends('order_id')
+    def _compute_deciders(self):
+        for rec in self:
+            rec.can_self_approve, rec.superior_name = self.env['clickerp.sale.exception']._deciders(rec.order_id.company_id)
 
     @api.depends('order_id')
     def _compute_after_confirm(self):
@@ -423,9 +446,19 @@ class SaleExceptionWizard(models.TransientModel):
             else:
                 rec.summary = False
 
+    def action_submit_approve(self):
+        """Penyetuju tanpa atasan mengajukan dan memutuskan sekaligus. Pengajuannya tetap tercatat lengkap."""
+        return self._submit(self_approve=True)
+
     def action_submit(self):
+        return self._submit()
+
+    def _submit(self, self_approve=False):
         self.ensure_one()
-        self.env['clickerp.sale.exception']._request(self.order_id, self.reason_note, self.payment_term_id)
+        request = self.env['clickerp.sale.exception']._request(self.order_id, self.reason_note, self.payment_term_id, self_approve=self_approve)
+        waiting = request.state == 'pending'
+        done = self.env._('Pesanan langsung memakai termin baru.') if request.after_confirm else self.order_id._quote_ready_text()
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
-            'type': 'info', 'title': self.env._('Persetujuan diajukan'), 'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.'),
+            'type': 'info' if waiting else 'success', 'title': self.env._('Persetujuan diajukan') if waiting else self.env._('Syarat khusus disetujui'),
+            'message': self.env._('Menunggu keputusan penyetuju. Anda akan diberi tahu.') if waiting else done,
             'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'}}}

@@ -135,13 +135,16 @@ class DiscountWizard(models.TransientModel):
     _inherit = 'clickerp.quotation.discount.wizard'
 
     terms_summary = fields.Text('Syarat yang Ikut Diajukan', compute='_compute_terms_summary')
+    terms_self_approve = fields.Boolean(compute='_compute_terms_summary')     # "Ajukan & Setujui" juga memutuskan syaratnya
 
-    @api.depends('order_id', 'needs_approval')
+    @api.depends_context('uid')
+    @api.depends('order_id', 'needs_approval', 'can_self_approve')
     def _compute_terms_summary(self):
         """Hanya bila harganya memang perlu disetujui; potongan yang langsung berlaku tidak menyeret pengajuan syarat."""
         for wizard in self:
             issues = wizard.needs_approval and wizard.order_id._terms_to_request()
             wizard.terms_summary = '\n'.join(wizard.order_id._control_texts(issues)) if issues else False
+            wizard.terms_self_approve = bool(issues) and wizard.can_self_approve and self.env[EXCEPTION]._deciders(wizard.order_id.company_id)[0]
 
     def _submit(self, self_approve=False):
         self.ensure_one()
@@ -150,10 +153,14 @@ class DiscountWizard(models.TransientModel):
         order, note = self.order_id, (self.reason_note or '').strip()
         if not note:
             raise UserError(self.env._('Tulis catatannya. Penyetuju termin, DP, dan minimum pesanan memutuskan dari catatan ini.'))
+        both = self_approve and self.terms_self_approve
         result = super()._submit(self_approve=self_approve)
         discount = self.env[DISCOUNT].search([('order_id', '=', order.id)], limit=1)
-        terms = self.env[EXCEPTION]._request(order, note)
+        terms = self.env[EXCEPTION]._request(order, note, self_approve=both)
         internal(discount.sudo()).write({'exception_id': terms.id})
+        if both:
+            result['params'].update(title=self.env._('Diskon dan syarat khusus disetujui'), message=order._quote_ready_text())
+            return result
 
         def who(request, role):
             people = request.sudo().approval_request_id.approver_ids.user_id

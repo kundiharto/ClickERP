@@ -243,10 +243,18 @@ class TestJointRequest(PricingCommon):
         screen.action_pair_reject()
         self.assertEqual((terms.state, terms.decision_note, discount.state), ('rejected', 'Masih menunggak', 'pending'))
 
-    def test_18_own_discount_but_never_own_terms(self):
-        """Penyetuju Diskon yang mengajukan boleh memutuskan harganya sendiri, tetapi tidak syaratnya."""
+    def test_18_both_rights_settle_both_at_once(self):
+        """Pimpinan yang memegang kedua hak memutuskan harga dan syaratnya sekaligus, tidak menunggu penyetuju lain."""
         self.seller.sudo().group_ids += self.env.ref(PRICE)
         self.control.approver_ids += self.seller
+        discount, terms, result = self.submit(approve=True)
+        self.assertEqual((discount.state, discount.self_approved, terms.state, terms.self_approved), ('approved', True, 'approved', True))
+        self.assertEqual(result['params']['type'], 'success')
+        self.assertFalse(self.order.control_note)
+        self.assertEqual(terms.amount_total, self.order.amount_total)
+
+    def test_18b_own_discount_without_the_right_for_terms(self):
+        self.seller.sudo().group_ids += self.env.ref(PRICE)
         discount, terms, result = self.submit(approve=True)
         self.assertEqual((discount.state, discount.self_approved, terms.state), ('approved', True, 'pending'))
         self.assertIn('syarat khusus', result['params']['message'])

@@ -14,6 +14,9 @@ describe('clickerp.sale.exception', 'action_cancel_request', 'medium', 'Menarik 
          undo='Ajukan lagi dari penawarannya.')
 describe('clickerp.sale.exception.wizard', 'action_submit', 'medium', 'Mengirim permintaan persetujuan syarat khusus ke penyetuju.',
          undo='Selama menunggu, buka pengajuannya lalu klik “Tarik Pengajuan”.')
+describe('clickerp.sale.exception.wizard', 'action_submit_approve', 'medium', 'Mengajukan syarat khusus sekaligus menyetujuinya sendiri.',
+         effects=['Penawaran atau pesanannya langsung memakai syarat ini.', 'Riwayatnya ditandai disetujui sendiri.'],
+         undo='Persetujuan tidak bisa ditarik. Bila keliru, ubah lagi terminnya di penawaran atau pesanan.')
 
 PAIRED = ['clickerp.quotation.discount', 'clickerp.sale.exception', 'clickerp.approval.request']
 describe(PAIRED, 'action_pair_approve', 'high', 'Menyetujui pengajuan yang diajukan bersama ini, yaitu diskon atau syarat khususnya.',
