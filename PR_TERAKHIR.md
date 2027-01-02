@@ -4,6 +4,7 @@
 - **Hak akses:** Staf Pembelian boleh mengelola harga pemasok. Ongkir, bukti, dan berkasnya mengikuti hak melihat harga beli.
 - **`clickerp_migration` 20.0.0.5.0:** dasar pembelian dan buktinya ikut dibawa. Migrasi yang sedang berjalan mengambilnya sendiri setelah diperbarui; isian yang sudah diubah orang tidak ditimpa.
 - **PJ dan templatnya:** PJ tampil di bagian atas penawaran (`clickerp_quotation`), keadaan sekarang tampil di Riwayat PJ (`clickerp_ownership`), dan templat email tiap sales ikut dipindahkan.
+- **Daftar wilayah:** `tools/wilayah.sh` mengisi daftar Indonesia tanpa menghentikan server (`clickerp_address` 20.0.0.2.2 menampilkan keterangan bila daftarnya kosong).
 - **Petunjuk baru:** pengaturan alamat web, termasuk sebab sesi selalu kedaluwarsa.
 - **Pengujian:** dicoba dengan data sungguhan. Semua baris harga pemasok dicocokkan dan harganya tidak berubah; buktinya dicoba pada 801 baris.
 - **Belum selesai:** ongkir belum dihitung ke rekomendasi harga jual.

@@ -49,7 +49,7 @@ export class AddressInput extends Component {
         this.timer = null;
         this.state = proxy({
             countries: [], cfg: null, global: { external_parser: false }, pasteOpen: false, pasteText: "", parsing: false,
-            parsed: null, rows: [], undo: null, issues: {}, duplicates: [], preview: "", errors: [], busy: false, manual: {},
+            parsed: null, rows: [], undo: null, issues: {}, duplicates: [], preview: "", errors: [], busy: false, manual: {}, unloaded: "",
             open: "", query: "", hits: [],
         });
         onWillStart(async () => {
@@ -167,6 +167,7 @@ export class AddressInput extends Component {
         const res = await rpc("/clickerp/address/lookup", { level: lv.key, q, limit: 12, ...this.parentParams(lv.key) });
         if (this.state.open === lv.key) {
             this.state.hits = res;
+            if (!q) { this.state.unloaded = res.length ? "" : lv.key; }
         }
     }
     onBlurLevel(lv) {

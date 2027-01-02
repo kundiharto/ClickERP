@@ -51,7 +51,7 @@ dr5hn/{countries,states,cities}.json   wilayah/{wilayah,wilayah_kodepos}.{csv|sq
 ```
 Opsi: `--source-dir`, `--countries ID,SG,…` (bawaan ID,SG,MY,US,GB,AU,JP,CN,DE,NL), `--only dr5hn,kemendagri,geonames,backfill`, `--dry-run` (savepoint dibatalkan), `--download` (bawaan mati), `--batch-size`. Keluaran JSON `inserted/updated/skipped/rejected` per entitas + `warnings`. Untuk ID, dr5hn dilewati bila data kemendagri tersedia. Baris ditolak: kode pos tak sesuai `zip_regex`, induk tak ditemukan.
 
-Lokal / produksi (Docker):
+Untuk Indonesia cukup `./tools/wilayah.sh` ([petunjuk](INSTALASI.md#daftar-wilayah)). Negara lain atau sumber berkas sendiri, lokal / produksi (Docker):
 ```bash
 docker-compose run --rm --entrypoint python -v /path/ke/data:/data:ro web /opt/odoo/odoo-bin --addons-path=/opt/odoo/addons,/mnt/clickerp-addons seed_addresses -c /etc/odoo/odoo.conf -d clickerp --db_password="$POSTGRES_PASSWORD" --source-dir /data --dry-run
 ```

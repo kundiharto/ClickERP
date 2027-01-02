@@ -8,11 +8,12 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Baru**
 
-- `19.24 WIB` · **Klik satu baris vendor untuk melihat seluruh dasar pembeliannya.** Harga, ongkir, kurir, asal barang, garansi, bukti penawaran, dan riwayat pembelian ada di satu jendela. Harga yang sudah lewat langsung terlihat. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
-- `19.24 WIB` · **Bukti penawaran pemasok cukup ditempel.** Tangkapan layar masuk dengan Ctrl+V; PDF dan Excel bisa diseret. Hanya yang berhak melihat harga beli yang bisa membukanya. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
-- `19.24 WIB` · **Templat email tiap sales ikut pindah dari sistem lama.** Penawaran terkirim dengan teks, tanda tangan, dan alamat email PJ-nya sendiri, juga bila rekannya yang menekan Kirim. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
-- `19.24 WIB` · **PJ penawaran terlihat di bawah nama pelanggan.** Sebelumnya tersembunyi di tab Info Lainnya.
-- `19.24 WIB` · **Dasar pembelian dari sistem lama ikut pindah.** Ongkir, kurir, asal barang, garansi, dan bukti penawarannya diambil sendiri setelah ClickERP diperbarui, selama migrasinya belum disahkan. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `20.00 WIB` · **Klik satu baris vendor untuk melihat seluruh dasar pembeliannya.** Harga, ongkir, kurir, asal barang, garansi, bukti penawaran, dan riwayat pembelian ada di satu jendela. Harga yang sudah lewat langsung terlihat. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
+- `20.00 WIB` · **Bukti penawaran pemasok cukup ditempel.** Tangkapan layar masuk dengan Ctrl+V; PDF dan Excel bisa diseret. Hanya yang berhak melihat harga beli yang bisa membukanya. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok)
+- `20.00 WIB` · **Templat email tiap sales ikut pindah dari sistem lama.** Penawaran terkirim dengan teks, tanda tangan, dan alamat email PJ-nya sendiri, juga bila rekannya yang menekan Kirim. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
+- `20.00 WIB` · **PJ penawaran terlihat di bawah nama pelanggan.** Sebelumnya tersembunyi di tab Info Lainnya.
+- `20.00 WIB` · **Daftar kota sampai kelurahan dimuat dengan satu perintah.** `./tools/wilayah.sh` mengisi kota, kecamatan, kelurahan, dan kode pos Indonesia; isian alamat memberi tahu bila daftarnya belum ada. [Panduan](docs/INSTALASI.md#daftar-wilayah)
+- `20.00 WIB` · **Dasar pembelian dari sistem lama ikut pindah.** Ongkir, kurir, asal barang, garansi, dan bukti penawarannya diambil sendiri setelah ClickERP diperbarui, selama migrasinya belum disahkan. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
 - `18.11 WIB` · **ClickERP yang sudah terpasang diperbarui dengan satu perintah.** Dicadangkan dulu, hanya modul yang tertinggal yang diperbarui, dan datanya tetap. Tidak perlu dipasang ulang. [Panduan](docs/INSTALASI.md#memperbarui)
 - `18.11 WIB` · **Administrator bisa menjawab Meja Konfirmasi milik siapa pun.** Klik jumlah pertanyaannya di halaman kemajuan, atau pilih orangnya di Meja Konfirmasi. Nama penjawabnya tetap tercatat. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama)
 - `18.11 WIB` · **Pemasok terakhir diusulkan walau harganya sudah lewat.** Permintaan pembelian tidak lagi berhenti untuk memilih pemasok yang itu-itu juga. [Panduan](docs/modul/penjualan-layanan.md#pasokan-pesanan)
@@ -24,7 +25,7 @@ Perubahan yang terasa oleh pengguna, dari yang terbaru. Perbaikan kecil tidak di
 
 **Perbaikan**
 
-- `19.24 WIB` · **Staf Pembelian bisa mengisi dan mengubah harga pemasok.** Sebelumnya perubahannya ditolak saat disimpan.
+- `20.00 WIB` · **Staf Pembelian bisa mengisi dan mengubah harga pemasok.** Sebelumnya perubahannya ditolak saat disimpan.
 - `18.11 WIB` · **PPN tidak hilang dari penawaran baru** bila negara di alamat kirim pelanggan belum diisi. Sebelumnya pelanggan seperti itu dianggap pembeli luar negeri.
 - `18.11 WIB` · **Barang yang harganya lewat masa berlaku tidak bisa lagi terkirim** lewat pesanan lama yang digandakan.
 - `18.11 WIB` · **Pindah dari sistem lama mengikuti profil perusahaan.** Peran, nama gudang, dan format nomor yang sudah ditetapkan tidak tertimpa, dan nomor penawaran serta pembelian menyambung yang lama.

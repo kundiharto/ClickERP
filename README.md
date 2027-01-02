@@ -22,7 +22,7 @@ ERP pada umumnya berhenti di pencatatan. **ClickERP membantu mengambil langkah b
 
 | Waktu | Yang baru |
 |:---|:---|
-| 2 Januari 2027, 19.24 WIB | **Satu klik membuka semua dasar harga dari pemasok.** Ongkir, garansi, asal barang, bukti penawaran, dan riwayat pembeliannya jadi satu. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok) |
+| 2 Januari 2027, 20.00 WIB | **Satu klik membuka semua dasar harga dari pemasok.** Ongkir, garansi, asal barang, bukti penawaran, dan riwayat pembeliannya jadi satu. [Panduan](docs/modul/penjualan-layanan.md#harga-dan-bukti-pemasok) |
 | 2 Januari 2027, 18.11 WIB | **Memperbarui ClickERP cukup satu perintah.** Dicadangkan dulu, datanya tetap, dan tidak perlu dipasang ulang. [Panduan](docs/INSTALASI.md#memperbarui) |
 | 2 Januari 2027, 15.38 WIB | **Pindah dari sistem lama tanpa kehilangan riwayat.** Pelanggan, produk, dan semua transaksinya ikut, beserta sales yang melayaninya. Yang meragukan ditanyakan ke orangnya. [Panduan](docs/modul/fondasi.md#pindah-dari-sistem-lama) |
 | 2 Januari 2027, 15.38 WIB | **Harga produk punya masa berlaku.** Yang sudah lewat diperpanjang banyak sekaligus dalam satu langkah. [Panduan](docs/modul/penjualan-layanan.md#masa-berlaku-harga) |

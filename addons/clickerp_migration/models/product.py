@@ -1,7 +1,7 @@
 """Merek, produk, harga pemasok, dan berkas produk dari sistem lama."""
 import base64
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from odoo import models
 
@@ -271,10 +271,11 @@ class SupplierWorker(models.AbstractModel):
             'replace_period': (old.get('warranty_replace_period') or 0) if old.get('allow_replace') else 0, 'replace_unit': old.get('warranty_replace_period_type') or 'months', 'buy_note': '\n'.join(notes) or False}
 
     def _couriers(self, items):
-        """{nama: nomor di sini}. Ejaan besar kecil dianggap sama, karena namanya tidak boleh kembar."""
+        """{nama: nomor di sini}. Ejaan besar kecil dianggap sama, karena namanya tidak boleh kembar; yang dipakai ejaan yang paling sering."""
         Expedition = self.env['clickerp.expedition'].with_context(active_test=False)
         have, found = {row.name.lower(): row.id for row in Expedition.search([])}, {}
-        for name in {courier_name(item.payload) for item in items} - {''}:
+        spelled = Counter(filter(None, (courier_name(item.payload) for item in items)))
+        for name in sorted(spelled, key=lambda name: (-spelled[name], name.islower(), name)):
             found[name] = have.get(name.lower()) or have.setdefault(name.lower(), Expedition.create({'name': name}).id)
         return found
 

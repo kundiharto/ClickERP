@@ -36,7 +36,15 @@ docker-compose up -d web
 
 Buka <http://127.0.0.1:8069>. Akun awalnya `admin` dengan kata sandi `admin`; **segera ganti kata sandinya**. Selama belum diganti, halaman [Keamanan Masuk](modul/fondasi.md#keamanan-masuk) memperingatkannya. Setelah itu, beri peran kepada pengguna lain lewat [Izin dan Peran](IZIN_DAN_PERAN.md).
 
-Data wilayah untuk mesin alamat diunduh terpisah; caranya ada di [Mesin Alamat](address-engine.md).
+### Daftar wilayah
+
+Daftar kota, kecamatan, kelurahan, dan kode pos diunduh terpisah, cukup sekali. Selama belum ada, kota di kontak harus diketik sendiri.
+
+```bash
+./tools/wilayah.sh
+```
+
+Perlu internet dan sekitar dua menit. ClickERP tetap bisa dipakai, dan kontak yang sudah ada tidak diubah. Sesudahnya, muat ulang halaman di peramban. Rincian datanya ada di [Mesin Alamat](address-engine.md).
 
 Kategori, parameter, satuan teknis, dan industri untuk katalog instrumen terisi sendiri saat pemasangan. Cara melengkapinya lagi ada di [Katalog Instrumen](product-intelligence-capability.md#mengisi-master).
 

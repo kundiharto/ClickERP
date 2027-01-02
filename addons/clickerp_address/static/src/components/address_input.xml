@@ -75,6 +75,9 @@
                             <span t-out="h.display_name"/>
                             <small class="text-muted ms-1" t-if="h.matched_by !== 'exact' and h.matched_by !== 'list'" t-out="'(' + h.matched_by + ')'"/>
                         </li>
+                        <li t-if="this.state.unloaded === lv.key" class="list-group-item py-1 small text-warning o_clickerp_addr_unloaded">
+                            Daftarnya belum ada di server. Ketik namanya lalu pilih Isi manual, atau minta administrator mengisi Daftar Wilayah.
+                        </li>
                         <li t-if="this.state.query" class="list-group-item list-group-item-action py-1 text-primary"
                             t-on-mousedown.prevent="() => this.fillManual(lv)">
                             Isi manual: “<t t-out="this.state.query"/>” (perlu ditinjau)
